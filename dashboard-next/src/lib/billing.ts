@@ -126,17 +126,3 @@ export async function deleteAccount(
   }
   return res.json();
 }
-
-/** Fetch the Pro-gated full Design Guide HTML and open it in a new tab. */
-export async function openFullGuide(getToken: () => Promise<string | null>): Promise<void> {
-  const token = await getToken();
-  if (!token) throw new Error('Please sign in first.');
-  const res = await fetch(`${API}/design-guide/full`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (res.status === 403) throw new Error('A Pro subscription is required.');
-  if (!res.ok) throw new Error(`Could not load the guide (${res.status}).`);
-  const html = await res.text();
-  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  window.open(url, '_blank', 'noopener');
-}

@@ -1,23 +1,74 @@
-"""Serve the full Design Guide — members with the design_guide capability (Student and up).
+"""The Pro Design Guide: design obligations from enacted law, filterable by packaging material,
+packaging format and market.
 
-The Free teaser ships in the dashboard bundle (src/data/designGuideTeaser.ts). The full rendered
-guide (app/static/design_guide.html) is a member deliverable, gated behind the design_guide capability
-so any Student/Research/Pro/Enterprise member (see app/api/auth.py PLAN_CAPS) can fetch it.
+The free teaser ships in the dashboard bundle (src/data/designGuideTeaser.ts). Members with the
+design_guide capability (see app/api/auth.py PLAN_CAPS) get the live, filterable guide from
+GET /design-guide/principles. It replaced the static HTML guide (app/static/design_guide.html),
+retired 2026-11.
+
+Rows come from bill_design_signal: live (not superseded, not rejected) and tagged packaging or both
+by scripts/tag_design_signal_scope.py. Filtering is app/synthesis/design_filter.py.
 """
-from pathlib import Path
+import json
 
-from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.auth import CAP_DESIGN_GUIDE, AuthedUser, require_capability
+from app.database import get_db
+from app.synthesis.design_filter import build_guide, jurisdiction_code
+from app.synthesis.design_store import LIVE_SIGNAL_SQL
 
 router = APIRouter(prefix="/design-guide", tags=["design-guide"])
 
-_GUIDE_PATH = Path(__file__).resolve().parents[1] / "static" / "design_guide.html"
+
+def _csv(v: str | None) -> list[str]:
+    return [x.strip() for x in (v or "").split(",") if x.strip()]
 
 
-@router.get("/full", response_class=HTMLResponse)
-async def full_guide(_user: AuthedUser = Depends(require_capability(CAP_DESIGN_GUIDE))) -> HTMLResponse:
-    if not _GUIDE_PATH.exists():
-        raise HTTPException(status_code=404, detail="guide not available")
-    return HTMLResponse(_GUIDE_PATH.read_text(encoding="utf-8"))
+def _list(v) -> list:
+    if isinstance(v, str):
+        try:
+            v = json.loads(v)
+        except json.JSONDecodeError:
+            return []
+    return v or []
+
+
+async def fetch_packaging_signals(db: AsyncSession) -> list[dict]:
+    sql = text(f"""
+        SELECT s.id, s.bill_id, s.lever, s.obligation_type, s.design_action, s.corrected_action,
+               s.source_excerpt, s.threshold_value, s.threshold_unit, s.confidence,
+               s.materials, s.forms, s.scope, s.review_status,
+               b.region, b.state, b.bill_number, b.title AS bill_title, b.status AS law_status
+        FROM bill_design_signal s JOIN bills b ON b.id = s.bill_id
+        WHERE {LIVE_SIGNAL_SQL}
+          AND s.domain IN ('packaging', 'both')
+          AND b.ce_relevant = true
+    """)
+    rows = []
+    for m in (await db.execute(sql)).mappings().all():
+        r = dict(m)
+        r["materials"] = _list(r["materials"])
+        r["forms"] = _list(r["forms"])
+        r["jurisdiction"] = jurisdiction_code(r.pop("region"), r.pop("state"))
+        rows.append(r)
+    return rows
+
+
+@router.get("/principles")
+async def principles(
+    materials: str | None = Query(default=None, description="CSV of packaging materials, e.g. plastic,paper"),
+    forms: str | None = Query(default=None, description="CSV of packaging formats, e.g. cup,bottle"),
+    markets: str | None = Query(default=None, description="CSV of jurisdictions, e.g. US-CA,FR,EU"),
+    law_status: str = Query(default="enacted", pattern="^(enacted|all)$"),
+    reviewed_only: bool = False,
+    _user: AuthedUser = Depends(require_capability(CAP_DESIGN_GUIDE)),
+    db: AsyncSession = Depends(get_db),
+):
+    """Packaging design principles, each split into general obligations (apply to all packaging a
+    law covers) and ones specific to the selected materials or formats. Members only."""
+    rows = await fetch_packaging_signals(db)
+    return build_guide(rows, materials=_csv(materials), forms=_csv(forms), markets=_csv(markets),
+                       law_status=law_status, reviewed_only=reviewed_only)

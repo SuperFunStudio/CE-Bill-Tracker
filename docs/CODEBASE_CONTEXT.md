@@ -930,7 +930,7 @@ Next.js App Router in `dashboard-next/src/app`, built as a **static export** and
 - `backfill_relevance.py` — Backfill ce_relevant for bills already tagged with a tracked policy instrument.
 - `backfill_subnational_state.py` — Backfill `state` with namespaced sub-national codes for foreign federations (CA, AU).
 - `build_compliance_pathways.py` — Seed the compliance-entity directory and build a compliance_pathway per enacted law.
-- `build_design_guide.py` — Build the shareable Design-for-Circularity guide from persisted bill_design_signal rows.
+- (retired 2026-11) `build_design_guide.py` — static guide; replaced by GET /design-guide/principles.
 - `build_federal_seed.py` — Validate + normalize the curated federal circular-economy *enabler* seed.
 - `build_historical_seed.py` — Assemble + validate the historical EPR-law seed from researched raw data.
 - `build_product_coverage.py` — Backfill covered-product coverage for electronics + battery bills (product-coverage Phase 2).
@@ -1002,7 +1002,7 @@ Next.js App Router in `dashboard-next/src/app`, built as a **static export** and
 - `refresh_status_legiscan.py` — Refresh stale bill statuses from LegiScan (free tier).
 - `region_balance_ab.py` — Read-only A/B for the relevance-gated region-balanced deep read (_balance_read_set).
 - `region_perspective_sweep.py` — Run the /research/ask synthesis pipeline for one comparative question, once per region.
-- `render_design_guide.py` — Render tmp/design_guide.md into a branded, print-ready single-file HTML artifact.
+- (retired 2026-11) `render_design_guide.py` — static guide renderer; removed.
 - `repair_bill_text_collisions.py` — Repair bill_texts rows holding the WRONG bill's text (see detect_bill_text_collisions.py).
 - `rescore_companies.py` — Re-compute all ImpactScore rows using the updated CostEstimator.
 - `research_pulse.py` — Timeliness PRE-PASS for the short-form article pipeline — a "social listening" step that runs BEFORE

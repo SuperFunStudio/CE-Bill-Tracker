@@ -7,14 +7,14 @@ import { useBills } from '@/hooks/useBills';
 import { BillModal } from '@/components/ui/BillModal';
 import { PrincipleCard } from '@/components/design-guide/PrincipleCard';
 import { GuidesTabs } from '@/components/guides/GuidesTabs';
-import { openFullGuide, billingErrorMessage } from '@/lib/billing';
+import { FilterableGuide } from '@/components/design-guide/FilterableGuide';
 import { track } from '@/lib/analytics';
 import { TEASER_LEVERS, GUIDE_COVERAGE, type TeaserLever } from '@/data/designGuideTeaser';
 
-// The Free teaser surfaces the headline design imperative per lever — what to design for, three
-// grounded examples, which products/materials it lands on, and the source bills behind it (each
-// opens the same modal as the Bill Explorer). The full guide (every imperative, numeric targets,
-// statutory evidence, printable) is the Pro deliverable; the SKU-scoped version is Enterprise.
+// Members (design_guide capability) get the live guide: every packaging design obligation, filterable
+// by material, format and market, split into general vs. specific (components/design-guide/
+// FilterableGuide). Everyone else gets the free teaser deck: the headline imperative per lever with
+// three grounded examples and the source bills. The SKU-scoped version is Enterprise.
 
 const BOOKING_URL = 'https://calendar.app.google/QPXh1qXWhNWxXo9n6';
 
@@ -54,8 +54,6 @@ const LEVER_BY_KEY = new Map<string, TeaserLever>(TEASER_LEVERS.map(l => [l.leve
 export default function DesignGuidePage() {
   const { user, hasCapability, loading, openAuth, getToken, refreshEntitlement } = useAuth();
   const canGuide = hasCapability(CAP.DESIGN_GUIDE);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
 
   const { data: bills = [] } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
   const billsById = useMemo(() => new Map(bills.map(b => [b.id, b])), [bills]);
@@ -88,28 +86,13 @@ export default function DesignGuidePage() {
     return () => clearInterval(t);
   }, [refreshEntitlement]);
 
-  async function handlePrimary() {
-    setError('');
-    track('design_guide_cta', { action: !user ? 'sign_in' : canGuide ? 'open_guide' : 'upgrade' });
-    if (!user) {
-      openAuth();
-      return;
-    }
-    if (!canGuide) {
-      window.location.href = '/pricing';
-      return;
-    }
-    setBusy(true);
-    try {
-      await openFullGuide(getToken);
-    } catch (e) {
-      setError(billingErrorMessage(e));
-    } finally {
-      setBusy(false);
-    }
+  function handlePrimary() {
+    track('design_guide_cta', { action: !user ? 'sign_in' : 'upgrade' });
+    if (!user) openAuth();
+    else window.location.href = '/pricing';
   }
 
-  const ctaLabel = !user ? 'Sign in to unlock →' : canGuide ? 'Open the full guide →' : 'See memberships →';
+  const ctaLabel = !user ? 'Sign in to unlock →' : 'See memberships →';
 
   return (
     <div className="p-6 space-y-8 max-w-6xl mx-auto">
@@ -120,6 +103,18 @@ export default function DesignGuidePage() {
 
       <GuidesTabs />
 
+      {canGuide ? (
+        <>
+          <p className="text-text-secondary text-body leading-relaxed max-w-3xl">
+            Every packaging design obligation we&apos;ve found in circular-economy law, each quoting
+            the clause it comes from. Pick your materials, formats and markets: <em>General</em>{' '}
+            obligations apply to all packaging a law covers; <em>Specific</em> ones only to what
+            you selected.
+          </p>
+          <FilterableGuide getToken={getToken} onOpenBill={setSelectedBillId} />
+        </>
+      ) : (
+      <>
       <p className="text-text-secondary text-body leading-relaxed max-w-3xl">
         Every principle here is sourced from enacted and proposed bills &mdash;{' '}
         <span className="text-text-primary font-medium">{GUIDE_COVERAGE.bills} bills</span> across{' '}
@@ -161,37 +156,38 @@ export default function DesignGuidePage() {
         })}
       </div>
 
-      <BillModal bill={selectedBill} onClose={() => setSelectedBillId(null)} />
-
-      {/* Pro gate — the full guide */}
+      {/* Pro gate — the filterable guide */}
       <section className="rounded-xl border border-green-accent bg-green-dark/20 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-1">
             <CompassIcon className="text-green-accent text-lg" />
-            <h3 className="font-serif text-xl text-text-primary">The full Design Guide</h3>
+            <h3 className="font-serif text-xl text-text-primary">The filterable Design Guide</h3>
             <span className="text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-2 py-0.5">
               Pro
             </span>
           </div>
           <p className="text-text-secondary text-body leading-relaxed">
-            Each card above shows the headline imperative for one design lever. This is the full
-            stack — every imperative, the exact numeric targets (percentages, dates), and the
-            verbatim statutory language behind each line. Print-ready and kept current as bills move.
+            Each card above shows the headline imperative for one design lever. Members get every
+            packaging obligation behind them, filterable by material, format and market, with the
+            general rules separated from the ones specific to your packaging, the numeric targets,
+            and the statutory language behind each line. Printable and kept current as laws move.
           </p>
         </div>
         <div className="shrink-0 flex flex-col items-stretch gap-1.5">
           <button
             onClick={handlePrimary}
-            disabled={busy || loading}
+            disabled={loading}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-accent text-bg-primary px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
           >
-            {canGuide ? <CompassIcon className="text-sm" /> : <LockIcon className="text-sm" />}
-            {busy ? 'Working…' : ctaLabel}
+            <LockIcon className="text-sm" />
+            {ctaLabel}
           </button>
-          {canGuide && <span className="text-green-accent text-xs text-center">✓ Member — full access</span>}
-          {error && <span className="text-urgency-high text-xs text-center max-w-[14rem]">{error}</span>}
         </div>
       </section>
+      </>
+      )}
+
+      <BillModal bill={selectedBill} onClose={() => setSelectedBillId(null)} />
 
       {/* Enterprise / consulting line */}
       <section className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

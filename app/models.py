@@ -328,6 +328,27 @@ class BillDesignSignal(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
+    # Review recording (migration 053). signal_key is stable across re-synthesis
+    # (app/synthesis/design_store.signal_key), so a review survives the next --persist.
+    # review_status: unreviewed | approved | corrected | rejected. `reviewed` stays as the derived
+    # boolean (approved or corrected) for older readers.
+    signal_key: Mapped[str | None] = mapped_column(String(32), nullable=True)  # indexed in 053
+    review_status: Mapped[str] = mapped_column(String(12), default="unreviewed", server_default="unreviewed")
+    reviewed_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    corrected_action: Mapped[str | None] = mapped_column(Text, nullable=True)
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    # Per-signal scope (migration 053; app/synthesis/design_scope.py). domain: packaging | product |
+    # both. materials / forms use the packaging vocab in design_scope. scope: general | material | form.
+    domain: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    materials: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    forms: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    scope: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    scope_tagged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    scope_model: Mapped[str | None] = mapped_column(String(50), nullable=True)
+
     bill: Mapped["Bill"] = relationship("Bill", foreign_keys=[bill_id])
 
     __table_args__ = (

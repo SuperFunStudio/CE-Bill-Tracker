@@ -28,6 +28,7 @@ import {
   type OutcomeEdit,
 } from '@/lib/admin';
 import { GeographyPanels } from '@/components/insights/GeographyPanels';
+import { DesignReviewPanel } from '@/components/admin/DesignReviewPanel';
 import { outcomeMetricText } from '@/lib/outcomeMetric';
 
 type GetToken = () => Promise<string | null>;
@@ -100,6 +101,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 const ADMIN_TABS = [
   { id: 'operations', label: 'Operations' },
   { id: 'pending', label: 'Pending Insights' },
+  { id: 'design', label: 'Design guide review' },
 ] as const;
 type AdminTabId = (typeof ADMIN_TABS)[number]['id'];
 
@@ -168,6 +170,8 @@ function Console({ getToken, adminEmail }: { getToken: GetToken; adminEmail: str
           <SubscribersPanel getToken={getToken} reloadKey={reloadKey} />
           <AccessRequestsPanel getToken={getToken} reloadKey={reloadKey} />
         </>
+      ) : tab === 'design' ? (
+        <DesignReviewPanel getToken={getToken} />
       ) : (
         <>
           <p className="text-text-secondary text-sm leading-relaxed">

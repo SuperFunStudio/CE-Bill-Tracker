@@ -1,14 +1,13 @@
 """Generate the free Design Guide teaser (dashboard-next/src/data/designGuideTeaser.ts).
 
-The teaser IS the design principles — the free page. The full guide (app/static/design_guide.html,
-built by build_design_guide.py + render_design_guide.py) expands them into design guidance. This is
+The teaser IS the design principles — the free page. Members get the live, filterable guide from
+GET /design-guide/principles (the static HTML guide was retired 2026-11). This is
 step 2 of the pipeline, run after synthesize_design_principles.py has written tmp/design_principles.json:
 
     cloud-sql-proxy --address 127.0.0.1 --port 5434 ce-bill-tracker:us-central1:signalscout-pg &
     venv/Scripts/python.exe scripts/synthesize_design_principles.py --dsn "...:5434/signalscout" --persist
     venv/Scripts/python.exe scripts/generate_design_teaser.py       --dsn "...:5434/signalscout"
-    venv/Scripts/python.exe scripts/build_design_guide.py           --dsn "...:5434/signalscout"
-    venv/Scripts/python.exe scripts/render_design_guide.py
+    venv/Scripts/python.exe scripts/tag_design_signal_scope.py      --dsn "...:5434/signalscout" --apply
 
 It reads tmp/design_principles.json, aggregates the per-(lever, obligation) principles into one
 TeaserLever per lever (headline = the "required" statement; direction = the top evidence action;

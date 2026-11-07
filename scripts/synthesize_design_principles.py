@@ -6,8 +6,8 @@ them into Design-for-EPR principles, and writes two artifacts for review:
     tmp/design_signals.json      — every cited signal (the atoms)
     tmp/design_principles.json   — principles with their full evidence list
 
-NO database writes and NO schema change — this is the reviewable artifact step. Persisting to
-a bill_design_signal table comes after the output is approved.
+No database writes unless --persist. Persisting upserts on a stable signal_key
+(app/synthesis/design_store.py), so human reviews and scope tags survive a re-run.
 
 Usage:
     cloud-sql-proxy --address 127.0.0.1 --port 5434 ce-bill-tracker:us-central1:signalscout-pg &
@@ -40,42 +40,9 @@ from app.synthesis.design_levers import (  # noqa: E402
     DesignLeverExtractor,
     aggregate_principles,
 )
+from app.synthesis.design_store import persist_signals  # noqa: E402
 
 TMP = Path(__file__).parent.parent / "tmp"
-
-
-async def persist_signals(dsn: str, signals: list, processed_bill_ids: list[int]) -> int:
-    """Idempotently replace design signals for the processed bills.
-
-    Deletes existing rows for every bill we just re-extracted (so bills that now yield zero
-    signals are cleared too), then inserts the fresh set. Re-running the synthesis converges.
-    """
-    conn = await asyncpg.connect(dsn)
-    try:
-        async with conn.transaction():
-            await conn.execute(
-                "DELETE FROM bill_design_signal WHERE bill_id = ANY($1::int[])",
-                processed_bill_ids,
-            )
-            if signals:
-                def _clip(v, n):
-                    return v[:n] if isinstance(v, str) and len(v) > n else v
-                await conn.executemany(
-                    "INSERT INTO bill_design_signal "
-                    "(bill_id, lever, obligation_type, design_action, source_excerpt, "
-                    " threshold_value, threshold_unit, confidence, extractor_model) "
-                    "VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)",
-                    # Guard the narrow varchar columns — an occasional verbose Haiku threshold_unit
-                    # (e.g. "percent_reuse_recycling_minimum_by_category", 43 chars) overflows
-                    # varchar(40) and aborts the whole persist transaction.
-                    [(s.bill_id, _clip(s.lever, 40), _clip(s.obligation_type, 20), s.design_action,
-                      s.source_excerpt, s.threshold_value, _clip(s.threshold_unit, 40),
-                      s.confidence, HAIKU_MODEL)
-                     for s in signals],
-                )
-    finally:
-        await conn.close()
-    return len(signals)
 
 
 async def main() -> None:
@@ -84,7 +51,8 @@ async def main() -> None:
     ap.add_argument("--limit", type=int, default=None, help="Only process N bills (cheap test run).")
     ap.add_argument("--concurrency", type=int, default=5, help="Parallel extraction calls.")
     ap.add_argument("--persist", action="store_true",
-                    help="Write signals to bill_design_signal (replaces signals for processed bills).")
+                    help="Upsert signals into bill_design_signal. Reviews and scope tags survive; signals "
+                         "no longer produced are marked superseded, never deleted.")
     args = ap.parse_args()
 
     conn = await asyncpg.connect(args.dsn)
@@ -169,9 +137,15 @@ async def main() -> None:
     print(f"           {TMP / 'design_principles.json'}")
 
     if args.persist:
-        n = await persist_signals(args.dsn, all_signals, [b["id"] for b in bills])
-        print(f"\nPersisted {n} signals to bill_design_signal "
-              f"(replaced rows for {len(bills)} bills).")
+        conn = await asyncpg.connect(args.dsn)
+        try:
+            plan = await persist_signals(conn, all_signals, [b["id"] for b in bills], HAIKU_MODEL)
+        finally:
+            await conn.close()
+        print(f"\nPersisted to bill_design_signal: {len(plan.inserts)} new, "
+              f"{len(plan.updates)} refreshed (reviews kept), {len(plan.supersede_ids)} superseded, "
+              f"{plan.duplicates_dropped} duplicates dropped. Tag new signals with "
+              f"scripts/tag_design_signal_scope.py.")
 
 
 if __name__ == "__main__":

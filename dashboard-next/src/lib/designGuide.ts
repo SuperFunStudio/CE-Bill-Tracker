@@ -70,11 +70,42 @@ export interface Facet {
   count: number;
 }
 
+/** Law-level cost facts, auto-extracted from the law text (app/synthesis/design_costs.py). */
+export interface CostLaw {
+  bill_id: number;
+  bill_number: string | null;
+  bill_title: string | null;
+  jurisdiction: string;
+  penalty: { max_amount: number | null; currency: string | null; per: string | null; excerpt: string | null; reviewed?: boolean } | null;
+  fees: {
+    rates: { amount: number; currency: string | null; basis: string | null; material: string | null }[];
+    more: number;
+    amount_set_elsewhere: boolean;
+    excerpt: string | null;
+    reviewed?: boolean;
+  } | null;
+  eco_modulation: { criteria: string[]; excerpt: string | null; reviewed?: boolean } | null;
+}
+
+export interface GuideCosts {
+  summary: {
+    laws: number;
+    with_penalty: number;
+    with_penalty_amount: number;
+    with_fees: number;
+    with_eco_modulation: number;
+    facts: number;
+    reviewed: number;
+  };
+  markets: { jurisdiction: string; laws: CostLaw[] }[];
+}
+
 export interface GuideResponse {
   filters: { materials: string[]; forms: string[]; markets: string[]; law_status: string; reviewed_only: boolean };
   coverage: { signals: number; laws: number; jurisdictions: number; reviewed: number };
   facets: { materials: Facet[]; forms: Facet[]; jurisdictions: { code: string; count: number }[] };
   levers: GuideLever[];
+  costs?: GuideCosts;
 }
 
 export interface GuideFilters {
@@ -172,4 +203,77 @@ export const bulkReviewDesignSignals = (
   authed<{ updated: number }>(`/admin/design-signals/bulk-review`, getToken, {
     method: 'POST',
     body: JSON.stringify({ ids, review_status }),
+  });
+
+// ── Admin cost review (/admin/law-costs, app/api/admin_costs.py) ────────────────────────────
+
+export type CostField = 'penalty' | 'fees' | 'eco_modulation';
+export type PenaltyFact = NonNullable<CostLaw['penalty']>;
+export type FeesFact = NonNullable<CostLaw['fees']>;
+export type EcoFact = NonNullable<CostLaw['eco_modulation']>;
+export type CostState = 'unreviewed' | 'stale' | 'approved' | 'corrected' | 'rejected';
+
+export interface CostReview {
+  review_status: 'approved' | 'corrected' | 'rejected';
+  corrected: Record<string, unknown> | null;
+  review_note: string | null;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+}
+
+export interface CostFact {
+  extracted: (Partial<PenaltyFact> & Partial<FeesFact> & Partial<EcoFact>) | null;
+  review: CostReview | null;
+  state: CostState;
+}
+
+export interface CostQueueItem {
+  bill_id: number;
+  bill_number: string | null;
+  bill_title: string | null;
+  jurisdiction: string;
+  facts: Record<CostField, CostFact>;
+}
+
+export interface CostQueuePage {
+  total: number;
+  counts: Record<CostState, number>;
+  vocab: { fields: CostField[]; penalty_per: string[]; fee_bases: string[] };
+  items: CostQueueItem[];
+}
+
+export interface CostQueueQuery {
+  state?: string;
+  field?: string;
+  jurisdiction?: string;
+  q?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export function fetchCostQueue(getToken: GetToken, opts: CostQueueQuery): Promise<CostQueuePage> {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(opts)) if (v !== undefined) p.set(k, String(v));
+  return authed<CostQueuePage>(`/admin/law-costs?${p}`, getToken);
+}
+
+export const reviewCostFact = (
+  getToken: GetToken,
+  billId: number,
+  field: CostField,
+  body: { review_status: 'approved' | 'corrected' | 'rejected' | 'unreviewed'; corrected?: unknown; review_note?: string | null },
+) =>
+  authed<CostFact & { bill_id: number; field: CostField }>(`/admin/law-costs/${billId}/${field}`, getToken, {
+    method: 'PATCH',
+    body: JSON.stringify(body),
+  });
+
+export const bulkReviewCostFacts = (
+  getToken: GetToken,
+  items: { bill_id: number; field: CostField }[],
+  review_status: 'approved' | 'rejected' | 'unreviewed',
+) =>
+  authed<{ updated: number }>(`/admin/law-costs/bulk-review`, getToken, {
+    method: 'POST',
+    body: JSON.stringify({ items, review_status }),
   });

@@ -98,7 +98,7 @@ export default function DesignGuidePage() {
     <div className="p-6 space-y-8 max-w-6xl mx-auto">
       <GazetteHeader
         title="Guides"
-        subtitle="What circular-economy law already requires you to design for — and what ignoring it will cost."
+        subtitle="What circular-economy law already requires you to design for — and what ignoring it can cost."
       />
 
       <GuidesTabs />

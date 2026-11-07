@@ -1,5 +1,6 @@
 """Design guide: review-preserving persist, grounded scope tags, packaging filter, admin patch rules."""
 import importlib.util
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -240,3 +241,125 @@ def test_persist_never_touches_lever_or_review():
     plan = plan_persist([{"id": 7, "bill_id": 1, "signal_key": k, "superseded_at": None}], [s], [1], "m")
     [(rid, fields)] = plan.updates
     assert rid == 7 and not {"lever", "review_status", "corrected_action", "materials", "forms"} & fields.keys()
+
+
+# ── Cost panel (app/synthesis/design_costs.py) ─────────────────────────────────────────────
+
+from app.synthesis.design_costs import build_costs, law_costs  # noqa: E402
+
+
+def test_law_costs_none_when_nothing_present():
+    assert law_costs({"penalties": {"status": "absent"}, "fee_amounts": {"rates": [], "status": "absent"}}) is None
+    assert law_costs(None) is None
+    assert law_costs("not json") is None
+
+
+def test_law_costs_penalty_without_amount_drops_currency():
+    c = law_costs({"penalties": {"status": "present", "max_amount": None, "currency": "EUR", "source_excerpt": "x"}})
+    assert c["penalty"] == {"max_amount": None, "currency": None, "per": None, "excerpt": "x"}
+
+
+def test_law_costs_fees_split_stated_and_unstated():
+    c = law_costs({"fee_amounts": {"status": "present", "rates": [
+        {"basis": "per_unit", "amount": 0.15, "currency": "EUR", "material": "bottles"},
+        {"basis": "per_unit", "amount": None, "currency": "EUR", "material": "set by Minister"},
+    ]}})
+    assert c["fees"]["rates"] == [{"amount": 0.15, "currency": "EUR", "basis": "per_unit", "material": "bottles"}]
+    assert c["fees"]["amount_set_elsewhere"] is False
+    only_unstated = law_costs({"fee_amounts": {"status": "present", "rates": [{"amount": None}]}})
+    assert only_unstated["fees"]["amount_set_elsewhere"] is True
+
+
+def test_law_costs_ignores_bad_amounts():
+    c = law_costs({"penalties": {"status": "present", "max_amount": True},
+                   "fee_amounts": {"status": "present", "rates": [{"amount": "12"}, {"amount": -3}, "junk"]}})
+    assert c["penalty"]["max_amount"] is None
+    assert c["fees"]["rates"] == [] and c["fees"]["amount_set_elsewhere"] is True
+
+
+def test_build_costs_groups_and_orders_markets():
+    pen = {"penalties": {"status": "present", "max_amount": 1000, "currency": "EUR", "per": "violation"}}
+    eco = {"eco_modulation": {"status": "present", "criteria": ["recyclability", " "]}}
+    laws = [
+        {"bill_id": 1, "jurisdiction": "FR", "compliance_details": pen},
+        {"bill_id": 2, "jurisdiction": "FR", "compliance_details": eco},
+        {"bill_id": 3, "jurisdiction": "US-CA", "compliance_details": json.dumps(pen)},
+        {"bill_id": 4, "jurisdiction": "DE", "compliance_details": {}},
+    ]
+    out = build_costs(laws)
+    assert out["summary"] == {"laws": 4, "with_penalty": 2, "with_penalty_amount": 2, "with_fees": 0,
+                              "with_eco_modulation": 1, "facts": 3, "reviewed": 0}
+    assert [m["jurisdiction"] for m in out["markets"]] == ["FR", "US-CA"]
+    assert [l["bill_id"] for l in out["markets"][0]["laws"]] == [1, 2]
+    assert out["markets"][0]["laws"][1]["eco_modulation"]["criteria"] == ["recyclability"]
+    # Selected markets lead.
+    assert [m["jurisdiction"] for m in build_costs(laws, ["us-ca"])["markets"]] == ["US-CA", "FR"]
+
+
+# ── Cost reviews (law_cost_review, migration 054) ──────────────────────────────────────────
+
+from app.api.admin_costs import filter_items, queue_items  # noqa: E402
+from app.synthesis.design_costs import fact_hash, normalize_correction, review_state, reviewed_fact  # noqa: E402
+
+PEN_CD = {"penalties": {"status": "present", "max_amount": 50000, "currency": "USD", "per": "day", "source_excerpt": "q"}}
+
+
+def test_review_state_approval_lapses_when_extraction_changes():
+    ex = law_costs(PEN_CD)["penalty"]
+    approved = {"review_status": "approved", "extracted_hash": fact_hash(ex)}
+    assert review_state(ex, approved) == "approved"
+    changed = {**ex, "max_amount": 10000.0}
+    assert review_state(changed, approved) == "stale"
+    assert reviewed_fact(changed, approved)["reviewed"] is False
+    # Corrections and rejections stand regardless of re-extraction.
+    assert review_state(changed, {"review_status": "corrected", "extracted_hash": "x", "corrected": {}}) == "corrected"
+    assert review_state(None, None) == "unreviewed"
+
+
+def test_reviewed_fact_correction_keeps_excerpt_and_rejection_hides():
+    ex = law_costs(PEN_CD)["penalty"]
+    cor = {"review_status": "corrected", "corrected": {"max_amount": 10000.0, "currency": "USD", "per": "day"}}
+    out = reviewed_fact(ex, cor)
+    assert out["max_amount"] == 10000.0 and out["excerpt"] == "q" and out["reviewed"] is True
+    assert reviewed_fact(ex, {"review_status": "rejected"}) is None
+    # A reviewer can add a fact the extractor missed.
+    added = reviewed_fact(None, {"review_status": "corrected", "corrected": {"criteria": ["recyclability"]}})
+    assert added["criteria"] == ["recyclability"] and added["excerpt"] is None
+
+
+def test_build_costs_applies_reviews():
+    laws = [{"bill_id": 1, "jurisdiction": "US-CA", "compliance_details": PEN_CD}]
+    ex = law_costs(PEN_CD)["penalty"]
+    out = build_costs(laws, reviews={(1, "penalty"): {"review_status": "approved", "extracted_hash": fact_hash(ex)}})
+    assert out["summary"]["facts"] == 1 and out["summary"]["reviewed"] == 1
+    assert out["markets"][0]["laws"][0]["penalty"]["reviewed"] is True
+    gone = build_costs(laws, reviews={(1, "penalty"): {"review_status": "rejected"}})
+    assert gone["markets"] == [] and gone["summary"]["with_penalty"] == 0
+
+
+def test_normalize_correction_validates():
+    assert normalize_correction("penalty", {"max_amount": 10000, "currency": "usd", "per": "day"}) == \
+        {"max_amount": 10000.0, "currency": "USD", "per": "day"}
+    assert normalize_correction("penalty", {"max_amount": None, "currency": "USD"})["currency"] is None
+    assert normalize_correction("fees", {"rates": []})["amount_set_elsewhere"] is True
+    for field, bad in [("penalty", {"max_amount": -1}), ("penalty", {"per": "week"}), ("penalty", {"max_amount": 1, "currency": "dollars"}),
+                       ("fees", {"rates": [{"amount": None}]}), ("fees", {"rates": [{"amount": 1, "basis": "per_kg"}]}),
+                       ("eco_modulation", {"criteria": [" "]}), ("other", {})]:
+        with pytest.raises(ValueError):
+            normalize_correction(field, bad)
+
+
+def test_queue_items_and_filters():
+    laws = [
+        {"bill_id": 1, "bill_number": "SB-54", "jurisdiction": "US-CA", "compliance_details": PEN_CD},
+        {"bill_id": 2, "bill_number": "X", "jurisdiction": "FR",
+         "compliance_details": {"eco_modulation": {"status": "present", "criteria": ["a"]}}},
+        {"bill_id": 3, "bill_number": "Y", "jurisdiction": "DE", "compliance_details": {}},
+    ]
+    ex = law_costs(PEN_CD)["penalty"]
+    items = queue_items(laws, {(1, "penalty"): {"review_status": "approved", "extracted_hash": fact_hash(ex)}})
+    assert [i["bill_id"] for i in items] == [1, 2]
+    assert [i["bill_id"] for i in filter_items(items, state="unreviewed", field=None, jurisdiction=None, q=None)] == [2]
+    assert [i["bill_id"] for i in filter_items(items, state="approved", field=None, jurisdiction=None, q=None)] == [1]
+    assert [i["bill_id"] for i in filter_items(items, state=None, field="eco_modulation", jurisdiction=None, q=None)] == [2]
+    assert [i["bill_id"] for i in filter_items(items, state=None, field=None, jurisdiction="us-ca", q="sb")] == [1]

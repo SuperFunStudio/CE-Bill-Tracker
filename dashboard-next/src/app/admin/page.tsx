@@ -29,6 +29,7 @@ import {
 } from '@/lib/admin';
 import { GeographyPanels } from '@/components/insights/GeographyPanels';
 import { DesignReviewPanel } from '@/components/admin/DesignReviewPanel';
+import { CostReviewPanel } from '@/components/admin/CostReviewPanel';
 import { outcomeMetricText } from '@/lib/outcomeMetric';
 
 type GetToken = () => Promise<string | null>;
@@ -102,6 +103,7 @@ const ADMIN_TABS = [
   { id: 'operations', label: 'Operations' },
   { id: 'pending', label: 'Pending Insights' },
   { id: 'design', label: 'Design guide review' },
+  { id: 'costs', label: 'Cost review' },
 ] as const;
 type AdminTabId = (typeof ADMIN_TABS)[number]['id'];
 
@@ -172,6 +174,8 @@ function Console({ getToken, adminEmail }: { getToken: GetToken; adminEmail: str
         </>
       ) : tab === 'design' ? (
         <DesignReviewPanel getToken={getToken} />
+      ) : tab === 'costs' ? (
+        <CostReviewPanel getToken={getToken} />
       ) : (
         <>
           <p className="text-text-secondary text-sm leading-relaxed">

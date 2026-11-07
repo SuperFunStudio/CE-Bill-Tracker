@@ -358,6 +358,24 @@ class BillDesignSignal(Base):
     )
 
 
+class LawCostReview(Base):
+    """A human review of one cost fact (penalty | fees | eco_modulation) the Design Guide's cost
+    panel shows for a law (migration 054; app/synthesis/design_costs.py). Kept out of
+    bills.compliance_details because re-extraction rewrites that JSON. No row = unreviewed."""
+    __tablename__ = "law_cost_review"
+    __table_args__ = (UniqueConstraint("bill_id", "field", name="uq_law_cost_review_bill_field"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    bill_id: Mapped[int] = mapped_column(Integer, ForeignKey("bills.id", ondelete="CASCADE"), nullable=False)
+    field: Mapped[str] = mapped_column(String(16), nullable=False)
+    review_status: Mapped[str] = mapped_column(String(12), nullable=False)  # approved|corrected|rejected
+    corrected: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    extracted_hash: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reviewed_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    reviewed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class BillProductCoverage(Base):
     """One (product, obligation) the bill scopes — the atom behind the product-coverage grid.
 

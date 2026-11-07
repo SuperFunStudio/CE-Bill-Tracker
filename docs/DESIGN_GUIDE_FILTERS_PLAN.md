@@ -1,6 +1,6 @@
 # Design Guide: review recording, material/product filters, Studio integration
 
-**Status:** Phases 0–2 built 2026-11-07 (packaging-first), not yet deployed. Phase 3 (Studio) not started.
+**Status:** Phases 0–2 shipped 2026-11-07 (commit 0636b2d, rev signalscout-api-00244), packaging-first. Phase 3 (Studio) not started.
 **Date:** 2026-11-07.
 
 ## Decisions (founder, 2026-11-07)
@@ -27,6 +27,14 @@
   members; non-members keep the teaser deck.
 - Tests: `tests/test_synthesis/test_design_guide_filters.py`.
 - Deferred from Phase 1: threshold normalization, and adding packaging to `bill_product_coverage`.
+- Cost panel ("What it can cost", 2026-11-07): `app/synthesis/design_costs.py` reads each cited law's
+  `penalties`, `fee_amounts` and `eco_modulation` from `compliance_details` and returns them per
+  market with the guide; `CostPanel.tsx` shows them, plus a per-principle fees line from
+  penalized/rewarded signals. These are law-level facts: a penalty is the law's maximum for any
+  violation. Reviews live in `law_cost_review` (migration 054), never in `compliance_details`, so
+  re-extraction can't wipe them. An approval lapses if re-extraction changes the figures; corrections
+  and rejections stand. Admin: `app/api/admin_costs.py` and the "Cost review" tab in /admin. At
+  build time the queue held 269 figures across 175 laws.
 
 ## Why
 

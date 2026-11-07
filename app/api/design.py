@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.auth import CAP_DESIGN_GUIDE, AuthedUser, require_capability
 from app.database import get_db
+from app.synthesis.design_costs import build_costs
 from app.synthesis.design_filter import build_guide, jurisdiction_code
 from app.synthesis.design_store import LIVE_SIGNAL_SQL
 
@@ -70,5 +71,44 @@ async def principles(
     """Packaging design principles, each split into general obligations (apply to all packaging a
     law covers) and ones specific to the selected materials or formats. Members only."""
     rows = await fetch_packaging_signals(db)
-    return build_guide(rows, materials=_csv(materials), forms=_csv(forms), markets=_csv(markets),
-                       law_status=law_status, reviewed_only=reviewed_only)
+    guide = build_guide(rows, materials=_csv(materials), forms=_csv(forms), markets=_csv(markets),
+                        law_status=law_status, reviewed_only=reviewed_only)
+    ids = guide_bill_ids(guide)
+    guide["costs"] = build_costs(await fetch_laws(db, ids), _csv(markets), await fetch_cost_reviews(db, ids))
+    return guide
+
+
+async def fetch_cost_reviews(db: AsyncSession, bill_ids: list[int]) -> dict[tuple[int, str], dict]:
+    if not bill_ids:
+        return {}
+    sql = text("""
+        SELECT bill_id, field, review_status, corrected, extracted_hash, review_note, reviewed_by, reviewed_at
+        FROM law_cost_review WHERE bill_id = ANY(:ids)
+    """)
+    out = {}
+    for m in (await db.execute(sql, {"ids": bill_ids})).mappings().all():
+        r = dict(m)
+        if isinstance(r["corrected"], str):
+            r["corrected"] = json.loads(r["corrected"])
+        out[(r["bill_id"], r["field"])] = r
+    return out
+
+
+def guide_bill_ids(guide: dict) -> list[int]:
+    return sorted({s["bill_id"] for lv in guide["levers"] for s in (*lv["general"], *lv["specific"])})
+
+
+async def fetch_laws(db: AsyncSession, bill_ids: list[int]) -> list[dict]:
+    """The laws a guide view cites, with their compliance_details (for the cost panel)."""
+    if not bill_ids:
+        return []
+    sql = text("""
+        SELECT id AS bill_id, bill_number, title AS bill_title, region, state, compliance_details
+        FROM bills WHERE id = ANY(:ids)
+    """)
+    laws = []
+    for m in (await db.execute(sql, {"ids": bill_ids})).mappings().all():
+        r = dict(m)
+        r["jurisdiction"] = jurisdiction_code(r.pop("region"), r.pop("state"))
+        laws.append(r)
+    return laws

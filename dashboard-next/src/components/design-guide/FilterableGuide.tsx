@@ -10,6 +10,8 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PrincipleIcon } from './leverVisuals';
+import { CostPanel, costHeadline } from './CostPanel';
+import { lawName } from './lawName';
 import { track } from '@/lib/analytics';
 import {
   fetchGuide,
@@ -75,21 +77,6 @@ function writeUrl(f: GuideFilters) {
   q.delete('checkout');
   const s = q.toString();
   window.history.replaceState(null, '', `${window.location.pathname}${s ? `?${s}` : ''}`);
-}
-
-/** US bill numbers read well (SB-54); foreign corpus IDs (JORFTEXT000043458675, 31999D0652) don't,
- *  so those show a shortened title instead. */
-function lawName(s: GuideSignal): string {
-  const n = s.bill_number || '';
-  if (n && (s.jurisdiction.startsWith('US-') || n.length <= 12) && !/^\d{5}[A-Z]\d{4}$/.test(n)) return n;
-  let t = (s.bill_title || n || 'Source law').trim();
-  // EUR-Lex titles: "REGULATION (EU) 2025/40 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of …"
-  t = t.split(/ of the European Parliament| of the Council/i)[0];
-  const letters = t.replace(/[^A-Za-z]/g, '');
-  if (letters && letters === letters.toUpperCase()) {
-    t = t.toLowerCase().replace(/^\w/, c => c.toUpperCase()).replace(/\((eu|eec|ec)\)/g, m => m.toUpperCase());
-  }
-  return t.length > 70 ? `${t.slice(0, 68).trimEnd()}…` : t;
 }
 
 function formatThreshold(value: number, unit: string | null): string {
@@ -247,6 +234,14 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
           {loading && <span className="text-text-muted"> Updating…</span>}
         </p>
       )}
+      {data?.costs && data.costs.markets.length > 0 && (
+        <p className="text-text-secondary text-sm print:hidden">
+          {costHeadline(data.costs)}{' '}
+          <a href="#costs" className="text-green-accent hover:opacity-80">
+            See what it can cost ↓
+          </a>
+        </p>
+      )}
       {!data && loading && <p className="text-text-muted text-body">Loading the guide…</p>}
       {error && <p className="text-urgency-high text-body">{error}</p>}
       {data && levers.length === 0 && !loading && (
@@ -265,7 +260,39 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
           onOpenBill={onOpenBill}
         />
       ))}
+
+      {/* ── Cost exposure ── */}
+      {data?.costs && levers.length > 0 && (
+        <CostPanel costs={data.costs} marketsSelected={filters.markets.length > 0} expandAll={printing} onOpenBill={onOpenBill} />
+      )}
     </div>
+  );
+}
+
+/** Which markets' fees this principle moves: `penalized` obligations raise a producer's EPR fee
+ *  (malus), `rewarded` ones lower it (bonus). */
+function FeeEffect({ lever }: { lever: GuideLever }) {
+  const all = [...lever.general, ...lever.specific];
+  const where = (t: string) => [...new Set(all.filter(s => s.obligation_type === t).map(s => jurisdictionLabel(s.jurisdiction)))].sort();
+  const up = where('penalized');
+  const down = where('rewarded');
+  if (!up.length && !down.length) return null;
+  const list = (xs: string[]) => (xs.length > 5 ? `${xs.slice(0, 5).join(', ')} +${xs.length - 5}` : xs.join(', '));
+  return (
+    <p className="text-xs text-text-secondary mt-1">
+      <span className="text-meta uppercase tracking-wider text-text-muted mr-1">Fees</span>
+      {up.length > 0 && (
+        <>
+          <span className="text-urgency-medium">raised</span> for ignoring it in {list(up)}
+        </>
+      )}
+      {up.length > 0 && down.length > 0 && ' · '}
+      {down.length > 0 && (
+        <>
+          <span className="text-green-accent">lowered</span> for doing it in {list(down)}
+        </>
+      )}
+    </p>
   );
 }
 
@@ -331,6 +358,7 @@ function LeverSection({
             {lever.statement} · {lever.laws} {lever.laws === 1 ? 'law' : 'laws'}, {lever.jurisdictions.length}{' '}
             {lever.jurisdictions.length === 1 ? 'jurisdiction' : 'jurisdictions'}
           </p>
+          <FeeEffect lever={lever} />
         </div>
       </header>
       <div className="grid gap-px bg-border-default md:grid-cols-2">

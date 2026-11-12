@@ -278,6 +278,34 @@ FOREIGN_ENTITIES = [
          entity_type="agency", url="https://www.bmuv.de/themen/wasser-ressourcen-abfall",
          registration_url=None, jurisdiction_scope="single_state", home_state=None, materials=None,
          description="Federal ministry hub for German waste and circular-economy law; starting point where no dedicated register applies."),
+    # India — no PRO / éco-organisme model. Producers, importers and brand owners (PIBOs) register
+    # directly with the Central Pollution Control Board on its per-stream EPR portals (one Single
+    # Sign-On at epr.cpcb.gov.in). URLs are the ones CPCB itself lists at
+    # cpcb.gov.in/all-epr-portals-of-cpcb/. The portals refuse non-Indian traffic, so the link auditor
+    # will bucket them as "blocked", not dead.
+    dict(slug="in-cpcb-plastic-epr", region="IN", name="CPCB — EPR Portal for Plastic Packaging",
+         entity_type="agency", url="https://cpcb.gov.in/all-epr-portals-of-cpcb/",
+         registration_url="https://eprplastic.cpcb.gov.in/#/plastic/home",
+         jurisdiction_scope="single_state", home_state=None,
+         materials=["plastic_packaging", "packaging", "plastics"],
+         description="CPCB's centralized portal where plastic-packaging PIBOs register, report category-wise "
+                     "quantities, buy EPR certificates and file annual returns."),
+    dict(slug="in-cpcb-ewaste-epr", region="IN", name="CPCB — EPR Portal for E-Waste",
+         entity_type="agency", url="https://cpcb.gov.in/all-epr-portals-of-cpcb/",
+         registration_url="https://eprewaste.cpcb.gov.in", jurisdiction_scope="single_state",
+         home_state=None, materials=["electronics"],
+         description="CPCB portal for producer registration, EPR targets and returns under the E-Waste Rules."),
+    dict(slug="in-cpcb-battery-epr", region="IN", name="CPCB — EPR Portal for Battery Waste",
+         entity_type="agency", url="https://cpcb.gov.in/all-epr-portals-of-cpcb/",
+         registration_url="https://eprbattery.cpcb.gov.in/", jurisdiction_scope="single_state",
+         home_state=None, materials=["batteries"],
+         description="CPCB portal for producer registration, EPR targets and returns under the Battery Waste Rules."),
+    # Neutral IN hub for laws with no EPR portal (solid-waste rules are enforced by urban local bodies
+    # and the state pollution control boards), so they don't point at a stream portal by mistake.
+    dict(slug="in-cpcb", region="IN", name="Central Pollution Control Board (CPCB)", entity_type="agency",
+         url="https://cpcb.gov.in/", registration_url=None, jurisdiction_scope="single_state",
+         home_state=None, materials=None,
+         description="India's national pollution-control regulator; runs the EPR portals and issues waste-rule guidance."),
 ]
 ENTITIES += FOREIGN_ENTITIES
 
@@ -288,9 +316,10 @@ for _fe in FOREIGN_ENTITIES:
         FOREIGN_MATERIAL_TO_SLUG.setdefault((_fe["region"], _m), _fe["slug"])
 # The generic per-region hub entity used when no material-specific éco-organisme is known.
 FOREIGN_REGION_DEFAULT = {"FR": "fr-syderep", "JP": "jp-meti", "UK": "uk-producer-responsibility",
-                          "DE": "de-bmuv"}
+                          "DE": "de-bmuv", "IN": "in-cpcb"}
 # Human-readable jurisdiction names for the action_summary framing.
-FOREIGN_REGION_LABELS = {"FR": "France", "JP": "Japan", "UK": "the United Kingdom", "DE": "Germany"}
+FOREIGN_REGION_LABELS = {"FR": "France", "JP": "Japan", "UK": "the United Kingdom", "DE": "Germany",
+                         "IN": "India"}
 
 # source_url domain -> entity slug (highest-precision link signal)
 DOMAIN_TO_SLUG = {
@@ -743,6 +772,70 @@ FOREIGN_OVERRIDES = {
         entity_slug="fr-refashion", action_type="join_pro", has_fee=True,
         action_summary="Extends the French TLC filière to textile decoration items: join Refashion or "
                        "an approved individual system and pay the eco-modulated contribution."),
+
+    # India. Producers register directly with CPCB, so the generic "national register / éco-organisme"
+    # text was wrong for every IN law. Every IN row is pinned here: the solid-waste rules carry ten
+    # material tags with plastic first, so material routing alone would send them to the plastic portal.
+    ("IN", _norm_bn("183721")): dict(  # PWM Rules 2016 (parent)
+        entity_slug="in-cpcb-plastic-epr", action_type="register_with_state",
+        action_summary="Parent rules for India's plastic EPR. Producers, importers and brand owners "
+                       "(PIBOs) of plastic packaging register with CPCB on its EPR portal. The obligations "
+                       "themselves are set by the 2022 EPR Guidelines (Schedule II), as amended in 2024 "
+                       "and 2026."),
+    ("IN", _norm_bn("227249")): dict(  # PWM Amendment 2024
+        entity_slug="in-cpcb-plastic-epr", action_type="register_with_state",
+        action_summary="Amends India's plastic EPR framework. PIBOs keep registering and filing returns "
+                       "on CPCB's EPR portal; EPR certificate prices are bounded between 30% and 100% of "
+                       "the environmental-compensation rate."),
+    ("IN", _norm_bn("gsr-133e-2022")): dict(  # PWM Amendment 2022 — the EPR Guidelines
+        entity_slug="in-cpcb-plastic-epr", action_type="register_with_state",
+        action_summary="Register with CPCB on its EPR portal as a producer, importer or brand owner. "
+                       "Report plastic packaging placed on the market by category (I rigid, II flexible, "
+                       "III multilayer, IV compostable), meet the Schedule II recycling, recycled-content "
+                       "and rigid-reuse targets with EPR certificates from registered processors, and "
+                       "file annual returns by 30 June of the following financial year."),
+    ("IN", _norm_bn("gsr-571e-2021")): dict(  # PWM Amendment 2021 — single-use plastic ban
+        entity_slug="in-cpcb", action_type="monitor",
+        action_summary="A product ban, not a registration. Since 1 July 2022 India prohibits making, "
+                       "importing, stocking, selling or using single-use plastic plates, cups, glasses, "
+                       "cutlery, straws, stirrers, trays, sweet-box wrapping film and polystyrene "
+                       "decoration; compostable-plastic versions of the tableware items are exempt. "
+                       "Plastic carry bags must be at least 120 microns from 31 December 2022. Audit "
+                       "foodservice disposables against the list."),
+    ("IN", _norm_bn("gsr-237e-2026")): dict(  # PWM Amendment 2026
+        entity_slug="in-cpcb-plastic-epr", action_type="register_with_state",
+        action_summary="Keeps the Schedule II recycled-content targets but waives them where FSSAI, CDSCO, "
+                       "the Central Insecticide Board or a mandatory Indian standard bars recycled "
+                       "plastic. The unmet 2025-26 food-contact target can be carried forward for up to "
+                       "three years from 2026-27, multilayer recycled content counts only the plastic "
+                       "layers, and registered environment auditors may verify. File on CPCB's EPR portal."),
+    ("IN", _norm_bn("183711")): dict(  # E-Waste Rules 2016
+        entity_slug="in-cpcb-ewaste-epr", action_type="register_with_state",
+        action_summary="Replaced by the E-Waste (Management) Rules, 2022 from 1 April 2023. Producers of "
+                       "covered electrical and electronic equipment register and file under the 2022 "
+                       "Rules on CPCB's e-waste EPR portal."),
+    ("IN", _norm_bn("227250")): dict(  # E-Waste Rules 2022
+        entity_slug="in-cpcb-ewaste-epr", action_type="register_with_state",
+        action_summary="Producers, manufacturers, refurbishers and recyclers of covered electrical and "
+                       "electronic equipment register with CPCB on its e-waste EPR portal, meet "
+                       "collection targets through EPR certificates from registered recyclers, and file "
+                       "returns there."),
+    ("IN", _norm_bn("227293")): dict(  # Battery Waste Rules 2022
+        entity_slug="in-cpcb-battery-epr", action_type="register_with_state",
+        action_summary="Producers and importers of batteries (portable, automotive, industrial, EV) "
+                       "register with CPCB on its battery EPR portal, meet collection, recycling and "
+                       "recycled-content targets through EPR certificates, and file returns there."),
+    ("IN", _norm_bn("183723")): dict(  # SWM Rules 2016
+        entity_slug="in-cpcb", action_type="monitor",
+        action_summary="Replaced by the Solid Waste Management Rules, 2026 from 1 April 2026. No EPR "
+                       "registration: waste generators segregate at source, enforced by urban local "
+                       "bodies and the state pollution control boards."),
+    ("IN", _norm_bn("swm-2026")): dict(  # SWM Rules 2026
+        entity_slug="in-cpcb", action_type="monitor",
+        action_summary="No EPR registration. Bulk waste generators (20,000 m² floor area, 40,000 L of "
+                       "water or 100 kg of waste a day) must segregate waste into four streams at source "
+                       "and process wet waste on site or buy EBWGR certificates; in force 1 April 2026. "
+                       "Check each outlet against the thresholds with its urban local body."),
 }
 
 

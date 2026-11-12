@@ -27,6 +27,8 @@ import html
 import io
 import json
 import re
+import socket
+import ssl
 import zipfile
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -4522,6 +4524,27 @@ IN_SEED_LAWS: list[dict] = [
            "generators (20,000 m², 40,000 L water or 100 kg waste a day) process wet waste on site or "
            "buy EBWGR certificates",
      "material": "waste"},
+    # The three PWM amendments a packaging brand owner needs most. Not in FAOLEX, so each comes from the
+    # official gazette copy: eGazette (egazette.gov.in/WriteReadData/{year}/{gazette no}.pdf) or MoEFCC's
+    # PIB release. Identity checked against the notification's own G.S.R. number, date and short title.
+    {"id": "gsr-571e-2021", "date": "2021-08-12",
+     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/aug/doc202181311.pdf",
+     "en": "India Plastic Waste Management (Amendment) Rules, 2021 (G.S.R. 571(E)) — single-use plastic "
+           "ban list from 1 July 2022 (plates, cups, glasses, cutlery, straws, stirrers, trays, sweet-box "
+           "wrap, EPS decoration), carry bags 75 then 120 microns",
+     "material": "plastics"},
+    {"id": "gsr-133e-2022", "date": "2022-02-16",
+     "url": "https://egazette.gov.in/WriteReadData/2022/233568.pdf",
+     "en": "India Plastic Waste Management (Amendment) Rules, 2022 (G.S.R. 133(E)) — Guidelines on "
+           "Extended Producer Responsibility for plastic packaging (Schedule II): categories I-IV, "
+           "recycling and recycled-content targets, EPR certificates, CPCB centralized portal",
+     "material": "plastics"},
+    {"id": "gsr-237e-2026", "date": "2026-03-31",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271465.pdf",
+     "en": "India Plastic Waste Management (Amendment) Rules, 2026 (G.S.R. 237(E)) — recycled-content "
+           "waivers where FSSAI or other rules bar recycled plastic, carry-forward of the 2025-26 "
+           "food-contact shortfall, reuse provisions, registered environment auditor verification",
+     "material": "plastics"},
 ]
 # TODO(IN): the Environment (Protection) Act 1986 parent is still not seeded (ind227252/227253 are only
 # its 2023/24 notifications). Not EPR-specific so low priority; add via the seed `url` override or an
@@ -4548,6 +4571,76 @@ def _india_english(text: str) -> str:
     return _BLANKLINES_RE.sub("\n\n", "\n".join(keep)).strip()
 
 
+_AIA_CONTEXTS: dict[str, ssl.SSLContext] = {}
+
+
+def _peer_cert_der(host: str, port: int = 443) -> bytes:
+    """The server's leaf certificate, read without verifying it (only to learn its issuer URL)."""
+    probe = ssl.create_default_context()
+    probe.check_hostname = False
+    probe.verify_mode = ssl.CERT_NONE
+    with socket.create_connection((host, port), timeout=20) as sock:
+        with probe.wrap_socket(sock, server_hostname=host) as tls:
+            return tls.getpeercert(binary_form=True)
+
+
+async def _aia_ssl_context(http: httpx.AsyncClient, host: str) -> ssl.SSLContext | None:
+    """Repair a server that sends its leaf certificate without the intermediate (India's eGazette does).
+
+    Browsers fill the gap from the leaf's AIA "CA Issuers" URL; this does the same: download that issuer
+    and return a context trusting certifi's roots plus it. Verification and hostname checks stay on,
+    because the intermediate only lets OpenSSL build the chain up to a root certifi already trusts. Done
+    per fetch rather than shipping a pinned intermediate, which would break when the CA rotates
+    issuers on the next renewal. Returns None when the issuer can't be found.
+    """
+    if host in _AIA_CONTEXTS:
+        return _AIA_CONTEXTS[host]
+    try:
+        import certifi
+        from cryptography import x509
+        from cryptography.hazmat.primitives.serialization import Encoding
+        from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
+
+        def issuer_url(cert):
+            try:
+                aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+            except x509.ExtensionNotFound:
+                return None
+            return next((d.access_location.value for d in aia
+                         if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS), None)
+
+        # Follow the issuer links up to a few hops: a new intermediate can itself hang off a new root
+        # that is only cross-signed by one certifi trusts (Let's Encrypt YR1 -> Root YR -> ISRG Root X1).
+        cert = x509.load_der_x509_certificate(await asyncio.to_thread(_peer_cert_der, host))
+        chain = []
+        for _ in range(3):
+            url = issuer_url(cert)
+            if not url or cert.issuer == cert.subject:
+                break
+            resp = await http.get(url)
+            resp.raise_for_status()
+            body = resp.content
+            cert = (x509.load_pem_x509_certificate(body) if body.lstrip().startswith(b"-----BEGIN")
+                    else x509.load_der_x509_certificate(body))
+            if cert.issuer == cert.subject:
+                break  # a root: never trust one fetched over the network, only certifi's
+            chain.append(cert)
+        if not chain:
+            return None
+        ctx = ssl.create_default_context(cafile=certifi.where())
+        # The fetched intermediates are chain-building aids, not anchors: with partial-chain off (Python
+        # 3.13 turns it on by default) OpenSSL still has to reach a self-signed root from certifi, so a
+        # tampered AIA download can't make an untrusted chain verify.
+        ctx.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN
+        ctx.load_verify_locations(cadata="".join(c.public_bytes(Encoding.PEM).decode() for c in chain))
+    except Exception as e:  # noqa: BLE001 — any failure just means "no repair"; the caller re-raises
+        log.warning("aia_repair_failed", host=host, error=str(e))
+        return None
+    log.info("aia_repaired_chain", host=host, issuers=[c.subject.rfc4514_string() for c in chain])
+    _AIA_CONTEXTS[host] = ctx
+    return ctx
+
+
 class FaolexSeedClient(ForeignSourceClient):
     """Shared FAOLEX adapter: curated seeds pinned by verified LEX-FAOC id, full text from the
     deterministic PDF mirror faolex.fao.org/docs/pdf/{prefix}{ID}.pdf (reachable even where the national
@@ -4571,6 +4664,20 @@ class FaolexSeedClient(ForeignSourceClient):
     def text_filter(text: str) -> str:
         return text
 
+    async def _get_repairing_chain(self, url: str) -> httpx.Response:
+        """GET, retrying once with an AIA-completed chain if the server omits its intermediate."""
+        try:
+            return await self.http.get(url)
+        except httpx.ConnectError as e:
+            if "CERTIFICATE_VERIFY_FAILED" not in str(e):
+                raise
+            ctx = await _aia_ssl_context(self.http, httpx.URL(url).host)
+            if ctx is None:
+                raise
+            async with httpx.AsyncClient(verify=ctx, timeout=self._timeout, follow_redirects=True,
+                                         headers=_BROWSER_HEADERS) as client:
+                return await client.get(url)
+
     async def discover(self) -> list[tuple[str, str]]:
         out = [(s["id"], s["en"]) for s in self.seeds]
         log.info("faolex_discovered", region=self.region, total=len(out))
@@ -4580,7 +4687,7 @@ class FaolexSeedClient(ForeignSourceClient):
         seed = next((s for s in self.seeds if s["id"] == source_id), {})
         url = seed.get("url") or FAOLEX_DOC.format(prefix=self.prefix, id=source_id)
         try:
-            resp = await self.http.get(url)
+            resp = await self._get_repairing_chain(url)
             resp.raise_for_status()
         except httpx.HTTPError as e:
             log.warning("faolex_fetch_failed", region=self.region, id=source_id, url=url, error=str(e))

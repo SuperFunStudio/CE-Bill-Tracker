@@ -78,6 +78,7 @@ REGION_LABELS = {
     "RU": "Russia",
     "ZA": "South Africa",
     "KE": "Kenya",
+    "RW": "Rwanda",
     "DK": "Denmark",
     "FI": "Finland",
     "LU": "Luxembourg",

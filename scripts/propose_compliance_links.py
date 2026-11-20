@@ -36,7 +36,9 @@ from app.config import settings
 # existing links are audited (dead candidates are dropped; blocked = correct-but-WAF'd is kept).
 from app.links.health import classify
 
-MODEL = "claude-opus-4-8"  # default per house guidance; override with --model (e.g. claude-sonnet-4-6 for cost)
+MODEL = "claude-opus-5-5"  # default per house guidance; override with --model (e.g. claude-sonnet-5-5 for cost)
+# Approximate list prices for the run's cost report (USD): Opus 5.5 per 1M tokens, web search per call.
+PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, PRICE_SEARCH = 4.0, 20.0, 0.20, 0.01
 
 # Per-region framing for the finder. US keeps its own prompt; each foreign region tells Claude what an
 # authoritative "where to comply" page looks like there (the éco-organisme / national register), so it
@@ -75,6 +77,10 @@ FOREIGN_DOMAIN_TO_SLUG = {
     "syderep.ademe.fr": "fr-syderep", "ademe.fr": "fr-syderep",
     "jcpra.or.jp": "jp-jcpra", "meti.go.jp": "jp-meti",
     "verpackungsregister.org": "de-lucid", "stiftung-ear.de": "de-ear", "bmuv.de": "de-bmuv",
+    # Finder-found entities (created by _ensure_found_entity) that were merged after the 2026-11-12
+    # run: their sibling subdomains map here so a later run doesn't recreate the duplicates.
+    "bdo.mos.gov.pl": "pl-bdo.mos.gov.pl", "stichting-open.org": "nl-stichting-open.org",
+    "mma.gob.cl": "cl-portalvu.mma.gob.cl", "miteco.gob.es": "es-miteco.gob.es",
 }
 
 # JSON shape we ask Claude to return as its final message.
@@ -82,7 +88,7 @@ RESULT_SCHEMA_HINT = """Return ONLY a JSON object (no prose, no code fence) of e
 {
   "found": true | false,
   "url": "<the single most authoritative official page where a producer registers / reports / complies, or null>",
-  "entity_name": "<the PRO or agency that runs it, or null>",
+  "entity_name": "<the ORGANISATION (agency or PRO) that runs it, by its short name, max 60 characters; name the organisation, not this particular scheme or register, because every law whose page is on the same site shares this label>",
   "entity_type": "pro" | "agency" | null,
   "action_type": "join_pro" | "register_with_state" | "file_individual_plan" | "report_to_program" | "monitor" | "none",
   "action_summary": "<one sentence telling a producer what to do, naming the entity>",
@@ -159,6 +165,9 @@ def build_prompt(t):
     # two failure modes we see — returning the statute text or a bare ministry homepage.
     prof = REGION_PROFILE.get(t.region, GENERIC_PROFILE)
     juris = prof["name"] or t.region
+    # "Éco-organisme" is France's term; elsewhere it read as an error on the site, and the model's
+    # action_summary is written straight to the pathway, so the prompt must not seed it.
+    body = "éco-organisme" if t.region == "FR" else "producer responsibility organisation (PRO) or register"
     return (
         f"You are auditing producer-compliance links for extended-producer-responsibility (EPR) laws "
         f"OUTSIDE the United States. Find the single page where a producer REGISTERS or REPORTS to "
@@ -175,31 +184,56 @@ def build_prompt(t):
         f"gesetze-im-internet.de, e-gov.go.jp, EUR-Lex) — that is the law itself, not where a producer "
         f"complies.\n"
         f"- Do NOT return a generic ministry/government homepage — return the SPECIFIC "
-        f"producer-registration or éco-organisme membership/reporting page.\n"
+        f"producer-registration or {body} membership/reporting page.\n"
         f"- The law's text may be in {prof['lang']}; the compliance page may be in {prof['lang']} or "
-        f"English. Prefer the official éco-organisme/register domain.\n"
-        f"- Set found=false if this act genuinely creates no producer registration/reporting duty "
-        f"(e.g. a framework or enabling law with obligations only in later decrees).\n\n"
+        f"English. Prefer the official {body} domain.\n"
+        f"- Write action_summary in English and name the body the way {juris} does. "
+        + ("" if t.region == "FR" else
+           "Do not call it an \"éco-organisme\": that is the French term, used only for France.\n")
+        + f"- Set found=false if this act genuinely creates no producer registration/reporting duty "
+        f"(e.g. a framework or enabling law with obligations only in later decrees, a ban, or a "
+        f"landfill or waste-treatment rule).\n\n"
         + RESULT_SCHEMA_HINT
     )
 
 
-def research_one(client, t, model, web_tools):
+def _add_usage(totals, usage):
+    """Accumulate one response's token and web-search usage into the run totals."""
+    totals["in"] += usage.input_tokens or 0
+    totals["out"] += usage.output_tokens or 0
+    totals["cache_read"] += getattr(usage, "cache_read_input_tokens", 0) or 0
+    stu = getattr(usage, "server_tool_use", None)
+    totals["searches"] += (getattr(stu, "web_search_requests", 0) or 0) if stu else 0
+
+
+def _cost(totals):
+    return (totals["in"] * PRICE_IN + totals["out"] * PRICE_OUT
+            + totals["cache_read"] * PRICE_CACHE_READ) / 1e6 + totals["searches"] * PRICE_SEARCH
+
+
+def research_one(client, t, model, web_tools, totals):
     """Run Claude + web tools; return the parsed JSON candidate (or {'found': False, ...})."""
     messages = [{"role": "user", "content": build_prompt(t)}]
     for _ in range(6):  # bound the server-tool resume loop
-        resp = client.messages.create(
-            model=model, max_tokens=3000,
+        resp = client.beta.messages.create(
+            model=model, max_tokens=16000,
             thinking={"type": "adaptive"},
+            output_config={"effort": "high"},  # finding the right official page is judgement-heavy
             tools=web_tools,
             messages=messages,
+            # Server-side refusal fallback; SDK 0.88 has no `fallbacks` kwarg yet, so it rides in the body.
+            betas=["server-side-fallback-2026-07-01"],
+            extra_body={"fallbacks": "default"},
         )
+        _add_usage(totals, resp.usage)
         if resp.stop_reason == "pause_turn":
             # Server tool hit its internal iteration cap — resend to continue.
             messages = [messages[0], {"role": "assistant", "content": resp.content}]
             continue
         break
 
+    if resp.stop_reason == "refusal":
+        return {"found": False, "url": None, "_parse_error": "model declined (refusal)"}
     text_out = "".join(b.text for b in resp.content if b.type == "text").strip()
     # The final text block should be pure JSON; be tolerant of a stray fence or preamble.
     if "```" in text_out:
@@ -245,6 +279,32 @@ def _domain(url):
     return host[4:] if host.startswith("www.") else host
 
 
+def _ensure_found_entity(engine, entity_id_by_slug, region, dom, cand):
+    """Get or create the compliance_entity for a finder-found body: slug '<region>-<domain>', e.g.
+    'pl-bdo.mos.gov.pl'. Existing rows are never overwritten (on conflict do nothing), so a curated
+    edit to a found entity survives later runs. Returns (slug, id)."""
+    slug = f"{region.lower()}-{dom}"[:80]  # compliance_entity.slug is String(80)
+    if slug in entity_id_by_slug:
+        return slug, entity_id_by_slug[slug]
+    etype = cand.get("entity_type") if cand.get("entity_type") in ("pro", "agency") else "agency"
+    name = (cand.get("entity_name") or dom).strip()
+    if len(name) > 80:  # it is the link label; cut at a word so a long official title still reads
+        name = name[:80].rsplit(" ", 1)[0].rstrip(" –-,(")
+    root = cand["url"].split("//", 1)[0] + "//" + cand["url"].split("//", 1)[-1].split("/", 1)[0] + "/"
+    with engine.begin() as c:
+        c.execute(text("""
+            insert into compliance_entity
+              (slug, name, entity_type, region, url, registration_url, jurisdiction_scope, description)
+            values (:slug, :name, :etype, :region, :url, :reg, 'single_state', :desc)
+            on conflict (slug) do nothing
+        """), {"slug": slug, "name": name, "etype": etype,
+               "region": region[:2], "url": root, "reg": cand["url"],
+               "desc": "Found by scripts/propose_compliance_links.py (ai_verified); review before relying on it."})
+        eid = c.execute(text("select id from compliance_entity where slug = :s"), {"s": slug}).scalar()
+    entity_id_by_slug[slug] = eid
+    return slug, eid
+
+
 def write_pathway(engine, entity_id_by_slug, t, cand, bucket, note):
     """Auto-write a verified foreign link to compliance_pathway (basis='ai_verified'). Upgrades the
     entity to a specific known éco-organisme when the found domain maps to one; otherwise keeps the
@@ -252,6 +312,11 @@ def write_pathway(engine, entity_id_by_slug, t, cand, bucket, note):
     dom = _domain(cand["url"])
     slug = next((s for d, s in FOREIGN_DOMAIN_TO_SLUG.items() if d in dom), None)
     eid = entity_id_by_slug.get(slug) if slug else None
+    if eid is None and t.entity_name is None:
+        # No curated hub for this region, so the row has no entity and the frontend would hide the
+        # link (PathwayCard renders it only under an entity). Register the body the finder found,
+        # one entity per (region, domain), shared by every law that lands on that domain.
+        slug, eid = _ensure_found_entity(engine, entity_id_by_slug, t.region, dom, cand)
     set_entity = ", entity_id = :eid" if eid else ""  # only override when we matched a known éco-organisme
     with engine.begin() as c:
         c.execute(text(f"""
@@ -336,11 +401,13 @@ def main():
     ]
 
     accepted, rejected, snippets = [], [], []
+    totals = {"in": 0, "out": 0, "cache_read": 0, "searches": 0}
     with httpx.Client() as http:
         for i, t in enumerate(targets, 1):
-            print(f"\n[{i}/{len(targets)}] researching {t.state} {t.bill_number} ...")
+            print(f"\n[{i}/{len(targets)}] researching {t.region} {t.state or ''} {t.bill_number} "
+                  f"(spent so far ~${_cost(totals):.2f}) ...")
             try:
-                cand = research_one(client, t, args.model, web_tools)
+                cand = research_one(client, t, args.model, web_tools, totals)
             except anthropic.BadRequestError as e:
                 # A 400 is structural (e.g. web tools not enabled on the key) — fail fast, it'll
                 # hit every target. Anything transient is caught below and skipped.
@@ -386,6 +453,9 @@ def main():
     verb = "written to compliance_pathway (basis='ai_verified')" if args.apply else "accepted"
     report.append(f"PROPOSALS — {len(accepted)} {verb}, {len(rejected)} rejected "
                   f"(of {len(targets)} researched)")
+    report.append(f"Spend ~${_cost(totals):.2f}: {totals['in']:,} input + {totals['out']:,} output tokens, "
+                  f"{totals['cache_read']:,} cache-read, {totals['searches']} web searches "
+                  f"(list prices; web fetch is billed as tokens)")
     if args.apply:
         report.append("Foreign links were auto-written. Rebuilds won't clobber them (basis guard).")
     else:

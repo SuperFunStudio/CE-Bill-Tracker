@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from sqlalchemy import create_engine, text
 
+from app.classification.haiku_classifier import REGION_LABELS  # noqa: E402
 from app.config import settings
 
 # --- Curated directory. These are stable real-world bodies; hand-curated for accuracy. ---
@@ -317,9 +318,9 @@ for _fe in FOREIGN_ENTITIES:
 # The generic per-region hub entity used when no material-specific éco-organisme is known.
 FOREIGN_REGION_DEFAULT = {"FR": "fr-syderep", "JP": "jp-meti", "UK": "uk-producer-responsibility",
                           "DE": "de-bmuv", "IN": "in-cpcb"}
-# Human-readable jurisdiction names for the action_summary framing.
-FOREIGN_REGION_LABELS = {"FR": "France", "JP": "Japan", "UK": "the United Kingdom", "DE": "Germany",
-                         "IN": "India"}
+# Human-readable jurisdiction names for the action_summary framing: the classifier's region names, so
+# a newly added region is named here too instead of showing its bare code ("of PL").
+FOREIGN_REGION_LABELS = {**REGION_LABELS, "UK": "the United Kingdom", "NL": "the Netherlands"}
 
 # source_url domain -> entity slug (highest-precision link signal)
 DOMAIN_TO_SLUG = {
@@ -875,10 +876,20 @@ def build_pathway_foreign(law, entities_by_slug, region):
     entity = entities_by_slug.get(slug) if slug else None
     reg = (entity.get("registration_url") or entity.get("url")) if entity else surl
     country = FOREIGN_REGION_LABELS.get(region, region)
+    if region == "FR":
+        # "Éco-organisme" is France's own term for its approved producer organisations (Citeo, Ecologic…).
+        summary = (f"National EPR law of {country} affecting {mat}. Register with the designated "
+                   f"national producer register / éco-organisme and monitor implementing decrees for "
+                   f"your obligations.")
+    else:
+        # Elsewhere the route differs by country and the law may not be EPR at all (a ban, a landfill
+        # rule), so this baseline neither names a French body nor tells the reader to register; a
+        # curated FOREIGN_OVERRIDES entry or the link finder supplies the specific route.
+        summary = (f"National law of {country} affecting {mat}. Check whether it requires you to "
+                   f"register with a national producer register or join a producer responsibility "
+                   f"organisation (PRO), and monitor implementing rules for your obligations.")
     p = dict(entity_slug=(entity["slug"] if entity else None), action_type="monitor",
-             action_summary=(f"National EPR law of {country} affecting {mat}. Register with the "
-                             f"designated national producer register / éco-organisme and monitor "
-                             f"implementing decrees for your obligations."),
+             action_summary=summary,
              registration_url=reg, management_model=None, next_deadline_date=next_dl,
              has_fee=has_fee, confidence=conf, basis="region_default")
     return apply_foreign_override(region, bn, p, entities_by_slug)

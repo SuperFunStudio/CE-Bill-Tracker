@@ -114,6 +114,10 @@ async def main() -> None:
                     "is uncertain). Records compliance_details.extraction_triage so a later Sonnet "
                     "audit can revisit the Haiku-only bills. See DIMENSION_EXPANSION_PLAN.md 2a.")
     ap.add_argument("--dry-run", action="store_true", help="Extract + report; no writes.")
+    ap.add_argument("--max-chars", type=int, default=40000,
+                    help="Bill-text budget per call (see select_text_window). Default 40000 is the live "
+                    "pipeline's. Raise it for a targeted --ids re-run of long EPR laws whose fee and "
+                    "eco-modulation sections sit past the window (WA 5284's fee section is at ~108K).")
     args = ap.parse_args()
     regions = [r.strip().upper() for r in (args.region or "").split(",") if r.strip()] or None
 
@@ -136,7 +140,7 @@ async def main() -> None:
         async def _do_extract(b):
             # Extract only (no DB) so a whole chunk's slow LLM calls overlap; caller writes serially.
             kw = dict(state=b.state, bill_number=b.bill_number or "", title=b.title or "",
-                      full_text=b.full_text, region=b.region)
+                      full_text=b.full_text, region=b.region, max_chars=args.max_chars)
             try:
                 if haiku is not None:
                     hr = await haiku.extract(**kw)

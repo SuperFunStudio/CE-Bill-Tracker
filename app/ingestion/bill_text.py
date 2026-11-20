@@ -71,6 +71,20 @@ _PAGE_FOOTER_MARKERS = (
 )
 # How much of the tail counts as "the footer".
 _FOOTER_WINDOW = 400
+# Site HEADER furniture: the opening of a legislature's bill-STATUS page, not its document. The
+# source_url rung landed on these for MD ("…Forgot Password…"), ME LawMakerWeb ("New Search Summary
+# Actions…"), MN/CO/TX/FL ("Skip to main content…"), and stored the menu as the law: on prod 2026-11-16,
+# 234 ce_relevant US bills, 55 of them enacted, including the CO/MN/MD/ME packaging EPR statutes.
+# Some pages DO carry the real text under a header (CA leginfo, NY, DC law library), so a header alone
+# is not enough — reject only when the page also lacks operative language. Measured on those 249 rows:
+# junk shells had 0–2 "shall", real pages 8–182; the threshold sits in that gap.
+_PAGE_HEADER_MARKERS = (
+    "skip to main content", "skip to content", "skip to navigation",
+    "forgot password", "new search summary actions", "lis home",
+)
+_HEADER_WINDOW = 300
+_MIN_SHALL_UNDER_HEADER = 3
+_SHALL_RE = re.compile(r"\bshall\b")
 
 # LegiScan document `type`, ranked by how close it is to being the operative law. Compliance
 # obligations are what we extract, and those are what the FINAL text says — an amended or chaptered
@@ -118,6 +132,9 @@ def clean_text(raw: str) -> str:
     if any(m in low for m in _WEB_CHROME_MARKERS):
         return ""
     if any(m in low[-_FOOTER_WINDOW:] for m in _PAGE_FOOTER_MARKERS):
+        return ""
+    if (any(m in low[:_HEADER_WINDOW] for m in _PAGE_HEADER_MARKERS)
+            and len(_SHALL_RE.findall(low)) < _MIN_SHALL_UNDER_HEADER):
         return ""
     return cleaned
 

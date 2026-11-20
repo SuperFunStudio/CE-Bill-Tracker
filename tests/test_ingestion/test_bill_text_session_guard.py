@@ -139,6 +139,27 @@ def test_the_same_words_mid_document_are_kept():
     assert clean_text(body) != ""
 
 
+def test_status_page_header_without_operative_text_is_rejected():
+    from app.ingestion.bill_text import clean_text
+    # The shapes that were stored as statute on prod: MN revisor, MD MGA, ME LawMakerWeb status pages.
+    mn = ("Skip to main content Skip to footer Minnesota Legislature Advanced Search Search Legislature "
+          + "House Senate Joint Departments Bills Laws Statutes Rules " * 40)
+    md = ("Legislative Services | Legislative Audits Search Bill number does not exist. MyMGA Sign In "
+          "Register Forgot Password Accessibility Tools " + "Members Committees Legislation " * 40)
+    me = ("New Search Summary Actions Bill Text and Other Docs Committee Info Title & Section "
+          + "Sponsored by Representative Senator " * 40)
+    for page in (mn, md, me):
+        assert clean_text(page) == ""
+
+
+def test_header_over_real_statute_text_is_kept():
+    from app.ingestion.bill_text import clean_text
+    # CA leginfo / NY / DC law-library pages open with a header but carry the enacted text beneath it.
+    page = ("Skip to main content California Legislative Information Bill Text SB-54 Solid waste. "
+            + "The producer shall register with the PRO and shall pay the fee. " * 5)
+    assert clean_text(page) != ""
+
+
 def test_javascript_shell_is_not_bill_text():
     from app.ingestion.bill_text import clean_text
     assert clean_text("<div>You need to enable JavaScript to run this app.</div>") == ""

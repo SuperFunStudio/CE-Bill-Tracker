@@ -181,53 +181,43 @@ export default function FederalPage() {
   const [materialFilter, setMaterialFilter] = useState('');
   const [riskFilter, setRiskFilter] = useState('');
   const [expandedCaseId, setExpandedCaseId] = useState<number | null>(null);
-  const [pendingCaseScroll, setPendingCaseScroll] = useState<number | null>(null);
-  // Kept separately from `expandedCaseId`, which the reader can collapse: this records that they
-  // ARRIVED for a specific case (from a litigation alert email), which the lock card below and the
-  // not-in-list notice both need to know after the scroll has been consumed.
+  // The case a reader ARRIVED for (?case=<id>, from a litigation alert email). Shown as a spotlight
+  // at the top of the page for everyone — see the deep-link note below.
   const [deepLinkedCaseId, setDeepLinkedCaseId] = useState<number | null>(null);
-  const [deepLinkMissing, setDeepLinkMissing] = useState(false);
 
   // ce_relevant defaults true server-side; pass it explicitly so the page only ever shows
   // classified-relevant federal actions (the API still supports ce_relevant=false to inspect noise).
   const { data: actions = [], isLoading: actionsLoading } = useFederalActions({ limit: 100, ce_relevant: true, days_back: 3650 });
-  // `casesSettled`, not `!casesLoading`: while the reader is unentitled this query is disabled, and
-  // a disabled react-query reports isLoading false with an empty array — indistinguishable from
-  // "loaded, and the case isn't there". The deep-link effect below believed that and burned the
-  // pending scroll before the real list ever arrived.
-  const { data: cases = [], isLoading: casesLoading, isSuccess: casesSettled } = useLitigationCases();
+  const { data: cases = [], isLoading: casesLoading } = useLitigationCases();
 
   // ?case=<id> deep link — litigation alert emails land here rather than sending the reader straight
-  // to CourtListener, so the linked case has to open by itself and scroll into view (it sits below
-  // the federal-actions list, well off the first screen). Read once on mount from location.search
-  // rather than useSearchParams: this page is statically exported, and the hook would force a
-  // Suspense boundary.
+  // to CourtListener. Read once on mount from location.search rather than useSearchParams: this page
+  // is statically exported, and the hook would force a Suspense boundary.
+  //
+  // The case is rendered as a spotlight at the TOP of the page, for members too. It used to be
+  // found by scrolling to its row in the tracker at the bottom, which never worked reliably: the
+  // scroll fired when the (small) case list arrived, then the 100-row federal-actions list above it
+  // rendered and shoved the case thousands of pixels down — the reader landed mid-way through the
+  // Federal Register list with no case in sight. And the tracker is capped at the 50 highest-risk
+  // cases, so a fresh low-risk filing (exactly what an alert is about) might not be in it at all.
+  // The spotlight fetches the one case directly, so neither failure is possible.
   useEffect(() => {
     const raw = new URLSearchParams(window.location.search).get('case');
     const id = raw ? Number(raw) : NaN;
-    if (Number.isFinite(id)) {
+    if (Number.isInteger(id) && id > 0) {
       setDeepLinkedCaseId(id);
       setExpandedCaseId(id);
-      setPendingCaseScroll(id);
+      window.scrollTo({ top: 0 });
     }
   }, []);
-  useEffect(() => {
-    if (pendingCaseScroll == null || !casesSettled) return;
-    // Only scroll once the case is actually in the loaded list — a stale or unknown id in an old
-    // email should leave the reader at the top of a working page, not scrolled at nothing.
-    if (!cases.some(c => c.id === pendingCaseScroll)) {
-      // Say so rather than failing silently — an email CTA that lands on an ordinary-looking page
-      // reads as a broken link, which is precisely how this surfaced.
-      setDeepLinkMissing(true);
-      setPendingCaseScroll(null);
-      return;
-    }
-    setDeepLinkMissing(false);
-    document
-      .getElementById(`case-${pendingCaseScroll}`)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setPendingCaseScroll(null);
-  }, [pendingCaseScroll, casesSettled, cases]);
+
+  const dismissDeepLink = () => {
+    setDeepLinkedCaseId(null);
+    // Drop ?case so a reload or a copied URL is the plain tracker the reader chose to return to.
+    const url = new URL(window.location.href);
+    url.searchParams.delete('case');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  };
 
   const filteredActions = useMemo(() => {
     let filtered = actions;
@@ -311,6 +301,22 @@ export default function FederalPage() {
     <div className="p-6 space-y-6 max-w-5xl mx-auto">
       <DeadlinesTabs />
       <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption risk, and EPR litigation" />
+
+      {deepLinkedCaseId !== null && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <div className="text-text-muted text-xs uppercase tracking-wider">From your litigation alert</div>
+            <button
+              type="button"
+              onClick={dismissDeepLink}
+              className="text-sm text-text-muted hover:text-text-primary"
+            >
+              Close ✕
+            </button>
+          </div>
+          <LitigationCaseSpotlight caseId={deepLinkedCaseId} entitled />
+        </div>
+      )}
 
       {/* Preemption context — a standing editorial brief, not a live alert. Kept neutral so alarm-red
           stays reserved for the data-driven "High Preemption Risk" metric below. */}
@@ -396,12 +402,6 @@ export default function FederalPage() {
           title={`EPR Litigation Cases (${cases.length})`}
           subtitle="Judicial challenges to state EPR laws, tracked via CourtListener"
         />
-        {deepLinkMissing && (
-          <div className="surface-card p-3 mb-2 text-sm text-text-secondary">
-            The case linked from your alert is no longer listed here — it may have been removed from
-            the tracker. Every case we currently track is below.
-          </div>
-        )}
         {casesLoading ? (
           <SkeletonList rows={3} height="h-20" />
         ) : cases.length === 0 ? (

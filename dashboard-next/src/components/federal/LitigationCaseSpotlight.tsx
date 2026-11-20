@@ -66,16 +66,17 @@ function ShareCaseButton({ caseId, caseName }: { caseId: number; caseName: strin
  * corpus-wide tracker above it is what Pro buys. The page therefore ends where the email wants it
  * to: the docket the reader came for, then a way to keep it (share for a month, or sign in).
  */
-export function LitigationCaseSpotlight({ caseId }: { caseId: number }) {
+export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: number; entitled?: boolean }) {
   const { user, openAuth } = useAuth();
   const { data: c, isLoading, isError } = useLitigationCase(caseId);
 
   useEffect(() => {
-    // The spotlight IS the wall for this reader — record it like one so the litigation alert's
-    // downstream conversion is comparable to every other gate.
-    trackGateShown('pro', 'litigation_case');
-    track('litigation_case_view', { case_id: caseId, entitled: false });
-  }, [caseId]);
+    // For an unentitled reader the spotlight IS the wall — record it like one so the litigation
+    // alert's downstream conversion is comparable to every other gate. A Pro reader gets the same
+    // card pinned above the full tracker (see FederalPage), so it's just a view.
+    if (!entitled) trackGateShown('pro', 'litigation_case');
+    track('litigation_case_view', { case_id: caseId, entitled });
+  }, [caseId, entitled]);
 
   if (isLoading) return <SkeletonList rows={3} height="h-20" />;
   if (isError || !c) {
@@ -84,10 +85,13 @@ export function LitigationCaseSpotlight({ caseId }: { caseId: number }) {
         <h2 className="font-serif text-xl text-text-primary">This case isn&rsquo;t available</h2>
         <p className="text-text-secondary text-sm">
           It may have been removed from the tracker since your alert was sent.
+          {entitled && ' Every case we currently track is listed below.'}
         </p>
-        <Link href="/" className="text-green-accent text-sm hover:underline">
-          ← Back to the Bill Explorer
-        </Link>
+        {!entitled && (
+          <Link href="/" className="text-green-accent text-sm hover:underline">
+            ← Back to the Bill Explorer
+          </Link>
+        )}
       </div>
     );
   }
@@ -178,8 +182,9 @@ export function LitigationCaseSpotlight({ caseId }: { caseId: number }) {
         )}
       </div>
 
-      {/* Where the flow ends: keep the rest of the tracker, by sharing or by joining. */}
-      <div className="mx-auto w-full max-w-md rounded-panel border border-green-accent bg-bg-secondary p-6 text-center space-y-5">
+      {/* Where the flow ends: keep the rest of the tracker, by sharing or by joining. A member
+          already has it — the full tracker renders right below their spotlight. */}
+      {!entitled && <div className="mx-auto w-full max-w-md rounded-panel border border-green-accent bg-bg-secondary p-6 text-center space-y-5">
         <div>
           <h3 className="font-serif text-lg text-text-primary mb-1">Every EPR case, not just this one</h3>
           <p className="text-text-secondary text-sm leading-relaxed">
@@ -213,7 +218,7 @@ export function LitigationCaseSpotlight({ caseId }: { caseId: number }) {
             See memberships
           </Link>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

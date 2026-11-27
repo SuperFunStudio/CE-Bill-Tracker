@@ -32,6 +32,10 @@ declare global {
  */
 export function track(event: string, params: Record<string, unknown> = {}): void {
   if (typeof window === 'undefined') return;
+  ensureGtag()('event', event, params);
+}
+
+function ensureGtag(): NonNullable<Window['gtag']> {
   if (typeof window.gtag !== 'function') {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() {
@@ -39,7 +43,7 @@ export function track(event: string, params: Record<string, unknown> = {}): void
       window.dataLayer!.push(arguments);
     };
   }
-  window.gtag('event', event, params);
+  return window.gtag;
 }
 
 /** What a gate decided to do with the visitor. Keep in sync with the `outcome` custom dimension in GA. */
@@ -91,6 +95,68 @@ export function setUserProperties(props: Record<string, string | undefined | nul
 export function setUserId(uid: string | null): void {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   window.gtag('set', { user_id: uid ?? null });
+}
+
+// --- Traffic classification -----------------------------------------------------------------------
+//
+// A Nov 2026 review of 90 days of GA found only ~29% of sessions were real outside visitors: 59% were
+// headless crawlers, 6% the founder's own devices, 7% corporate email link scanners (Safe Links etc.)
+// opening every link in an alert email. GA's UI can't segment on the read-time fingerprints we use in
+// scripts/ga4_report.py, so these two signals classify traffic at the source instead.
+
+/** localStorage key marking this device as ours. Read by the gtag shim in app/layout.tsx — keep in sync. */
+export const INTERNAL_TRAFFIC_KEY = 'ac_internal_traffic';
+
+/**
+ * Tag every GA event from this device with traffic_type='internal', which GA4's built-in "Internal
+ * traffic" data filter matches. Persisted so the NEXT page load is tagged from its very first event:
+ * the shim in layout.tsx reads the flag synchronously, before session_start/first_visit fire — auth
+ * resolves asynchronously and would otherwise miss them.
+ *
+ * Sticky by design: an admin who signs out on their own laptop is still us. Only `?internal=0` clears it.
+ */
+export function markInternalTraffic(): void {
+  if (typeof window === 'undefined') return;
+  try { window.localStorage.setItem(INTERNAL_TRAFFIC_KEY, '1'); } catch { /* storage blocked */ }
+  ensureGtag()('set', { traffic_type: 'internal' });
+}
+
+export function clearInternalTraffic(): void {
+  if (typeof window === 'undefined') return;
+  try { window.localStorage.removeItem(INTERNAL_TRAFFIC_KEY); } catch { /* storage blocked */ }
+  window.gtag?.('set', { traffic_type: undefined });
+}
+
+const HUMAN_SESSION_KEY = 'ac_human_interaction_sent';
+
+/**
+ * Fire `human_interaction` once per browser session, on the first real pointer, touch or key input.
+ *
+ * Crawlers and email link scanners render pages (so they emit page_view, scroll, even "engaged"
+ * sessions — scanners dwell long enough to pass GA's 10s test) but never move a pointer or press a key.
+ * An audience/segment of "sessions with human_interaction" is therefore the bot-free view GA's own
+ * reports can't give us. Scroll is deliberately NOT a trigger: headless crawlers scroll programmatically.
+ * `isTrusted` drops script-dispatched synthetic events. Returns a cleanup for the listeners.
+ */
+export function watchForHumanInteraction(): () => void {
+  if (typeof window === 'undefined') return () => {};
+  try {
+    if (window.sessionStorage.getItem(HUMAN_SESSION_KEY)) return () => {};
+  } catch { /* storage blocked — fall through, worst case one event per page load */ }
+  if (navigator.webdriver) return () => {}; // self-declared automation never counts as human
+
+  const types = ['pointermove', 'pointerdown', 'touchstart', 'keydown'] as const;
+  const onInput = (e: Event) => {
+    if (!e.isTrusted) return;
+    cleanup();
+    try { window.sessionStorage.setItem(HUMAN_SESSION_KEY, '1'); } catch { /* ignore */ }
+    const input = e.type === 'keydown' ? 'key' : e.type === 'touchstart' ? 'touch'
+      : (e as PointerEvent).pointerType || 'pointer';
+    track('human_interaction', { input, seconds_to_input: Math.round(performance.now() / 1000) });
+  };
+  const cleanup = () => types.forEach((t) => window.removeEventListener(t, onInput, true));
+  types.forEach((t) => window.addEventListener(t, onInput, { capture: true, passive: true }));
+  return cleanup;
 }
 
 /**

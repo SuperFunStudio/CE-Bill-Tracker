@@ -31,6 +31,8 @@ Usage:
   venv/Scripts/python scripts/ga4_report.py --json                     # machine-readable
   venv/Scripts/python scripts/ga4_report.py --exclude-bots --days 7    # drop datacenter traffic
   venv/Scripts/python scripts/ga4_report.py --bots-only --days 7       # audit what that drops
+  venv/Scripts/python scripts/ga4_report.py --real --report pages      # real visitors only (no bots/founder/scanners)
+  venv/Scripts/python scripts/ga4_report.py --segment scanners --days 90   # audit one noise segment
 
 Bot traffic: GA4's built-in known-bot list is UA-based and misses headless Chrome, which shows up here
 as real sessions with ~0 engagement. --exclude-bots applies a read-time segment (see BOT_FILTER) rather
@@ -125,9 +127,57 @@ GATE_HIT_WALLED_FILTER = and_(eq("eventName", GATE_HIT_STEP),
 # can't be derived from our own data. A read-time segment is also strictly better here: an Active data
 # filter is forward-only and permanently drops the rows, whereas this applies retroactively to the whole
 # corpus and can be turned off.
-BOT_SCREEN_RESOLUTION = "800x600"
-BOT_FILTER = eq("screenResolution", BOT_SCREEN_RESOLUTION)
+# 2026-11-26 review: 800x600 alone had stopped being enough. Two more crawlers appeared, both 0% engaged:
+# 906 sessions on 2026-10-02 at 1280x720 Linux, and a daily Singapore crawler at 1280x1200 Windows Chrome
+# (20-70 sessions/day since ~2026-10-29 -- it WAS the apparent November growth). Every Singapore
+# fingerprint over 90 days engaged 4 of 1,408 sessions, so the country goes in whole. The resolutions are
+# the ones at >=5 sessions with ~0% engagement across ALL countries; 1024x1024 was left out (29% engaged).
+BOT_SCREEN_RESOLUTIONS = ["800x600", "1280x720", "1280x1200", "1280x1280", "1280x1600",
+                          "412x732", "1366x1366", "1600x1200"]
+BOT_COUNTRIES = ["Singapore"]
+
+
+def in_list(field, values):
+    return {"filter": {"fieldName": field, "inListFilter": {"values": list(values)}}}
+
+
+def or_(*exprs):
+    return {"orGroup": {"expressions": list(exprs)}}
+
+
+BOT_FILTER = or_(in_list("screenResolution", BOT_SCREEN_RESOLUTIONS), in_list("country", BOT_COUNTRIES))
 NOT_BOT_FILTER = not_(BOT_FILTER)
+
+# The founder's own devices, identified from who viewed /admin: an iPhone (402x874; on cellular, so its
+# city wanders all over the US -- don't filter on city) and a San Diego Windows laptop (1536x864). Coarse:
+# real US visitors on those two screens are dropped too. Superseded once the traffic_type='internal' tag
+# (components/layout/AnalyticsSignals.tsx) has history -- after that, GA's Internal-traffic filter does it.
+FOUNDER_FILTER = and_(eq("country", "United States"),
+                      in_list("screenResolution", ["402x874", "1536x864"]))
+
+# Corporate email link scanners (Microsoft Safe Links, Proofpoint, ...): they open every link in an alert
+# email -- /, /terms and /privacy together -- in bursts at 03-04h right after a send, from datacenter
+# cities at 1920x1080. They dwell long enough to count as "engaged", so engagement can't screen them.
+# Nobody lands on /terms or /privacy on purpose often enough to matter, so those landings go in whole.
+SCANNER_FILTER = or_(
+    in_list("landingPage", ["/terms", "/privacy"]),
+    and_(in_list("city", ["Toronto", "Amsterdam", "Dublin", "Des Moines", "Phoenix"]),
+         eq("screenResolution", "1920x1080")),
+)
+
+# Read-time segments. `real` = what's left after every known noise source; quote it for audience size.
+SEGMENTS = {
+    "all": None,
+    "human": NOT_BOT_FILTER,  # == --exclude-bots
+    "real": and_(NOT_BOT_FILTER, not_(FOUNDER_FILTER), not_(SCANNER_FILTER)),
+    "bots": BOT_FILTER,       # == --bots-only
+    "founder": and_(NOT_BOT_FILTER, FOUNDER_FILTER),
+    "scanners": and_(NOT_BOT_FILTER, not_(FOUNDER_FILTER), SCANNER_FILTER),
+}
+SEGMENT_LABELS = {
+    "human": "excl. bots", "real": "real visitors (excl. bots, founder, email scanners)",
+    "bots": "bots only", "founder": "founder devices only", "scanners": "email link scanners only",
+}
 
 REPORTS = {
     "events": (["eventName"], ["eventCount", "totalUsers"]),
@@ -223,15 +273,22 @@ def main():
     ap.add_argument("--metrics", help="comma-separated, for --report raw")
     ap.add_argument("--key", type=Path, default=Path(os.environ.get("GA4_KEY_FILE", DEFAULT_KEY)))
     ap.add_argument("--json", action="store_true", help="emit JSON instead of a table")
-    ap.add_argument("--exclude-bots", action="store_true",
-                    help=f"drop the datacenter/headless segment (screenResolution={BOT_SCREEN_RESOLUTION})")
-    ap.add_argument("--bots-only", action="store_true",
-                    help="the inverse -- inspect what --exclude-bots would drop, to re-validate the signature")
+    ap.add_argument("--segment", choices=list(SEGMENTS), default=None,
+                    help="read-time traffic segment; 'real' drops bots, founder devices and email scanners. "
+                         "The noise segments (bots/founder/scanners) exist to re-validate the signatures: "
+                         "if one's engagement rate drifts toward the site average, it's catching people")
+    ap.add_argument("--real", action="store_true", help="shorthand for --segment real")
+    ap.add_argument("--exclude-bots", action="store_true", help="shorthand for --segment human")
+    ap.add_argument("--bots-only", action="store_true", help="shorthand for --segment bots")
     args = ap.parse_args()
 
-    if args.exclude_bots and args.bots_only:
-        sys.exit("--exclude-bots and --bots-only are opposites; pass at most one")
-    segment = BOT_FILTER if args.bots_only else NOT_BOT_FILTER if args.exclude_bots else None
+    picked = [n for n, on in (("real", args.real), ("human", args.exclude_bots), ("bots", args.bots_only)) if on]
+    if args.segment:
+        picked.append(args.segment)
+    if len(set(picked)) > 1:
+        sys.exit(f"conflicting segments: {', '.join(sorted(set(picked)))}; pass one")
+    seg_name = picked[0] if picked else "all"
+    segment = SEGMENTS[seg_name]
 
     start = args.start or f"{args.days}daysAgo"
 
@@ -269,7 +326,7 @@ def main():
     if args.json:
         print(json.dumps(
             {"property": PROPERTY_ID, "start": start, "end": args.end,
-             "segment": "bots_only" if args.bots_only else "exclude_bots" if args.exclude_bots else "all",
+             "segment": seg_name,
              "headers": headers, "rows": rows},
             indent=2,
         ))
@@ -277,8 +334,7 @@ def main():
 
     # Always stamp the segment: a bot-filtered number that looks unlabelled is how you end up quoting
     # two different denominators a week apart and not knowing which was which.
-    seg_label = (" | SEGMENT: bots only" if args.bots_only
-                 else f" | SEGMENT: excl. bots ({BOT_SCREEN_RESOLUTION})" if args.exclude_bots else "")
+    seg_label = f" | SEGMENT: {SEGMENT_LABELS[seg_name]}" if seg_name != "all" else ""
     print(f"GA4 property {PROPERTY_ID} | {start} to {args.end} | report={args.report}{seg_label}")
     print()
     totals = None

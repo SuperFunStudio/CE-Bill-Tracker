@@ -5,6 +5,7 @@ import './globals.css';
 import { Providers } from '@/components/layout/Providers';
 import { AppShell } from '@/components/layout/AppShell';
 import { RouteAnalytics } from '@/components/layout/RouteAnalytics';
+import { AnalyticsSignals } from '@/components/layout/AnalyticsSignals';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
 
 // Atlas Circular brand type: Playfair Display is the display/masthead face (`--font-serif` — the token
@@ -124,13 +125,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             runs at hydration, and lib/analytics track() silently no-ops when window.gtag is undefined.
             The initial page_view lost that race on most loads — GA recorded 419 session_start users
             against only 104 page_view users, and 74% of sessions had landingPage "(not set)". Defining
-            the shim synchronously is what makes the first page_view of a session reliable. */}
+            the shim synchronously is what makes the first page_view of a session reliable.
+
+            It also reads the internal-traffic flag (INTERNAL_TRAFFIC_KEY in lib/analytics, set by
+            AnalyticsSignals) so our own devices are tagged traffic_type='internal' from the very first
+            event of a session — session_start/first_visit fire long before auth resolves. Local dev and
+            the dev site share the prod GA property, so their hostnames are always tagged internal too. */}
         <Script id="gtag-shim" strategy="beforeInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-S858LD2MMN',{send_page_view:false});`}
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());var c={send_page_view:false};try{if(/^(localhost|127\\.0\\.0\\.1|ce-bill-tracker-dev\\.)/.test(location.hostname)||localStorage.getItem('ac_internal_traffic')==='1'){c.traffic_type='internal';gtag('set',{traffic_type:'internal'});}}catch(e){}gtag('config','G-S858LD2MMN',c);`}
         </Script>
         <Providers>
           <AppShell>{children}</AppShell>
           <RouteAnalytics />
+          <AnalyticsSignals />
         </Providers>
         {/* send_page_view:false is set in the shim above — RouteAnalytics owns page_view so SPA route
             changes are tracked and the initial load isn't double-counted. */}

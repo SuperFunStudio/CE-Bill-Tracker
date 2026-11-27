@@ -185,7 +185,7 @@ export function PrincipleCard({
               className="flex-1 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm"
               aria-label={`Scroll to ${lever.name}`}
             >
-              <h3 className="font-serif text-base text-text-primary leading-tight truncate">{lever.name} — sources</h3>
+              <h3 className="font-serif text-base text-text-primary leading-tight truncate">Sources: {lever.name}</h3>
             </button>
             <button
               type="button"
@@ -221,7 +221,7 @@ export function PrincipleCard({
             )}
 
             <p className="text-meta uppercase tracking-wider text-text-muted mb-1.5">
-              {billCount} bill{billCount === 1 ? '' : 's'} · scroll · tap to read
+              {billCount} bill{billCount === 1 ? '' : 's'} · select one to read
             </p>
             {/* Capped + scrollable so a lever with 200+ cited bills doesn't stretch the shared card
                 cell (which would push the front's flip button below the fold and open a blank gap). */}

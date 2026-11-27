@@ -173,7 +173,7 @@ export function ButterflyDiagram({
       viewBox={compact ? '90 20 1080 745' : '0 0 1300 760'}
       className={className}
       role="img"
-      aria-label={ariaLabel ?? 'Circular economy butterfly diagram with law counts per step'}
+      aria-label={ariaLabel ?? 'Circular economy butterfly diagram with law counts per category'}
       style={{ width: '100%', height: fit ? '100%' : 'auto', display: 'block', fontFamily: 'var(--font-sans), Roboto, system-ui, sans-serif' }}
     >
       <defs>

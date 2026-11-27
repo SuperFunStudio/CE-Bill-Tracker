@@ -134,8 +134,8 @@ function NotifyPrefs() {
       <div>
         <p className="text-text-primary text-sm font-medium">Email me about these bills</p>
         <p className="text-text-muted text-xs">
-          We&apos;ll send a note when a bill you follow moves. Deadline reminders and the weekly
-          digest are optional extras — you&apos;ll only get them if you turn them on here.
+          An email when a bill you follow moves. Deadline reminders and the weekly digest are optional;
+          turn them on here.
         </p>
       </div>
       <div className="flex flex-wrap gap-4">

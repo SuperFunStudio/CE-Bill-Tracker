@@ -102,7 +102,7 @@ export function StateGapTable() {
         Each state&apos;s advancing-CE passage rate (2019+) next to its all-bills baseline computed from the
         full OpenStates corpus. <span className="text-text-secondary">Green = CE bills pass above the state&apos;s
         average bill; red = below</span> (contested-policy drag). States with fewer than 15 advancing CE bills
-        are omitted as too small to compare. Click a state to see the bills behind its number, each linked to its source.
+        are omitted as too small to compare. Select a state to see the bills behind its number, each linked to its source.
       </p>
 
       <BillDrilldownPanel

@@ -299,7 +299,7 @@ export function BillTimelineChart({
         and EU, who legislate by amendment far more than jurisdictions that re-enact. Most pre-2020
         dates are year-only: the year is derived from the law&apos;s title or identifier, so a measure
         sits in the right year but carries no month or day.{' '}
-        <span className="text-text-secondary">Click any year to see the bills behind it, each linked to its source.</span>
+        <span className="text-text-secondary">Select a year to see its bills, each linked to its source.</span>
       </p>
 
       <BillDrilldownPanel

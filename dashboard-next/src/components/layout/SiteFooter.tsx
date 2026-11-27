@@ -14,11 +14,13 @@ import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
  * it you earn a month of Pro (granted server-side; the hook polls entitlement to flip access open). See
  * useReferralShare + app/api/referrals.py. Below the CTA sits the standard link/brand rail.
  *
- * Exception: /pricing ("Work with Atlas") suppresses the referral band. That page sells engagements and
- * closes on "get in touch"; a "get a free month of Pro" offer under it would pull the reader back to the
- * subscription the page has stopped selling.
+ * Exceptions:
+ *  - /pricing ("Work with Atlas") sells engagements and closes on "get in touch"; a "get a free month of
+ *    Pro" offer under it would pull the reader back to the subscription the page has stopped selling.
+ *  - Reference pages (Methodology, the Guides, the legal pages) carry no referral or upgrade offers at
+ *    all, per the Copy Principles (docs/copy-principles.md, #13).
  */
-const REFERRAL_HIDDEN = ['/pricing'];
+const REFERRAL_HIDDEN = ['/pricing', '/methodology', '/design-guide', '/studio', '/terms', '/privacy'];
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -30,10 +32,10 @@ export function SiteFooter() {
 
   // Pro members still benefit — a referral extends their membership by a month — but the copy shifts
   // from "get" to "give / extend" so it reads honestly to someone who already subscribes.
-  const heading = isPro ? 'Get a month of Pro on us' : 'Get a free month of Pro';
+  const heading = isPro ? 'Extend Pro by a month' : 'A free month of Pro';
   const blurb = isPro
-    ? 'Share Atlas with a colleague. When they create a free account through your link, a month of Pro is added to your membership — on us.'
-    : 'Share Atlas with a colleague. When they create a free account through your link, you get a full month of Pro — no card, on us.';
+    ? 'Share your link. When a colleague creates a free account with it, a month of Pro is added to your membership.'
+    : 'Share your link. When a colleague creates a free account with it, you get a month of Pro. No card required.';
 
   return (
     <footer className="mt-16 border-t border-border-default bg-bg-secondary">
@@ -59,15 +61,15 @@ export function SiteFooter() {
                 }}
                 className="rounded-lg bg-green-accent px-6 py-2.5 text-sm font-medium text-bg-primary transition-opacity hover:opacity-90"
               >
-                Sign in to get your link →
+                Sign in for your link →
               </button>
-              <p className="text-meta text-text-muted">A free account is all it takes to start sharing.</p>
+              <p className="text-meta text-text-muted">Sharing requires a free account.</p>
             </div>
           ) : shared ? (
             <div className="mx-auto max-w-md rounded-panel border border-green-accent/40 bg-green-dark/30 px-4 py-3 space-y-1.5">
               <p className="flex items-center justify-center gap-2 text-sm text-green-accent">
-                <CheckIcon /> {copied ? 'Link copied.' : 'Shared.'} Your month of Pro unlocks the moment a
-                colleague signs up.
+                <CheckIcon /> {copied ? 'Link copied.' : 'Shared.'} Your month of Pro starts when a colleague
+                signs up.
               </p>
               <button onClick={refresh} className="text-meta text-green-accent underline">
                 Check access now
@@ -98,7 +100,7 @@ export function SiteFooter() {
               </button>
               {copyError && (
                 <p className="text-meta text-text-muted">
-                  Couldn&rsquo;t copy automatically — tap the link to select it, then copy.
+                  Copy failed. Select the link and copy it manually.
                 </p>
               )}
             </div>

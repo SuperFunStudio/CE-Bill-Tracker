@@ -96,7 +96,7 @@ export function RequestAccessModal({
             <CheckIcon className="text-3xl mx-auto text-green-accent" />
             <div className="text-text-primary font-semibold">Request received</div>
             <p className="text-text-muted text-sm">
-              Thanks — we&apos;ll reach out at{' '}
+              We&apos;ll reply to{' '}
               <span className="text-text-secondary">{email}</span> shortly.
             </p>
             <button onClick={onClose} className="text-text-muted text-xs underline hover:text-text-secondary">
@@ -108,7 +108,7 @@ export function RequestAccessModal({
             <div>
               <h2 className="font-serif text-xl text-text-primary">{heading ?? `Request ${planLabel} access`}</h2>
               <p className="text-text-muted text-sm mt-1">
-                {intro ?? 'Tell us where to reach you and how you would use Atlas. We’ll reply personally.'}
+                {intro ?? 'Share your contact details and how you would use Atlas. We reply personally.'}
               </p>
             </div>
             <div className="flex flex-col gap-1">

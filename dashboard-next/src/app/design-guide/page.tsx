@@ -5,17 +5,14 @@ import DesignGuidePage from './DesignGuidePage';
 // page on the site (the full lever set ships in the export), so it has the most to gain from a
 // title and description that actually describe it.
 export const metadata: Metadata = {
-  title: 'Design for EPR — what the law requires of a product | Atlas Circular',
+  title: 'Design obligations in packaging law | Atlas Circular',
   description:
-    'Design-for-compliance principles synthesized from enacted EPR and circularity law: the ' +
-    'material, labeling, recyclability and recycled-content levers legislation actually pulls, ' +
-    'each one flipping to the statutes it came from.',
+    'Packaging design obligations from enacted EPR and circular-economy law: material, labeling, ' +
+    'recyclability and recycled-content requirements, each citing its source clause.',
   alternates: { canonical: '/design-guide/' },
   openGraph: {
-    title: 'Design for EPR — what the law requires of a product',
-    description:
-      'The design levers enacted circular-economy law actually pulls, each traceable to the ' +
-      'statutes behind it.',
+    title: 'Design obligations in packaging law',
+    description: "What's required, and what non-compliance costs. Every obligation cites its source clause.",
     url: '/design-guide/',
   },
 };

@@ -62,7 +62,7 @@ function DimensionDiff({ draft, baseline }: { draft: EvaluateResponse['complianc
   return (
     <div className="space-y-2">
       <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
-        Your bill vs. the strong baseline, dimension by dimension
+        Your bill vs. the strong baseline, by dimension
       </div>
       <div className="divide-y divide-border-default rounded-lg border border-border-default">
         {Object.keys(DIMENSION_LABELS).map(key => {
@@ -157,7 +157,7 @@ function CrossCheck({ corpus }: { corpus: CorpusCrossCheck }) {
     <div className="space-y-4 border-t border-border-default pt-6">
       <div>
         <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
-          How this might land — vs. enacted laws in this regime
+          Comparison with enacted laws in this regime
         </div>
         <p className="text-xs text-text-muted mt-1 leading-relaxed">{corpus.note}</p>
       </div>
@@ -306,11 +306,10 @@ export default function EvaluatePage() {
       <div className="mx-auto max-w-3xl px-6 py-10">
         <div className="mt-16 text-center space-y-3">
           <p className="text-[rgb(var(--green-accent))] text-xs font-semibold uppercase tracking-wider">Evaluate a Bill</p>
-          <h1 className="font-serif text-2xl text-text-primary">How would this bill land?</h1>
+          <h1 className="font-serif text-2xl text-text-primary">Bill strength evaluation</h1>
           <p className="text-text-secondary text-body max-w-xl mx-auto">
-            Paste a draft or enacted measure and we score it against the intervention regime its
-            target material demands — the same dimensions every tracked bill is read into. Available
-            on the Pro plan.
+            Paste a draft or enacted measure to score it against the intervention regime its target
+            material needs, on the same dimensions as every tracked bill. Pro feature.
           </p>
           <button
             onClick={() => gatePro(() => {}, 'evaluate_bill')}
@@ -327,13 +326,13 @@ export default function EvaluatePage() {
     <div className="mx-auto max-w-3xl px-6 py-10 space-y-6">
       <div>
         <p className="text-[rgb(var(--green-accent))] text-xs font-semibold uppercase tracking-wider">Evaluate a Bill</p>
-        <h1 className="font-serif text-2xl text-text-primary mt-1">How would this bill land?</h1>
+        <h1 className="font-serif text-2xl text-text-primary mt-1">Bill strength evaluation</h1>
         <p className="text-text-secondary text-body mt-2 leading-relaxed">
-          Paste a draft or enacted measure. We read it into the same compliance dimensions as every tracked
-          bill, figure out which <span className="text-text-primary">intervention regime</span> its target
-          material demands — a lean fee fix for high-value materials that already circulate, or engineered
-          critical mass for dispersed low-value ones — and score whether the bill carries the mechanisms that
-          regime needs. Strength is a <em>fit</em>, not a checklist.{' '}
+          Paste a draft or enacted measure. It is read into the same compliance dimensions as every tracked
+          bill, matched to the <span className="text-text-primary">intervention regime</span> its target
+          material needs, and scored on whether it carries that regime&apos;s mechanisms. High-value materials
+          need a lean fee fix; dispersed, low-value ones need engineered critical mass. Strength is a{' '}
+          <em>fit</em>, not a checklist.{' '}
           <a href="/methodology/" className="text-green-accent hover:underline">How the scoring works →</a>
         </p>
       </div>

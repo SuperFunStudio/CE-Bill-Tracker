@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
+import { StaleBillRedirect } from '@/components/seo/StaleBillRedirect';
 
 /**
  * The real 404. Until now this file didn't exist and it wouldn't have mattered if it had: Firebase
@@ -15,12 +16,12 @@ import { GazetteHeader } from '@/components/ui/GazetteHeader';
  * indexed under a 200 and belt-and-braces costs nothing while that backlog clears.
  */
 export const metadata: Metadata = {
-  title: 'Page not found — Atlas Circular',
+  title: 'Page not found | Atlas Circular',
   robots: { index: false, follow: true },
 };
 
 const DESTINATIONS = [
-  { href: '/', label: 'Explore the tracker', desc: 'Every circular-economy bill we track, by jurisdiction.' },
+  { href: '/', label: 'Explore the tracker', desc: 'Every tracked circular-economy measure, by region.' },
   { href: '/states/', label: 'Rankings', desc: 'Benchmarking the regions enabling the circular economy.' },
   { href: '/methodology/', label: 'Methodology', desc: 'What we track, how it is classified, and what we get wrong.' },
   { href: '/about/', label: 'About', desc: 'Who builds the Atlas and why.' },
@@ -29,6 +30,7 @@ const DESTINATIONS = [
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 space-y-8">
+      <StaleBillRedirect />
       <GazetteHeader
         title="Page not found"
         subtitle="That address isn't part of the Atlas."
@@ -48,11 +50,9 @@ export default function NotFound() {
         ))}
       </ul>
       <p className="text-text-muted text-sm">
-        Landed here from a link we published? Tell us at{' '}
-        <a href="mailto:hello@atlascircular.com" className="underline hover:text-text-secondary">
-          hello@atlascircular.com
-        </a>{' '}
-        and we&apos;ll fix it.
+        <a href="mailto:kenny@atlascircular.com?subject=Broken%20link" className="underline hover:text-text-secondary">
+          Report a broken link
+        </a>
       </p>
     </div>
   );

@@ -464,8 +464,8 @@ export default function HomePage() {
       {!user && freeAskUsed && (
         <section className="mb-4 flex flex-col gap-3 rounded-lg border border-border-default bg-bg-secondary px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-text-secondary">
-            <span className="font-serif text-base text-text-primary">See only the laws that apply to you.</span>{' '}
-            Tell us what you make and where you sell, and Atlas filters every page to it. Free account.
+            <span className="font-serif text-base text-text-primary">Laws filtered to your business.</span>{' '}
+            Set what you make and where you sell; every page filters to it. Free account.
           </p>
           <div className="flex shrink-0 items-center gap-4">
             <Link href="/producer-check" className="link-arrow text-xs">Producer Check</Link>
@@ -510,7 +510,7 @@ export default function HomePage() {
                 onClick={() => track('cta_click', { entry_source: 'explore_methodology' })}
                 className="link-quiet text-text-secondary"
               >
-                circular economy policies
+                circular-economy measures
               </Link>
               <FreshnessNote className="ml-2" />
             </p>
@@ -655,7 +655,7 @@ export default function HomePage() {
           {/* Only fires when live AND snapshot/localStorage all came up empty — otherwise
               last-known data shows with a quiet FreshnessNote instead of a scary banner. */}
           {regionSummary && <div className="mb-3 lg:hidden">{regionSummary}</div>}
-          {billsError && <AlertBanner variant="red" message="We're having trouble loading bill data right now — please refresh in a moment." className="mb-3" />}
+          {billsError && <AlertBanner variant="red" message="Bill data failed to load. Refresh to try again." className="mb-3" />}
           {billsLoading ? (
             <SkeletonList rows={8} />
           ) : variant === 'b' ? (
@@ -756,7 +756,7 @@ export default function HomePage() {
             planLabel={scope.horizon === 'strategy' ? 'a Priority Markets Outlook' : 'an Exposure Snapshot'}
             heading={scope.horizon === 'strategy' ? 'Scope a Priority Markets Outlook' : 'Discuss an Exposure Snapshot'}
             source="home_engagement"
-            intro="We'll reply personally to set up a short scoping call. You get a written scope before any commitment."
+            intro="We reply personally to set up a short scoping call. A written scope comes before any commitment."
             messagePlaceholder="What you make, where you sell, and what decision this is for."
             submitLabel="Get in touch"
             onClose={() => setEngageOpen(false)}
@@ -764,7 +764,7 @@ export default function HomePage() {
         )}
 
         <footer className="border-t border-border-default pt-6 pb-2 text-center">
-          <Link href="/about" className="link-arrow">Learn more about the project</Link>
+          <Link href="/about" className="link-arrow">About Atlas Circular</Link>
         </footer>
       </div>
 
@@ -791,7 +791,7 @@ function NextStepCard({
     ...scope.regions.filter(r => r !== 'US' || scope.states.length === 0).map(regionLabel),
     ...scope.states.map(st => STATE_NAMES[st] ?? st),
   ];
-  const where = markets.length === 0 ? '' : markets.length <= 3 ? markets.join(', ') : `${markets.length} markets`;
+  const where = markets.length === 0 ? '' : markets.length <= 3 ? markets.join(', ') : `${markets.length} regions`;
   const what = scope.streams.length ? scope.streams.map(streamLabel).join(', ').toLowerCase() : '';
 
   let title: string;
@@ -800,18 +800,18 @@ function NextStepCard({
   const button = 'shrink-0 rounded-md border border-text-primary px-5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-text-primary hover:text-bg-primary';
 
   if (scopeActive && scope.horizon === 'strategy') {
-    title = 'Where are the rules heading in your markets?';
-    body = `A Priority Markets Outlook reads ${where || 'up to five of your markets'} 3–5 years ahead${what ? ` for ${what}` : ''}: three scenarios per country, exposure split by who pays, and the design changes that respond.`;
+    title = 'Priority Markets Outlook';
+    body = `${where || 'Up to five regions'}, 3–5 years ahead${what ? `, for ${what}` : ''}. Three scenarios per country, exposure by who pays, and the design changes that respond.`;
     action = <button onClick={onEngage} className={button}>Scope an Outlook</button>;
   } else if (scopeActive && scope.horizon === 'compliance') {
-    title = 'Need a defensible answer for this year?';
-    body = `An Exposure Snapshot confirms whether you're the producer${where ? ` in ${where}` : ''}${what ? ` for ${what}` : ''}, what binds today, the next hard deadline and a cost range for your volumes. About two weeks.`;
+    title = 'Exposure Snapshot';
+    body = `The obligated producer${where ? ` in ${where}` : ''}${what ? ` for ${what}` : ''}, current obligations, the next deadline and a cost range for your volumes. About two weeks.`;
     action = <button onClick={onEngage} className={button}>Discuss a Snapshot</button>;
   } else {
-    title = 'Are you the one the law points at?';
+    title = "Who's the obligated producer?";
     body = where
-      ? `Packaging laws don't all make the brand pay. See who owes the obligation in ${where}, for how you're set up, with the citation.`
-      : "Packaging laws don't all make the brand pay. Some name the franchisor, some the first seller, some the importer. Four questions, answered from the statute.";
+      ? `Packaging EPR laws don't always name the brand. See who owes in ${where}, with citations.`
+      : "Packaging EPR laws don't always name the brand. Answer 4 questions to see who owes in each region.";
     action = (
       <Link
         href="/producer-check"

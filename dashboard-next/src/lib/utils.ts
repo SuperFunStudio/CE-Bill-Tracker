@@ -294,25 +294,25 @@ export function resolveSourceLink(bill: {
   const { source_url, source_url_status, source_url_final, state, bill_number } = bill;
 
   if (source_url_status === 'redirected' && source_url_final) {
-    return { href: source_url_final, label: 'View Source ↗', isFallback: true,
-             note: 'The original source page moved — this is the updated link.' };
+    return { href: source_url_final, label: 'Official source ↗', isFallback: true,
+             note: 'Source page moved; this is the updated link.' };
   }
 
   if (source_url_status === 'dead') {
     const ls = legiscanUrl(state, bill_number);
     if (ls) {
       return { href: ls, label: 'View on LegiScan ↗', isFallback: true,
-               note: 'The original source link is unavailable — showing the bill on LegiScan instead.' };
+               note: 'Official source unavailable; showing the bill on LegiScan.' };
     }
     if (source_url) {
-      return { href: source_url, label: 'View Source ↗', isFallback: false,
+      return { href: source_url, label: 'Official source ↗', isFallback: false,
                note: 'This source link may be unavailable.' };
     }
     return null;
   }
 
   if (source_url) {
-    return { href: source_url, label: 'View Source ↗', isFallback: false, note: null };
+    return { href: source_url, label: 'Official source ↗', isFallback: false, note: null };
   }
 
   // No source_url at all — offer LegiScan if we can build one.

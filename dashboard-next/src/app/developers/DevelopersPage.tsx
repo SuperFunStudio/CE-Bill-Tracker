@@ -145,8 +145,8 @@ export default function DevelopersPage() {
   return (
     <div className="p-6 space-y-8 max-w-3xl mx-auto">
       <GazetteHeader
-        title="Build on the data"
-        subtitle="The Atlas Circular API — circular-economy legislation as structured, current data"
+        title="Developers"
+        subtitle="Circular-economy legislation as structured data"
       />
 
       <p className="text-text-secondary leading-relaxed">
@@ -274,7 +274,7 @@ export default function DevelopersPage() {
 
       <section className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="max-w-xl">
-          <h3 className="font-serif text-lg text-text-primary mb-1">Ready for production?</h3>
+          <h3 className="font-serif text-lg text-text-primary mb-1">Production access</h3>
           <p className="text-text-secondary text-sm leading-relaxed">
             Tell us your use case and volume — we’ll set you up with an API plan, higher limits, and
             commercial terms. See <Link href="/pricing" className="text-green-accent hover:underline">pricing</Link>.

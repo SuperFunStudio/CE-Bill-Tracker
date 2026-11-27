@@ -179,7 +179,7 @@ export function WorldCoverageMap() {
               {' · '}{hover.count.toLocaleString()} law{hover.count === 1 ? '' : 's'} in force
             </span>
           ) : (
-            <span className="text-text-muted">Hover a jurisdiction · click to filter</span>
+            <span className="text-text-muted">Hover a region · select to filter</span>
           )}
         </div>
       </div>
@@ -197,10 +197,10 @@ export function WorldCoverageMap() {
       </div>
 
       <p className="text-text-muted text-xs leading-relaxed">
-        Each jurisdiction is shaded by the count of enacted circular-economy laws in force that apply
+        Each region is shaded by the count of enacted circular-economy laws in force that apply
         there — a country&apos;s own national laws plus the EU-central body (regulations &amp; directives)
         for EU member states. Shading is relative (√-scaled), so read the hover count, not just the tint.
-        Untracked countries are muted. Click a jurisdiction to filter the whole site to it.
+        Untracked countries are muted. Select a region to filter the whole site to it.
       </p>
     </div>
   );

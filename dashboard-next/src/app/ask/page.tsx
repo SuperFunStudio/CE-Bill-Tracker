@@ -3,11 +3,10 @@ import AskPage from './AskPage';
 
 // Server wrapper — see the note in methodology/page.tsx.
 export const metadata: Metadata = {
-  title: 'Ask the Atlas — research circular-economy law | Atlas Circular',
+  title: 'Ask the Atlas | Atlas Circular',
   description:
-    'Ask a question about EPR, right-to-repair, deposit-return or recycled-content law and get an ' +
-    'answer built from the measures themselves — every claim deep-linked to the filing it came ' +
-    'from, so you can check it against the record.',
+    'Questions about EPR, right-to-repair, deposit-return or recycled-content law, answered from the ' +
+    'tracked measures. Every claim links to its source filing.',
   alternates: { canonical: '/ask/' },
   openGraph: {
     title: 'Ask the Atlas',

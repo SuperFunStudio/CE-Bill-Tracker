@@ -319,7 +319,7 @@ function ObligationsView() {
           {/* Enacted, no upcoming deadline */}
           {enactedNoDeadline.length > 0 && (
             <div>
-              <SectionHeader title="Also enacted (no upcoming deadline)" subtitle="In effect or deadlines already passed — monitor for amendments" />
+              <SectionHeader title="Also enacted (no upcoming deadline)" subtitle="In effect or past deadline. Monitor for amendments." />
               <div className="space-y-2">
                 {enactedNoDeadline.map(o => <ObligationCard key={o.bill_id} o={o} />)}
               </div>
@@ -697,7 +697,7 @@ export default function MyPortfolioPage() {
 
   return (
     <div className="p-6 space-y-8 max-w-6xl mx-auto">
-      <GazetteHeader title="My Library" subtitle="Your research, alerts, and saved packaging — in one place." />
+      <GazetteHeader title="My Library" subtitle="Your research, alerts and saved packaging" />
 
       {/* ── Ask the Atlas history — private to the member; self-gates for anon/free ── */}
       <section>

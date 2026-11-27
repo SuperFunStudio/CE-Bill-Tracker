@@ -13,15 +13,21 @@ import type { ComplianceDetails, CompliancePathway, DeadlineSummary } from '@/li
  * same contract as BillComplianceLayers.
  *
  * Renders nothing when neither a pathway nor extracted obligations exist; see buildNextStep.
+ *
+ * `showDetails={false}` drops the "Applies to" and obligation lines. The bill views pass it because the
+ * key-value list below (BillComplianceLayers) already shows both, and each fact appears once (Copy
+ * Principles, "Bill modals"). Only use the block for enacted law; callers show the status note otherwise.
  */
 export function NextSteps({
   pathway,
   deadline,
   details,
+  showDetails = true,
 }: {
   pathway: CompliancePathway | null | undefined;
   deadline?: DeadlineSummary | null;
   details?: ComplianceDetails | null;
+  showDetails?: boolean;
 }) {
   const step = buildNextStep({ pathway, deadline, details });
   if (!step) return null;
@@ -31,11 +37,11 @@ export function NextSteps({
 
   return (
     <section
-      aria-label="Next steps for producers"
+      aria-label="Next steps"
       className="rounded-lg border border-green-accent/40 bg-green-accent/[0.06] p-4 space-y-2.5"
     >
       <div className="text-meta font-mono uppercase tracking-widest text-green-accent">
-        Next steps for producers
+        Next steps
       </div>
 
       <p className="text-text-primary text-base font-medium leading-snug">{step.action}</p>
@@ -58,19 +64,17 @@ export function NextSteps({
         {step.feeNote && <span className="text-text-secondary">{step.feeNote}</span>}
       </div>
 
-      {step.who && (
+      {showDetails && step.who && (
         <p className="text-body text-text-secondary leading-relaxed">
           <span className="text-text-muted text-xs uppercase tracking-wide mr-1.5">Applies to</span>
           {step.who}
         </p>
       )}
 
-      {step.obligations.length > 0 && (
+      {showDetails && step.obligations.length > 0 && (
         <div>
           <div className="text-text-muted text-xs uppercase tracking-wide mb-1">
-            {step.obligationsMatched
-              ? 'What this date requires'
-              : 'Obligations under this law'}
+            {step.obligationsMatched ? 'Due on this date' : 'Obligations'}
           </div>
           <ul className="space-y-0.5">
             {step.obligations.map((o, i) => (
@@ -98,8 +102,8 @@ export function NextSteps({
           the corpus). Say so rather than let a boilerplate line read as a filed-and-done instruction. */}
       {step.generic && (
         <p className="text-xs text-text-muted leading-snug">
-          No designated program action is recorded for this measure yet — treat the above as the
-          general obligation and verify against the source text.
+          No program-specific action recorded. This is the general obligation; verify against the
+          source text.
         </p>
       )}
     </section>

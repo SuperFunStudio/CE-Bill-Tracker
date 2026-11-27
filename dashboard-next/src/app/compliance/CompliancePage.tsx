@@ -219,7 +219,7 @@ export default function CompliancePage() {
   return (
     <div className="p-6 space-y-6 max-w-4xl mx-auto">
       <DeadlinesTabs />
-      <GazetteHeader title="Upcoming Deadlines" subtitle="Next steps for producers, and by when." />
+      <GazetteHeader title="Upcoming Deadlines" subtitle="Producer deadlines by date" />
 
       {/* One honest summary line — replaces the four metric tiles. */}
       <p className="text-body text-text-secondary">
@@ -240,9 +240,9 @@ export default function CompliancePage() {
         </div>
       ) : (
         <p className="text-sm text-text-muted -mt-3">
-          Showing every jurisdiction we track.{' '}
+          Showing all regions.{' '}
           <button onClick={() => openEditor()} className="text-green-accent hover:underline">
-            Set your regional &amp; material scope to see which ones are yours →
+            Set your scope to filter by region and material →
           </button>
         </p>
       )}
@@ -297,7 +297,7 @@ export default function CompliancePage() {
               chart the reader had already decided was decorative — nothing about a bar chart says
               "tappable", so the affordance has to be announced before the eye moves past it. */}
           <p className="text-xs text-text-muted mb-1.5">
-            Tap a quarter to see that quarter&rsquo;s milestones.
+            Select a quarter to see its deadlines.
           </p>
           <div
             className="grid gap-1 items-end h-20 border-b border-border-default pb-1"
@@ -347,16 +347,16 @@ export default function CompliancePage() {
           title="No deadlines here yet."
           body={
             scopeActive
-              ? 'Nothing in the jurisdictions and materials you scoped to has a dated obligation in this window. Widen the horizon, or step outside your scope.'
+              ? 'No dated obligations in your scope for this window. Extend the horizon or widen your scope.'
               : selectedRegions.length
-                ? 'None of the selected regions has a dated obligation in this window. Try a longer horizon or another region.'
-                : 'Nothing falls inside the current horizon. Try a longer one.'
+                ? 'No dated obligations in the selected regions for this window. Extend the horizon or change regions.'
+                : 'No deadlines in this horizon. Extend it to see more.'
           }
           action={
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
               {scopeActive && (
                 <button onClick={() => setScoped(false)} className="text-green-accent hover:underline">
-                  Show every jurisdiction
+                  Show all regions
                 </button>
               )}
               {hasScope && (
@@ -440,7 +440,7 @@ export default function CompliancePage() {
           tucked into a disclosure rather than competing with the deadline agenda above. */}
       <details className="rounded-lg border border-border-default bg-bg-secondary">
         <summary className="cursor-pointer px-4 py-3 text-sm text-text-secondary">
-          Not sure what applies to you? Check which laws hit your products →
+          Check which laws apply to your products →
         </summary>
         <div className="px-4 pb-4">
           <ComplianceChecker regionParams={regionParams} />

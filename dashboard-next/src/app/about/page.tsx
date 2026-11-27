@@ -8,13 +8,11 @@ import { SubscribeSection } from '@/components/about/SubscribeSection';
 import { REGION_COUNT_FALLBACK } from '@/lib/tiers';
 
 export const metadata: Metadata = {
-  title: 'About — Atlas Circular',
+  title: 'About | Atlas Circular',
   description:
-    `Atlas Circular tracks circularity-aligned legislation across ${REGION_COUNT_FALLBACK} ` +
-    'jurisdictions — all 50 US ' +
-    'states, the EU, and national law worldwide. Extended Producer Responsibility, right-to-repair, ' +
-    'deposit-return, recycled-content, and labeling, so producers and advocates can see where ' +
-    'policy and market opportunity are building.',
+    `Atlas Circular tracks circular-economy law across ${REGION_COUNT_FALLBACK} regions: all 50 US ` +
+    'states, the EU and national law worldwide. EPR, right to repair, deposit return, recycled ' +
+    'content and labeling, in one place.',
   alternates: { canonical: '/about/' },
 };
 
@@ -29,38 +27,33 @@ export default function AboutPage() {
     <div className="mx-auto max-w-3xl px-6 py-10 space-y-10">
       <GazetteHeader
         title="About"
-        subtitle="Who's behind Atlas Circular, and how it's built."
+        subtitle="The project, its data and its makers"
       />
 
       {/* Mission — product voice */}
       <section>
-        <SectionTitle>Why this exists</SectionTitle>
+        <SectionTitle>What Atlas Circular does</SectionTitle>
         <p className="text-text-secondary leading-relaxed">
-          Atlas Circular tracks circularity-aligned legislation across {REGION_COUNT_FALLBACK}{' '}
-          jurisdictions — all 50 US
-          states and US federal action, the EU and its member states, and national law from Japan and
-          India to Kenya, Chile and Australia. By following Extended Producer Responsibility,
-          right-to-repair, deposit-return, recycled-content, labeling, and related laws in one place,
-          it makes visible where the policy momentum — and the market opportunity for a{' '}
-          <span className="text-text-primary font-medium">circular economy</span> — is building, and
-          turns a firehose of legislative activity into the handful of bills and deadlines that
-          actually affect you.
+          Atlas Circular tracks <span className="text-text-primary font-medium">circular-economy</span>{' '}
+          law across {REGION_COUNT_FALLBACK} regions: the United States (all 50 states and federal), the
+          EU and its member states, and national law from Japan and India to Kenya, Chile and Australia.
+          It covers extended producer responsibility, right to repair, deposit return, recycled content,
+          labeling and related laws in one place. It shows where policy is building, and filters it to
+          the bills and deadlines that apply to your products.
         </p>
       </section>
 
       {/* Transparency */}
       <section>
-        <SectionTitle>How the analysis works</SectionTitle>
+        <SectionTitle>How it works</SectionTitle>
         <p className="text-text-secondary leading-relaxed">
-          Every bill is screened against a fixed set of circularity criteria, then auto-classified
-          for relevance, policy instrument, and the material streams it touches — with a confidence
-          score on each call. Relevant bills get their compliance details (deadlines, covered
-          products, producer obligations) extracted from the bill text, and a growing set is
-          spot-reviewed by a human. Each bill shows whether its relevance call is auto-classified or
-          reviewed, so you always know what you&apos;re looking at.
+          Each bill is screened against fixed circularity criteria, then auto-classified for relevance,
+          instrument and material streams, with a confidence score. Compliance details (deadlines,
+          covered products, producer obligations) are extracted from the bill text, and a growing subset
+          is reviewed by a person. Each measure shows whether it is auto-classified or reviewed.
         </p>
         <p className="text-text-secondary leading-relaxed mt-3">
-          Legislative data is sourced from{' '}
+          US state bills come from{' '}
           <a
             href="https://openstates.org"
             target="_blank"
@@ -69,10 +62,10 @@ export default function AboutPage() {
           >
             Open States
           </a>{' '}
-          (Plural Policy). Classifications are automated and may contain errors; always verify
-          against the primary source before relying on any result.{' '}
+          (Plural Policy); EU and national law comes from each region&apos;s official source.
+          Classifications can contain errors; verify against the primary source before acting.{' '}
           <Link href="/methodology" className="text-green-accent hover:underline">
-            See the full methodology →
+            Methodology →
           </Link>
         </p>
       </section>
@@ -84,17 +77,16 @@ export default function AboutPage() {
       <section className="border-t border-border-default pt-8">
         <SectionTitle>Plans</SectionTitle>
         <p className="text-text-secondary leading-relaxed mb-4">
-          The bill explorer and the jurisdiction data behind it are free, and they stay free — every
-          measure, its status, and a link to its source document, without an account. Students
-          researching on a verified .edu address get the research surface free too. Paid plans — the
-          deadline calendar, watch lists and alerts, the full Design Guide, exposure work and API
-          access — are how the project stays independent and keeps improving.
+          The bill explorer and region data are free, with no account required: every measure, its
+          status and a link to its source document. Students with a verified .edu address get the
+          research tools free. Paid access (the deadline calendar, watch lists and alerts, the full
+          Design Guide, exposure work and the API) funds the project.
         </p>
         <Link
           href="/pricing"
           className="inline-flex items-center gap-2 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 text-green-accent font-medium hover:opacity-90 transition-opacity"
         >
-          See plans &amp; pricing →
+          Work with us →
         </Link>
       </section>
 

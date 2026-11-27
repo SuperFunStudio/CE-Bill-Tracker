@@ -75,7 +75,7 @@ export function FeeCoverageChart() {
     <div className="space-y-4">
       {/* Headline stats — the breadth pitch. */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Stat value={jurisdictions.toLocaleString()} label="Jurisdictions with fee data" />
+        <Stat value={jurisdictions.toLocaleString()} label="Regions with fee data" />
         <Stat value={summary.bills_with_fees.toLocaleString()} label="Laws with a stated fee" />
         <Stat value={summary.numeric_rate_entries.toLocaleString()} label="Cited fee amounts" />
         <Stat value={summary.bills_with_numeric.toLocaleString()} label="Laws with a numeric fee" />
@@ -96,8 +96,8 @@ export function FeeCoverageChart() {
       </ResponsiveContainer>
 
       <p className="text-xs text-text-muted leading-relaxed">
-        {summary.total_rate_entries.toLocaleString()} fee entries across {jurisdictions} jurisdictions,
-        each cited to the enacting text. Composition: {kindComposition}. Top {Math.min(TOP_N, summary.by_region.length)} jurisdictions
+        {summary.total_rate_entries.toLocaleString()} fee entries across {jurisdictions} regions,
+        each cited to the enacting text. Composition: {kindComposition}. Top {Math.min(TOP_N, summary.by_region.length)} regions
         shown. Every amount is what the <em>law itself states</em> — most per-tonne producer rates are set later by the
         PRO/agency, so a law more often states a registration fee, a revenue threshold, or that fees are eco-modulated.
       </p>

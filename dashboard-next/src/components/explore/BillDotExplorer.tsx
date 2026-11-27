@@ -224,7 +224,7 @@ export function BillDotExplorer({ bills }: { bills: BillSummary[] }) {
       )}
 
       <p className="mb-3 text-xs text-text-muted leading-relaxed">
-        Each square is one bill — click it for the quick look and full record.{' '}
+        Each square is one bill. Select one to open it.{' '}
         {view === 'material'
           ? 'A bill can cover several materials, so it appears under each; these counts are bill × material coverage.'
           : 'Placed by the year of its most recent legislative action.'}

@@ -123,7 +123,7 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
                       style={sequentialFill(count, max)}
                       title={`${formatInstrumentType(inst)} × ${formatMaterial(mat)}: ${count} ${
                         count === 1 ? 'bill' : 'bills'
-                      }${clickable ? ' — click to see them' : ''}`}
+                      }${clickable ? '. Select to see them.' : ''}`}
                     >
                       {clickable ? (
                         <button
@@ -153,7 +153,7 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
         several materials counts in each. Shading is relative, not linear — read the number, not just the
         tint. The blank cells are the live signal — a material with deposit-return precedent but an empty
         EPR column is where the next bills tend to land. Auto-classified at a 0.7 confidence floor.
-        <span className="text-text-secondary"> Click any cell to see the bills counted in it.</span>
+        <span className="text-text-secondary"> Select a cell to see its bills.</span>
       </p>
 
       <BillDrilldownPanel

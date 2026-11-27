@@ -65,9 +65,8 @@ const SNAPSHOT: Offer = {
   label: 'an Exposure Snapshot',
   heading: 'Discuss an Exposure Snapshot',
   pitch:
-    'This tells you who the law points at. An Exposure Snapshot confirms it for your products in one ' +
-    'market, with what binds today, the next hard deadline, and a cost range for your volumes. About ' +
-    'two weeks, credited toward an Outlook.',
+    'Exposure Snapshot: the obligated producer for your products in one region, current obligations, ' +
+    'the next deadline and a cost range for your volumes. About two weeks; credited toward an Outlook.',
   cta: 'Discuss a Snapshot',
 };
 const OUTLOOK: Offer = {
@@ -75,9 +74,8 @@ const OUTLOOK: Offer = {
   label: 'a Priority Markets Outlook',
   heading: 'Scope a Priority Markets Outlook',
   pitch:
-    'This is today’s rule. A Priority Markets Outlook reads up to five of your markets 3–5 years ' +
-    'ahead: three scenarios per country, exposure ranges split by who pays, and the design changes ' +
-    'that respond to them.',
+    'Priority Markets Outlook: up to five regions, 3–5 years ahead. Three scenarios per country, ' +
+    'exposure ranges by who pays, and the design changes that respond.',
   cta: 'Scope an Outlook',
 };
 
@@ -167,25 +165,25 @@ export default function ProducerCheckPage() {
         </>
       ) : (
         <p className="text-sm text-text-secondary">
-          Need this confirmed for your products?{' '}
+          Confirm this for your products with an{' '}
           <button type="button" onClick={() => openOffer(SNAPSHOT)} className="text-green-accent hover:underline">
-            Talk to us about a Snapshot
+            Exposure Snapshot
           </button>
-          . Tell us what it&apos;s for (above) and we&apos;ll suggest the right piece of work.
+          . Answer the last question for a recommended engagement.
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm border-t border-border-default pt-3">
         {saved ? (
           <span className="text-text-secondary">
-            Saved. Atlas now shows you the laws for these answers.{' '}
-            <Link href="/" className="text-green-accent hover:underline">Go to your feed →</Link>
+            Saved. Atlas now filters to these answers.{' '}
+            <Link href="/" className="text-green-accent hover:underline">Go to Explore →</Link>
           </span>
         ) : (
           <>
             <button type="button" onClick={save} className="text-green-accent hover:underline font-medium">
-              Save these answers as my scope
+              Save as my scope
             </button>
-            <span className="text-text-muted text-xs">so the rest of the site shows only what applies to you.</span>
+            <span className="text-text-muted text-xs">Filters every page to these answers.</span>
           </>
         )}
       </div>
@@ -194,42 +192,40 @@ export default function ProducerCheckPage() {
 
   return (
     <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-6">
-      <GazetteHeader
-        title="Producer Check"
-        subtitle="Are you the one the law points at? Four questions, answered from the statute."
-      />
-      <p className="text-text-secondary text-body leading-relaxed max-w-[65ch]">
-        Packaging laws don&apos;t all make the brand pay. Some name the franchisor, some the first
-        seller, some whoever imports the packaging. Tell us what you make, where you sell and how
-        you&apos;re set up, and we&apos;ll show who owes the obligation in each of your markets, with
-        the citation.
-      </p>
+      <GazetteHeader title="Producer Check" subtitle="Who's the obligated producer?" />
+      <div className="space-y-1 text-body leading-relaxed max-w-[65ch]">
+        <p className="text-text-secondary">
+          Packaging EPR laws don&apos;t always name the brand. Depending on the region, it&apos;s the brand
+          owner, franchisor, first seller or importer.
+        </p>
+        <p className="text-text-primary">Answer 4 questions → see who owes in each region, with citations.</p>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 items-start">
         <section
           aria-label="Your answers"
           className="rounded-xl border border-border-default bg-bg-secondary p-4 sm:p-5 space-y-5"
         >
-          <ProducerQuestions d={d} regionHint="Pick at least one market to see an answer." />
+          <ProducerQuestions d={d} regionHint="Select at least one region." />
         </section>
 
         <section aria-label="Who owes the obligation" className="space-y-4">
           {!hasMarkets ? (
-            <EmptyHint>Pick where you sell, and the answer for each market appears here.</EmptyHint>
+            <EmptyHint>Select where you sell to see the obligated producer in each region.</EmptyHint>
           ) : !packagingInPlay ? (
             <div className="rounded-lg border border-border-default bg-bg-secondary p-4 space-y-2">
-              <h2 className="font-serif text-lg text-text-primary">Not encoded for your products yet</h2>
+              <h2 className="font-serif text-lg text-text-primary">Products not yet covered</h2>
               <p className="text-sm text-text-secondary">
-                Our cited producer rules cover packaging so far. For{' '}
+                Cited producer rules cover packaging only. For{' '}
                 {draft.role === 'recycler'
                   ? 'recyclers and waste operators'
                   : draft.streams.map(streamLabel).join(', ').toLowerCase()}
-                , who counts as the producer is worked out market by market in an Exposure Snapshot.
-                Saving your answers still filters the rest of Atlas to the laws that cover you.
+                , an Exposure Snapshot determines the obligated producer region by region. Saved answers
+                still filter Atlas to the laws that apply.
               </p>
             </div>
           ) : isError ? (
-            <EmptyHint>We couldn&apos;t load the producer rules just now. Try again in a moment.</EmptyHint>
+            <EmptyHint>Producer rules failed to load. Try again shortly.</EmptyHint>
           ) : isLoading ? (
             <EmptyHint>Loading the cited rules…</EmptyHint>
           ) : (
@@ -237,7 +233,7 @@ export default function ProducerCheckPage() {
               {/* At a glance: one line per market, so the answer and the offer sit above the fold. */}
               {(matched.length > 0 || uncovered.length > 0) && (
                 <div className="rounded-xl border border-border-default bg-bg-secondary p-4">
-                  <h2 className="font-serif text-lg text-text-primary mb-2">Who the law points at</h2>
+                  <h2 className="font-serif text-lg text-text-primary mb-2">Obligated producer by region</h2>
                   <ul className="divide-y divide-border-default">
                     {matched.map(row => (
                       <li key={cardId(row)} className="py-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
@@ -248,7 +244,7 @@ export default function ProducerCheckPage() {
                           )}
                         </a>
                         <span className="text-sm text-text-primary font-medium text-right">
-                          {row.liable_party_label ?? 'See the rule'}
+                          {row.liable_party_label ?? 'See rule'}
                           <span className="ml-2 text-meta uppercase tracking-wider text-text-muted">{row.confidence}</span>
                         </span>
                       </li>
@@ -256,40 +252,39 @@ export default function ProducerCheckPage() {
                     {uncovered.map(m => (
                       <li key={m} className="py-2 flex flex-wrap items-baseline justify-between gap-x-3">
                         <span className="text-sm text-text-secondary">{m}</span>
-                        <span className="text-sm text-urgency-medium font-medium">Unknown: no cited rule held</span>
+                        <span className="text-sm text-urgency-medium font-medium">Unknown: no cited rule</span>
                       </li>
                     ))}
                   </ul>
                   {uncovered.length > 0 && (
                     <p className="text-xs text-text-muted mt-2">
-                      Unknown is <em>not</em> the same as exempt. We haven&apos;t researched who owes the
-                      obligation there, so we won&apos;t guess.
+                      Unknown is <em>not</em> exempt. These regions are not yet researched.
                     </p>
                   )}
                   {usPickedWithoutStates && (
                     <p className="text-xs text-text-muted mt-2">
-                      US: we hold cited packaging rules for{' '}
-                      {coveredUsStates.map(marketLabel).sort().join(', ')}. Pick your states to narrow
-                      this. Other states: no cited rule held, which is not the same as no obligation.
+                      US: cited packaging rules for{' '}
+                      {coveredUsStates.map(marketLabel).sort().join(', ')}. Select states to narrow.
+                      Other states have no cited rule, which does not mean no obligation.
                     </p>
                   )}
                   {draft.regions.some(r => SUPRANATIONAL.has(r)) && (
                     <p className="text-xs text-text-muted mt-2">
-                      EU: the Packaging Regulation sets common rules, but producer registration and fees
-                      stay national. Pick the member states you sell into for an answer.
+                      EU: the Packaging Regulation sets common rules; producer registration and fees are
+                      national. Select member states for an answer.
                     </p>
                   )}
                 </div>
               )}
 
               {matched.length === 0 && uncovered.length === 0 && (
-                <EmptyHint>Pick a country or a US state to see who owes the obligation there.</EmptyHint>
+                <EmptyHint>Select a country or US state to see the obligated producer.</EmptyHint>
               )}
 
               {offerBox}
 
               {matched.length > 0 && (
-                <h2 className="font-serif text-lg text-text-primary pt-2">The detail, with citations</h2>
+                <h2 className="font-serif text-lg text-text-primary pt-2">Rules and citations</h2>
               )}
               {matched.map(row => (
                 <div key={cardId(row)} id={cardId(row)} className="space-y-1 scroll-mt-20">
@@ -301,8 +296,8 @@ export default function ProducerCheckPage() {
                   <AttributionCard row={row} sourcing={sourcing} />
                   {draft.franchised === null && row.applied?.franchised != null && (
                     <p className="text-xs text-urgency-medium px-1">
-                      This assumes you have no franchisees. If you do, the answer here changes. Answer
-                      the franchise question to see it.
+                      Assumes no franchisees. If you have them, answer the franchise question; the result
+                      changes.
                     </p>
                   )}
                 </div>
@@ -322,7 +317,7 @@ export default function ProducerCheckPage() {
           planLabel={offer.label}
           heading={offer.heading}
           source={`producer_check_${offer.plan}`}
-          intro="We'll reply personally to set up a short scoping call. You get a written scope before any commitment."
+          intro="We reply personally to set up a short scoping call. A written scope comes before any commitment."
           defaultMessage={answersSummary(draft)}
           submitLabel="Get in touch"
           onClose={() => setOffer(null)}

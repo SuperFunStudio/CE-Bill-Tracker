@@ -177,11 +177,11 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
       <div className="border border-green-accent/40 bg-green-dark/30 rounded-lg p-6 text-center space-y-2">
         <p className="font-serif text-text-primary text-lg">Check your inbox to confirm.</p>
         <p className="text-text-secondary text-body">
-          We just emailed <span className="text-text-primary">{email}</span> a confirmation link.
-          Click it and your updates start — until then nothing else is sent.
+          Confirmation link sent to <span className="text-text-primary">{email}</span>. Updates start
+          once you confirm; nothing else is sent before then.
         </p>
         <p className="text-text-muted text-xs">
-          Wrong address, or nothing after a few minutes? Check spam, then{' '}
+          If nothing arrives in a few minutes, check spam or{' '}
           <button
             type="button"
             onClick={() => setStatus('idle')}
@@ -199,10 +199,10 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
     return (
       <div className="border border-green-accent/40 bg-green-dark/30 rounded-lg p-6 text-center space-y-2">
         <CheckIcon className="text-3xl mx-auto text-green-accent" />
-        <p className="font-serif text-text-primary text-lg">You&apos;re on the list.</p>
+        <p className="font-serif text-text-primary text-lg">Subscribed.</p>
         <p className="text-text-secondary text-body">
-          We&apos;ll send updates to <span className="text-text-primary">{email}</span> as matching
-          legislation moves. No charge, unsubscribe anytime.
+          Updates go to <span className="text-text-primary">{email}</span> as matching legislation
+          moves. Free; unsubscribe anytime.
         </p>
       </div>
     );
@@ -219,7 +219,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           values={selectedJurisdictions}
           onChange={setSelectedJurisdictions}
           options={jurisdictionOptions}
-          placeholder="All jurisdictions"
+          placeholder="All regions"
         />
         <MultiSelect
           label="Materials & Products"
@@ -237,8 +237,8 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
         />
       </div>
       <p className="text-text-muted text-xs">
-        Leave a field unselected to follow everything in it.
-        {regionSel['EU']?.included && ' The EU entry covers EU-wide measures — follow member states individually from the same list.'}
+        Leave a field empty to follow all of it.
+        {regionSel['EU']?.included && ' The EU entry covers EU-wide measures only. Select member states separately.'}
       </p>
 
       {/* US state drill-down — the one sub-jurisdiction level we ingest, so it opens under the row
@@ -270,7 +270,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
                 ))}
               </div>
               <p className="text-text-muted text-xs mt-1">
-                {usSel.codes.length > 0 ? `${usSel.codes.length} selected` : 'Select one or more jurisdictions.'}
+                {usSel.codes.length > 0 ? `${usSel.codes.length} selected` : 'Select one or more states.'}
               </p>
             </div>
           )}

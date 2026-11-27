@@ -66,11 +66,11 @@ export default function PricingPage() {
           Book a scoping call →
         </button>
         <p className="text-sm text-text-muted">
-          Not sure yet?{' '}
+          Or{' '}
           <Link href="/producer-check" className="text-green-accent hover:underline">
-            Run the free Producer Check
+            run the free Producer Check
           </Link>{' '}
-          to see who the packaging law points at in each of your markets.
+          to see the obligated producer in each region.
         </p>
       </section>
 
@@ -128,7 +128,7 @@ export default function PricingPage() {
         </div>
         <button
           onClick={() => open({
-            plan: 'api', label: 'Data licensing', heading: 'Licence the Atlas corpus',
+            plan: 'api', label: 'Data licensing', heading: 'License the Atlas corpus',
             source: 'pricing_data', engagement: false,
           })}
           className="shrink-0 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 text-sm font-medium text-green-accent hover:opacity-90 transition-opacity"
@@ -145,8 +145,8 @@ export default function PricingPage() {
           source={modal.source}
           intro={
             modal.engagement
-              ? 'Tell us where to reach you and a little about the work. We’ll reply personally to set up a scoping call.'
-              : 'Tell us where to reach you and what you would build on the data. We’ll reply personally.'
+              ? 'Share your contact details and the work in question. We reply personally to set up a scoping call.'
+              : 'Share your contact details and what you would build on the data. We reply personally.'
           }
           messagePlaceholder={modal.engagement ? ENGAGEMENT_MESSAGE_PROMPT : undefined}
           submitLabel="Get in touch"

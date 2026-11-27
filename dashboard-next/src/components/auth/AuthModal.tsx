@@ -110,8 +110,7 @@ export function AuthModal() {
             <h2 className="font-serif text-xl text-text-primary">Check your email</h2>
             <p className="text-text-secondary text-sm leading-relaxed">
               We sent a verification link to <span className="text-text-primary font-medium">{email}</span>.
-              Click it to confirm your address — your free 7-day Pro trial unlocks automatically the
-              moment you do.
+              Confirm your address with it to activate your account.
             </p>
             <button
               onClick={async () => { try { await resendVerification(); setResent(true); } catch { /* ignore */ } }}
@@ -258,7 +257,7 @@ function friendlyError(err: unknown): string {
     case 'auth/user-not-found':
       return 'Email or password is incorrect.';
     case 'auth/email-already-in-use':
-      return 'That email already has an account — try signing in.';
+      return 'That email already has an account. Sign in instead.';
     case 'auth/weak-password':
       return 'Password should be at least 6 characters.';
     case 'auth/popup-closed-by-user':

@@ -182,7 +182,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
   if (!name || name === code) {
     return (
       <div className="p-6 max-w-3xl mx-auto space-y-4">
-        <GazetteHeader title="Unknown jurisdiction" />
+        <GazetteHeader title="Unknown region" />
         <p className="text-text-secondary text-body">
           We don&rsquo;t recognize &ldquo;{code}&rdquo;.{' '}
           <Link href="/states/" className="text-green-accent hover:underline">Back to Rankings</Link>
@@ -193,10 +193,10 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
 
   return (
     <div className="p-6 max-w-3xl mx-auto space-y-6">
-      <GazetteHeader title={name} subtitle="Circular-economy activity & incentives" />
+      <GazetteHeader title={name} subtitle="Circular-economy law and incentives" />
 
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <Link href="/states/" className="link-quiet text-sm text-text-secondary">All standings</Link>
+        <Link href="/states/" className="link-quiet text-sm text-text-secondary">All rankings</Link>
         <Link
           href={isUS && code !== 'US' ? `/?regions=US&state=${code}` : `/?regions=${region}`}
           className="link-arrow"
@@ -252,13 +252,13 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
 
           {stats.stages.enacted === 0 ? (
             <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-3 text-body text-text-secondary">
-              No enacted EPR law in {name} yet — there&rsquo;s nothing to comply with here.
+              No enacted EPR law in {name} yet.
             </p>
           ) : pathwaysLoading && pathways.length === 0 ? (
             <div className="space-y-2">{[...Array(2)].map((_, i) => <div key={i} className="h-20 bg-bg-secondary rounded animate-pulse" />)}</div>
           ) : pathwaysError ? (
             <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-3 text-body text-text-secondary">
-              Couldn&rsquo;t load compliance details right now — please try again shortly.
+              Compliance details failed to load. Try again shortly.
             </p>
           ) : pathways.length === 0 ? (
             <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-3 text-body text-text-secondary">
@@ -266,15 +266,15 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
             </p>
           ) : actionable.length === 0 ? (
             <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-3 text-body text-text-secondary">
-              {name} has enacted circularity legislation, but none yet imposes a producer-compliance
-              obligation (e.g. labeling, disposal-ban, or study laws).
+              {name} has enacted circularity law, but none imposes a producer obligation yet (for example,
+              labeling, disposal-ban or study laws).
             </p>
           ) : (
             <>
               {!hasPRO && (
                 <p className="rounded-lg border border-border-default bg-bg-tertiary/40 px-4 py-2.5 text-xs text-text-muted">
-                  No producer responsibility organization (PRO) operates in {name} yet — obligations are
-                  met through individual producer filings or state-run programs.
+                  No producer responsibility organization (PRO) operates in {name} yet. Obligations are met
+                  through individual filings or state-run programs.
                 </p>
               )}
               <ul className="space-y-3">
@@ -372,7 +372,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
           <div>
             <h2 className="font-serif text-lg text-text-primary">Notable programs &amp; incentives</h2>
             <p className="text-text-muted text-xs">
-              Curated, non-legislative levers — permanent-fund investment, standing incentive programs, and the like.
+              Curated non-legislative programs, such as permanent-fund investment and standing incentives.
             </p>
           </div>
           <ul className="space-y-3">
@@ -427,7 +427,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
           </>
         ) : (
           <p className="text-text-secondary text-body">
-            No tracked circularity legislation in {name} yet — {isUS ? 'wide-open territory.' : `a ${noun} we’re still building out.`}
+            No tracked circularity legislation in {name} yet.{isUS ? '' : ` Coverage of this ${noun} is in progress.`}
           </p>
         )}
       </section>
@@ -440,7 +440,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
           <div>
             <h2 className="font-serif text-lg text-text-primary">City ordinances</h2>
             <p className="text-text-muted text-xs">
-              Local law in {name}&rsquo;s cities — curated, and not counted in the statewide totals above.
+              Curated city ordinances in {name}. Not counted in the statewide totals above.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -473,7 +473,7 @@ function Stat({ label, value, hint, danger, onClick }: { label: string; value: n
     <button
       type="button"
       onClick={onClick}
-      title={hint ? `${hint} — click to filter` : 'Click to filter the bills below'}
+      title={hint ? `${hint}. Select to filter.` : 'Select to filter the bills below'}
       className={`${base} text-left w-full transition-colors hover:border-text-muted hover:bg-bg-tertiary/40 focus:outline-none focus:border-text-primary`}
     >
       {inner}

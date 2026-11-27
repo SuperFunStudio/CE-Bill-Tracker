@@ -698,27 +698,27 @@ export function ResearchWall({ wall, onSignIn }: { wall: 'signin' | 'upgrade'; o
     <div className="rounded-lg border border-green-accent/40 bg-green-dark/40 p-5 space-y-4">
       <div className="space-y-1">
         <h2 className="font-serif text-lg text-text-primary">
-          {wall === 'signin' ? 'That was your free question' : 'Keep the conversation going'}
+          {wall === 'signin' ? 'Free question used' : 'Continue with Pro'}
         </h2>
         <p className="text-body text-text-secondary">
           {wall === 'signin'
-            ? 'Create a free account, then share the Atlas with a colleague to get a month of Pro free — follow-ups and new questions included.'
-            : 'Your free question is saved in My Library. Share the Atlas with a colleague and get a month of Pro free — follow-ups and new questions included.'}
+            ? 'Create a free account, then share Atlas with a colleague for a free month of Pro, including follow-ups and new questions.'
+            : 'Your free question is saved in My Library. Share Atlas with a colleague for a free month of Pro, including follow-ups and new questions.'}
         </p>
       </div>
       <div className="max-w-md">
         <ReferralUnlock
           source="ask_wall"
           gateFeature="ask"
-          heading="Get a month of Pro free"
-          blurb="When a colleague creates a free account through your link, your month of Pro starts. No card needed."
-          shareTitle="Ask the Atlas — circular-economy law, answered with citations"
+          heading="A free month of Pro"
+          blurb="Your month of Pro starts when a colleague creates a free account with your link. No card required."
+          shareTitle="Ask the Atlas: circular-economy law, answered with citations"
         />
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         {wall === 'signin' && (
           <button type="button" onClick={onSignIn} className="text-text-secondary underline-offset-2 hover:text-text-primary hover:underline">
-            Already have an account? Sign in
+            Have an account? Sign in
           </button>
         )}
         <Link href="/pricing" onClick={() => track('cta_click', { entry_source: 'ask_wall_plans' })} className="link-arrow text-text-secondary">
@@ -849,7 +849,7 @@ export function ResearchThread({ research }: { research: ResearchState }) {
       {/* Picking a question back up after a reload (resume) — no drop happened, so no alarm. */}
       {recovering && !dropped && (
         <div className="space-y-3 border-t border-border-default pt-6">
-          <p className="text-sm text-text-secondary">Picking up where you left off — fetching your answer…</p>
+          <p className="text-sm text-text-secondary">Resuming. Fetching your answer…</p>
           <div className="h-24 w-full animate-pulse rounded-lg bg-bg-tertiary" />
         </div>
       )}
@@ -859,13 +859,13 @@ export function ResearchThread({ research }: { research: ResearchState }) {
       {dropped && (
         <div className="space-y-3 rounded-lg border border-border-default bg-bg-secondary p-4">
           <p className="text-sm text-text-primary">
-            The connection dropped before the answer came back.
-            {!user && ' A long question can take a minute; a steady connection sees it through.'}
+            Connection lost before the answer arrived.
+            {!user && ' Long questions can take a minute.'}
             {/* Careful with the tense: while we're still polling the answer may not exist YET — the
                 server could still be writing it. Claiming "it was saved" before that is true is the
                 kind of small wrongness this audience notices. Only the give-up branch can say it. */}
             {user && (recovering
-              ? " The answer is still being written and saved — we'll show it here the moment it lands. You can leave this page; it'll be waiting in your Library too."
+              ? " The answer is still being written and saved. It will appear here when ready, and in your Library if you leave."
               : ' If it finished, it was saved — check your Library.')}
           </p>
           {recovering && <div className="h-16 w-full animate-pulse rounded-lg bg-bg-tertiary" />}
@@ -900,8 +900,8 @@ export function ResearchThread({ research }: { research: ResearchState }) {
         <div className="space-y-3 border-t border-border-default pt-6">
           <p className="text-sm text-text-secondary">
             {turns.length > 0
-              ? 'Following up on the thread — reading the most relevant bills and synthesizing a cited answer.'
-              : 'Reading the full text of the most relevant bills and synthesizing a cited answer — this takes a moment.'}
+              ? 'Following up: reading the most relevant bills and writing a cited answer.'
+              : 'Reading the full text of the most relevant bills and writing a cited answer. This takes a moment.'}
           </p>
           <div className="h-24 w-full animate-pulse rounded-lg bg-bg-tertiary" />
         </div>

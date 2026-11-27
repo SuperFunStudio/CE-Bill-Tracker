@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — Atlas Circular',
+  title: 'Terms of Service | Atlas Circular',
   description:
     'The terms governing use of Atlas Circular — the circularity-legislation intelligence ' +
     'service: accounts, subscriptions, acceptable use, data, disclaimers, and liability.',
@@ -79,7 +79,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={4} title="Subscriptions, trials & billing">
+      <Section n={4} title="Subscriptions & billing">
         <p>
           The Service offers a free tier and paid subscriptions (&quot;Pro&quot;), as described on
           our{' '}
@@ -90,11 +90,7 @@ export default function TermsPage() {
           payment processor. Pricing, including any founding-member or promotional offer, is governed
           by the terms presented at the time of purchase.
         </p>
-        <p>
-          Paid plans may begin with a free trial. If you do not cancel before the trial ends, the
-          plan converts to a paid subscription and your payment method is charged. Subscriptions
-          renew automatically until cancelled.
-        </p>
+        <p>Subscriptions renew automatically until cancelled.</p>
         <p>
           You may cancel at any time from your account&apos;s billing portal. Cancellation stops
           future renewals; you retain access through the end of the period already paid for. Except
@@ -170,9 +166,9 @@ export default function TermsPage() {
         <p>
           We collect and process account and usage information to operate the Service, including email
           for authentication and alerts. We do not sell your personal information. You may unsubscribe
-          from non-essential emails at any time. For questions about data handling, contact{' '}
-          <a href="mailto:kenny@superfun.studio" className="text-green-accent hover:underline">
-            kenny@superfun.studio
+          from non-essential emails at any time. For questions about data handling,{' '}
+          <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+            contact us
           </a>
           .
         </p>
@@ -226,9 +222,9 @@ export default function TermsPage() {
 
       <Section n={15} title="Contact">
         <p>
-          Questions about these Terms? Email{' '}
-          <a href="mailto:kenny@superfun.studio" className="text-green-accent hover:underline">
-            kenny@superfun.studio
+          For questions about these Terms,{' '}
+          <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+            contact us
           </a>
           .
         </p>

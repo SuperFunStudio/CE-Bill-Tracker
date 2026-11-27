@@ -22,24 +22,20 @@ export function ClassificationBadge({
       : null;
   const tooltip =
     `Screened against fixed circularity criteria, then ` +
-    `${bill.reviewed ? 'spot-reviewed by a human' : 'auto-classified'}.` +
+    `${bill.reviewed ? 'reviewed by a person' : 'auto-classified'}.` +
     (confidence ? ` ${confidence}.` : '');
 
   return (
     <span className={`inline-flex flex-wrap items-center gap-1.5 text-xs text-text-muted ${className}`} title={tooltip}>
-      <span className="text-text-secondary">Relevance:</span>
+      <span className="text-text-secondary">Circularity-relevant</span>
       <span>
-        auto-classified circularity-relevant
-        {bill.reviewed && (
-          <>
-            {' · '}
-            <span className="text-green-accent">reviewed</span>
-          </>
-        )}
+        {' · '}
+        {bill.reviewed ? <span className="text-green-accent">Reviewed</span> : 'Auto-classified'}
+        {confidence && <> · {confidence}</>}
       </span>
       {showLink && (
         <Link href="/methodology" className="text-green-accent hover:underline">
-          How we decide what counts →
+          Methodology →
         </Link>
       )}
     </span>

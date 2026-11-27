@@ -10,7 +10,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PrincipleIcon } from './leverVisuals';
-import { CostPanel, costHeadline } from './CostPanel';
+import { CostPanel, CostStats } from './CostPanel';
 import { lawName } from './lawName';
 import { track } from '@/lib/analytics';
 import {
@@ -87,6 +87,30 @@ function formatThreshold(value: number, unit: string | null): string {
   return `${value.toLocaleString()}${u ? ` ${u}` : ''}`;
 }
 
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
+/** True when the obligation text already states the threshold ("minimum two trips" + threshold 2), so
+ *  the parenthetical would only repeat it (Copy Principles #9). */
+function statesThreshold(action: string | null, value: number): boolean {
+  if (!action) return false;
+  const a = action.toLowerCase();
+  const forms = [String(value), value.toLocaleString('en')].map(x => x.replace(/[.,]/g, '\\$&'));
+  if (new RegExp(`(^|[^\\d.,])(${forms.join('|')})(?!\\d)`).test(a)) return true;
+  const word = Number.isInteger(value) ? NUMBER_WORDS[value] : undefined;
+  return word ? new RegExp(`\\b${word}\\b`).test(a) : false;
+}
+
+/** The reviewed split under the coverage row. Templated so every case reads true: none reviewed, all
+ *  reviewed, or a mix (the old "N reviewed; the rest are…" broke when N was the total). */
+function reviewedLine(reviewed: number, total: number): string {
+  if (total === 0) return '';
+  if (reviewed >= total) return total === 1 ? 'Reviewed.' : `All ${total.toLocaleString()} reviewed.`;
+  if (reviewed === 0) return 'All auto-classified; none reviewed yet.';
+  return `${reviewed.toLocaleString()} reviewed · ${(total - reviewed).toLocaleString()} auto-classified.`;
+}
+
+const plural = (n: number, one: string, many: string) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+
 function toggle(list: string[], v: string) {
   return list.includes(v) ? list.filter(x => x !== v) : [...list, v];
 }
@@ -148,8 +172,38 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
 
   return (
     <div className="space-y-6">
+      {/* ── Coverage ── stat row first (it answers "how much is here"), then the filters that move it. */}
+      {data && (
+        <div className="space-y-1">
+          <p className="text-body text-text-secondary">
+            <span className="text-text-primary font-semibold">{data.coverage.signals.toLocaleString()}</span>{' '}
+            {data.coverage.signals === 1 ? 'obligation' : 'obligations'} ·{' '}
+            <span className="text-text-primary font-semibold">{data.coverage.laws.toLocaleString()}</span>{' '}
+            {filters.lawStatus === 'enacted'
+              ? (data.coverage.laws === 1 ? 'law' : 'laws')
+              : (data.coverage.laws === 1 ? 'measure' : 'measures')} ·{' '}
+            <span className="text-text-primary font-semibold">{data.coverage.jurisdictions}</span>{' '}
+            {data.coverage.jurisdictions === 1 ? 'region' : 'regions'}
+            {loading && <span className="text-text-muted"> · Updating…</span>}
+          </p>
+          <p className="text-meta text-text-muted">
+            Every obligation cites its source clause. {reviewedLine(data.coverage.reviewed, data.coverage.signals)}
+          </p>
+          {(filters.markets.length > 0 || selectionLabel) && (
+            <p className="text-meta text-text-muted">
+              Filtered to: {[...filters.markets.map(jurisdictionLabel), selectionLabel].filter(Boolean).join(' · ')}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* ── Filters ── */}
       <section className="rounded-xl border border-border-default bg-bg-secondary p-4 sm:p-5 space-y-4 print:hidden">
+        <div className="space-y-1 text-xs text-text-secondary">
+          <p className="text-text-primary text-sm">Filter by material, format and region.</p>
+          <p><span className="font-semibold text-text-primary">General:</span> applies to all covered packaging</p>
+          <p><span className="font-semibold text-text-primary">Specific:</span> applies only to your selection</p>
+        </div>
         <ChipRow
           label="Material"
           options={(data?.facets.materials ?? []).filter(f => f.count > 0 || filters.materials.includes(f.key))}
@@ -163,7 +217,7 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
           onToggle={k => update({ forms: toggle(filters.forms, k) }, 'form')}
         />
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-meta uppercase tracking-wider text-text-muted w-20 shrink-0">Markets</span>
+          <span className="text-meta uppercase tracking-wider text-text-muted w-20 shrink-0">Regions</span>
           {filters.markets.map(m => (
             <button
               key={m}
@@ -178,9 +232,9 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
             value=""
             onChange={e => e.target.value && update({ markets: [...filters.markets, e.target.value] }, 'market')}
             className="rounded-lg border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-secondary"
-            aria-label="Add a market"
+            aria-label="Add a region"
           >
-            <option value="">{filters.markets.length ? '+ Add market' : 'All markets — add one'}</option>
+            <option value="">{filters.markets.length ? '+ Add region' : 'All regions'}</option>
             {(data?.facets.jurisdictions ?? [])
               .filter(j => !filters.markets.includes(j.code))
               .sort((a, b) => jurisdictionLabel(a.code).localeCompare(jurisdictionLabel(b.code)))
@@ -198,7 +252,7 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
               checked={filters.lawStatus === 'enacted'}
               onChange={e => update({ lawStatus: e.target.checked ? 'enacted' : 'all' }, 'law_status')}
             />
-            Enacted law only
+            Enacted laws only
           </label>
           <label className="inline-flex items-center gap-2">
             <input
@@ -206,7 +260,7 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
               checked={filters.reviewedOnly}
               onChange={e => update({ reviewedOnly: e.target.checked }, 'reviewed_only')}
             />
-            Human-reviewed only
+            Reviewed only
           </label>
           <span className="flex-1" />
           {anyFilter && (
@@ -220,32 +274,18 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
         </div>
       </section>
 
-      {/* ── Coverage ── */}
-      {data && (
-        <p className="text-text-secondary text-body">
-          <span className="text-text-primary font-medium">{data.coverage.signals.toLocaleString()} design obligations</span>{' '}
-          from {data.coverage.laws.toLocaleString()} {filters.lawStatus === 'enacted' ? 'enacted laws' : 'laws and bills'} in{' '}
-          {data.coverage.jurisdictions} jurisdictions
-          {filters.markets.length > 0 && <> ({filters.markets.map(jurisdictionLabel).join(', ')})</>}
-          {selectionLabel && <> for {selectionLabel}</>}.{' '}
-          <span className="text-text-muted">
-            {data.coverage.reviewed.toLocaleString()} reviewed by our team; the rest are extracted from the law text and cite it.
-          </span>
-          {loading && <span className="text-text-muted"> Updating…</span>}
-        </p>
-      )}
       {data?.costs && data.costs.markets.length > 0 && (
         <p className="text-text-secondary text-sm print:hidden">
-          {costHeadline(data.costs)}{' '}
-          <a href="#costs" className="text-green-accent hover:opacity-80">
-            See what it can cost ↓
+          <CostStats costs={data.costs} />
+          <a href="#costs" className="ml-2 text-green-accent hover:opacity-80">
+            See costs ↓
           </a>
         </p>
       )}
       {!data && loading && <p className="text-text-muted text-body">Loading the guide…</p>}
       {error && <p className="text-urgency-high text-body">{error}</p>}
       {data && levers.length === 0 && !loading && (
-        <p className="text-text-secondary text-body">No obligations match this selection. Try removing a filter.</p>
+        <p className="text-text-secondary text-body">No obligations match this selection. Remove a filter to widen it.</p>
       )}
 
       {/* ── Principles ── */}
@@ -273,26 +313,21 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
  *  (malus), `rewarded` ones lower it (bonus). */
 function FeeEffect({ lever }: { lever: GuideLever }) {
   const all = [...lever.general, ...lever.specific];
-  const where = (t: string) => [...new Set(all.filter(s => s.obligation_type === t).map(s => jurisdictionLabel(s.jurisdiction)))].sort();
+  const label = (code: string) => (code === 'EU' ? 'EU' : jurisdictionLabel(code));
+  const where = (t: string) => [...new Set(all.filter(s => s.obligation_type === t).map(s => label(s.jurisdiction)))].sort();
   const up = where('penalized');
   const down = where('rewarded');
   if (!up.length && !down.length) return null;
   const list = (xs: string[]) => (xs.length > 5 ? `${xs.slice(0, 5).join(', ')} +${xs.length - 5}` : xs.join(', '));
   return (
-    <p className="text-xs text-text-secondary mt-1">
-      <span className="text-meta uppercase tracking-wider text-text-muted mr-1">Fees</span>
+    <div className="text-xs text-text-secondary mt-1 space-y-0.5">
       {up.length > 0 && (
-        <>
-          <span className="text-urgency-medium">raised</span> for ignoring it in {list(up)}
-        </>
+        <p><span className="text-urgency-medium">Higher fees</span> for non-compliance in: {list(up)}</p>
       )}
-      {up.length > 0 && down.length > 0 && ' · '}
       {down.length > 0 && (
-        <>
-          <span className="text-green-accent">lowered</span> for doing it in {list(down)}
-        </>
+        <p><span className="text-green-accent">Lower fees</span> in: {list(down)}</p>
       )}
-    </p>
+    </div>
   );
 }
 
@@ -355,8 +390,7 @@ function LeverSection({
         <div className="min-w-0">
           <h3 className="font-serif text-xl text-text-primary">{LEVER_NAME[lever.lever] ?? lever.lever}</h3>
           <p className="text-text-secondary text-sm">
-            {lever.statement} · {lever.laws} {lever.laws === 1 ? 'law' : 'laws'}, {lever.jurisdictions.length}{' '}
-            {lever.jurisdictions.length === 1 ? 'jurisdiction' : 'jurisdictions'}
+            {lever.statement} · {plural(lever.laws, 'law', 'laws')} · {plural(lever.jurisdictions.length, 'region', 'regions')}
           </p>
           <FeeEffect lever={lever} />
         </div>
@@ -364,7 +398,7 @@ function LeverSection({
       <div className="grid gap-px bg-border-default md:grid-cols-2">
         <SignalBlock
           title="General"
-          caption="Applies to all packaging these laws cover"
+          caption="Applies to all covered packaging"
           signals={lever.general}
           showTags={false}
           matLabel={matLabel}
@@ -374,7 +408,7 @@ function LeverSection({
         />
         <SignalBlock
           title={selectionLabel ? `Specific to ${selectionLabel}` : 'Specific to a material or format'}
-          caption={selectionLabel ? 'Only applies to what you selected' : 'Limited to the materials or formats tagged'}
+          caption={selectionLabel ? 'Applies only to your selection' : 'Applies only to the tagged materials or formats'}
           signals={lever.specific}
           showTags
           matLabel={matLabel}
@@ -462,14 +496,14 @@ function SignalRow({
           </span>
         ))}
         {s.review_status !== 'unreviewed' && (
-          <span className="text-[11px] text-green-accent" title="Checked against the law by our team">
+          <span className="text-[11px] text-green-accent" title="Reviewed against the law text">
             ✓ reviewed
           </span>
         )}
       </div>
       <p className="text-text-primary">
         {s.action}
-        {s.threshold_value != null && (
+        {s.threshold_value != null && !statesThreshold(s.action, s.threshold_value) && (
           <span className="text-text-muted"> ({formatThreshold(s.threshold_value, s.threshold_unit)})</span>
         )}
       </p>

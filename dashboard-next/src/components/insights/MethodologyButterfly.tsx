@@ -22,12 +22,12 @@ export function MethodologyButterfly() {
     <figure className="space-y-3 rounded-lg border border-border-default bg-bg-secondary p-4 sm:p-5 lg:-mx-24 xl:-mx-40">
       <ButterflyExplorer bills={bills ?? null} haloColor="var(--bg-secondary)" />
       <figcaption className="text-xs text-text-muted leading-relaxed">
-        {bills?.length ? `All ${bills.length.toLocaleString()} tracked laws and bills` : 'Every tracked law and bill'} on the{' '}
+        {bills?.length ? `All ${bills.length.toLocaleString()} tracked measures` : 'Every tracked measure'} on the{' '}
         <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer"
-          className="text-green-accent hover:underline">Ellen MacArthur Foundation butterfly</a>: the technical cycle on the
-        right, the biological on the left, meeting at the user. Each step counts the bills whose instrument, materials or
-        extracted provisions place them there; a bill can sit at several steps. Darker means more law. Hatched marks a gap:
-        we found no law for that step. See how any country fills it in, or compare two, on{' '}
+          className="text-green-accent hover:underline">Ellen MacArthur Foundation butterfly</a>: technical cycle on the
+        right, biological cycle on the left. Each category counts the measures whose instrument, materials or
+        provisions place them there; one measure can appear in several. Darker means more law; hatched means none
+        found. Compare countries in{' '}
         <Link href="/insights/" className="text-green-accent hover:underline">Insights</Link>.
       </figcaption>
     </figure>

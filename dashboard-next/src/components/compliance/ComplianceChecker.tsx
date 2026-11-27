@@ -43,10 +43,10 @@ export function ComplianceChecker({ regionParams }: { regionParams: { region?: s
 
   return (
     <section className="rounded-xl border border-border-default bg-bg-tertiary/30 p-5">
-      <h2 className="font-serif text-2xl text-text-primary">Does this apply to my products?</h2>
+      <h2 className="font-serif text-2xl text-text-primary">Laws covering your products</h2>
       <p className="text-text-secondary text-sm mt-1">
-        Pick what you make to see the enacted EPR laws that cover it and your next step. Use the{' '}
-        <span className="text-text-primary">Regions</span> filter above to change jurisdictions.
+        Select what you make to see the enacted EPR laws that cover it. Change regions with the{' '}
+        <span className="text-text-primary">Regions</span> filter above.
       </p>
 
       {/* Material picker */}
@@ -87,7 +87,7 @@ export function ComplianceChecker({ regionParams }: { regionParams: { region?: s
           <p className="text-text-muted text-sm py-6 text-center">
             {pathways.length === 0
               ? 'No enacted laws with a mapped compliance pathway in the selected regions yet.'
-              : 'No laws match those materials — try a broader selection.'}
+              : 'No laws match those materials. Broaden the selection.'}
           </p>
         ) : (
           <>

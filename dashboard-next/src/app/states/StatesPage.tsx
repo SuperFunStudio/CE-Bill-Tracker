@@ -67,7 +67,7 @@ export default function StatesPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-12 p-4 sm:p-6">
       <div className="space-y-5">
-        <GazetteHeader title="Rankings" subtitle="Benchmarking the regions enabling the circular economy" />
+        <GazetteHeader title="Rankings" subtitle="Regions ranked by circular-economy law" />
         <WorldStandings />
       </div>
 
@@ -102,7 +102,7 @@ function RankingsButterfly({ regions, setRegions, scopeName }: {
         <div>
           <h2 id="rank-butterfly-title" className="font-serif text-2xl text-text-primary">What the laws cover</h2>
           <p className="mt-1 text-sm text-text-muted">
-            Laws in force in {scopeName}, placed on the circular-economy butterfly. Click a step to see its laws.
+            Laws in force in {scopeName}, by butterfly category. Select a category to see its laws.
           </p>
         </div>
         <RegionFilter
@@ -172,8 +172,8 @@ function UsStandings() {
 
       <p className="text-text-secondary text-body -mt-2">
         {sortBy === 'enacted'
-          ? 'Ranked by bills signed into law. The bar shows each state’s momentum — how far its bills have advanced.'
-          : 'Ranked by total bills introduced. The bar shows each state’s momentum — how far its bills have advanced.'}
+          ? 'Ranked by bills enacted. Bars show momentum: how far each state’s bills have advanced.'
+          : 'Ranked by bills introduced. Bars show momentum: how far each state’s bills have advanced.'}
       </p>
 
       {/* Momentum legend */}
@@ -240,9 +240,9 @@ function UsStandings() {
 
       {dormant.length > 0 && (
         <section className="border-t border-border-default pt-5">
-          <h2 className="font-serif text-xl text-text-primary mb-1">On the bench</h2>
+          <h2 className="font-serif text-xl text-text-primary mb-1">No tracked legislation</h2>
           <p className="text-text-secondary text-body mb-3">
-            {dormant.length} states have no tracked circularity legislation yet — wide-open territory.
+            {dormant.length} {dormant.length === 1 ? 'state has' : 'states have'} no tracked circularity legislation yet.
           </p>
           <div className="flex flex-wrap gap-2">
             {dormant.map(r => (
@@ -300,8 +300,7 @@ function RegionStandings() {
       </div>
 
       <p className="text-text-secondary text-body -mt-2">
-        Ranked by tracked laws. The bar shows the share already enacted — national circular-economy law
-        is mostly in force rather than moving through a US-style pipeline.
+        Ranked by tracked laws. Bars show the share enacted; most national law is already in force.
       </p>
 
       {isError ? (
@@ -545,7 +544,7 @@ function WorldStandings() {
           })}
         </ol>
         <p className="mt-2 text-meta text-text-muted">
-          Laws in force per region; the smaller figure is laws and bills in motion.{' '}
+          Laws in force per region. The smaller figure counts pending measures.{' '}
           <span className="tabular-nums">{usRollup.federalActions}</span>{' '}
           <Link href="/federal" className="text-green-accent hover:underline">US federal regulatory actions</Link> are tracked separately.
         </p>

@@ -48,14 +48,34 @@ function marketMax(laws: CostLaw[]): string | null {
   return best?.max_amount ? `penalties up to ${money(best.max_amount, best.currency)}${best.per ? ` ${PER[best.per] ?? `per ${best.per}`}` : ''}` : null;
 }
 
-export function costHeadline(c: GuideCosts): string {
-  const s = c.summary;
-  const parts = [
-    `${s.with_penalty} set penalties${s.with_penalty_amount ? ` (${s.with_penalty_amount} state a maximum)` : ''}`,
-    `${s.with_fees} set fees`,
-    `${s.with_eco_modulation} vary fees by design`,
+/** The cost figures as a stat line: "146 laws set penalties · 78 set fees · 45 vary fees by design".
+ *  The "N state a maximum" sub-count is detail, so it lives in the panel header, not here. */
+export function CostStats({ costs }: { costs: GuideCosts }) {
+  const s = costs.summary;
+  const items = [
+    { n: s.with_penalty, label: s.with_penalty === 1 ? 'law sets penalties' : 'laws set penalties' },
+    { n: s.with_fees, label: s.with_fees === 1 ? 'sets fees' : 'set fees' },
+    { n: s.with_eco_modulation, label: s.with_eco_modulation === 1 ? 'varies fees by design' : 'vary fees by design' },
   ];
-  return `Of the ${s.laws} laws behind this view, ${parts[0]}, ${parts[1]}, and ${parts[2]}.`;
+  return (
+    <span>
+      {items.map((it, i) => (
+        <span key={it.label}>
+          {i > 0 && ' · '}
+          <span className="text-text-primary font-semibold">{it.n.toLocaleString()}</span> {it.label}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Header sentence for the cost panel, the detail layer: the same figures plus the maximum sub-count. */
+function costDetail(c: GuideCosts): string {
+  const s = c.summary;
+  const max = s.with_penalty_amount
+    ? ` ${s.with_penalty_amount.toLocaleString()} of the ${s.with_penalty.toLocaleString()} with penalties state a maximum amount.`
+    : '';
+  return `${s.laws.toLocaleString()} ${s.laws === 1 ? 'law' : 'laws'} in this view.${max}`;
 }
 
 export function CostPanel({
@@ -74,17 +94,20 @@ export function CostPanel({
   return (
     <section id="costs" className="rounded-2xl border border-border-default bg-bg-secondary overflow-hidden scroll-mt-24">
       <header className="border-b border-border-default bg-urgency-medium/5 px-5 py-4 space-y-1">
-        <h3 className="font-serif text-xl text-text-primary">What it can cost</h3>
-        <p className="text-text-secondary text-sm">{costHeadline(costs)}</p>
+        <h3 className="font-serif text-xl text-text-primary">Penalties and fees</h3>
+        <p className="text-text-secondary text-sm"><CostStats costs={costs} /></p>
         <p className="text-meta text-text-muted">
+          {costDetail(costs)}{' '}
           {costs.summary.reviewed === 0
-            ? 'Extracted automatically from each law’s text and not yet reviewed by our team; check the quoted source.'
-            : `${costs.summary.reviewed} of ${costs.summary.facts} figures reviewed by our team (✓); the rest are extracted automatically from the law text, so check the quoted source.`}{' '}
-          A penalty is the law&apos;s maximum for any violation, not only for breaking a design rule.
+            ? 'All figures auto-classified; none reviewed yet. Check the quoted source.'
+            : costs.summary.reviewed >= costs.summary.facts
+              ? `All ${costs.summary.facts} figures reviewed (✓).`
+              : `${costs.summary.reviewed} of ${costs.summary.facts} figures reviewed (✓); the rest are auto-classified. Check the quoted source.`}{' '}
+          Penalties are each law&apos;s maximum for any violation, not only design violations.
         </p>
       </header>
       {costs.markets.length === 0 ? (
-        <p className="p-5 text-sm text-text-muted">The laws in this view don&apos;t state penalties, fees or fee modulation.</p>
+        <p className="p-5 text-sm text-text-muted">No penalties, fees or fee modulation stated in these laws.</p>
       ) : (
         <div className="divide-y divide-border-default">
           {markets.map(m => (
@@ -108,7 +131,7 @@ export function CostPanel({
       )}
       {!marketsSelected && !expandAll && costs.markets.length > MARKET_PREVIEW && (
         <button onClick={() => setShowAll(o => !o)} className="px-5 pb-4 text-xs text-green-accent hover:opacity-80 print:hidden">
-          {showAll ? 'Show fewer markets' : `Show all ${costs.markets.length} markets`}
+          {showAll ? 'Show fewer regions' : `Show all ${costs.markets.length} regions`}
         </button>
       )}
     </section>
@@ -144,7 +167,7 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
               {penalty.per && <> {PER[penalty.per] ?? `per ${penalty.per}`}</>}
             </>
           ) : (
-            <span className="text-text-secondary">penalties apply; the law text doesn&apos;t state an amount</span>
+            <span className="text-text-secondary">amount not stated</span>
           )}
         </p>
       )}
@@ -153,7 +176,7 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
           <span className="text-meta uppercase tracking-wider text-urgency-medium mr-2">Fees</span>
           {fees.reviewed && <Reviewed />}
           {fees.amount_set_elsewhere ? (
-            <span className="text-text-secondary">set by a regulator or producer organisation, not stated in the law</span>
+            <span className="text-text-secondary">set by a regulator or producer organization, not in the law</span>
           ) : (
             <ul className="mt-0.5 space-y-0.5">
               {rates.map((r, i) => (
@@ -170,7 +193,7 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
                 </li>
               )}
               {fees.more > 0 && (allFees || expandAll) && (
-                <li className="text-xs text-text-muted">…and {fees.more} more rates in the law</li>
+                <li className="text-xs text-text-muted">+{fees.more} more rates in the law text</li>
               )}
             </ul>
           )}
@@ -180,7 +203,7 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
         <p>
           <span className="text-meta uppercase tracking-wider text-green-accent mr-2">Fees vary by</span>
           {eco.reviewed && <Reviewed />}
-          <span className="text-text-secondary">{eco.criteria.length ? eco.criteria.join('; ') : 'design criteria set by the producer organisation'}</span>
+          <span className="text-text-secondary">{eco.criteria.length ? eco.criteria.join('; ') : 'design criteria set by the producer organization'}</span>
         </p>
       )}
       {sources.length > 0 && (

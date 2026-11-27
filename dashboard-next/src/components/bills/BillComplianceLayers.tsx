@@ -1,145 +1,90 @@
+import type { ReactNode } from 'react';
 import type { ComplianceDetails } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
 import { presentDimensions } from '@/lib/dimensions';
+import { billStage, cleanValue, deadlineTypeLabel, pairText } from '@/lib/billCopy';
 
 /**
- * The extracted compliance content for a bill — the "primary" layer (covered products, producer
- * obligations, key deadlines), the "secondary" layer (producer definition, fees, enforcement,
- * preemption), and the structured compliance dimensions. Pure/props-only and hook-free, so it renders
- * identically in the client-side BillDetailPanel and in the statically-exported /bill/[id]/[slug] page.
+ * The extracted compliance content for a bill, as one key-value list (Applies to · Products ·
+ * Obligations · Exemptions · Deadlines · Fees · Enforcement · Preemption), then the structured
+ * compliance dimensions. Pure/props-only and hook-free, so it renders identically in the client-side
+ * BillDetailPanel and in the statically-exported /bill/[id]/[slug] page.
+ *
+ * Wording follows the bill's status: a pending bill's obligations and dates are "proposed" (Copy
+ * Principles, "Bill modals"). Empty extractor values ("Not specified") are hidden, not printed.
  */
-export function BillComplianceLayers({ cd }: { cd: ComplianceDetails | null | undefined }) {
+export function BillComplianceLayers({
+  cd,
+  status,
+}: {
+  cd: ComplianceDetails | null | undefined;
+  /** The bill's status. Omit only where it's unknown; the labels then read as for an enacted law. */
+  status?: string | null;
+}) {
   if (!cd) return null;
+  const proposed = status != null && billStage(status) !== 'law';
 
-  const hasPrimary = (cd.covered_products?.length ?? 0) > 0
-    || (cd.producer_obligations?.length ?? 0) > 0
-    || (cd.exemptions?.length ?? 0) > 0
-    || (cd.deadlines?.length ?? 0) > 0;
-  const hasSecondary = cd.producer_definition || cd.fees || cd.enforcement || cd.preemption_notes;
+  const list = (xs: string[] | null | undefined) => (xs ?? []).map(x => cleanValue(x)).filter((x): x is string => Boolean(x));
+  const products = list(cd.covered_products);
+  const obligations = list(cd.producer_obligations);
+  const exemptions = list(cd.exemptions);
+  const deadlines = (cd.deadlines ?? []).filter(d => cleanValue(d.description) || d.date);
+  const appliesTo = cleanValue(cd.producer_definition);
+  const fees = cd.fees ? pairText(cd.fees.structure?.replace(/_/g, ' '), cd.fees.details) : null;
+  const enforcement = cd.enforcement ? pairText(cd.enforcement.agency, cd.enforcement.penalties) : null;
+  const preemption = cleanValue(cd.preemption_notes);
   const dimensions = presentDimensions(cd);
 
-  if (!hasPrimary && !hasSecondary && dimensions.length === 0) return null;
+  const rows: { label: string; body: ReactNode }[] = [];
+  if (appliesTo) rows.push({ label: 'Applies to', body: appliesTo });
+  if (products.length) rows.push({ label: 'Products', body: <Bullets items={products} /> });
+  if (obligations.length) rows.push({ label: proposed ? 'Proposed obligations' : 'Obligations', body: <Bullets items={obligations} /> });
+  if (exemptions.length) rows.push({ label: 'Exemptions', body: <Bullets items={exemptions} /> });
+  if (deadlines.length) {
+    rows.push({
+      label: proposed ? 'Proposed deadlines' : 'Deadlines',
+      body: (
+        <div className="space-y-1">
+          {deadlines.map((d, i) => {
+            const type = deadlineTypeLabel(d.type);
+            const desc = cleanValue(d.description);
+            return (
+              <div key={i} className="flex gap-3">
+                <span className="text-green-accent font-mono text-xs shrink-0 pt-0.5">{formatDate(d.date)}</span>
+                <span className="text-text-primary text-body">
+                  {type && desc ? `${type}: ${desc}` : desc ?? type}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ),
+    });
+  }
+  if (fees) rows.push({ label: 'Fees', body: <Pair p={fees} capitalize /> });
+  if (enforcement) rows.push({ label: 'Enforcement', body: <Pair p={enforcement} /> });
+  if (preemption) rows.push({ label: 'Preemption', body: preemption });
+
+  if (rows.length === 0 && dimensions.length === 0) return null;
 
   return (
     <>
-      {/* ── Primary compliance content ── */}
-      {hasPrimary && (
-        <div className="space-y-3">
-          {cd.covered_products && cd.covered_products.length > 0 && (
-            <div className="border-l-2 border-green-accent/40 pl-3">
-              <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide mb-1">
-                Covered Products
-              </div>
-              <ul className="space-y-0.5">
-                {cd.covered_products.map((p, i) => (
-                  <li key={i} className="text-text-primary text-body flex gap-2">
-                    <span className="text-green-accent/60 shrink-0 select-none">·</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
+      {rows.length > 0 && (
+        <dl className="space-y-3">
+          {rows.map(r => (
+            <div key={r.label} className="border-l-2 border-green-accent/40 pl-3">
+              <dt className="text-text-secondary text-xs font-semibold uppercase tracking-wide mb-1">{r.label}</dt>
+              <dd className="text-text-primary text-body">{r.body}</dd>
             </div>
-          )}
-
-          {cd.producer_obligations && cd.producer_obligations.length > 0 && (
-            <div className="border-l-2 border-green-accent/40 pl-3">
-              <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide mb-1">
-                Producer Obligations
-              </div>
-              <ul className="space-y-0.5">
-                {cd.producer_obligations.map((o, i) => (
-                  <li key={i} className="text-text-primary text-body flex gap-2">
-                    <span className="text-green-accent/60 shrink-0 select-none">·</span>
-                    {o}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Exemptions sit with coverage, not in the secondary layer: "am I de minimis / carved out"
-              is the same question as "am I covered", and covered_products alone reads broader than the
-              law is. Extracted since v1 but never surfaced until now. */}
-          {cd.exemptions && cd.exemptions.length > 0 && (
-            <div className="border-l-2 border-green-accent/40 pl-3">
-              <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide mb-1">
-                Exemptions
-              </div>
-              <ul className="space-y-0.5">
-                {cd.exemptions.map((e, i) => (
-                  <li key={i} className="text-text-primary text-body flex gap-2">
-                    <span className="text-green-accent/60 shrink-0 select-none">·</span>
-                    {e}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {cd.deadlines && cd.deadlines.length > 0 && (
-            <div className="border-l-2 border-green-accent/40 pl-3">
-              <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide mb-1">
-                Key Deadlines
-              </div>
-              <div className="space-y-1">
-                {cd.deadlines.map((d, i) => (
-                  <div key={i} className="flex gap-3">
-                    <span className="text-green-accent font-mono text-xs shrink-0 pt-0.5">{formatDate(d.date)}</span>
-                    <span className="text-text-primary text-body">{d.type}: {d.description}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ── Secondary detail ── */}
-      {hasSecondary && (
-        <div className="border-t border-border-default pt-3 space-y-3 text-body">
-          {cd.producer_definition && (
-            <div>
-              <div className="text-text-muted text-xs uppercase mb-1">Producer Definition</div>
-              <div className="text-text-secondary">{cd.producer_definition}</div>
-            </div>
-          )}
-
-          {cd.fees && (
-            <div>
-              <div className="text-text-muted text-xs uppercase mb-1">Fee Structure</div>
-              <div className="text-text-secondary">
-                <span className="font-medium">
-                  {cd.fees.structure?.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}:{' '}
-                </span>
-                {cd.fees.details}
-              </div>
-            </div>
-          )}
-
-          {cd.enforcement && (
-            <div>
-              <div className="text-text-muted text-xs uppercase mb-1">Enforcement</div>
-              <div className="text-text-secondary">
-                <span className="font-medium">{cd.enforcement.agency}: </span>
-                {cd.enforcement.penalties}
-              </div>
-            </div>
-          )}
-
-          {cd.preemption_notes && (
-            <div>
-              <div className="text-text-muted text-xs uppercase mb-1">Preemption Notes</div>
-              <div className="text-text-secondary">{cd.preemption_notes}</div>
-            </div>
-          )}
-        </div>
+          ))}
+        </dl>
       )}
 
       {/* ── Structured compliance dimensions — each with a verbatim citation (see lib/dimensions.ts) ── */}
       {dimensions.length > 0 && (
         <div className="border-t border-border-default pt-3 space-y-2.5">
           <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
-            Compliance Dimensions
+            Compliance dimensions
           </div>
           {dimensions.map(d => (
             <div key={d.key} className="border-l-2 border-green-accent/40 pl-3">
@@ -156,4 +101,31 @@ export function BillComplianceLayers({ cd }: { cd: ComplianceDetails | null | un
       )}
     </>
   );
+}
+
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-0.5">
+      {items.map((x, i) => (
+        <li key={i} className="flex gap-2">
+          <span className="text-green-accent/60 shrink-0 select-none">·</span>
+          {x}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** "Agency: penalties" with either half alone when the other is empty — never "Not specified: …". */
+function Pair({ p, capitalize = false }: { p: { label: string | null; detail: string | null }; capitalize?: boolean }) {
+  const label = p.label && capitalize ? p.label.charAt(0).toUpperCase() + p.label.slice(1) : p.label;
+  if (label && p.detail) {
+    return (
+      <span className="text-text-secondary">
+        <span className="font-medium text-text-primary">{label}: </span>
+        {p.detail}
+      </span>
+    );
+  }
+  return <span className="text-text-secondary">{label ?? p.detail}</span>;
 }

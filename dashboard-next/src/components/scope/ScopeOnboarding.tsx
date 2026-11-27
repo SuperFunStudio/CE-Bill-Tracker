@@ -56,12 +56,12 @@ export function ScopeOnboarding() {
         <div className="overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="space-y-1">
             <h2 id="scope-onboarding-title" className="font-serif text-xl sm:text-2xl text-text-primary">
-              {signup ? 'One last step: what do you make?' : 'See what’s coming for you.'}
+              {signup ? 'Set your scope' : 'Laws that apply to you'}
             </h2>
             <p className="text-text-secondary text-body leading-relaxed">
               {signup
-                ? 'Your account is set up. Tell us what you make and where you sell, and Atlas will show you the laws and deadlines that apply to you instead of all of them.'
-                : 'Tell us what you make and where you sell. We’ll show the laws and deadlines that apply to you, and skip the ones that don’t.'}
+                ? 'Account created. Set what you make and where you sell; Atlas then shows only the laws and deadlines that apply.'
+                : 'Set what you make and where you sell. Atlas shows the laws and deadlines that apply and hides the rest.'}
             </p>
           </div>
           <ProducerQuestions d={d} />
@@ -90,7 +90,7 @@ export function ScopeOnboarding() {
 
         <div className="shrink-0 flex items-center justify-between gap-3 border-t border-border-default p-4 sm:px-6">
           <button type="button" onClick={dismiss} className="text-sm text-text-muted hover:text-text-secondary">
-            {editing ? 'Cancel' : signup ? 'Skip for now' : 'Prefer the full view? Skip →'}
+            {editing ? 'Cancel' : signup ? 'Skip for now' : 'Skip to the full view →'}
           </button>
           <div className="flex items-center gap-3">
             {editing && (

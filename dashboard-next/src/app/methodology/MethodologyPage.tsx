@@ -31,16 +31,18 @@ const ENGINE = {
 };
 
 const INSTRUMENTS = [
-  'Extended Producer Responsibility (EPR) — incl. shared-responsibility & reverse-logistics regimes abroad',
-  'Deposit Return / bottle bills',
-  'Right to Repair',
-  'Recycled-Content mandates',
-  'Financial incentives (grants, tax credits, procurement)',
-  'Disposal & landfill bans',
-  'Organics diversion / composting',
-  'Labeling & Disclosure',
+  'Extended producer responsibility (EPR), including shared-responsibility and reverse-logistics regimes',
+  'Deposit return (bottle bills)',
+  'Right to repair',
+  'Recycled-content mandates',
+  'Financial incentives: grants, tax credits, procurement',
+  'Disposal and landfill bans',
+  'Organics diversion and composting',
+  'Labeling and disclosure',
   'Preemption (tracked as a countervailing signal)',
 ];
+
+const CONTACT = 'kenny@atlascircular.com';
 
 // The tracked material & product streams, derived from the SAME canonical list the Materials filter
 // and the scope onboarding offer (MATERIAL_CATEGORIES) rather than hand-maintained here. This page
@@ -82,68 +84,71 @@ export default function MethodologyPage() {
 
   return (
     <div className="p-6 space-y-8 max-w-3xl mx-auto">
-      <GazetteHeader title="Methodology" subtitle="Our approach to classifying circular economy laws" />
+      <GazetteHeader title="Methodology" subtitle="How we find, classify and verify circular-economy laws" />
 
-      {/* The lede is the whole page in four sentences: what this is, how much of the world it covers,
-          and what every measure is tested against. The A-to-Z jurisdiction pairs are the coverage
-          claim, so each one links to its profile — a reader can check the claim instead of taking it.
-          Counts are live (or snapshot-backed) and the instrument/stream figures are derived from the
-          lists below, so the sentence can never drift from the section it summarizes. */}
+      {/* The lede states the method, not the product: what is screened, against what, and what comes
+          out. The A-to-Z region pairs are the coverage claim, so each links to its profile — a reader
+          can check the claim instead of taking it. */}
       <p className="text-text-secondary leading-relaxed">
-        <strong className="text-text-primary">Atlas Circular</strong> is a circular economy legislation
-        tracker and analysis engine. The Atlas holds {relevant} measures across {regionCount} regions
-        worldwide — from <J href="/jurisdictions/au/au/">Australia</J> to <J href="/jurisdictions/at/at/">Austria</J>,{' '}
+        Atlas screens legislation against{' '}
+        <a href="#what-we-screen-for" className="text-green-accent hover:underline">fixed circular-economy criteria</a>,
+        classifies each relevant measure and extracts what it requires. Coverage runs from{' '}
+        <J href="/jurisdictions/au/au/">Australia</J> to <J href="/jurisdictions/at/at/">Austria</J>,{' '}
         <J href="/jurisdictions/cn/cn/">China</J> to <J href="/jurisdictions/cl/cl/">Chile</J>, and{' '}
-        <J href="/jurisdictions/us/ky/">Kentucky</J> to <J href="/jurisdictions/ke/ke/">Kenya</J>. Each one is
-        screened against{' '}
-        <a href="#what-we-screen-for" className="text-green-accent hover:underline">
-          a consistent set of circular economy criteria
-        </a>{' '}
-        mapped to the technical and biological cascades — {INSTRUMENTS.length} legal instruments and{' '}
-        {MATERIALS.length} material and product streams.
+        <J href="/jurisdictions/us/ky/">Kentucky</J> to <J href="/jurisdictions/ke/ke/">Kenya</J>.
       </p>
 
-      <section className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-border-default bg-border-default">
-        <div className="bg-bg-card p-4 text-center">
-          <div className="font-serif text-2xl text-text-primary">{ENGINE.universe}</div>
-          <div className="mt-1 text-xs text-text-muted leading-snug">U.S. bills screened wholesale — 50 states, D.C. &amp; federal</div>
+      {/* ── Scope ── Four live (or snapshot-backed) figures. regionCount is the same derivation the
+          pricing page uses; it counts Bill.region, so the United States and the EU are one region each.
+          The Design Guide counts jurisdiction codes instead (each US state separately), which is why its
+          region figure differs — the footnote says so rather than leaving two numbers to disagree. */}
+      <section aria-label="Scope" className="space-y-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-border-default bg-border-default">
+          <div className="bg-bg-card p-4 text-center">
+            <div className="font-serif text-2xl text-text-primary">{ENGINE.universe}</div>
+            <div className="mt-1 text-xs text-text-muted leading-snug">US bills screened</div>
+          </div>
+          <div className="bg-bg-card p-4 text-center">
+            <div className="font-serif text-2xl text-text-primary">{regionCount}</div>
+            <div className="mt-1 text-xs text-text-muted leading-snug">regions with laws in force</div>
+          </div>
+          <div className="bg-bg-card p-4 text-center">
+            <div className="font-serif text-2xl text-green-accent">{relevant}</div>
+            <div className="mt-1 text-xs text-text-muted leading-snug">measures tracked</div>
+          </div>
+          <div className="bg-bg-card p-4 text-center">
+            <div className="font-serif text-2xl text-text-primary">{inForce}</div>
+            <div className="mt-1 text-xs text-text-muted leading-snug">laws in force</div>
+          </div>
         </div>
-        <div className="bg-bg-card p-4 text-center">
-          {/* Live, the same regionCount the lede uses, so the card and the sentence above it can't
-              disagree (it read a hard-coded 37 after the count grew to 50). ENGINE.jurisdictions is
-              only the first-paint fallback inside regionCount. */}
-          <div className="font-serif text-2xl text-text-primary">{regionCount}</div>
-          <div className="mt-1 text-xs text-text-muted leading-snug">jurisdictions worldwide — the EU &amp; national governments across six continents</div>
-        </div>
-        <div className="bg-bg-card p-4 text-center">
-          <div className="font-serif text-2xl text-green-accent">{relevant}</div>
-          <div className="mt-1 text-xs text-text-muted leading-snug">measures flagged as circularity-relevant — the tracked corpus</div>
-        </div>
+        <ul className="space-y-0.5 text-xs text-text-muted leading-relaxed">
+          <li>US bills: all 50 states, D.C. and federal. Figures update as bills move.</li>
+          <li>Regions: countries and the EU. The United States counts once; the Design Guide counts each US state.</li>
+          <li>
+            Measures: every tracked item, including pending, failed and superseded bills. Laws in force count
+            each enacted law once, the figure the <Link href="/" className="text-green-accent hover:underline">homepage globe</Link> shades by.
+          </li>
+        </ul>
       </section>
-      <p className="-mt-4 text-center text-xs text-text-muted">
-        A live snapshot — the engine re-runs as bills move and new sessions open. Of the {relevant} tracked
-        measures, <span className="text-text-secondary">{inForce}</span> are distinct enacted laws in
-        force — the figure the <Link href="/" className="text-green-accent hover:underline">homepage globe</Link>{' '}
-        shades jurisdictions by. The rest are pending, failed, or superseded bills we keep on the record,
-        plus the acts that only <em>amend</em> a law already counted here: those are tracked and searchable
-        like any other, but counting an amendment beside the law it edits would report one regime as two,
-        and would do it hardest to the jurisdictions that legislate by amendment.
-      </p>
 
-      {/* Anchor target for the lede's "a consistent set of circular economy criteria" link. scroll-mt
-          clears the sticky nav so the heading isn't parked under it on arrival. */}
+      {/* ── What we screen for ── Anchor target for the lede's criteria link. scroll-mt clears the
+          sticky nav so the heading isn't parked under it on arrival. */}
       <section id="what-we-screen-for" className="scroll-mt-20 space-y-3">
         <h2 className="font-serif text-xl text-text-primary">What we screen for</h2>
+        <p className="text-text-secondary text-body">
+          <span className="text-text-primary font-medium">{INSTRUMENTS.length} legal instruments × {MATERIALS.length} material streams</span>,
+          mapped to the technical and biological cycles. Select a category to see its bills.
+        </p>
         <MethodologyButterfly />
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <div className="text-text-muted text-xs uppercase tracking-wide mb-1">Instruments</div>
+            <div className="text-text-muted text-xs uppercase tracking-wide mb-1">Instruments ({INSTRUMENTS.length})</div>
             <ul className="space-y-1 text-sm text-text-secondary">
               {INSTRUMENTS.map(i => <li key={i}>· {i}</li>)}
             </ul>
           </div>
           <div>
-            <div className="text-text-muted text-xs uppercase tracking-wide mb-1">Material &amp; product streams ({MATERIALS.length})</div>
+            <div className="text-text-muted text-xs uppercase tracking-wide mb-1">Material and product streams ({MATERIALS.length})</div>
             <p className="text-body text-text-secondary leading-relaxed">
               {MATERIALS.join(', ')}.
             </p>
@@ -152,113 +157,123 @@ export default function MethodologyPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">How a bill gets classified</h2>
+        <h2 className="font-serif text-xl text-text-primary">How bills are classified</h2>
         <ol className="space-y-3 text-body text-text-secondary">
           <li>
-            <span className="text-text-primary font-medium">1. Ingest.</span> Every bill from all 50
-            states and D.C. is pulled from Open States and refreshed as it moves, alongside circular-economy
-            law from the EU and national governments worldwide, drawn from each jurisdiction&apos;s official
-            source.
+            <span className="text-text-primary font-medium">1. Ingest.</span> Bills from all 50 states and
+            D.C. come from Open States and refresh as they move. Law from the EU and national governments
+            comes from each region&apos;s official source.
           </li>
           <li>
-            <span className="text-text-primary font-medium">2. Pre-screen.</span> A curated, weighted
-            circular-economy lexicon narrows the full legislative universe to plausible candidates, so the
-            deeper analysis is spent only on bills that might be relevant. (The specific terms and weights
-            are proprietary.)
+            <span className="text-text-primary font-medium">2. Pre-screen.</span> A weighted
+            circular-economy lexicon narrows the full corpus to plausible candidates. The terms and weights
+            are proprietary.
           </li>
           <li>
-            <span className="text-text-primary font-medium">3. Classify.</span> Each candidate is
-            evaluated against the fixed criteria above and either flagged relevant — with a
-            confidence score, policy instrument, and material tags — or set aside.
+            <span className="text-text-primary font-medium">3. Classify.</span> Each candidate is tested
+            against the criteria above. Relevant measures get a confidence score, an instrument type and
+            material tags; the rest are set aside.
           </li>
           <li>
-            <span className="text-text-primary font-medium">4. Extract.</span> Relevant bills have
-            their compliance specifics pulled from the bill text: deadlines, covered products,
-            producer obligations, fees, and preemption signals.
+            <span className="text-text-primary font-medium">4. Extract.</span> Compliance details are pulled
+            from each relevant measure&apos;s text: deadlines, covered products, producer obligations, fees
+            and preemption signals.
           </li>
           <li>
-            <span className="text-text-primary font-medium">5. Review.</span> A growing subset is
-            spot-checked by a human, which flips the bill&apos;s <span className="text-green-accent">reviewed</span> marker.
+            <span className="text-text-primary font-medium">5. Review.</span> A person checks a growing
+            subset, which sets the measure&apos;s <span className="text-green-accent">reviewed</span> marker.
           </li>
           <li>
-            <span className="text-text-primary font-medium">6. Re-screen.</span> As a bill advances
-            or its text changes, it&apos;s re-evaluated so the record stays current.
+            <span className="text-text-primary font-medium">6. Re-screen.</span> When a bill advances or its
+            text changes, it is classified again.
           </li>
         </ol>
       </section>
 
+      {/* ── Accuracy and review ── moved up from below the extraction list: what a marker means is the
+          question a reader has as soon as they've read the pipeline. */}
       <section className="space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">Beyond the flag — what we build on it</h2>
+        <h2 className="font-serif text-xl text-text-primary">Accuracy and review</h2>
+        <dl className="space-y-2 text-body text-text-secondary">
+          <div>
+            <dt className="inline text-text-primary font-medium">Auto-classified: </dt>
+            <dd className="inline">
+              a language model reads the title, summary and text, decides whether the measure uses a tracked
+              instrument, and assigns a confidence score and material streams.
+            </dd>
+          </div>
+          <div>
+            <dt className="inline text-green-accent font-medium">Reviewed: </dt>
+            <dd className="inline">a person has checked the classification.</dd>
+          </div>
+        </dl>
         <p className="text-text-secondary text-body leading-relaxed">
-          Classification is the foundation, not the finish. Once a bill is flagged relevant, the same
-          engine turns it into working intelligence across the platform:
+          Each measure shows which applies. Automated classifications can contain errors, so verify against the
+          primary source before acting.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-serif text-xl text-text-primary">What we extract from each law</h2>
         <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-body text-text-secondary">
           <li>
-            <span className="text-text-primary font-medium">Compliance extraction</span> — deadlines,
-            covered products, producer obligations, fees, and penalties pulled from the bill text, on
-            each bill&apos;s{' '}
-            <Link href="/compliance" className="text-green-accent hover:underline">deadline &amp; obligation view</Link>.
+            <span className="text-text-primary font-medium">Compliance details:</span> deadlines, covered
+            products, producer obligations, fees and penalties, shown in{' '}
+            <Link href="/compliance" className="text-green-accent hover:underline">Upcoming Deadlines</Link>.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Structured dimensions</span> — eco-modulation,
-            recycled-content and collection targets captured as comparable, citation-backed envelopes.
+            <span className="text-text-primary font-medium">Structured dimensions:</span> eco-modulation,
+            recycled-content and collection targets, comparable across laws and cited.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Full-text search</span> — the ingested
-            statute text is indexed, so a search reaches inside the law, not just its title.
+            <span className="text-text-primary font-medium">Full-text search:</span> statute text is indexed,
+            so search reaches inside the law, not only its title.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Jurisdiction profiles</span> — bill activity
-            rolled up per state and country on the{' '}
-            <Link href="/states" className="text-green-accent hover:underline">Rankings</Link>,
-            with cross-border comparison in{' '}
-            <Link href="/insights" className="text-green-accent hover:underline">Insights</Link>.
+            <span className="text-text-primary font-medium">Region profiles:</span> activity by state and
+            country in <Link href="/states" className="text-green-accent hover:underline">Rankings</Link>, with
+            cross-border comparison in <Link href="/insights" className="text-green-accent hover:underline">Insights</Link>.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Litigation signals</span> — federal
-            preemption and related cases tracked alongside the bills they touch on{' '}
+            <span className="text-text-primary font-medium">Litigation:</span> preemption and related cases,
+            linked to the bills they affect, in{' '}
             <Link href="/federal" className="text-green-accent hover:underline">Federal Actions</Link>.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Research</span> — natural-language questions
-            answered against the corpus with cited sources in{' '}
+            <span className="text-text-primary font-medium">Research:</span> natural-language questions
+            answered from the corpus with citations, in{' '}
             <Link href="/ask" className="text-green-accent hover:underline">Ask the Atlas</Link>.
           </li>
         </ul>
         <p className="text-text-muted text-xs leading-relaxed">
-          Every layer above is traceable to the classified bill and its primary source — the same
-          auditable standard as the relevance call itself.
+          Each item links to the classified measure and its primary source.
         </p>
       </section>
 
+      {/* ── Coverage limits ── what the totals leave out, and why. Moved here from the caption under the
+          stat row, where it was three ideas in one paragraph. */}
       <section className="space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">Auto-classified vs. reviewed</h2>
-        <p className="text-text-secondary text-body leading-relaxed">
-          Each bill is first <strong className="text-text-primary">auto-classified</strong>: a language
-          model reads the title, summary, and text and decides whether it touches one of the tracked
-          instruments, with a confidence score and the material streams it affects. Compliance details
-          (deadlines, covered products, producer obligations) are then extracted from the bill text.
-        </p>
-        <p className="text-text-secondary text-body leading-relaxed">
-          A bill marked <span className="text-green-accent">reviewed</span> has additionally been
-          spot-checked by a human. Anything not yet reviewed carries only the automated call — shown
-          on each bill so you always know which is which.
-        </p>
-        <p className="text-text-secondary text-body leading-relaxed">
-          Classifications are automated and can contain errors; always verify against the primary
-          source before acting. We continuously expand the reviewed set.
-        </p>
+        <h2 className="font-serif text-xl text-text-primary">Coverage limits</h2>
+        <ul className="space-y-2 text-body text-text-secondary leading-relaxed">
+          <li>
+            · US state bills are screened in full. Other regions are collected law by law from official
+            sources, so a missing law is not proof that none exists.
+          </li>
+          <li>
+            · Acts that only amend another law are tracked and searchable but not counted as separate laws.
+            Counting them would report one regime as two and inflate regions that legislate by amendment.
+          </li>
+          <li>· City ordinances appear on state pages but are excluded from region totals.</li>
+          <li>
+            ·{' '}
+            <a href={`mailto:${CONTACT}?subject=Atlas%20Circular%20region%20request`} className="text-green-accent hover:underline">Request a region →</a>
+          </li>
+        </ul>
       </section>
 
-      {/* FAQ — the objections a reader arrives with, answered where the method is already being
-          explained. Copy is shared with the pricing tiers (lib/tiers FAIR_QUESTIONS) so the scale and
-          coverage answers can't drift from the prices they justify; the counts are the live ones above. */}
+      {/* ── Common questions ── copy lives in lib/tiers FAIR_QUESTIONS; the counts are the live ones above. */}
       <section className="border-t border-border-default pt-6 space-y-4">
-        <div>
-          <h2 className="font-serif text-xl text-text-primary">{FAIR_QUESTIONS.title}</h2>
-          <p className="text-text-secondary text-body leading-relaxed mt-1">{FAIR_QUESTIONS.lede}</p>
-        </div>
+        <h2 className="font-serif text-xl text-text-primary">{FAIR_QUESTIONS.title}</h2>
         <div className="space-y-5">
           {FAIR_QUESTIONS.items({ measures: relevant, regions: regionCount }).map(item => (
             <div key={item.q}>
@@ -268,24 +283,26 @@ export default function MethodologyPage() {
           ))}
         </div>
         <p className="text-meta text-text-muted">
-          More questions? The <Link href="/faq" className="text-green-accent hover:underline">full FAQ</Link>{' '}
-          covers what&apos;s free vs. Pro, alerts, and the API.
+          Plans, alerts and the API: see the <Link href="/faq" className="text-green-accent hover:underline">full FAQ</Link>.
         </p>
       </section>
 
       <section className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p className="text-text-secondary text-body">See a miscall? Help us correct it.</p>
+        <div>
+          <h2 className="font-serif text-xl text-text-primary">Report an error</h2>
+          <p className="text-text-secondary text-body">Send the bill number and what looks wrong.</p>
+        </div>
         <a
-          href="mailto:kenny@superfun.studio?subject=Atlas%20Circular%20classification%20flag&body=Bill%20(state%20%2B%20number):%0AWhat%20looks%20wrong:%0A"
+          href={`mailto:${CONTACT}?subject=Atlas%20Circular%20classification%20flag&body=Bill%20(state%20%2B%20number):%0AWhat%20looks%20wrong:%0A`}
           className="shrink-0 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 font-serif text-green-accent font-medium hover:opacity-90 transition-opacity text-center"
         >
-          Flag it →
+          Report an error →
         </a>
       </section>
 
       <footer className="border-t border-border-default pt-6 text-center">
         <Link href="/about" className="text-sm text-green-accent hover:underline">
-          More about the project →
+          About Atlas Circular →
         </Link>
       </footer>
     </div>

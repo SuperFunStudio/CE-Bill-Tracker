@@ -30,7 +30,7 @@ export default function AccountPage() {
 
   return (
     <div className="p-6 space-y-8 max-w-3xl mx-auto">
-      <GazetteHeader title="Account" subtitle="Your profile, plan, and data — all in one place." />
+      <GazetteHeader title="Account" subtitle="Profile, plan and data" />
 
       {loading ? (
         <p className="text-text-muted text-sm">Loading…</p>

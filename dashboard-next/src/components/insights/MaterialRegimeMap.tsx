@@ -54,7 +54,7 @@ export function MaterialRegimeMap() {
         <p className="text-xs text-text-muted leading-relaxed">
           Hover any point for its material and recoverable value. All three axes are now data- or
           model-grounded: value in mid-2026 scrap prices (log scale), channel maturity in how many
-          jurisdictions have enacted a collection law, and dispersion in a Sonnet estimate of end-of-life
+          regions have enacted a collection law, and dispersion in a Sonnet estimate of end-of-life
           holder spread. Meant to frame which intervention a material needs, not to price it.
         </p>
       </div>

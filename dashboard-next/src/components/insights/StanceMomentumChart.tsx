@@ -201,7 +201,7 @@ export function StanceMomentumChart({ regions }: { regions?: string } = {}) {
             a circular-economy obligation; below it, bills that <span className="text-text-secondary">exempt, narrow,
             repeal, or preempt</span> one. Auto-classified at a 0.7 confidence floor; neutral
             (administrative or study) bills carry no direction and are left off the axis.{' '}
-            <span className="text-text-secondary">Click any bar to see the bills behind it, each linked to its source.</span>
+            <span className="text-text-secondary">Select a bar to see its bills, each linked to its source.</span>
           </p>
         </>
       )}

@@ -13,11 +13,10 @@ import { PRO, REGION_COUNT_FALLBACK, STUDENT } from '@/lib/tiers';
  * is the only fix that stays fixed. The capability claims mirror PLAN_CAPS in app/api/auth.py.
  */
 export const metadata: Metadata = {
-  title: 'FAQ — Atlas Circular',
+  title: 'FAQ | Atlas Circular',
   description:
-    `Frequently asked questions about Atlas Circular: what it tracks across ${REGION_COUNT_FALLBACK} ` +
-    'jurisdictions, where the data comes from, how the AI classification works, ' +
-    'client engagements, data access, alerts, and the API.',
+    `Common questions about Atlas Circular: coverage across ${REGION_COUNT_FALLBACK} regions, data ` +
+    'sources, classification, client engagements, alerts and the API.',
   alternates: { canonical: '/faq/' },
 };
 
@@ -39,13 +38,11 @@ const GROUPS: Group[] = [
         q: 'What is Atlas Circular?',
         a: (
           <>
-            Atlas Circular tracks circularity-aligned legislation across {REGION_COUNT_FALLBACK}{' '}
-            jurisdictions — all 50 US states, the EU and its member states, and national law from
-            Japan to Kenya to Chile,
-            plus US federal action — Extended Producer Responsibility (EPR), right-to-repair,
-            deposit-return, recycled-content, labeling, disposal bans, and related laws — in one
-            place. It turns a firehose of legislative activity into the handful of bills, deadlines,
-            and obligations that actually affect you.
+            A tracker for circular-economy law across {REGION_COUNT_FALLBACK} regions: the United States
+            (all 50 states and federal), the EU and its member states, and national law from Japan to
+            Kenya to Chile. It covers extended producer responsibility (EPR), right to repair, deposit
+            return, recycled content, labeling, disposal bans and related laws, filtered to the bills,
+            deadlines and obligations that apply to your products.
           </>
         ),
       },
@@ -53,10 +50,10 @@ const GROUPS: Group[] = [
         q: 'Who is it for?',
         a: (
           <>
-            Brands and the teams who design, source and comply as EPR spreads — plus the advisors
-            who serve them, and the advocates, policymakers, researchers, journalists and students
-            who need to see the landscape. Brands usually work with us on an engagement: which rules
-            will bite in their markets, what they will cost, and what to design for.
+            Brands and the teams that design, source and handle compliance, plus their advisors. Also
+            advocates, policymakers, researchers, journalists and students. Brands typically work with
+            Atlas on an engagement: which rules apply in each region, what they cost and what to design
+            for.
           </>
         ),
       },
@@ -64,10 +61,10 @@ const GROUPS: Group[] = [
         q: 'What exactly does it track?',
         a: (
           <>
-            Bills and enacted laws touching the circular economy: EPR / producer-responsibility
-            programs, right-to-repair, recycled-content mandates, deposit-return / bottle bills,
-            labeling and compostability claims, disposal and packaging bans, and financial
-            incentives. We also track federal preemption and related federal agency actions via the{' '}
+            Bills and enacted laws on the circular economy: EPR and producer-responsibility programs,
+            right to repair, recycled-content mandates, deposit return (bottle bills), labeling and
+            compostability claims, disposal and packaging bans, and financial incentives. Federal
+            preemption and related agency actions come from the{' '}
             <a
               href="https://www.federalregister.gov"
               target="_blank"
@@ -83,13 +80,13 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    title: 'Data & accuracy',
+    title: 'Data and accuracy',
     items: [
       {
         q: 'Where does the data come from?',
         a: (
           <>
-            Legislative data is sourced from{' '}
+            US state bills come from{' '}
             <a
               href="https://openstates.org"
               target="_blank"
@@ -98,27 +95,24 @@ const GROUPS: Group[] = [
             >
               Open States
             </a>{' '}
-            (Plural Policy), and federal actions from the Federal Register. Every bill links back to
-            its official primary source so you can verify the original text.
+            (Plural Policy), federal actions from the Federal Register, and EU and national law from each
+            region&apos;s official source. Every measure links to its primary source.
           </>
         ),
       },
       {
-        q: 'How does the classification work — and how accurate is it?',
+        q: 'How does the classification work, and how accurate is it?',
         a: (
           <>
-            Every bill is screened against a fixed set of circularity criteria, then auto-classified
-            for relevance, policy instrument, and the material streams it touches — each with a
-            confidence score. Relevant bills have their compliance details (deadlines, covered
-            products, producer obligations) extracted from the bill text, and a growing set is
-            spot-reviewed by a human. Each bill shows whether its relevance call is auto-classified
-            or reviewed.{' '}
+            Each bill is screened against fixed circularity criteria, then auto-classified for relevance,
+            instrument and material streams, with a confidence score. Compliance details (deadlines,
+            covered products, producer obligations) are extracted from the text, and a growing subset is
+            reviewed by a person. Each measure shows whether it is auto-classified or reviewed.{' '}
             <strong className="text-text-primary">
-              Classifications are automated and can contain errors — always verify against the
-              primary source before relying on any result.
+              Classifications can contain errors; verify against the primary source before acting.
             </strong>{' '}
             <Link href="/methodology" className="text-green-accent hover:underline">
-              See the full methodology →
+              Methodology →
             </Link>
           </>
         ),
@@ -127,9 +121,9 @@ const GROUPS: Group[] = [
         q: 'How current is the data?',
         a: (
           <>
-            The corpus is refreshed on a regular ingestion cycle that pulls new and updated bills
-            from Open States, with bulk backfills for historical coverage. Coverage is most complete
-            from roughly 2017 onward and usable back to about 2009; older sessions are sparser.
+            New and updated US bills are pulled from Open States on a regular cycle, with bulk backfills
+            for historical sessions. Coverage is most complete from 2017 onward and usable back to about
+            2009.
           </>
         ),
       },
@@ -137,9 +131,8 @@ const GROUPS: Group[] = [
         q: 'Can I rely on this for legal compliance?',
         a: (
           <>
-            No. Atlas Circular is an intelligence and research tool, not legal advice. Deadlines
-            and obligations are surfaced to help you find what matters faster — but you (and your
-            counsel) are responsible for confirming the law that applies to you. See our{' '}
+            No. Atlas Circular is a research tool, not legal advice. You and your counsel are responsible
+            for confirming the law that applies to you. See the{' '}
             <Link href="/terms" className="text-green-accent hover:underline">
               Terms of Service
             </Link>
@@ -150,17 +143,16 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    title: 'Plans & billing',
+    title: 'Plans and billing',
     items: [
       {
         q: 'How do I work with Atlas?',
         a: (
           <>
             Most clients start with an <strong>Exposure Snapshot</strong>: one country or product
-            category, read for your products, in about two weeks. A{' '}
+            category, applied to your products, in about two weeks. A{' '}
             <strong>Priority Markets Outlook</strong> covers up to five countries with 3–5 year
-            scenarios, exposure ranges and design implications. Either starts with a short scoping
-            call about what you make and where you sell.{' '}
+            scenarios, exposure ranges and design implications. Both start with a short scoping call.{' '}
             <Link href="/pricing" className="text-green-accent hover:underline">
               Work with Atlas →
             </Link>
@@ -171,11 +163,10 @@ const GROUPS: Group[] = [
         q: 'What do I get without paying?',
         a: (
           <>
-            The Bill Explorer and the jurisdiction data behind it — every measure we track, its
-            status, and a link to the source document, across every jurisdiction. Deadlines, alerts,
-            watch lists, the full Design Guide, the Packaging Studio and Federal Actions sit on{' '}
-            {PRO.label} access; students get most of the research surface free. We&apos;d rather say that
-            plainly than describe a free tier that quietly shrinks.
+            The Bill Explorer and region data: every tracked measure, its status and a link to its source
+            document, in every region. Deadlines, alerts, watch lists, the full Design Guide, the Packaging
+            Studio and Federal Actions require {PRO.label} access. Students get most of the research tools
+            free.
           </>
         ),
       },
@@ -183,9 +174,9 @@ const GROUPS: Group[] = [
         q: 'How much does it cost?',
         a: (
           <>
-            Engagements are scoped to the markets and products involved, and you get a written scope
-            with the fee before any commitment. Data licensing is priced per use. The explorer,
-            jurisdiction data and email updates stay free.{' '}
+            Engagements are scoped to the regions and products involved, with a written scope and fee
+            before any commitment. Data licensing is priced per use. The explorer, region data and email
+            updates are free.{' '}
             <Link href="/pricing" className="text-green-accent hover:underline">
               Get in touch →
             </Link>
@@ -193,22 +184,12 @@ const GROUPS: Group[] = [
         ),
       },
       {
-        q: 'Is there a free trial?',
-        a: (
-          <>
-            Yes, and no card is needed: a new account gets a 7-day {PRO.label} trial immediately.
-            You can extend access by referring others.
-          </>
-        ),
-      },
-      {
         q: 'How do I cancel or manage my plan?',
         a: (
           <>
-            From <Link href="/account" className="text-green-accent hover:underline">your account</Link>,
-            open <em>Manage plan</em> to reach the billing portal, where you can update payment
-            details or cancel. Cancellation stops future renewals; you keep your plan through the end
-            of the period you have paid for.
+            In <Link href="/account" className="text-green-accent hover:underline">your account</Link>,
+            open <em>Manage plan</em> to reach the billing portal. Update payment details or cancel there.
+            Cancellation stops future renewals; access continues through the end of the paid period.
           </>
         ),
       },
@@ -221,12 +202,11 @@ const GROUPS: Group[] = [
         q: 'What are watch lists and alerts?',
         a: (
           <>
-            Watch lists ({PRO.label}) let you and your team follow specific bills and get notified
-            when their status or deadlines change. Alerts email you about new and changing
-            legislation across every instrument, with custom filters — also {PRO.label}. Separately,
-            anyone can subscribe to the free email updates from the sign-up form on any page: pick
-            your jurisdictions, materials and topics, confirm the address, and we&apos;ll email you
-            when matching legislation moves. You can unsubscribe from any email at any time.
+            Watch lists ({PRO.label}) follow specific bills and notify you and your team when their status
+            or deadlines change. Alerts ({PRO.label}) email you about new and changing legislation, with
+            custom filters. Free email updates are open to anyone: select regions, materials and topics,
+            confirm the address, and updates arrive when matching legislation moves. Every email has an
+            unsubscribe link.
           </>
         ),
       },
@@ -234,10 +214,9 @@ const GROUPS: Group[] = [
         q: 'What is the Design Guide?',
         a: (
           <>
-            The Design Guide synthesizes what enacted EPR and circularity law actually requires into
-            design-for-compliance principles — so product and packaging teams can act on policy, not
-            just read it. Signed-out visitors see the headline imperatives; the complete guide opens
-            at {STUDENT.label} and above.
+            Packaging design obligations from enacted EPR and circular-economy law, each citing its source
+            clause. Signed-out visitors see the headline principles; the full guide requires{' '}
+            {STUDENT.label} access or above.
           </>
         ),
       },
@@ -245,10 +224,10 @@ const GROUPS: Group[] = [
         q: 'Can you estimate our exposure?',
         a: (
           <>
-            It is the question an Exposure Snapshot or Priority Markets Outlook answers: how the
-            rules in your markets land on your own materials, formats and volumes, today and in three
-            to five years. Every figure is labelled as sourced, estimated from public data, or
-            illustrative, and they are ranges to prioritize decisions, not precise liability figures.{' '}
+            Yes, through an Exposure Snapshot or Priority Markets Outlook: how the rules in each region
+            apply to your materials, formats and volumes, today and in 3–5 years. Every figure is labeled
+            sourced, estimated from public data or illustrative. Figures are ranges for prioritizing
+            decisions, not precise liability.{' '}
             <Link href="/pricing" className="text-green-accent hover:underline">
               Work with Atlas →
             </Link>
@@ -259,9 +238,8 @@ const GROUPS: Group[] = [
         q: 'Is there an API?',
         a: (
           <>
-            Yes — the circularity-legislation dataset (bills, statuses, deadlines, and
-            classifications across every jurisdiction we track) is available via API, with a
-            rate-limited free developer tier and usage-based paid plans. See the{' '}
+            Yes. Bills, statuses, deadlines and classifications for every tracked region are available by
+            API, with a rate-limited free developer tier and usage-based paid plans. See the{' '}
             <Link href="/developers" className="text-green-accent hover:underline">
               developer docs
             </Link>
@@ -276,16 +254,15 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    title: 'Account & contact',
+    title: 'Account and contact',
     items: [
       {
         q: 'Do I need an account?',
         a: (
           <>
-            You can browse the Bill Explorer and map without one, and subscribe to the free email
-            updates without one. An account is what carries a plan: {STUDENT.label} for the research
-            surface, {PRO.label} for the deadline calendar, watch lists, alerts and export. Sign-in
-            is by email or Google.
+            No account is needed to browse the Bill Explorer and map or to subscribe to free email updates.
+            An account carries a plan: {STUDENT.label} for the research tools, {PRO.label} for the deadline
+            calendar, watch lists, alerts and export. Sign in with email or Google.
           </>
         ),
       },
@@ -293,7 +270,6 @@ const GROUPS: Group[] = [
         q: 'Who builds Atlas Circular?',
         a: (
           <>
-            It&apos;s developed by{' '}
             <a
               href="https://www.kennyarnold.com"
               target="_blank"
@@ -302,9 +278,9 @@ const GROUPS: Group[] = [
             >
               Kenny Arnold Design
             </a>
-            , made possible by Open States.{' '}
+            , with data from Open States.{' '}
             <Link href="/about" className="text-green-accent hover:underline">
-              More about the project →
+              About Atlas Circular →
             </Link>
           </>
         ),
@@ -313,11 +289,10 @@ const GROUPS: Group[] = [
         q: 'How do I get in touch?',
         a: (
           <>
-            Email{' '}
-            <a href="mailto:kenny@superfun.studio" className="text-green-accent hover:underline">
-              kenny@superfun.studio
+            <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+              Email us
             </a>{' '}
-            with questions, corrections to a classification, or partnership inquiries.
+            with questions, classification corrections or partnership inquiries.
           </>
         ),
       },
@@ -330,7 +305,7 @@ export default function FaqPage() {
     <div className="mx-auto max-w-3xl px-6 py-10 space-y-10">
       <GazetteHeader
         title="FAQ"
-        subtitle="What Atlas Circular tracks, how it works, and what you get."
+        subtitle="Common questions about Atlas Circular"
       />
 
       {GROUPS.map(group => (
@@ -350,11 +325,11 @@ export default function FaqPage() {
       ))}
 
       <footer className="border-t border-border-default pt-8 text-sm text-text-muted">
-        Still have a question?{' '}
-        <a href="mailto:kenny@superfun.studio" className="text-green-accent hover:underline">
-          Email us
+        Other questions:{' '}
+        <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+          email us
         </a>
-        . See also our{' '}
+        . See also the{' '}
         <Link href="/terms" className="text-green-accent hover:underline">
           Terms of Service
         </Link>{' '}

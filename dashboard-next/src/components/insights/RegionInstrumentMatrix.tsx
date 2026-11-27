@@ -104,7 +104,7 @@ export function RegionInstrumentMatrix() {
                         clickable ? 'cursor-pointer hover:ring-1 hover:ring-inset hover:ring-[rgb(var(--green-accent))]' : ''
                       }`}
                       style={sequentialFill(count, max)}
-                      title={`${regionLabel(region)} · ${formatInstrumentType(inst)}: ${count}${clickable ? ' — click to see the bills' : ''}`}
+                      title={`${regionLabel(region)} · ${formatInstrumentType(inst)}: ${count}${clickable ? '. Select to see the bills.' : ''}`}
                     >
                       {clickable ? (
                         <button
@@ -130,10 +130,10 @@ export function RegionInstrumentMatrix() {
       </div>
 
       <p className="text-text-muted text-xs leading-relaxed">
-        Read across a row to see a jurisdiction&apos;s regulatory mix. Cells count instrument×material
+        Read across a row to see a region&apos;s regulatory mix. Cells count instrument×material
         coverage (a bill spanning several materials is weighted by its breadth, same as the coverage
         heatmap), so compare the <em>shape</em> of each row rather than raw totals across regions.
-        <span className="text-text-secondary"> Click a cell to see the bills.</span>
+        <span className="text-text-secondary"> Select a cell to see its bills.</span>
       </p>
 
       <BillDrilldownPanel

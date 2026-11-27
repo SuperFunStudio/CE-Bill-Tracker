@@ -96,32 +96,24 @@ export default function DesignGuidePage() {
 
   return (
     <div className="p-6 space-y-8 max-w-6xl mx-auto">
-      <GazetteHeader
-        title="Guides"
-        subtitle="What circular-economy law already requires you to design for — and what ignoring it can cost."
-      />
+      <GazetteHeader title="Guides" subtitle="Design obligations in packaging law" />
 
       <GuidesTabs />
 
+      <p className="text-text-secondary text-body">What&apos;s required, and what non-compliance costs.</p>
+
       {canGuide ? (
-        <>
-          <p className="text-text-secondary text-body leading-relaxed max-w-3xl">
-            Every packaging design obligation we&apos;ve found in circular-economy law, each quoting
-            the clause it comes from. Pick your materials, formats and markets: <em>General</em>{' '}
-            obligations apply to all packaging a law covers; <em>Specific</em> ones only to what
-            you selected.
-          </p>
-          <FilterableGuide getToken={getToken} onOpenBill={setSelectedBillId} />
-        </>
+        <FilterableGuide getToken={getToken} onOpenBill={setSelectedBillId} />
       ) : (
       <>
-      <p className="text-text-secondary text-body leading-relaxed max-w-3xl">
-        Every principle here is sourced from enacted and proposed bills &mdash;{' '}
-        <span className="text-text-primary font-medium">{GUIDE_COVERAGE.bills} bills</span> across{' '}
-        <span className="text-text-primary font-medium">{GUIDE_COVERAGE.states} states &amp; regions</span>, read
-        line by line. Scroll to move through each principle; flip any card (&#8635;) to see the source
-        bills. The guide stays current as legislation moves.
-      </p>
+      <div className="space-y-1 text-body text-text-secondary">
+        <p>
+          <span className="text-text-primary font-medium">{GUIDE_COVERAGE.bills}</span> measures ·{' '}
+          <span className="text-text-primary font-medium">{GUIDE_COVERAGE.states}</span> regions ·{' '}
+          enacted and proposed
+        </p>
+        <p className="text-text-muted text-sm">Scroll through each principle. Flip a card (&#8635;) to see its source bills.</p>
+      </div>
 
       {/* ── The deck: each card's header pins at a cascading offset, so scrolling leaves a growing
              stack of headers. Those stacked headers double as the table of contents — click one to
@@ -161,16 +153,14 @@ export default function DesignGuidePage() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-1">
             <CompassIcon className="text-green-accent text-lg" />
-            <h3 className="font-serif text-xl text-text-primary">The filterable Design Guide</h3>
+            <h3 className="font-serif text-xl text-text-primary">Full Design Guide</h3>
             <span className="text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-2 py-0.5">
               Pro
             </span>
           </div>
           <p className="text-text-secondary text-body leading-relaxed">
-            Each card above shows the headline imperative for one design lever. Members get every
-            packaging obligation behind them, filterable by material, format and market, with the
-            general rules separated from the ones specific to your packaging, the numeric targets,
-            and the statutory language behind each line. Printable and kept current as laws move.
+            Every packaging obligation behind these cards, filterable by material, format and region,
+            with numeric targets and source text. Printable.
           </p>
         </div>
         <div className="shrink-0 flex flex-col items-stretch gap-1.5">
@@ -192,8 +182,8 @@ export default function DesignGuidePage() {
       {/* Enterprise / consulting line */}
       <section className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-text-secondary text-body leading-relaxed max-w-2xl">
-          Need this scoped to your own products and the states you sell in — your SKUs mapped to
-          the exact imperatives and deadlines that hit them? We build that per engagement.
+          SKU-level scoping: obligations and deadlines mapped to specific products and regions, by
+          engagement.
         </p>
         <a
           href={BOOKING_URL}

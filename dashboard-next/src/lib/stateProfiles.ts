@@ -36,7 +36,7 @@ export const STATE_PROGRAMS: Record<string, StateProgram[]> = {
       summary:
         'New Mexico is directing a portion of its permanent / sovereign-wealth funds toward ' +
         'circular-economy infrastructure — a financing lever that sits outside the bill pipeline ' +
-        'but shapes what actually gets built in-state.',
+        'but shapes what gets built in-state.',
       // TODO(editorial): add the specific fund/program name + an authoritative source URL before publishing.
     },
   ],

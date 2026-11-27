@@ -37,7 +37,7 @@ const STEP_BY_DEADLINE_TYPE: Record<string, { bare: string; withEntity: (e: stri
  *  (~80% of the corpus) — phrased honestly rather than dressed up as a concrete task. */
 const STEP_BY_ACTION: Record<string, { bare: string; withEntity: (e: string) => string }> = {
   join_pro: {
-    bare: 'Join the producer responsibility organisation for this program',
+    bare: 'Join the producer responsibility organization for this program',
     withEntity: e => `Join ${e}`,
   },
   file_individual_plan: {
@@ -53,8 +53,8 @@ const STEP_BY_ACTION: Record<string, { bare: string; withEntity: (e: string) => 
     withEntity: e => `Pay into the program run by ${e}`,
   },
   arrange_collection: {
-    bare: 'Arrange take-back / collection for your products',
-    withEntity: e => `Arrange take-back / collection through ${e}`,
+    bare: 'Arrange take-back or collection for your products',
+    withEntity: e => `Arrange take-back or collection through ${e}`,
   },
   report_to_program: {
     bare: 'Report your placed-on-market volumes to the program',
@@ -65,14 +65,14 @@ const STEP_BY_ACTION: Record<string, { bare: string; withEntity: (e: string) => 
     withEntity: e => `Confirm your obligations with ${e} and track its implementing rules`,
   },
   none: {
-    bare: 'No producer action is triggered yet — track this measure',
-    withEntity: e => `No producer action is triggered yet — track this measure via ${e}`,
+    bare: 'No producer action triggered yet. Track this measure.',
+    withEntity: e => `No producer action triggered yet. Track this measure via ${e}.`,
   },
 };
 
 /** Where a bare date is all we have. */
 const FALLBACK_BY_DEADLINE_TYPE: Record<string, string> = {
-  effective: 'The measure takes effect on this date — obligations begin',
+  effective: 'Takes effect on this date; obligations begin',
   compliance: 'Be in compliance with the measure by this date',
 };
 const FALLBACK = 'Review this measure’s obligations and confirm whether they reach your products';
@@ -196,6 +196,6 @@ export function buildNextStep({
     obligations: items,
     obligationsMatched: matched,
     generic,
-    feeNote: pathway?.has_fee ? 'A producer fee applies under this law.' : null,
+    feeNote: pathway?.has_fee ? 'Producer fee applies.' : null,
   };
 }

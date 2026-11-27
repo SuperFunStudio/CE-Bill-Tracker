@@ -12,10 +12,11 @@ import {
   formatInstrumentType,
   resolveSourceLink,
 } from '@/lib/utils';
-import { jurisdictionDisplayName } from '@/lib/jurisdictions';
+import { placeName } from '@/lib/billCopy';
 import { outcomeMetricText } from '@/lib/outcomeMetric';
 import { BillComplianceLayers } from '@/components/bills/BillComplianceLayers';
 import { BillImpact } from '@/components/bills/BillImpact';
+import { billStage, splitSummary, stageNote } from '@/lib/billCopy';
 import { NextSteps } from '@/components/compliance/NextSteps';
 import { ShareBillButton } from '@/components/bills/ShareBillButton';
 import { LiveLastAction, LiveStatusBadge } from '@/components/bills/LiveBillStatus';
@@ -90,8 +91,7 @@ export async function generateStaticParams(): Promise<{ id: string; slug: string
  * collides with Germany. Federal gets the "(federal)" qualifier for clarity in the page title.
  */
 function jurisdictionLabel(bill: { region: string; state: string }): string {
-  if (bill.region === 'US' && bill.state === 'US') return 'United States (federal)';
-  return jurisdictionDisplayName(bill.region, bill.state);
+  return placeName(bill.region, bill.state);
 }
 
 /** Collapse whitespace and clip to a meta-description-friendly length on a word boundary. */
@@ -137,7 +137,7 @@ export async function generateMetadata({
       type: 'article',
       url: canonical,
       siteName: 'Atlas Circular',
-      title: `${num}${cleanTitle} — ${jur}`,
+      title: `${num}${cleanTitle} · ${jur}`,
       description,
       // A page that sets its own openGraph does NOT inherit the root layout's image, so a bill share
       // would be imageless — fall back to the branded site card. (A per-bill generated card is a
@@ -184,6 +184,9 @@ export default async function BillPage({ params }: { params: { id: string; slug:
   const instruments = (bill.instrument_types?.length ? bill.instrument_types : bill.instrument_type ? [bill.instrument_type] : [])
     .map(formatInstrumentType);
   const link = resolveSourceLink(bill);
+  const isLaw = billStage(bill.status) === 'law';
+  const note = stageNote(bill.status);
+  const { summary, reasoning } = splitSummary(fixEncoding(bill.ai_summary));
   const fullText = await getBillText(bill.id);
   const pathway = (await getPathwayIndex()).get(bill.id) ?? null;
   const outcomes = (await getOutcomeIndex())[String(bill.id)] ?? [];
@@ -210,7 +213,7 @@ export default async function BillPage({ params }: { params: { id: string; slug:
         <header>
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-2 flex-wrap mb-2">
-              <span className="text-green-accent font-mono font-bold text-sm">{bill.state}</span>
+              <span className="text-green-accent font-semibold text-sm">{jur}</span>
               {bill.bill_number && (
                 <span className="text-text-muted font-mono text-sm">{bill.bill_number}</span>
               )}
@@ -240,10 +243,6 @@ export default async function BillPage({ params }: { params: { id: string; slug:
         {/* Metadata row */}
         <dl className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-text-muted border-t border-border-default pt-3">
           <div>
-            <dt className="inline">Jurisdiction: </dt>
-            <dd className="inline text-text-secondary">{jur}</dd>
-          </div>
-          <div>
             <dt className="inline">Type: </dt>
             <dd className="inline text-text-secondary">{instruments.join(' · ') || '—'}</dd>
           </div>
@@ -270,29 +269,36 @@ export default async function BillPage({ params }: { params: { id: string; slug:
 
         {/* The action layer — what a producer actually does under this law. Server-rendered from the
             public pathway endpoint, so it's in the HTML for crawlers too. See NextSteps. */}
-        <NextSteps pathway={pathway} details={bill.compliance_details} />
+        {isLaw ? (
+          <NextSteps pathway={pathway} details={bill.compliance_details} showDetails={false} />
+        ) : (
+          note && <p className="rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-secondary">{note}</p>
+        )}
 
-        {/* AI summary */}
-        {bill.ai_summary && (
-          <div className="bg-bg-primary rounded p-3 text-body text-text-secondary leading-relaxed">
-            {fixEncoding(bill.ai_summary)}
-          </div>
+        {/* Summary, with the classification call one layer down. */}
+        {summary && (
+          <p className="bg-bg-primary rounded p-3 text-body text-text-secondary leading-relaxed">{summary}</p>
+        )}
+        {reasoning && (
+          <details className="text-xs text-text-muted">
+            <summary className="cursor-pointer">Classification details</summary>
+            <p className="mt-1.5 pl-3 border-l-2 border-border-default text-text-secondary leading-relaxed">{reasoning}</p>
+          </details>
         )}
 
         {/* Compliance content — shared with the in-app detail panel. The full extraction, for everyone:
             this page is built anonymously and GET /bills/{id} is deliberately not entitlement-gated.
             See the breadth-not-depth note in app/api/bills.py. */}
-        <BillComplianceLayers cd={bill.compliance_details} />
+        <BillComplianceLayers cd={bill.compliance_details} status={bill.status} />
 
         {/* The record is complete; what Pro adds is the cross-bill view, so the CTA points at that
             rather than implying something is withheld here. */}
         {(bill.compliance_details?.deadlines?.length ?? 0) > 0 && (
           <p className="border-t border-border-default pt-3 text-xs text-text-muted leading-relaxed">
-            Tracking dates like these across a whole portfolio of jurisdictions is what{' '}
+            Deadlines across all regions:{' '}
             <Link href="/compliance" className="text-green-accent hover:underline">
-              Upcoming Deadlines
-            </Link>{' '}
-            does.
+              Upcoming Deadlines →
+            </Link>
           </p>
         )}
 
@@ -329,18 +335,16 @@ export default async function BillPage({ params }: { params: { id: string; slug:
             </>
           ) : (
             <p className="text-sm text-text-muted">
-              We haven&apos;t ingested this bill&apos;s full text yet{link ? ' — use the source link above to read it.' : '.'}
+              Full text not yet in Atlas.{link ? ' Read it at the official source above.' : ''}
             </p>
           )}
         </section>
       </article>
 
       <p className="mt-6 text-sm text-text-muted">
-        Explore more circular-economy legislation on the{' '}
-        <Link href="/compliance" className="text-green-accent hover:underline">
-          Atlas Circular legislation tracker
+        <Link href="/" className="text-green-accent hover:underline">
+          Explore circular-economy law →
         </Link>
-        .
       </p>
     </main>
   );

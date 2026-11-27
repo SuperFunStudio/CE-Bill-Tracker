@@ -118,7 +118,7 @@ export function InsightsButterfly() {
         <div className="space-y-3">
           <p className="text-sm text-text-secondary">
             {oneBills
-              ? <><span className="font-mono text-text-primary">{inScope.toLocaleString()}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Each step counts the laws that sit there; hatched steps have none. Click a step to see its bills.</>
+              ? <><span className="font-mono text-text-primary">{inScope.toLocaleString()}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched categories have no law. Select a category to see its bills.</>
               : 'Loading…'}
           </p>
           <ButterflyExplorer

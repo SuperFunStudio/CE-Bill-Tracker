@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { placeName } from '@/lib/billCopy';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { useBills } from '@/hooks/useBills';
@@ -189,7 +190,7 @@ export default function CircularEconomyPage() {
   const onlyA = useMemo(() => covered(aCounts).filter(id => !(bCounts?.steps[id] ?? 0)), [aCounts, bCounts]);
   const onlyB = useMemo(() => covered(bCounts).filter(id => !(aCounts?.steps[id] ?? 0)), [aCounts, bCounts]);
 
-  const noun = status === 'enacted' ? 'laws in force' : 'laws and bills';
+  const noun = status === 'enacted' ? 'laws in force' : 'measures';
   const on = material ? ` on ${materialLabel(material).toLowerCase()}` : '';
   const title = mode === 'compare'
     ? `${regionLabel(a)} vs ${regionLabel(b)}${material ? ` · ${materialLabel(material)}` : ''}`
@@ -197,10 +198,10 @@ export default function CircularEconomyPage() {
   const headline = !counts
     ? 'Loading the corpus…'
     : mode === 'compare'
-      ? `${regionLabel(a)} covers ${covered(aCounts).length} of ${COUNTED.length} circular-economy steps${on}; ${regionLabel(b)} covers ${covered(bCounts).length}.`
+      ? `${regionLabel(a)} covers ${covered(aCounts).length} of ${COUNTED.length} circular-economy categories${on}; ${regionLabel(b)} covers ${covered(bCounts).length}.`
       : counts.total
-        ? `${counts.total.toLocaleString()} ${noun}${on} cover ${covered(counts).length} of ${COUNTED.length} circular-economy steps.`
-        : `No ${noun}${on} here yet: every step is a gap.`;
+        ? `${counts.total.toLocaleString()} ${noun}${on} cover ${covered(counts).length} of ${COUNTED.length} circular-economy categories.`
+        : `No ${noun}${on} yet: every category is a gap.`;
 
   // ── actions ──
   const pick = <T,>(set: (v: T) => void, kind: string, value: T, label?: string) => {
@@ -352,7 +353,7 @@ export default function CircularEconomyPage() {
         <p className="mt-0.5 truncate text-xs text-text-secondary">
           {mode === 'compare'
             ? <>Only {regionLabel(a)}: {onlyA.length ? listNames(onlyA) : 'none'} · Only {regionLabel(b)}: {onlyB.length ? listNames(onlyB) : 'none'} {highlight.size > 0 && <span className="text-text-muted">(ringed in gold)</span>}</>
-            : counts && <>Gaps: {gaps(counts).length ? listNames(gaps(counts), 4) : 'none, every step is covered'}. Click a step to see its laws.</>}
+            : counts && <>Gaps: {gaps(counts).length ? listNames(gaps(counts), 4) : 'none'}. Select a category to see its laws.</>}
         </p>
       </div>
 
@@ -419,7 +420,7 @@ export default function CircularEconomyPage() {
                           className="w-full py-1.5 text-left text-sm hover:text-[rgb(var(--green-accent))]">
                           <span className="line-clamp-2">{x.title}</span>
                           <span className="block font-mono text-[11px] text-text-muted">
-                            {x.region === 'US' ? `US · ${x.state}` : regionLabel(x.region)} · {x.bill_number} · {sgroup(x) === 'enacted' ? 'In force' : sgroup(x) === 'ended' ? 'Ended' : 'Pending'}
+                            {placeName(x.region, x.state)} · {x.bill_number} · {sgroup(x) === 'enacted' ? 'In force' : sgroup(x) === 'ended' ? 'Ended' : 'Pending'}
                           </span>
                         </button>
                       </li>
@@ -441,10 +442,10 @@ export default function CircularEconomyPage() {
       <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border-default px-4 py-1.5 text-[11px] text-text-muted">
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#1e6ae9]" />Technical cycle</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#637c25]" />Biological cycle</span>
-        <span>Darker = more laws · hatched = no law (a gap)</span>
+        <span>Darker = more laws · Hatched = no law</span>
         <span className="ml-auto hidden sm:inline">
           After the <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer" className="hover:underline">Ellen MacArthur Foundation butterfly</a>
-          {' · '}<Link href="/methodology/" className="hover:underline">How steps are placed</Link>
+          {' · '}<Link href="/methodology/" className="hover:underline">How categories are assigned</Link>
         </span>
       </footer>
 

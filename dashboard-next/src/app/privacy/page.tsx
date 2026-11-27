@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Atlas Circular',
+  title: 'Privacy Policy | Atlas Circular',
   description:
     'How Atlas Circular collects, uses, and protects your data — accounts, billing, analytics, ' +
     'email, and your rights.',
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
         <p>We use the information above to:</p>
         <ul className="list-disc pl-6 space-y-1">
           <li>provide, maintain, and secure the Service and your account;</li>
-          <li>process subscriptions, trials, and billing, and prevent fraud and abuse;</li>
+          <li>process subscriptions and billing, and prevent fraud and abuse;</li>
           <li>
             send transactional and subscription email — sign-in, deadline and new-bill alerts you
             opt into, billing notices, the periodic digest, and account notices;
@@ -217,9 +217,9 @@ export default function PrivacyPage() {
 
       <Section n={12} title="Contact">
         <p>
-          Questions or requests about your privacy? Email{' '}
-          <a href="mailto:kenny@superfun.studio" className="text-green-accent hover:underline">
-            kenny@superfun.studio
+          For questions or requests about your privacy,{' '}
+          <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+            contact us
           </a>
           .
         </p>

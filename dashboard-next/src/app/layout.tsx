@@ -21,7 +21,7 @@ const TITLE = 'Atlas Circular — Circular Economy Legislation Tracker';
 // The brand tagline is metadata + footer copy now (it was set too small to read under the nav
 // wordmark), so it leads the description that search and share cards show.
 const DESCRIPTION =
-  `${SITE_TAGLINE} — track sustainability and circular-economy law across the globe: bills, deadlines, and analysis, by jurisdiction.`;
+  `${SITE_TAGLINE}. Sustainability and circular-economy law worldwide: bills, deadlines and analysis, by region.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

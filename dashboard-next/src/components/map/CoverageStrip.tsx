@@ -49,7 +49,7 @@ export function CoverageStrip({ data, onSelect }: CoverageStripProps) {
         ))}
       </div>
       <div className="mt-3 text-meta text-text-muted">
-        Pick a region above — or click one here — to open its map &amp; bills.
+        Select a region to open its map and bills.
       </div>
     </div>
   );

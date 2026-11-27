@@ -394,7 +394,7 @@ export default function PackagingStudioPage() {
       <div className="p-6 max-w-3xl mx-auto">
         <GazetteHeader
           title="Guides"
-          subtitle="Build a package one decision at a time — see what every material pick costs, then get the punch list of what it owes."
+          subtitle="Packaging fees and obligations, one decision at a time"
         />
         <div className="mt-6">
           <GuidesTabs />
@@ -429,7 +429,7 @@ export default function PackagingStudioPage() {
       <div className="p-6 space-y-5 max-w-6xl mx-auto">
         <GazetteHeader
           title="Guides"
-          subtitle="Build a package. See what EPR law charges it — and the one thing to do about it."
+          subtitle="EPR fees and obligations for a package"
         />
         <GuidesTabs />
 
@@ -1332,7 +1332,7 @@ function PunchList({
                     type="button"
                     onClick={() => onMarkHandled(f)}
                     className="rounded-md border border-border-default px-2 py-0.5 text-meta text-text-secondary hover:border-green-accent hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
-                    title="Already joined or registered? Mark it handled."
+                    title="Joined or registered: mark it handled"
                   >
                     Mark handled ✓
                   </button>

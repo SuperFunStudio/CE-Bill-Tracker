@@ -21,8 +21,8 @@ const OTHER = '__other__';
 
 const CONFIDENCE_HINTS: Record<string, string> = {
   statutory: 'written in the statute itself',
-  regulatory: 'set by regulation — easier to amend than a statute',
-  guidance: 'agency guidance — binds nobody',
+  regulatory: 'set by regulation, easier to amend than statute',
+  guidance: 'agency guidance, not binding',
   unresolved: 'no authority has settled this yet',
 };
 
@@ -81,7 +81,7 @@ export function ProducerAttributionPanel() {
   if (scopeActive && !packagingInScope(scope)) {
     return (
       <p className="text-sm text-text-muted">
-        Who-is-the-producer rules are encoded for packaging so far, and your scope is{' '}
+        Producer rules cover packaging only. Your scope:{' '}
         {scope.role === 'recycler' ? 'recycling' : scope.streams.map(streamLabel).join(', ').toLowerCase()}.{' '}
         <Link href="/producer-check" className="text-green-accent hover:underline">
           What the Producer Check covers →
@@ -100,10 +100,10 @@ export function ProducerAttributionPanel() {
 
   return (
     <section className="rounded-xl border border-border-default bg-bg-tertiary/30 p-5">
-      <h2 className="font-serif text-2xl text-text-primary">Who is the producer?</h2>
+      <h2 className="font-serif text-2xl text-text-primary">Obligated producer</h2>
       <p className="text-text-secondary text-sm mt-1">
-        The party that owes the obligation differs by jurisdiction and by regime — and the answer is
-        written in the law. Pick your situation to see the rule, cited to the article it lives in.
+        The obligated producer differs by region and regime. Select your situation to see the rule and
+        its citation.
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -130,7 +130,7 @@ export function ProducerAttributionPanel() {
                     <option key={r.jurisdiction} value={r.jurisdiction}>{r.jurisdiction_label}</option>
                   ))}
                 </optgroup>
-                <optgroup label="Other jurisdictions">
+                <optgroup label="Other regions">
                   {others.map(r => (
                     <option key={r.jurisdiction} value={r.jurisdiction}>{r.jurisdiction_label}</option>
                   ))}
@@ -172,9 +172,9 @@ export function ProducerAttributionPanel() {
         {!jurisdiction ? (
           data && (
             <p className="text-xs text-text-muted">
-              Cited rules for {rows.length} jurisdiction{rows.length === 1 ? '' : 's'} under{' '}
-              {REGIME_LABELS[regime]} · researched {data.coverage.researched}. Anything not listed is
-              unknown to us — not exempt.
+              Cited rules for {rows.length} region{rows.length === 1 ? '' : 's'} under{' '}
+              {REGIME_LABELS[regime]} · researched {data.coverage.researched}. Unlisted regions are
+              unknown, not exempt.
             </p>
           )
         ) : isLoading ? (
@@ -187,9 +187,9 @@ export function ProducerAttributionPanel() {
       </div>
 
       <p className="mt-3 text-xs text-text-muted">
-        {mine.length > 1 ? `You sell in ${mine.length} markets we hold rules for. ` : ''}
+        {mine.length > 1 ? `${mine.length} of your regions have cited rules. ` : ''}
         <Link href="/producer-check" className="text-green-accent hover:underline">
-          See every market you sell in at once in the Producer Check →
+          See all your regions in the Producer Check →
         </Link>
       </p>
     </section>
@@ -269,22 +269,20 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
       {/* Only promise a flip where one is encoded; say so plainly where it isn't. */}
       {(row.sourcing_options ?? []).length > 0 && !sourcing && (
         <p className="text-xs text-urgency-medium">
-          In this jurisdiction the answer changes with your sourcing route. Say where your packaging
-          comes from to see the branch that applies to you.
+          Here, the answer depends on your sourcing route. Select where your packaging comes from.
         </p>
       )}
       {row.sourcing_encoded === false && (
         <p className="text-xs text-urgency-medium">
-          Sourcing can change the answer here, but we haven&apos;t encoded how yet. This is the
-          general rule; check the citation for your route.
+          Sourcing can change the answer here; not yet encoded. This is the general rule. Check the
+          citation for your route.
         </p>
       )}
 
       {row.open_questions.length > 0 && (
         <details>
           <summary className="cursor-pointer text-xs text-text-muted hover:text-text-primary">
-            {row.open_questions.length} open question{row.open_questions.length === 1 ? '' : 's'} we
-            haven&apos;t resolved →
+            {row.open_questions.length} unresolved question{row.open_questions.length === 1 ? '' : 's'} →
           </summary>
           <ul className="mt-2 list-disc pl-5 text-xs text-text-muted space-y-1">
             {row.open_questions.map((q, i) => (
@@ -297,7 +295,7 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
       {Object.keys(row.notes ?? {}).length > 0 && (
         <details>
           <summary className="cursor-pointer text-xs text-text-muted hover:text-text-primary">
-            More detail from our research →
+            Research notes →
           </summary>
           <ul className="mt-2 space-y-2 text-xs text-text-secondary">
             {Object.entries(row.notes).map(([k, v]) => (
@@ -308,8 +306,8 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
       )}
 
       <p className="text-meta text-text-muted">
-        Cited from primary sources{row.verified ? `, checked ${row.verified}` : ''}; not legal
-        advice. Confirm with counsel before you rely on it.
+        Cited from primary sources{row.verified ? `, checked ${row.verified}` : ''}. Not legal advice;
+        confirm with counsel.
       </p>
     </div>
   );
@@ -319,11 +317,10 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
 export function UnknownCard({ regime }: { regime: AttributionRegime }) {
   return (
     <div className="rounded-lg border border-urgency-medium/40 bg-bg-primary p-4 space-y-2">
-      <h3 className="text-urgency-medium font-semibold">Unknown — we hold no cited rule here</h3>
+      <h3 className="text-urgency-medium font-semibold">Unknown: no cited rule</h3>
       <p className="text-sm text-text-secondary">
-        We haven&apos;t researched who owes the {REGIME_LABELS[regime].toLowerCase()} obligation in
-        that jurisdiction, so we won&apos;t guess. That is <em>not</em> the same as being exempt —
-        verify with the regulator or counsel before assuming anything.
+        The obligated producer for {REGIME_LABELS[regime].toLowerCase()} in this region is not yet
+        researched. Unknown is <em>not</em> exempt; verify with the regulator or counsel.
       </p>
     </div>
   );

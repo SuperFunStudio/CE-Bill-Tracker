@@ -45,9 +45,8 @@ export function GeographyPanels() {
     <div className="space-y-6">
       <div className="rounded-lg border border-border-default bg-bg-primary px-4 py-3 text-sm text-text-secondary">
         <span className="font-semibold text-text-primary">United States only.</span> These views rank
-        jurisdictions against a passage-rate baseline and sponsor record that we only have for US
-        states — so they don&apos;t honor the region filter. An equivalent for EU member states is a
-        future addition.
+        states against a passage-rate baseline and sponsor record available only for the US, so the
+        region filter does not apply.
       </div>
 
       <Section kicker="Atlas Circular" title="Where circular-economy bills beat the odds">
@@ -60,11 +59,11 @@ export function GeographyPanels() {
         <StateGapTable />
       </Section>
 
-      <Section kicker="By legislative cycle" title="Is a state's circular-economy gap widening or closing?">
+      <Section kicker="By legislative cycle" title="State circular-economy gap over time">
         <p className="text-text-secondary text-body leading-relaxed">
           The same gap, broken out by two-year legislative cycle, so you can see the trend — where
           circular-economy bills are gaining ground session over session, and where momentum has stalled.
-          Pick a state to trace its cycles.
+          Select a state to see its cycles.
         </p>
         <StateCyclesView />
       </Section>
@@ -72,7 +71,7 @@ export function GeographyPanels() {
       <Section kicker="Champions" title="Who's carrying these bills">
         <p className="text-text-secondary text-body leading-relaxed">
           The legislators currently in office moving circular-economy bills, ranked by how many they
-          lead-sponsor. Pick a state to see its delegation; expand anyone to see their bills and sources.
+          lead-sponsor. Select a state to see its delegation. Expand a legislator to see their bills and sources.
         </p>
         <div className="rounded-lg border border-border-default bg-bg-primary p-3 text-body text-text-secondary">
           <span className="font-semibold text-text-primary">One non-obvious pattern:</span> bipartisan bills

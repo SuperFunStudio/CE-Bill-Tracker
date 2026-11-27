@@ -159,7 +159,7 @@ export default function InsightsPage() {
       <div className="mx-auto max-w-4xl px-6 py-10 space-y-6">
         <GazetteHeader
           title="Insights"
-          subtitle="Tracking impacts from circular economy policy trends."
+          subtitle="Trends and outcomes in circular-economy law"
         />
 
         <section className="space-y-4">
@@ -206,14 +206,14 @@ export default function InsightsPage() {
             legible to someone deciding. */}
         <section className="surface-card p-6 space-y-4">
           <div>
-            <h2 className="font-serif text-xl text-text-primary">The rest of the briefing room</h2>
+            <h2 className="font-serif text-xl text-text-primary">More analysis with Pro</h2>
             <p className="text-text-secondary text-body mt-1">Included with a Pro membership.</p>
           </div>
           <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 text-body text-text-secondary">
             {[
               ['Momentum', 'whether bills are strengthening obligations or rolling them back'],
-              ['Region-by-region trajectories', 'scope the enacted line to any set of jurisdictions'],
-              ['Regulatory personality', 'which instrument each jurisdiction reaches for first'],
+              ['Region-by-region trajectories', 'the enacted-law line for any set of regions'],
+              ['Regulatory personality', 'the instrument each region uses most'],
               ['Instrument × material', 'which policy tools are aimed at which materials'],
               ['Producer fees', 'what compliance costs, read from the enacting text'],
               ['Real-world impact', 'documented outcomes of enacted laws, with citations'],
@@ -253,7 +253,7 @@ export default function InsightsPage() {
     <div className="mx-auto max-w-5xl px-6 py-10 space-y-8">
       <GazetteHeader
         title="Insights"
-        subtitle="Tracking impacts from circular economy policy trends."
+        subtitle="Trends and outcomes in circular-economy law"
       />
 
       {/* Tab bar. The region filter is not here — it belongs to Momentum, the only view it changes. */}
@@ -284,9 +284,9 @@ export default function InsightsPage() {
       </div>
 
       {tab === 'butterfly' && (
-        <Section kicker="Circularity" title="Where a jurisdiction's law sits on the circular economy">
+        <Section kicker="Circularity" title="Law by butterfly category">
           <p className="text-text-secondary text-body">
-            The law we track, placed on the Ellen MacArthur butterfly. Pick a region, or compare two.
+            Tracked law on the Ellen MacArthur butterfly. Select a region, or compare two.
           </p>
           <InsightsButterfly />
         </Section>
@@ -301,8 +301,8 @@ export default function InsightsPage() {
             <RegionFilter selected={regions} onChange={setRegions} />
             <p className="text-xs text-text-muted">
               {regions.length === 0
-                ? 'Every tracked region, aggregated. Pick regions to trace their trajectories side by side.'
-                : 'Scoping the chart below. The other tabs read the whole corpus.'}
+                ? 'All regions combined. Select regions to compare their trajectories.'
+                : 'Filters the chart below only; other tabs use the whole corpus.'}
             </p>
             {regions.length > 0 && (
               <button
@@ -314,7 +314,7 @@ export default function InsightsPage() {
             )}
           </div>
 
-          <Section kicker="Momentum" title="Policy momentum: advancing vs. being rolled back">
+          <Section kicker="Momentum" title="Policy momentum: advancing vs. rolled back">
             <p className="text-text-secondary text-body">
               Above the line, bills that <em>strengthen</em> a circular-economy obligation; below it, bills
               that <em>roll one back</em>.
@@ -327,29 +327,28 @@ export default function InsightsPage() {
       {tab === 'coverage' && (
         <>
           <div className="rounded-lg border border-border-default bg-bg-primary px-4 py-3 text-sm text-text-secondary">
-            <span className="font-semibold text-text-primary">Every region.</span> Coverage is a reference
-            for what has been tried anywhere, so these views read the whole tracked corpus. The region
-            filter lives on the Momentum tab, where it changes what you see.
+            <span className="font-semibold text-text-primary">All regions.</span> These views use the whole
+            corpus as a reference for what has been tried anywhere. The region filter is on the Momentum tab.
           </div>
 
-          <Section kicker="Regulatory personality" title="Which instruments each jurisdiction leans on">
+          <Section kicker="Regulatory personality" title="Instruments by region">
             <p className="text-text-secondary text-body">
-              Read across a row to see which tool each region reaches for first.
+              Read across a row to see each region's leading instrument.
             </p>
             <RegionInstrumentMatrix />
           </Section>
 
-          <Section kicker="Coverage" title="Where instruments meet materials">
+          <Section kicker="Coverage" title="Instruments by material">
             <p className="text-text-secondary text-body leading-relaxed">
-              Dense cells are well-trodden ground; empty ones are where the next wave often lands.
+              Dense cells: established combinations. Empty cells: untested ones.
             </p>
             <InstrumentMaterialMatrix />
           </Section>
 
-          <Section kicker="Intervention regime" title="Which materials can go circular incrementally — and which need critical mass">
+          <Section kicker="Intervention regime" title="Materials by intervention needed">
             <p className="text-text-secondary text-body leading-relaxed">
-              High-value materials close on their own economics; low-value, dispersed ones need a law that
-              engineers critical mass.
+              High-value materials circulate on their own economics. Low-value, dispersed materials need law
+              to build critical mass.
             </p>
             <MaterialRegimeMap />
           </Section>
@@ -362,16 +361,16 @@ export default function InsightsPage() {
             <CollectionTargetBasisChart />
           </Section>
 
-          <Section kicker="Producer fees" title="What compliance actually costs: fees across jurisdictions">
+          <Section kicker="Producer fees" title="Producer fees by region">
             <p className="text-text-secondary text-body leading-relaxed">
-              What a producer owes, read from the enacting text and cited to it.
+              Fees from the enacting text, with citations.
             </p>
             <FeeCoverageChart />
           </Section>
 
-          <Section kicker="Outliers" title="The 'Other' bucket: emergent instruments to watch">
+          <Section kicker="Outliers" title="Unclassified instruments">
             <p className="text-text-secondary text-body leading-relaxed">
-              Bills that don&apos;t fit a named instrument yet — where new categories surface first.
+              Bills that fit no named instrument yet. New categories often appear here first.
             </p>
             <OutliersPlaylist />
           </Section>

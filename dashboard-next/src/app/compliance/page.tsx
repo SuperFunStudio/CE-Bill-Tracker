@@ -3,16 +3,16 @@ import CompliancePage from './CompliancePage';
 
 // Server wrapper — see the note in methodology/page.tsx.
 export const metadata: Metadata = {
-  title: 'Compliance deadlines — what is due, and when | Atlas Circular',
+  title: 'Upcoming Deadlines | Atlas Circular',
   description:
     'The obligation dates extracted from enacted circular-economy law: producer registration, ' +
-    'reporting, fee and program deadlines by jurisdiction and material, so a date lands on your ' +
+    'reporting, fee and program deadlines by region and material, so a date lands on your ' +
     'calendar before it lands on you.',
   alternates: { canonical: '/compliance/' },
   openGraph: {
-    title: 'Compliance deadlines — what is due, and when',
+    title: 'Upcoming compliance deadlines',
     description:
-      'Registration, reporting and fee deadlines extracted from enacted EPR law, by jurisdiction.',
+      'Registration, reporting and fee deadlines extracted from enacted EPR law, by region.',
     url: '/compliance/',
   },
 };

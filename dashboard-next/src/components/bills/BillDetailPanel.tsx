@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import type { BillSummary, DeadlineSummary } from '@/lib/types';
 import { fixEncoding, formatDate, formatInstrumentType, isWeakening, resolveSourceLink, billHref } from '@/lib/utils';
+import { billStage, placeName, splitSummary, stageNote } from '@/lib/billCopy';
 import { useBill, useBillLitigationCases } from '@/hooks/useBills';
 import { useBillPathway } from '@/hooks/useCompliancePathways';
 import { BillComplianceLayers } from '@/components/bills/BillComplianceLayers';
@@ -33,23 +34,31 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
   const { data: litigationCases = [] } = useBillLitigationCases(
     bill.litigation_case_count > 0 ? bill.id : null
   );
+  const isLaw = billStage(bill.status) === 'law';
+  const note = stageNote(bill.status);
+  const { summary, reasoning } = splitSummary(fixEncoding(bill.ai_summary));
+  const instruments = (bill.instrument_types && bill.instrument_types.length
+    ? bill.instrument_types
+    : (bill.instrument_type ? [bill.instrument_type] : [])
+  ).map(formatInstrumentType).join(' · ');
 
   return (
     <div className="bg-bg-secondary border border-border-default rounded-lg p-5 space-y-4">
 
-      {/* ── Layer 1: Identity ── */}
+      {/* ── Layer 1: Identity ── the title, then one metadata line: region, number, status, last
+          action, type (Copy Principles, "Bill modals"). Full region name, never the bare code. */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap mb-2">
-            <span className="text-green-accent font-mono font-bold text-sm">{bill.state}</span>
-            {bill.bill_number && (
-              <span className="text-text-muted font-mono text-sm">{bill.bill_number}</span>
-            )}
-            <StatusBadge status={bill.status} weakening={isWeakening(bill)} showCaption dashWhenEmpty={false} />
-          </div>
           <h3 className="text-text-primary text-lg font-bold leading-snug">
             {fixEncoding(bill.title) || 'Untitled'}
           </h3>
+          <div className="mt-1.5 flex items-center gap-x-2 gap-y-1 flex-wrap text-xs text-text-muted">
+            <span className="text-green-accent font-semibold">{placeName(bill.region, bill.state)}</span>
+            {bill.bill_number && <><span aria-hidden>·</span><span className="font-mono">{bill.bill_number}</span></>}
+            <StatusBadge status={bill.status} weakening={isWeakening(bill)} showCaption dashWhenEmpty={false} />
+            {bill.last_action_date && <span>Last action {formatDate(bill.last_action_date)}</span>}
+            {instruments && <><span aria-hidden>·</span><span className="text-text-secondary">{instruments}</span></>}
+          </div>
         </div>
         {/* Follow + close — the star matches every table row, so the deepest bill view can be tracked
             from here too (the affordance was previously missing in the modal). */}
@@ -68,26 +77,16 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
         </div>
       </div>
 
-      {/* Metadata row — type + last action only */}
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
-        <span>Type: <span className="text-text-secondary">{
-          ((bill.instrument_types && bill.instrument_types.length
-            ? bill.instrument_types
-            : (bill.instrument_type ? [bill.instrument_type] : [])
-          ).map(formatInstrumentType).join(' · ')) || '—'
-        }</span></span>
-        <span>Last Action: <span className="text-text-secondary">{formatDate(bill.last_action_date)}</span></span>
-      </div>
-
-      {/* ── The action layer ── the answer to "now what do I do", above the descriptive layers. Waits
-          on the detail fetch so it can use the extracted obligations rather than flashing a
-          pathway-only version first. Hides itself when nothing is sourced. */}
-      {!isLoading && (
-        <NextSteps pathway={pathway} deadline={deadline} details={cd} />
+      {/* ── The action layer ── enacted law only: a pending bill has no obligations in force, so it gets
+          the status note instead of "next steps". Waits on the detail fetch so it can use the extracted
+          obligations rather than flashing a pathway-only version first. Hides itself when nothing is
+          sourced. Without a deadline, the key-value list below carries "Applies to" and the obligations,
+          so the block leaves them out. */}
+      {isLaw ? (
+        !isLoading && <NextSteps pathway={pathway} deadline={deadline} details={cd} showDetails={Boolean(deadline)} />
+      ) : (
+        note && <p className="rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-secondary">{note}</p>
       )}
-
-      {/* Classification transparency — auto-classified vs reviewed, linked to methodology */}
-      <ClassificationBadge bill={bill} showLink className="border-t border-border-default pt-3" />
 
       {/* Material category pills */}
       {bill.material_categories && bill.material_categories.length > 0 && (
@@ -100,12 +99,17 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
         </div>
       )}
 
-      {/* AI summary */}
-      {bill.ai_summary && (
-        <div className="bg-bg-primary rounded p-3 text-body text-text-secondary leading-relaxed">
-          {fixEncoding(bill.ai_summary)}
-        </div>
+      {/* Summary, then the classification call behind it, one layer down. */}
+      {summary && (
+        <p className="bg-bg-primary rounded p-3 text-body text-text-secondary leading-relaxed">{summary}</p>
       )}
+      <details className="text-xs text-text-muted">
+        <summary className="cursor-pointer hover:text-text-secondary">Classification details</summary>
+        <div className="mt-1.5 space-y-1 pl-3 border-l-2 border-border-default">
+          <ClassificationBadge bill={bill} showLink />
+          {reasoning && <p className="text-text-secondary leading-relaxed">{reasoning}</p>}
+        </div>
+      </details>
 
       {/* Compliance fetch status — the paid layers below render blank until this resolves, so
           signal loading/error rather than letting the panel look complete-but-empty. */}
@@ -128,13 +132,13 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
 
       {/* ── Compliance content (primary + secondary + structured dimensions) — shared with the
           statically-exported bill page so both render identically. See BillComplianceLayers. ── */}
-      <BillComplianceLayers cd={cd} />
+      <BillComplianceLayers cd={cd} status={bill.status} />
 
       {/* ── Litigation: risk-accented ── */}
       {litigationCases.length > 0 && (
         <div className="border-l-2 border-amber-600/50 pl-3 space-y-2">
           <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
-            Related Litigation
+            Related litigation
           </div>
           {litigationCases.map(c => (
             <div key={c.id} className="bg-bg-primary rounded p-3 text-sm space-y-1">
@@ -157,14 +161,14 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
               {c.cl_url && (
                 <a href={c.cl_url} target="_blank" rel="noopener noreferrer"
                    className="text-green-accent text-xs hover:underline">
-                  View on CourtListener ↗
+                  CourtListener ↗
                 </a>
               )}
             </div>
           ))}
           <div className="text-xs text-text-muted">
             <Link href="/federal" className="text-green-accent hover:underline">
-              View all litigation on the Federal Actions page ↗
+              All litigation in Federal Actions →
             </Link>
           </div>
         </div>
@@ -182,7 +186,7 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
                 href={`${billHref(bill)}#full-text`}
                 className="inline-flex items-center gap-1 text-green-accent text-sm hover:underline"
               >
-                Read full bill text →
+                Full text in Atlas →
               </Link>
               {link && (
                 <a

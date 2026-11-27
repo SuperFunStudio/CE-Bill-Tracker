@@ -144,7 +144,7 @@ export function StateCyclesView() {
         Each row is one two-year legislative cycle: the green bar is the state&apos;s advancing-CE passage
         rate, the gray bar its all-bills baseline. The current biennium is still in progress, so its rate
         runs low (bills haven&apos;t finished moving). Pre-2019 cycles are omitted — we hold only enacted laws
-        from before continuous tracking, with no denominator. Click a cycle for its bills and sources.
+        from before continuous tracking, with no denominator. Select a cycle to see its bills and sources.
       </p>
 
       <BillDrilldownPanel

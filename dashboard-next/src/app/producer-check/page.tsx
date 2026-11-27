@@ -3,14 +3,14 @@ import ProducerCheckPage from './ProducerCheckPage';
 
 // Server wrapper — see the note in methodology/page.tsx.
 export const metadata: Metadata = {
-  title: 'Producer Check — who owes the packaging EPR obligation? | Atlas Circular',
+  title: 'Producer Check | Atlas Circular',
   description:
-    'Franchisor, brand owner, first seller or importer: see who the packaging EPR law points at in ' +
-    'each market you sell in, for your business shape, with the statutory citation.',
+    'Brand owner, franchisor, first seller or importer: the obligated producer under packaging EPR ' +
+    'law in each region, with citations.',
   alternates: { canonical: '/producer-check/' },
   openGraph: {
-    title: 'Producer Check — Atlas Circular',
-    description: 'Are you the one the law points at? Four questions, answered from the statute.',
+    title: 'Producer Check | Atlas Circular',
+    description: 'Answer 4 questions to see who owes the packaging EPR obligation in each region, with citations.',
     url: '/producer-check/',
   },
 };

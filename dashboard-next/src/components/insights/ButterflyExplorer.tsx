@@ -255,9 +255,9 @@ export function ButterflyExplorer({
         {level === 0 ? (
           <div key="bf" className="bf-stage" style={{ transformOrigin: origin }}>
             {/* Phones get the compact fingerprint: at that width the full diagram's labels can't be read. */}
-            <ButterflyDiagram counts={counts} compact={width < 640} unit="laws and bills" haloColor={haloColor} onStepClick={openStep} />
+            <ButterflyDiagram counts={counts} compact={width < 640} unit="measures" haloColor={haloColor} onStepClick={openStep} />
             <p className="mt-2 text-xs text-text-muted">
-              {width < 640 ? 'Tap a step to open it into its bills. Turn your phone sideways for step names.' : 'Click a step to open it into its bills.'}
+              {width < 640 ? 'Tap a category to see its bills. Rotate your phone for category names.' : 'Select a category to see its bills.'}
             </p>
           </div>
         ) : (
@@ -265,8 +265,8 @@ export function ButterflyExplorer({
             <div key={`${step}-${fam}`} className="bf-stage" style={{ transformOrigin: origin }}>
               <p className="mb-1 text-xs text-text-muted">
                 {level === 1
-                  ? `Grouped by ${groupByCountry ? 'country' : 'region'}. Click a name to split it by state or country; click a dot to read the bill.`
-                  : 'Click a name to list just that place below; click a dot to read the bill.'}
+                  ? `Grouped by ${groupByCountry ? 'country' : 'region'}. Select a name to split it by state or country. Select a dot to open the bill.`
+                  : 'Select a name to list only that place. Select a dot to open the bill.'}
               </p>
               <svg viewBox={`0 0 ${stage.w} ${stage.h}`} style={{ width: '100%', height: 'auto', display: 'block' }} role="img"
                 aria-label={`${stepName}: bills grouped by place`}>
@@ -358,7 +358,7 @@ export function ButterflyExplorer({
                 </button>
               </li>
             ))}
-            {!listed.length && <li className="px-3 py-4 text-center text-sm text-text-muted">No bills match. Clear the search or pick another status.</li>}
+            {!listed.length && <li className="px-3 py-4 text-center text-sm text-text-muted">No bills match. Clear the search or select another status.</li>}
           </ul>
           {listed.length > shown && (
             <button type="button" onClick={() => setShown(s => s + 30)} className="mx-auto block rounded-md border border-border-default px-4 py-1.5 text-sm text-text-secondary hover:text-text-primary">

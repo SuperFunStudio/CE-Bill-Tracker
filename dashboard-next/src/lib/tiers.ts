@@ -26,11 +26,10 @@ export const RESEARCH = { label: 'Researcher' };
 
 export const WORK_HEADER = {
   title: 'Work with Atlas',
-  tagline: 'Know where the rules are heading, and what to design for',
+  tagline: 'Regulatory outlooks and design guidance for brands',
   lede:
-    'Bad design costs more, or soon will, in certain markets. We help brands see which rules will ' +
-    'bite where, what they will cost, and which design changes respond to them, built on the same ' +
-    'primary-source corpus you can explore free on this site.',
+    'Which rules apply in each region, what they cost and which design changes respond. Built on the ' +
+    'same primary-source corpus that is free to explore on this site.',
 };
 
 /** The engagement ladder shown to prospects. `interest` is the access-request plan slug
@@ -58,12 +57,12 @@ export const ENGAGEMENTS: Engagement[] = [
   {
     interest: 'snapshot',
     label: 'Exposure Snapshot',
-    title: 'One market, read for your products',
+    title: 'One region, applied to your products',
     shape: 'One country or product category · about two weeks · credited toward an Outlook',
-    who: 'For teams that need a fast, defensible answer before committing to a wider study.',
+    who: 'For teams that need a defensible answer before a wider study.',
     features: [
-      { text: 'Are you the producer there, and why', emphasis: true },
-      'What binds today and the next hard deadline',
+      { text: 'Whether you are the obligated producer, and why', emphasis: true },
+      'Current obligations and the next deadline',
       'Cost basis, with a range for your volumes',
       'Top three risks and one design lever, with sources',
     ],
@@ -72,11 +71,11 @@ export const ENGAGEMENTS: Engagement[] = [
   {
     interest: 'outlook',
     label: 'Priority Markets Outlook',
-    title: 'Where the rules are heading in the markets you sell in',
+    title: 'Rule outlook for the regions you sell in',
     shape: 'Up to five countries · today vs. a 3–5 year view',
     who: 'For strategy, sustainability and packaging leads planning redesigns ahead of the rules.',
     features: [
-      'Everything in the Snapshot, for each market',
+      'Everything in the Snapshot, for each region',
       { text: 'Three scenarios per country, built from named open decisions', emphasis: true },
       'Exposure ranges today vs. 3–5 years, split by who pays',
       'Design implications for your SKUs, ranked by savings',
@@ -90,8 +89,8 @@ export const ENGAGEMENTS: Engagement[] = [
 /** How an engagement starts. Three steps, stated plainly, so "get in touch" has a known next step. */
 export const ENGAGEMENT_STEPS = [
   { title: 'A scoping call', body: 'What you make, where you sell, and the decision you are facing.' },
-  { title: 'A written scope', body: 'Markets, deliverables, timeline and fee, before any commitment.' },
-  { title: 'The work', body: 'Primary-source research, with every figure labelled by how it was derived.' },
+  { title: 'A written scope', body: 'Regions, deliverables, timeline and fee, before any commitment.' },
+  { title: 'The work', body: 'Primary-source research, with every figure labeled by how it was derived.' },
 ];
 
 /** Prompt for the request form's message box when the lead came from an engagement CTA: the three
@@ -106,49 +105,45 @@ export const DATA_LICENSING = {
   blurb:
     'The full corpus as a licensed feed (bills, statuses, deadlines, fee schedules and classifications) ' +
     'for compliance platforms, ESG tools and research teams that need it inside their own systems.',
-  cta: 'Talk to us about licensing',
+  cta: 'Discuss licensing',
 };
 
 // "Fair questions": shown on /methodology. Counts are injected from live corpus data so an answer
 // about scale can't quietly go stale.
 export const FAIR_QUESTIONS = {
-  title: "Fair questions we'd ask too",
-  lede: 'These are the things people want to know before they rely on Atlas, so here are the answers up front.',
+  title: 'Common questions',
   items: ({ measures, regions }: { measures: string; regions: number }) => [
     {
-      q: `Can a team this size really cover ${regions} regions?`,
+      q: `How does a small team cover ${regions} regions?`,
       a:
-        `It's a mix: public legislative APIs where a jurisdiction publishes one, and filings collected ` +
-        `individually where it doesn't. That's why the corpus is ${measures} measures rather than a claim ` +
-        `of totality — and why every one of them carries a link back to its source document. Check any of ` +
-        `them against the record before you trust the rest.`,
+        `Regions that publish a legislative API are ingested through it; elsewhere, filings are collected ` +
+        `individually. The corpus is ${measures} measures, not a claim of completeness, and each one links ` +
+        `to its source document.`,
     },
     {
-      q: 'Is this a language model making things up?',
+      q: 'What does the language model do?',
       a:
-        'The database computes; the model only writes. Counts, dates and aggregates come out of the ' +
-        'database as exact queries. The model summarises passages from measures the search has already ' +
-        "matched, and it can't report that nothing exists when the matched set isn't empty. Every claim " +
-        'it makes deep-links to the filing it came from.',
+        'The database computes; the model only writes. Counts, dates and aggregates are exact database ' +
+        'queries. The model summarizes passages from measures the search has already matched, and cannot ' +
+        'report that nothing exists when the matched set is not empty. Each claim links to its source filing.',
     },
     {
       q: 'How is a client engagement different from the free data?',
       a:
-        'The free corpus tells you which rules exist. An engagement reads them for your products: whether ' +
-        'you are the producer, what it costs at your volumes, where the rules are heading, and which design ' +
-        'changes respond. Every figure is labelled as sourced, estimated or illustrative.',
+        'The free data shows which rules exist. An engagement applies them to specific products: who the ' +
+        "obligated producer is, the cost at the client's volumes, where the rules are heading and which " +
+        'design changes respond. Each figure is labeled sourced, estimated or illustrative.',
     },
     {
-      q: "What if the jurisdiction I need isn't in there?",
+      q: "What if a region I need isn't covered?",
       a:
-        `Tell us and it goes in the queue. Coverage went from US-only to ${regions} regions in a matter of ` +
-        `months, so the constraint is priority rather than capability, and client work sets the priority. ` +
-        `If the gap is a dealbreaker, say so up front and we'll tell you honestly how long it would take.`,
+        `Use the region request link under Coverage limits. Coverage grew from the US alone to ${regions} ` +
+        `regions in months; client work sets the order.`,
     },
   ],
 };
 
-/** CTA label for unlocking Pro from an in-app gate. Leads to Checkout, which starts the 90-day trial. */
+/** CTA label for unlocking Pro from an in-app gate. Leads to Stripe Checkout (no trial period). */
 export function upgradeLabel(): string {
-  return 'Start free — 90-day trial →';
+  return 'Get Pro access →';
 }

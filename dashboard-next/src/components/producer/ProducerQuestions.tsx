@@ -131,7 +131,7 @@ export function draftEventParams(draft: Scope): Record<string, string> {
 
 export function ProducerQuestions({
   d,
-  regionHint = 'Leave empty to follow every region worldwide.',
+  regionHint = 'Leave empty to follow all regions.',
 }: {
   d: ProducerDraft;
   /** Shown under the regions when none are picked. The editor reads empty as "everywhere"; the
@@ -222,8 +222,8 @@ export function ProducerQuestions({
           </div>
           <p className="text-text-muted text-xs mt-1">
             {draft.states.length > 0
-              ? `${draft.states.length} selected — narrows the US only, not the other regions you follow.`
-              : 'Leave empty to follow every state.'}
+              ? `${draft.states.length} selected. Narrows the US only.`
+              : 'Leave empty to follow all states.'}
           </p>
         </fieldset>
       )}
@@ -231,9 +231,9 @@ export function ProducerQuestions({
       {/* Business shape — optional. These don't filter the feed; they decide who owes the
           obligation in some countries (franchisor vs franchisee, brand vs supplier vs importer). */}
       <fieldset className="space-y-3">
-        <legend className={LEGEND}>How you&apos;re set up</legend>
+        <legend className={LEGEND}>Business setup</legend>
         <p className="text-text-muted text-xs -mt-1">
-          Optional. In some countries these decide whether the obligation is yours.
+          Optional. In some regions, these decide who owes the obligation.
         </p>
         <div className="flex flex-wrap gap-2">
           {(Object.keys(ROLES) as Role[]).map(r => (

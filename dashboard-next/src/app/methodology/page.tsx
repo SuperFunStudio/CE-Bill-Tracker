@@ -9,17 +9,14 @@ import MethodologyPage from './MethodologyPage';
  * component owns the render.
  */
 export const metadata: Metadata = {
-  title: 'Methodology — how the Atlas is built | Atlas Circular',
+  title: 'Methodology | Atlas Circular',
   description:
-    'How circular-economy legislation is collected, classified, and checked: our sources, what the ' +
-    'AI classifier does and does not decide, confidence scores, human review, and the errors we ' +
-    'know about. The fair questions a diligence-minded reader would ask.',
+    'How Atlas Circular finds, classifies and verifies circular-economy laws: sources, the ' +
+    'classification pipeline, confidence scores, human review and coverage limits.',
   alternates: { canonical: '/methodology/' },
   openGraph: {
-    title: 'Methodology — how the Atlas is built',
-    description:
-      'Sources, classification, confidence, human review, and known limitations — how Atlas ' +
-      'Circular decides what counts as circular-economy law.',
+    title: 'Methodology | Atlas Circular',
+    description: 'How we find, classify and verify circular-economy laws.',
     url: '/methodology/',
   },
 };

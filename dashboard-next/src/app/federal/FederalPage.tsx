@@ -235,7 +235,7 @@ export default function FederalPage() {
     trialDays == null ? `trial ${formatDate(NAW_TRIAL_DATE)}`
     : trialDays > 0 ? `trial ${formatDate(NAW_TRIAL_DATE)}`
     : trialDays === 0 ? 'trial underway'
-    : `trial concluded ${formatDate(NAW_TRIAL_DATE)} — watch for a ruling`;
+    : `trial concluded ${formatDate(NAW_TRIAL_DATE)}; ruling pending`;
   // Only surface facet options actually present in the data, so empty dropdowns don't appear.
   const instrumentOptions = Array.from(new Set(actions.map(a => a.instrument_type).filter((t): t is string => !!t && t !== 'other'))).sort();
   const materialOptions = MATERIAL_CATEGORIES.filter(m => m !== 'other' && actions.some(a => a.material_categories?.includes(m)));
@@ -247,7 +247,7 @@ export default function FederalPage() {
     return (
       <div className="p-6 max-w-5xl mx-auto space-y-6">
         <DeadlinesTabs />
-        <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption risk, and EPR litigation" />
+        <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption and EPR litigation" />
         <SkeletonList rows={4} height="h-28" />
       </div>
     );
@@ -271,12 +271,12 @@ export default function FederalPage() {
     return (
       <div className="p-6 max-w-3xl mx-auto space-y-6">
         <DeadlinesTabs />
-        <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption risk, and EPR litigation" />
+        <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption and EPR litigation" />
         <div className="surface-card p-6 mt-6 space-y-3 text-center">
-          <h2 className="font-serif text-xl text-text-primary">A Pro membership feature</h2>
+          <h2 className="font-serif text-xl text-text-primary">Pro feature</h2>
           <p className="text-text-secondary max-w-xl mx-auto">
-            Track Federal Register actions, preemption risk, and EPR litigation as they move. Federal
-            Actions is included with a Pro membership.
+            Federal Register actions, preemption risk and EPR litigation, updated as they move. Included
+            with Pro.
           </p>
           <div className="flex justify-center gap-2 pt-1">
             {!user && (
@@ -300,7 +300,7 @@ export default function FederalPage() {
   return (
     <div className="p-6 space-y-6 max-w-5xl mx-auto">
       <DeadlinesTabs />
-      <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption risk, and EPR litigation" />
+      <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption and EPR litigation" />
 
       {deepLinkedCaseId !== null && (
         <div className="space-y-2">

@@ -1082,11 +1082,20 @@ class ProducerAttributionRow(BaseModel):
     regime: str
     rule: str
     liable_party: str | None = None
+    # Display form of liable_party (PARTY_LABELS) — the slug is data, this is what a reader sees.
+    liable_party_label: str | None = None
     because: str
     citation: str
     quote: str | None = None
     confidence: str
     sourcing_sensitive: bool = False
+    # Sourcing routes we hold an encoded branch for. A sourcing-sensitive row with none encoded for
+    # the caller's route comes back with sourcing_encoded=False — the UI must say the answer does
+    # NOT account for that route, rather than imply it does.
+    sourcing_options: list[str] = []
+    applied: dict = {}
+    sourcing_encoded: bool | None = None
+    verified: str | None = None
     covers_food_service_ware: bool | None = None
     threshold_summary: str | None = None
     thresholds: dict | None = None
@@ -1247,6 +1256,14 @@ class AnonScopeUpsert(BaseModel):
     client_id: str
     states: list[str] = []
     material_categories: list[str] = []
+    regions: list[str] = []
+    # Producer Check answers. Typed loosely and cleaned in the endpoint, so an unknown slug from a
+    # stale client reads as "not answered" instead of 422ing the whole scope.
+    streams: list[str] = []
+    role: str | None = None
+    franchised: bool | None = None
+    sourcing: str | None = None
+    horizon: str | None = None
     configured: bool = False
     scoped: bool = False
 

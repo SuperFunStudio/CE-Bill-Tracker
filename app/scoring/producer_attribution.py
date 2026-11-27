@@ -82,6 +82,9 @@ SourcingRoute = Literal["domestic_supplier", "self_import", "own_brand"]
 ThresholdModel = Literal["exempt_below_any", "obligated_above_all", "tiered"]
 
 
+# Research date for every entry unless it carries its own `verified` date (rechecked rows do).
+RESEARCHED = "2026-08-11"
+
 # --- The dataset -----------------------------------------------------------------
 # Keyed (jurisdiction, regime). Jurisdiction codes match feeSchedule.ts: 'US-OR', 'UK', 'FR'.
 
@@ -92,6 +95,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "rule": "franchisor",
         "confidence": "regulatory",  # in the regs, NOT the statute — amendable more easily
         "citation": "14 CCR §18980.2(d)(3)(C); §18980.2(e)(1) (food service ware brand test)",
+        "producer_definition": "14 CCR §18980.2 (producer identification)",
         "quote": (
             "is not the producer if it acquired the right to use the brand… under an agreement, "
             "such as a sublicense or franchise agreement… That other person… is the producer."
@@ -194,6 +198,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "rule": "franchisor",
         "confidence": "regulatory",
         "citation": "6 CCR 1007-2 §18.2.2(D)(3)",
+        "producer_definition": "6 CCR 1007-2 §18.2.2(D)",
         "quote": (
             "Where the producer is a business operated wholly or in part as a franchise, the producer "
             "is the franchisor, if that franchisor has franchisees that operate in Colorado"
@@ -237,6 +242,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "rule": "franchisor",
         "confidence": "statutory",
         "citation": "38 M.R.S. §2146",
+        "producer_definition": "38 M.R.S. §2146",
         "quote": None,
         "franchised_chain_liable_party": "franchisor",
         "sourcing_sensitive": False,
@@ -275,6 +281,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "rule": "franchisor",
         "confidence": "statutory",
         "citation": "Minn. Stat. §115A.1441",
+        "producer_definition": "Minn. Stat. §115A.1441",
         "quote": (
             "If the producer… is a business operated wholly or in part as a franchise, the producer is "
             "the franchisor if that franchisor has franchisees that have a commercial presence within "
@@ -305,6 +312,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "rule": "franchisor",
         "confidence": "statutory",
         "citation": "Md. Env't §9-2501(p)(1)(vi)",
+        "producer_definition": "Md. Env't §9-2501(p)(1)",
         "quote": None,
         "franchised_chain_liable_party": "franchisor",
         "sourcing_sensitive": False,
@@ -341,6 +349,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "rule": "franchisor",
         "confidence": "statutory",
         "citation": "RCW 70A.208.020(29)(a)(vi)(B)",
+        "producer_definition": "RCW 70A.208.020(29)(a)",
         "quote": None,
         "franchised_chain_liable_party": "franchisor",
         "sourcing_sensitive": False,
@@ -375,7 +384,17 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "confidence": "statutory",
         "citation": "SI 2024/1332 regs. 16 (brand owners), 17 (packer/fillers); reg. 102 → Sch. 10 Pt. 1 (licensors)",
         "quote": "(1) Part 1 of Schedule 10 applies to licensors. (2) Part 2 of Schedule 10 applies to pub operating businesses.",
-        "franchised_chain_liable_party": "both_split_by_threshold",
+        "franchised_chain_liable_party": "brand_owner",
+        "franchise_branches": {
+            True: {
+                "liable_party": "franchisor_and_franchisees",
+                "because": (
+                    "Franchisees that are large enough on their own register and report themselves. "
+                    "Smaller franchisees are swept into the franchisor's return (reg. 102, Sch. 10 Pt. 1), "
+                    "and size is tested across the whole group and network, not entity by entity."
+                ),
+            },
+        },
         "sourcing_sensitive": False,
         "covers_food_service_ware": True,
         "franchise_mechanism": (
@@ -428,7 +447,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "confidence": "statutory",
         "citation": "HMRC — Plastic Packaging Tax (registration threshold and rate guidance)",
         "quote": None,
-        "franchised_chain_liable_party": "whoever_imports_or_manufactures",
+        "franchised_chain_liable_party": "manufacturer_or_importer",
         "sourcing_sensitive": True,
         "covers_food_service_ware": True,
         "thresholds": {
@@ -440,6 +459,23 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                          "expected in the next 30 days or actual in the last 12 months (rolling). "
                          "NO turnover test."},
             ],
+        },
+        "sourcing_branches": {
+            "self_import": {
+                "liable_party": "importer",
+                "because": "Importing finished plastic packaging makes you liable: above 10 t in 12 months "
+                           "you register and pay, with no turnover test.",
+            },
+            "domestic_supplier": {
+                "liable_party": "manufacturer_or_importer",
+                "because": "The UK manufacturer pays the tax. You keep supply-chain due-diligence "
+                           "obligations, so ask suppliers for their PPT position.",
+            },
+            "own_brand": {
+                "liable_party": "depends_on_sourcing",
+                "because": "Branding doesn't decide PPT; it follows manufacture or import. Importing "
+                           "own-brand packaging yourself makes you liable.",
+            },
         },
         "rate": {"amount": 228.82, "currency": "GBP", "unit": "tonne", "from": "2026-04-01",
                  "basis": "components containing <30% recycled plastic by weight"},
@@ -462,6 +498,43 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "quote": None,
         "franchised_chain_liable_party": "brand_owner",
         "sourcing_sensitive": True,
+        "franchise_branches": {
+            True: {
+                "liable_party": "franchisor",
+                "confidence": "guidance",
+                "citation": "Adelphe, guide 2027, p. 9; Citeo 'donneur d'ordre' rule (2026); PPWR Art. 3(13)(a)",
+                "because": (
+                    "No French statute names the franchisor, but the éco-organisme guidance does: the "
+                    "franchisor is the producer for all packaging carrying its brand, franchisees' included, "
+                    "unless a franchisee controls the specification itself."
+                ),
+            },
+        },
+        "sourcing_branches": {
+            "own_brand": {
+                "liable_party": "brand_owner",
+                "because": (
+                    "From 2026 Citeo treats the donneur d'ordre (whoever orders the branded packaging) as "
+                    "the producer, ending the exception that let the manufacturer declare private-label "
+                    "packaging. Packaging with your brand on it is yours to declare."
+                ),
+            },
+            "self_import": {
+                "liable_party": "importer",
+                "because": (
+                    "Importing it makes you the party placing it on the French market. If you are not "
+                    "established in France you also need a French mandataire (since 10 Jul 2026)."
+                ),
+            },
+            "domestic_supplier": {
+                "liable_party": "depends_on_brand",
+                "because": (
+                    "In France the brand decides, not the supplier: packaging carrying your brand is yours "
+                    "to declare from 2026 whoever makes it. For unbranded packaging, confirm with your "
+                    "supplier and the éco-organisme who declares it."
+                ),
+            },
+        },
         "covers_food_service_ware": True,
         "food_service_ware_note": (
             "Packaging handed to a consumer for takeaway or delivery is HOUSEHOLD packaging "
@@ -492,11 +565,12 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                     "producer and needs none.",
         },
         "source_url": "https://filieres-rep.ademe.fr/",
-        "open_questions": [
-            "Whether H2-2026 EPRO (professional stream) contributions are actually payable — the Ministry "
-            "says obligations run from 1 Jan 2027, while Citeo Pro's June 2026 material is already "
-            "invoicing 'Éco-contribution 2026 = S2 2026'.",
-        ],
+        "epro_start": (
+            "The professional-packaging EPR (EPRO) starts 1 Jan 2027 (arrêté of 3 Nov 2026, JORF 18 Nov "
+            "2026). Restaurant packaging stays under the Citeo Pro regime to 31 Dec 2026."
+        ),
+        "verified": "2026-11-18",
+        "open_questions": [],
     },
     ("DE", "packaging_epr"): {
         "jurisdiction_label": "Germany (VerpackDG, from 12 Aug 2026)",
@@ -506,6 +580,31 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "quote": None,
         "franchised_chain_liable_party": "brand_owner",
         "sourcing_sensitive": True,
+        "sourcing_branches": {
+            "own_brand": {
+                "liable_party": "brand_owner",
+                "because": (
+                    "Packaging carrying your name, logo or brand makes you both Erzeuger and Hersteller "
+                    "since 12 Aug 2026: you organise system participation and register and report in LUCID. "
+                    "Existing supplier pre-licences still cover you to 31 Dec 2026, then lapse."
+                ),
+            },
+            "domestic_supplier": {
+                "liable_party": "supplier_takes_participation",
+                "because": (
+                    "For unbranded service packaging a supplier can still take over system participation "
+                    "under the narrowed §7(2) route, but you still register in LUCID yourself. If the "
+                    "packaging carries your brand, it is yours regardless of the supplier."
+                ),
+            },
+            "self_import": {
+                "liable_party": "importer",
+                "because": (
+                    "Importing the packaging makes you the Hersteller: you register in LUCID and organise "
+                    "system participation yourself."
+                ),
+            },
+        },
         "covers_food_service_ware": True,
         "regime_change": (
             "THE BIGGEST RECENT CHANGE IN THIS TABLE. Until 11 Aug 2026 the §7(2) Vorvertreiber route let "
@@ -514,21 +613,23 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             "itself. From 12 Aug 2026, if the packaging carries the company name, logo or brand, the chain "
             "is BOTH Erzeuger and Hersteller: it must organise system participation itself, register and "
             "report volumes in LUCID, obtain material/weight data from suppliers, and hold the conformity "
-            "documentation. NO transition period; non-compliance is a distribution ban. Any model treating "
-            "German service packaging as supplier-borne is now wrong for a branded QSR."
+            "documentation; non-compliance is a distribution ban. There IS a transition: existing system "
+            "participations, including supplier pre-licences, run to 31 Dec 2026 (§68(1) VerpackDG), and "
+            "§7(2) survives in narrower form for unbranded packaging. From 2027, treating branded German "
+            "service packaging as supplier-borne is wrong."
         ),
         "registration_identifier": {
             "name": "LUCID (ZSVR packaging register)",
             "cost": "free",
             "note": "Requires all brand names appearing on packaging; the register is public.",
             "penalty": "Up to €100,000 for failure to register; up to €200,000 for failure to participate "
-                       "in a system (§36 VerpackG).",
+                       "in a system (§66(3) VerpackDG, unchanged from VerpackG).",
         },
         "authorised_representative": {
             "required": True,
             "since": "2026-08-12",
             "citation": "PPWR Art. 45(3); §5(2) VerpackDG",
-            "note": "Existing registrants have until 12 Nov 2026 to notify ZSVR. The AR takes on everything "
+            "note": "Existing registrants had until 12 Nov 2026 to notify ZSVR. The AR takes on everything "
                     "EXCEPT the registration itself, which stays personal to the producer. A German GmbH "
                     "means no AR is needed — VAT registration alone is insufficient; a subsidiary does not "
                     "cover the parent.",
@@ -544,9 +645,12 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                     "MATERIALS COMBINED (§11 VerpackG).",
         },
         "source_url": "https://www.verpackungsregister.org/",
-        "open_questions": [
-            "Whether VerpackDG carries §§33–34 (Mehrwegangebotspflicht) forward verbatim.",
-        ],
+        "reuse_offer": (
+            "The reuse-offer duty carried forward: VerpackG §33 is now VerpackDG §60, and §34 is §61 "
+            "(an alternative way to comply, not an exemption)."
+        ),
+        "verified": "2026-11-18",
+        "open_questions": [],
     },
     ("ES", "packaging_epr"): {
         "jurisdiction_label": "Spain (RD 1055/2022 / Ecoembes)",
@@ -556,6 +660,31 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "quote": None,
         "franchised_chain_liable_party": "packer_filler",
         "sourcing_sensitive": True,
+        "sourcing_branches": {
+            "domestic_supplier": {
+                "liable_party": "supplier_if_agreed",
+                "because": (
+                    "Art. 28.1 lets a supplier discharge the obligation in your name, and most Spanish "
+                    "foodservice suppliers do. Whether you owe anything is a contract question: check what "
+                    "your suppliers have agreed to."
+                ),
+            },
+            "self_import": {
+                "liable_party": "packer_filler",
+                "because": (
+                    "You fill the takeaway packaging, so you are the envasador, and importing it yourself "
+                    "leaves no Spanish supplier to discharge it for you. Register in the Registro de "
+                    "Productores and report through a scheme."
+                ),
+            },
+            "own_brand": {
+                "liable_party": "packer_filler",
+                "because": (
+                    "Your brand on it doesn't change who the envasador is: you, unless a supplier has "
+                    "agreed under art. 28.1 to discharge the obligation in your name."
+                ),
+            },
+        },
         "covers_food_service_ware": True,
         "food_service_ware_note": (
             "Takeaway clamshells, cups, bags and trays are 'envases de servicio' (art. 2.j expressly names "
@@ -590,16 +719,26 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "confidence": "guidance",  # CONAI Guide §4.1 prima cessione
         "citation": "CONAI Guida al Contributo Ambientale 2026 §4.1 (prima cessione)",
         "quote": None,
-        "franchised_chain_liable_party": "supplier_if_domestic_else_chain",
+        "franchised_chain_liable_party": "depends_on_sourcing",
         "sourcing_sensitive": True,
         "covers_food_service_ware": True,
-        "sourcing_matrix": {
-            "domestic_supplier": "Supplier declares and pays; the CAC is embedded in the invoice price "
-                                 "with mandatory CONAI wording. The restaurant files nothing.",
-            "self_import": "Importing EMPTY packaging → the restaurant declares on modulo 6.1. Importing "
+        "sourcing_branches": {
+            "domestic_supplier": {
+                "liable_party": "supplier",
+                "because": "Supplier declares and pays; the CAC is embedded in the invoice price with "
+                           "mandatory CONAI wording. The restaurant files nothing.",
+            },
+            "self_import": {
+                "liable_party": "importer",
+                "because": "Importing EMPTY packaging → the restaurant declares on modulo 6.1. Importing "
                            "PACKAGED GOODS → modulo 6.2.",
-            "own_brand": "Own-branding alone does not shift the obligation — prima cessione does. There is "
-                         "exactly one first transfer per item on Italian territory.",
+            },
+            "own_brand": {
+                "liable_party": "depends_on_sourcing",
+                "because": "Own-branding alone does not shift the obligation — prima cessione does. There "
+                           "is exactly one first transfer per item on Italian territory, so it turns on "
+                           "whether you buy domestically or import.",
+            },
         },
         "authorised_representative": {
             "required": False,
@@ -621,6 +760,23 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "quote": None,
         "franchised_chain_liable_party": "brand_owner",
         "sourcing_sensitive": True,
+        "sourcing_branches": {
+            "own_brand": {
+                "liable_party": "brand_owner",
+                "because": "Branded cups, bags or boxes make you a brandholder, so you are a Repak Regular "
+                           "Member on full weight-based fees once both size limbs are met.",
+            },
+            "self_import": {
+                "liable_party": "importer",
+                "because": "Importing your own packaging makes you an importer, so you are a Repak Regular "
+                           "Member on full weight-based fees once both size limbs are met.",
+            },
+            "domestic_supplier": {
+                "liable_party": "scheduled_member",
+                "because": "A pub, restaurant or hotel that is neither brandholder nor importer can use "
+                           "Repak's flat-fee Scheduled Membership. Branded packaging takes that away.",
+            },
+        },
         "covers_food_service_ware": True,
         "thresholds": {
             "model": "obligated_above_all",  # BOTH limbs, unlike the US states
@@ -681,6 +837,42 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
 }
 
 
+# --- Display vocabulary ------------------------------------------------------------
+# Liable-party slugs are data; these are what a reader sees. Every slug the table or a branch can
+# emit must have a label here (tests enforce it), so no raw `snake_case` reaches the UI.
+
+PARTY_LABELS: dict[str, str] = {
+    "franchisor": "The franchisor (the brand)",
+    "supplier": "The supplier (first seller)",
+    "brand_owner": "The brand owner",
+    "packer_filler": "Whoever fills the packaging (usually the outlet)",
+    "importer": "The importer",
+    "manufacturer_or_importer": "The UK manufacturer or importer",
+    "franchisor_and_franchisees": "Franchisor and franchisees, split by size",
+    "supplier_if_agreed": "Your supplier, if it has agreed to take it on",
+    "supplier_takes_participation": "Supplier can take system participation; you still register",
+    "scheduled_member": "You, on a flat-fee membership",
+    "depends_on_sourcing": "Depends on how you source it",
+    "depends_on_brand": "Depends on whose brand is on it",
+}
+
+EXEMPTION_LABELS: dict[str, str] = {
+    "restaurant": "Restaurant carve-out",
+    "single_store": "Single-store carve-out",
+    "perishable_food_packaging": "Perishable-food packaging allowance",
+}
+
+# Plain-English answer per rule, used when no branch supplies its own. Kept short: the detailed
+# research prose (regime_change, ppwr_shift, ...) is returned separately in `notes`.
+_RULE_BECAUSE: dict[str, str] = {
+    "brand_owner": "{label} makes the brand owner the producer: whoever's name or brand is on the "
+                   "packaging owes the obligation.",
+    "packer_filler": "{label} makes whoever fills the packaging the producer. For takeaway packaging "
+                     "that is usually the outlet itself.",
+    "importer": "{label} attaches to whoever manufactures the item in the country or imports it.",
+}
+
+
 # --- Resolver --------------------------------------------------------------------
 
 def _threshold_summary(thresholds: dict[str, Any] | None) -> str | None:
@@ -694,7 +886,7 @@ def _threshold_summary(thresholds: dict[str, Any] | None) -> str | None:
             if t["kind"] == "turnover":
                 parts.append(f"turnover under {t['amount']:,} {t['currency']} ({t['basis'].replace('_', ' ')})")
             else:
-                parts.append(f"under {t['amount']:,} {t.get('unit', 'tonne')} into the jurisdiction")
+                parts.append(f"under {t['amount']:,} {t.get('unit', 'tonne').replace('_', ' ')} into the jurisdiction")
         return "Exempt if " + " OR ".join(parts) if parts else None
     if model == "obligated_above_all":
         parts = []
@@ -707,6 +899,54 @@ def _threshold_summary(thresholds: dict[str, Any] | None) -> str | None:
     return None
 
 
+def _exemptions(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Exemptions with a display `label` and `detail` added; the raw `kind` / `note` / `quote` /
+    `applies_to_chain` fields are kept for callers that reason over them."""
+    out = []
+    for e in entry.get("exemptions", []):
+        kind = e.get("kind", "")
+        out.append({
+            **e,
+            "label": EXEMPTION_LABELS.get(kind, kind.replace("_", " ").capitalize()),
+            "detail": e.get("note") or e.get("quote"),
+        })
+    return out
+
+
+def _franchise_branch(entry: dict[str, Any], franchised: bool) -> dict[str, Any] | None:
+    """The branch of the law the franchise answer selects, or None when it doesn't matter.
+
+    US franchisor states: the franchise clause only bites where franchisees operate in the state.
+    Without them the producer comes from the act's general definition (`producer_definition`, the
+    section the franchise clause sits in), which starts with the brand owner. We hold the franchise
+    clause verbatim but only summarise the general cascade, and the answer says so.
+    """
+    explicit = entry.get("franchise_branches", {}).get(franchised)
+    if explicit:
+        return explicit
+    if entry["rule"] != "franchisor":
+        return None
+    label = entry["jurisdiction_label"]
+    if franchised:
+        return {
+            "because": (
+                f"{label} names the franchisor as the producer where franchisees operate in the "
+                "jurisdiction, so the whole network's packaging rolls up to the brand."
+            ),
+        }
+    return {
+        "liable_party": "brand_owner",
+        "citation": entry.get("producer_definition", entry["citation"]),
+        "quote": None,  # the verbatim quote is the franchise clause, which doesn't apply here
+        "because": (
+            f"Without franchisees in the state, {label}'s franchise clause doesn't apply. The producer "
+            "comes from the general definition, which starts with the brand owner: if your brand is on "
+            "the packaging, assume it's you. That cascade is summarised here, not quoted, so read the "
+            "definition before relying on it."
+        ),
+    }
+
+
 def resolve_attribution(
     jurisdiction: str,
     regime: str = "packaging_epr",
@@ -716,64 +956,90 @@ def resolve_attribution(
 ) -> dict[str, Any] | None:
     """Who owes the obligation in `jurisdiction` under `regime`, for this business shape.
 
-    `franchised` and `sourcing` do not change the LAW — they select which branch of it
-    applies, and they are surfaced in `because` so the answer is auditable rather than
-    oracular. Returns None when we hold no cited rule for that pair, which the caller
-    must render as "unknown — check this yourself", never as "not obligated".
+    `franchised` and `sourcing` do not change the LAW — they select which branch of it applies.
+    The base entry is the default; a franchise branch overrides it, then a sourcing branch (the
+    more specific fact) overrides that. `applied` reports which branches were used, and
+    `sourcing_encoded` is False when the caller gave a sourcing route for a sourcing-sensitive
+    jurisdiction we have NOT encoded a branch for — the UI must say so rather than imply the
+    answer accounts for it.
+
+    Returns None when we hold no cited rule for that pair, which the caller must render as
+    "unknown — check this yourself", never as "not obligated".
     """
     entry = ATTRIBUTION.get((jurisdiction, regime))
     if entry is None:
         return None
 
     rule = entry["rule"]
-    liable = entry.get("franchised_chain_liable_party")
-
-    # Build the prose answer. The Oregon branch is the one that inverts.
-    if rule == "first_seller":
-        because = (
-            f"{entry['jurisdiction_label']} attaches the obligation to the first seller into the "
-            "jurisdiction, not to the brand. A chain buying this item from a distributor is most "
-            "likely NOT the producer — even for own-branded packaging."
-        )
-    elif rule == "franchisor" and franchised:
-        because = (
-            f"{entry['jurisdiction_label']} names the franchisor as the producer where franchisees "
-            "operate in the jurisdiction, so the whole network's packaging rolls up to the brand."
-        )
-    elif rule == "supplier_discharged":
-        matrix = entry.get("sourcing_matrix", {})
-        because = matrix.get(sourcing or "domestic_supplier", entry.get("supplier_discharge", ""))
-    else:
-        because = entry.get("regime_change") or entry.get("ppwr_shift") or (
-            f"{entry['jurisdiction_label']} attaches the obligation via the '{rule}' test."
-        )
-
-    return {
-        "jurisdiction": jurisdiction,
-        "jurisdiction_label": entry["jurisdiction_label"],
-        "regime": regime,
-        "rule": rule,
-        "liable_party": liable,
-        "because": because,
+    label = entry["jurisdiction_label"]
+    answer: dict[str, Any] = {
+        "liable_party": entry.get("franchised_chain_liable_party"),
         "citation": entry["citation"],
         "quote": entry.get("quote"),
         "confidence": entry["confidence"],
+    }
+
+    # Base prose. Oregon is the branch that inverts.
+    if rule == "first_seller":
+        answer["because"] = (
+            f"{label} attaches the obligation to the first seller into the jurisdiction, not to the "
+            "brand. A chain buying this item from a distributor is most likely NOT the producer — "
+            "even for own-branded packaging."
+        )
+    elif rule in _RULE_BECAUSE:
+        answer["because"] = _RULE_BECAUSE[rule].format(label=label)
+    else:
+        answer["because"] = f"{label} attaches the obligation via the '{rule.replace('_', ' ')}' test."
+
+    franchise_branch = _franchise_branch(entry, franchised)
+    if franchise_branch:
+        answer.update(franchise_branch)
+
+    branches = entry.get("sourcing_branches", {})
+    route = sourcing or ("domestic_supplier" if rule == "supplier_discharged" else None)
+    sourcing_branch = branches.get(route) if route else None
+    if sourcing_branch:
+        answer.update(sourcing_branch)
+
+    liable = answer["liable_party"]
+    return {
+        "jurisdiction": jurisdiction,
+        "jurisdiction_label": label,
+        "regime": regime,
+        "rule": rule,
+        "liable_party": liable,
+        "liable_party_label": PARTY_LABELS.get(liable, liable.replace("_", " ") if liable else None),
+        "because": answer["because"],
+        "citation": answer["citation"],
+        "quote": answer["quote"],
+        "confidence": answer["confidence"],
         "sourcing_sensitive": entry.get("sourcing_sensitive", False),
+        "sourcing_options": sorted(branches),
+        "applied": {
+            "franchised": franchised if franchise_branch else None,
+            "sourcing": route if sourcing_branch else None,
+        },
+        # Only a sourcing-sensitive jurisdiction can be "not encoded": where sourcing doesn't move the
+        # answer, there is nothing missing, and saying otherwise sends the reader hunting for a branch.
+        "sourcing_encoded": (
+            bool(sourcing_branch) if sourcing and entry.get("sourcing_sensitive") else None
+        ),
         "covers_food_service_ware": entry.get("covers_food_service_ware"),
         "threshold_summary": _threshold_summary(entry.get("thresholds")),
         "thresholds": entry.get("thresholds"),
-        "exemptions": entry.get("exemptions", []),
+        "exemptions": _exemptions(entry),
         "authorised_representative": entry.get("authorised_representative"),
         "registration_identifier": entry.get("registration_identifier"),
         "open_questions": entry.get("open_questions", []),
         "source_url": entry.get("source_url"),
+        "verified": entry.get("verified", RESEARCHED),
         "notes": {
             k: entry[k]
             for k in (
                 "food_service_ware_note", "franchise_mechanism", "classification_note",
                 "orphaning", "regime_change", "ppwr_shift", "supplier_discharge",
                 "membership_trap", "reassignment_permitted", "reporting_note", "trap",
-                "enforcement", "fee_caps",
+                "enforcement", "fee_caps", "epro_start", "reuse_offer",
             )
             if entry.get(k)
         },
@@ -802,5 +1068,6 @@ def coverage() -> dict[str, Any]:
             for c in ("statutory", "regulatory", "guidance", "unresolved")
         },
         "unresolved_questions": sum(len(e.get("open_questions", [])) for e in ATTRIBUTION.values()),
-        "researched": "2026-08-11",
+        "researched": RESEARCHED,
+        "rechecked": {"DE": "2026-11-18", "FR": "2026-11-18"},
     }

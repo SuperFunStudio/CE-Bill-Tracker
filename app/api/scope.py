@@ -30,21 +30,35 @@ router = APIRouter(prefix="/anon-scope", tags=["scope"])
 # client_id shape is enforced by AnonScopeUpsert's validator (app/schemas.py), so a malformed id is
 # a 422 at request parsing with the field named, before this module runs.
 
-# Mirrors MATERIAL_CATEGORIES in the frontend filters and the classifier's enum
-# (app/classification/federal_classifier.py). Kept here as a literal set so an unauthenticated write
-# can never introduce a new value.
+# Mirrors MATERIAL_CATEGORIES in the frontend filters (dashboard-next BillFilters.tsx) and the
+# classifier's enum (app/classification/federal_classifier.py). Kept here as a literal set so an
+# unauthenticated write can never introduce a new value. The second group was missing until product
+# streams started selecting them, so those choices were being dropped on arrival.
 _MATERIALS = {
     "plastic_packaging", "paper_packaging", "glass", "metals", "electronics", "batteries",
     "paint", "carpet", "mattresses", "tires", "vehicles", "construction", "furniture",
     "used_oil", "pharmaceuticals", "solar_panels", "textiles", "organics", "biobased",
     "agriculture", "hazardous_materials", "water", "biodiversity", "microplastics",
     "pesticides", "compostable_packaging", "printed_paper", "other",
+    "nickel_cadmium", "auto_switches", "lighting", "thermostats", "medical_sharps", "mercury",
+    "marine_debris", "critical_minerals",
 }
+
+# The Producer Check vocabulary. Mirrors dashboard-next/src/lib/producerProfile.ts.
+_STREAMS = {
+    "food_service_packaging", "consumer_packaging", "beverage_containers", "electronics",
+    "batteries", "solar", "textiles_footwear", "furniture_mattresses", "vehicles_tyres",
+    "construction", "chemicals", "pharma_medical",
+}
+_ROLES = {"brand", "retailer", "manufacturer", "importer", "recycler"}
+_SOURCING = {"own_brand", "domestic_supplier", "self_import"}
+_HORIZONS = {"compliance", "strategy", "exploring"}
 
 # Generous caps: 51 US states + DC is the real ceiling for states, and nobody meaningfully selects
 # every material. These bound the row size rather than express a product rule.
 _MAX_STATES = 60
 _MAX_MATERIALS = 40
+_MAX_REGIONS = 80
 
 
 def _clean_states(raw: list[str]) -> list[str]:
@@ -57,13 +71,41 @@ def _clean_states(raw: list[str]) -> list[str]:
     return out
 
 
-def _clean_materials(raw: list[str]) -> list[str]:
+def _clean_slugs(raw: list[str], allowed: set[str], cap: int) -> list[str]:
     out: list[str] = []
-    for m in raw[:_MAX_MATERIALS]:
+    for m in raw[:cap]:
         slug = str(m).strip().lower()
-        if slug in _MATERIALS and slug not in out:
+        if slug in allowed and slug not in out:
             out.append(slug)
     return out
+
+
+def _clean_materials(raw: list[str]) -> list[str]:
+    return _clean_slugs(raw, _MATERIALS, _MAX_MATERIALS)
+
+
+def _clean_streams(raw: list[str]) -> list[str]:
+    return _clean_slugs(raw, _STREAMS, len(_STREAMS))
+
+
+def _clean_regions(raw: list[str]) -> list[str]:
+    """Region codes ('US', 'EU', 'JP'), uppercased and deduped. Shape-checked rather than matched
+    against a list, because new regions arrive with each adapter and a stale list here would quietly
+    drop them; two or three letters can't carry anything but a code."""
+    out: list[str] = []
+    for r in raw[:_MAX_REGIONS]:
+        code = str(r).strip().upper()
+        if 2 <= len(code) <= 3 and code.isalpha() and code.isascii() and code not in out:
+            out.append(code)
+    return out
+
+
+def _one_of(value: str | None, allowed: set[str]) -> str | None:
+    """A single-choice answer, or None ("not answered") when absent or unrecognised."""
+    if value is None:
+        return None
+    slug = str(value).strip().lower()
+    return slug if slug in allowed else None
 
 
 @router.post("", status_code=204)
@@ -78,6 +120,14 @@ async def upsert_anon_scope(
     client_id = payload.client_id
     states = _clean_states(payload.states)
     materials = _clean_materials(payload.material_categories)
+    profile = {
+        "regions": _clean_regions(payload.regions),
+        "streams": _clean_streams(payload.streams),
+        "role": _one_of(payload.role, _ROLES),
+        "franchised": payload.franchised,
+        "sourcing": _one_of(payload.sourcing, _SOURCING),
+        "horizon": _one_of(payload.horizon, _HORIZONS),
+    }
 
     # ON CONFLICT keeps this a single round trip and makes concurrent writes from the same browser
     # (two tabs) last-write-wins instead of raising on the unique index.
@@ -87,6 +137,7 @@ async def upsert_anon_scope(
         material_categories=materials,
         configured=payload.configured,
         scoped=payload.scoped,
+        **profile,
     )
     stmt = stmt.on_conflict_do_update(
         index_elements=[AnonScope.client_id],
@@ -95,6 +146,7 @@ async def upsert_anon_scope(
             "material_categories": stmt.excluded.material_categories,
             "configured": stmt.excluded.configured,
             "scoped": stmt.excluded.scoped,
+            **{k: getattr(stmt.excluded, k) for k in profile},
             "updated_at": func.now(),
         },
     )

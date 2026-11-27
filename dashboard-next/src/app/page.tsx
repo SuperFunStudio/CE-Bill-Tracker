@@ -16,7 +16,8 @@ import { useRegion } from '@/components/layout/RegionContext';
 import { regionLabel, REGION_CODES } from '@/components/insights/RegionFilter';
 import { highlightIdsFor, enactedCountsByIso } from '@/components/map/RegionInsetMap';
 import { EU_MEMBERS, isCityOf, jurisdictionHref } from '@/lib/jurisdictions';
-import { inScope } from '@/lib/scope';
+import { EMPTY_SCOPE, inScope, type Scope } from '@/lib/scope';
+import { streamLabel } from '@/lib/producerProfile';
 import { useAuth, useProGate } from '@/components/auth/AuthContext';
 import { LockIcon } from '@/components/ui/icons';
 import { STATE_NAMES, formatDate, downloadCsv } from '@/lib/utils';
@@ -105,9 +106,9 @@ export default function HomePage() {
   // the site is a static export). Everything else — ticker, globe, Explore bar — is shared.
   const { variant, ready } = useHomeVariant();
 
-  // Guided-tour capture — the demo-led path (our highest-converting motion for the considered
-  // compliance buyer). Opens the shared request-access form, tagged source="home_walkthrough".
-  const [walkthroughOpen, setWalkthroughOpen] = useState(false);
+  // Engagement capture from the home page's next-step card (Snapshot or Outlook, by the reader's
+  // horizon). Opens the shared request-access form, tagged source="home_engagement".
+  const [engageOpen, setEngageOpen] = useState(false);
 
   // The Explore bar carries both modes INSIDE the field: a Filter | Ask segmented toggle at its left
   // edge. Filter (the default) narrows the table live on every keystroke; Ask sends the question to
@@ -217,7 +218,7 @@ export default function HomePage() {
     [bills, scopeActive, scope],
   );
   const mapSource = useMemo(
-    () => (scopeActive ? bills.filter(b => inScope(b, { regions: [], states: [], materials: scope.materials })) : bills),
+    () => (scopeActive ? bills.filter(b => inScope(b, { ...EMPTY_SCOPE, materials: scope.materials })) : bills),
     [bills, scopeActive, scope],
   );
 
@@ -249,6 +250,14 @@ export default function HomePage() {
       for (const b of enacted) { const k = keyOf(b); if (k) c[k] = (c[k] ?? 0) + 1; }
       return c;
     };
+    if (selectedRegions.length === 0 && scopeActive && scope.regions.length > 0) {
+      // Relevance lens: a reader who told us where they sell gets their own markets ranked, counted
+      // from the same scope-filtered laws as the table (so a packaging scope counts packaging laws),
+      // rather than a world league table they mostly don't sell into.
+      const mine = new Set(scope.regions);
+      return { mode: 'regions' as const, label: 'Your markets',
+        data: tally(b => (b.region && mine.has(b.region) ? b.region : null)) };
+    }
     if (selectedRegions.length === 0) {
       // Top Regions ranks by the SAME laws-in-force totals the globe shades from (enacted, with US
       // states + foreign provinces already rolled into the national region code). EU members collapse
@@ -273,7 +282,7 @@ export default function HomePage() {
         data: tally(b => (b.region && b.region in EU_MEMBERS ? b.region : null)) };
     }
     return { mode: 'none' as const, label: '', data: {} as Record<string, number> };
-  }, [mapSource, billFilters, selectedRegions, lawsInForce]);
+  }, [mapSource, billFilters, selectedRegions, lawsInForce, scopeActive, scope]);
 
   // The map now *shows the selected region* rather than being a control. Exactly one region selected
   // → its cropped map (US states, the EU bloc, or a single-country locator). "All regions" (=[]) or a
@@ -455,11 +464,11 @@ export default function HomePage() {
       {!user && freeAskUsed && (
         <section className="mb-4 flex flex-col gap-3 rounded-lg border border-border-default bg-bg-secondary px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-text-secondary">
-            <span className="font-serif text-base text-text-primary">Never miss a compliance deadline.</span>{' '}
-            We pull the dates and requirements out of every circular-economy law. Start free — no card required.
+            <span className="font-serif text-base text-text-primary">See only the laws that apply to you.</span>{' '}
+            Tell us what you make and where you sell, and Atlas filters every page to it. Free account.
           </p>
           <div className="flex shrink-0 items-center gap-4">
-            <Link href="/pricing" className="link-arrow text-xs">Plans</Link>
+            <Link href="/producer-check" className="link-arrow text-xs">Producer Check</Link>
             <button
               onClick={openAuth}
               className="rounded-md bg-text-primary px-4 py-1.5 text-sm font-semibold text-bg-primary transition-opacity hover:opacity-90"
@@ -726,40 +735,31 @@ export default function HomePage() {
           <HeadlinesDeadlines deadlines={<ScopedDeadlineBanner />} />
         </div>
 
-        {/* Guided-tour CTA — a standing home for the demo-led motion (the highest-converting path for
-            the considered compliance buyer). Ink, not accent: the accent is reserved for data and the
-            page's one primary action. */}
-        {!isPro && (
+        {/* Next step — the consultancy ladder, pitched from what the reader told us (relevance lens).
+            Replaced the tracker walkthrough when Atlas moved from subscription-first to engagements:
+            no scope → the free Producer Check; a stated horizon → the engagement that fits it. */}
         <section className="border-t border-border-default pt-8">
-          <div className="flex flex-col justify-between gap-4 rounded-lg border border-border-default bg-bg-secondary px-5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
-            <div className="max-w-2xl">
-              <h3 className="font-serif text-lg text-text-primary">Unlock the full power of the Atlas.</h3>
-              <p className="mt-0.5 text-sm leading-relaxed text-text-secondary">
-                Book a 15-minute walkthrough — we&apos;ll map the tracker to the materials and
-                jurisdictions your team actually reports on.
-              </p>
-            </div>
-            <button
-              onClick={() => { track('cta_click', { entry_source: 'home_walkthrough' }); setWalkthroughOpen(true); }}
-              className="shrink-0 rounded-md border border-text-primary px-5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-text-primary hover:text-bg-primary"
-            >
-              Book a walkthrough
-            </button>
-          </div>
+          <NextStepCard
+            scope={scope}
+            scopeActive={scopeActive}
+            onEngage={() => { track('cta_click', { entry_source: 'home_engagement' }); setEngageOpen(true); }}
+          />
         </section>
-        )}
 
         {/* Get free updates — the anonymous reader's sign-up. A signed-in reader already has alerts
             (Account → notifications), so asking them for an email again is noise. */}
         {!user && <SubscribeSection className="border-t border-border-default pt-8" />}
 
-        {walkthroughOpen && (
+        {engageOpen && (
           <RequestAccessModal
-            plan="bespoke"
-            planLabel="a walkthrough"
-            heading="Book a walkthrough"
-            source="home_walkthrough"
-            onClose={() => setWalkthroughOpen(false)}
+            plan={scope.horizon === 'strategy' ? 'outlook' : 'snapshot'}
+            planLabel={scope.horizon === 'strategy' ? 'a Priority Markets Outlook' : 'an Exposure Snapshot'}
+            heading={scope.horizon === 'strategy' ? 'Scope a Priority Markets Outlook' : 'Discuss an Exposure Snapshot'}
+            source="home_engagement"
+            intro="We'll reply personally to set up a short scoping call. You get a written scope before any commitment."
+            messagePlaceholder="What you make, where you sell, and what decision this is for."
+            submitLabel="Get in touch"
+            onClose={() => setEngageOpen(false)}
           />
         )}
 
@@ -770,6 +770,66 @@ export default function HomePage() {
 
       {/* A/B: ask Homepage-B visitors what they think of the new look (self-dismissing, once per device). */}
       {ready && variant === 'b' && <HomeVariantVote />}
+    </div>
+  );
+}
+
+/**
+ * The home page's one offer, chosen by the reader's answers. Unearned offers are left out: nothing
+ * about design work or retainers, and nobody is pitched an Outlook who said they're just exploring.
+ */
+function NextStepCard({
+  scope,
+  scopeActive,
+  onEngage,
+}: {
+  scope: Scope;
+  scopeActive: boolean;
+  onEngage: () => void;
+}) {
+  const markets = [
+    ...scope.regions.filter(r => r !== 'US' || scope.states.length === 0).map(regionLabel),
+    ...scope.states.map(st => STATE_NAMES[st] ?? st),
+  ];
+  const where = markets.length === 0 ? '' : markets.length <= 3 ? markets.join(', ') : `${markets.length} markets`;
+  const what = scope.streams.length ? scope.streams.map(streamLabel).join(', ').toLowerCase() : '';
+
+  let title: string;
+  let body: string;
+  let action: React.ReactNode;
+  const button = 'shrink-0 rounded-md border border-text-primary px-5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-text-primary hover:text-bg-primary';
+
+  if (scopeActive && scope.horizon === 'strategy') {
+    title = 'Where are the rules heading in your markets?';
+    body = `A Priority Markets Outlook reads ${where || 'up to five of your markets'} 3–5 years ahead${what ? ` for ${what}` : ''}: three scenarios per country, exposure split by who pays, and the design changes that respond.`;
+    action = <button onClick={onEngage} className={button}>Scope an Outlook</button>;
+  } else if (scopeActive && scope.horizon === 'compliance') {
+    title = 'Need a defensible answer for this year?';
+    body = `An Exposure Snapshot confirms whether you're the producer${where ? ` in ${where}` : ''}${what ? ` for ${what}` : ''}, what binds today, the next hard deadline and a cost range for your volumes. About two weeks.`;
+    action = <button onClick={onEngage} className={button}>Discuss a Snapshot</button>;
+  } else {
+    title = 'Are you the one the law points at?';
+    body = where
+      ? `Packaging laws don't all make the brand pay. See who owes the obligation in ${where}, for how you're set up, with the citation.`
+      : "Packaging laws don't all make the brand pay. Some name the franchisor, some the first seller, some the importer. Four questions, answered from the statute.";
+    action = (
+      <Link
+        href="/producer-check"
+        onClick={() => track('cta_click', { entry_source: 'home_producer_check' })}
+        className={button}
+      >
+        Run the Producer Check
+      </Link>
+    );
+  }
+
+  return (
+    <div className="flex flex-col justify-between gap-4 rounded-lg border border-border-default bg-bg-secondary px-5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+      <div className="max-w-2xl">
+        <h3 className="font-serif text-lg text-text-primary">{title}</h3>
+        <p className="mt-0.5 text-sm leading-relaxed text-text-secondary">{body}</p>
+      </div>
+      {action}
     </div>
   );
 }

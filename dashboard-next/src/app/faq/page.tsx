@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
-import { PRO, RESEARCH, REGION_COUNT_FALLBACK, STUDENT } from '@/lib/tiers';
+import { PRO, REGION_COUNT_FALLBACK, STUDENT } from '@/lib/tiers';
 
 /**
- * Prices and tier names below are READ FROM lib/tiers.ts, never typed in. They were typed in once,
+ * Tier names below are READ FROM lib/tiers.ts, never typed in. Since 2026-11 the site quotes no
+ * prices (engagements and Professional access are a conversation; see /pricing, "Work with Atlas"). They were typed in once,
  * and the page drifted into describing a product that no longer existed: a free/Pro binary at
  * $400/month with no Student or Researcher tier, Federal Actions listed as free while the pricing
  * page sold it under Professional. The buyer this product courts — the one the methodology page is
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
   title: 'FAQ — Atlas Circular',
   description:
     `Frequently asked questions about Atlas Circular: what it tracks across ${REGION_COUNT_FALLBACK} ` +
-    'jurisdictions, where the data comes from, how the AI classification works, the Student, ' +
-    'Researcher and Professional plans, alerts, and the API.',
+    'jurisdictions, where the data comes from, how the AI classification works, ' +
+    'client engagements, data access, alerts, and the API.',
   alternates: { canonical: '/faq/' },
 };
 
@@ -52,11 +53,10 @@ const GROUPS: Group[] = [
         q: 'Who is it for?',
         a: (
           <>
-            Producers and the teams responsible for staying compliant as EPR spreads — plus
-            advocates, nonprofits, researchers, journalists, and students who need to see the
-            landscape. The {STUDENT.label} and {RESEARCH.label} tiers are built for the latter;{' '}
-            {PRO.label} is built for regulatory, sustainability, and product teams who need every
-            deadline and obligation.
+            Brands and the teams who design, source and comply as EPR spreads — plus the advisors
+            who serve them, and the advocates, policymakers, researchers, journalists and students
+            who need to see the landscape. Brands usually work with us on an engagement: which rules
+            will bite in their markets, what they will cost, and what to design for.
           </>
         ),
       },
@@ -153,20 +153,16 @@ const GROUPS: Group[] = [
     title: 'Plans & billing',
     items: [
       {
-        q: 'What are the plans?',
+        q: 'How do I work with Atlas?',
         a: (
           <>
-            Four. <strong>Free</strong> is the Bill Explorer and jurisdiction data — browse the whole
-            corpus, no account needed. <strong>{STUDENT.label}</strong> is free on a verified .edu or
-            .ac.uk address and adds Ask the Atlas and the Design Guide.{' '}
-            <strong>{RESEARCH.label}</strong> ({RESEARCH.monthly.price}
-            {RESEARCH.monthly.cadence}, or {RESEARCH.annual.price}
-            {RESEARCH.annual.cadence}) adds the impact and bills-over-time analysis for published
-            work. <strong>{PRO.label}</strong> adds the deadline calendar, watch lists and alerts,
-            the Packaging Studio, and Federal Actions. Enterprise is scoped and invoiced per
-            engagement.{' '}
+            Most clients start with an <strong>Exposure Snapshot</strong>: one country or product
+            category, read for your products, in about two weeks. A{' '}
+            <strong>Priority Markets Outlook</strong> covers up to five countries with 3–5 year
+            scenarios, exposure ranges and design implications. Either starts with a short scoping
+            call about what you make and where you sell.{' '}
             <Link href="/pricing" className="text-green-accent hover:underline">
-              Compare plans →
+              Work with Atlas →
             </Link>
           </>
         ),
@@ -177,24 +173,22 @@ const GROUPS: Group[] = [
           <>
             The Bill Explorer and the jurisdiction data behind it — every measure we track, its
             status, and a link to the source document, across every jurisdiction. Deadlines, alerts,
-            watch lists, the full Design Guide, the Packaging Studio and Federal Actions sit on the
-            paid tiers; students get most of the research surface free. We&apos;d rather say that
+            watch lists, the full Design Guide, the Packaging Studio and Federal Actions sit on{' '}
+            {PRO.label} access; students get most of the research surface free. We&apos;d rather say that
             plainly than describe a free tier that quietly shrinks.
           </>
         ),
       },
       {
-        q: `How much does ${PRO.label} cost?`,
+        q: 'How much does it cost?',
         a: (
           <>
-            {PRO.monthly.price}
-            {PRO.monthly.cadence} or {PRO.annual.price}
-            {PRO.annual.cadence} for the first seat, at the founding rate — half the list price of{' '}
-            {PRO.monthly.was}
-            {PRO.monthly.cadence} / {PRO.annual.was}
-            {PRO.annual.cadence}. Additional seats are {PRO.extraSeat.monthly} (
-            {PRO.extraSeat.annual} billed annually). The founding rate is capped at 50 seats and
-            stays with your seat for as long as you keep it. Cancel anytime.
+            Engagements are scoped to the markets and products involved, and you get a written scope
+            with the fee before any commitment. Data licensing is priced per use. The explorer,
+            jurisdiction data and email updates stay free.{' '}
+            <Link href="/pricing" className="text-green-accent hover:underline">
+              Get in touch →
+            </Link>
           </>
         ),
       },
@@ -202,9 +196,8 @@ const GROUPS: Group[] = [
         q: 'Is there a free trial?',
         a: (
           <>
-            Yes, and no card is needed to start: a new account gets a 7-day {PRO.label} trial
-            immediately. Taking a founding seat at checkout adds a 90-day trial on top, billed only
-            when it ends. You can extend access further by referring others.
+            Yes, and no card is needed: a new account gets a 7-day {PRO.label} trial immediately.
+            You can extend access by referring others.
           </>
         ),
       },
@@ -249,15 +242,15 @@ const GROUPS: Group[] = [
         ),
       },
       {
-        q: 'What is Portfolio Exposure?',
+        q: 'Can you estimate our exposure?',
         a: (
           <>
-            Portfolio Exposure maps how legislation intersects with a company&apos;s materials and
-            geographic footprint to estimate where compliance risk is concentrating. These are
-            directional estimates intended to prioritize attention, not precise liability figures.
-            Deeper, portfolio-specific exposure mapping is available as a bespoke engagement —{' '}
+            It is the question an Exposure Snapshot or Priority Markets Outlook answers: how the
+            rules in your markets land on your own materials, formats and volumes, today and in three
+            to five years. Every figure is labelled as sourced, estimated from public data, or
+            illustrative, and they are ranges to prioritize decisions, not precise liability figures.{' '}
             <Link href="/pricing" className="text-green-accent hover:underline">
-              see pricing →
+              Work with Atlas →
             </Link>
           </>
         ),
@@ -272,9 +265,9 @@ const GROUPS: Group[] = [
             <Link href="/developers" className="text-green-accent hover:underline">
               developer docs
             </Link>
-            , or request access from the{' '}
+            , or ask about data licensing on{' '}
             <Link href="/pricing" className="text-green-accent hover:underline">
-              pricing page
+              Work with Atlas
             </Link>
             .
           </>

@@ -1,202 +1,119 @@
-// Single source of truth for membership copy (Atlas Circular). Four tiers, framed as membership +
-// access to our research tools: Students (verified-edu, free), Researchers (monthly/annual), Pro /
-// Professionals (self-serve monthly/annual with the founding offer), Enterprise (invoiced/Bespoke).
-// Centralised so price copy lives in ONE place. See app/api/billing.py + app/api/auth.py PLAN_CAPS.
+// Single source of truth for how Atlas Circular is sold (copy only — capabilities live in
+// app/api/auth.py PLAN_CAPS, checkout in app/api/billing.py).
 //
-// Framing note (2026-08): the page argues before it lists. The masthead sets the frame (a seat costs
-// less than one missed deadline), the ledger shows the corpus, and SCALE anchors the whole price range
-// against the ~$50k entry price of the legislative-intelligence category it is sold beside. The Pro
-// price leads with the founding rate and strikes through the post-window price; the 50%-off-for-life
-// coupon is applied server-side to both periods (billing.py), so the struck-through figure is what new
-// members pay once the window closes — the display matches what Stripe actually charges. The window is
-// now presented as 50 seats rather than a date; see FOUNDING for the caveat that carries.
-export type BillingPeriod = 'monthly' | 'annual';
+// Direction (2026-11-26, "Atlas Circular 2.0"): Atlas is an intelligence-led consultancy with
+// productised outputs, and the data platform is the engine and shop window rather than the revenue
+// line. So the public site no longer quotes prices: /pricing ("Work with Atlas") lists the engagements
+// and the data-access options, and every paid path is a conversation. Prices come back once the
+// Snapshot/Outlook rates are settled.
+//
+// What did NOT change: existing subscribers, Stripe checkout and the in-app Pro gates all still work.
+// Only the public price copy is gone.
 
 /** A feature bullet. Usually a plain string; the object form marks the one bullet in a list that is the
- *  reason to buy the tier, and renders at full text weight against its muted neighbours. Exactly one
- *  emphasised bullet per list — two is none. */
+ *  reason to buy, and renders at full text weight against its muted neighbours. One per list. */
 export type Feature = string | { text: string; emphasis: true };
 export const featureText = (f: Feature) => (typeof f === 'string' ? f : f.text);
 export const featureEmphasis = (f: Feature) => typeof f !== 'string';
 
-// Header — value anchoring above the tier grid. Every number on this page is passed in from live
-// corpus data rather than written here: they have been wrong before (they only move when the corpus
-// grows, which is exactly when nobody thinks to edit the pricing page). The FALLBACKs cover the first
-// paint before that data lands, so no line ever flashes "0 regions".
+// First-paint fallback for pages that render the live region count from corpus data.
 export const REGION_COUNT_FALLBACK = 37;
 
-// Rendered through the shared GazetteHeader like every other page, so the masthead face, rules and
-// italic tagline match /methodology, /states and the rest — hence a plain page title with the pitch as
-// the tagline, rather than a bespoke pricing-only headline treatment.
-export const PRICING_HEADER = {
-  title: 'Pricing',
-  tagline:
-    'Cheaper than missing a PRO registration deadline, and more valuable than an outdated spreadsheet',
+// Plan names still used by the account page, the FAQ and the in-app gates.
+export const PRO = { name: 'Pro', label: 'Professional' };
+export const STUDENT = { label: 'Student' };
+export const RESEARCH = { label: 'Researcher' };
+
+export const WORK_HEADER = {
+  title: 'Work with Atlas',
+  tagline: 'Know where the rules are heading, and what to design for',
+  lede:
+    'Bad design costs more, or soon will, in certain markets. We help brands see which rules will ' +
+    'bite where, what they will cost, and which design changes respond to them, built on the same ' +
+    'primary-source corpus you can explore free on this site.',
 };
 
-// Category anchor. Legislative-intelligence platforms are sold to government-affairs teams with
-// government-affairs budgets; the point is that every Atlas tier fits inside the rounding error of one
-// of those contracts. Stated in prose — the bracket-and-tick diagram this replaced didn't read at a
-// glance. The $50k is an approximate published entry price, so the footnote says so rather than
-// letting the headline pass it off as surveyed fact.
-export const SCALE = {
-  title:
-    'Legislative intelligence can cost over $50,000 a year. We make it accessible for the teams that ' +
-    'need it the most.',
-  intro:
-    'Atlas is built for the people who have to comply — designers, consultants, counsel, and ' +
-    'sustainability teams. Every tier on this page, from a student seat to a full professional seat, ' +
-    'falls between free and $1,800 a year.',
-  foot:
-    'The comparison figure is an approximate published entry price for the category, shown for scale. ' +
-    'Enterprise engagements are scoped separately and sit outside this range.',
-};
+/** The engagement ladder shown to prospects. `interest` is the access-request plan slug
+ *  (app/api/access.py _VALID_PLANS), so each lead arrives tagged with the engagement that prompted it.
+ *
+ *  Only the two first-contact rungs are listed. Design work and the refresh retainer are follow-ons,
+ *  raised in the conversation after a Snapshot/Outlook scoping, not advertised to cold visitors: we
+ *  don't yet have the trust or pipeline to sell them off a page, and every extra card is noise to a
+ *  prospect deciding whether Atlas is relevant to them. (Their plan slugs stay valid in the backend.) */
+export type EngagementInterest = 'snapshot' | 'outlook';
+export interface Engagement {
+  interest: EngagementInterest;
+  label: string;
+  title: string;
+  /** One-line shape of the work: scope, duration, format. */
+  shape: string;
+  who: string;
+  features: Feature[];
+  cta: string;
+  /** The lead card is drawn with the accent border. */
+  lead?: boolean;
+}
 
-// Founding window, expressed as seats rather than a countdown clock — a seat count is a number we can
-// actually stand behind. The live figure comes from GET /billing/founding-seats (see
-// hooks/useFoundingSeats), which counts stamped founding entitlements, so the counter moves on its own
-// as seats sell; `total`/`claimed` here are only the fallback for first paint or a failed call.
-//
-// Stripe now enforces the same window: coupon `FoundingMember50` (50% off, forever) carries
-// max_redemptions=47 — 50 seats minus the 3 comped ones, which never pass through Stripe and so can't
-// consume a redemption — plus a 2027-12-31 backstop redeem_by in case the seats never sell out. So the
-// counter running to 0/50 and checkout stopping at the founding price happen together. If the comp count
-// changes, Stripe's cap has to be re-cut: max_redemptions is immutable, so that means a new coupon.
-// Seat scarcity is the only close mechanism on this page, so it carries the whole sentence: what the
-// window is, what happens after it, and what it costs you to leave. The seat total is interpolated
-// rather than typed into the sentence — the counter below it is live, and a hardcoded "50" in the prose
-// would contradict the live figure the day the window is re-cut.
-export const FOUNDING = {
-  total: 50,
-  claimed: 0,
-  headline: (total: number) =>
-    `Founding rate — ${total} seats, then list price. Locked for as long as you stay.`,
-  remainingLine: (remaining: number, total: number) => `${remaining} of ${total} remaining`,
-};
-
-// Student — verified-edu, free. The return to us is distribution, not revenue: students carry Atlas
-// into coursework and studio work, and every export ships with an Atlas source line. (Pay-what-you-wish
-// retired — the marketing reach is worth more than the token donation.)
-export const STUDENT = {
-  label: 'Student',
-  headline: 'Free',
-  sub: 'Verified .edu or .ac.uk email',
-  who: 'For coursework, theses, and studio projects.',
-  features: [
-    'Ask the Atlas — the full search',
-    'Bill explorer and jurisdiction data',
-    'Design guide',
-    'Exports carry an Atlas source line, so your citations travel',
-  ],
-};
-
-// Researchers — monthly or annual (annual discounted), now self-serve like Pro rather than gated behind
-// a written request: the tier needs a legible upgrade over Student more than it needs an approval step,
-// and the request form was a stall in front of a $20/mo decision. Verification happens at signup.
-// Mirrors PRO's two-period shape so the pricing toggle drives both cards.
-export const RESEARCH = {
-  label: 'Researcher',
-  monthly: { price: '$30', cadence: '/mo', sub: '1 seat' },
-  annual: {
-    price: '$240',
-    cadence: '/yr',
-    sub: '$20/mo billed annually · 1 seat',
-    save: 'Save $120/yr vs monthly',
+export const ENGAGEMENTS: Engagement[] = [
+  {
+    interest: 'snapshot',
+    label: 'Exposure Snapshot',
+    title: 'One market, read for your products',
+    shape: 'One country or product category · about two weeks · credited toward an Outlook',
+    who: 'For teams that need a fast, defensible answer before committing to a wider study.',
+    features: [
+      { text: 'Are you the producer there, and why', emphasis: true },
+      'What binds today and the next hard deadline',
+      'Cost basis, with a range for your volumes',
+      'Top three risks and one design lever, with sources',
+    ],
+    cta: 'Discuss a Snapshot',
   },
-  who: 'For published and institutional work — academics, non-profits, think tanks.',
-  // Nothing here that the capability model doesn't already grant `research` (app/api/auth.py):
-  // no deadline calendar (CAP_DEADLINES) and no alerts (CAP_ALERTS) — both are Pro-only and stay that
-  // way, so naming either at this tier would sell a locked page. Exports are described as clean rather
-  // than un-watermarked because nothing in the codebase watermarks an export at any tier.
-  features: [
-    'Everything in Student',
-    'Full legislative history: how every measure moved, and when',
-    'Clean exports with citations attached',
-  ],
-};
-
-// Pro / Professionals — self-serve, founding offer. Displayed prices are the founding (50%-off) rate;
-// `was` is the post-window price struck through. Both periods carry the coupon (billing.py).
-export const PRO = {
-  name: 'Pro', // internal/account-page plan name; `label` is the pricing-card chip
-  label: 'Professional',
-  badge: 'Best fit for client work',
-  monthly: { price: '$200', was: '$400', cadence: '/mo', sub: 'First seat · $50/mo per additional seat' },
-  annual: {
-    price: '$1,800',
-    was: '$3,600',
-    cadence: '/yr',
-    sub: 'First seat · $600 per additional seat',
-    save: 'Save $600/yr vs monthly',
+  {
+    interest: 'outlook',
+    label: 'Priority Markets Outlook',
+    title: 'Where the rules are heading in the markets you sell in',
+    shape: 'Up to five countries · today vs. a 3–5 year view',
+    who: 'For strategy, sustainability and packaging leads planning redesigns ahead of the rules.',
+    features: [
+      'Everything in the Snapshot, for each market',
+      { text: 'Three scenarios per country, built from named open decisions', emphasis: true },
+      'Exposure ranges today vs. 3–5 years, split by who pays',
+      'Design implications for your SKUs, ranked by savings',
+      'Dated signals to watch, and what triggers a refresh',
+    ],
+    cta: 'Scope an Outlook',
+    lead: true,
   },
-  // The per-seat add-on, stated as its own field rather than left only inside the `sub` strings above.
-  // The FAQ quotes it too, and a page that has to parse a display string to find a price is one
-  // rewording away from quoting the wrong number — which is exactly how that page drifted before.
-  extraSeat: { monthly: '$50/mo', annual: '$600/yr' },
-  // The benefit headline leads the card, above the arithmetic: the price only means something once the
-  // reader knows what it buys them, and "before your client asks" is the fear the tier actually sells to.
-  promise: 'Know your exposure before your client asks.',
-  who: 'For consultancies, ESG and legal services, and in-house sustainability teams answering to clients.',
-  // Used on in-app upgrade gates too (UpcomingDeadlinesLock, WatchListSection), so it has to read as a
-  // whole sentence on its own — the pricing card pairs it with the seat counter (see FOUNDING).
-  foundingNote: 'Founding rate, locked for as long as you stay — 50 seats at this price.',
-  // "Which laws hit your products" is the ComplianceChecker on /compliance (materials + jurisdictions
-  // in, applicable laws out) — deliberately not "know which products fall out of compliance", which
-  // would imply a product-portfolio monitor we don't ship (that's Company Impact, gated and post-launch).
-  //
-  // The fee-exposure bullet — "Fee exposure estimated across enacted EPR schemes — a number your CFO
-  // recognizes" — is held back deliberately, not forgotten. It is the must-purchase hook for this tier
-  // and it goes in as the emphasised bullet (see Feature) the day a surface actually estimates exposure
-  // across schemes. Fee schedules are already in compliance_details; the surface is what's missing.
-  features: [
-    'Which laws hit your products, by material and jurisdiction',
-    'Deadline calendar and alerts: told before, not after',
-    'Turn a jurisdiction scan into a client-ready brief',
-    'Packaging studio and federal actions',
-  ] as Feature[],
-  // Trial length as product logic, not generosity: ninety days is one legislative cycle, which is the
-  // only honest reason to give away three months next to a half-price founding rate.
-  trialNote:
-    "No card. Ninety days because legislation doesn't move in fourteen — you'll watch a real cycle before you pay.",
-};
+];
 
-// Enterprise — invoiced inquiry (lead capture), not a checkout plan.
-export const ENTERPRISE = {
-  label: 'Enterprise',
-  headline: 'Bespoke',
-  sub: 'Scoped and invoiced per engagement',
-  who:
-    'For a portfolio too large and too specific to read off a dashboard. Most Atlas work starts as a ' +
-    'conversation like this one.',
-  ctaNote: "Tell us the portfolio and the jurisdictions. You'll get a scope back, not a sales sequence.",
-  features: [
-    'Exposure mapped across your own product lines',
-    'Modelling built around your material streams',
-    'Seats for the whole team, plus onboarding',
-  ],
-};
+/** How an engagement starts. Three steps, stated plainly, so "get in touch" has a known next step. */
+export const ENGAGEMENT_STEPS = [
+  { title: 'A scoping call', body: 'What you make, where you sell, and the decision you are facing.' },
+  { title: 'A written scope', body: 'Markets, deliverables, timeline and fee, before any commitment.' },
+  { title: 'The work', body: 'Primary-source research, with every figure labelled by how it was derived.' },
+];
 
-// Data — the corpus itself, licensed as a feed. A different buyer from every tier above (a platform,
-// not a practitioner), so it sits in its own strip below the grid and sells the corpus rather than the
-// interface. Framed as a licensing conversation instead of a link to the API docs: the self-serve
-// developer tier is a way in, but the deal that matters here is negotiated.
-export const DATA = {
-  title: 'Data — build on the Atlas.',
+/** Prompt for the request form's message box when the lead came from an engagement CTA: the three
+ *  intake questions from the 2.0 plan, so the first reply can already be a scope. */
+export const ENGAGEMENT_MESSAGE_PROMPT =
+  'What you make, where you sell, and whether this is for this year’s compliance or a multi-year strategy.';
+
+/** Data licensing: the one data offer left on the page (a different buyer, a platform rather than a
+ *  brand). Self-serve tiers are not advertised; existing subscribers keep their plans. */
+export const DATA_LICENSING = {
+  title: 'Data licensing',
   blurb:
-    'The full corpus as a licensed feed: bills, statuses, deadlines, fee schedules, and CE ' +
-    'classifications across every tracked jurisdiction, kept current daily. For compliance platforms, ' +
-    'ESG tools, LCA software, and research teams that need the data inside their own systems.',
-  cta: 'Talk to us about licensing →',
+    'The full corpus as a licensed feed (bills, statuses, deadlines, fee schedules and classifications) ' +
+    'for compliance platforms, ESG tools and research teams that need it inside their own systems.',
+  cta: 'Talk to us about licensing',
 };
 
-// "Fair questions" — the four objections that actually stop a card going in, answered before they're
-// asked rather than buried in a FAQ page. Counts are injected from live corpus data (same numbers as
-// the ledger) so an answer about scale can't quietly go stale.
+// "Fair questions": shown on /methodology. Counts are injected from live corpus data so an answer
+// about scale can't quietly go stale.
 export const FAIR_QUESTIONS = {
   title: "Fair questions we'd ask too",
-  lede:
-    'These are the things people want to know before they put a card in, so here they are with the ' +
-    'answers up front.',
+  lede: 'These are the things people want to know before they rely on Atlas, so here are the answers up front.',
   items: ({ measures, regions }: { measures: string; regions: number }) => [
     {
       q: `Can a team this size really cover ${regions} regions?`,
@@ -215,19 +132,18 @@ export const FAIR_QUESTIONS = {
         'it makes deep-links to the filing it came from.',
     },
     {
-      q: 'What happens when the founding rate ends?',
+      q: 'How is a client engagement different from the free data?',
       a:
-        'Nothing, for you. The founding rate stays with your seat for as long as you keep it, whatever ' +
-        'the list price does afterwards. Any change comes with notice first, and your saved research, ' +
-        'alerts and exports come with you if you leave.',
+        'The free corpus tells you which rules exist. An engagement reads them for your products: whether ' +
+        'you are the producer, what it costs at your volumes, where the rules are heading, and which design ' +
+        'changes respond. Every figure is labelled as sourced, estimated or illustrative.',
     },
     {
       q: "What if the jurisdiction I need isn't in there?",
       a:
         `Tell us and it goes in the queue. Coverage went from US-only to ${regions} regions in a matter of ` +
-        `months, so the constraint is priority rather than capability — and paying seats set the priority. ` +
-        `If the gap is a dealbreaker, say so before you subscribe and we'll tell you honestly how long it ` +
-        `would take.`,
+        `months, so the constraint is priority rather than capability, and client work sets the priority. ` +
+        `If the gap is a dealbreaker, say so up front and we'll tell you honestly how long it would take.`,
     },
   ],
 };

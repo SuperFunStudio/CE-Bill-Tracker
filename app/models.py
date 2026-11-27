@@ -1123,6 +1123,14 @@ class AnonScope(Base):
     scoped: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default="false"
     )
+    # Migration 055: regions (sent by the client long before there was a column for it) and the
+    # Producer Check answers. Closed vocabularies, validated in app/api/scope.py; NULL = not answered.
+    regions: Mapped[list] = mapped_column(JSONB, nullable=False, default=list, server_default="[]")
+    streams: Mapped[list] = mapped_column(JSONB, nullable=False, default=list, server_default="[]")
+    role: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    franchised: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    sourcing: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    horizon: Mapped[str | None] = mapped_column(String(16), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

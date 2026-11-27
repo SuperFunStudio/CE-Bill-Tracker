@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/components/auth/AuthContext';
 import { startProCheckout } from '@/lib/billing';
-import { PRO, upgradeLabel } from '@/lib/tiers';
+import { upgradeLabel } from '@/lib/tiers';
 import { ReferralUnlock } from '@/components/ui/ReferralUnlock';
 import { track, trackGateShown, trackGateHit } from '@/lib/analytics';
 import { LockIcon } from '@/components/ui/icons';
@@ -81,7 +81,6 @@ export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number })
             {trialBusy ? 'Starting…' : user ? upgradeLabel() : 'Sign in to continue'}
           </button>
           {trialError && <p className="text-meta text-error">{trialError}</p>}
-          <p className="text-meta text-green-accent leading-relaxed">{PRO.foundingNote}</p>
         </div>
 
         <div className="flex items-center gap-3 text-meta uppercase tracking-wider text-text-muted">

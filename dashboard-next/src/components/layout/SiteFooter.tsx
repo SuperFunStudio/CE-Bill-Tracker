@@ -14,9 +14,9 @@ import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
  * it you earn a month of Pro (granted server-side; the hook polls entitlement to flip access open). See
  * useReferralShare + app/api/referrals.py. Below the CTA sits the standard link/brand rail.
  *
- * Exception: /pricing suppresses the referral band. That page closes on one mechanism — the founding
- * seat counter — and a "get a free month" offer sitting under the price argues the opposite way, reading
- * as a discount stacked on a discount. The referral offer belongs post-signup, where it converts.
+ * Exception: /pricing ("Work with Atlas") suppresses the referral band. That page sells engagements and
+ * closes on "get in touch"; a "get a free month of Pro" offer under it would pull the reader back to the
+ * subscription the page has stopped selling.
  */
 const REFERRAL_HIDDEN = ['/pricing'];
 
@@ -119,7 +119,7 @@ export function SiteFooter() {
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-text-secondary">
           <Link href="/about" className="transition-colors hover:text-text-primary">About</Link>
-          <Link href="/pricing" className="transition-colors hover:text-text-primary">Pricing</Link>
+          <Link href="/pricing" className="transition-colors hover:text-text-primary">Work with us</Link>
           <Link href="/faq" className="transition-colors hover:text-text-primary">FAQ</Link>
           <Link href="/methodology" className="transition-colors hover:text-text-primary">Methodology</Link>
           <Link href="/terms" className="transition-colors hover:text-text-primary">Terms</Link>

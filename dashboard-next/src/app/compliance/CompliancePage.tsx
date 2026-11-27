@@ -241,7 +241,7 @@ export default function CompliancePage() {
       ) : (
         <p className="text-sm text-text-muted -mt-3">
           Showing every jurisdiction we track.{' '}
-          <button onClick={openEditor} className="text-green-accent hover:underline">
+          <button onClick={() => openEditor()} className="text-green-accent hover:underline">
             Set your regional &amp; material scope to see which ones are yours →
           </button>
         </p>
@@ -360,7 +360,7 @@ export default function CompliancePage() {
                 </button>
               )}
               {hasScope && (
-                <button onClick={openEditor} className="text-green-accent hover:underline">
+                <button onClick={() => openEditor()} className="text-green-accent hover:underline">
                   Edit your scope
                 </button>
               )}

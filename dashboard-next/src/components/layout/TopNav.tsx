@@ -8,7 +8,7 @@ import { AuthButton } from '@/components/auth/AuthButton';
 import { useAuth } from '@/components/auth/AuthContext';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
 import {
-  HomeIcon, CalendarIcon, FactoryIcon, InfoIcon, TagIcon, CompassIcon, UserIcon, SunIcon, MoonIcon,
+  HomeIcon, CalendarIcon, FactoryIcon, InfoIcon, TagIcon, CompassIcon, SunIcon, MoonIcon,
   LabelIcon, ScaleIcon, ChartIcon, CapitolIcon, AskIcon,
 } from '@/components/ui/icons';
 
@@ -53,6 +53,9 @@ const NAV_ITEMS: NavItem[] = [
   // walkthrough) each get their own top-level entry — they used to share one "Guides" item, which hid
   // both names from a desktop reader. The in-page GuidesTabs still links the two pages.
   { href: '/design-guide', label: 'Design Guide', Icon: CompassIcon },
+  // The free front door of the consultancy ladder (Producer Check → Snapshot → Outlook). wideOnly so
+  // the inline bar still fits at laptop widths; below xl it sits under "More".
+  { href: '/producer-check', label: 'Producer Check', Icon: ScaleIcon, wideOnly: true },
   // Admin-only until it's ready for release (the route itself stays reachable by URL).
   { href: '/studio', label: 'Packaging Studio', short: 'Studio', Icon: TagIcon, adminOnly: true },
   // Graduated from the admin-only prototype: the page + endpoint gate on isPro / require_pro, so the
@@ -61,13 +64,10 @@ const NAV_ITEMS: NavItem[] = [
   // Regulation Facts is admin-only for now — still being validated, so it's kept off the public nav
   // (and its route guarded) until it graduates. See the /label page guard.
   { href: '/label', label: 'Regulation Facts', Icon: LabelIcon, adminOnly: true, secondary: true },
-  { href: '/pricing', label: 'Pricing', Icon: TagIcon, secondary: true },
+  { href: '/pricing', label: 'Work with us', Icon: TagIcon, secondary: true },
   { href: '/about', label: 'About', Icon: InfoIcon, secondary: true },
 ];
 
-// Pro subscribers have already bought — surface "Account" where the "Pricing" link sits rather than
-// keep selling them the plan they own. The /pricing route stays reachable directly.
-const ACCOUNT_ITEM: NavItem = { href: '/account', label: 'Account', Icon: UserIcon };
 
 /**
  * Top nav: a single slim bar with the "ATLAS CIRCULAR" wordmark on the left and the inline
@@ -89,7 +89,7 @@ export function TopNav() {
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
   const { theme, toggle } = useTheme();
-  const { isPro, isAdmin } = useAuth();
+  const { isAdmin } = useAuth();
   const { isUsView } = useRegion();
 
   // Dismiss the "More" dropdown on an outside click or Escape — it's a menu, not a mode.
@@ -109,12 +109,11 @@ export function TopNav() {
 
   useEffect(() => { setMoreOpen(false); }, [pathname]);
 
-  // Hide US-only destinations outside the US and admin-only tools from non-admins, then swap
-  // Pricing→Account for Pro users.
+  // Hide US-only destinations outside the US and admin-only tools from non-admins. "Work with us"
+  // stays for Pro users too (they are the warmest engagement leads); Account is in the AuthButton menu.
   const navItems = NAV_ITEMS
     .filter(item => isUsView || !item.usOnly)
-    .filter(item => isAdmin || !item.adminOnly)
-    .map(item => (isPro && item.href === '/pricing' ? ACCOUNT_ITEM : item));
+    .filter(item => isAdmin || !item.adminOnly);
 
   // The inline bar shows the primary set; the rest collapse under "More". The dropdown menu below
   // lg keeps showing everything — a stacked list has the room.

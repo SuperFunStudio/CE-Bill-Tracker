@@ -27,6 +27,8 @@ export interface ProducerAttributionRow {
   // supplier_discharged.
   rule: string;
   liable_party: string | null;
+  /** Display form of liable_party — render this, never the slug. */
+  liable_party_label: string | null;
   because: string;
   citation: string;
   // Verbatim primary-source text or null — never a paraphrase presented as a quotation.
@@ -35,10 +37,25 @@ export interface ProducerAttributionRow {
   // amended more easily than a statute, and guidance binds nobody.
   confidence: string;
   sourcing_sensitive: boolean;
+  /** Sourcing routes with an encoded branch. Empty on a sourcing-sensitive row = not encoded. */
+  sourcing_options: AttributionSourcing[];
+  /** Which branches shaped this answer (null = that input made no difference here). */
+  applied: { franchised: boolean | null; sourcing: AttributionSourcing | null };
+  /** False when a sourcing route was given but the table has no branch for it here. */
+  sourcing_encoded: boolean | null;
+  /** Date this row was last checked against primary sources. */
+  verified: string | null;
   covers_food_service_ware: boolean | null;
   threshold_summary: string | null;
   thresholds: Record<string, unknown> | null;
-  exemptions: { label?: string; detail?: string; citation?: string }[];
+  exemptions: {
+    kind: string;
+    label: string;
+    detail: string | null;
+    /** false = the carve-out exists but a chain can't use it. */
+    applies_to_chain?: boolean;
+    confidence?: string;
+  }[];
   authorised_representative: Record<string, unknown> | null;
   registration_identifier: Record<string, unknown> | null;
   open_questions: string[];

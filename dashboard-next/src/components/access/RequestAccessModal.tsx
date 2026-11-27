@@ -14,6 +14,10 @@ export function RequestAccessModal({
   planLabel,
   source,
   heading,
+  intro,
+  messagePlaceholder,
+  submitLabel,
+  defaultMessage,
   onClose,
 }: {
   plan: PlanInterest;
@@ -22,12 +26,19 @@ export function RequestAccessModal({
   /** Override the modal heading. Defaults to "Request {planLabel} access" — a walkthrough CTA passes
    *  "Book a walkthrough" so the form reads as a demo request, not a tier purchase. */
   heading?: string;
+  /** Override the line under the heading. The default reads as early access to a tool; the
+   *  engagement CTAs on /pricing pass a scoping-call line instead. */
+  intro?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+  /** Prefill the message, e.g. the Producer Check answers, so the reader needn't retype them. */
+  defaultMessage?: string;
   onClose: () => void;
 }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [organization, setOrganization] = useState('');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(defaultMessage ?? '');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
   const [error, setError] = useState('');
 
@@ -97,8 +108,7 @@ export function RequestAccessModal({
             <div>
               <h2 className="font-serif text-xl text-text-primary">{heading ?? `Request ${planLabel} access`}</h2>
               <p className="text-text-muted text-sm mt-1">
-                Tell us where to reach you. We&apos;re onboarding early users and finalizing pricing —
-                no charge today.
+                {intro ?? 'Tell us where to reach you and how you would use Atlas. We’ll reply personally.'}
               </p>
             </div>
             <div className="flex flex-col gap-1">
@@ -141,8 +151,8 @@ export function RequestAccessModal({
               <textarea
                 value={message}
                 onChange={e => setMessage(e.target.value)}
-                rows={2}
-                placeholder="Team size, use case, must-have features…"
+                rows={defaultMessage ? 4 : messagePlaceholder ? 3 : 2}
+                placeholder={messagePlaceholder ?? 'Team size, use case, must-have features…'}
                 className="bg-bg-primary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent resize-none"
               />
             </div>
@@ -156,7 +166,7 @@ export function RequestAccessModal({
                 disabled={status === 'submitting'}
                 className="bg-green-accent text-bg-primary font-semibold px-5 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
               >
-                {status === 'submitting' ? 'Sending…' : 'Request access'}
+                {status === 'submitting' ? 'Sending…' : submitLabel ?? 'Request access'}
               </button>
             </div>
           </form>

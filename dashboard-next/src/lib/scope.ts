@@ -6,6 +6,10 @@
 // Match semantics mirror the backend digest's _matches_list (app/alerts/digest.py): an empty dimension
 // means "match all", a populated dimension is an OR-match against the candidate.
 import type { BillSummary, DeadlineSummary } from './types';
+import {
+  PACKAGING_STREAMS, isHorizon, isRole, isSourcing, isStream,
+  type Horizon, type Role, type Sourcing, type Stream,
+} from './producerProfile';
 
 export interface Scope {
   /**
@@ -19,14 +23,62 @@ export interface Scope {
   states: string[];
   /** material_category slugs (see MATERIAL_CATEGORIES in BillFilters). Empty ⇒ all materials. */
   materials: string[];
+  /**
+   * Product streams the reader named (see STREAMS in producerProfile). Each expands into `materials`
+   * when chosen, and filtering runs on `materials` alone, so every consumer of the scope already
+   * respects them. Kept separately because it is the reader's own description of their business.
+   */
+  streams: Stream[];
+  // The Producer Check's business-shape answers. None of these filter bills; they select which branch
+  // of a law applies (attribution), which follow-ups are worth asking, and which engagement fits.
+  // null = not answered, which is different from any answer.
+  role: Role | null;
+  franchised: boolean | null;
+  sourcing: Sourcing | null;
+  horizon: Horizon | null;
 }
 
-export const EMPTY_SCOPE: Scope = { regions: [], states: [], materials: [] };
+export const EMPTY_SCOPE: Scope = {
+  regions: [], states: [], materials: [], streams: [],
+  role: null, franchised: null, sourcing: null, horizon: null,
+};
 
 const KEY = 'scope:v1';
 
+/** "Empty" means nothing narrows the feed. Business-shape answers don't filter, so they don't count. */
 export function isEmptyScope(scope: Scope): boolean {
-  return scope.regions.length === 0 && scope.states.length === 0 && scope.materials.length === 0;
+  return (
+    scope.regions.length === 0 && scope.states.length === 0 &&
+    scope.materials.length === 0 && scope.streams.length === 0
+  );
+}
+
+/** True when the reader has answered any of the business-shape questions. */
+export function hasProfile(scope: Scope): boolean {
+  return scope.role !== null || scope.franchised !== null || scope.sourcing !== null || scope.horizon !== null;
+}
+
+/**
+ * Read a stored scope of any vintage (localStorage, account prefs) into the current shape, or null if
+ * it isn't a scope at all. Fields that post-date the stored value default to "not answered" rather than
+ * rejecting it, so an older reader keeps their states + materials instead of being reset to everything.
+ * Unknown slugs are dropped for the same reason.
+ */
+export function coerceScope(raw: unknown): Scope | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  if (!Array.isArray(r.states) || !Array.isArray(r.materials)) return null;
+  const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+  return normalizeScope({
+    regions: strings(r.regions),
+    states: strings(r.states),
+    materials: strings(r.materials),
+    streams: strings(r.streams).filter(isStream),
+    role: isRole(r.role) ? r.role : null,
+    franchised: typeof r.franchised === 'boolean' ? r.franchised : null,
+    sourcing: isSourcing(r.sourcing) ? r.sourcing : null,
+    horizon: isHorizon(r.horizon) ? r.horizon : null,
+  });
 }
 
 /** Load the saved scope, or null if the reader has never been through onboarding. */
@@ -35,16 +87,9 @@ export function loadScope(): Scope | null {
   try {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<Scope>;
-    if (!parsed || !Array.isArray(parsed.states) || !Array.isArray(parsed.materials)) return null;
-    // `regions` post-dates the key, so a scope saved before it is read as region-less rather than
-    // rejected — the storage key stays v1 precisely so those readers keep their states + materials
-    // instead of being silently reset to "everything". normalizeScope supplies the US implication.
-    return normalizeScope({
-      regions: Array.isArray(parsed.regions) ? parsed.regions : [],
-      states: parsed.states,
-      materials: parsed.materials,
-    });
+    // `regions`, `streams` and the business-shape fields all post-date the key. The key stays v1 so
+    // older readers keep what they chose; coerceScope fills the rest in as "not answered".
+    return coerceScope(JSON.parse(raw));
   } catch {
     return null;
   }
@@ -131,4 +176,25 @@ export function deadlineInScope(
     if (cats && cats.length && !cats.some(c => scope.materials.includes(c))) return false;
   }
   return true;
+}
+
+/**
+ * True when a producer-attribution jurisdiction code is one of the scope's markets. The attribution
+ * table keys US states as "US-CA" and countries by region code; a US pick with no states means every
+ * state. Unlike inScope, an empty scope matches nothing: this answers "is this one of MY markets".
+ */
+export function attributionInScope(code: string, scope: Scope): boolean {
+  if (code.startsWith('US-')) {
+    return scope.regions.includes('US') && (scope.states.length === 0 || scope.states.includes(code.slice(3)));
+  }
+  return scope.regions.includes(code);
+}
+
+/** Whether packaging obligations bear on this scope at all: a packaging stream is named (or no
+ *  stream is, which still means "everything"), and the reader isn't a recycler. */
+export function packagingInScope(scope: Scope): boolean {
+  return (
+    scope.role !== 'recycler' &&
+    (scope.streams.length === 0 || scope.streams.some(s => PACKAGING_STREAMS.includes(s)))
+  );
 }

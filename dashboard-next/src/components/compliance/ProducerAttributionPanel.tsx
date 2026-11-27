@@ -1,7 +1,11 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { track } from '@/lib/analytics';
+import { useScope, useScopeActive } from '@/components/scope/ScopeContext';
+import { attributionInScope, packagingInScope } from '@/lib/scope';
+import { streamLabel } from '@/lib/producerProfile';
 import {
   fetchProducerAttribution,
   REGIME_LABELS,
@@ -29,12 +33,25 @@ const CONFIDENCE_HINTS: Record<string, string> = {
  *
  * The absent-row contract is load-bearing: a combination the table doesn't cover renders as an
  * explicit "unknown — verify yourself" card, NEVER as "not obligated". Silence is not an exemption.
+ *
+ * Relevance lens: with a scope set, the franchise and sourcing answers come from it, the reader's
+ * own markets lead the jurisdiction list and the first is pre-picked, and a scope with no packaging
+ * stream gets a one-line pointer instead of a panel about packaging.
  */
 export function ProducerAttributionPanel() {
+  const { ready, scope } = useScope();
+  const scopeActive = useScopeActive();
   const [regime, setRegime] = useState<AttributionRegime>('packaging_epr');
   const [jurisdiction, setJurisdiction] = useState<string>('');
   const [franchised, setFranchised] = useState(false);
   const [sourcing, setSourcing] = useState<AttributionSourcing | ''>('');
+
+  // The saved Producer Check answers are the defaults; the controls below still override them here.
+  useEffect(() => {
+    if (!ready) return;
+    setFranchised(scope.franchised ?? false);
+    setSourcing(scope.sourcing ?? '');
+  }, [ready, scope.franchised, scope.sourcing]);
 
   const { data, isLoading } = useQuery({
     queryKey: ['producer-attribution', regime, franchised, sourcing],
@@ -49,6 +66,29 @@ export function ProducerAttributionPanel() {
   const row = jurisdiction && jurisdiction !== OTHER
     ? rows.find(r => r.jurisdiction === jurisdiction) ?? null
     : null;
+
+  // The reader's own markets, first in the list and pre-picked, so the panel opens on an answer
+  // that's theirs instead of an alphabetical list of fourteen jurisdictions.
+  const mine = useMemo(
+    () => (scopeActive ? rows.filter(r => attributionInScope(r.jurisdiction, scope)) : []),
+    [rows, scopeActive, scope],
+  );
+  const others = mine.length ? rows.filter(r => !mine.includes(r)) : rows;
+  useEffect(() => {
+    if (!jurisdiction && mine.length) setJurisdiction(mine[0].jurisdiction);
+  }, [jurisdiction, mine]);
+
+  if (scopeActive && !packagingInScope(scope)) {
+    return (
+      <p className="text-sm text-text-muted">
+        Who-is-the-producer rules are encoded for packaging so far, and your scope is{' '}
+        {scope.role === 'recycler' ? 'recycling' : scope.streams.map(streamLabel).join(', ').toLowerCase()}.{' '}
+        <Link href="/producer-check" className="text-green-accent hover:underline">
+          What the Producer Check covers →
+        </Link>
+      </p>
+    );
+  }
 
   const pick = (code: string) => {
     setJurisdiction(code);
@@ -83,9 +123,24 @@ export function ProducerAttributionPanel() {
           Where you sell
           <select value={jurisdiction} onChange={e => pick(e.target.value)} className={controlCls}>
             <option value="">Choose…</option>
-            {rows.map(r => (
-              <option key={r.jurisdiction} value={r.jurisdiction}>{r.jurisdiction_label}</option>
-            ))}
+            {mine.length > 0 ? (
+              <>
+                <optgroup label="Your markets">
+                  {mine.map(r => (
+                    <option key={r.jurisdiction} value={r.jurisdiction}>{r.jurisdiction_label}</option>
+                  ))}
+                </optgroup>
+                <optgroup label="Other jurisdictions">
+                  {others.map(r => (
+                    <option key={r.jurisdiction} value={r.jurisdiction}>{r.jurisdiction_label}</option>
+                  ))}
+                </optgroup>
+              </>
+            ) : (
+              rows.map(r => (
+                <option key={r.jurisdiction} value={r.jurisdiction}>{r.jurisdiction_label}</option>
+              ))
+            )}
             <option value={OTHER}>Somewhere else…</option>
           </select>
         </label>
@@ -130,18 +185,25 @@ export function ProducerAttributionPanel() {
           <UnknownCard regime={regime} />
         )}
       </div>
+
+      <p className="mt-3 text-xs text-text-muted">
+        {mine.length > 1 ? `You sell in ${mine.length} markets we hold rules for. ` : ''}
+        <Link href="/producer-check" className="text-green-accent hover:underline">
+          See every market you sell in at once in the Producer Check →
+        </Link>
+      </p>
     </section>
   );
 }
 
-function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow; sourcing: AttributionSourcing | null }) {
+export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow; sourcing: AttributionSourcing | null }) {
   const conf = row.confidence;
   const confHint = CONFIDENCE_HINTS[conf] ?? '';
   return (
     <div className="rounded-lg border border-border-default bg-bg-primary p-4 space-y-3">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h3 className="text-text-primary font-semibold">
-          {row.jurisdiction_label} · {row.liable_party ?? row.rule.replace(/_/g, ' ')}
+          {row.jurisdiction_label} · {row.liable_party_label ?? 'See the rule below'}
         </h3>
         <span
           title={confHint}
@@ -187,16 +249,34 @@ function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow; sourc
       )}
 
       {row.exemptions.length > 0 && (
-        <p className="text-sm text-text-secondary">
-          <span className="text-text-primary font-medium">Exemptions:</span>{' '}
-          {row.exemptions.map(e => e.label ?? e.detail).filter(Boolean).join(' · ')}
-        </p>
+        <div className="text-sm text-text-secondary">
+          <span className="text-text-primary font-medium">Exemptions</span>
+          <ul className="mt-1 space-y-1">
+            {row.exemptions.map(e => (
+              <li key={e.kind}>
+                <span className="text-text-primary">{e.label}</span>
+                {e.applies_to_chain === false && (
+                  <span className="text-urgency-medium"> · doesn&apos;t apply to a chain</span>
+                )}
+                {e.applies_to_chain === true && <span className="text-green-accent"> · available</span>}
+                {e.detail && <span className="block text-xs text-text-muted">{e.detail}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
-      {row.sourcing_sensitive && !sourcing && (
+      {/* Only promise a flip where one is encoded; say so plainly where it isn't. */}
+      {(row.sourcing_options ?? []).length > 0 && !sourcing && (
         <p className="text-xs text-urgency-medium">
-          In this jurisdiction the answer flips on your sourcing route — set “Sourcing” above for
-          the branch that applies to you.
+          In this jurisdiction the answer changes with your sourcing route. Say where your packaging
+          comes from to see the branch that applies to you.
+        </p>
+      )}
+      {row.sourcing_encoded === false && (
+        <p className="text-xs text-urgency-medium">
+          Sourcing can change the answer here, but we haven&apos;t encoded how yet. This is the
+          general rule; check the citation for your route.
         </p>
       )}
 
@@ -214,15 +294,29 @@ function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow; sourc
         </details>
       )}
 
+      {Object.keys(row.notes ?? {}).length > 0 && (
+        <details>
+          <summary className="cursor-pointer text-xs text-text-muted hover:text-text-primary">
+            More detail from our research →
+          </summary>
+          <ul className="mt-2 space-y-2 text-xs text-text-secondary">
+            {Object.entries(row.notes).map(([k, v]) => (
+              <li key={k}>{v}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       <p className="text-meta text-text-muted">
-        Cited from primary sources; not legal advice. Confirm with counsel before you rely on it.
+        Cited from primary sources{row.verified ? `, checked ${row.verified}` : ''}; not legal
+        advice. Confirm with counsel before you rely on it.
       </p>
     </div>
   );
 }
 
 /** The absent-row answer. Amber and explicit: unknown must not look safe. */
-function UnknownCard({ regime }: { regime: AttributionRegime }) {
+export function UnknownCard({ regime }: { regime: AttributionRegime }) {
   return (
     <div className="rounded-lg border border-urgency-medium/40 bg-bg-primary p-4 space-y-2">
       <h3 className="text-urgency-medium font-semibold">Unknown — we hold no cited rule here</h3>

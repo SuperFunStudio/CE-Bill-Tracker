@@ -46,12 +46,16 @@ export function clearAnonId(): void {
 }
 
 export interface AnonScopePayload {
-  /** Region codes ('US', 'EU', 'JP'…). The backend column for these is not built yet, so the field is
-   *  ignored on arrival rather than stored — sending it now means the signal starts landing the moment
-   *  that column exists, instead of needing a coordinated client release. */
+  /** Region codes ('US', 'EU', 'JP'…). Stored from migration 055; an older API ignores the field. */
   regions: string[];
   states: string[];
   material_categories: string[];
+  /** Producer Check answers — closed vocabularies (lib/producerProfile), mirrored in app/api/scope.py. */
+  streams: string[];
+  role: string | null;
+  franchised: boolean | null;
+  sourcing: string | null;
+  horizon: string | null;
   configured: boolean;
   scoped: boolean;
 }

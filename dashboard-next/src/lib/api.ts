@@ -100,7 +100,10 @@ export async function subscribe(payload: SubscribePayload): Promise<SubscribeRes
 }
 
 /** Which paid tier a visitor expressed interest in — the willingness-to-pay experiment. */
-export type PlanInterest = 'pro' | 'team' | 'enterprise' | 'api' | 'company_impact' | 'bespoke' | 'research';
+export type PlanInterest =
+  | 'pro' | 'team' | 'enterprise' | 'api' | 'company_impact' | 'bespoke' | 'research'
+  // Engagements on /pricing ("Work with Atlas"), 2026-11 — see lib/tiers ENGAGEMENTS.
+  | 'snapshot' | 'outlook' | 'design' | 'retainer';
 
 export interface AccessRequestPayload {
   email: string;
@@ -252,12 +255,6 @@ export async function fetchBillText(id: number): Promise<BillFullText> {
  *  the rank cutoff, so a region-scoped explorer never gets out-of-region hits. */
 export async function fetchBillSearch(q: string, limit = 50, regions?: string): Promise<BillSearchHit[]> {
   return apiFetch<BillSearchHit[]>(buildUrl('/bills/search', { q, limit, regions }));
-}
-
-/** Founding-seat counter for the pricing page — { total, claimed, remaining }, counted from stamped
- *  founding entitlements server-side. Public/unauthenticated; see app/api/billing.py. */
-export async function fetchFoundingSeats(): Promise<{ total: number; claimed: number; remaining: number }> {
-  return apiFetch<{ total: number; claimed: number; remaining: number }>(buildUrl('/billing/founding-seats'));
 }
 
 /** How many bills the full-text search actually covers — for the deep-search coverage note. */

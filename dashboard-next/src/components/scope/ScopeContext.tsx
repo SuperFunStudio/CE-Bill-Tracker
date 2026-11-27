@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Scope, EMPTY_SCOPE, isEmptyScope, loadScope, saveScope, clearScope, normalizeScope } from '@/lib/scope';
+import { Scope, EMPTY_SCOPE, isEmptyScope, loadScope, saveScope, clearScope, normalizeScope, coerceScope, hasProfile } from '@/lib/scope';
 import { useAuth } from '@/components/auth/AuthContext';
 import { fetchSettings, patchSettings } from '@/lib/userSettings';
 import { clearAnonId, postAnonScope } from '@/lib/anonScope';
@@ -16,15 +16,19 @@ interface ScopeContextValue {
   scoped: boolean;
   /** Whether the onboarding/edit modal should render. */
   editorOpen: boolean;
+  /** Why it opened: 'signup' frames it as the last step of creating an account. */
+  editorReason: EditorReason;
   /** Save a scope and close the modal. A non-empty scope turns scoping on. */
   saveAndClose: (s: Scope) => void;
   /** First-run "skip — show everything": records configuration without a scope. */
   skip: () => void;
   setScoped: (v: boolean) => void;
-  openEditor: () => void;
+  openEditor: (reason?: EditorReason) => void;
   closeEditor: () => void;
   reset: () => void;
 }
+
+export type EditorReason = 'edit' | 'signup';
 
 const ScopeContext = createContext<ScopeContextValue>({
   ready: false,
@@ -32,6 +36,7 @@ const ScopeContext = createContext<ScopeContextValue>({
   isConfigured: false,
   scoped: false,
   editorOpen: false,
+  editorReason: 'edit',
   saveAndClose: () => {},
   skip: () => {},
   setScoped: () => {},
@@ -41,12 +46,16 @@ const ScopeContext = createContext<ScopeContextValue>({
 });
 
 export function ScopeProvider({ children }: { children: React.ReactNode }) {
-  const { user, getToken } = useAuth();
+  const { user, getToken, signupCount, authModalOpen } = useAuth();
   const [ready, setReady] = useState(false);
   const [scope, setScope] = useState<Scope>(EMPTY_SCOPE);
   const [isConfigured, setIsConfigured] = useState(false);
   const [scoped, setScoped] = useState(true);
   const [editorOpen, setEditorOpen] = useState(false);
+  const [editorReason, setEditorReason] = useState<EditorReason>('edit');
+  // Set when an account is created; consumed once the auth modal has closed, so the two modals
+  // never stack. Cleared without opening if the reader has already told us what they make.
+  const [askAfterSignup, setAskAfterSignup] = useState(false);
 
   // localStorage is the immediate / anonymous / offline source — read it first for instant paint.
   useEffect(() => {
@@ -72,6 +81,11 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
           regions: next.scope.regions,
           states: next.scope.states,
           material_categories: next.scope.materials,
+          streams: next.scope.streams,
+          role: next.scope.role,
+          franchised: next.scope.franchised,
+          sourcing: next.scope.sourcing,
+          horizon: next.scope.horizon,
           configured: next.isConfigured,
           scoped: next.scoped,
         });
@@ -99,20 +113,11 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       const prefs = await fetchSettings(await getToken());
       if (cancelled) return;
-      const backendScope = prefs.scope as Partial<Scope> | undefined;
-      if (
-        backendScope &&
-        Array.isArray(backendScope.states) &&
-        Array.isArray(backendScope.materials)
-      ) {
-        // `regions` post-dates the stored blob, so an account saved before it is adopted as
-        // region-less rather than rejected — normalizeScope then reads a states-only scope as US-only,
-        // exactly as the localStorage path does. Signing in must not silently widen someone's scope.
-        const adopted = normalizeScope({
-          regions: Array.isArray(backendScope.regions) ? backendScope.regions : [],
-          states: backendScope.states,
-          materials: backendScope.materials,
-        });
+      // Fields that post-date the stored blob (regions, streams, business shape) are adopted as "not
+      // answered" rather than rejecting the blob, and normalizeScope reads a states-only scope as
+      // US-only, exactly as the localStorage path does. Signing in must not silently widen a scope.
+      const adopted = coerceScope(prefs.scope);
+      if (adopted) {
         setScope(adopted);
         setIsConfigured(Boolean(prefs.scopeConfigured));
         setScoped(prefs.scoped === undefined ? !isEmptyScope(adopted) : Boolean(prefs.scoped));
@@ -178,9 +183,22 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
   // days while 62 returning visitors browsed anonymously, so it converted nobody and cost us the one
   // signal those visitors were willing to give. Anonymous scope persists via /anon-scope; signing in
   // is now an upgrade (cross-device sync), not a toll gate.
-  const openEditor = useCallback(() => {
+  const openEditor = useCallback((reason: EditorReason = 'edit') => {
+    setEditorReason(reason);
     setEditorOpen(true);
   }, []);
+
+  // Signup asks the Producer Check questions. Someone who already answered them (on /producer-check
+  // or in the editor, before signing up) isn't asked again: their local scope is pushed to the new
+  // account by the sign-in effect above.
+  useEffect(() => {
+    if (signupCount > 0) setAskAfterSignup(true);
+  }, [signupCount]);
+  useEffect(() => {
+    if (!askAfterSignup || authModalOpen || !ready) return;
+    setAskAfterSignup(false);
+    if (scope.streams.length === 0 && !hasProfile(scope)) openEditor('signup');
+  }, [askAfterSignup, authModalOpen, ready, scope, openEditor]);
 
   const value = useMemo<ScopeContextValue>(
     () => ({
@@ -189,6 +207,7 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
       isConfigured,
       scoped,
       editorOpen,
+      editorReason,
       saveAndClose,
       skip,
       setScoped: setScopedPersist,
@@ -196,7 +215,7 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
       closeEditor: () => setEditorOpen(false),
       reset,
     }),
-    [ready, scope, isConfigured, scoped, editorOpen, saveAndClose, skip, setScopedPersist, openEditor, reset],
+    [ready, scope, isConfigured, scoped, editorOpen, editorReason, saveAndClose, skip, setScopedPersist, openEditor, reset],
   );
 
   return <ScopeContext.Provider value={value}>{children}</ScopeContext.Provider>;

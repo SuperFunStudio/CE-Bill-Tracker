@@ -69,6 +69,9 @@ interface AuthState {
   hasCapability: (capability: string) => boolean;
   isAdmin: boolean;
   authModalOpen: boolean;
+  /** Bumps each time this browser creates an account (email, Google or Microsoft). ScopeProvider
+   *  watches it to ask the Producer Check questions as the last step of signup. */
+  signupCount: number;
   openAuth: () => void;
   closeAuth: () => void;
   signInEmail: (email: string, password: string) => Promise<void>;
@@ -109,6 +112,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [entitlement, setEntitlement] = useState<Entitlement | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [signupCount, setSignupCount] = useState(0);
   const [farewellOpen, setFarewellOpen] = useState(false);
   const [toast, setToast] = useState<React.ReactNode | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -314,6 +318,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUpEmail = useCallback(async (email: string, password: string) => {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
+    setSignupCount(n => n + 1);
     track('account_created', {
       method: 'email',
       domain: emailDomain(email),
@@ -333,6 +338,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInGoogle = useCallback(async () => {
     const result = await signInWithPopup(auth, googleProvider);
     const isNew = getAdditionalUserInfo(result)?.isNewUser;
+    if (isNew) setSignupCount(n => n + 1);
     track(isNew ? 'account_created' : 'login', {
       method: 'google',
       ...(isNew
@@ -345,6 +351,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInMicrosoft = useCallback(async () => {
     const result = await signInWithPopup(auth, microsoftProvider);
     const isNew = getAdditionalUserInfo(result)?.isNewUser;
+    if (isNew) setSignupCount(n => n + 1);
     track(isNew ? 'account_created' : 'login', {
       method: 'microsoft',
       ...(isNew
@@ -370,6 +377,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isAdmin || !!entitlement?.capabilities?.includes(capability),
     isAdmin,
     authModalOpen,
+    signupCount,
     openAuth: () => setAuthModalOpen(true),
     closeAuth: () => setAuthModalOpen(false),
     signInEmail,

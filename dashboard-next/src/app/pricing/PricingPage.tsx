@@ -4,83 +4,38 @@ import Link from 'next/link';
 import { CheckIcon } from '@/components/ui/icons';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
-import { useAuth } from '@/components/auth/AuthContext';
-import { startCheckout } from '@/lib/billing';
 import {
-  PRO, RESEARCH, STUDENT, ENTERPRISE, DATA, PRICING_HEADER, SCALE, FOUNDING,
-  featureText, featureEmphasis, type BillingPeriod, type Feature,
+  WORK_HEADER, ENGAGEMENTS, ENGAGEMENT_STEPS, ENGAGEMENT_MESSAGE_PROMPT, DATA_LICENSING,
+  featureText, featureEmphasis, type Feature,
 } from '@/lib/tiers';
-import { useFoundingSeats } from '@/hooks/useFoundingSeats';
 import { track } from '@/lib/analytics';
 import type { PlanInterest } from '@/lib/api';
 
-// Pricing, argued rather than listed. The order is deliberate: what this category normally costs
-// (reference scale) → the tiers → the objections (fair questions). The coverage ledger that used to
-// open the page (measures / enacted / moved / regions) was cut 2026-10-30 — the page now leads with
-// the price anchor.
-//
-// Three self-serve tiers sit in the grid (Student, Researcher, Professional); Enterprise is a
-// full-width band underneath, because it is an inquiry rather than a checkout and reads as the runt of
-// the row when it sits in it. Feature lists mirror the capability matrix in app/api/auth.py PLAN_CAPS.
+// "Work with Atlas" (still served at /pricing so every existing link and the nav keep working).
+// Since the 2026-11-26 move away from subscription-first, this page sells engagements, not seats, and
+// quotes no prices. Relevance lens: it shows a cold prospect only what they can act on today, i.e.
+// the two first-contact engagements (Snapshot, Outlook) plus data licensing for platform buyers.
+// Design work and retainers come up in the scoping conversation; self-serve tiers are not advertised
+// (existing subscribers keep their plans and reach them from /account).
+interface ModalState {
+  plan: PlanInterest;
+  label: string;
+  heading: string;
+  source: string;
+  engagement: boolean;
+}
+
 export default function PricingPage() {
-  const { isPro, user, openAuth, getToken, entitlement } = useAuth();
-  const plan = entitlement?.plan ?? 'free';
-  const [period, setPeriod] = useState<BillingPeriod>('annual');
-  const [modal, setModal] = useState<{ plan: PlanInterest; label: string; heading?: string; source?: string } | null>(null);
-  const [busy, setBusy] = useState<string | null>(null); // which tier's CTA is mid-flight
-  const [error, setError] = useState<string | null>(null);
+  const [modal, setModal] = useState<ModalState | null>(null);
 
-  // Live from /billing/founding-seats, so the counter moves as seats sell rather than when someone
-  // remembers to edit a constant.
-  const { total: seatsTotal, remaining: seatsRemaining } = useFoundingSeats();
-
-  function openPlan(p: PlanInterest, label: string, heading?: string, source?: string) {
-    track('pricing_cta', { plan: p, plan_label: label });
-    setModal({ plan: p, label, heading, source });
+  function open(m: ModalState) {
+    track('pricing_cta', { plan: m.plan, plan_label: m.label });
+    setModal(m);
   }
 
-  // Self-serve checkout for pro/research — both bill monthly or annual, so the period toggle applies
-  // to each. Needs a signed-in user (Stripe customer keys off the verified email), so prompt sign-in
-  // first if needed.
-  async function startPlan(p: 'pro' | 'research', label: string) {
-    track('pricing_cta', { plan: p, plan_label: label, period });
-    setError(null);
-    if (!user) { openAuth(); return; }
-    setBusy(p);
-    try {
-      await startCheckout(getToken, { plan: p, period });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not start checkout.');
-      setBusy(null);
-    }
-  }
-
-  // Student — verified-edu, free. amountCents 0 grants a free comp membership on the spot (no Stripe).
-  // A 403 here means the account isn't a verified educational email.
-  async function startStudent(label: string) {
-    track('pricing_cta', { plan: 'student', plan_label: label });
-    setError(null);
-    if (!user) { openAuth(); return; }
-    setBusy('student');
-    try {
-      await startCheckout(getToken, { plan: 'student', amountCents: 0 });
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : '';
-      setError(
-        /educational|edu/i.test(msg)
-          ? 'The Student membership needs a verified educational email (.edu, .ac.uk, …). Sign in with your school address and verify it, then try again.'
-          : msg || 'Could not start checkout.',
-      );
-      setBusy(null);
-    }
-  }
-
-  const card = 'flex flex-col rounded-xl border p-5';
-  const primaryBtn = 'w-full rounded-lg bg-green-accent text-bg-primary px-4 py-2 font-medium text-sm transition-opacity hover:opacity-90 disabled:opacity-50';
-  const secondaryBtn = 'block w-full text-center rounded-lg border border-green-accent bg-green-dark px-4 py-2 font-serif font-medium text-green-accent transition-opacity hover:opacity-90';
   const chip = 'text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-2 py-0.5';
-  // One bullet per list may be marked emphasis (see Feature in lib/tiers): it drops the muted secondary
-  // colour and takes medium weight, so the reason-to-buy is the line the eye lands on first.
+  const primaryBtn = 'w-full rounded-lg bg-green-accent text-bg-primary px-4 py-2 font-medium text-sm transition-opacity hover:opacity-90';
+  const secondaryBtn = 'block w-full text-center rounded-lg border border-green-accent bg-green-dark px-4 py-2 font-medium text-sm text-green-accent transition-opacity hover:opacity-90';
   const feat = (f: Feature) => {
     const text = featureText(f);
     return (
@@ -96,216 +51,105 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto">
-      {/* ── Masthead — the shared GazetteHeader, same as every other page: the pitch rides as the
-             italic tagline rather than getting a pricing-only headline treatment. ── */}
-      <GazetteHeader title={PRICING_HEADER.title} subtitle={PRICING_HEADER.tagline} />
-      {/* ── Category anchor — stated in prose. An earlier version drew this as a scale bar (Atlas's
-             range bracketed against a tick at the category's entry price); it didn't read at a glance,
-             so the comparison is a sentence now. ── */}
-      <section aria-label="How Atlas is priced against comparable platforms" className="space-y-3">
-        <h2 className="font-serif text-xl leading-snug text-text-primary max-w-[46ch]">{SCALE.title}</h2>
-        <p className="text-text-secondary text-sm leading-relaxed max-w-[62ch]">{SCALE.intro}</p>
-        <p className="text-meta text-text-muted leading-relaxed border-t border-border-default pt-3">
-          {SCALE.foot}
+    <div className="p-6 space-y-8 max-w-5xl mx-auto">
+      <GazetteHeader title={WORK_HEADER.title} subtitle={WORK_HEADER.tagline} />
+
+      <section aria-label="What Atlas does" className="space-y-4">
+        <p className="font-serif text-xl leading-snug text-text-primary max-w-[58ch]">{WORK_HEADER.lede}</p>
+        <button
+          onClick={() => open({
+            plan: 'bespoke', label: 'a scoping call', heading: 'Book a scoping call',
+            source: 'pricing_scoping_call', engagement: true,
+          })}
+          className="rounded-lg bg-green-accent text-bg-primary font-semibold px-6 py-2.5 text-sm hover:opacity-90 transition-opacity"
+        >
+          Book a scoping call →
+        </button>
+        <p className="text-sm text-text-muted">
+          Not sure yet?{' '}
+          <Link href="/producer-check" className="text-green-accent hover:underline">
+            Run the free Producer Check
+          </Link>{' '}
+          to see who the packaging law points at in each of your markets.
         </p>
       </section>
 
-      {/* Billing-period toggle applies to Researchers + Pro (annual is the default, cheaper per month). */}
-      <div className="flex items-center gap-3 pt-6">
-        <div className="inline-flex rounded-lg border border-border-default bg-bg-secondary p-1">
-          {(['annual', 'monthly'] as BillingPeriod[]).map(p => (
-            <button
-              key={p}
-              onClick={() => setPeriod(p)}
-              aria-pressed={period === p}
-              className={`rounded-md px-4 py-1.5 text-sm font-medium capitalize transition-colors ${
-                period === p ? 'bg-green-accent text-bg-primary' : 'text-text-muted hover:text-text-primary'
-              }`}
-            >
-              {p}
-            </button>
-          ))}
-        </div>
-        <span className="text-meta text-green-accent">
-          {period === 'annual' ? PRO.annual.save : 'Switch to annual and save $600/yr'}
-        </span>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-        {/* ── Students — verified-edu, free (value to us is distribution, not revenue) ── */}
-        <div className={`${card} border-border-default bg-bg-secondary`}>
-          <span className={`self-start mb-2 ${chip}`}>{STUDENT.label}</span>
-          <div className="mt-1 mb-3">
-            <span className="text-2xl font-bold text-text-primary">{STUDENT.headline}</span>
-            <p className="text-text-muted text-meta mt-0.5">{STUDENT.sub}</p>
-          </div>
-          <p className="text-text-muted text-meta mb-4">{STUDENT.who}</p>
-          <ul className="space-y-2 mb-5 flex-1">{STUDENT.features.map(feat)}</ul>
-          {plan === 'student' ? (
-            <Link href="/account" className={secondaryBtn}>Manage membership</Link>
-          ) : (
-            <div className="space-y-2">
-              <button onClick={() => startStudent('Students — free')} disabled={busy === 'student'} className={primaryBtn}>
-                {busy === 'student' ? 'Starting…' : 'Start free →'}
-              </button>
-              <p className="text-meta text-text-muted text-center">
-                Teaching a course?{' '}
-                <button onClick={() => openPlan('enterprise', 'Students — class seats')} className="text-green-accent hover:underline">
-                  Get seats for your class
-                </button>
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* ── Researchers — self-serve, same Stripe checkout as Pro ── */}
-        <div className={`${card} border-border-default bg-bg-secondary`}>
-          <span className={`self-start mb-2 ${chip}`}>{RESEARCH.label}</span>
-          <div className="mt-1 mb-3">
-            {(() => {
-              const r = period === 'annual' ? RESEARCH.annual : RESEARCH.monthly;
-              return (
-                <>
-                  <span className="text-2xl font-bold text-text-primary">{r.price}</span>
-                  <span className="text-text-muted text-sm">{r.cadence}</span>
-                  <p className="text-text-muted text-meta mt-0.5">{r.sub}</p>
-                </>
-              );
-            })()}
-          </div>
-          <p className="text-text-muted text-meta mb-4">{RESEARCH.who}</p>
-          <ul className="space-y-2 mb-5 flex-1">{RESEARCH.features.map(feat)}</ul>
-          {plan === 'research' ? (
-            <Link href="/account" className={secondaryBtn}>Manage membership</Link>
-          ) : (
-            // Self-serve again: this goes straight to the `research` Stripe checkout in billing.py
-            // rather than the written-request modal. Eligibility (edu / non-profit) is checked at
-            // signup instead of gating the purchase behind a human approval step.
-            <div className="space-y-2">
-              <button onClick={() => startPlan('research', 'Researcher')} disabled={busy === 'research'} className={primaryBtn}>
-                {busy === 'research' ? 'Starting…' : 'Start now →'}
-              </button>
-              <p className="text-meta text-text-muted text-center leading-relaxed">
-                Verification happens at signup — instant for .edu, .ac.uk, and registered non-profits.
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* ── Professionals — self-serve, founding offer. The price shown is the founding rate and `was`
-             is the post-window price struck through; the seat line says how much of the window is left
-             as a number we can stand behind rather than a countdown clock (see FOUNDING). ── */}
-        <div className={`${card} border-green-accent bg-green-dark/20`}>
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <span className={chip}>{PRO.label}</span>
-            <span className="text-meta font-medium text-green-accent">{PRO.badge}</span>
-          </div>
-          {/* Benefit before arithmetic — the price is only legible once you know what it buys. */}
-          <p className="font-serif text-lg leading-snug text-text-primary mt-1">{PRO.promise}</p>
-          <div className="mt-2 mb-3">
-            {(() => {
-              const pr = period === 'annual' ? PRO.annual : PRO.monthly;
-              return (
-                <>
-                  <span className="text-2xl font-bold text-text-primary">{pr.price}</span>
-                  <span className="text-text-muted text-sm">{pr.cadence}</span>
-                  <span className="text-text-muted text-sm line-through ml-2">{pr.was}</span>
-                  <p className="text-text-muted text-meta mt-0.5">{pr.sub}</p>
-                </>
-              );
-            })()}
-          </div>
-          <div className="mb-3 rounded-lg border border-green-accent/40 bg-green-dark/30 px-3 py-2">
-            <p className="text-meta leading-relaxed text-text-primary">{FOUNDING.headline(seatsTotal)}</p>
-            {/* The counter carries the urgency, so it gets the size the sentence above it doesn't. */}
-            <p className="font-mono text-base font-medium tracking-tight text-green-accent mt-1">
-              {FOUNDING.remainingLine(seatsRemaining, seatsTotal)}
-            </p>
-          </div>
-          <p className="text-text-muted text-meta mb-4">{PRO.who}</p>
-          <ul className="space-y-2 mb-5 flex-1">{PRO.features.map(feat)}</ul>
-          {isPro ? (
-            <Link href="/account" className="flex items-center justify-center gap-2 rounded-lg bg-green-accent text-bg-primary px-4 py-2 font-medium text-sm hover:opacity-90">
-              <CheckIcon className="text-xs" /> Manage plan
-            </Link>
-          ) : (
-            <div className="space-y-2">
-              <button onClick={() => startPlan('pro', 'Professionals')} disabled={busy === 'pro'} className={primaryBtn}>
-                {busy === 'pro' ? 'Starting…' : 'Start your 90-day trial →'}
-              </button>
-              {/* The trial length is argued rather than offered — see PRO.trialNote. Stacked next to a
-                  half-price founding rate, "90 days free" alone reads as a discount on a discount. */}
-              <p className="text-meta text-text-muted text-center leading-relaxed">{PRO.trialNote}</p>
-              {/* The walkthrough sits here rather than in its own band: by this point the reader is
-                  either buying or wants to talk to someone first. Enterprise gets its own CTA below. */}
-              <p className="text-meta text-text-muted text-center leading-relaxed">
-                Prefer to talk first?{' '}
-                <button
-                  onClick={() => openPlan('bespoke', 'a walkthrough', 'Book a walkthrough', 'pricing_walkthrough')}
-                  className="text-green-accent hover:underline"
-                >
-                  Book a 20-minute walkthrough
-                </button>
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {error && <p className="text-red-400 text-sm text-center">{error}</p>}
-
-      {/* ── Enterprise — a conversation, not a checkout, so it gets a band rather than a fourth card ── */}
-      <section
-        aria-label="Enterprise"
-        className="rounded-xl border border-green-accent/40 bg-green-hero px-6 py-7 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr_auto] gap-8 items-center"
-      >
-        <div>
-          <span className={`inline-block ${chip}`}>{ENTERPRISE.label}</span>
-          <h2 className="font-serif text-2xl text-text-primary mt-3 mb-2">{ENTERPRISE.headline}</h2>
-          <p className="text-text-secondary text-sm leading-relaxed max-w-[42ch]">{ENTERPRISE.who}</p>
-        </div>
-        <ul className="space-y-2">{ENTERPRISE.features.map(feat)}</ul>
-        <div className="lg:min-w-[230px]">
-          <button
-            onClick={() => openPlan('enterprise', 'Enterprise')}
-            className="w-full rounded-lg bg-green-accent text-bg-primary font-semibold px-6 py-3 hover:opacity-90 transition-opacity"
+      {/* ── Engagements ── */}
+      <section aria-label="Engagements" className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+        {ENGAGEMENTS.map(e => (
+          <div
+            key={e.interest}
+            className={`flex flex-col rounded-xl border p-5 ${
+              e.lead ? 'border-green-accent bg-green-dark/20' : 'border-border-default bg-bg-secondary'
+            }`}
           >
-            Start a conversation →
-          </button>
-          <p className="text-meta text-text-muted text-center mt-3 leading-relaxed">{ENTERPRISE.ctaNote}</p>
-        </div>
+            <span className={`self-start mb-3 ${chip}`}>{e.label}</span>
+            <h2 className="font-serif text-lg leading-snug text-text-primary">{e.title}</h2>
+            <p className="text-meta text-text-muted mt-1 mb-3">{e.shape}</p>
+            <p className="text-sm text-text-secondary mb-4">{e.who}</p>
+            <ul className="space-y-2 mb-5 flex-1">{e.features.map(feat)}</ul>
+            <button
+              onClick={() => open({
+                plan: e.interest, label: e.label, heading: e.cta,
+                source: `pricing_${e.interest}`, engagement: true,
+              })}
+              className={e.lead ? primaryBtn : secondaryBtn}
+            >
+              {e.cta} →
+            </button>
+          </div>
+        ))}
       </section>
 
-      {/* The "fair questions" objection grid that used to sit here now lives on /methodology as its FAQ
-          section — same FAIR_QUESTIONS source, one copy of the answers. */}
+      {/* ── How it starts ── */}
+      <section aria-label="How an engagement starts" className="border-t border-border-default pt-6">
+        <h2 className="font-serif text-lg text-text-primary mb-4">How an engagement starts</h2>
+        <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {ENGAGEMENT_STEPS.map((s, i) => (
+            <li key={s.title} className="flex gap-3">
+              <span className="font-mono text-green-accent text-sm mt-0.5">{i + 1}</span>
+              <div>
+                <p className="text-sm font-medium text-text-primary">{s.title}</p>
+                <p className="text-sm text-text-secondary leading-relaxed">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      {/* Data strip — its own section below the grid: a different buyer (a platform, not a
-          practitioner) buying the corpus rather than the interface, so it ends in a licensing
-          conversation instead of the self-serve API docs. */}
-      <section className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* ── Data licensing — a different buyer (a platform, not a brand), so a quiet strip at the foot ── */}
+      <section
+        aria-label="Data licensing"
+        className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
         <div className="max-w-2xl">
-          <h3 className="font-serif text-lg text-text-primary mb-1">{DATA.title}</h3>
-          <p className="text-text-secondary text-sm leading-relaxed">{DATA.blurb}</p>
+          <h2 className="font-serif text-lg text-text-primary mb-1">{DATA_LICENSING.title}</h2>
+          <p className="text-text-secondary text-sm leading-relaxed">{DATA_LICENSING.blurb}</p>
         </div>
         <button
-          onClick={() => openPlan('api', 'Data licensing', 'Licence the Atlas corpus', 'pricing_data')}
-          className="shrink-0 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 font-serif text-green-accent font-medium hover:opacity-90 transition-opacity"
+          onClick={() => open({
+            plan: 'api', label: 'Data licensing', heading: 'Licence the Atlas corpus',
+            source: 'pricing_data', engagement: false,
+          })}
+          className="shrink-0 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 text-sm font-medium text-green-accent hover:opacity-90 transition-opacity"
         >
-          {DATA.cta}
+          {DATA_LICENSING.cta} →
         </button>
       </section>
-
-      <p className="border-t border-border-default pt-5 text-meta text-text-muted">
-        Prices in USD. Annual terms billed once; monthly cancels at the end of the month.
-      </p>
 
       {modal && (
         <RequestAccessModal
           plan={modal.plan}
           planLabel={modal.label}
           heading={modal.heading}
-          source={modal.source ?? 'pricing'}
+          source={modal.source}
+          intro={
+            modal.engagement
+              ? 'Tell us where to reach you and a little about the work. We’ll reply personally to set up a scoping call.'
+              : 'Tell us where to reach you and what you would build on the data. We’ll reply personally.'
+          }
+          messagePlaceholder={modal.engagement ? ENGAGEMENT_MESSAGE_PROMPT : undefined}
+          submitLabel="Get in touch"
           onClose={() => setModal(null)}
         />
       )}

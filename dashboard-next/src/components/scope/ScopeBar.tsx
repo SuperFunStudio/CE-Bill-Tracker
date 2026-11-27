@@ -5,6 +5,7 @@ import { isEmptyScope } from '@/lib/scope';
 import { regionLabel } from '@/components/insights/RegionFilter';
 import { useScope } from './ScopeContext';
 import { formatMaterial } from './ScopeOnboarding';
+import { streamLabel, streamMaterials } from '@/lib/producerProfile';
 
 function summarize(values: string[], label: (v: string) => string, all: string): string {
   if (values.length === 0) return all;
@@ -32,7 +33,7 @@ export function ScopeBar() {
       <div className="border-b border-border-default bg-bg-secondary/60">
         <div className="max-w-6xl mx-auto px-4 py-1.5 text-center text-xs text-text-muted">
           Showing every region, material &amp; product.{' '}
-          <button onClick={openEditor} className="text-green-accent hover:underline">
+          <button onClick={() => openEditor()} className="text-green-accent hover:underline">
             Personalize your feed →
           </button>
         </div>
@@ -41,7 +42,14 @@ export function ScopeBar() {
   }
 
   const regions = summarize(scope.regions, regionLabel, 'every region');
-  const materials = summarize(scope.materials, formatMaterial, 'all materials & products');
+  // Name what they make in their own terms: streams first, then any single materials added on top.
+  const implied = streamMaterials(scope.streams);
+  const extras = scope.materials.filter(m => !implied.includes(m));
+  const materials = summarize(
+    [...scope.streams.map(streamLabel), ...extras.map(formatMaterial)],
+    v => v,
+    'all materials & products',
+  );
   // The state line only earns its place when states are actually selected: with regions in the strip,
   // "United States · all states" is the same fact twice.
   const states = scope.states.length
@@ -64,7 +72,7 @@ export function ScopeBar() {
           )}
         </span>
         <span className="flex items-center gap-2">
-          <button onClick={openEditor} className="text-green-accent hover:underline">
+          <button onClick={() => openEditor()} className="text-green-accent hover:underline">
             Edit
           </button>
           <span className="text-border-default">|</span>

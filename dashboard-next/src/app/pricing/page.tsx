@@ -3,17 +3,16 @@ import PricingPage from './PricingPage';
 
 // Server wrapper — see the note in methodology/page.tsx.
 export const metadata: Metadata = {
-  title: 'Pricing — Student, Researcher, Professional | Atlas Circular',
+  title: 'Work with Atlas — Exposure Snapshots and Priority Markets Outlooks | Atlas Circular',
   description:
-    'Plans for tracking circular-economy and EPR law: free bill explorer, free Student access on a ' +
-    'verified .edu address, Researcher from $20/mo, and Professional with the deadline calendar, ' +
-    'alerts and watch lists. Founding rate is half list price, capped at 50 seats.',
+    'Know where circular-economy and EPR rules are heading, and what to design for. Exposure ' +
+    'Snapshots and Priority Markets Outlooks with 3–5 year scenarios, built on a primary-source ' +
+    'corpus you can explore free.',
   alternates: { canonical: '/pricing/' },
   openGraph: {
-    title: 'Pricing — Atlas Circular',
+    title: 'Work with Atlas — Atlas Circular',
     description:
-      'What it costs to stop tracking EPR deadlines by hand. Free explorer, free for students, ' +
-      'and a founding rate at half list price.',
+      'Which rules will bite where, what they will cost, and which design changes respond to them.',
     url: '/pricing/',
   },
 };

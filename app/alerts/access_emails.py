@@ -21,7 +21,16 @@ PLAN_LABELS = {
     "research": "Researcher",
     "student": "Students",
     "bespoke": "Bespoke",
+    # Engagements (the /pricing "Work with Atlas" ladder, 2026-11).
+    "snapshot": "Exposure Snapshot",
+    "outlook": "Priority Markets Outlook",
+    "design": "Design work",
+    "retainer": "Refresh retainer",
 }
+
+# Requests that are a conversation about client work rather than access to the tool. Their auto-reply
+# promises a scoping call instead of "onboarding early users".
+ENGAGEMENT_PLANS = {"snapshot", "outlook", "design", "retainer", "bespoke", "enterprise"}
 
 
 def plan_label(slug: str | None) -> str:
@@ -56,12 +65,19 @@ def render_confirmation_subject(plan: str | None) -> str:
 
 def render_confirmation_html(name: str | None, plan: str | None) -> str:
     greeting = f"Hi {name}," if name else "Hi there,"
-    body = f"""
-    <p style="margin:0 0 14px;">{greeting}</p>
+    if plan in ENGAGEMENT_PLANS:
+        lead = f"""
+    <p style="margin:0 0 14px;">
+      Thanks for getting in touch about <strong>{plan_label(plan)}</strong>. We'll reply personally
+      to set up a short scoping call: what you make, where you sell, and the
+      decision you're facing. You'll get a written scope back before any commitment.</p>"""
+    else:
+        lead = f"""
     <p style="margin:0 0 14px;">
       Thanks for your interest in <strong>{plan_label(plan)}</strong> on Atlas Circular. We've
-      got your request and we'll be in touch shortly to get you set up — we're onboarding early users
-      and finalizing pricing right now.</p>
+      got your request and we'll reply personally to get you set up.</p>"""
+    body = f"""
+    <p style="margin:0 0 14px;">{greeting}</p>{lead}
     <p style="margin:0 0 14px;color:{_INK_SOFT};">
       In the meantime, the full bill explorer, map, deadline dashboard, and free email alerts are
       open to you at <a href="https://www.atlascircular.com" style="color:{_ACCENT};">the dashboard</a>.</p>

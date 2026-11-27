@@ -244,3 +244,123 @@ def test_endpoint_unknown_jurisdiction_returns_empty_not_404():
     resp = client.get("/compliance/producer-attribution", params={"jurisdiction": "US-TX"})
     assert resp.status_code == 200
     assert resp.json()["count"] == 0
+
+
+# --- Business shape actually changes the answer (Producer Check fixes, 2026-11-26) ------
+
+def test_unfranchised_seller_in_a_franchisor_state_is_the_brand_owner():
+    """The franchise clause only bites where franchisees operate in the state. A brand with no
+    franchisees must not be told the franchisor owes it — and must not be shown the franchise
+    clause as if it were the verbatim rule for them."""
+    for code in ("US-CA", "US-CO", "US-ME", "US-MN", "US-MD", "US-WA"):
+        v = resolve_attribution(code, franchised=False)
+        assert v["liable_party"] == "brand_owner", code
+        assert v["quote"] is None, code
+        assert "franchise clause doesn't apply" in v["because"], code
+        assert v["applied"]["franchised"] is False, code
+        # Points at the general producer definition, i.e. the parent of the franchise clause.
+        assert v["citation"] != ATTRIBUTION[(code, "packaging_epr")]["citation"] or code in ("US-ME", "US-MN"), code
+        assert resolve_attribution(code, franchised=True)["liable_party"] == "franchisor", code
+
+
+def test_oregon_ignores_the_franchise_answer():
+    """First seller either way: the franchise toggle must not move Oregon."""
+    assert resolve_attribution("US-OR", franchised=False)["liable_party"] == "supplier"
+    assert resolve_attribution("US-OR", franchised=True)["liable_party"] == "supplier"
+    assert resolve_attribution("US-OR")["applied"]["franchised"] is None
+
+
+def test_uk_franchise_shape_selects_who_files():
+    assert resolve_attribution("UK", franchised=False)["liable_party"] == "brand_owner"
+    assert resolve_attribution("UK", franchised=True)["liable_party"] == "franchisor_and_franchisees"
+
+
+def test_france_franchisor_branch_is_guidance_not_statute():
+    """No French statute names the franchisor; the éco-organisme guide does. The branch must carry
+    its own (lower) confidence rather than inherit the entry's."""
+    v = resolve_attribution("FR", franchised=True)
+    assert v["liable_party"] == "franchisor"
+    assert v["confidence"] == "guidance"
+    assert "Adelphe" in v["citation"]
+
+
+def test_sourcing_route_changes_the_answer_wherever_it_is_flagged_and_encoded():
+    """The panel tells a reader the answer 'flips on your sourcing route'. Wherever a branch is
+    encoded, choosing a route must actually change the answer."""
+    for code, regime in (("DE", "packaging_epr"), ("ES", "packaging_epr"), ("FR", "packaging_epr"),
+                         ("IE", "packaging_epr"), ("IT", "packaging_epr"), ("UK", "plastic_tax")):
+        answers = {
+            route: resolve_attribution(code, regime, sourcing=route)
+            for route in ("domestic_supplier", "self_import", "own_brand")
+        }
+        assert len({a["because"] for a in answers.values()}) == 3, code
+        assert all(a["sourcing_encoded"] is True for a in answers.values()), code
+        assert all(a["applied"]["sourcing"] for a in answers.values()), code
+
+
+def test_unencoded_sourcing_route_is_reported_not_silently_ignored():
+    """NL is sourcing-sensitive but has no encoded branch: the response must say so."""
+    v = resolve_attribution("NL", sourcing="self_import")
+    assert v["sourcing_sensitive"] is True
+    assert v["sourcing_encoded"] is False
+    assert v["sourcing_options"] == []
+    assert resolve_attribution("NL")["sourcing_encoded"] is None  # no route asked
+
+
+def test_germany_domestic_unbranded_supplier_route_survives():
+    v = resolve_attribution("DE", sourcing="domestic_supplier")
+    assert v["liable_party"] == "supplier_takes_participation"
+    assert "LUCID" in v["because"]
+    assert resolve_attribution("DE", sourcing="own_brand")["liable_party"] == "brand_owner"
+
+
+# --- Display: no raw slugs, no blank exemptions --------------------------------------
+
+def test_every_liable_party_has_a_human_label():
+    from app.scoring.producer_attribution import PARTY_LABELS
+    for (code, regime), entry in ATTRIBUTION.items():
+        for franchised in (False, True):
+            for sourcing in (None, "domestic_supplier", "self_import", "own_brand"):
+                v = resolve_attribution(code, regime, franchised=franchised, sourcing=sourcing)
+                assert v["liable_party"] in PARTY_LABELS, (code, regime, franchised, sourcing, v["liable_party"])
+                assert "_" not in v["liable_party_label"]
+
+
+def test_exemptions_carry_a_label_and_detail():
+    for code in ("US-OR", "US-CO", "US-MD", "US-ME"):
+        for e in resolve_attribution(code)["exemptions"]:
+            assert e["label"] and "_" not in e["label"], code
+            assert e["detail"], code
+
+
+def test_no_answer_falls_back_to_the_generic_test_phrase():
+    """'attaches the obligation via the X test' is not an answer a reader can use."""
+    for (code, regime) in ATTRIBUTION:
+        for franchised in (False, True):
+            assert "test." not in resolve_attribution(code, regime, franchised=franchised)["because"], code
+
+
+# --- Facts rechecked against the Nov 2026 country profiles ---------------------------
+
+def test_germany_records_the_transition_to_end_2026():
+    """The 'no transition period' claim was wrong: supplier pre-licences run to 31 Dec 2026."""
+    v = resolve_attribution("DE")
+    assert "NO transition" not in v["notes"]["regime_change"]
+    assert "31 Dec 2026" in v["notes"]["regime_change"]
+    assert "VerpackDG" in v["registration_identifier"]["penalty"]
+    assert v["verified"] == "2026-11-18"
+
+
+def test_france_epro_start_is_settled_not_open():
+    v = resolve_attribution("FR")
+    assert not any("EPRO" in q for q in v["open_questions"])
+    assert "1 Jan 2027" in v["notes"]["epro_start"]
+
+
+def test_sourcing_not_flagged_unencoded_where_it_cannot_matter():
+    """A franchise-clause state or the UK pEPR answer doesn't turn on sourcing, so giving a route
+    there must not produce the "we haven't encoded how" warning. Oregon does turn on it (importing
+    makes you the first seller), so the warning stands there."""
+    for code in ("UK", "US-CA", "US-CO", "US-WA"):
+        assert resolve_attribution(code, franchised=True, sourcing="own_brand")["sourcing_encoded"] is None, code
+    assert resolve_attribution("US-OR", sourcing="self_import")["sourcing_encoded"] is False

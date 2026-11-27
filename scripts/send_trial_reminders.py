@@ -15,7 +15,7 @@ Widen the window to catch more trials for a preview:
     venv/Scripts/python scripts/send_trial_reminders.py --lead-days 40
 
 Send only to yourself first:
-    venv/Scripts/python scripts/send_trial_reminders.py --email kenny@superfun.studio --send
+    venv/Scripts/python scripts/send_trial_reminders.py --email kenny@atlascircular.com --send
 
 Send to everyone with a lapsing trial (marks trial_reminder_sent_for on each):
     venv/Scripts/python scripts/send_trial_reminders.py --send

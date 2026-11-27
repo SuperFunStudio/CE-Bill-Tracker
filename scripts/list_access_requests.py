@@ -2,7 +2,7 @@
 
 There is no admin UI for access requests — they live in the `access_requests` table (the
 willingness-to-pay capture). This prints them so you can see who's asking for what tier, from which
-org. Each new request also emails kenny@superfun.studio in real time; this is the historical view.
+org. Each new request also emails kenny@atlascircular.com in real time; this is the historical view.
 
 Local:
     venv/Scripts/python scripts/list_access_requests.py

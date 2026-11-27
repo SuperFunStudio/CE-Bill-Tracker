@@ -257,9 +257,9 @@ JP_DISCOVERY_KEYWORDS = [
 # drift. The classifier still assigns instrument_type / material_categories itself.
 JP_SEED_LAWS: list[dict] = [
     {"name": "使用済小型電子機器等の再資源化の促進に関する法律",
-     "en": "Small Home Appliance Recycling Act (electronics)", "material": "electronics"},
+     "en": "Small Home Appliance Recycling Act", "material": "electronics"},
     {"name": "特定家庭用機器再商品化法",
-     "en": "Home Appliance Recycling Act (AC/TV/fridge/washer)", "material": "electronics"},
+     "en": "Home Appliance Recycling Act", "material": "electronics"},
     {"name": "資源の有効な利用の促進に関する法律",
      "en": "Act on Promotion of Effective Utilization of Resources", "material": "multi"},
     {"name": "容器包装に係る分別収集及び再商品化の促進等に関する法律",
@@ -275,7 +275,7 @@ JP_SEED_LAWS: list[dict] = [
     {"name": "太陽電池廃棄物の再資源化等の推進に関する法律",
      "en": "Solar Panel Waste Recycling Act", "material": "solar_panels"},
     {"name": "資源循環の促進のための再資源化事業等の高度化に関する法律",
-     "en": "Resource Circulation Promotion Act (2024)", "material": "multi"},
+     "en": "Act on the Advancement of Recycling Businesses, etc. for the Promotion of Resource Circulation", "material": "multi"},
     {"name": "廃棄物の処理及び清掃に関する法律",
      "en": "Waste Management and Public Cleansing Act", "material": "waste"},
 ]
@@ -525,7 +525,7 @@ LF_PAGE = "https://www.legifrance.gouv.fr/jorf/id/{cid}"
 # below were verified live via the Légifrance /search API. Bad/expired cids simply skip on fetch.
 FR_SEED_LAWS: list[dict] = [
     {"cid": "JORFTEXT000041553759",
-     "en": "Loi AGEC (anti-waste & circular economy, 2020-105) — repairability/durability index"},
+     "en": "Law No. 2020-105 on the fight against waste and the circular economy (AGEC)"},
     {"cid": "JORFTEXT000042837821",
      "en": "Décret 2020-1757 — indice de réparabilité (repairability index)"},
     {"cid": "JORFTEXT000042575740",
@@ -535,7 +535,7 @@ FR_SEED_LAWS: list[dict] = [
     {"cid": "JORFTEXT000050749111",
      "en": "Décret 2024-1166 — institution d'une filière REP"},
     {"cid": "JORFTEXT000037547946",
-     "en": "Loi EGalim 2018-938 — agriculture and food; food-waste measures for catering and restaurants"},
+     "en": "Law No. 2018-938 of 30 October 2018 for balanced commercial relations in the agricultural and food sector and healthy, sustainable and accessible food for all (EGalim)"},
 ]
 
 # Circular-economy / EPR search phrases for /search discovery — the FR analog of EUR-Lex's EuroVoc
@@ -729,11 +729,11 @@ UK_MAX_PAGES = 3  # Atom feed returns 20/page; walk a few pages so high-volume t
 
 # Seed: marquee UK circular-economy instruments by {type}/{year}/{number} path (verified live).
 UK_SEED_LAWS: list[dict] = [
-    {"path": "ukpga/2021/30", "en": "Environment Act 2021 (EPR/DRS/packaging framework)"},
-    {"path": "uksi/2024/1332", "en": "Producer Responsibility Obligations (Packaging & Packaging Waste) Regs 2024"},
-    {"path": "uksi/2013/3113", "en": "Waste Electrical and Electronic Equipment (WEEE) Regs 2013"},
-    {"path": "uksi/2009/890", "en": "Waste Batteries and Accumulators Regs 2009"},
-    {"path": "uksi/2003/2635", "en": "End-of-Life Vehicles Regs 2003"},
+    {"path": "ukpga/2021/30", "en": "Environment Act 2021"},
+    {"path": "uksi/2024/1332", "en": "Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024"},
+    {"path": "uksi/2013/3113", "en": "Waste Electrical and Electronic Equipment Regulations 2013"},
+    {"path": "uksi/2009/890", "en": "Waste Batteries and Accumulators Regulations 2009"},
+    {"path": "uksi/2003/2635", "en": "End-of-Life Vehicles Regulations 2003"},
 ]
 
 # Title-search phrases (precise, title-scoped) — the UK analog of FR_DISCOVERY_TERMS / EuroVoc.
@@ -1032,16 +1032,16 @@ DE_PAGE = DE_BASE + "/{slug}/"
 # Marquee German EPR / circular-economy statutes, pinned by slug with an English label (guaranteed
 # inclusion + strong classifier/UI signal), exactly like the JP/UK seed lists.
 DE_SEED_LAWS: list[dict] = [
-    {"slug": "verpackg", "en": "Packaging Act (VerpackG — EPR for packaging)"},
-    {"slug": "elektrog_2015", "en": "Electrical and Electronic Equipment Act (ElektroG — WEEE)"},
+    {"slug": "verpackg", "en": "Packaging Act (VerpackG)"},
+    {"slug": "elektrog_2015", "en": "Electrical and Electronic Equipment Act (ElektroG)"},
     {"slug": "battg", "en": "Batteries Act (BattG)"},
-    {"slug": "battdg", "en": "Batteries Implementation Act (BattDG — EU 2023/1542)"},
-    {"slug": "krwg", "en": "Circular Economy Act (KrWG — Closed Substance Cycle Waste Management)"},
+    {"slug": "battdg", "en": "Batteries Implementation Act (BattDG)"},
+    {"slug": "krwg", "en": "Circular Economy Act (KrWG)"},
     {"slug": "altautov", "en": "End-of-Life Vehicles Ordinance (AltfahrzeugV)"},
     {"slug": "ewkfondsg", "en": "Single-Use Plastics Fund Act (EWKFondsG)"},
     {"slug": "ewkverbotsv", "en": "Single-Use Plastics Ban Ordinance (EWKVerbotsV)"},
     {"slug": "ewkkennzv", "en": "Single-Use Plastics Marking Ordinance (EWKKennzV)"},
-    {"slug": "elektrostoffv", "en": "Hazardous Substances in EEE Ordinance (ElektroStoffV — RoHS)"},
+    {"slug": "elektrostoffv", "en": "Hazardous Substances in EEE Ordinance (ElektroStoffV)"},
     {"slug": "altholzv", "en": "Waste Wood Ordinance (AltholzV)"},
     {"slug": "bioabfv", "en": "Bio-Waste Ordinance (BioAbfV)"},
     {"slug": "gewabfv_2017",
@@ -1168,7 +1168,7 @@ NL_PAGE = "https://wetten.overheid.nl/{bwb}"
 NL_MAXREC = 30  # per discovery term
 
 NL_SEED_LAWS: list[dict] = [
-    {"bwb": "BWBR0035711", "en": "Packaging Management Decree 2014 (Besluit beheer verpakkingen — EPR)"},
+    {"bwb": "BWBR0035711", "en": "Packaging Management Decree 2014 (Besluit beheer verpakkingen 2014)"},
 ]
 # Dutch title-search terms (the NL analog of UK_DISCOVERY_TERMS). EPR lives in AMvBs/regelingen under
 # the Wet milieubeheer; these compound terms keep the slice tight (Haiku judges the rest).
@@ -1260,13 +1260,13 @@ ES_API = "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/{id}"
 ES_PAGE = "https://www.boe.es/buscar/act.php?id={id}"
 ES_SEED_LAWS: list[dict] = [
     {"id": "BOE-A-2022-5809", "en": "Law 7/2022 on waste and contaminated soil for a circular economy"},
-    {"id": "BOE-A-2022-22690", "en": "Royal Decree 1055/2022 on packaging and packaging waste (EPR)"},
+    {"id": "BOE-A-2022-22690", "en": "Royal Decree 1055/2022 on packaging and packaging waste"},
     {"id": "BOE-A-2015-1762", "en": "Royal Decree 110/2015 on waste electrical and electronic equipment"},
     {"id": "BOE-A-2008-2387", "en": "Royal Decree 106/2008 on batteries and accumulators"},
     {"id": "BOE-A-2021-5868", "en": "Royal Decree 265/2021 on end-of-life vehicles"},
     {"id": "BOE-A-2025-17186", "en": "Royal Decree 712/2025 on end-of-life tyres"},
     {"id": "BOE-A-2006-9832", "en": "Royal Decree 679/2006 on the management of used industrial oils"},
-    {"id": "BOE-A-2024-21709", "en": "Royal Decree 1093/2024 on single-use tobacco-filter product waste (EPR)"},
+    {"id": "BOE-A-2024-21709", "en": "Royal Decree 1093/2024 on single-use tobacco-filter product waste"},
 ]
 _ES_TITULO_RE = re.compile(r"<titulo>(.*?)</titulo>", re.S)
 
@@ -1316,12 +1316,12 @@ class SpainBoeClient(ForeignSourceClient):
 CL_API = "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma={id}"
 CL_PAGE = "https://www.bcn.cl/leychile/navegar?idNorma={id}"
 CL_SEED_LAWS: list[dict] = [
-    {"id": "1090894", "en": "Law 20.920 — Framework for Waste Management, EPR and Recycling (Ley REP)"},
-    {"id": "1154847", "en": "Decree 8/2019 — EPR collection/recovery targets for tyres"},
-    {"id": "1157019", "en": "Decree 12/2020 — EPR collection/recovery targets for packaging"},
-    {"id": "1223902", "en": "Decree 22/2025 — EPR targets for batteries and electrical/electronic equipment"},
-    {"id": "1208163", "en": "Decree 47/2023 — EPR collection/recovery targets for lubricant oils"},
-    {"id": "1109335", "en": "Decree 7/2017 — Recycling Fund regulation (Fondo para el Reciclaje)"},
+    {"id": "1090894", "en": "Law No. 20.920 Establishing a Framework for Waste Management, Extended Producer Responsibility and Promotion of Recycling (Ley REP)"},
+    {"id": "1154847", "en": "Decree 8/2019 establishing collection and recovery targets and other associated obligations for tires"},
+    {"id": "1157019", "en": "Decree 12/2020 establishing collection and recovery targets and other associated obligations for packaging"},
+    {"id": "1223902", "en": "Decree 22/2025 establishing collection and recovery targets and other associated obligations for batteries and electrical and electronic equipment"},
+    {"id": "1208163", "en": "Decree 47/2023 establishing collection and recovery targets and other associated obligations for lubricant oils"},
+    {"id": "1109335", "en": "Decree 7/2017 approving the Recycling Fund Regulation (Reglamento del Fondo para el Reciclaje)"},
 ]
 _CL_TITULO_RE = re.compile(r"<TituloNorma>(.*?)</TituloNorma>", re.S)
 _CL_DEROGADO_RE = re.compile(r'derogado="([^"]+)"')
@@ -1385,9 +1385,9 @@ SE_MAXREC = 40
 
 SE_SEED_LAWS: list[dict] = [
     {"id": "sfs-2022-1274", "en": "Ordinance (2022:1274) on producer responsibility for packaging"},
-    {"id": "sfs-2022-1276", "en": "Ordinance (2022:1276) on producer responsibility for electrical and electronic equipment (WEEE)"},
+    {"id": "sfs-2022-1276", "en": "Ordinance (2022:1276) on producer responsibility for electrical equipment"},
     {"id": "sfs-2023-133", "en": "Ordinance (2023:133) on producer responsibility for tyres"},
-    {"id": "sfs-2023-132", "en": "Ordinance (2023:132) on producer responsibility for cars (ELV)"},
+    {"id": "sfs-2023-132", "en": "Ordinance (2023:132) on producer responsibility for cars"},
 ]
 SE_DISCOVERY_TERMS = ["producentansvar"]  # producer responsibility (precise Swedish compound)
 _SE_TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
@@ -1467,7 +1467,7 @@ IE_SEED_LAWS: list[dict] = [
     {"path": "eli/2014/si/283/made/en", "en": "EU (Batteries and Accumulators) Regulations 2014"},
     {"path": "eli/2014/si/282/made/en", "en": "EU (Packaging) Regulations 2014"},
     {"path": "eli/2014/si/281/made/en", "en": "EU (End-of-Life Vehicles) Regulations 2014"},
-    {"path": "eli/2007/si/798/made/en", "en": "Waste Management (Tyres and Waste Tyres) Regulations 2007"},
+    {"path": "eli/2007/si/798/made/en", "en": "Waste Management (Packaging) Regulations 2007"},
 ]
 _IE_TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 
@@ -1514,8 +1514,8 @@ class IrelandEisbClient(ForeignSourceClient):
 AT_FASSUNG = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={gn}"
 AT_PAGE = AT_FASSUNG  # the GeltendeFassung page is also the human-facing view
 AT_SEED_LAWS: list[dict] = [
-    {"gn": "20002086", "en": "Waste Management Act 2002 (Abfallwirtschaftsgesetz — framework)"},
-    {"gn": "20008902", "en": "Packaging Ordinance 2014 (Verpackungsverordnung — EPR)"},
+    {"gn": "20002086", "en": "Waste Management Act 2002 (AWG 2002)"},
+    {"gn": "20008902", "en": "Packaging Ordinance 2014 (Verpackungsverordnung 2014)"},
     {"gn": "20004052", "en": "Waste Electrical and Electronic Equipment Ordinance (Elektroaltgeräteverordnung)"},
     {"gn": "20005815", "en": "Batteries Ordinance (Batterienverordnung)"},
     {"gn": "20002302", "en": "End-of-Life Vehicles Ordinance (Altfahrzeugeverordnung)"},
@@ -1586,15 +1586,15 @@ class AustriaRisClient(ForeignSourceClient):
 BR_BASE = "https://www.planalto.gov.br/ccivil_03"
 BR_SEED_LAWS: list[dict] = [
     {"path": "_ato2007-2010/2010/lei/l12305.htm",
-     "en": "Law 12.305/2010 — National Solid Waste Policy (PNRS; reverse logistics / shared responsibility)"},
+     "en": "Law 12.305/2010 — National Solid Waste Policy (PNRS)"},
     {"path": "_ato2019-2022/2022/decreto/D10936.htm",
-     "en": "Decree 10.936/2022 — regulation of the National Solid Waste Policy"},
+     "en": "Decree 10.936/2022 regulating the National Solid Waste Policy"},
     {"path": "_ato2023-2026/2023/decreto/D11413.htm",
-     "en": "Decree 11.413/2023 — reverse logistics systems"},
+     "en": "Decree No. 11,413 of February 13, 2023 establishing reverse logistics recycling credit certificates"},
     {"path": "_ato2023-2026/2025/decreto/D12688.htm",
-     "en": "Decree 12.688/2025 — reverse logistics & recycled content for plastic packaging"},
+     "en": "Decree No. 12,688/2025 regulating Articles 32 and 33 of Law No. 12,305/2010 and establishing the reverse logistics system for plastic packaging"},
     {"path": "_ato2019-2022/2021/lei/L14260.htm",
-     "en": "Law 14.260/2021 — incentives for recycling"},
+     "en": "Law No. 14,260/2021 establishing incentives for the recycling industry"},
     # Planalto's firewall blocks non-browser clients (it answers 200 with an "Acesso Negado" page), so
     # this seed reads the Câmara's official copy instead; the path stays the foreign_id. start/end trim
     # the legin site chrome around the law text.
@@ -1759,7 +1759,9 @@ class BrazilCamaraClient(ForeignSourceClient):
             log.warning("br_camara_no_ementa", id=source_id)
             return None
         tipo, numero, ano = d.get("siglaTipo") or "", d.get("numero") or "", d.get("ano") or ""
-        title = f"{tipo} {numero}/{ano}".strip()
+        # The ementa says what the bill does; the designation ("PL 3668/2021") identified nothing and
+        # rendered as the whole title. normalize_titles.py adds an English title on top.
+        title = ementa
         st = d.get("statusProposicao") or {}
         situacao = (st.get("descricaoSituacao") or "").strip()
         # Body for the classifier: official summary + detail + curated index keywords (high signal).
@@ -1908,7 +1910,8 @@ class BrazilSenadoClient(ForeignSourceClient):
             status = "enacted" if norma else "failed"
         return ForeignLaw(
             source_id=source_id, region=self.region, source=self.source,
-            title=(d.get("identificacao") or "").strip() or f"Senado processo {source_id}",
+            # The ementa, not the designation ("PL 5723/2023"), mirroring the Câmara adapter.
+            title=ementa,
             full_text=full_text,
             source_url=(BR_SENADO_PAGE.format(codigo=codigo) if codigo
                         else f"{BR_SENADO_API}/processo/{source_id}"),
@@ -2091,11 +2094,11 @@ UY_API = "https://www.impo.com.uy/bases/{path}?json=true"
 UY_PAGE = "https://www.impo.com.uy/bases/{path}"
 UY_SEED_LAWS: list[dict] = [
     {"path": "leyes/17849-2004",
-     "en": "Law 17.849 (2004) — Non-returnable packaging / Packaging Recycling Law"},
+     "en": "Law 17.849 (2004) — Packaging Recycling Law"},
     {"path": "decretos/260-2007",
-     "en": "Decree 260/007 — regulation of Law 17.849 (packaging management, deposit-return & recovery)"},
+     "en": "Decree 260/007 regulating Law 17.849 on packaging recycling"},
     {"path": "leyes/19829-2019",
-     "en": "Law 19.829 (2019) — Integrated Solid Waste Management Law (extended producer responsibility)"},
+     "en": "Law 19.829 (2019) — Integrated Solid Waste Management Law"},
     {"path": "leyes/17283-2000",
      "en": "Law 17.283 (2000) — General Environmental Protection Law"},
 ]
@@ -2170,18 +2173,18 @@ CO_MADS = "https://www.minambiente.gov.co/documento-normativa/{slug}/"
 # "mads" = MADS resolution page (english_label carries the signal; body is a linked PDF).
 CO_SEED_LAWS: list[dict] = [
     {"id": "senado:ley_2232_2022",
-     "en": "Law 2232 of 2022 — single-use plastics phase-out & substitution targets"},
+     "en": "Law 2232 of 2022 establishing measures for the gradual reduction of the production and consumption of certain single-use plastic products"},
     {"id": "senado:ley_1672_2013",
-     "en": "Law 1672 of 2013 — WEEE / e-waste producer responsibility (RAEE)"},
+     "en": "Law 1672 of 2013 establishing guidelines for a public policy on integrated management of waste electrical and electronic equipment (RAEE)"},
     {"id": "senado:ley_1252_2008",
-     "en": "Law 1252 of 2008 — integrated management of hazardous waste"},
+     "en": "Law 1252 of 2008 establishing prohibitive environmental rules on hazardous residues and waste and enacting other provisions"},
     {"id": "senado:ley_1259_2008",
-     "en": "Law 1259 of 2008 — environmental citation (comparendo ambiental) for waste"},
+     "en": "Law 1259 of 2008 establishing the environmental citation (comparendo ambiental) for violators of cleaning, sanitation, and debris collection rules"},
     {"id": "mads:resolucion-1407-de-2018",
      "en": "Resolution 1407 of 2018 (MADS) — packaging & container EPR (envases y empaques): "
            "producers must file a management plan with recovery targets"},
     {"id": "mads:resolucion-1342-de-2020",
-     "en": "Resolution 1342 of 2020 (MADS) — amends Resolution 1407/2018 packaging EPR targets"},
+     "en": "Resolution 1342 of 2020"},
 ]
 
 
@@ -2248,7 +2251,7 @@ MX_SEED_LAWS: list[dict] = [
     # Regulations aren't in the laws index; they sit under regley/ with a dated filename (last reform).
     {"abbr": "REG_LGPGIR", "date": "2006-11-30", "pdf": "regley/Reg_LGPGIR_311014.pdf",
      "page": MX_BASE + "regla.htm",
-     "en": "Regulation of the LGPGIR — management-plan (plan de manejo) registration and content"},
+     "en": "Regulation of the General Law for the Prevention and Integral Management of Waste (LGPGIR)"},
     {"abbr": "LGEEPA", "date": "1988-01-28",
      "en": "General Law of Ecological Balance & Environmental Protection (LGEEPA)"},
     {"abbr": "LGAAS", "date": "2024-04-17",
@@ -2345,15 +2348,15 @@ PE_CDN_PDF_RE = re.compile(r"https://cdn\.www\.gob\.pe/uploads/document/file/\d+
 # full gob.pe path can't be the id) + the norma-page path used for the fetch.
 PE_SEED_LAWS: list[dict] = [
     {"id": "dl-1278", "path": "institucion/minam/normas-legales/3610-1278",
-     "en": "Legislative Decree 1278 (2016) — Integral Solid Waste Management Law (extended producer responsibility / REP)"},
+     "en": "Legislative Decree 1278 (2016) — Integral Solid Waste Management Law"},
     {"id": "ds-014-2017-minam", "path": "institucion/minam/normas-legales/3695-014-2017-minam",
      "en": "Supreme Decree 014-2017-MINAM — Regulation of Legislative Decree 1278"},
     {"id": "ds-009-2019-minam", "path": "institucion/minam/normas-legales/354138-009-2019-minam",
-     "en": "Supreme Decree 009-2019-MINAM — WEEE / e-waste management (RAEE)"},
+     "en": "Supreme Decree 009-2019-MINAM on waste electrical and electronic equipment (RAEE) management"},
     {"id": "ley-30884", "path": "institucion/congreso-de-la-republica/normas-legales/1122664-30884",
-     "en": "Law 30884 (2018) — regulation of single-use plastics & disposable containers"},
+     "en": "Law 30884 regulating single-use plastics and disposable containers"},
     {"id": "ley-31896", "path": "institucion/minam/normas-legales/4728521-31896",
-     "en": "Law 31896 (2023) — amends the Integral Solid Waste Management Law (D.L. 1278)"},
+     "en": "Law 31896 amending the Integral Solid Waste Management Law (D.L. 1278)"},
 ]
 PE_PATHS = {s["id"]: s["path"] for s in PE_SEED_LAWS}
 
@@ -2411,11 +2414,11 @@ class PeruGobPeClient(ForeignSourceClient):
 CH_SPARQL = "https://fedlex.data.admin.ch/sparqlendpoint"
 CH_PAGE = "https://www.fedlex.admin.ch/eli/{cc}/de"
 CH_SEED_LAWS: list[dict] = [
-    {"cc": "cc/2021/633", "en": "Ordinance on the Return, Take-Back and Disposal of Electrical and Electronic Equipment (VREG — WEEE)"},
+    {"cc": "cc/2021/633", "en": "Ordinance on the Return, Take-Back and Disposal of Electrical and Electronic Equipment (VREG)"},
     {"cc": "cc/2005/551", "en": "Ordinance on Movements of Waste (VeVA)"},
     {"cc": "cc/2015/891", "en": "Ordinance on the Avoidance and Disposal of Waste (VVEA)"},
-    {"cc": "cc/2000/299", "en": "Ordinance on Beverage Containers (VGV — deposit/recycling)"},
-    {"cc": "cc/2001/359", "en": "Ordinance on the Advance Disposal Fee (VEG — EPR financing)"},
+    {"cc": "cc/2000/299", "en": "Ordinance on Beverage Containers (VGV)"},
+    {"cc": "cc/2001/359", "en": "Ordinance on the Advance Disposal Fee (VEG)"},
 ]
 # JOLux: a ConsolidationAbstract's in-force versions (Consolidation) realize/embody manifestations,
 # each exemplified by a file URL; pick the latest-dated German XML.
@@ -2581,13 +2584,13 @@ KR_DISCOVERY_TERMS = ["자원순환", "재활용", "순환경제", "포장재", 
 # lsHistory 제정 row; the label year is the fallback when that lookup fails.
 KR_SEED_LAWS = [
     ("자원의 절약과 재활용촉진에 관한 법률", "자원의 절약과 재활용촉진에 관한 법률",
-     "Act on the Promotion of Saving and Recycling of Resources 1992 (EPR, packaging, deposit)"),
+     "Act on the Promotion of Saving and Recycling of Resources 1992"),
     ("자원의 절약과 재활용촉진에 관한 법률", "자원의 절약과 재활용촉진에 관한 법률 시행령",
      "Enforcement Decree of the Resource Recycling Act 1993 (EPR products, recycling obligation rates)"),
     ("자동차의 자원순환", "전기·전자제품 및 자동차의 자원순환에 관한 법률",
      "Act on Resource Circulation of Electrical and Electronic Equipment and Vehicles 2007"),
     ("순환경제사회", "순환경제사회 전환 촉진법",
-     "Circular Economy Act 2022, in force 2024 (Act on Promotion of Transition to a Circular Economy Society)"),
+     "Circular Economy Act (Act on Promotion of Transition to a Circular Economy Society)"),
     ("폐기물관리법", "폐기물관리법", "Wastes Control Act 1986"),
     ("건설폐기물", "건설폐기물의 재활용촉진에 관한 법률", "Construction Waste Recycling Promotion Act 2003"),
 ]
@@ -2953,7 +2956,7 @@ KENYALAW_BASE = "https://new.kenyalaw.org"
 # inclusive is fine — the region-aware Haiku classifier judges ce_relevant at the confidence floor.
 KE_SEED_LAWS: list[dict] = [
     {"uri": "akn/ke/act/2022/31",
-     "en": "Sustainable Waste Management Act, No. 31 of 2022 (EPR + circular economy)"},
+     "en": "Sustainable Waste Management Act, No. 31 of 2022"},
     {"uri": "akn/ke/act/1999/8",
      "en": "Environmental Management and Co-ordination Act (EMCA), No. 8 of 1999 (framework)"},
     {"uri": "akn/ke/act/ln/2006/121",
@@ -3060,7 +3063,7 @@ class RwandaLiiClient(AfricanLIIClient):
     SEEDS = [
         {"uri": "akn/rw/act/law/2018/48", "en": "Law N°48/2018 on Environment (Rwanda framework)"},
         {"uri": "akn/rw/act/law/2019/17",
-         "en": "Law N°17/2019 prohibiting manufacture/import/use of plastic bags & single-use plastics"},
+         "en": "Law N°17/2019 relating to the Prohibition of Manufacturing, Importation, Use and Sale of Plastic Carry Bags and Single-use Plastic Items"},
     ]
 
 
@@ -3081,12 +3084,12 @@ class SierraLeoneLiiClient(AfricanLIIClient):
 
 DK_BASE = "https://www.retsinformation.dk/eli"
 DK_SEED_LAWS: list[dict] = [
-    {"id": "lta/2025/1146", "en": "Packaging Ordinance — EPR for packaging (Emballagebekendtgørelsen)"},
+    {"id": "lta/2025/1146", "en": "Packaging Ordinance (Emballagebekendtgørelsen)"},
     {"id": "lta/2025/882", "en": "Extended Producer Responsibility for certain single-use plastic products"},
     {"id": "lta/2014/130", "en": "Waste Electrical and Electronic Equipment (WEEE) Ordinance"},
     {"id": "lta/2015/1453", "en": "Batteries and Accumulators Ordinance"},
     {"id": "lta/2019/1337", "en": "End-of-Life Vehicles Ordinance"},
-    {"id": "lta/2019/1218", "en": "Environmental Protection Act (framework)"},
+    {"id": "lta/2019/1218", "en": "Environmental Protection Act (Miljøbeskyttelsesloven)"},
 ]
 _DK_TITLE_RE = re.compile(r"<DocumentTitle[^>]*>(.*?)</DocumentTitle>", re.S)
 
@@ -3128,13 +3131,13 @@ class DenmarkRetsinfoClient(ForeignSourceClient):
 
 FI_BASE = "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute"
 FI_SEED_LAWS: list[dict] = [
-    {"id": "2011/646", "en": "Waste Act (Jätelaki — framework)"},
-    {"id": "2021/714", "en": "Act amending the Waste Act (EPR / single-use plastics)"},
-    {"id": "2014/519", "en": "Government Decree on Waste Electrical and Electronic Equipment (WEEE)"},
+    {"id": "2011/646", "en": "Waste Act (Jätelaki)"},
+    {"id": "2021/714", "en": "Act amending the Waste Act"},
+    {"id": "2014/519", "en": "Government Decree on Waste Electrical and Electronic Equipment"},
     {"id": "2014/520", "en": "Government Decree on Batteries and Accumulators"},
-    {"id": "2021/1029", "en": "Government Decree on Packaging and Packaging Waste (EPR)"},
+    {"id": "2021/1029", "en": "Government Decree on Packaging and Packaging Waste"},
     {"id": "2015/123", "en": "Government Decree on End-of-Life Vehicles"},
-    {"id": "2021/771", "en": "Government Decree on Certain (single-use) Plastic Products"},
+    {"id": "2021/771", "en": "Government Decree on Certain Plastic Products"},
 ]
 _FI_TITLE_RE = re.compile(r"<docTitle[^>]*>(.*?)</docTitle>", re.S)
 
@@ -3179,8 +3182,8 @@ LU_BASE = "http://data.legilux.public.lu"  # http:// on the data host (https man
 LU_SEED_LAWS: list[dict] = [
     {"eli": "eli/etat/leg/loi/2017/03/21/a330/jo/fr", "en": "Law on packaging and packaging waste"},
     {"eli": "eli/etat/leg/loi/2022/06/09/a266/jo/fr", "en": "Law on waste electrical and electronic equipment (WEEE)"},
-    {"eli": "eli/etat/leg/loi/2022/06/09/a269/jo/fr", "en": "Law on single-use plastic products (SUP)"},
-    {"eli": "eli/etat/leg/loi/1994/06/17/n4/jo/fr", "en": "Waste management framework law"},
+    {"eli": "eli/etat/leg/loi/2022/06/09/a269/jo/fr", "en": "Law on single-use plastic products"},
+    {"eli": "eli/etat/leg/loi/1994/06/17/n4/jo/fr", "en": "Law of 17 June 1994 on waste management"},
     {"eli": "eli/etat/leg/rgd/2018/07/02/a562/jo/fr", "en": "Grand-ducal regulation on end-of-life vehicles"},
 ]
 _LU_TITLE_RE = re.compile(r"<docTitle[^>]*>(.*?)</docTitle>", re.S)
@@ -3225,9 +3228,9 @@ class LuxembourgLegiluxClient(ForeignSourceClient):
 EE_BASE = "https://www.riigiteataja.ee/public-api/api/v1"
 EE_PAGE = "https://www.riigiteataja.ee/akt/{id}"
 EE_SEED_LAWS: list[dict] = [
-    {"id": "749804", "en": "Waste Act (Jäätmeseadus — framework: WEEE, batteries, ELV, tyres)"},
+    {"id": "749804", "en": "Waste Act (Jäätmeseadus)"},
     {"id": "113032019103", "en": "Packaging Act (Pakendiseadus)"},
-    {"id": "918053", "en": "Packaging Excise Duty Act (Pakendiaktsiisi seadus — EPR fiscal instrument)"},
+    {"id": "918053", "en": "Packaging Excise Duty Act (Pakendiaktsiisi seadus)"},
 ]
 
 
@@ -3281,9 +3284,9 @@ class EstoniaRiigiClient(ForeignSourceClient):
 
 LV_BASE = "https://likumi.lv/ta/id"
 LV_SEED_LAWS: list[dict] = [
-    {"id": "221378", "en": "Waste Management Law (batteries/ELV/SUP/WEEE umbrella)"},
+    {"id": "221378", "en": "Waste Management Law"},
     {"id": "57207", "en": "Packaging Law"},
-    {"id": "124707", "en": "Natural Resources Tax Law (packaging/EPR fiscal instrument)"},
+    {"id": "124707", "en": "Natural Resources Tax Law"},
     {"id": "267716", "en": "Waste Electrical and Electronic Equipment regulation"},
 ]
 
@@ -3335,9 +3338,9 @@ class LatviaLikumiClient(ForeignSourceClient):
 SK_BASE = "https://static.slov-lex.sk/static/SK/ZZ"
 SK_PAGE = "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/{id}/"
 SK_SEED_LAWS: list[dict] = [
-    {"id": "2015/79", "en": "Waste Act (umbrella EPR: packaging, WEEE, batteries, ELV, tyres)"},
-    {"id": "2015/373", "en": "Decree on Extended Producer Responsibility (core EPR implementing decree)"},
-    {"id": "2015/366", "en": "Decree on EPR record-keeping and reporting obligations"},
+    {"id": "2015/79", "en": "Waste Act"},
+    {"id": "2015/373", "en": "Decree on Extended Producer Responsibility"},
+    {"id": "2015/366", "en": "Decree on record-keeping and reporting obligations"},
     {"id": "2019/302", "en": "Deposit-return scheme for single-use beverage packaging"},
 ]
 _SK_DATE_RE = re.compile(r"(\d{8})\.html")
@@ -3395,9 +3398,9 @@ class SlovakiaSlovLexClient(ForeignSourceClient):
 LT_BASE = "https://e-seimas.lrs.lt/rs/legalact/TAD"
 LT_PAGE = "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/{id}"
 LT_SEED_LAWS: list[dict] = [
-    {"id": "TAIS.59267", "en": "Law on Waste Management (framework, incl. EPR)"},
+    {"id": "TAIS.59267", "en": "Law on Waste Management"},
     {"id": "TAIS.161216", "en": "Law on Management of Packaging and Packaging Waste"},
-    {"id": "TAIS.80721", "en": "Law on Pollution Tax (EPR fee instrument)"},
+    {"id": "TAIS.80721", "en": "Law on Pollution Tax"},
     {"id": "TAIS.325345", "en": "Producer-responsibility waste rules (WEEE / batteries / ELV)"},
 ]
 
@@ -3439,7 +3442,7 @@ class LithuaniaESeimasClient(ForeignSourceClient):
 SI_BASE = "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina"
 SI_SEED_LAWS: list[dict] = [
     {"id": "2021-01-1053", "en": "Decree on packaging and packaging waste"},
-    {"id": "2015-01-1513", "en": "Decree on waste (framework)"},
+    {"id": "2015-01-1513", "en": "Decree on waste"},
     {"id": "2010-01-0111", "en": "Decree on batteries and accumulators"},
     {"id": "2024-01-2498", "en": "Decree implementing the EU Batteries Regulation"},
     {"id": "2021-01-2724", "en": "Decree banning certain single-use plastic products"},
@@ -3486,7 +3489,7 @@ CZ_PAGE = "https://www.e-sbirka.cz/sb/{year}/{num}"
 CZ_SEED_LAWS: list[dict] = [
     {"id": "2001/477", "en": "Packaging Act (zákon o obalech)"},
     {"id": "2020/541", "en": "Waste Act (zákon o odpadech)"},
-    {"id": "2020/542", "en": "End-of-Life Products Act — WEEE, batteries, ELV, tyres"},
+    {"id": "2020/542", "en": "End-of-Life Products Act"},
 ]
 # Latest-consolidated full text: walk version -> má-fragment-znění -> fragment -> text (an indexed join;
 # matching fragment URLs by string prefix scanned every fragment in the store and timed out / 403'd).
@@ -3564,13 +3567,13 @@ CN_FLK_PAGE = "https://flk.npc.gov.cn/detail2.html?{bbbs}"  # human SPA deep-lin
 # + carries an English label regardless of search drift; the classifier still assigns instrument/material.
 CN_SEED_LAWS: list[dict] = [
     {"bbbs": "ff808081729c65d801729d455fad04be",
-     "en": "Law on the Prevention & Control of Environmental Pollution by Solid Waste (2020 rev — EPR mandate)"},
+     "en": "Law of the People's Republic of China on the Prevention and Control of Environmental Pollution by Solid Waste"},
     {"bbbs": "ff8080816f135f46016f1d06082912c2",
-     "en": "Circular Economy Promotion Law (2018 rev)"},
+     "en": "Circular Economy Promotion Law of the People's Republic of China"},
     {"bbbs": "2c909fdd678bf17901678bf737800631",
      "en": "Cleaner Production Promotion Law"},
     {"bbbs": "ff8080816f3e9784016f424f1b4a04d9",
-     "en": "Regulations on the Recycling & Disposal of Waste Electrical & Electronic Products (WEEE)"},
+     "en": "Regulations on the Recycling & Disposal of Waste Electrical & Electronic Products"},
 ]
 
 # Chinese CE/EPR search phrases — the CN analog of the EUR-Lex EuroVoc / FR discovery terms. Precise
@@ -3774,7 +3777,7 @@ CA_JUSTICE_PAGE = "https://laws-lois.justice.gc.ca/eng/{kind}/{id}/"
 CA_FED_SEED: list[dict] = [
     {"id": "C-15.31", "en": "Canadian Environmental Protection Act, 1999 (CEPA)"},
     {"id": "SOR-2022-138", "en": "Single-use Plastics Prohibition Regulations"},
-    {"id": "SOR-2021-25", "en": "Cross-border Movement of Hazardous Waste and Hazardous Recyclable Material Regs"},
+    {"id": "SOR-2021-25", "en": "Cross-border Movement of Hazardous Waste and Hazardous Recyclable Material Regulations"},
 ]
 # EPR / circular-economy title keywords for scanning the federal catalog (English titles).
 CA_FED_KEYWORDS = re.compile(
@@ -3851,7 +3854,7 @@ class CanadaJusticeClient(ForeignSourceClient):
 CA_BC_BASE = "https://www.bclaws.gov.bc.ca/civix"
 CA_BC_DOC = CA_BC_BASE + "/document/id/complete/statreg/{id}"
 CA_BC_SEED: list[dict] = [
-    {"id": "449_2004", "en": "Recycling Regulation (B.C. Reg. 449/2004) — BC's core EPR regulation"},
+    {"id": "449_2004", "en": "Recycling Regulation (B.C. Reg. 449/2004)"},
 ]
 CA_BC_TERMS = ["recycling regulation", "extended producer responsibility", "product stewardship"]
 _BC_DOC_ID_RE = re.compile(r"<CIVIX_DOCUMENT_ID>([^<]+)</CIVIX_DOCUMENT_ID>")
@@ -3965,11 +3968,11 @@ CA_ON_BASE = "https://www.ontario.ca/laws"
 CA_ON_API = CA_ON_BASE + "/api/v2/legislation/en/doc-search/{type}/{code}"
 CA_ON_PAGE = CA_ON_BASE + "/{type}/{code}"
 CA_ON_SEED: list[dict] = [
-    {"type": "statute", "code": "16r12", "en": "Resource Recovery and Circular Economy Act, 2016 (RRCEA)"},
-    {"type": "regulation", "code": "210391", "en": "O. Reg. 391/21 — Blue Box (packaging EPR)"},
-    {"type": "regulation", "code": "200522", "en": "O. Reg. 522/20 — Batteries (EPR)"},
-    {"type": "regulation", "code": "200542", "en": "O. Reg. 542/20 — Electrical & Electronic Equipment (EPR)"},
-    {"type": "regulation", "code": "210449", "en": "O. Reg. 449/21 — Hazardous & Special Products (EPR)"},
+    {"type": "statute", "code": "16r12", "en": "Resource Recovery and Circular Economy Act, 2016"},
+    {"type": "regulation", "code": "210391", "en": "O. Reg. 391/21 — Blue Box"},
+    {"type": "regulation", "code": "200522", "en": "O. Reg. 522/20: Electrical and Electronic Equipment"},
+    {"type": "regulation", "code": "200542", "en": "O. Reg. 542/20 on extension of temporary suspension period"},
+    {"type": "regulation", "code": "210449", "en": "O. Reg. 449/21 — Hazardous and Special Products"},
 ]
 
 
@@ -4356,7 +4359,7 @@ class AustraliaNswClient(AustraliaEnActClient):
     fmt = "html"  # NSW XML export is a JS form; whole/html is the fetchable full text
     impersonate = True  # Cloudflare TLS-fingerprint challenge — fetch via curl_cffi
     seeds = [
-        {"id": "act-2001-058", "en": "Waste Avoidance and Resource Recovery Act 2001 (NSW — container deposit)"},
+        {"id": "act-2001-058", "en": "Waste Avoidance and Resource Recovery Act 2001"},
         {"id": "act-2021-031", "en": "Plastic Reduction and Circular Economy Act 2021 (NSW)"},
     ]
 
@@ -4368,7 +4371,7 @@ class AustraliaQldClient(AustraliaEnActClient):
     fmt = "xml"
     seeds = [
         {"id": "act-2011-031",
-         "en": "Waste Reduction and Recycling Act 2011 (QLD — container refund + plastics bans)"},
+         "en": "Waste Reduction and Recycling Act 2011"},
     ]
 
 
@@ -4378,7 +4381,7 @@ class AustraliaTasClient(AustraliaEnActClient):
     host = "legislation.tas.gov.au"
     fmt = "xml"
     seeds = [
-        {"id": "act-2022-005", "en": "Container Refund Scheme Act 2022 (TAS)"},
+        {"id": "act-2022-005", "en": "Container Refund Scheme Act 2022"},
     ]
 
 
@@ -4503,17 +4506,17 @@ FAOLEX_PAGE = "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC{id}/"
 # year-only date is derived from the label). Covers the three core producer-responsibility streams
 # (packaging, e-waste, batteries) + the solid-waste framework. Extend by adding a verified row.
 IN_SEED_LAWS: list[dict] = [
-    {"id": "183721", "en": "India Plastic Waste Management Rules, 2016 (EPR for plastic packaging)",
+    {"id": "183721", "en": "Plastic Waste Management Rules, 2016",
      "material": "plastics", "date": "2016-03-18"},
-    {"id": "227249", "en": "India Plastic Waste Management (Amendment) Rules, 2024 (packaging EPR)",
+    {"id": "227249", "en": "Plastic Waste Management (Amendment) Rules, 2024",
      "material": "plastics", "date": "2024-03-14"},
-    {"id": "183711", "en": "India E-Waste (Management) Rules, 2016 (EPR for electronics)",
+    {"id": "183711", "en": "E-Waste (Management) Rules, 2016",
      "material": "electronics", "date": "2016-03-23"},
-    {"id": "227250", "en": "India E-Waste (Management) Rules, 2022 (EPR for electronics, 100+ categories)",
+    {"id": "227250", "en": "E-Waste (Management) Rules, 2022",
      "material": "electronics", "date": "2022-11-02"},
-    {"id": "227293", "en": "India Battery Waste Management Rules, 2022 (EPR for all battery types)",
+    {"id": "227293", "en": "Battery Waste Management Rules, 2022",
      "material": "batteries", "date": "2022-08-24"},
-    {"id": "183723", "en": "India Solid Waste Management Rules, 2016",
+    {"id": "183723", "en": "Solid Waste Management Rules, 2016",
      "material": "waste", "date": "2016-04-08"},
     # Not in FAOLEX yet: the gazette copy (S.O. 388(E), 27 Jan 2026; in force 1 Apr 2026) as published
     # with MoEFCC's PIB release. Bilingual like the FAOLEX PDFs, so the English line filter applies.
@@ -4756,16 +4759,16 @@ EC_SEED_LAWS: list[dict] = [
                     "%20INCLUSIVA.pdf",
      "en": "General Regulation of the Inclusive Circular Economy Law (Executive Decree 844, 2023)"},
     {"id": "167116", "date": "2017-04-12",
-     "en": "Organic Environmental Code (COA, RO 983 Supl. 2017) — integral waste management, REP basis"},
+     "en": "Organic Environmental Code (COA)"},
     {"id": "196276", "date": "2019-06-12",
      "en": "Regulation of the Organic Environmental Code (Decree 752, 2019) — REP obligations for "
            "producers and importers (consolidated to 2024)"},
     {"id": "200078", "date": "2020-12-21",
-     "en": "Organic Law for the Rationalisation, Reuse and Reduction of Single-Use Plastics (RO 354, 2020)"},
+     "en": "Organic Law for the Rationalisation, Reuse and Reduction of Single-Use Plastics"},
     {"id": "139960", "date": "2013-04-29",
-     "en": "Ministerial Agreement 022 (2013) — integral management of used batteries (producer take-back)"},
+     "en": "Ministerial Agreement 022 (2013) on integral management of used batteries"},
     {"id": "155601", "date": "2015-08-25",
-     "en": "Ministerial Agreement 079 (2015) — glass value chain under extended producer responsibility"},
+     "en": "Ministerial Agreement 079 (2015) on the glass value chain"},
 ]
 # TODO(EC): tyre (AM 131/098) and WEEE (AM 190, 2022 RAEE instructivo) REP agreements — FAOLEX ids not
 # yet verified; add as rows once found (same pattern).
@@ -4792,7 +4795,7 @@ MY_SEED_LAWS: list[dict] = [
      "en": "Solid Waste and Public Cleansing Management Act 2007 (Act 672) — controlled solid waste, "
            "take-back and deposit powers (commenced state-by-state)"},
     {"id": "54629", "date": "2005-08-15",
-     "en": "Environmental Quality (Scheduled Wastes) Regulations 2005, P.U.(A) 294/2005 — incl. e-waste"},
+     "en": "Environmental Quality (Scheduled Wastes) Regulations 2005, P.U.(A) 294/2005"},
     {"id": "13278", "date": "1974-03-14",
      "en": "Environmental Quality Act 1974 (Act 127), as amended to 2001"},
 ]
@@ -4989,7 +4992,7 @@ class VietnamFaolexClient(FaolexSeedClient):
 
 RO_SEED_LAWS: list[dict] = [
     {"id": "242692", "date": "2021-08-19",
-     "en": "Government Emergency Ordinance No. 92/2021 on the waste regime (replaces Law 211/2011)"},
+     "en": "Government Emergency Ordinance No. 92/2021 on the waste regime"},
     {"id": "225397", "date": "2015-10-28", "en": "Law No. 249/2015 on the management of packaging and packaging waste"},
     {"id": "225412", "date": "2016-06-28", "en": "Emergency Ordinance No. 38/2016 amending Law No. 249/2015 on packaging"},
     {"id": "234976", "date": "2016-11-17", "en": "Law No. 217/2016 on reducing food waste"},
@@ -5001,27 +5004,27 @@ PT_SEED_LAWS: list[dict] = [
            "producer responsibility (packaging, oils, tyres, WEEE, batteries, vehicles); consolidated, incl. "
            "the deposit-return amendments"},
     {"id": "215352", "date": "2020-12-10",
-     "en": "Decree-Law No. 102-D/2020 — general waste management regime, landfill regime, specific waste streams"},
+     "en": "Decree-Law No. 102-D/2020 approving the general waste management regime and the landfill regime"},
 ]
 HU_SEED_LAWS: list[dict] = [
     {"id": "121650", "en": "Act CLXXXV of 2012 on waste"},
     {"id": "216161", "date": "2021-06-22",
      "en": "Government Decree 349/2021 (VI. 22.) on reducing the impact of certain plastic products on the environment"},
-    {"id": "211499", "en": "National Waste Management Plan 2021-2027 (Hungary)"},
+    {"id": "211499", "en": "National Waste Management Plan 2021-2027"},
 ]
 GR_SEED_LAWS: list[dict] = [
     {"id": "211896", "date": "2021-07-22",
-     "en": "Law No. 4819/2021 — integrated framework for waste management (transposes Directives 2018/851, 2018/852)"},
+     "en": "Law No. 4819/2021 on an integrated framework for waste management"},
     {"id": "212040", "date": "2020-10-22",
-     "en": "Law No. 4736/2020 — reduction of the impact of certain plastic products (Directive 2019/904)"},
-    {"id": "211055", "date": "2018-12-01", "en": "National Circular Economy Strategy (Greece, 2018)"},
+     "en": "Law No. 4736/2020 on the transposition of Directive (EU) 2019/904 on the reduction of the impact of certain plastic products on the environment and other provisions"},
+    {"id": "211055", "date": "2018-12-01", "en": "National Circular Economy Strategy"},
     {"id": "211790", "date": "2021-11-01", "en": "New Circular Economy Action Plan of Greece (2021)"},
     {"id": "235243", "date": "2011-02-02",
      "en": "Joint Ministerial Decision No. 145116/2011 — measures, conditions and procedure for wastewater reuse"},
 ]
 HR_SEED_LAWS: list[dict] = [
-    {"id": "210888", "date": "2021-07-15", "en": "Waste Management Act (Croatia, 2021)"},
-    {"id": "219530", "date": "2023-05-10", "en": "Regulation on the cancellation of waste status (end-of-waste)"},
+    {"id": "210888", "date": "2021-07-15", "en": "Waste Management Act"},
+    {"id": "219530", "date": "2023-05-10", "en": "Regulation on the cancellation of waste status"},
     {"id": "219548", "date": "2023-06-28", "en": "Waste Management Plan of the Republic of Croatia 2023-2028"},
     # Not seeded: the 2021-2030 programme for circular management of space and buildings (FAOLEX 213055)
     # is a font-encoded PDF that extracts as glyph codes, not text.
@@ -5031,7 +5034,7 @@ MT_SEED_LAWS: list[dict] = [
     {"id": "67457", "en": "Waste Management (Packaging and Packaging Waste) Regulations, 2006 (L.N. 277 of 2006)"},
     {"id": "202125", "date": "2021-04-09",
      "en": "Waste Management (Packaging and Packaging Waste) (Amendment) Regulations, 2021 (L.N. 152 of 2021)"},
-    {"id": "201231", "date": "2020-07-31", "en": "Beverage Containers Recycling Regulations, 2020 (deposit return)"},
+    {"id": "201231", "date": "2020-07-31", "en": "Beverage Containers Recycling Regulations, 2020"},
     {"id": "200463", "date": "2020-12-30", "en": "Restrictions on Placing on the Market of Single-Use Plastic Products Regulations, 2020"},
     {"id": "75226", "en": "Batteries and Accumulators Regulations, 2007 (L.N. 311 of 2007)"},
     {"id": "202094", "date": "2021-04-09",
@@ -5043,10 +5046,10 @@ MT_SEED_LAWS: list[dict] = [
     {"id": "189521", "en": "Waste Management (Ship Recycling) Regulations, 2019"},
 ]
 BG_SEED_LAWS: list[dict] = [
-    {"id": "154431", "date": "2012-07-13", "en": "Law on Waste Management (Bulgaria, 2012)"},
+    {"id": "154431", "date": "2012-07-13", "en": "Waste Management Act"},
     {"id": "207012", "date": "2021-10-26",
      "en": "Decree No. 354/2021 adopting the Ordinance on reducing the impact of certain plastic products"},
-    {"id": "222393", "date": "2021-06-17", "en": "National Waste Management Plan 2021-2028 (Bulgaria)"},
+    {"id": "222393", "date": "2021-06-17", "en": "National Waste Management Plan 2021-2028"},
     {"id": "231424", "date": "2022-10-26", "en": "Strategy for the transition to a circular economy of Bulgaria 2022-2027"},
     {"id": "200726", "date": "2021-01-27",
      "en": "Regulation No. 3/2021 on the disposal of animal by-products and derived products"},
@@ -5054,11 +5057,11 @@ BG_SEED_LAWS: list[dict] = [
 CY_SEED_LAWS: list[dict] = [
     {"id": "110725", "date": "2011-12-23", "en": "Waste Law, 2011 (Law No. 185(I)/2011)"},
     {"id": "214376", "date": "2022-04-08",
-     "en": "The Waste (Amendment) Law No. 48(I)/2022 — incl. reducing the impact of certain plastic products"},
+     "en": "The Waste (Amendment) Law No. 48(I)/2022"},
     {"id": "218033", "date": "2017-11-17",
      "en": "Regulations No. 375/2017 on Packaging and Packaging Waste (reducing consumption of thin plastic bags)"},
     {"id": "218024", "date": "2017-12-15",
-     "en": "Regulations No. 430/2017 on Waste (management of non-packaging paper waste) — producer responsibility"},
+     "en": "Regulations No. 430/2017 on Waste (management of non-packaging paper waste)"},
     {"id": "214377", "date": "2022-07-22",
      "en": "The Waste (Management of Municipal Waste by Local Authorities) Regulations No. 292/2022"},
     {"id": "216864", "date": "2023-03-24",
@@ -5067,9 +5070,9 @@ CY_SEED_LAWS: list[dict] = [
 # Belgium: waste is a regional competence, so the law sits with Flanders / Wallonia (/ Brussels, a gap).
 BE_VLG_SEED_LAWS: list[dict] = [
     {"id": "110494", "date": "2011-12-23",
-     "en": "Flemish Materials Decree — sustainable management of material cycles and waste (2011)"},
+     "en": "Flemish Materials Decree of 23 December 2011 on the sustainable management of material cycles and waste"},
     {"id": "136959", "date": "2012-02-17",
-     "en": "VLAREMA — Flemish regulation on the sustainable management of material cycles and waste (2012)"},
+     "en": "Order of the Flemish Government establishing the Flemish regulation on the sustainable management of material cycles and waste (VLAREMA)"},
     {"id": "212625", "en": "Action plan on circular food loss and residual biomass flows 2021-2025 (Flanders)"},
 ]
 BE_WAL_SEED_LAWS: list[dict] = [
@@ -5185,11 +5188,11 @@ ID_SEARCHES: list[str] = [
     "keywords=limbah%20elektronik",
 ]
 ID_SEED_LAWS: list[dict] = [
-    {"id": "39067", "en": "Law 18/2008 on Waste Management (producer obligation, Art. 15)"},
-    {"id": "5295", "en": "Government Regulation 81/2012 on Household Waste (producer reduction, Arts. 12-15)"},
-    {"id": "138876", "en": "Government Regulation 27/2020 on Specific Waste (incl. e-waste)"},
-    {"id": "73225", "en": "Presidential Regulation 97/2017 — National Household Waste Policy & Strategy"},
-    {"id": "94716", "en": "Presidential Regulation 83/2018 on Marine Debris Handling (plastics)"},
+    {"id": "39067", "en": "Law 18/2008 on Waste Management"},
+    {"id": "5295", "en": "Government Regulation No. 81 of 2012 on Management of Household Waste and Household-Like Waste"},
+    {"id": "138876", "en": "Government Regulation 27/2020 on Specific Waste Management"},
+    {"id": "73225", "en": "Presidential Regulation No. 97 of 2017 on National Policy and Strategy for the Management of Household Waste and Household-Like Waste"},
+    {"id": "94716", "en": "Presidential Regulation 83/2018 on Marine Debris Handling"},
     {"id": "312182", "en": "Minister of Environment Regulation P.75/2019 — Producer Waste Reduction "
                            "Roadmap (EPR: 30% reduction by 2029)"},
 ]
@@ -5301,17 +5304,17 @@ IT_PERMALINK = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:{coord}"
 _HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 IT_SEED_LAWS: list[dict] = [
     {"coord": "decreto.legislativo:2006-04-03;152",
-     "en": "Environmental Code (Testo Unico Ambientale — waste framework, Part IV)", "material": "waste"},
+     "en": "Environmental Code (Testo Unico Ambientale)", "material": "waste"},
     {"coord": "decreto.legislativo:2020-09-03;116",
-     "en": "Decree transposing the Waste + Packaging Directives (EPR reform)", "material": "packaging"},
+     "en": "Legislative Decree No. 116 of 3 September 2020 transposing the Waste and Packaging Directives", "material": "packaging"},
     {"coord": "decreto.legislativo:2014-03-14;49",
-     "en": "RAEE Decree — waste electrical & electronic equipment (WEEE, EPR)", "material": "electronics"},
+     "en": "Legislative Decree No. 49 of 14 March 2014 on waste electrical and electronic equipment (RAEE)", "material": "electronics"},
     {"coord": "decreto.legislativo:2008-11-20;188",
-     "en": "Decree on batteries and accumulators (EPR)", "material": "batteries"},
+     "en": "Legislative Decree No. 188 of 20 November 2008 on batteries and accumulators", "material": "batteries"},
     {"coord": "decreto.legislativo:2003-06-24;209",
-     "en": "Decree on end-of-life vehicles (ELV, EPR)", "material": "vehicles"},
+     "en": "Legislative Decree No. 209 of 24 June 2003 on end-of-life vehicles", "material": "vehicles"},
     {"coord": "decreto.legislativo:2021-11-08;196",
-     "en": "Decree on single-use plastic products (SUP Directive)", "material": "plastics"},
+     "en": "Legislative Decree No. 196 of 8 November 2021 on single-use plastic products", "material": "plastics"},
     # Converted with amendments by L. 5 ottobre 2026, n. 173; the permalink serves the converted text.
     {"coord": "decreto.legge:2026-08-07;143",
      "en": "Decree-law on mandatory compostability of certain packaging (PPWR Art. 9(2)(b); "
@@ -5363,12 +5366,12 @@ class ItalyNormattivaClient(ForeignSourceClient):
 NO_BASE = "https://lovdata.no/dokument"
 NO_SEED_LAWS: list[dict] = [
     {"path": "NL/lov/1981-03-13-6",
-     "en": "Pollution Control Act (Forurensningsloven — EPR legal basis)", "material": "waste"},
+     "en": "Pollution Control Act (Forurensningsloven)", "material": "waste"},
     {"path": "SF/forskrift/2004-06-01-930",
-     "en": "Waste Regulation (Avfallsforskriften — WEEE, batteries, packaging, SUP, fishing-gear EPR)",
+     "en": "Regulations relating to the recycling and treatment of waste (Avfallsforskriften)",
      "material": "multi"},
     {"path": "NL/lov/1976-06-11-79",
-     "en": "Product Control Act (Produktkontrolloven — product/EPR basis)", "material": "multi"},
+     "en": "Product Control Act (Produktkontrolloven)", "material": "multi"},
 ]
 
 
@@ -5418,15 +5421,15 @@ TR_PAGE = "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo={no}&MevzuatTur={code}&M
 _TR_PAGE_CODE = {"Kanun": "1", "KurumVeKurulusYonetmeligi": "7"}
 TR_SEED_LAWS: list[dict] = [
     {"no": "2872", "tur": "Kanun", "t": "5",
-     "en": "Environmental Law No. 2872 (Çevre Kanunu — EPR legal basis, 1983)", "material": "waste"},
+     "en": "Environmental Law No. 2872 (Çevre Kanunu)", "material": "waste"},
     {"no": "20644", "tur": "KurumVeKurulusYonetmeligi", "t": "5",
      "en": "Waste Management Regulation (Atık Yönetimi Yönetmeliği, 2015)", "material": "waste"},
     {"no": "38745", "tur": "KurumVeKurulusYonetmeligi", "t": "5",
-     "en": "Packaging Waste Control Regulation (Ambalaj Atıklarının Kontrolü, 2021)", "material": "packaging"},
+     "en": "Packaging Waste Control Regulation (Ambalaj Atıklarının Kontrolü Yönetmeliği)", "material": "packaging"},
     {"no": "40055", "tur": "KurumVeKurulusYonetmeligi", "t": "5",
-     "en": "Waste Electrical & Electronic Equipment Regulation (AEEE, 2022)", "material": "electronics"},
+     "en": "Waste Electrical & Electronic Equipment Regulation (AEEE)", "material": "electronics"},
     {"no": "7118", "tur": "KurumVeKurulusYonetmeligi", "t": "5",
-     "en": "Waste Battery & Accumulator Control Regulation (Atık Pil ve Akümülatör, 2004)", "material": "batteries"},
+     "en": "Waste Battery and Accumulator Control Regulation", "material": "batteries"},
 ]
 
 
@@ -5944,7 +5947,13 @@ async def sync_foreign(
                 bill.region = law.region
                 bill.state = state_code
                 bill.bill_number = law.bill_number
-                bill.title = law.english_label or law.title
+                # A row whose native title was moved to title_native and replaced by an English title
+                # (scripts/normalize_titles.py) keeps that English title while the source still
+                # returns the same native one; otherwise every refresh reverted it.
+                fetched_title = law.english_label or law.title
+                if not (bill.title_native and bill.title_native == law.title and bill.title
+                        and bill.title != law.title and not law.english_label):
+                    bill.title = fetched_title
                 bill.description = law.summary
                 bill.status = law.status
                 bill.source_url = law.source_url

@@ -11,7 +11,7 @@ Local preview (use --debounce-minutes 0 so just-added bills show without waiting
     venv/Scripts/python scripts/send_watchlist_recap.py --debounce-minutes 0
 
 Send only to yourself first:
-    venv/Scripts/python scripts/send_watchlist_recap.py --email kenny@superfun.studio --send
+    venv/Scripts/python scripts/send_watchlist_recap.py --email kenny@atlascircular.com --send
 
 Against prod (via Cloud SQL proxy):
     venv/Scripts/python scripts/send_watchlist_recap.py --dsn "postgresql://signalscout@127.0.0.1:5434/signalscout"

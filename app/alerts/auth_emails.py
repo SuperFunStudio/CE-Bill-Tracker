@@ -2,7 +2,7 @@
 
 Firebase Auth will happily send these itself, but its mailer is a separate sending identity —
 `noreply@ce-bill-tracker.firebaseapp.com`, unauthenticated against our brand domain and cold. Every
-other Atlas Circular email already goes out as `hello@atlascircular.com` (SPF/DKIM/DMARC-aligned,
+other Atlas Circular email goes out from the atlascircular.com domain (SPF/DKIM/DMARC-aligned,
 reputation warmed by the digest/alert cycles) wrapped in the shared masthead, so a verification mail
 from a firebaseapp.com address was both the most spam-prone message we send and the one that looked
 least like us — for a brand-new user, the very first impression.
@@ -121,9 +121,7 @@ def render_verify_html(link: str) -> str:
     inner = f"""
     <p style="font:18px {_SERIF};color:{_INK};margin:6px 0 12px;font-weight:bold;">
       One click and you're in.</p>
-    {_para("Confirm this address to activate your <strong>Atlas Circular</strong> account and start "
-           "your 7-day Pro trial — the full deadlines timeline, watch lists, the Design Guide and "
-           "CSV export, no card required.")}
+    {_para("Confirm this address to activate your <strong>Atlas Circular</strong> account.")}
     {cta_button(link, "Confirm my email →")}
     {_fine_print(f"{_LINK_TTL_COPY} If you didn't create an Atlas Circular account, you can ignore "
                  "this email — nothing will happen until the link is used.")}
@@ -131,7 +129,7 @@ def render_verify_html(link: str) -> str:
     return render_shell(
         inner,
         # No unsubscribe/subscribe footer: this is transactional, and there's nothing to opt out of.
-        preheader="Confirm your address to activate your account and start your 7-day Pro trial.",
+        preheader="Confirm your address to activate your Atlas Circular account.",
         colophon="You're receiving this because this address was used to create an Atlas Circular account.",
     )
 

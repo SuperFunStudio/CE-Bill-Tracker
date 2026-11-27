@@ -217,7 +217,7 @@ def render_onboarding_text(content: OnboardingContent) -> str:
         lines += ["", f"You also follow: {topic_str} in {state_str}."]
     lines += [
         "",
-        "These are Pro features. When your 7-day trial ends the dashboard tools lock, but the alert",
+        "These are Pro features. If your Pro access ends, the dashboard tools lock, but the alert",
         "emails you subscribed to keep arriving for a full year. Keep Pro to retain full access:",
         f"  {DASHBOARD_URL}/pricing",
         "",
@@ -273,10 +273,9 @@ def render_onboarding_html(content: OnboardingContent) -> str:
     {follows}
     <div style="background:{_PAPER};border:1px solid {_RULE};border-radius:6px;padding:14px 16px;margin:24px 0 18px;">
       <p style="font:14px {_SERIF};color:{_INK};line-height:1.6;margin:0;">
-        <strong>Watch lists and alerts are Pro features.</strong> When your 7-day Pro trial ends the
-        dashboard tools lock — but the alerts you set up keep emailing you for a
-        <strong>full year</strong>, so you won't miss a deadline while you decide. Keep Pro to retain
-        the full dashboard.</p>
+        <strong>Watch lists and alerts are Pro features.</strong> If your Pro access ends, the
+        dashboard tools lock, but the alerts you set up keep arriving for a <strong>full year</strong>.
+        Keep Pro to retain the full dashboard.</p>
     </div>
     <a href="{DASHBOARD_URL}/company" style="display:inline-block;background:{_ACCENT};color:#fff;
        text-decoration:none;font:bold 14px {_SERIF};padding:11px 24px;border-radius:4px;">

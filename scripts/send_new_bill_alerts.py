@@ -12,7 +12,7 @@ Local:
     venv/Scripts/python scripts/send_new_bill_alerts.py
 
 Send only to yourself first:
-    venv/Scripts/python scripts/send_new_bill_alerts.py --email kenny@superfun.studio --send
+    venv/Scripts/python scripts/send_new_bill_alerts.py --email kenny@atlascircular.com --send
 
 Send to all active subscribers (marks new_bill_alert_sent on every bill emailed):
     venv/Scripts/python scripts/send_new_bill_alerts.py --send

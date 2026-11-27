@@ -138,8 +138,6 @@ async def billing_me(
     }
 
 
-# First rung of the value ladder: a no-card taste of Pro on signup.
-_SIGNUP_TRIAL_DAYS = 7
 
 
 @router.post("/signup-trial")
@@ -150,9 +148,11 @@ async def signup_trial(
     user: AuthedUser = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Grant this account its one-time 7-day signup trial (full Pro, no card) and send the account
-    welcome. Idempotent — a no-op if the trial was already used (so the welcome fires exactly once per
-    new account). Called by the frontend right after a free account is created (incl. referral signups).
+    """Provision a new account once: send the account welcome, and grant `settings.signup_trial_days`
+    of complimentary Pro if that is above 0 (it is 0 since 2026-11-27 — no signup trial). Idempotent: a
+    no-op once `signup_trial_used` is set, so the welcome fires exactly once per new account. Called by
+    the frontend right after a free account is created (incl. referral signups). The path keeps its old
+    name so deployed clients keep working.
 
     Requires a verified email (H-2): a comp Pro seat now grants real data access (post C-1), so we
     don't hand it to unverified throwaway accounts. The frontend sends a verification email on
@@ -163,14 +163,15 @@ async def signup_trial(
     ent = await _get_or_create_entitlement(db, user.email, user.uid)
     if ent.signup_trial_used:
         return {"granted": False, "reason": "already_used"}
-    grant_comp_days(ent, _SIGNUP_TRIAL_DAYS)
+    if settings.signup_trial_days > 0:
+        grant_comp_days(ent, settings.signup_trial_days)
     ent.signup_trial_used = True
     await db.commit()
     # Welcome the brand-new account (best-effort, after the response is sent).
     from app.alerts.welcome_email import send_account_welcome
 
     background_tasks.add_task(send_account_welcome, user.email)
-    return {"granted": True}
+    return {"granted": settings.signup_trial_days > 0}
 
 
 async def _get_or_create_entitlement(

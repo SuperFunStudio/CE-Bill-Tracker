@@ -917,32 +917,30 @@ async def send_welcome_for_subscription(subscription_id: int) -> None:
 # --- Account-signup welcome ----------------------------------------------------------------------
 # Distinct from the subscription welcome above: this fires when a brand-new Firebase free account is
 # created (including via a referral link), where there's no AlertSubscription / scope to summarise.
-# It welcomes the account and points at the 7-day Pro trial it just received. Triggered once per
-# account from POST /billing/signup-trial. See conversion-funnel.
+# It welcomes the account and points at the free tools and the engagements. No trial since 2026-11-27.
+# Triggered once per account from POST /billing/signup-trial. See conversion-funnel.
 
 
 def render_account_welcome_subject() -> str:
     # Public brand is "Atlas Circular" — never the internal "Atlas Circular" codename in a subject.
-    return "Welcome to the Atlas — your 7-day Pro trial is live"
+    return "Welcome to Atlas Circular"
 
 
 def render_account_welcome_html() -> str:
     inner = f"""
     <p style="font:18px {_SERIF};color:{_INK};margin:6px 0 10px;font-weight:bold;">Welcome to Atlas Circular.</p>
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 14px;">
-      You've just created a free Atlas Circular account — and the next <strong>7 days are on us</strong>.
-      Your Pro trial is live right now, no card required:</p>
+      Your free account is ready. It includes:</p>
     <ul style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 16px;padding-left:20px;">
-      <li>The full <strong>Upcoming Deadlines</strong> timeline — every EPR compliance date, all 50 states</li>
-      <li>Personal &amp; shared <strong>watch lists</strong> with alerts</li>
-      <li>The complete dynamic <strong>Design Guide</strong></li>
-      <li><strong>CSV export</strong> of bills &amp; deadlines</li>
+      <li>The <strong>Bill Explorer</strong>: every tracked measure, its status and its source</li>
+      <li>The <strong>Producer Check</strong>: the obligated producer in each region, with citations</li>
+      <li>Free <strong>email updates</strong> when matching legislation moves</li>
     </ul>
-    {cta_button(f"{_DASHBOARD_URL}/compliance", "Open your dashboard →")}
+    {cta_button(f"{_DASHBOARD_URL}/producer-check", "Run the Producer Check →")}
     <p style="font:14px {_SERIF};color:{_MUTED};line-height:1.6;margin:18px 0 0;">
-      When your 7 days are up, keep Pro at <strong>founding 50% off for life</strong> (closes Nov 30),
-      or stay on Free. Want a heads-up when bills move?
-      <a href="{_DASHBOARD_URL}" style="color:{_ACCENT};">Set up alerts →</a></p>"""
+      For an answer specific to your products, an <strong>Exposure Snapshot</strong> covers one region in
+      about two weeks; a <strong>Priority Markets Outlook</strong> reads up to five regions 3–5 years ahead.
+      <a href="{_DASHBOARD_URL}/pricing" style="color:{_ACCENT};">Work with us →</a></p>"""
     return render_shell(
         inner,
         colophon="You're receiving this because you just created an Atlas Circular account.",

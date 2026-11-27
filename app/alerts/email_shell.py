@@ -31,8 +31,6 @@ DASHBOARD_URL = "https://www.atlascircular.com"
 
 TAGLINE = "Tracking the circular economy"
 
-PUBLISHER_NAME = "SUPERFUN STUDIO"
-PUBLISHER_URL = "https://www.superfun.studio"
 PRIVACY_URL = f"{DASHBOARD_URL}/privacy"
 TERMS_URL = f"{DASHBOARD_URL}/terms"
 
@@ -186,8 +184,7 @@ def _identity_block() -> str:
        line-height:1.6;">
     <div style="font:13px {_HEADING};letter-spacing:0.04em;color:{_INK_SOFT};margin:0 0 1px;">
       Atlas Circular</div>
-    <div style="margin:0 0 6px;">a <a href="{PUBLISHER_URL}"
-       style="color:{_MUTED};text-decoration:underline;">{PUBLISHER_NAME}</a> project</div>{address_html}
+{address_html}
     <div><a href="{PRIVACY_URL}" style="color:{_MUTED};text-decoration:underline;">Privacy Policy</a>
       &nbsp;·&nbsp;
       <a href="{TERMS_URL}" style="color:{_MUTED};text-decoration:underline;">Terms</a></div>
@@ -201,7 +198,7 @@ def identity_text() -> str:
     senders that hand-build their text part append this instead, so both MIME parts carry the same
     sender identity. A spam filter comparing the parts is one more reason not to let them diverge.
     """
-    lines = [f"Atlas Circular — a {PUBLISHER_NAME} project ({PUBLISHER_URL})"]
+    lines = ["Atlas Circular (https://www.atlascircular.com)"]
     lines.extend(_business_address_lines())
     lines.append(f"Privacy Policy: {PRIVACY_URL}")
     lines.append(f"Terms: {TERMS_URL}")

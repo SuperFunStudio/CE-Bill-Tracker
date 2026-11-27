@@ -198,7 +198,10 @@ class ClassificationPipeline:
             bill_obj.instrument_type = hr.instrument_type
             bill_obj.instrument_types = hr.instrument_types
             bill_obj.urgency = hr.urgency
-            bill_obj.ai_summary = hr.reasoning
+            # The reader-facing summary. Before 2026-11-27 this stored `reasoning` (the relevance call),
+            # which put classifier commentary on every bill page; scripts/regenerate_summaries.py
+            # rewrote those rows.
+            bill_obj.ai_summary = hr.summary or hr.reasoning
             bill_obj.policy_stance = hr.stance
             bill_obj.stance_source = "ai"
 

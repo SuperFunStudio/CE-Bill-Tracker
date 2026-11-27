@@ -174,7 +174,8 @@ Return this exact JSON structure:
   "instrument_types": <list of one or more from: "epr","right_to_repair","recycled_content","deposit_return","incentives","labeling","chemical_restriction","preemption","disposal_ban","organics_diversion","waste_shipment","budget","other"; put the primary/most-central instrument FIRST. A law is often several at once (e.g. an EPR law with recycled-content + labeling mandates)>,
   "stance": <one of: "advances","weakens","neutral">,
   "urgency": <one of: "high","medium","low">,
-  "reasoning": "<1 sentence max>"
+  "reasoning": "<1 sentence max>",
+  "summary": "<one sentence, max 35 words: what the measure does, starting with a verb (Requires, Establishes, Bans, Amends, Funds). Facts only: no mention of relevance, EPR or circular-economy classification, stance, urgency or legislative status>"
 }}
 
 Stance = the bill's direction relative to its instrument, NOT whether you favor it:
@@ -292,6 +293,10 @@ class HaikuResult:
     urgency: str
     reasoning: str
     stance: str = "neutral"
+    # Plain one-sentence description of what the measure does. Shown to readers as the bill summary;
+    # `reasoning` is the classification rationale and is not reader copy (Copy Principles, "Bill
+    # modals"). Empty when the model omits it; callers fall back to reasoning then.
+    summary: str = ""
     instrument_types: list[str] = field(default_factory=list)  # full set, primary first
     raw_response: str = ""
 
@@ -377,6 +382,7 @@ class HaikuClassifier:
             instrument_types=instruments,
             urgency=data.get("urgency", "low"),
             reasoning=data.get("reasoning", ""),
+            summary=(data.get("summary") or "").strip(),
             stance=stance,
             raw_response=raw,
         )

@@ -16,7 +16,7 @@ Production preview (via Cloud SQL Auth Proxy on 5434):
     venv/Scripts/python scripts/send_deadline_alerts.py --lead-days 30
 
 Send only to yourself first:
-    venv/Scripts/python scripts/send_deadline_alerts.py --email kenny@superfun.studio --send
+    venv/Scripts/python scripts/send_deadline_alerts.py --email kenny@atlascircular.com --send
 
 Send to all active subscribers (marks reminder_sent on every deadline emailed):
     venv/Scripts/python scripts/send_deadline_alerts.py --send

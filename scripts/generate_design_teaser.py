@@ -14,6 +14,12 @@ TeaserLever per lever (headline = the "required" statement; direction = the top 
 bills = the deduped source bills with their ids; focus = the most common materials, from the DB), and
 writes the TS data module the dashboard imports. --dsn is only needed for the `focus` material chips;
 omit it to skip them.
+
+--from-db (needs --dsn) skips tmp/design_principles.json and builds the principles from the LIVE
+packaging signals instead — the same rows the members' guide serves (not superseded, not rejected,
+domain 'packaging' or 'both', reviewed corrections applied). Use it: the JSON predates the packaging/
+product tagging, so a teaser built from it listed tyre, battery and paint laws as packaging sources
+(the Irish Tyres Regulations 2007 under Reuse & Refill, 2026-11-27).
 """
 import argparse
 import json
@@ -79,14 +85,40 @@ def _confidence(e: dict) -> float:
         return 0.0
 
 
+def _principles_from_db(dsn: str | None) -> list[dict]:
+    """Principles aggregated from the live packaging signals (see --from-db)."""
+    if not dsn:
+        raise SystemExit("--from-db needs --dsn (or TARGET_DSN)")
+    from dataclasses import asdict
+    from app.synthesis.design_levers import DesignSignal, aggregate_principles
+    from app.synthesis.design_store import LIVE_SIGNAL_SQL
+
+    with psycopg2.connect(dsn, sslmode="disable") as conn, conn.cursor() as cur:
+        cur.execute(f"""
+            SELECT s.bill_id, b.state, b.bill_number, s.lever, s.obligation_type,
+                   coalesce(s.corrected_action, s.design_action), s.source_excerpt,
+                   s.threshold_value, s.threshold_unit, coalesce(s.confidence, 0)
+            FROM bill_design_signal s JOIN bills b ON b.id = s.bill_id
+            WHERE {LIVE_SIGNAL_SQL} AND s.domain IN ('packaging', 'both') AND b.ce_relevant
+                  AND b.status <> 'repealed'""")
+        signals = [DesignSignal(*row) for row in cur.fetchall()]
+    print(f"{len(signals)} live packaging signals")
+    return [asdict(p) for p in aggregate_principles(signals)]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dsn", default=None,
-                    help="Postgres DSN (via the Cloud SQL proxy) — used only for the material 'focus' "
-                         "chips. Omit to skip them.")
+                    help="Postgres DSN (via the Cloud SQL proxy) — used for the material 'focus' "
+                         "chips, and for --from-db. Omit to skip the chips.")
+    ap.add_argument("--from-db", action="store_true",
+                    help="Build from live packaging-domain signals in the DB instead of the JSON.")
     args = ap.parse_args()
+    import os
+    args.dsn = args.dsn or os.environ.get("TARGET_DSN")
 
-    principles = json.loads(PRINCIPLES.read_text(encoding="utf-8"))
+    principles = _principles_from_db(args.dsn) if args.from_db else json.loads(
+        PRINCIPLES.read_text(encoding="utf-8"))
 
     by_lever: dict[str, list] = {}
     for p in principles:

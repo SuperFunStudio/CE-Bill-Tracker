@@ -44,7 +44,7 @@ async def test_camara_fetch_reads_status_and_last_action_date():
     client._client = httpx.AsyncClient(transport=httpx.MockTransport(
         lambda req: httpx.Response(200, json=detail)))
     law = await client.fetch("2317473")
-    assert law.title == "PL 505/2022"
+    assert law.title == "Dispõe sobre logística reversa."  # the ementa, not the bare designation
     assert law.status == "failed"
     assert law.status_date == datetime.date(2022, 3, 9)
     assert law.last_action_date == datetime.date(2027, 2, 1)

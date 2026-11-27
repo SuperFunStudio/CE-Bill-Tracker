@@ -9,7 +9,7 @@
 # Create a channel once:
 #   gcloud beta monitoring channels create --project=ce-bill-tracker \
 #     --display-name="Security alerts" --type=email \
-#     --channel-labels=email_address=kenny@superfun.studio
+#     --channel-labels=email_address=kenny@atlascircular.com
 #   export SEC_ALERT_CHANNEL="projects/ce-bill-tracker/notificationChannels/NNN"
 #
 # Usage: SEC_ALERT_CHANNEL=projects/.../NNN bash scripts/setup_security_alerts.sh

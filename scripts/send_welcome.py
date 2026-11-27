@@ -20,10 +20,10 @@ Production preview (via Cloud SQL Auth Proxy on 5434):
 
 Preview the recap voice too:
     set ENABLE_WELCOME_RECAP=true
-    venv/Scripts/python scripts/send_welcome.py --email kenny@superfun.studio
+    venv/Scripts/python scripts/send_welcome.py --email kenny@atlascircular.com
 
 Send only to yourself first:
-    venv/Scripts/python scripts/send_welcome.py --email kenny@superfun.studio --send
+    venv/Scripts/python scripts/send_welcome.py --email kenny@atlascircular.com --send
 """
 import argparse
 import asyncio

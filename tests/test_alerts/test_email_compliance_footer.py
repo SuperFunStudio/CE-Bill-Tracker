@@ -33,10 +33,11 @@ def _render(**kwargs) -> str:
 
 
 class TestHtmlFooter:
-    def test_carries_address_publisher_and_privacy(self, address):
+    def test_carries_address_name_and_privacy(self, address):
         html = _render()
         assert "1924 Example St · San Diego, CA 92110" in html  # pipes become display separators
-        assert email_shell.PUBLISHER_NAME in html
+        assert "Atlas Circular" in html
+        assert "SUPERFUN" not in html.upper()  # publisher credit removed 2026-11-27
         assert PRIVACY_URL in html
         assert "Privacy Policy" in html
 
@@ -48,10 +49,10 @@ class TestHtmlFooter:
         assert "1924 Example St" in html and PRIVACY_URL in html
 
     def test_sits_below_the_masthead(self, address):
-        """Publisher attribution above the wordmark is what made the inbox preview read
-        'SUPERFUN STU…' — see docs/EMAIL_DELIVERABILITY.md."""
+        """Sender identity above the wordmark is what made the inbox preview read 'SUPERFUN STU…'
+        — see docs/EMAIL_DELIVERABILITY.md. The address line now carries the identity block."""
         html = _render()
-        assert html.index(email_shell.PUBLISHER_NAME) > html.index("</h1>")
+        assert html.index("1924 Example St") > html.index("</h1>")
 
     def test_missing_address_degrades_instead_of_exploding(self, monkeypatch):
         """An unset env var in a fresh deploy must cost us the address line, not every outbound
@@ -70,7 +71,7 @@ class TestPlainTextFooter:
         text = identity_text()
         assert "1924 Example St" in text
         assert PRIVACY_URL in text
-        assert email_shell.PUBLISHER_URL in text
+        assert "https://www.atlascircular.com" in text
 
     def test_hand_written_text_parts_get_it_appended(self, address, monkeypatch):
         """The two senders that build their own text/plain part bypass html_to_text, so the identity

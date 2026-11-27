@@ -34,10 +34,9 @@ class TestRendering:
     def test_wears_the_shared_masthead(self, render):
         html = render(LINK)
         assert "Atlas Circular" in html
-        # The studio byline was removed from the masthead across every template — it spent the
-        # reader's first glance (and the inbox preview snippet) on the publisher, not the message.
-        # It survives once in the footer identity block; what matters is that it's below the fold.
-        assert html.upper().index("SUPERFUN") > html.upper().index("</H1>")
+        # The studio byline left the masthead first (it spent the inbox preview snippet on the
+        # publisher), then the footer too (2026-11-27). No publisher credit anywhere.
+        assert "SUPERFUN" not in html.upper()
 
     @pytest.mark.parametrize("render", [render_verify_html, render_reset_html])
     def test_leads_with_inbox_preview_text(self, render):

@@ -58,6 +58,10 @@ JUNK_SQL = """
  WHERE ce_relevant AND (
    title ILIKE 'official journal%%' OR title ILIKE 'publications office%%'
    OR title ~ '^[a-z]{2,5}-\\d{4}-\\d+$'
+   -- EU recital sentence taken as the title (2026-11-27): "Directive 2008/98/EC provides general
+   -- calculation rules for...", "Directive 2000/53/EC should therefore be amended accordingly.",
+   -- "Decision 2000/738/EC is repealed. Article 5..." — an act number followed by a verb.
+   OR (region = 'EU' AND title ~* '^(Commission |Council )?(Implementing |Delegated )?(Directive|Decision|Regulation) (\\(E[UC]\\) )?(No )?[0-9]+/[0-9]+(/E[UC]+|/EEC)?( \\( ?[0-9]+ ?\\))? (provides|lays|requires|should|is|are|prohibits|amended|amends|sets|contains|establishes|was|has|obliges|allows)\\M')
  )
 """
 _WS = re.compile(r"\s+")
@@ -93,12 +97,13 @@ async def main() -> None:
     ap.add_argument("--only", choices=("eu", "se"), default=None, help="Repair one source only.")
     args = ap.parse_args()
 
-    dsn = args.dsn
+    import os
+    dsn = args.dsn or os.environ.get("TARGET_DSN")  # TARGET_DSN keeps the password off the command line
     if not dsn:
         from app.config import settings
         dsn = settings.database_url
 
-    conn = await asyncpg.connect(dsn)
+    conn = await asyncpg.connect(dsn, ssl=False)
     try:
         rows = await conn.fetch(JUNK_SQL)
         # Rate-limited politely: these are public research endpoints and the whole job is ~58 requests.

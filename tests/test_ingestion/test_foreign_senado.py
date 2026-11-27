@@ -83,7 +83,7 @@ async def test_discovery_keeps_only_senate_originated_bills():
 @pytest.mark.asyncio
 async def test_fetch_builds_the_tracked_bill():
     law = await _client([]).fetch("8307137")
-    assert law.title == "PL 2524/2022"
+    assert law.title == "Estabelece regras relativas à economia circular do plástico."  # the ementa, not the designation
     assert law.status == "in_committee"
     assert law.status_date == datetime.date(2022, 9, 27)
     assert law.last_action_date == datetime.date(2026, 10, 14)

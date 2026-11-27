@@ -426,7 +426,7 @@ class Settings(BaseSettings):
 
     # Where "request access / pricing" lead notifications go. Each capture also auto-replies to the
     # requester. Both sends are best-effort and require email_configured + a verified from-address.
-    access_request_notify_email: str = "kenny@superfun.studio"
+    access_request_notify_email: str = "kenny@atlascircular.com"
 
     # Stripe premium-seat billing + Firebase Auth. Dev reads sandbox keys from .env; prod pulls
     # STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET from Secret Manager (see cloudbuild --set-secrets).
@@ -441,7 +441,12 @@ class Settings(BaseSettings):
     stripe_pro_monthly_price_id: str = ""
     stripe_pro_annual_price_id: str = ""
     stripe_founding_coupon_id: str = ""
-    stripe_founding_trial_days: int = 90
+    # 0 since 2026-11-27: Atlas moved from subscription trials to engagements (Snapshots, Outlooks,
+    # project work). Checkout starts a paid subscription with no trial period.
+    stripe_founding_trial_days: int = 0
+    # Days of complimentary Pro granted on signup. 0 = no signup trial (2026-11-27, same reason); the
+    # signup endpoint still sends the account welcome once.
+    signup_trial_days: int = 0
     # Atlas Circular membership tiers below Pro.
     # Student is pay-what-you-wish MONTHLY — but Stripe's "customer chooses price" (custom_unit_amount)
     # only works for one-off prices, NOT subscriptions. So we don't use a fixed Price: our UI collects
@@ -476,7 +481,8 @@ class Settings(BaseSettings):
     # Emails allowed into the hidden /admin console (manage sign-ups, grant complimentary Pro, …).
     # Compared case-insensitively against the verified Firebase email. Override in prod via the
     # ADMIN_EMAILS env var — accepts a comma-separated list ("a@x.com,b@y.com") or a JSON array.
-    admin_emails: list[str] = ["kenny@superfun.studio"]
+    # kenny@superfun.studio stays until the founder's login moves to the atlascircular.com address.
+    admin_emails: list[str] = ["kenny@atlascircular.com", "kenny@superfun.studio"]
 
     # Our own accounts. They hold complimentary Pro so the paid product can be exercised end-to-end,
     # which means they look exactly like a real comped grant to any query that counts seats — four of

@@ -15,7 +15,7 @@ Production preview (via Cloud SQL Auth Proxy on 5434):
     venv/Scripts/python scripts/send_digest.py --window-days 30
 
 Send only to yourself first:
-    venv/Scripts/python scripts/send_digest.py --email kenny@superfun.studio --send
+    venv/Scripts/python scripts/send_digest.py --email kenny@atlascircular.com --send
 
 Send to all active subscribers:
     venv/Scripts/python scripts/send_digest.py --send

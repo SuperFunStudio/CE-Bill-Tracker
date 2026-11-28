@@ -1067,6 +1067,14 @@ class FeeScheduleResponse(BaseModel):
 # over-constraining them here would force lossy edits to the source of truth.
 
 
+class AtlasBillRef(BaseModel):
+    """The law's page on Atlas Circular. Carries the live bill_number and title because the bill
+    page's slug is built from them (billHref), and the static export only serves the exact slug."""
+    id: int
+    bill_number: str | None = None
+    title: str | None = None
+
+
 class ProducerAttributionRow(BaseModel):
     """One (jurisdiction, regime) attribution rule with its statutory grounding.
 
@@ -1103,7 +1111,12 @@ class ProducerAttributionRow(BaseModel):
     authorised_representative: dict | None = None
     registration_identifier: dict | None = None
     open_questions: list[str] = []
+    # The regulator's or official publisher's site. For most US rows this is an agency homepage,
+    # so the citation links to atlas_bill (the law's own page) and this is the secondary link.
     source_url: str | None = None
+    atlas_bill_id: int | None = None
+    # None when the bill is missing, not ce_relevant (so no page was built), or the lookup failed.
+    atlas_bill: AtlasBillRef | None = None
     notes: dict[str, str] = {}
 
 

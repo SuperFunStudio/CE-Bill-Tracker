@@ -59,7 +59,11 @@ export interface ProducerAttributionRow {
   authorised_representative: Record<string, unknown> | null;
   registration_identifier: Record<string, unknown> | null;
   open_questions: string[];
+  /** Regulator or official publisher site. For most US rows an agency homepage, so it is the secondary link. */
   source_url: string | null;
+  atlas_bill_id: number | null;
+  /** The law's page on Atlas Circular; null when that bill has no page. Link with billHref(). */
+  atlas_bill: { id: number; bill_number: string | null; title: string | null } | null;
   notes: Record<string, string>;
 }
 

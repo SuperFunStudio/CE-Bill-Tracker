@@ -21,6 +21,7 @@ row endpoints serve the full 40+ jurisdictions only to a Pro/admin caller and a 
 to everyone else (best-effort, never 401s). See docs/FEE_DATA_API_SPEC.md.
 """
 import json
+import logging
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import bindparam, select, text
@@ -64,6 +65,7 @@ from app.scoring.producer_attribution import (
 from app.synthesis.fee_kind import classify_fee_kind
 
 router = APIRouter(prefix="/compliance", tags=["compliance"])
+logger = logging.getLogger(__name__)
 
 # Final 2027 rates land October 2026 (see ca_sb54_fees.py module docstring); until then
 # these are the published draft ranges.
@@ -139,6 +141,25 @@ async def fee_schedule():
 # ---------------------------------------------------------------------------
 
 
+async def _atlas_bill_refs(db: AsyncSession, ids: set[int]) -> dict[int, dict]:
+    """Live {id, bill_number, title} for each attribution row's law, so the panel can link to its
+    Atlas page with the slug the static build generated. Only ce_relevant bills get a page, so any
+    other id gets no link. A failed lookup drops the links rather than the attribution answer."""
+    if not ids:
+        return {}
+    try:
+        res = await db.execute(
+            select(Bill.id, Bill.bill_number, Bill.title).where(
+                Bill.id.in_(ids), Bill.ce_relevant.is_(True)
+            )
+        )
+        return {i: {"id": i, "bill_number": n, "title": t} for i, n, t in res.all()}
+    except Exception:
+        logger.warning("producer-attribution: Atlas bill lookup failed; serving rows without links",
+                       exc_info=True)
+        return {}
+
+
 # Listed in the public schema since the "Who is the producer?" panel on /compliance became its
 # first frontend caller (it was shipped unlisted while no UI consumed it).
 @router.get(
@@ -162,6 +183,7 @@ async def producer_attribution(
         description="domestic_supplier | self_import | own_brand. Selects the branch in "
                     "jurisdictions where sourcing route flips liability (DE, IT, ES).",
     ),
+    db: AsyncSession = Depends(get_db),
 ):
     """Which party owes the packaging obligation, per jurisdiction and regime, with citations.
 
@@ -180,6 +202,9 @@ async def producer_attribution(
             for code in codes
         ) if r is not None
     ]
+    atlas_bills = await _atlas_bill_refs(db, {r["atlas_bill_id"] for r in rows if r.get("atlas_bill_id")})
+    for r in rows:
+        r["atlas_bill"] = atlas_bills.get(r.get("atlas_bill_id"))
     return ProducerAttributionResponse(
         rows=[ProducerAttributionRow(**r) for r in rows],
         count=len(rows),

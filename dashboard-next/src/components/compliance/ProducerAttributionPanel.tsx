@@ -6,6 +6,7 @@ import { track } from '@/lib/analytics';
 import { useScope, useScopeActive } from '@/components/scope/ScopeContext';
 import { attributionInScope, packagingInScope } from '@/lib/scope';
 import { streamLabel } from '@/lib/producerProfile';
+import { billHref } from '@/lib/utils';
 import {
   fetchProducerAttribution,
   REGIME_LABELS,
@@ -222,12 +223,24 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
       <p className="text-sm text-text-secondary">{row.because}</p>
 
       <p className="text-xs text-text-muted">
-        {row.source_url ? (
+        {row.atlas_bill ? (
+          <Link href={billHref(row.atlas_bill)} className="text-green-accent hover:underline">
+            {row.citation}
+          </Link>
+        ) : row.source_url ? (
           <a href={row.source_url} target="_blank" rel="noopener noreferrer" className="text-green-accent hover:underline">
             {row.citation}
           </a>
         ) : (
           row.citation
+        )}
+        {row.atlas_bill && row.source_url && (
+          <>
+            {' · '}
+            <a href={row.source_url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              Official source ↗
+            </a>
+          </>
         )}
       </p>
 

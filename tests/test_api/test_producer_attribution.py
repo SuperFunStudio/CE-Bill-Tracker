@@ -18,8 +18,39 @@ from app.scoring.producer_attribution import (
     resolve_attribution,
 )
 
+from app.database import get_db
+
+
+class _FakeResult:
+    def __init__(self, rows):
+        self._rows = rows
+
+    def all(self):
+        return self._rows
+
+
+class _FakeSession:
+    """Stands in for the DB behind the Atlas-bill link lookup. Holds (id, bill_number, title)
+    for the ce_relevant bills only, as the real query filters; `fail` simulates an outage."""
+    rows: list[tuple] = [(72452, "SB-582", "Relating to modernizing Oregon's recycling system.")]
+    fail = False
+
+    async def execute(self, _stmt):
+        if self.fail:
+            raise RuntimeError("db down")
+        return _FakeResult(self.rows)
+
+
+_fake_session = _FakeSession()
+
+
+async def _fake_db():
+    yield _fake_session
+
+
 app = FastAPI()
 app.include_router(router)
+app.dependency_overrides[get_db] = _fake_db
 client = TestClient(app)
 
 
@@ -364,3 +395,37 @@ def test_sourcing_not_flagged_unencoded_where_it_cannot_matter():
     for code in ("UK", "US-CA", "US-CO", "US-WA"):
         assert resolve_attribution(code, franchised=True, sourcing="own_brand")["sourcing_encoded"] is None, code
     assert resolve_attribution("US-OR", sourcing="self_import")["sourcing_encoded"] is False
+
+
+# --- Links to the law's Atlas page ---------------------------------------------------
+
+def test_every_entry_names_its_atlas_law_page():
+    """Each row links to the law it cites on Atlas, not just a regulator's homepage."""
+    for key, entry in ATTRIBUTION.items():
+        assert isinstance(entry.get("atlas_bill_id"), int), key
+    assert resolve_attribution("US-OR")["atlas_bill_id"] == 72452
+
+
+def test_endpoint_links_only_bills_that_have_a_page():
+    """The lookup returns live bill_number/title for slug-building; a row whose bill has no page
+    (not returned by the ce_relevant query) gets no link rather than a 404."""
+    resp = client.get("/compliance/producer-attribution")
+    assert resp.status_code == 200
+    rows = {r["jurisdiction"]: r for r in resp.json()["rows"]}
+    assert rows["US-OR"]["atlas_bill"] == {
+        "id": 72452, "bill_number": "SB-582", "title": "Relating to modernizing Oregon's recycling system.",
+    }
+    assert rows["US-CO"]["atlas_bill_id"] == 72416
+    assert rows["US-CO"]["atlas_bill"] is None
+
+
+def test_failed_bill_lookup_keeps_the_answer_and_drops_only_the_link():
+    _fake_session.fail = True
+    try:
+        resp = client.get("/compliance/producer-attribution", params={"jurisdiction": "US-OR"})
+    finally:
+        _fake_session.fail = False
+    assert resp.status_code == 200
+    row = resp.json()["rows"][0]
+    assert row["rule"] == "first_seller"
+    assert row["atlas_bill"] is None

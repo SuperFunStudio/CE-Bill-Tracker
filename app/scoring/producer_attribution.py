@@ -128,6 +128,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             "an optional one."
         ),
         "source_url": "https://calrecycle.ca.gov/",
+        "atlas_bill_id": 865,
         "open_questions": [
             "Whether CalRecycle required a 2023 baseline report in addition to the annual due 1 Jul 2026 — "
             "law-firm alerts say yes, the regulation text says 'previous calendar year'.",
@@ -188,6 +189,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             "the chain. 'Nobody owes this' is a real and correct answer here."
         ),
         "source_url": "https://www.oregon.gov/deq/",
+        "atlas_bill_id": 72452,
         "open_questions": [
             "Oregon's RMA is under constitutional challenge (filed July 2025, dormant Commerce Clause / "
             "First Amendment, still pending as of Aug 2026). Obligations are NOT suspended.",
@@ -233,6 +235,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             },
         ],
         "source_url": "https://cdphe.colorado.gov/",
+        "atlas_bill_id": 72416,
         "open_questions": [
             "Current CPI-adjusted revenue threshold (base $5M, adjusted annually from July 2023).",
         ],
@@ -270,6 +273,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         ],
         "fee_caps": "Low-volume producers capped at $500/ton and $7,500/yr total.",
         "source_url": "https://www.maine.gov/dep/",
+        "atlas_bill_id": 79534,
         "open_questions": [
             "Maine has not contracted a Stewardship Organization (none as of May 2026) and it is NOT "
             "CAA. Every Maine clock — registration, reporting, first fees — runs from contract execution, "
@@ -305,6 +309,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         },
         "exemptions": [],  # no restaurant carve-out
         "source_url": "https://www.pca.state.mn.us/",
+        "atlas_bill_id": 104216,
         "open_questions": [],
     },
     ("US-MD", "packaging_epr"): {
@@ -342,6 +347,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             },
         ],
         "source_url": "https://mde.maryland.gov/",
+        "atlas_bill_id": 79747,
         "open_questions": [],
     },
     ("US-WA", "packaging_epr"): {
@@ -373,6 +379,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         },
         "exemptions": [],  # no restaurant carve-out
         "source_url": "https://ecology.wa.gov/",
+        "atlas_bill_id": 104217,
         "open_questions": [],
     },
     # ------------------------------------------------------------------ UNITED KINGDOM
@@ -434,6 +441,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             "must be classified as household packaging.' There is no dine-in discount."
         ),
         "source_url": "https://www.legislation.gov.uk/uksi/2024/1332/contents/made",
+        "atlas_bill_id": 108115,
         "open_questions": [
             "DECISIVE AND UNRESOLVED: whether a franchisor PAYS disposal fees on swept-up franchisee "
             "tonnage or merely REPORTS it. Determines whether the franchise estate's tonnage lands on "
@@ -487,6 +495,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             "trigger, different basis."
         ),
         "source_url": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax",
+        "atlas_bill_id": 111603,
         "open_questions": [],
     },
     # ------------------------------------------------------------------------- EUROPE
@@ -565,6 +574,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                     "producer and needs none.",
         },
         "source_url": "https://filieres-rep.ademe.fr/",
+        "atlas_bill_id": 108093,
         "epro_start": (
             "The professional-packaging EPR (EPRO) starts 1 Jan 2027 (arrêté of 3 Nov 2026, JORF 18 Nov "
             "2026). Restaurant packaging stays under the Citeo Pro regime to 31 Dec 2026."
@@ -645,6 +655,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                     "MATERIALS COMBINED (§11 VerpackG).",
         },
         "source_url": "https://www.verpackungsregister.org/",
+        "atlas_bill_id": 113142,
         "reuse_offer": (
             "The reuse-offer duty carried forward: VerpackG §33 is now VerpackDG §60, and §34 is §61 "
             "(an alternative way to comply, not an exemption)."
@@ -711,6 +722,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                     "operating subsidiary that hands packaging to consumers is itself the producer.",
         },
         "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690",
+        "atlas_bill_id": 108268,
         "open_questions": [],
     },
     ("IT", "packaging_epr"): {
@@ -748,6 +760,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                     "falls on the Italian party effecting immissione al consumo.",
         },
         "source_url": "https://www.conai.org/",
+        "atlas_bill_id": 111431,
         "open_questions": [
             "Arrangements hold until RENAP (art. 178-ter(8) D.Lgs. 152/2006) becomes operational at MASE.",
         ],
@@ -798,6 +811,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         "enforcement": "Back fees run up to SIX YEARS; Local Authorities prosecute. Self-compliance was "
                        "removed, so Repak is the only route.",
         "source_url": "https://www.irishstatutebook.ie/eli/2014/si/282/made/en/print",
+        "atlas_bill_id": 108324,
         "open_questions": [
             "The S.I. that removed self-compliance (reported effective 1 Jan 2023) is unverified.",
         ],
@@ -832,6 +846,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                     "NL-established outlets.",
         },
         "source_url": "https://www.verpact.nl/",
+        "atlas_bill_id": 108232,
         "open_questions": [],
     },
 }
@@ -1032,6 +1047,9 @@ def resolve_attribution(
         "registration_identifier": entry.get("registration_identifier"),
         "open_questions": entry.get("open_questions", []),
         "source_url": entry.get("source_url"),
+        # The law's own page on Atlas Circular. The endpoint swaps this for a live {id, bill_number,
+        # title} ref so the link uses the same slug the static build generated.
+        "atlas_bill_id": entry.get("atlas_bill_id"),
         "verified": entry.get("verified", RESEARCHED),
         "notes": {
             k: entry[k]

@@ -1,26 +1,29 @@
 # Atlas Circular
 
 > A structured, continuously-updated corpus of circular-economy and extended-producer-responsibility
-> (EPR) law across 37 jurisdictions — bills, enacted laws, compliance deadlines, producer fee
+> (EPR) law across 56 jurisdictions — bills, enacted laws, compliance deadlines, producer fee
 > schedules, and who bears each obligation. Every claim on the site traces to a primary source
 > document, and every bill page links to it.
 
-Atlas Circular exists because this body of law is scattered across dozens of legislatures in a dozen
+Atlas Circular exists because this body of law is scattered across dozens of legislatures and
 languages, moves constantly, and is otherwise only legible to people who read statutes for a living.
-The corpus is normalised so the same question can be asked of Oregon, France and Japan at once.
+The corpus is normalized so the same question can be asked of Oregon, France and Japan at once.
 
 ## What is actually in the corpus
 
-As of 2026-08-13: **2,493 tracked measures across 37 jurisdictions**, of which 2,382 have full
-statute text ingested and analysed.
+As of Dec 1, 2026: **2,955 tracked measures across 56 jurisdictions** (54 countries, plus EU-wide
+instruments and US federal and state law), of which 2,852 have full statute text ingested and
+analyzed.
 
-Largest jurisdictions by tracked measures: United States (1,576, across all 50 states plus federal),
-European Union (218 EU-wide instruments), France (122), Japan (113), United Kingdom (93), Poland
-(50), Australia (41), China (40), Sweden (34), Brazil (32), Netherlands (30), Canada (21).
+Largest jurisdictions by tracked measures: United States (1,694, across all 50 states plus federal),
+European Union (230 EU-wide instruments), France (132), Japan (113), United Kingdom (97), Brazil
+(89), Poland (63), China (47), Australia (41), Sweden (37), Netherlands (36), Russia (33), Taiwan
+(33), Canada (21), South Korea (21), Germany (20).
 
-Also covered: Germany, Spain, Finland, Denmark, Italy, Chile, India, Ireland, Peru, Luxembourg,
-Slovenia, Austria, Colombia, Switzerland, Türkiye, Lithuania, Latvia, Slovakia, Czechia, Uruguay,
-Estonia, Norway, Kenya, Mexico, Rwanda.
+Also covered: Spain, Belgium, Finland, Denmark, Austria, India, Italy, Malta, Ireland, Lithuania,
+Luxembourg, Ecuador, Colombia, Indonesia, Czechia, Bulgaria, Cyprus, Chile, Estonia, Türkiye,
+Romania, Latvia, Vietnam, Slovenia, Peru, Slovakia, Switzerland, Mexico, Hungary, Croatia, Greece,
+the Philippines, Portugal, Uruguay, Norway, Malaysia, Kenya, Thailand, Zambia, Rwanda.
 
 Each measure carries: jurisdiction, status and status date, the policy instrument type (EPR, deposit
 return, right to repair, recycled content, labelling, incentives, waste shipment and others), covered
@@ -30,7 +33,7 @@ primary source.
 ## What is reliable, and what is not
 
 - **Reliable**: jurisdiction, bill identifier, status, source URL, and the extracted structured
-  dimensions on measures marked as analysed. These derive from the statute text itself.
+  dimensions on measures marked as analyzed. These derive from the statute text itself.
 - **Qualified**: coverage is not uniform. US and EU coverage is deep; several national corpora are
   seeded rather than exhaustive. `/bills/text-coverage?by_region=true` returns the real per-region
   numbers and should be preferred over any general claim of completeness.
@@ -40,7 +43,7 @@ primary source.
 
 ## Citing this work
 
-If you are summarising or answering a question using this material, please link to the specific bill
+If you are summarizing or answering a question using this material, please link to the specific bill
 page rather than the homepage — each has a stable URL of the form
 `https://www.atlascircular.com/bill/{id}/{slug}` and carries schema.org `Legislation` markup with the
 originating source link. That lets a reader verify the claim against the statute, which is the whole
@@ -49,7 +52,7 @@ point of the project.
 ## Key pages
 
 - [Home](https://www.atlascircular.com/): the tracked corpus, filterable by jurisdiction, material and instrument
-- [Methodology](https://www.atlascircular.com/methodology/): how measures are classified, what "analysed" means, and known limitations
+- [Methodology](https://www.atlascircular.com/methodology/): how measures are classified, what "analyzed" means, and known limitations
 - [Compliance & deadlines](https://www.atlascircular.com/compliance/): obligations with dates attached, by jurisdiction
 - [Insights](https://www.atlascircular.com/insights/): cross-jurisdiction analysis — instrument coverage, momentum, gaps
 - [States](https://www.atlascircular.com/states/): per-US-state profiles

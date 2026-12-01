@@ -1,8 +1,11 @@
 // Pre-renders the read-heavy list endpoints to static JSON under public/data/.
 // These ship inside the Next static export and are served from the CDN, so the
 // dashboard's first paint (and all client-side bill search) never waits on the
-// Cloud Run API and never shows "0 bills". The live API still backs detail pages,
-// company search, and exposure briefs — this only covers the summary lists.
+// Cloud Run API and never shows "0 bills". The live API still backs company search
+// and exposure briefs.
+//
+// It also bakes each bill's detail + text into .build-data/ (NOT public/) for the
+// static /bill pages to read from disk during `next build`. See bakeBillPages().
 //
 // Run from the dashboard-next/ directory:
 //   NEXT_PUBLIC_API_BASE_URL=https://…run.app node scripts/build-snapshot.mjs
@@ -10,12 +13,24 @@
 // A failed endpoint is logged and skipped (its JSON simply isn't written) rather
 // than aborting — the frontend degrades to live + localStorage for anything missing.
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? process.env.SNAPSHOT_API_URL ?? 'http://localhost:8000';
-const OUT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_DIR = resolve(ROOT, 'public', 'data');
+
+// Per-bill page data (detail + full text), baked for the /bill/[id]/[slug] static pages. Deliberately
+// OUTSIDE public/: those pages publish one bill at a time, but a folder of every bill's text and
+// compliance record on the CDN would be the corpus-wide bulk harvest the API gates. Read by
+// src/lib/buildBillData.ts during `next build` and never shipped. Must match BUILD_DATA_DIR there.
+const BILL_DATA_DIR = resolve(ROOT, '.build-data', 'bills');
+// 8 bills at a time, detail and text in parallel = at most 16 requests in flight, which one API
+// instance's DB pool (5 + 10 overflow) absorbs. Before this existed, the same ~6k requests ran inside
+// Next's page workers one page at a time and took ~11 minutes of a ~22-minute deploy.
+const BILL_CONCURRENCY = Number(process.env.SNAPSHOT_BILL_CONCURRENCY ?? 8);
+const BILL_ATTEMPTS = 4;
 
 // name → API path. `name` is also the localStorage key and the snapshot file the
 // frontend reads (lib/snapshot.ts SNAPSHOTS must list the same names).
@@ -69,12 +84,86 @@ async function fetchJson(path) {
   }
 }
 
+class HttpError extends Error {
+  constructor(status, path) {
+    super(`HTTP ${status} ${path}`);
+    this.status = status;
+  }
+}
+
+/** GET with retries on network errors, timeouts, 429 and 5xx. Any other 4xx is final. */
+async function fetchJsonRetry(path) {
+  for (let attempt = 1; ; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(`${API}${path}`, { signal: controller.signal });
+      if (!res.ok) throw new HttpError(res.status, path);
+      return await res.json();
+    } catch (err) {
+      const retryable = !(err instanceof HttpError) || err.status === 429 || err.status >= 500;
+      if (!retryable || attempt >= BILL_ATTEMPTS) throw err;
+      await new Promise(r => setTimeout(r, 500 * 2 ** (attempt - 1)));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}
+
+/**
+ * Writes .build-data/bills/<id>.json = { detail, text } for every bill in the corpus snapshot, plus
+ * .build-data/meta.json. A bill that still fails after retries is left out and listed in meta; its
+ * page falls back to a live fetch at render time, and that fetch fails the build rather than shipping
+ * the page as a 404 (see src/lib/buildBillData.ts).
+ */
+async function bakeBillPages(bills) {
+  const started = Date.now();
+  await rm(resolve(BILL_DATA_DIR, '..'), { recursive: true, force: true });
+  await mkdir(BILL_DATA_DIR, { recursive: true });
+
+  const ids = bills.map(b => b.id);
+  const failed = [];
+  let written = 0;
+  let next = 0;
+
+  async function worker() {
+    while (next < ids.length) {
+      const id = ids[next++];
+      try {
+        const [detail, text] = await Promise.all([
+          fetchJsonRetry(`/bills/${id}`),
+          fetchJsonRetry(`/bills/${id}/text`),
+        ]);
+        await writeFile(resolve(BILL_DATA_DIR, `${id}.json`), JSON.stringify({ detail, text }));
+        written += 1;
+      } catch (err) {
+        failed.push({ id, error: err.message });
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(BILL_CONCURRENCY, ids.length) }, worker));
+
+  await writeFile(
+    resolve(BILL_DATA_DIR, '..', 'meta.json'),
+    JSON.stringify({ generated_at: new Date().toISOString(), api: API, count: written, failed }),
+  );
+  const secs = ((Date.now() - started) / 1000).toFixed(0);
+  console.log(`[snapshot] ✓ bill pages: ${written}/${ids.length} baked to .build-data/bills in ${secs}s`);
+  if (failed.length) {
+    console.warn(
+      `[snapshot] ✗ ${failed.length} bill(s) not baked; their pages will fetch live: ` +
+        failed.slice(0, 10).map(f => `${f.id} (${f.error})`).join(', '),
+    );
+  }
+}
+
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
   console.log(`[snapshot] source API: ${API}`);
 
   const counts = {};
   let ok = 0;
+  let corpus = null;
 
   for (const { name, path } of ENDPOINTS) {
     try {
@@ -86,6 +175,7 @@ async function main() {
         throw new Error(`only ${Array.isArray(data) ? data.length : 'non-array'} rows, expected >= ${floor}`);
       }
       await writeFile(resolve(OUT_DIR, `${name}.json`), JSON.stringify(data));
+      if (name === 'bills') corpus = data;
       counts[name] = Array.isArray(data) ? data.length : null;
       ok += 1;
       console.log(`[snapshot] ✓ ${name}: ${counts[name] ?? 'object'} -> public/data/${name}.json`);
@@ -101,6 +191,18 @@ async function main() {
   );
 
   console.log(`[snapshot] wrote ${ok}/${ENDPOINTS.length} endpoints + meta.json`);
+
+  // Only from the corpus snapshot just written, so the baked set is exactly the set of pages
+  // generateStaticParams will build. No corpus snapshot → nothing baked; pages fetch live as before.
+  if (corpus) {
+    try {
+      await bakeBillPages(corpus);
+    } catch (err) {
+      console.warn(`[snapshot] ✗ bill pages: ${err.message}; pages will fetch live`);
+    }
+  } else {
+    await rm(resolve(BILL_DATA_DIR, '..'), { recursive: true, force: true });
+  }
   if (ok === 0) {
     // Nothing fetched — surface a non-zero exit so the build log flags it, but the
     // cloudbuild step swallows it with `|| true` so the deploy still proceeds.

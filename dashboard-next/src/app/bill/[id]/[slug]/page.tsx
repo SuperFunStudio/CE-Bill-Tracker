@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
-import { fetchBill, fetchBillOutcomeIndex, fetchBillText, fetchCompliancePathways } from '@/lib/api';
+import { fetchBillOutcomeIndex, fetchCompliancePathways } from '@/lib/api';
+import { loadBuildBill, loadBuildBillText } from '@/lib/buildBillData';
 import { loadBuildCorpus } from '@/lib/buildCorpus';
 import type { BillDetail, BillFullText, BillOutcome, BillSummary, CompliancePathway } from '@/lib/types';
 import {
@@ -28,14 +29,10 @@ const SITE_URL = 'https://www.atlascircular.com';
 // internal links and the sitemap always use the canonical slug, and the canonical tag dedupes anyway.
 export const dynamicParams = false;
 
-/** One bill's detail, deduped so generateMetadata and the page body don't double-fetch it at build. */
-const getBill = cache(async (id: number): Promise<BillDetail | null> => {
-  try {
-    return await fetchBill(id);
-  } catch {
-    return null;
-  }
-});
+/** One bill's detail, deduped so generateMetadata and the page body don't double-read it at build.
+ *  Read from the build's baked data, else live with retries. null only for a real API 404; any other
+ *  failure throws and fails the build, so a blip can't publish the page as "not found". */
+const getBill = cache(async (id: number): Promise<BillDetail | null> => loadBuildBill(id));
 
 /** The full ce_relevant corpus, read once for generateStaticParams — from the build's baked snapshot
  *  when it exists, else live. See lib/buildCorpus. */
@@ -45,13 +42,7 @@ const getAllBills = cache(async (): Promise<BillSummary[]> => {
 
 /** One bill's ingested full statute text — server-rendered into the page (the reason to visit the
  *  page vs. the quick-look modal, and unique content for search). null when not yet ingested. */
-const getBillText = cache(async (id: number): Promise<BillFullText | null> => {
-  try {
-    return await fetchBillText(id);
-  } catch {
-    return null;
-  }
-});
+const getBillText = cache(async (id: number): Promise<BillFullText | null> => loadBuildBillText(id));
 
 /**
  * Every compliance pathway, indexed by bill id — fetched ONCE for the whole static build (~1k rows)

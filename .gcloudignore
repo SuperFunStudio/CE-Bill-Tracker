@@ -45,6 +45,7 @@ dashboard-next/.next/
 # regenerates it with `npm run build` before deploy-firebase, so uploading the local copy only made
 # the source tarball 50x bigger (505 MiB on 2026-10-23, a 22-minute build).
 dashboard-next/out/
+dashboard-next/.build-data/
 
 # Build artifacts
 dist/

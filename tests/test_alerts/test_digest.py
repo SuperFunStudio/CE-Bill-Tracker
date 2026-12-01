@@ -5,8 +5,8 @@ from app.alerts.digest import (
     DigestContent,
     StatusChangeItem,
     _merge_subs_by_email,
-    newly_tracked_activity_floor,
     render_digest_html,
+    render_digest_subject,
     subscription_matches_bill,
     subscription_matches_federal,
 )
@@ -146,26 +146,9 @@ class TestEventDatedWindow:
 
     Both bill sections filtered purely on ingestion timestamps — `BillChange.detected_at` and
     `Bill.created_at` — so any re-ingest or historical backfill republished old law as current
-    movement. The SQL now also bounds the legislative date; these tests pin the boundary the query
-    uses and the dateline the reader sees.
+    movement. The SQL now also bounds the legislative date to the window's start (for newly tracked
+    bills too, since 2026-12-01 — see NJ A-5462 below); these tests pin what the reader sees.
     """
-
-    def test_newly_tracked_floor_is_three_windows_back(self):
-        """Lenient enough for a bill introduced weeks before we first saw it; strict enough that a
-        2025 enactment ingested in 2026 cannot present itself as this month's news."""
-        since = datetime(2026, 7, 8, tzinfo=timezone.utc)
-        now = datetime(2026, 8, 7, tzinfo=timezone.utc)  # 30-day window
-        floor = newly_tracked_activity_floor(since, now)
-        assert floor == date(2026, 5, 9)
-        assert date(2025, 8, 15) < floor  # IL HB-3098's real enactment date, excluded
-
-    def test_floor_scales_with_the_window(self):
-        """A weekly digest gets a proportionally tighter floor than a monthly one — the guard is
-        relative to the cadence, not a hardcoded number of days."""
-        now = datetime(2026, 8, 7, tzinfo=timezone.utc)
-        weekly = newly_tracked_activity_floor(now - timedelta(days=7), now)
-        monthly = newly_tracked_activity_floor(now - timedelta(days=30), now)
-        assert weekly > monthly
 
     def test_status_change_line_carries_the_action_date(self):
         """'Enacted' with no date, inside a monthly roundup, asserts 'this month'."""
@@ -189,4 +172,63 @@ class TestEventDatedWindow:
             ]
         )
         html = render_digest_html(_sub(), content, "monthly")
-        assert "15 Aug 2025" in html
+        assert "Aug 15, 2025" in html  # US dates, house style
+
+
+def _new_bill(**kw) -> Bill:
+    b = MagicMock(spec=Bill)
+    b.id = kw.get("id", 90210)
+    b.state = "NJ"
+    b.bill_number = "A-5462"
+    b.title = '"Fair Repair Act"; concerns repairs to certain consumer electronics.'
+    b.instrument_type = "right_to_repair"
+    b.policy_stance = None
+    b.last_action_date = kw.get("last_action_date", date(2026, 11, 12))
+    b.status_date = kw.get("status_date", None)
+    return b
+
+
+class TestNewlyTrackedRows:
+    """The Dec 1, 2026 digest listed NJ A-5462 as newly tracked with no date; the bill's page showed
+    its last action in September. Rows are now dated, and links are tagged so clicks are measurable."""
+
+    def test_new_bill_row_carries_its_last_action_date(self):
+        html = render_digest_html(_sub(), DigestContent(new_bills=[_new_bill()]), "monthly")
+        assert "Last action Nov 12, 2026" in html
+
+    def test_undated_new_bill_renders_without_a_date_line(self):
+        bill = _new_bill(last_action_date=None, status_date=None)
+        html = render_digest_html(_sub(), DigestContent(new_bills=[bill]), "monthly")
+        assert "Last action" not in html
+
+    def test_bill_links_carry_utm_tags(self):
+        html = render_digest_html(_sub(), DigestContent(new_bills=[_new_bill()]), "monthly")
+        assert "/?bill=90210&utm_source=atlas_alert&utm_medium=email&utm_campaign=monthly_digest" in html
+
+    def test_overflow_link_carries_utm_tags(self):
+        content = DigestContent(new_bills=[_new_bill()], new_overflow=3)
+        html = render_digest_html(_sub(), content, "weekly")
+        assert "+3 more" in html
+        assert "utm_campaign=weekly_digest" in html
+
+
+class TestDigestCopy:
+    def test_subject_is_singular_for_one_update_and_names_no_topic(self):
+        subject = render_digest_subject(DigestContent(new_bills=[_new_bill()]), "monthly")
+        assert subject == "Your monthly Atlas Circular digest — 1 update"
+        assert "EPR" not in subject
+
+    def test_subject_is_plural_otherwise(self):
+        content = DigestContent(new_bills=[_new_bill()], new_overflow=2)
+        assert render_digest_subject(content, "weekly").endswith("— 3 updates")
+
+    def test_dateline_is_singular_for_one_update(self):
+        html = render_digest_html(_sub(), DigestContent(new_bills=[_new_bill()]), "monthly")
+        assert "1 update ·" in html
+        assert "1 updates" not in html
+
+    def test_no_pro_referral_offer_in_the_footer(self):
+        """/pricing sells engagements now; the email footer no longer pushes a free month of Pro."""
+        html = render_digest_html(_sub(), DigestContent(new_bills=[_new_bill()]), "monthly")
+        assert "month of Pro" not in html
+        assert "Get your link" not in html

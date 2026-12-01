@@ -24,7 +24,7 @@ import structlog
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.alerts.applinks import bill_url
+from app.alerts.applinks import bill_url, with_utm
 from app.alerts.retention import filter_retained_subscriptions
 from app.alerts.unsubscribe import unsubscribe_url
 from app.models import AlertSubscription, Bill, BillChange, FederalAction
@@ -206,17 +206,6 @@ class DigestContent:
         )
 
 
-def newly_tracked_activity_floor(since: datetime, now: datetime | None = None) -> date:
-    """Oldest legislative action a *newly tracked* bill may carry and still count as news.
-
-    Three digest windows back: lenient enough that a bill introduced weeks before we first saw it
-    still makes the roundup, strict enough that a historical backfill (2023 and 2025 laws arriving
-    in bulk) cannot present itself as this month's activity.
-    """
-    now = now or datetime.now(since.tzinfo)
-    return (since - (now - since) * 2).date()
-
-
 async def _load_candidates(
     db: AsyncSession, since: datetime
 ) -> tuple[list[StatusChangeItem], list[Bill], list[FederalAction]]:
@@ -230,6 +219,11 @@ async def _load_candidates(
     Any backfill of historical law would otherwise republish itself as current movement.
 
     Federal actions were always correct here: they filter on `published_date`, a real-world date.
+
+    All three sections now share one legislative-date floor: the start of the window. "Newly tracked"
+    used to allow three windows back, so a bill first ingested in November with its last action in
+    September headlined the December 1 digest (NJ A-5462, 2026-12-01) and the reader landed on a page
+    last updated two months earlier. A bill we pick up late is still in the Atlas; it just isn't news.
     """
     # Status changes: most recent first, joined to their bill.
     change_rows = (
@@ -257,12 +251,8 @@ async def _load_candidates(
         for c, bill in change_rows
     ]
 
-    # "Newly tracked" legitimately means new to us, so this section keeps its ingestion-time filter —
-    # but a bill is only news if the legislature touched it recently too. The grace window is wider
-    # than the digest's own (a bill introduced six weeks ago and ingested today is still worth
-    # surfacing in a monthly roundup); what it excludes is the historical backfill — laws enacted in
-    # 2023 or 2025 arriving in bulk and reading as this month's activity.
-    stale_before = newly_tracked_activity_floor(since)
+    # "Newly tracked" means new to us (created_at in the window) AND acted on by the legislature in
+    # the same window. Same NULL rule as status changes: an undated bill can't be shown to be current.
     new_bills = list(
         (
             await db.execute(
@@ -270,7 +260,7 @@ async def _load_candidates(
                 .where(
                     Bill.created_at >= since,
                     Bill.ce_relevant.is_(True),
-                    func.coalesce(Bill.last_action_date, Bill.status_date) >= stale_before,
+                    func.coalesce(Bill.last_action_date, Bill.status_date) >= since.date(),
                 )
                 .order_by(Bill.created_at.desc())
             )
@@ -530,15 +520,35 @@ from app.alerts.email_shell import (  # noqa: E402  (re-export for downstream em
 from app.alerts.email_shell import DASHBOARD_URL as _DASHBOARD_URL
 
 
+def _updates(n: int) -> str:
+    return f"{n} update" if n == 1 else f"{n} updates"
+
+
+def _us_date(d: date) -> str:
+    """House style: "Sep 12, 2026" (US dates, see the Nov 2026 copy revision)."""
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def _campaign(period_label: str) -> str:
+    """GA4 utm_campaign for a digest's in-app links: "monthly_digest", "weekly_digest"."""
+    return f"{period_label.replace(' ', '_').lower()}_digest"
+
+
 def render_digest_subject(content: DigestContent, period_label: str) -> str:
-    return f"Your {period_label} EPR digest — {content.total} updates"
+    # No "EPR": subscribers follow right to repair, recycled content, deposit return and more, and a
+    # Right to Repair bill under an "EPR digest" subject reads as a mis-send.
+    return f"Your {period_label} Atlas Circular digest — {_updates(content.total)}"
 
 
-def _byline(b: Bill, extra: str = "") -> str:
+def _byline(b: Bill, campaign: str, extra: str = "") -> str:
     """A serif headline line: 'CA SB 54 · Extended Producer Responsibility'. The bill number links
-    into the app (the detail panel), not the external legislature page — see applinks.bill_url."""
+    into the app (the detail panel), not the external legislature page — see applinks.bill_url.
+
+    The link carries UTM tags (`campaign`, e.g. "monthly_digest"). Email click tracking is off — the
+    branded click host's certificate is broken — so these tags are the only way GA4 can tell a click
+    from the digest apart from a direct visit."""
     return (
-        f'<a href="{bill_url(b.id)}" style="color:{_ACCENT};text-decoration:none;font-weight:bold;">'
+        f'<a href="{with_utm(bill_url(b.id), campaign)}" style="color:{_ACCENT};text-decoration:none;font-weight:bold;">'
         f"{b.state} {b.bill_number or 'Bill'}</a>"
         f'<span style="color:{_MUTED};"> · {topic_label(b.instrument_type)}</span>{extra}'
     )
@@ -549,6 +559,7 @@ def render_digest_html(
 ) -> str:
     """Render one subscriber's digest as a Gazette-styled HTML email body."""
     sections: list[str] = []
+    campaign = _campaign(period_label)
 
     if content.status_changes:
         rows = ""
@@ -558,7 +569,7 @@ def render_digest_html(
             # "Enacted" with no date reads as "this month" — which is precisely the claim that was
             # wrong when a 2025 enactment was re-ingested into a 2026 digest.
             acted = b.last_action_date or b.status_date
-            when = f" · {acted.strftime('%d %b %Y').lstrip('0')}" if acted else ""
+            when = f" · {_us_date(acted)}" if acted else ""
             stance = ""
             if b.policy_stance == "advances":
                 stance = f' <span style="color:{_ACCENT};">▲ advances</span>'
@@ -567,25 +578,34 @@ def render_digest_html(
             rows += f"""
       <tr>
         <td style="padding:12px 0;border-bottom:1px solid {_RULE};font:15px {_SERIF};color:{_INK};">
-          {_byline(b, stance)}<br>
+          {_byline(b, campaign, stance)}<br>
           <span style="color:{_INK_SOFT};">{(b.title or '')[:140]}</span><br>
           <span style="color:{_MUTED};font-size:13px;">
             {_status_label(item.old_status)} → <strong>{_status_label(item.new_status)}</strong>{when}</span>
         </td>
       </tr>"""
-        sections.append(_section("Bill Status Changes", rows, content.status_overflow))
+        sections.append(_section("Bill Status Changes", rows, content.status_overflow, campaign))
 
     if content.new_bills:
         rows = ""
         for b in content.new_bills:
+            # Dated like the status rows. Undated, "newly tracked" reads as "new this month" — and a
+            # reader who clicks through to a page last touched months ago feels misled.
+            acted = b.last_action_date or b.status_date
+            when = (
+                f'<br><span style="color:{_MUTED};font-size:13px;">'
+                f"Last action {_us_date(acted)}</span>"
+                if acted
+                else ""
+            )
             rows += f"""
       <tr>
         <td style="padding:12px 0;border-bottom:1px solid {_RULE};font:15px {_SERIF};color:{_INK};">
-          {_byline(b)}<br>
-          <span style="color:{_INK_SOFT};">{(b.title or '')[:140]}</span>
+          {_byline(b, campaign)}<br>
+          <span style="color:{_INK_SOFT};">{(b.title or '')[:140]}</span>{when}
         </td>
       </tr>"""
-        sections.append(_section("Newly Tracked Bills", rows, content.new_overflow))
+        sections.append(_section("Newly Tracked Bills", rows, content.new_overflow, campaign))
 
     if content.federal_actions:
         rows = ""
@@ -602,13 +622,13 @@ def render_digest_html(
           <span style="color:{_INK_SOFT};">{(a.title or '')[:140]}</span>
         </td>
       </tr>"""
-        sections.append(_section("Federal Actions", rows, content.federal_overflow))
+        sections.append(_section("Federal Actions", rows, content.federal_overflow, campaign))
 
     body = "\n".join(sections)
     scope = " · ".join(
         filter(None, [_topics_summary(sub), _materials_summary(sub), _jurisdictions_summary(sub)])
     )
-    dateline = f"{period_label.capitalize()} edition · {content.total} updates · {scope}"
+    dateline = f"{period_label.capitalize()} edition · {_updates(content.total)} · {scope}"
     colophon = (
         "You're receiving this because you subscribed to Atlas Circular updates.<br>"
         f'<a href="{unsubscribe_url(sub.id)}" style="color:{_MUTED};text-decoration:underline;">'
@@ -619,16 +639,15 @@ def render_digest_html(
         dateline=dateline,
         colophon=colophon,
         body_padding="8px 28px 24px",
-        referral=True,  # recurring engagement mail to an opted-in reader — the best-fit surface
     )
 
 
-def _section(heading: str, rows: str, overflow: int = 0) -> str:
+def _section(heading: str, rows: str, overflow: int = 0, campaign: str | None = None) -> str:
     more = ""
     if overflow > 0:
         more = (
             f'\n  <p style="font:italic 13px {_SERIF};color:{_MUTED};margin:8px 0 0;">'
-            f'+{overflow} more — <a href="{_DASHBOARD_URL}" style="color:{_ACCENT};">'
+            f'+{overflow} more — <a href="{with_utm(_DASHBOARD_URL, campaign) if campaign else _DASHBOARD_URL}" style="color:{_ACCENT};">'
             "view all in the dashboard</a>.</p>"
         )
     return f"""

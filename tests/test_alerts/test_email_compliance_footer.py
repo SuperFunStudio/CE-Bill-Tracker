@@ -42,9 +42,9 @@ class TestHtmlFooter:
         assert "Privacy Policy" in html
 
     def test_transactional_mail_carries_it_too(self, address):
-        """No unsubscribe, no referral, no subscribe line — the barest possible shell still identifies
+        """No unsubscribe, no subscribe line — the barest possible shell still identifies
         the sender. This is the shape a password-reset email renders in."""
-        html = _render(unsubscribe_url=None, subscribe_url=None, referral=False)
+        html = _render(unsubscribe_url=None, subscribe_url=None)
         assert "Unsubscribe" not in html
         assert "1924 Example St" in html and PRIVACY_URL in html
 

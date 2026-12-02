@@ -129,21 +129,21 @@ export function TopNav() {
     matchPath(href) || (altPaths?.some(matchPath) ?? false);
 
   // 'bar' = horizontal desktop section strip; 'menu' = stacked dropdown rows (mobile nav + "More").
-  // Active state is ink (text + underline), not the accent — the accent is reserved for data and the
-  // page's one primary action.
+  // DESIGN.md §6.7: sans 15px in ink-muted; the active item is ink with a 2px action underline.
+  // Menu rows are at least 44px tall (§5 touch targets).
   const renderLinks = (variant: 'bar' | 'menu', items: NavItem[] = navItems, extraCls = '') =>
     items.map(({ href, label, short, Icon, altPaths, wideOnly }) => {
       const active = isActive(href, altPaths);
       const cls = variant === 'bar'
-        ? `${wideOnly ? 'hidden xl:inline-flex' : 'inline-flex'} items-center gap-1.5 px-1.5 py-1 font-serif text-sm tracking-wide whitespace-nowrap border-b-2 transition-colors ${
+        ? `${wideOnly ? 'hidden xl:inline-flex' : 'inline-flex'} items-center gap-1.5 px-1.5 py-1 font-sans text-[15px] whitespace-nowrap border-b-2 transition-colors ${
             active
-              ? 'border-text-primary text-text-primary'
-              : 'border-transparent text-text-secondary hover:text-text-primary'
+              ? 'border-action text-ink'
+              : 'border-transparent text-ink-muted hover:text-ink'
           }`
-        : `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${extraCls} ${
+        : `flex items-center gap-3 px-3 min-h-[44px] rounded-md font-sans text-[15px] transition-colors ${extraCls} ${
             active
-              ? 'bg-bg-tertiary text-text-primary font-medium'
-              : 'text-text-secondary hover:bg-bg-primary hover:text-text-primary'
+              ? 'bg-action-tint text-ink'
+              : 'text-ink-muted hover:bg-surface hover:text-ink'
           }`;
       return (
         <Link
@@ -169,13 +169,13 @@ export function TopNav() {
   return (
     // Single slim sticky bar — brand left, inline section links right (frog-style). Fixed
     // height, nothing resizes on scroll, so no reflow/"zoom" jump and the brand shows once.
-    <header className="sticky top-0 z-40 bg-bg-secondary/95 backdrop-blur border-b border-border-default">
+    <header className="sticky top-0 z-40 bg-bg border-b border-rule">
       <div className="flex items-center gap-3 px-4 sm:px-6 min-h-[3.25rem] py-2">
         {/* Brand — left, wordmark only. The slogan used to be stacked beneath it, but at the size the
             bar's fixed height allowed it set thin and grey enough to be hard to read; it lives in the
             page metadata and on the footer brand rail now (see lib/brand.ts). */}
         <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center shrink-0 leading-none">
-          <span className="font-serif uppercase text-text-primary tracking-[0.06em] text-lg sm:text-xl leading-none">
+          <span className="font-serif font-semibold uppercase text-ink tracking-[0.04em] text-[18px] leading-none">
             {SITE_NAME}
           </span>
         </Link>
@@ -191,10 +191,10 @@ export function TopNav() {
                 onClick={() => setMoreOpen(o => !o)}
                 aria-expanded={moreOpen}
                 aria-haspopup="menu"
-                className={`inline-flex items-center gap-1 px-1.5 py-1 font-serif text-sm tracking-wide border-b-2 transition-colors ${
+                className={`inline-flex items-center gap-1 px-1.5 py-1 font-sans text-[15px] border-b-2 transition-colors ${
                   secondaryItems.some(i => isActive(i.href, i.altPaths))
-                    ? 'border-text-primary text-text-primary'
-                    : 'border-transparent text-text-secondary hover:text-text-primary'
+                    ? 'border-action text-ink'
+                    : 'border-transparent text-ink-muted hover:text-ink'
                 }`}
               >
                 <span>More</span>
@@ -203,7 +203,7 @@ export function TopNav() {
               {moreOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 top-full mt-2 w-56 rounded-lg border border-border-default bg-bg-secondary shadow-lg p-2 space-y-1"
+                  className="absolute right-0 top-full mt-2 w-56 rounded-lg border border-rule bg-raised shadow-pop p-2 space-y-1"
                 >
                   {renderLinks('menu', wideItems, 'xl:hidden')}
                   {renderLinks('menu', secondaryItems)}
@@ -217,8 +217,8 @@ export function TopNav() {
         <div className="hidden lg:flex items-center gap-1 shrink-0">
           <button
             onClick={toggle}
-            className="p-1.5 text-lg text-text-secondary hover:text-text-primary"
-            aria-label="Toggle theme"
+            className="atlas-theme-toggle inline-flex items-center justify-center w-11 h-11 rounded-md text-lg text-ink-muted hover:text-ink"
+            aria-label={theme === 'dark' ? 'Turn off dark mode' : 'Turn on dark mode'}
           >
             {theme === 'light' ? <MoonIcon /> : <SunIcon />}
           </button>
@@ -230,14 +230,14 @@ export function TopNav() {
         <div className="flex items-center gap-1 ml-auto lg:hidden">
           <button
             onClick={toggle}
-            className="p-2 text-lg text-text-secondary hover:text-text-primary"
-            aria-label="Toggle theme"
+            className="atlas-theme-toggle inline-flex items-center justify-center w-11 h-11 rounded-md text-lg text-ink-muted hover:text-ink"
+            aria-label={theme === 'dark' ? 'Turn off dark mode' : 'Turn on dark mode'}
           >
             {theme === 'light' ? <MoonIcon /> : <SunIcon />}
           </button>
           <button
             onClick={() => setMenuOpen(o => !o)}
-            className="p-2 text-text-secondary hover:text-text-primary"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-md text-ink-muted hover:text-ink"
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
           >
@@ -256,13 +256,13 @@ export function TopNav() {
 
       {/* Dropdown menu (opened by the hamburger) — anchored below the bar; used below lg */}
       {menuOpen && (
-        <nav className="lg:hidden absolute left-0 right-0 top-full bg-bg-secondary border-b border-border-default shadow-lg">
+        <nav className="lg:hidden absolute left-0 right-0 top-full bg-raised border-b border-rule shadow-pop">
           <div className="max-w-6xl mx-auto p-3 space-y-1">
             {renderLinks('menu')}
-            <div className="pt-2 border-t border-border-default mt-2">
+            <div className="pt-2 border-t border-rule mt-2">
               <AuthButton variant="menu" onNavigate={() => setMenuOpen(false)} />
             </div>
-            <div className="text-text-muted text-xs text-center pt-2">
+            <div className="text-ink-subtle text-xs text-center pt-2">
               {SITE_TAGLINE} · Beta
             </div>
           </div>

@@ -12,7 +12,7 @@ export function Toast() {
         role="status"
         aria-live="polite"
         onClick={dismissToast}
-        className="pointer-events-auto max-w-md cursor-pointer rounded-lg border border-green-accent/40 bg-bg-secondary px-4 py-3 text-sm text-text-primary shadow-2xl"
+        className="pointer-events-auto max-w-md cursor-pointer rounded-lg border border-green-accent/40 bg-raised px-4 py-3 text-sm text-ink shadow-pop"
       >
         {toast}
       </div>

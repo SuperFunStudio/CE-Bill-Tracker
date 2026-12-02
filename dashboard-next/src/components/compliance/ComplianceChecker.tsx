@@ -42,11 +42,11 @@ export function ComplianceChecker({ regionParams }: { regionParams: { region?: s
   }, [pathways, materials]);
 
   return (
-    <section className="rounded-xl border border-border-default bg-bg-tertiary/30 p-5">
-      <h2 className="font-serif text-2xl text-text-primary">Laws covering your products</h2>
-      <p className="text-text-secondary text-sm mt-1">
+    <section className="rounded-lg border border-rule bg-surface p-5">
+      <h2 className="font-serif text-2xl text-ink">Laws covering your products</h2>
+      <p className="text-ink-muted text-sm mt-1">
         Select what you make to see the enacted EPR laws that cover it. Change regions with the{' '}
-        <span className="text-text-primary">Regions</span> filter above.
+        <span className="text-ink">Regions</span> filter above.
       </p>
 
       {/* Material picker */}
@@ -60,8 +60,8 @@ export function ComplianceChecker({ regionParams }: { regionParams: { region?: s
               onClick={() => toggle(m)}
               className={`rounded-full border px-2.5 py-1 text-meta transition-colors ${
                 on
-                  ? 'border-green-accent bg-green-dark text-green-accent'
-                  : 'border-border-default text-text-secondary hover:border-text-primary/40 hover:text-text-primary'
+                  ? 'border-action bg-action-tint text-action'
+                  : 'border-rule text-ink-muted hover:border-ink hover:text-ink'
               }`}
             >
               {matLabel(m)}
@@ -72,7 +72,7 @@ export function ComplianceChecker({ regionParams }: { regionParams: { region?: s
           <button
             type="button"
             onClick={() => setMaterials([])}
-            className="rounded-full px-2.5 py-1 text-meta text-text-muted hover:text-text-primary underline"
+            className="rounded px-2.5 py-1 text-meta text-ink-subtle hover:text-ink underline"
           >
             clear
           </button>
@@ -84,14 +84,14 @@ export function ComplianceChecker({ regionParams }: { regionParams: { region?: s
         {isLoading ? (
           <SkeletonList rows={3} />
         ) : matches.length === 0 ? (
-          <p className="text-text-muted text-sm py-6 text-center">
+          <p className="text-ink-subtle text-sm py-6 text-center">
             {pathways.length === 0
               ? 'No enacted laws with a mapped compliance pathway in the selected regions yet.'
               : 'No laws match those materials. Broaden the selection.'}
           </p>
         ) : (
           <>
-            <div className="text-text-muted text-meta uppercase tracking-wider mb-2">
+            <div className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-2">
               {matches.length} {matches.length === 1 ? 'law applies' : 'laws apply'}
               {materials.length > 0 && ` to ${materials.map(matLabel).join(', ')}`}
             </div>

@@ -44,11 +44,11 @@ const LEVER_NAME: Record<string, string> = {
 };
 const OBLIGATION: Record<string, { label: string; cls: string }> = {
   banned: { label: 'Prohibited', cls: 'text-urgency-high border-urgency-high' },
-  required: { label: 'Required', cls: 'text-text-primary border-border-default' },
+  required: { label: 'Required', cls: 'text-ink border-rule' },
   penalized: { label: 'Fee-penalized', cls: 'text-urgency-medium border-urgency-medium' },
   rewarded: { label: 'Fee-advantaged', cls: 'text-enacted border-enacted' },
-  exempted: { label: 'Exemption available', cls: 'text-text-secondary border-border-default' },
-  named: { label: 'Referenced', cls: 'text-text-muted border-border-default' },
+  exempted: { label: 'Exemption available', cls: 'text-ink-muted border-rule' },
+  named: { label: 'Referenced', cls: 'text-ink-subtle border-rule' },
 };
 const PREVIEW = 4;
 
@@ -176,22 +176,22 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
       {/* ── Coverage ── stat row first (it answers "how much is here"), then the filters that move it. */}
       {data && (
         <div className="space-y-1">
-          <p className="text-body text-text-secondary">
-            <span className="text-text-primary font-semibold">{formatCount(data.coverage.signals)}</span>{' '}
+          <p className="text-body text-ink-muted">
+            <span className="text-ink font-semibold">{formatCount(data.coverage.signals)}</span>{' '}
             {data.coverage.signals === 1 ? 'obligation' : 'obligations'} ·{' '}
-            <span className="text-text-primary font-semibold">{formatCount(data.coverage.laws)}</span>{' '}
+            <span className="text-ink font-semibold">{formatCount(data.coverage.laws)}</span>{' '}
             {filters.lawStatus === 'enacted'
               ? (data.coverage.laws === 1 ? 'law' : 'laws')
               : (data.coverage.laws === 1 ? 'measure' : 'measures')} ·{' '}
-            <span className="text-text-primary font-semibold">{data.coverage.jurisdictions}</span>{' '}
+            <span className="text-ink font-semibold">{data.coverage.jurisdictions}</span>{' '}
             {data.coverage.jurisdictions === 1 ? 'region' : 'regions'}
-            {loading && <span className="text-text-muted"> · Updating…</span>}
+            {loading && <span className="text-ink-subtle"> · Updating…</span>}
           </p>
-          <p className="text-meta text-text-muted">
+          <p className="text-meta text-ink-subtle">
             Every obligation cites its source clause. {reviewedLine(data.coverage.reviewed, data.coverage.signals)}
           </p>
           {(filters.markets.length > 0 || selectionLabel) && (
-            <p className="text-meta text-text-muted">
+            <p className="text-meta text-ink-subtle">
               Filtered to: {[...filters.markets.map(jurisdictionLabel), selectionLabel].filter(Boolean).join(' · ')}
             </p>
           )}
@@ -199,11 +199,11 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
       )}
 
       {/* ── Filters ── */}
-      <section className="rounded-xl border border-border-default bg-bg-secondary p-4 sm:p-5 space-y-4 print:hidden">
-        <div className="space-y-1 text-xs text-text-secondary">
-          <p className="text-text-primary text-sm">Filter by material, format and region.</p>
-          <p><span className="font-semibold text-text-primary">General:</span> applies to all covered packaging</p>
-          <p><span className="font-semibold text-text-primary">Specific:</span> applies only to your selection</p>
+      <section className="rounded-lg border border-rule bg-raised p-4 sm:p-5 space-y-4 print:hidden">
+        <div className="space-y-1 text-xs text-ink-muted">
+          <p className="text-ink text-sm">Filter by material, format and region.</p>
+          <p><span className="font-semibold text-ink">General:</span> applies to all covered packaging</p>
+          <p><span className="font-semibold text-ink">Specific:</span> applies only to your selection</p>
         </div>
         <ChipRow
           label="Material"
@@ -218,12 +218,12 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
           onToggle={k => update({ forms: toggle(filters.forms, k) }, 'form')}
         />
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-meta uppercase tracking-wider text-text-muted w-20 shrink-0">Regions</span>
+          <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle w-20 shrink-0">Regions</span>
           {filters.markets.map(m => (
             <button
               key={m}
               onClick={() => update({ markets: filters.markets.filter(x => x !== m) }, 'market')}
-              className="rounded-full border border-green-accent bg-green-dark/20 px-3 py-1 text-xs text-text-primary"
+              className="rounded border border-action bg-green-dark/20 px-3 py-1 text-xs text-ink"
               aria-label={`Remove ${jurisdictionLabel(m)}`}
             >
               {jurisdictionLabel(m)} ×
@@ -232,7 +232,7 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
           <select
             value=""
             onChange={e => e.target.value && update({ markets: [...filters.markets, e.target.value] }, 'market')}
-            className="rounded-lg border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-secondary"
+            className="rounded-lg border border-rule bg-bg px-2 py-1 text-xs text-ink-muted"
             aria-label="Add a region"
           >
             <option value="">{filters.markets.length ? '+ Add region' : 'All regions'}</option>
@@ -246,7 +246,7 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
               ))}
           </select>
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border-default pt-3 text-xs text-text-secondary">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-3 text-xs text-ink-muted">
           <label className="inline-flex items-center gap-2">
             <input
               type="checkbox"
@@ -265,28 +265,28 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
           </label>
           <span className="flex-1" />
           {anyFilter && (
-            <button onClick={() => update({ materials: [], forms: [], markets: [] }, 'clear')} className="hover:text-text-primary">
+            <button onClick={() => update({ materials: [], forms: [], markets: [] }, 'clear')} className="hover:text-ink">
               Clear filters
             </button>
           )}
-          <button onClick={() => window.print()} className="text-green-accent hover:opacity-80">
+          <button onClick={() => window.print()} className="text-action hover:opacity-80">
             Print / save PDF
           </button>
         </div>
       </section>
 
       {data?.costs && data.costs.markets.length > 0 && (
-        <p className="text-text-secondary text-sm print:hidden">
+        <p className="text-ink-muted text-sm print:hidden">
           <CostStats costs={data.costs} />
-          <a href="#costs" className="ml-2 text-green-accent hover:opacity-80">
+          <a href="#costs" className="ml-2 text-action hover:opacity-80">
             See costs ↓
           </a>
         </p>
       )}
-      {!data && loading && <p className="text-text-muted text-body">Loading the guide…</p>}
+      {!data && loading && <p className="text-ink-subtle text-body">Loading the guide…</p>}
       {error && <p className="text-urgency-high text-body">{error}</p>}
       {data && levers.length === 0 && !loading && (
-        <p className="text-text-secondary text-body">No obligations match this selection. Remove a filter to widen it.</p>
+        <p className="text-ink-muted text-body">No obligations match this selection. Remove a filter to widen it.</p>
       )}
 
       {/* ── Principles ── */}
@@ -321,7 +321,7 @@ function FeeEffect({ lever }: { lever: GuideLever }) {
   if (!up.length && !down.length) return null;
   const list = (xs: string[]) => (xs.length > 5 ? `${xs.slice(0, 5).join(', ')} +${xs.length - 5}` : xs.join(', '));
   return (
-    <div className="text-xs text-text-secondary mt-1 space-y-0.5">
+    <div className="text-xs text-ink-muted mt-1 space-y-0.5">
       {up.length > 0 && (
         <p><span className="text-urgency-medium">Higher fees</span> for non-compliance in: {list(up)}</p>
       )}
@@ -345,7 +345,7 @@ function ChipRow({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-meta uppercase tracking-wider text-text-muted w-20 shrink-0">{label}</span>
+      <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle w-20 shrink-0">{label}</span>
       {options.map(o => {
         const on = selected.includes(o.key);
         return (
@@ -355,11 +355,11 @@ function ChipRow({
             aria-pressed={on}
             className={`rounded-full border px-3 py-1 text-xs transition-colors ${
               on
-                ? 'border-green-accent bg-green-dark/20 text-text-primary'
-                : 'border-border-default text-text-secondary hover:border-text-muted'
+                ? 'border-action bg-green-dark/20 text-ink'
+                : 'border-rule text-ink-muted hover:border-ink-subtle'
             }`}
           >
-            {o.label} <span className="text-text-muted">{o.count}</span>
+            {o.label} <span className="text-ink-subtle">{o.count}</span>
           </button>
         );
       })}
@@ -383,20 +383,20 @@ function LeverSection({
   onOpenBill: (id: number) => void;
 }) {
   return (
-    <section className="rounded-2xl border border-border-default bg-bg-secondary overflow-hidden break-inside-avoid-page">
-      <header className="flex items-start gap-3 border-b border-border-default bg-surface px-5 py-4">
+    <section className="rounded-lg border border-rule bg-raised overflow-hidden break-inside-avoid-page">
+      <header className="flex items-start gap-3 border-b border-rule bg-surface px-5 py-4">
         <span className="mt-0.5 rounded-lg bg-surface p-2 text-ink-muted">
           <PrincipleIcon lever={lever.lever} className="text-lg" />
         </span>
         <div className="min-w-0">
-          <h3 className="font-serif text-xl text-text-primary">{LEVER_NAME[lever.lever] ?? lever.lever}</h3>
-          <p className="text-text-secondary text-sm">
+          <h3 className="font-serif text-xl text-ink">{LEVER_NAME[lever.lever] ?? lever.lever}</h3>
+          <p className="text-ink-muted text-sm">
             {lever.statement} · {plural(lever.laws, 'law', 'laws')} · {plural(lever.jurisdictions.length, 'region', 'regions')}
           </p>
           <FeeEffect lever={lever} />
         </div>
       </header>
-      <div className="grid gap-px bg-border-default md:grid-cols-2">
+      <div className="grid gap-px bg-rule md:grid-cols-2">
         <SignalBlock
           title="General"
           caption="Applies to all covered packaging"
@@ -444,15 +444,15 @@ function SignalBlock({
   const [open, setOpen] = useState(false);
   const shown = open || expandAll ? signals : signals.slice(0, PREVIEW);
   return (
-    <div className="bg-bg-secondary p-5 space-y-3">
+    <div className="bg-raised p-5 space-y-3">
       <div>
-        <h4 className="text-sm font-semibold text-text-primary">
-          {title} <span className="text-text-muted font-normal">({signals.length})</span>
+        <h4 className="text-sm font-semibold text-ink">
+          {title} <span className="text-ink-subtle font-normal">({signals.length})</span>
         </h4>
-        <p className="text-meta text-text-muted">{caption}</p>
+        <p className="text-meta text-ink-subtle">{caption}</p>
       </div>
       {signals.length === 0 ? (
-        <p className="text-sm text-text-muted">None for this selection.</p>
+        <p className="text-sm text-ink-subtle">None for this selection.</p>
       ) : (
         <ul className="space-y-3">
           {shown.map(s => (
@@ -461,7 +461,7 @@ function SignalBlock({
         </ul>
       )}
       {signals.length > PREVIEW && !expandAll && (
-        <button onClick={() => setOpen(o => !o)} className="text-xs text-green-accent hover:opacity-80 print:hidden">
+        <button onClick={() => setOpen(o => !o)} className="text-xs text-action hover:opacity-80 print:hidden">
           {open ? 'Show fewer' : `Show all ${signals.length}`}
         </button>
       )}
@@ -490,9 +490,9 @@ function SignalRow({
   return (
     <li className="text-sm leading-relaxed">
       <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-        <span className={`rounded-full border px-2 py-px text-[11px] ${ob.cls}`}>{ob.label}</span>
+        <span className={`rounded-md border px-2 py-px text-[11px] ${ob.cls}`}>{ob.label}</span>
         {tags.map(t => (
-          <span key={t} className="rounded-full bg-bg-primary px-2 py-px text-[11px] text-text-secondary">
+          <span key={t} className="rounded-md bg-bg px-2 py-px text-[11px] text-ink-muted">
             {t}
           </span>
         ))}
@@ -502,27 +502,27 @@ function SignalRow({
           </span>
         )}
       </div>
-      <p className="text-text-primary">
+      <p className="text-ink">
         {s.action}
         {s.threshold_value != null && !statesThreshold(s.action, s.threshold_value) && (
-          <span className="text-text-muted"> ({formatThreshold(s.threshold_value, s.threshold_unit)})</span>
+          <span className="text-ink-subtle"> ({formatThreshold(s.threshold_value, s.threshold_unit)})</span>
         )}
       </p>
-      <div className="text-xs text-text-muted">
+      <div className="text-xs text-ink-subtle">
         {jurisdictionLabel(s.jurisdiction)} ·{' '}
         <button
           onClick={() => onOpenBill(s.bill_id)}
           title={s.bill_title ?? undefined}
-          className="underline decoration-dotted hover:text-text-primary text-left"
+          className="underline decoration-dotted hover:text-ink text-left"
         >
           {lawName(s)}
         </button>
         {!enacted && s.law_status && <> · {s.law_status}</>}
       </div>
       {s.excerpt && (
-        <details open={expandAll} className="mt-1 text-xs text-text-secondary">
-          <summary className="cursor-pointer text-text-muted print:hidden">Source text</summary>
-          <blockquote className="mt-1 border-l-2 border-border-default pl-2 italic">“{s.excerpt}”</blockquote>
+        <details open={expandAll} className="mt-1 text-xs text-ink-muted">
+          <summary className="cursor-pointer text-ink-subtle print:hidden">Source text</summary>
+          <blockquote className="mt-1 border-l-2 border-rule pl-2 italic">“{s.excerpt}”</blockquote>
         </details>
       )}
     </li>

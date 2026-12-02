@@ -31,7 +31,7 @@ export function StateMap({ data, selectedState, highlightState, onStateClick, he
 
   return (
     <div>
-      <div className="relative rounded-lg border border-border-default" style={{ height, background: palette.ocean }}>
+      <div className="relative rounded-lg border border-rule" style={{ height, background: palette.ocean }}>
         <ComposableMap projection="geoAlbersUsa" style={{ width: '100%', height: '100%' }}>
           <Geographies geography={GEO_URL}>
             {({ geographies }) => {
@@ -91,14 +91,14 @@ export function StateMap({ data, selectedState, highlightState, onStateClick, he
             }}
           </Geographies>
         </ComposableMap>
-        <div className="pointer-events-none absolute left-2 top-2 rounded-md bg-bg-primary/90 px-2.5 py-1.5 text-xs shadow-sm backdrop-blur-sm">
+        <div className="pointer-events-none absolute left-2 top-2 rounded-md bg-bg px-2.5 py-1.5 text-xs backdrop-blur-sm">
           {hover ? (
-            <span className="text-text-primary">
+            <span className="text-ink">
               <span className="font-semibold">{STATE_NAMES[hover] ?? hover}</span>
               {' · '}{fmtCount(data[hover] ?? 0)} {(data[hover] ?? 0) === 1 ? 'enacted law' : MAP_METRIC}
             </span>
           ) : (
-            <span className="text-text-muted">{verb === 'tap' ? 'Tap' : 'Click'} a state to filter</span>
+            <span className="text-ink-subtle">{verb === 'tap' ? 'Tap' : 'Click'} a state to filter</span>
           )}
         </div>
       </div>

@@ -74,24 +74,24 @@ export function AskHistorySection() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="font-serif text-2xl text-text-primary">My research</h2>
-        <p className="text-text-secondary text-body max-w-3xl">
+        <h2 className="font-serif text-2xl text-ink">My research</h2>
+        <p className="text-ink-muted text-body max-w-3xl">
           Your Ask the Atlas history — private to you unless you share a thread. Sharing makes an
           unlisted link anyone can read; turn it off any time and the link stops working.
         </p>
       </div>
 
       {!user && (
-        <p className="text-text-secondary text-body">
-          <Link href="/" className="text-green-accent hover:underline">Ask the Atlas</Link> a question to
+        <p className="text-ink-muted text-body">
+          <Link href="/" className="text-action hover:underline">Ask the Atlas</Link> a question to
           start building your research history.
         </p>
       )}
 
       {user && !canAsk && sessions && sessions.length > 0 && (
-        <p className="text-text-secondary text-body">
+        <p className="text-ink-muted text-body">
           Your free question is saved below.{' '}
-          <Link href="/pricing" className="text-green-accent hover:underline">See memberships</Link> to
+          <Link href="/pricing" className="text-action hover:underline">See memberships</Link> to
           keep asking and build your research history.
         </p>
       )}
@@ -99,9 +99,9 @@ export function AskHistorySection() {
       {error && <p className="text-sm text-error">{error}</p>}
 
       {user && sessions !== null && sessions.length === 0 && (
-        <p className="text-text-secondary text-body">
+        <p className="text-ink-muted text-body">
           No saved threads yet.{' '}
-          <Link href="/ask" className="text-green-accent hover:underline">Ask your first question →</Link>
+          <Link href="/ask" className="text-action hover:underline">Ask your first question →</Link>
         </p>
       )}
 
@@ -110,25 +110,25 @@ export function AskHistorySection() {
           {sessions.map(s => (
             <li
               key={s.session_id}
-              className="flex items-start gap-3 border-l-2 border-rule pl-3 py-1 rounded-sm hover:bg-bg-secondary transition-colors group"
+              className="flex items-start gap-3 border-l-2 border-rule pl-3 py-1 rounded-sm hover:bg-raised transition-colors group"
             >
               <Link
                 href={`/ask/?session=${s.session_id}`}
                 className="block flex-1 min-w-0 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-action"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-body text-text-primary font-medium group-hover:text-green-accent transition-colors">{s.title}</span>
+                  <span className="text-body text-ink font-medium group-hover:text-action transition-colors">{s.title}</span>
                   {s.shared && (
                     <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5">
                       Shared
                     </span>
                   )}
                 </div>
-                {s.preview && <p className="text-xs text-text-muted italic mt-0.5 leading-snug">{s.preview}</p>}
-                <p className="text-xs text-text-muted mt-0.5">
+                {s.preview && <p className="text-xs text-ink-subtle italic mt-0.5 leading-snug">{s.preview}</p>}
+                <p className="text-xs text-ink-subtle mt-0.5">
                   {s.turns} question{s.turns === 1 ? '' : 's'}
                   {s.updated_at ? ` · ${new Date(s.updated_at).toLocaleDateString()}` : ''}
-                  <span className="text-green-accent ml-2 opacity-0 group-hover:opacity-100 transition-opacity">Open →</span>
+                  <span className="text-action ml-2 opacity-0 group-hover:opacity-100 transition-opacity">Open →</span>
                 </p>
               </Link>
               <div className="flex shrink-0 items-center gap-3 pt-1 text-xs">
@@ -136,7 +136,7 @@ export function AskHistorySection() {
                   type="button"
                   onClick={() => handleShare(s.session_id)}
                   disabled={busyId === s.session_id}
-                  className="text-green-accent hover:underline disabled:opacity-50"
+                  className="text-action hover:underline disabled:opacity-50"
                 >
                   {copiedId === s.session_id ? 'Link copied ✓' : s.shared ? 'Copy link' : 'Share'}
                 </button>
@@ -145,7 +145,7 @@ export function AskHistorySection() {
                     type="button"
                     onClick={() => handleUnshare(s.session_id)}
                     disabled={busyId === s.session_id}
-                    className="text-text-muted hover:text-text-primary hover:underline disabled:opacity-50"
+                    className="text-ink-subtle hover:text-ink hover:underline disabled:opacity-50"
                   >
                     Unshare
                   </button>

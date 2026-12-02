@@ -16,13 +16,13 @@ interface RiskScoreProps {
 export function RiskScore({ score, label, className = '' }: RiskScoreProps) {
   const { label: level, textClass } = riskLevel(score);
   if (score == null || Number.isNaN(score)) {
-    return <span className={`text-meta text-text-muted ${className}`}>N/A</span>;
+    return <span className={`text-meta text-ink-subtle ${className}`}>N/A</span>;
   }
   return (
     <span className={`inline-flex items-baseline gap-1 ${className}`}>
-      {label && <span className="text-meta text-text-muted">{label}</span>}
+      {label && <span className="text-meta text-ink-subtle">{label}</span>}
       <span className={`font-semibold tabular-nums ${textClass}`}>{Math.round(score)}</span>
-      <span className="text-meta text-text-muted">/ 100</span>
+      <span className="text-meta text-ink-subtle">/ 100</span>
       <span className={`text-meta font-medium ${textClass}`}>· {level}</span>
     </span>
   );

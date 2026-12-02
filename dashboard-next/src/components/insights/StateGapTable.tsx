@@ -20,7 +20,7 @@ function pct(n: number | null | undefined): string {
 }
 
 function GapBadge({ gap }: { gap: number | null }) {
-  if (gap == null) return <span className="text-text-muted text-xs">no baseline</span>;
+  if (gap == null) return <span className="text-ink-subtle text-xs">no baseline</span>;
   const pts = (gap * 100).toFixed(0);
   const positive = gap >= 0;
   return (
@@ -71,12 +71,12 @@ export function StateGapTable() {
     return (
       <div className="grid gap-2 sm:grid-cols-2">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="h-16 animate-pulse rounded-lg bg-bg-tertiary" />
+          <div key={i} className="h-16 animate-pulse rounded-lg bg-surface" />
         ))}
       </div>
     );
   }
-  if (rows.length === 0) return <p className="text-text-secondary text-body">No states with enough volume yet.</p>;
+  if (rows.length === 0) return <p className="text-ink-muted text-body">No states with enough volume yet.</p>;
 
   return (
     <div className="space-y-4">
@@ -85,22 +85,22 @@ export function StateGapTable() {
           <button
             key={r.state}
             onClick={() => openState(r)}
-            className="flex items-center justify-between gap-3 rounded-lg border border-border-default bg-bg-primary p-3 text-left transition-colors hover:bg-bg-tertiary"
+            className="flex items-center justify-between gap-3 rounded-lg border border-rule bg-bg p-3 text-left transition-colors hover:bg-surface"
           >
             <div className="min-w-0">
-              <div className="font-semibold text-text-primary text-sm">{STATE_NAMES[r.state] ?? r.state}</div>
-              <div className="text-text-muted text-xs mt-0.5">
-                CE <span className="text-text-secondary">{pct(r.ce_rate)}</span> vs{' '}
-                <span className="text-text-secondary">{pct(r.baseline_rate)}</span> all-bills · {r.ce_enacted}/{r.ce_total} enacted
+              <div className="font-semibold text-ink text-sm">{STATE_NAMES[r.state] ?? r.state}</div>
+              <div className="text-ink-subtle text-xs mt-0.5">
+                CE <span className="text-ink-muted">{pct(r.ce_rate)}</span> vs{' '}
+                <span className="text-ink-muted">{pct(r.baseline_rate)}</span> all-bills · {r.ce_enacted}/{r.ce_total} enacted
               </div>
             </div>
             <GapBadge gap={r.gap} />
           </button>
         ))}
       </div>
-      <p className="text-text-muted text-xs leading-relaxed">
+      <p className="text-ink-subtle text-xs leading-relaxed">
         Each state&apos;s advancing-CE passage rate (2019+) next to its all-bills baseline computed from the
-        full OpenStates corpus. <span className="text-text-secondary">Green = CE bills pass above the state&apos;s
+        full OpenStates corpus. <span className="text-ink-muted">Green = CE bills pass above the state&apos;s
         average bill; red = below</span> (contested-policy drag). States with fewer than 15 advancing CE bills
         are omitted as too small to compare. Select a state to see the bills behind its number, each linked to its source.
       </p>

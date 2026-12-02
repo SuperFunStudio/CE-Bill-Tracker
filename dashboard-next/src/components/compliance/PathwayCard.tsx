@@ -21,25 +21,25 @@ export const ACTION_LABEL: Record<string, string> = {
 export function PathwayCard({ p }: { p: CompliancePathway }) {
   const actionLabel = ACTION_LABEL[p.action_type ?? ''] ?? 'Action';
   return (
-    <li className="rounded-lg border border-border-default bg-bg-secondary p-4">
+    <li className="rounded-lg border border-rule bg-raised p-4">
       <div className="flex items-baseline gap-2 flex-wrap">
         <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">
           {actionLabel}
         </span>
-        <h3 className="font-serif text-text-primary">
+        <h3 className="font-serif text-ink">
           {p.bill_number}
-          {p.bill_title && <span className="text-text-secondary font-sans text-sm"> · {p.bill_title}</span>}
+          {p.bill_title && <span className="text-ink-muted font-sans text-sm"> · {p.bill_title}</span>}
         </h3>
       </div>
-      <p className="text-text-secondary text-body mt-1.5 leading-relaxed">{p.action_summary}</p>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-text-muted">
+      <p className="text-ink-muted text-body mt-1.5 leading-relaxed">{p.action_summary}</p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-ink-subtle">
         {p.entity && (
           p.registration_url ? (
-            <a href={p.registration_url} target="_blank" rel="noopener noreferrer" className="text-green-accent hover:underline">
+            <a href={p.registration_url} target="_blank" rel="noopener noreferrer" className="text-action hover:underline">
               {p.entity.name} &rarr;
             </a>
           ) : (
-            <span className="text-text-primary">{p.entity.name}</span>
+            <span className="text-ink">{p.entity.name}</span>
           )
         )}
         {p.next_deadline_date && <span className="tabular-nums">Next deadline {formatDate(p.next_deadline_date)}</span>}

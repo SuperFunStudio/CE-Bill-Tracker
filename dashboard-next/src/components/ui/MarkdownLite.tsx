@@ -11,7 +11,7 @@ function inline(text: string): React.ReactNode[] {
     .map((part, i) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return (
-          <strong key={i} className="font-semibold text-text-primary">
+          <strong key={i} className="font-semibold text-ink">
             {part.slice(2, -2)}
           </strong>
         );
@@ -24,7 +24,7 @@ function inline(text: string): React.ReactNode[] {
             href={link[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-sm text-green-accent hover:underline"
+            className="font-mono text-sm text-action hover:underline"
           >
             {link[1]}
           </a>
@@ -37,7 +37,7 @@ function inline(text: string): React.ReactNode[] {
 export function MarkdownLite({ text, className = '' }: { text: string; className?: string }) {
   const lines = text.split('\n').map(l => l.trimEnd());
   return (
-    <div className={`space-y-2 text-body text-text-primary leading-relaxed ${className}`}>
+    <div className={`space-y-2 text-body text-ink leading-relaxed ${className}`}>
       {lines.map((line, i) => {
         const t = line.trimStart();
         if (!t) return null;
@@ -45,15 +45,15 @@ export function MarkdownLite({ text, className = '' }: { text: string; className
         if (hm) {
           const cls =
             hm[1].length <= 2
-              ? 'font-serif text-lg text-text-primary mt-4 mb-1'
-              : 'text-sm font-semibold uppercase tracking-wide text-text-secondary mt-3';
+              ? 'font-serif text-lg text-ink mt-4 mb-1'
+              : 'text-sm font-semibold uppercase tracking-wide text-ink-muted mt-3';
           return (
             <div key={i} className={cls}>
               {inline(hm[2])}
             </div>
           );
         }
-        if (/^-{3,}$/.test(t)) return <hr key={i} className="border-border-default my-2" />;
+        if (/^-{3,}$/.test(t)) return <hr key={i} className="border-rule my-2" />;
         if (t.startsWith('- ') || t.startsWith('* ')) {
           return (
             <p key={i} className="pl-4 -indent-4">

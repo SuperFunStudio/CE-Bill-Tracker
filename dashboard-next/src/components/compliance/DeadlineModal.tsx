@@ -21,7 +21,7 @@ function DeadlineOnlyPanel({ deadline, onClose }: { deadline: DeadlineSummary; o
   // nothing (no compliance_details here — this panel exists precisely because the bill didn't load).
   const step = buildNextStep({ pathway, deadline });
   return (
-    <div className="bg-bg-secondary border border-border-default rounded-lg p-5 space-y-4">
+    <div className="bg-raised border border-rule rounded-lg p-5 space-y-4">
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-2">
@@ -33,22 +33,22 @@ function DeadlineOnlyPanel({ deadline, onClose }: { deadline: DeadlineSummary; o
               <span className="text-urgency-high text-xs font-bold">{days}d remaining</span>
             )}
           </div>
-          <h3 className="text-text-primary text-lg font-bold leading-snug">
+          <h3 className="text-ink text-lg font-bold leading-snug">
             {deadline.bill_title || deadline.description || 'Compliance deadline'}
           </h3>
         </div>
-        <button onClick={onClose} className="text-text-muted hover:text-text-primary text-lg shrink-0 mt-0.5">
+        <button onClick={onClose} className="text-ink-subtle hover:text-ink text-lg shrink-0 mt-0.5">
           ✕
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
-        <span>Date: <span className="text-text-secondary">{formatDate(deadline.deadline_date)}</span></span>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-subtle">
+        <span>Date: <span className="text-ink-muted">{formatDate(deadline.deadline_date)}</span></span>
         {deadline.bill_number && (
-          <span>Bill: <span className="text-text-secondary">{deadline.bill_number}</span></span>
+          <span>Bill: <span className="text-ink-muted">{deadline.bill_number}</span></span>
         )}
         {deadline.who_affected && (
-          <span>Affects: <span className="text-text-secondary">{deadline.who_affected}</span></span>
+          <span>Affects: <span className="text-ink-muted">{deadline.who_affected}</span></span>
         )}
       </div>
 
@@ -58,7 +58,7 @@ function DeadlineOnlyPanel({ deadline, onClose }: { deadline: DeadlineSummary; o
         <NextSteps pathway={pathway} deadline={deadline} />
       ) : (
         deadline.description && (
-          <div className="bg-bg-primary rounded p-3 text-body text-text-secondary leading-relaxed">
+          <div className="bg-bg rounded p-3 text-body text-ink-muted leading-relaxed">
             {deadline.description}
           </div>
         )
@@ -102,7 +102,7 @@ export function DeadlineModal({
     >
       <div className="absolute inset-0 bg-black/60" />
       <div
-        className="relative z-10 w-full md:w-[480px] md:max-w-[40vw] max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-xl md:mt-16"
+        className="relative z-10 w-full md:w-[480px] md:max-w-[40vw] max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-lg md:mt-16"
         onClick={e => e.stopPropagation()}
       >
         {bill ? (

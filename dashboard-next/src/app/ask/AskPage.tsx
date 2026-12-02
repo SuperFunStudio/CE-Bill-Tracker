@@ -83,18 +83,18 @@ export default function AskPage() {
     <div className="p-6 space-y-6 max-w-4xl mx-auto">
       <div className="flex items-baseline justify-between gap-3 flex-wrap">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl text-text-primary">Ask the Atlas</h1>
-          <p className="mt-1 text-sm text-text-muted">
+          <h1 className="font-serif text-2xl sm:text-3xl text-ink">Ask the Atlas</h1>
+          <p className="mt-1 text-sm text-ink-subtle">
             Answers are grounded in extracted bill text and cited to primary sources.
           </p>
         </div>
         <div className="flex items-center gap-4">
           {research.hasAsked && (
-            <button type="button" onClick={research.newThread} className="text-sm text-green-accent hover:underline">
+            <button type="button" onClick={research.newThread} className="text-sm text-action hover:underline">
               New question
             </button>
           )}
-          <Link href="/" className="text-sm text-green-accent hover:underline">
+          <Link href="/" className="text-sm text-action hover:underline">
             ← Back to Explore
           </Link>
         </div>
@@ -103,8 +103,8 @@ export default function AskPage() {
       {/* The bar the homepage hands off to. `ask-bar` is the shared element the view transition flies
           from its place on the homepage into this one — see globals.css. */}
       <form onSubmit={e => { e.preventDefault(); submit(); }} style={{ viewTransitionName: 'ask-bar' }}>
-        <div className="flex items-center gap-2 rounded-xl border border-control bg-bg-secondary px-3 py-2 focus-within:border-action focus-within:ring-1 focus-within:ring-action transition-colors">
-          <span aria-hidden className="text-text-muted text-lg leading-none">⌕</span>
+        <div className="flex items-center gap-2 rounded-lg border border-control bg-raised px-3 py-2 focus-within:border-action focus-within:ring-1 focus-within:ring-action transition-colors">
+          <span aria-hidden className="text-ink-subtle text-lg leading-none">⌕</span>
           <input
             value={query}
             onChange={e => setQuery(e.target.value)}
@@ -115,12 +115,12 @@ export default function AskPage() {
             }
             aria-label="Ask a question"
             autoFocus
-            className="flex-1 min-w-0 bg-transparent text-body text-text-primary placeholder-text-muted focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-body text-ink placeholder-ink-subtle focus:outline-none"
           />
           <button
             type="submit"
             disabled={research.busy || query.trim().length < 3}
-            className="shrink-0 rounded-lg bg-green-accent text-bg-primary font-medium text-sm px-5 py-2 hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+            className="shrink-0 rounded-lg bg-action text-bg font-medium text-sm px-5 py-2 hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {research.busy ? 'Thinking…' : research.hasAsked ? 'Ask follow-up' : 'Ask →'}
           </button>
@@ -130,14 +130,14 @@ export default function AskPage() {
       {/* Before the first question: what this surface is for, in the reader's own examples. */}
       {!research.active && (
         <div className="space-y-2">
-          <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">Try asking</div>
+          <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">Try asking</div>
           <ul className="space-y-1.5">
             {RESEARCH_EXAMPLES.map(ex => (
               <li key={ex}>
                 <button
                   type="button"
                   onClick={() => research.ask(ex)}
-                  className="text-left text-body text-text-secondary hover:text-green-accent transition-colors"
+                  className="text-left text-body text-ink-muted hover:text-action transition-colors"
                 >
                   {ex}
                 </button>
@@ -150,9 +150,9 @@ export default function AskPage() {
       <section className="space-y-5">
         {research.wall && <ResearchWall wall={research.wall} onSignIn={openAuth} />}
         {research.restoring && (
-          <div className="space-y-2 border-t border-border-default pt-6">
-            <div className="h-6 w-2/3 animate-pulse rounded bg-bg-tertiary" />
-            <div className="h-24 w-full animate-pulse rounded-lg bg-bg-tertiary" />
+          <div className="space-y-2 border-t border-rule pt-6">
+            <div className="h-6 w-2/3 animate-pulse rounded bg-surface" />
+            <div className="h-24 w-full animate-pulse rounded-lg bg-surface" />
           </div>
         )}
         <ResearchThread research={research} />

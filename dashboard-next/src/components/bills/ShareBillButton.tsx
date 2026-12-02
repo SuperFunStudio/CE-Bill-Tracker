@@ -52,7 +52,7 @@ export function ShareBillButton({ bill, className = '' }: { bill: ShareBill; cla
       onClick={onShare}
       aria-label="Copy a shareable link to this bill"
       className={`inline-flex items-center gap-1.5 text-sm transition-colors ${
-        copied ? 'text-green-accent' : 'text-text-muted hover:text-text-primary'
+        copied ? 'text-action' : 'text-ink-subtle hover:text-ink'
       } ${className}`}
     >
       {copied ? <CheckIcon /> : <LinkGlyph />}

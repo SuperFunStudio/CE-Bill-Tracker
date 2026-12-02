@@ -204,8 +204,8 @@ export default function LabelPage() {
   const tabClass = (active: boolean) =>
     `px-4 py-2 text-sm font-medium rounded-t-lg border border-b-0 transition-colors ${
       active
-        ? 'bg-bg-secondary text-text-primary border-border-default'
-        : 'bg-transparent text-text-muted border-transparent hover:text-text-secondary'
+        ? 'bg-raised text-ink border-rule'
+        : 'bg-transparent text-ink-subtle border-transparent hover:text-ink-muted'
     }`;
 
   // Admin-only route guard. While auth is resolving, show a neutral placeholder; a non-admin
@@ -215,7 +215,7 @@ export default function LabelPage() {
   if (authLoading || !isAdmin) {
     return (
       <div className="p-6 max-w-6xl mx-auto">
-        <div className="mt-20 text-center text-text-muted text-sm italic">
+        <div className="mt-20 text-center text-ink-subtle text-sm italic">
           {authLoading ? 'Checking access…' : 'This page is not available.'}
         </div>
       </div>
@@ -253,11 +253,11 @@ export default function LabelPage() {
             </button>
           </div>
 
-          <div className="bg-bg-secondary border border-border-default rounded-b-lg rounded-tr-lg p-5 space-y-4">
+          <div className="bg-raised border border-rule rounded-b-lg rounded-tr-lg p-5 space-y-4">
             {mode === 'product' ? (
               <>
                 <div>
-                  <h3 className="text-xs uppercase tracking-wider text-text-muted font-semibold mb-2">
+                  <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle font-semibold mb-2">
                     Product name <span className="normal-case font-normal">(optional)</span>
                   </h3>
                   <input
@@ -265,7 +265,7 @@ export default function LabelPage() {
                     value={productName}
                     onChange={e => setProductName(e.target.value)}
                     placeholder="e.g. 12oz Cold Brew — glass bottle"
-                    className="w-full px-3 py-2.5 text-sm bg-bg-primary border border-border-default rounded-lg text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-green-accent/40 focus:border-green-accent"
+                    className="w-full px-3 py-2.5 text-sm bg-bg border border-rule rounded-lg text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-green-accent/40 focus:border-action"
                   />
                 </div>
                 <ProductPicker
@@ -279,7 +279,7 @@ export default function LabelPage() {
                   type="button"
                   disabled={busy || markets.size === 0 || markets.size > MAX_MARKETS}
                   onClick={() => void generateProduct(productName, [...materials], [...markets])}
-                  className="w-full py-2.5 rounded-lg bg-text-primary text-bg-primary text-sm font-semibold hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+                  className="w-full py-2.5 rounded-lg bg-ink text-bg text-sm font-semibold hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
                 >
                   {busy ? 'Reading the law…' : 'Generate label'}
                 </button>
@@ -287,7 +287,7 @@ export default function LabelPage() {
             ) : (
               <>
                 <div>
-                  <h3 className="text-xs uppercase tracking-wider text-text-muted font-semibold mb-2">
+                  <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle font-semibold mb-2">
                     Company
                   </h3>
                   <CompanySearch
@@ -298,12 +298,12 @@ export default function LabelPage() {
                     }}
                   />
                 </div>
-                <p className="text-xs text-text-muted leading-relaxed">
+                <p className="text-xs text-ink-subtle leading-relaxed">
                   Search 400+ tracked producers. The label prefills from that company&rsquo;s
                   matched obligations — enacted laws, deadlines, and the dollar figures written
                   into the statutes — and scores how close to the compliance cliff it stands.
                 </p>
-                {busy && <p className="text-sm text-text-secondary">Reading the statutes…</p>}
+                {busy && <p className="text-sm text-ink-muted">Reading the statutes…</p>}
               </>
             )}
 
@@ -316,20 +316,20 @@ export default function LabelPage() {
                 type="button"
                 disabled={downloading}
                 onClick={() => void handleDownload()}
-                className="flex-1 py-2 rounded-lg border border-text-primary text-text-primary text-sm font-semibold hover:bg-bg-secondary transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                className="flex-1 py-2 rounded-lg border border-ink text-ink text-sm font-semibold hover:bg-raised transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {downloading ? 'Exporting…' : '⬇ Download PNG'}
               </button>
               <button
                 type="button"
                 onClick={() => void handleShare()}
-                className="flex-1 py-2 rounded-lg border border-border-default text-text-secondary text-sm font-semibold hover:bg-bg-secondary transition-colors"
+                className="flex-1 py-2 rounded-lg border border-rule text-ink-muted text-sm font-semibold hover:bg-raised transition-colors"
               >
                 🔗 Copy share link
               </button>
             </div>
           )}
-          {toast && <p className="text-xs text-text-muted mt-2 text-center">{toast}</p>}
+          {toast && <p className="text-xs text-ink-subtle mt-2 text-center">{toast}</p>}
         </div>
 
         {/* ------------------------------------------------ the label */}
@@ -337,7 +337,7 @@ export default function LabelPage() {
           {label ? (
             <RegulationLabelPanel ref={labelRef} label={label} />
           ) : (
-            <div className="w-[440px] max-w-full border-2 border-dashed border-border-default rounded-lg p-10 text-center text-text-muted text-sm italic">
+            <div className="w-[440px] max-w-full border-2 border-dashed border-rule rounded-lg p-10 text-center text-ink-subtle text-sm italic">
               Your Regulation Facts will render here.
               {mode === 'product' ? ' Hit "Generate label".' : ' Pick a company above.'}
             </div>
@@ -345,7 +345,7 @@ export default function LabelPage() {
         </div>
       </div>
 
-      <p className="text-xs text-text-muted max-w-3xl">
+      <p className="text-xs text-ink-subtle max-w-3xl">
         Figures are drawn live from the Atlas Circular API — enacted statutes, published fee
         schedules, and classified compliance pathways. Penalties are the statutory maximum; fees
         are volume-apportioned estimates. Live data, not legal advice.

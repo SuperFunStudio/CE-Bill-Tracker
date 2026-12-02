@@ -132,7 +132,7 @@ export function StanceMomentumChart({ regions }: { regions?: string } = {}) {
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                 active
                   ? 'border-action bg-action text-on-action'
-                  : 'border-border-default bg-bg-primary text-text-secondary hover:bg-bg-tertiary'
+                  : 'border-rule bg-bg text-ink-muted hover:bg-surface'
               }`}
             >
               {opt.label}
@@ -158,7 +158,7 @@ export function StanceMomentumChart({ regions }: { regions?: string } = {}) {
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: weakens }} />
               Weakens ({formatCount(totals.weakens)})
             </span>
-            <span className="text-text-muted">
+            <span className="text-ink-subtle">
               {formatCount(totals.neutral)} neutral (administrative — not plotted)
             </span>
           </div>
@@ -202,13 +202,13 @@ export function StanceMomentumChart({ regions }: { regions?: string } = {}) {
             rows={rows.map(r => ({ year: r.year, advances: r.advances, weakens: Math.abs(r.weakens) }))}
           />
 
-          <p className="text-text-muted text-xs leading-relaxed">
+          <p className="text-ink-subtle text-xs leading-relaxed">
             Bars are bucketed by the year of each bill&apos;s most recent status change and its classified
-            policy stance. Above the line, bills that <span className="text-text-secondary">establish or strengthen</span>{' '}
-            a circular-economy obligation; below it, bills that <span className="text-text-secondary">exempt, narrow,
+            policy stance. Above the line, bills that <span className="text-ink-muted">establish or strengthen</span>{' '}
+            a circular-economy obligation; below it, bills that <span className="text-ink-muted">exempt, narrow,
             repeal, or preempt</span> one. Auto-classified at a 0.7 confidence floor; neutral
             (administrative or study) bills carry no direction and are left off the axis.{' '}
-            <span className="text-text-secondary">Select a bar to see its bills, each linked to its source.</span>
+            <span className="text-ink-muted">Select a bar to see its bills, each linked to its source.</span>
           </p>
         </>
       )}

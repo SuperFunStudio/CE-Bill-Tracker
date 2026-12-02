@@ -46,14 +46,14 @@ function JurisdictionLabel({ bill, className = '' }: { bill: BillSummary; classN
           onClick={e => { e.stopPropagation(); track('cta_click', { entry_source: 'bill_table_jurisdiction' }); }}
           onKeyDown={e => e.stopPropagation()}
           title={`Open the ${name} profile`}
-          className="text-text-primary font-medium underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:decoration-text-primary"
+          className="text-ink font-medium underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:decoration-ink"
         >
           {name}
         </Link>
       ) : (
-        <span className="text-text-primary font-medium">{name}</span>
+        <span className="text-ink font-medium">{name}</span>
       )}
-      {parent && <span className="text-text-muted text-meta"> · {parent}</span>}
+      {parent && <span className="text-ink-subtle text-meta"> · {parent}</span>}
     </span>
   );
 }
@@ -106,7 +106,7 @@ export function BillTable({
       ? 'bg-surface border-deadline text-deadline'
       : risk >= 40
         ? 'bg-surface border-moving text-moving'
-        : 'bg-bg-primary border-border-default text-text-muted';
+        : 'bg-bg border-rule text-ink-subtle';
     const n = bill.litigation_case_count;
     return (
       <span
@@ -125,7 +125,7 @@ export function BillTable({
           64px rows with titles allowed two lines (Carbon's "tall" row, reserved for data expected to
           run to two lines). Type/Status are narrow; litigation is no longer a mostly-empty column —
           it's a badge beside the status, shown only when a case exists. */}
-      <div className="hidden sm:block overflow-x-auto rounded-lg border border-border-default">
+      <div className="hidden sm:block overflow-x-auto rounded-lg border border-rule">
         <table className="w-full text-sm table-fixed min-w-[40rem]">
           {/* Three columns: where · what · how far along. Bill number rides under the jurisdiction and the
               last-action date under the status, so each row reads as two lines in three places. The
@@ -137,7 +137,7 @@ export function BillTable({
             <col className="w-10" />
           </colgroup>
           <thead>
-            <tr className="bg-bg-secondary border-b border-border-default h-10">
+            <tr className="bg-raised border-b border-rule h-10">
               <th scope="col" className="field-label px-3 text-left whitespace-nowrap">Jurisdiction</th>
               <th scope="col" className="field-label px-3 text-left">Title</th>
               <th scope="col" className="field-label px-3 text-left">Status</th>
@@ -147,7 +147,7 @@ export function BillTable({
           <tbody onMouseLeave={() => onRowHover?.(null)}>
             {displayBills.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-3 py-6 text-center text-text-muted">
+                <td colSpan={4} className="px-3 py-6 text-center text-ink-subtle">
                   No bills match the current filters.
                 </td>
               </tr>
@@ -171,10 +171,10 @@ export function BillTable({
               >
                 <td className="px-3 py-2">
                   <JurisdictionLabel bill={bill} className="block truncate" />
-                  <span className="mt-0.5 block truncate font-mono text-xs text-text-muted">
+                  <span className="mt-0.5 block truncate font-mono text-xs text-ink-subtle">
                     {bill.bill_number ?? '—'}
                     {bill.last_action_date && (
-                      <span className="text-text-muted/60 ml-1" title={`${bill.last_action_date} session`}>
+                      <span className="text-ink-subtle ml-1" title={`${bill.last_action_date} session`}>
                         &rsquo;{bill.last_action_date.slice(2, 4)}
                       </span>
                     )}
@@ -193,7 +193,7 @@ export function BillTable({
                       e.stopPropagation();
                       openBill(bill);
                     }}
-                    className="line-clamp-2 leading-snug text-text-primary hover:underline"
+                    className="line-clamp-2 leading-snug text-ink hover:underline"
                     title={[
                       fixEncoding(bill.title),
                       bill.material_categories?.length ? bill.material_categories.map(c => c.replace(/_/g, ' ')).join(', ') : '',
@@ -208,7 +208,7 @@ export function BillTable({
                     <LitigationBadge bill={bill} />
                   </span>
                   {bill.last_action_date && (
-                    <span className="mt-0.5 block text-xs text-text-muted whitespace-nowrap" title={`${formatInstrumentType(bill.instrument_type)} · last action`}>
+                    <span className="mt-0.5 block text-xs text-ink-subtle whitespace-nowrap" title={`${formatInstrumentType(bill.instrument_type)} · last action`}>
                       {formatDate(bill.last_action_date)}
                     </span>
                   )}
@@ -225,7 +225,7 @@ export function BillTable({
       {/* ── Mobile card list (hidden at sm and above) ── */}
       <div className="sm:hidden space-y-2">
         {displayBills.length === 0 && (
-          <div className="px-3 py-6 text-center text-text-muted text-sm">
+          <div className="px-3 py-6 text-center text-ink-subtle text-sm">
             No bills match the current filters.
           </div>
         )}
@@ -242,15 +242,15 @@ export function BillTable({
             tabIndex={0}
             role="button"
             aria-label={`Open ${bill.state} ${bill.bill_number ?? 'bill'} details`}
-            className="list-card p-3 space-y-1.5 active:bg-bg-tertiary"
+            className="list-card p-3 space-y-1.5 active:bg-surface"
           >
             {/* Row 1: jurisdiction / bill# / litigation */}
             <div className="flex items-center gap-2 flex-wrap">
               <JurisdictionLabel bill={bill} className="text-sm" />
               {bill.bill_number && (
-                <span className="text-text-muted font-mono text-xs">
+                <span className="text-ink-subtle font-mono text-xs">
                   {bill.bill_number}
-                  {bill.last_action_date && <span className="text-text-muted/60">&nbsp;&rsquo;{bill.last_action_date.slice(2, 4)}</span>}
+                  {bill.last_action_date && <span className="text-ink-subtle">&nbsp;&rsquo;{bill.last_action_date.slice(2, 4)}</span>}
                 </span>
               )}
               <LitigationBadge bill={bill} />
@@ -265,20 +265,20 @@ export function BillTable({
                 e.stopPropagation();
                 openBill(bill);
               }}
-              className="text-text-primary text-sm line-clamp-2 hover:underline"
+              className="text-ink text-sm line-clamp-2 hover:underline"
             >
               {fixEncoding(bill.title) || 'Untitled'}
             </a>
             {/* Row 3: materials */}
             {bill.material_categories && bill.material_categories.length > 0 && (
-              <div className="text-text-muted text-xs">
+              <div className="text-ink-subtle text-xs">
                 {bill.material_categories.slice(0, 3).map(c => c.replace(/_/g, ' ')).join(' · ')}
               </div>
             )}
             {/* Row 4: status + last action + expand indicator */}
             <div className="flex items-center justify-between text-xs">
               <StatusBadge status={bill.status} weakening={isWeakening(bill)} />
-              <div className="flex items-center gap-3 text-text-muted">
+              <div className="flex items-center gap-3 text-ink-subtle">
                 <span>{formatDate(bill.last_action_date)}</span>
                 <span>›</span>
               </div>
@@ -290,7 +290,7 @@ export function BillTable({
       {/* Footer: rows-per-page on the left (moved down from the toolbar — it's a property of this
           table, not of the filters), range + pager on the right. */}
       {autoPageSize && (pageCount > 1 || pageSizeOptions) ? (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-ink-subtle">
           <div className="flex items-center gap-4">
             {pageSizeOptions && onPageSizeChange && (
               <label className="flex items-center gap-1.5">
@@ -298,7 +298,7 @@ export function BillTable({
                 <select
                   value={autoPageSize}
                   onChange={e => onPageSizeChange(Number(e.target.value))}
-                  className="rounded border border-border-default bg-bg-secondary px-1.5 py-0.5 text-xs text-text-primary focus:border-text-primary focus:outline-none"
+                  className="rounded border border-rule bg-raised px-1.5 py-0.5 text-xs text-ink focus:border-ink focus:outline-none"
                 >
                   {pageSizeOptions.map(n => <option key={n} value={n}>{n}</option>)}
                 </select>
@@ -313,7 +313,7 @@ export function BillTable({
               <button
                 onClick={() => setPage(p => Math.max(0, p - 1))}
                 disabled={safePage === 0}
-                className="hover:text-text-primary disabled:opacity-40 disabled:cursor-not-allowed"
+                className="hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed"
                 aria-label="Previous page"
               >
                 &lsaquo; Prev
@@ -322,7 +322,7 @@ export function BillTable({
               <button
                 onClick={() => setPage(p => Math.min(pageCount - 1, p + 1))}
                 disabled={safePage >= pageCount - 1}
-                className="hover:text-text-primary disabled:opacity-40 disabled:cursor-not-allowed"
+                className="hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed"
                 aria-label="Next page"
               >
                 Next &rsaquo;
@@ -331,7 +331,7 @@ export function BillTable({
           )}
         </div>
       ) : bills.length > (maxRows ?? Infinity) ? (
-        <div className="text-text-muted text-xs text-right">
+        <div className="text-ink-subtle text-xs text-right">
           Showing {maxRows} of {bills.length.toLocaleString('en-US')} bills
         </div>
       ) : null}

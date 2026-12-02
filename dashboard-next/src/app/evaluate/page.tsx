@@ -39,19 +39,19 @@ const IMPORTANCE_LABEL: Record<string, string> = {
 
 function RegimeCard({ regime }: { regime: EvaluateResponse['regime'] }) {
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-4 space-y-2">
+    <div className="rounded-lg border border-rule bg-bg p-4 space-y-2">
       <div className="flex items-baseline justify-between gap-2">
         <div>
-          <span className="text-text-secondary text-xs font-semibold uppercase tracking-wide">Material regime</span>
-          <div className="text-text-primary font-serif text-lg">{regime.label}</div>
+          <span className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">Material regime</span>
+          <div className="text-ink font-serif text-lg">{regime.label}</div>
         </div>
         <div className="text-right">
-          <div className="text-sm text-text-primary">{regime.material}</div>
+          <div className="text-sm text-ink">{regime.material}</div>
           {regime.confidence === 'estimated' && <div className="text-xs text-moving">axes estimated from bill text</div>}
           {regime.confidence === 'low' && <div className="text-xs text-moving">positioning uncertain</div>}
         </div>
       </div>
-      <p className="text-sm text-text-secondary leading-relaxed">{regime.rationale}</p>
+      <p className="text-sm text-ink-muted leading-relaxed">{regime.rationale}</p>
     </div>
   );
 }
@@ -61,10 +61,10 @@ function DimensionDiff({ draft, baseline }: { draft: EvaluateResponse['complianc
   const dMap = dimensionMap(draft), bMap = dimensionMap(baseline);
   return (
     <div className="space-y-2">
-      <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
+      <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">
         Your bill vs. the strong baseline, by dimension
       </div>
-      <div className="divide-y divide-border-default rounded-lg border border-border-default">
+      <div className="divide-y divide-rule rounded-lg border border-rule">
         {Object.keys(DIMENSION_LABELS).map(key => {
           const d = dMap[key], b = bMap[key];
           const baseStatus = dimensionStatus(baseline, key);
@@ -72,21 +72,21 @@ function DimensionDiff({ draft, baseline }: { draft: EvaluateResponse['complianc
           const gap = !!b && !d;  // baseline expects it, draft doesn't have it
           return (
             <div key={key} className="grid grid-cols-[8rem_1fr_1fr] gap-2 px-3 py-2 text-xs">
-              <div className="text-text-secondary font-medium flex items-center gap-1.5">
+              <div className="text-ink-muted font-medium flex items-center gap-1.5">
                 {gap && <span className="h-1.5 w-1.5 rounded-full bg-moving shrink-0" title="gap vs baseline" />}
                 {DIMENSION_LABELS[key]}
               </div>
-              <div className={d ? 'text-text-primary' : 'text-text-muted italic'}>
+              <div className={d ? 'text-ink' : 'text-ink-subtle italic'}>
                 {d ? d.summary : 'Not addressed'}
               </div>
-              <div className={notRequired ? 'text-text-muted italic' : 'text-text-secondary'}>
+              <div className={notRequired ? 'text-ink-subtle italic' : 'text-ink-muted'}>
                 {notRequired ? 'Not required in this regime' : b ? b.summary : '—'}
               </div>
             </div>
           );
         })}
       </div>
-      <div className="flex gap-4 px-1 text-[10px] text-text-muted">
+      <div className="flex gap-4 px-1 text-[10px] text-ink-subtle">
         <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-moving" /> gap vs baseline</span>
         <span>middle column: your bill · right column: strong model bill</span>
       </div>
@@ -100,13 +100,13 @@ function RequirementRow({ r }: { r: RequirementResult }) {
     <div className="py-1.5">
       <div className="flex items-center gap-2">
         <span className={`h-2 w-2 rounded-full shrink-0 ${s.dot}`} />
-        <span className="text-body text-text-primary font-medium">{r.label}</span>
-        <span className="text-[10px] uppercase tracking-wide text-text-muted">{IMPORTANCE_LABEL[r.importance]}</span>
-        <span className="ml-auto text-xs text-text-secondary">{s.label}</span>
+        <span className="text-body text-ink font-medium">{r.label}</span>
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">{IMPORTANCE_LABEL[r.importance]}</span>
+        <span className="ml-auto text-xs text-ink-muted">{s.label}</span>
       </div>
       <div className="pl-4 mt-1 grid gap-1 text-xs sm:grid-cols-2">
-        <div className="text-text-secondary"><span className="text-text-muted">This bill: </span>{r.your_value}</div>
-        <div className="text-text-secondary"><span className="text-text-muted">Strong baseline: </span>{r.baseline}</div>
+        <div className="text-ink-muted"><span className="text-ink-subtle">This bill: </span>{r.your_value}</div>
+        <div className="text-ink-muted"><span className="text-ink-subtle">Strong baseline: </span>{r.baseline}</div>
       </div>
     </div>
   );
@@ -120,27 +120,27 @@ function AnalogCard({ a }: { a: CorpusAnalog }) {
   const metCount = Object.values(a.mechanisms).filter(v => v === 'met').length;
   const total = Object.keys(a.mechanisms).length;
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-3 space-y-2">
+    <div className="rounded-lg border border-rule bg-bg p-3 space-y-2">
       <div className="flex items-center gap-2 flex-wrap">
         <span className="font-mono text-ink-muted text-sm">{a.state} {a.bill_number}</span>
-        {a.year && <span className="text-text-muted text-xs">{a.year}</span>}
+        {a.year && <span className="text-ink-subtle text-xs">{a.year}</span>}
         {a.same_material
-          ? <span className="text-[10px] uppercase tracking-wide rounded-full border border-rule text-ink-muted px-2 py-0.5">same material</span>
-          : <span className="text-[10px] uppercase tracking-wide text-text-muted">{a.material}</span>}
-        {a.reviewed && <span className="text-[10px] uppercase tracking-wide text-text-muted">reviewed</span>}
-        <span className="ml-auto text-xs text-text-secondary">{metCount}/{total} mechanisms</span>
+          ? <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] rounded border border-rule text-ink-muted px-2 py-0.5">same material</span>
+          : <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">{a.material}</span>}
+        {a.reviewed && <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">reviewed</span>}
+        <span className="ml-auto text-xs text-ink-muted">{metCount}/{total} mechanisms</span>
       </div>
-      {a.title && <p className="text-sm text-text-secondary leading-snug">{a.title}</p>}
+      {a.title && <p className="text-sm text-ink-muted leading-snug">{a.title}</p>}
       {a.outcomes.length > 0 && (
-        <div className="space-y-1 border-t border-border-default pt-2">
+        <div className="space-y-1 border-t border-rule pt-2">
           {a.outcomes.map((o, i) => (
             <div key={i} className="text-xs leading-snug">
               <span className={`font-semibold ${OUTCOME_STYLE[o.direction] ?? ''}`}>
                 {o.metric || o.direction}
               </span>
-              <span className="text-text-secondary"> — {o.summary}</span>
+              <span className="text-ink-muted"> — {o.summary}</span>
               {o.source_url && (
-                <a href={o.source_url} target="_blank" rel="noreferrer" className="text-text-muted hover:text-text-primary ml-1">
+                <a href={o.source_url} target="_blank" rel="noreferrer" className="text-ink-subtle hover:text-ink ml-1">
                   ({o.source_name || 'source'})
                 </a>
               )}
@@ -154,12 +154,12 @@ function AnalogCard({ a }: { a: CorpusAnalog }) {
 
 function CrossCheck({ corpus }: { corpus: CorpusCrossCheck }) {
   return (
-    <div className="space-y-4 border-t border-border-default pt-6">
+    <div className="space-y-4 border-t border-rule pt-6">
       <div>
-        <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
+        <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">
           Comparison with enacted laws in this regime
         </div>
-        <p className="text-xs text-text-muted mt-1 leading-relaxed">{corpus.note}</p>
+        <p className="text-xs text-ink-subtle mt-1 leading-relaxed">{corpus.note}</p>
       </div>
 
       {/* Did the laws that got enacted carry each mechanism? — analog share vs your draft. */}
@@ -168,22 +168,22 @@ function CrossCheck({ corpus }: { corpus: CorpusCrossCheck }) {
           const s = STATUS_STYLE[b.your_status];
           return (
             <div key={b.key} className="flex items-center gap-3">
-              <div className="w-48 shrink-0 text-xs text-text-secondary text-right">{b.label}</div>
-              <div className="flex-1 h-4 rounded bg-bg-tertiary overflow-hidden">
+              <div className="w-48 shrink-0 text-xs text-ink-muted text-right">{b.label}</div>
+              <div className="flex-1 h-4 rounded bg-surface overflow-hidden">
                 <div className="h-full rounded bg-rose" style={{ width: `${Math.round(b.analog_share * 100)}%` }} />
               </div>
-              <div className="w-12 shrink-0 text-xs text-text-muted font-mono">{Math.round(b.analog_share * 100)}%</div>
+              <div className="w-12 shrink-0 text-xs text-ink-subtle font-mono">{Math.round(b.analog_share * 100)}%</div>
               <div className="w-24 shrink-0 flex items-center gap-1.5">
                 <span className={`h-2 w-2 rounded-full ${s.dot}`} />
-                <span className="text-xs text-text-secondary">you: {s.label.toLowerCase()}</span>
+                <span className="text-xs text-ink-muted">you: {s.label.toLowerCase()}</span>
               </div>
             </div>
           );
         })}
       </div>
       {corpus.value_basis_share != null && (
-        <p className="text-xs text-text-secondary">
-          <span className="text-text-muted">Value-aligned targets: </span>
+        <p className="text-xs text-ink-muted">
+          <span className="text-ink-subtle">Value-aligned targets: </span>
           {Math.round(corpus.value_basis_share * 100)}% of these enacted analogs measure recovery by value
           recovered / material-specific rather than raw weight.
         </p>
@@ -191,7 +191,7 @@ function CrossCheck({ corpus }: { corpus: CorpusCrossCheck }) {
 
       {corpus.analogs.length > 0 && (
         <div className="space-y-2">
-          <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
+          <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">
             Closest enacted analogs ({corpus.analogs.length})
           </div>
           <div className="grid gap-2">
@@ -205,15 +205,15 @@ function CrossCheck({ corpus }: { corpus: CorpusCrossCheck }) {
 
 function Result({ data, mapPoints }: { data: EvaluateResponse; mapPoints: MaterialMapPoint[] }) {
   return (
-    <div className="space-y-5 border-t border-border-default pt-6">
+    <div className="space-y-5 border-t border-rule pt-6">
       {/* Score + regime */}
       <div className="grid gap-4 sm:grid-cols-[auto_1fr] sm:items-stretch">
         <div className={`rounded-lg border p-4 flex flex-col items-center justify-center min-w-[120px] ${BAND_STYLE[data.score.band]}`}>
           <div className="text-4xl font-mono font-semibold">{data.score.value}</div>
-          <div className="text-xs uppercase tracking-wide mt-1">{data.score.band} fit</div>
+          <div className="font-mono text-xs font-medium uppercase tracking-[0.08em] mt-1">{data.score.band} fit</div>
         </div>
         <div className="flex items-center">
-          <p className="text-sm text-text-secondary leading-relaxed">{data.score.summary}</p>
+          <p className="text-sm text-ink-muted leading-relaxed">{data.score.summary}</p>
         </div>
       </div>
 
@@ -231,7 +231,7 @@ function Result({ data, mapPoints }: { data: EvaluateResponse; mapPoints: Materi
       {data.flags.length > 0 && (
         <div className="space-y-2">
           {data.flags.map((f, i) => (
-            <p key={i} className="rounded-lg border border-moving bg-surface px-3 py-2 text-sm text-text-secondary leading-relaxed">
+            <p key={i} className="rounded-lg border border-moving bg-surface px-3 py-2 text-sm text-ink-muted leading-relaxed">
               {f}
             </p>
           ))}
@@ -240,7 +240,7 @@ function Result({ data, mapPoints }: { data: EvaluateResponse; mapPoints: Materi
 
       {/* Mechanism-by-mechanism vs the regime baseline */}
       <div className="space-y-1">
-        <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide mb-1">
+        <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1">
           Mechanisms vs. the {data.regime.label.toLowerCase()} baseline
         </div>
         {data.requirements.map(r => <RequirementRow key={r.key} r={r} />)}
@@ -297,7 +297,7 @@ export default function EvaluatePage() {
   if (authLoading) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-10">
-        <p className="mt-20 text-center text-text-muted text-sm italic">Checking access…</p>
+        <p className="mt-20 text-center text-ink-subtle text-sm italic">Checking access…</p>
       </div>
     );
   }
@@ -306,14 +306,14 @@ export default function EvaluatePage() {
       <div className="mx-auto max-w-3xl px-6 py-10">
         <div className="mt-16 text-center space-y-3">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Evaluate a Bill</p>
-          <h1 className="font-serif text-2xl text-text-primary">Bill strength evaluation</h1>
-          <p className="text-text-secondary text-body max-w-xl mx-auto">
+          <h1 className="font-serif text-2xl text-ink">Bill strength evaluation</h1>
+          <p className="text-ink-muted text-body max-w-xl mx-auto">
             Paste a draft or enacted measure to score it against the intervention regime its target
             material needs, on the same dimensions as every tracked bill. Pro feature.
           </p>
           <button
             onClick={() => gatePro(() => {}, 'evaluate_bill')}
-            className="inline-block rounded-lg bg-green-accent px-4 py-2 text-sm font-semibold text-bg-primary hover:opacity-90"
+            className="inline-block rounded-lg bg-action px-4 py-2 text-sm font-semibold text-bg hover:opacity-90"
           >
             Unlock with Pro →
           </button>
@@ -326,14 +326,14 @@ export default function EvaluatePage() {
     <div className="mx-auto max-w-3xl px-6 py-10 space-y-6">
       <div>
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Evaluate a Bill</p>
-        <h1 className="font-serif text-2xl text-text-primary mt-1">Bill strength evaluation</h1>
-        <p className="text-text-secondary text-body mt-2 leading-relaxed">
+        <h1 className="font-serif text-2xl text-ink mt-1">Bill strength evaluation</h1>
+        <p className="text-ink-muted text-body mt-2 leading-relaxed">
           Paste a draft or enacted measure. It is read into the same compliance dimensions as every tracked
-          bill, matched to the <span className="text-text-primary">intervention regime</span> its target
+          bill, matched to the <span className="text-ink">intervention regime</span> its target
           material needs, and scored on whether it carries that regime&apos;s mechanisms. High-value materials
           need a lean fee fix; dispersed, low-value ones need engineered critical mass. Strength is a{' '}
           <em>fit</em>, not a checklist.{' '}
-          <a href="/methodology/" className="text-green-accent hover:underline">How the scoring works →</a>
+          <a href="/methodology/" className="text-action hover:underline">How the scoring works →</a>
         </p>
       </div>
 
@@ -341,28 +341,28 @@ export default function EvaluatePage() {
         <div className="flex gap-3">
           <input
             value={title} onChange={e => setTitle(e.target.value)} placeholder="Bill title (optional)"
-            className="flex-1 rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+            className="flex-1 rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
           />
           <input
             value={jurisdiction} onChange={e => setJurisdiction(e.target.value)} placeholder="Jurisdiction (e.g. CA)"
-            className="w-40 rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+            className="w-40 rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
           />
         </div>
         <textarea
           value={text} onChange={e => setText(e.target.value)}
           placeholder="Paste the bill's operative text — covered products, collection targets, fees, PRO structure, obligations…"
           rows={8}
-          className="w-full rounded-lg border border-border-default bg-bg-primary px-4 py-3 text-body text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent resize-none"
+          className="w-full rounded-lg border border-rule bg-bg px-4 py-3 text-body text-ink placeholder-ink-subtle focus:outline-none focus:border-action resize-none"
         />
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs text-text-muted">Pro feature</span>
-            <button onClick={loadSample} className="text-xs text-green-accent hover:underline">Load a sample</button>
+            <span className="text-xs text-ink-subtle">Pro feature</span>
+            <button onClick={loadSample} className="text-xs text-action hover:underline">Load a sample</button>
           </div>
           <button
             onClick={run}
             disabled={busy || text.trim().length < 200}
-            className="rounded-full bg-green-accent px-5 py-2 text-sm font-medium text-bg-primary transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {busy ? 'Analyzing…' : 'Evaluate'}
           </button>
@@ -370,7 +370,7 @@ export default function EvaluatePage() {
       </div>
 
       {error && <p className="text-sm text-error">{error}</p>}
-      {busy && <div className="h-40 w-full animate-pulse rounded-lg bg-bg-tertiary" />}
+      {busy && <div className="h-40 w-full animate-pulse rounded-lg bg-surface" />}
       {result && <Result data={result} mapPoints={mapPoints} />}
     </div>
   );

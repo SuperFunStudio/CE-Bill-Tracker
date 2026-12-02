@@ -35,22 +35,22 @@ export default function NotFound() {
         title="Page not found"
         subtitle="That address isn't part of the Atlas."
       />
-      <p className="text-text-secondary text-body leading-relaxed">
+      <p className="text-ink-muted text-body leading-relaxed">
         The page you asked for doesn&apos;t exist here — it may have moved, or the link may be from an
         older site that used this domain. Here&apos;s where most people are heading:
       </p>
       <ul className="space-y-3">
         {DESTINATIONS.map(d => (
-          <li key={d.href} className="border-b border-border-default pb-3">
-            <Link href={d.href} className="text-green-accent hover:underline font-medium">
+          <li key={d.href} className="border-b border-rule pb-3">
+            <Link href={d.href} className="text-action hover:underline font-medium">
               {d.label} <span aria-hidden>→</span>
             </Link>
-            <p className="text-text-muted text-sm mt-0.5">{d.desc}</p>
+            <p className="text-ink-subtle text-sm mt-0.5">{d.desc}</p>
           </li>
         ))}
       </ul>
-      <p className="text-text-muted text-sm">
-        <a href="mailto:kenny@atlascircular.com?subject=Broken%20link" className="underline hover:text-text-secondary">
+      <p className="text-ink-subtle text-sm">
+        <a href="mailto:kenny@atlascircular.com?subject=Broken%20link" className="underline hover:text-ink-muted">
           Report a broken link
         </a>
       </p>

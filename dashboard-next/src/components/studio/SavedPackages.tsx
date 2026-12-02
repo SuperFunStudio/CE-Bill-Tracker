@@ -120,7 +120,7 @@ export function useSavedPackages() {
         showToast(
           <>
             {existing ? 'Updated' : 'Saved'} “{name}” {existing ? 'in' : 'to'}{' '}
-            <Link href="/library" className="text-green-accent underline hover:opacity-80">
+            <Link href="/library" className="text-action underline hover:opacity-80">
               your library
             </Link>
             .
@@ -163,14 +163,14 @@ export function SavedPackagesPanel({
   onSignIn: () => void;
 }) {
   return (
-    <section className="rounded-panel border border-border-default bg-bg-secondary p-4">
-      <p className="text-meta uppercase tracking-wider text-text-muted mb-1">Saved packages</p>
+    <section className="rounded-panel border border-rule bg-raised p-4">
+      <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mb-1">Saved packages</p>
       {!signedIn ? (
-        <p className="text-xs text-text-secondary leading-relaxed">
+        <p className="text-xs text-ink-muted leading-relaxed">
           <button
             type="button"
             onClick={onSignIn}
-            className="text-green-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
+            className="text-action hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
           >
             Sign in
           </button>{' '}
@@ -178,10 +178,10 @@ export function SavedPackagesPanel({
           devices. A free account is enough.
         </p>
       ) : !ready ? (
-        <p className="text-xs italic text-text-muted">Loading your saved packages…</p>
+        <p className="text-xs italic text-ink-subtle">Loading your saved packages…</p>
       ) : packages.length === 0 ? (
-        <p className="text-xs text-text-secondary leading-relaxed">
-          Nothing saved yet — <b className="text-text-primary">Save</b> in the bar at the top of the
+        <p className="text-xs text-ink-muted leading-relaxed">
+          Nothing saved yet — <b className="text-ink">Save</b> in the bar at the top of the
           page stores this package to your account.
         </p>
       ) : (
@@ -190,17 +190,17 @@ export function SavedPackagesPanel({
             {packages.map((p) => (
               <li
                 key={p.id}
-                className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-border-default bg-bg-tertiary px-3 py-2"
+                className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-rule bg-surface px-3 py-2"
               >
                 <button
                   type="button"
                   onClick={() => onLoad(p)}
                   title={`Load “${p.name}” into the studio`}
-                  className="min-w-0 flex-1 truncate text-left text-xs font-semibold text-text-primary hover:text-green-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
+                  className="min-w-0 flex-1 truncate text-left text-xs font-semibold text-ink hover:text-action transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
                 >
                   {p.name}
                 </button>
-                <span className="shrink-0 font-mono text-meta text-text-muted">
+                <span className="shrink-0 font-mono text-meta text-ink-subtle">
                   {formatDate(p.savedAt)}
                 </span>
                 <button
@@ -208,16 +208,16 @@ export function SavedPackagesPanel({
                   onClick={() => onDelete(p.id)}
                   aria-label={`Delete ${p.name}`}
                   title={`Delete ${p.name}`}
-                  className="shrink-0 rounded-full px-1.5 py-0.5 leading-none text-text-muted hover:text-urgency-high transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
+                  className="shrink-0 rounded-md px-1.5 py-0.5 leading-none text-ink-subtle hover:text-urgency-high transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
                 >
                   ×
                 </button>
               </li>
             ))}
           </ul>
-          <p className="mt-2.5 text-meta text-text-muted">
+          <p className="mt-2.5 text-meta text-ink-subtle">
             Also in{' '}
-            <Link href="/library" className="text-green-accent hover:underline">
+            <Link href="/library" className="text-action hover:underline">
               My Library →
             </Link>
           </p>
@@ -240,11 +240,11 @@ export function SavedPackagesSection() {
         subtitle="Packages you built in the Packaging Studio — saved to your account, synced across devices."
       />
       {!signedIn ? (
-        <div className="rounded-xl border border-border-default bg-bg-secondary p-8 text-center space-y-2">
-          <p className="text-text-primary font-medium">Sign in to see your saved packages</p>
-          <p className="text-text-secondary text-sm">
+        <div className="rounded-lg border border-rule bg-raised p-8 text-center space-y-2">
+          <p className="text-ink font-medium">Sign in to see your saved packages</p>
+          <p className="text-ink-muted text-sm">
             Build a package in the{' '}
-            <Link href="/studio" className="text-green-accent hover:underline">
+            <Link href="/studio" className="text-action hover:underline">
               Packaging Studio
             </Link>{' '}
             and hit Save — it&rsquo;ll show up here. A free account is enough.
@@ -252,22 +252,22 @@ export function SavedPackagesSection() {
           <button
             type="button"
             onClick={openAuth}
-            className="mt-1 rounded-lg bg-green-accent px-4 py-2 text-sm font-semibold text-bg-primary hover:opacity-90 transition-opacity"
+            className="mt-1 rounded-lg bg-action px-4 py-2 text-sm font-semibold text-bg hover:opacity-90 transition-opacity"
           >
             Sign in
           </button>
         </div>
       ) : !ready ? (
-        <p className="text-text-muted text-sm">Loading your saved packages…</p>
+        <p className="text-ink-subtle text-sm">Loading your saved packages…</p>
       ) : packages.length === 0 ? (
-        <div className="rounded-xl border border-border-default bg-bg-secondary p-8 text-center space-y-2">
-          <p className="text-text-primary font-medium">No packages yet</p>
-          <p className="text-text-secondary text-sm">
+        <div className="rounded-lg border border-rule bg-raised p-8 text-center space-y-2">
+          <p className="text-ink font-medium">No packages yet</p>
+          <p className="text-ink-muted text-sm">
             Build one in the{' '}
-            <Link href="/studio" className="text-green-accent hover:underline">
+            <Link href="/studio" className="text-action hover:underline">
               Packaging Studio
             </Link>{' '}
-            and hit <b className="text-text-primary">Save</b> — it&rsquo;ll show up here.
+            and hit <b className="text-ink">Save</b> — it&rsquo;ll show up here.
           </p>
         </div>
       ) : (
@@ -285,14 +285,14 @@ export function SavedPackagesSection() {
                 className="surface-card flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-text-primary">{p.name}</p>
-                  <p className="text-xs text-text-muted">
+                  <p className="truncate text-sm font-medium text-ink">{p.name}</p>
+                  <p className="text-xs text-ink-subtle">
                     {summary && <>{summary} · </>}saved {formatDate(p.savedAt)}
                   </p>
                 </div>
                 <Link
                   href={`/studio#${p.hash}`}
-                  className="shrink-0 rounded-md border border-border-default bg-bg-tertiary px-3 py-1.5 text-xs text-text-secondary hover:border-green-accent hover:text-text-primary transition-colors"
+                  className="shrink-0 rounded-md border border-rule bg-surface px-3 py-1.5 text-xs text-ink-muted hover:border-action hover:text-ink transition-colors"
                 >
                   Open in Studio →
                 </Link>
@@ -301,7 +301,7 @@ export function SavedPackagesSection() {
                   onClick={() => remove(p.id)}
                   aria-label={`Delete ${p.name}`}
                   title={`Delete ${p.name}`}
-                  className="shrink-0 rounded-full px-1.5 py-0.5 text-base leading-none text-text-muted hover:text-urgency-high transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
+                  className="shrink-0 rounded-md px-1.5 py-0.5 text-base leading-none text-ink-subtle hover:text-urgency-high transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
                 >
                   ×
                 </button>

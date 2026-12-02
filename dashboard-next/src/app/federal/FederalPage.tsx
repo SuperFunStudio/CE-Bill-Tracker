@@ -26,7 +26,7 @@ const NAW_TRIAL_DATE = '2026-07-13';
 function ActionTypeBadge({ type }: { type: string | null | undefined }) {
   if (!type) return null;
   return (
-    <span className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-text-secondary">
+    <span className="bg-bg border border-rule rounded px-2 py-0.5 text-xs text-ink-muted">
       {titleCase(type)}
     </span>
   );
@@ -52,35 +52,35 @@ function FederalActionCard({ action }: { action: FederalActionSummary }) {
             {action.agency && <span className="text-ink-muted text-xs font-mono">{action.agency}</span>}
             <ActionTypeBadge type={action.action_type} />
             {action.instrument_type && action.instrument_type !== 'other' && (
-              <span className="bg-bg-primary border border-rule rounded px-2 py-0.5 text-xs text-ink-muted">
+              <span className="bg-bg border border-rule rounded px-2 py-0.5 text-xs text-ink-muted">
                 {formatInstrumentType(action.instrument_type)}
               </span>
             )}
             <FrictionBadge friction={action.friction_type} />
             {action.preemption_risk && action.preemption_risk !== 'none' && <RiskBadge risk={action.preemption_risk} />}
           </div>
-          <h3 className="text-text-primary font-medium text-sm leading-snug">
+          <h3 className="text-ink font-medium text-sm leading-snug">
             {fixEncoding(action.title) || 'Untitled Action'}
           </h3>
         </div>
-        <div className="text-text-muted text-xs shrink-0">{formatDate(action.published_date)}</div>
+        <div className="text-ink-subtle text-xs shrink-0">{formatDate(action.published_date)}</div>
       </div>
 
       {action.ai_summary && (
-        <p className="text-text-secondary text-body">{fixEncoding(action.ai_summary)}</p>
+        <p className="text-ink-muted text-body">{fixEncoding(action.ai_summary)}</p>
       )}
 
       {action.material_categories && action.material_categories.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {action.material_categories.filter(m => m !== 'other').map(m => (
-            <span key={m} className="bg-bg-primary border border-border-default rounded px-1.5 py-0.5 text-meta text-text-muted">
+            <span key={m} className="bg-bg border border-rule rounded px-1.5 py-0.5 text-meta text-ink-subtle">
               {titleCase(m)}
             </span>
           ))}
         </div>
       )}
 
-      <div className="flex flex-wrap gap-4 text-xs text-text-muted">
+      <div className="flex flex-wrap gap-4 text-xs text-ink-subtle">
         {action.comment_deadline && (
           <span className={commentDays !== null && commentDays <= 30 ? 'text-urgency-high' : ''}>
             Comment deadline: {formatDate(action.comment_deadline)}
@@ -88,7 +88,7 @@ function FederalActionCard({ action }: { action: FederalActionSummary }) {
           </span>
         )}
         {action.document_url && (
-          <a href={action.document_url} target="_blank" rel="noopener noreferrer" className="text-green-accent hover:underline">
+          <a href={action.document_url} target="_blank" rel="noopener noreferrer" className="text-action hover:underline">
             View Document ↗
           </a>
         )}
@@ -104,7 +104,7 @@ function LitigationCaseRow({ caseData, onSelect, isSelected }: {
 }) {
   const risk = caseData.preemption_risk;
   const riskColor = risk !== null && risk >= 70 ? 'text-urgency-high' :
-    risk !== null && risk >= 40 ? 'text-urgency-medium' : 'text-green-accent';
+    risk !== null && risk >= 40 ? 'text-urgency-medium' : 'text-action';
 
   return (
     <div
@@ -118,38 +118,38 @@ function LitigationCaseRow({ caseData, onSelect, isSelected }: {
               <span className="text-ink-muted font-mono text-xs">{caseData.related_state}</span>
             )}
             {caseData.challenge_type && (
-              <span className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-text-secondary">
+              <span className="bg-bg border border-rule rounded px-2 py-0.5 text-xs text-ink-muted">
                 {caseData.challenge_type.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
               </span>
             )}
             {caseData.case_status && (
-              <span className="text-text-muted text-xs">{caseData.case_status}</span>
+              <span className="text-ink-subtle text-xs">{caseData.case_status}</span>
             )}
           </div>
-          <div className="text-text-primary font-medium text-sm">{caseData.case_name}</div>
+          <div className="text-ink font-medium text-sm">{caseData.case_name}</div>
           {caseData.court_name && (
-            <div className="text-text-muted text-xs mt-0.5">{caseData.court_name}</div>
+            <div className="text-ink-subtle text-xs mt-0.5">{caseData.court_name}</div>
           )}
         </div>
         <div className="text-right shrink-0">
           {risk !== null && (
             <div className={`font-bold text-lg ${riskColor}`}>{risk}</div>
           )}
-          <div className="text-text-muted text-xs">{caseData.event_count} events</div>
+          <div className="text-ink-subtle text-xs">{caseData.event_count} events</div>
         </div>
       </div>
 
       {caseData.key_plaintiffs && caseData.key_plaintiffs.length > 0 && (
-        <div className="text-text-muted text-xs mt-2">
+        <div className="text-ink-subtle text-xs mt-2">
           Plaintiffs: {caseData.key_plaintiffs.slice(0, 3).join(', ')}
           {caseData.key_plaintiffs.length > 3 && ` +${caseData.key_plaintiffs.length - 3} more`}
         </div>
       )}
 
-      <div className="text-text-muted text-xs mt-1">
+      <div className="text-ink-subtle text-xs mt-1">
         {isSelected ? '▲ Collapse' : '▼ Expand events'} · Last activity: {formatDate(caseData.last_activity_date)}
         {caseData.cl_url && (
-          <> · <a href={caseData.cl_url} target="_blank" rel="noopener noreferrer" className="text-green-accent hover:underline" onClick={e => e.stopPropagation()}>CourtListener ↗</a></>
+          <> · <a href={caseData.cl_url} target="_blank" rel="noopener noreferrer" className="text-action hover:underline" onClick={e => e.stopPropagation()}>CourtListener ↗</a></>
         )}
       </div>
     </div>
@@ -158,16 +158,16 @@ function LitigationCaseRow({ caseData, onSelect, isSelected }: {
 
 function LitigationCaseDetail({ caseId }: { caseId: number }) {
   const { data } = useLitigationCase(caseId);
-  if (!data?.events?.length) return <div className="text-text-secondary text-sm px-4 py-2">No events recorded.</div>;
+  if (!data?.events?.length) return <div className="text-ink-muted text-sm px-4 py-2">No events recorded.</div>;
   return (
-    <div className="bg-bg-primary border border-border-default rounded-lg mx-1 p-4 space-y-3">
-      <div className="text-text-muted text-xs uppercase mb-2">Case Events</div>
+    <div className="bg-bg border border-rule rounded-lg mx-1 p-4 space-y-3">
+      <div className="text-ink-subtle text-xs uppercase mb-2">Case Events</div>
       {data.events.map(ev => (
         <div key={ev.id} className="flex gap-3 text-sm">
           <div className="text-ink-muted font-mono text-xs shrink-0 pt-0.5">{formatDate(ev.date_filed)}</div>
           <div>
-            <div className="text-text-secondary font-medium text-xs">{ev.event_type.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</div>
-            {ev.summary && <div className="text-text-muted text-xs mt-0.5">{ev.summary}</div>}
+            <div className="text-ink-muted font-medium text-xs">{ev.event_type.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</div>
+            {ev.summary && <div className="text-ink-subtle text-xs mt-0.5">{ev.summary}</div>}
           </div>
         </div>
       ))}
@@ -273,8 +273,8 @@ export default function FederalPage() {
         <DeadlinesTabs />
         <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption and EPR litigation" />
         <div className="surface-card p-6 mt-6 space-y-3 text-center">
-          <h2 className="font-serif text-xl text-text-primary">Pro feature</h2>
-          <p className="text-text-secondary max-w-xl mx-auto">
+          <h2 className="font-serif text-xl text-ink">Pro feature</h2>
+          <p className="text-ink-muted max-w-xl mx-auto">
             Federal Register actions, preemption risk and EPR litigation, updated as they move. Included
             with Pro.
           </p>
@@ -283,12 +283,12 @@ export default function FederalPage() {
               <button
                 type="button"
                 onClick={openAuth}
-                className="rounded-full border border-border-default px-5 py-2 text-sm text-text-secondary hover:text-text-primary"
+                className="rounded-md border border-rule px-5 py-2 text-sm text-ink-muted hover:text-ink"
               >
                 Sign in
               </button>
             )}
-            <Link href="/pricing" className="rounded-full bg-green-accent px-5 py-2 text-sm font-medium text-bg-primary hover:opacity-90">
+            <Link href="/pricing" className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90">
               See memberships
             </Link>
           </div>
@@ -305,11 +305,11 @@ export default function FederalPage() {
       {deepLinkedCaseId !== null && (
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-3">
-            <div className="text-text-muted text-xs uppercase tracking-wider">From your litigation alert</div>
+            <div className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]">From your litigation alert</div>
             <button
               type="button"
               onClick={dismissDeepLink}
-              className="text-sm text-text-muted hover:text-text-primary"
+              className="text-sm text-ink-subtle hover:text-ink"
             >
               Close ✕
             </button>
@@ -321,15 +321,15 @@ export default function FederalPage() {
       {/* Preemption context — a standing editorial brief, not a live alert. Kept neutral so alarm-red
           stays reserved for the data-driven "High Preemption Risk" metric below. */}
       <div className="surface-card p-4 space-y-1">
-        <div className="flex items-center gap-2 text-text-secondary font-semibold text-sm">
+        <div className="flex items-center gap-2 text-ink-muted font-semibold text-sm">
           <AlertIcon className="text-base shrink-0 text-moving" /> Federal Preemption Context
         </div>
-        <p className="text-text-secondary text-sm">
-          <strong className="text-text-primary">Oregon NAW v. Oregon DEQ</strong> ({trialPhrase}) challenges Oregon&rsquo;s packaging EPR law under the Dormant Commerce Clause.
+        <p className="text-ink-muted text-sm">
+          <strong className="text-ink">Oregon NAW v. Oregon DEQ</strong> ({trialPhrase}) challenges Oregon&rsquo;s packaging EPR law under the Dormant Commerce Clause.
           A ruling could set precedent affecting all state EPR programs.
         </p>
-        <p className="text-text-secondary text-sm">
-          <strong className="text-text-primary">PACK Act</strong> (proposed federal packaging legislation) could preempt state programs if enacted.
+        <p className="text-ink-muted text-sm">
+          <strong className="text-ink">PACK Act</strong> (proposed federal packaging legislation) could preempt state programs if enacted.
           Monitor comment periods and committee activity.
         </p>
       </div>
@@ -342,13 +342,13 @@ export default function FederalPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-bg-secondary border border-border-default rounded-lg p-4 flex flex-wrap gap-4">
+      <div className="bg-raised border border-rule rounded-lg p-4 flex flex-wrap gap-4">
         <div className="flex flex-col gap-1">
-          <label className="text-text-muted text-xs uppercase">Instrument</label>
+          <label className="text-ink-subtle text-xs uppercase">Instrument</label>
           <select
             value={instrumentFilter}
             onChange={e => setInstrumentFilter(e.target.value)}
-            className="bg-bg-primary border border-border-default rounded px-2 py-1.5 text-sm text-text-primary focus:outline-none focus:border-green-accent"
+            className="bg-bg border border-rule rounded px-2 py-1.5 text-sm text-ink focus:outline-none focus:border-action"
           >
             <option value="">All Instruments</option>
             {instrumentOptions.map(t => (
@@ -357,11 +357,11 @@ export default function FederalPage() {
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-text-muted text-xs uppercase">Material / Product</label>
+          <label className="text-ink-subtle text-xs uppercase">Material / Product</label>
           <select
             value={materialFilter}
             onChange={e => setMaterialFilter(e.target.value)}
-            className="bg-bg-primary border border-border-default rounded px-2 py-1.5 text-sm text-text-primary focus:outline-none focus:border-green-accent"
+            className="bg-bg border border-rule rounded px-2 py-1.5 text-sm text-ink focus:outline-none focus:border-action"
           >
             <option value="">All Materials</option>
             {materialOptions.map(m => (
@@ -370,11 +370,11 @@ export default function FederalPage() {
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-text-muted text-xs uppercase">Preemption Risk</label>
+          <label className="text-ink-subtle text-xs uppercase">Preemption Risk</label>
           <select
             value={riskFilter}
             onChange={e => setRiskFilter(e.target.value)}
-            className="bg-bg-primary border border-border-default rounded px-2 py-1.5 text-sm text-text-primary focus:outline-none focus:border-green-accent"
+            className="bg-bg border border-rule rounded px-2 py-1.5 text-sm text-ink focus:outline-none focus:border-action"
           >
             <option value="">All Risk Levels</option>
             {['high', 'medium', 'low'].map(r => <option key={r} value={r}>{titleCase(r)}</option>)}

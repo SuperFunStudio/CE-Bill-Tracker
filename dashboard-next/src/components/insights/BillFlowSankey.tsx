@@ -153,27 +153,27 @@ export function BillFlowSankey() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg border border-border-default bg-bg-primary p-0.5">
+        <div className="inline-flex rounded-lg border border-rule bg-bg p-0.5">
           {FLOWS.map((f) => (
             <button
               key={f.id}
               onClick={() => { setFlow(f.id); track('insights_sankey_flow', { flow: f.id }); }}
               aria-pressed={flow === f.id}
               className={`px-3.5 py-1.5 text-sm rounded-md transition-colors ${
-                flow === f.id ? 'bg-green-accent text-bg-primary font-medium' : 'text-text-secondary hover:text-text-primary'
+                flow === f.id ? 'bg-action text-bg font-medium' : 'text-ink-muted hover:text-ink'
               }`}
             >
               {f.label}
             </button>
           ))}
         </div>
-        <p className="text-xs text-text-muted max-w-md">
+        <p className="text-xs text-ink-subtle max-w-md">
           A bill can span several materials, so it flows from each — link weights are bill × material coverage. Hover a ribbon or node.
         </p>
       </div>
 
       {isLoading ? (
-        <div className="h-[460px] animate-pulse rounded-lg bg-bg-tertiary" />
+        <div className="h-[460px] animate-pulse rounded-lg bg-surface" />
       ) : (
         <div ref={wrapRef} className="bfs-wrap" onMouseMove={onMove} onMouseLeave={onLeave} />
       )}

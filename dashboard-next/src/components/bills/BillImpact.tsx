@@ -34,7 +34,7 @@ export function BillImpact({ outcomes }: { outcomes: BillOutcome[] }) {
       className="scroll-mt-4 rounded-lg border border-rule bg-surface p-4 space-y-4"
       aria-labelledby="impact-heading"
     >
-      <h2 id="impact-heading" className="font-serif text-base text-text-primary">
+      <h2 id="impact-heading" className="font-serif text-base text-ink">
         What this law has produced
       </h2>
       {rows.map(o => (
@@ -59,18 +59,18 @@ function OutcomeFigure({ outcome: o }: { outcome: BillOutcome }) {
         </p>
       )}
       {o.metric_label && (
-        <p className="text-sm leading-snug text-text-secondary">{o.metric_label}</p>
+        <p className="text-sm leading-snug text-ink-muted">{o.metric_label}</p>
       )}
       {scale && (
-        <p className="text-xs leading-snug text-text-primary/80" title={scale.basis}>
-          <span className="text-text-muted">That&apos;s </span>
-          <span className="border-b border-dotted border-text-muted/50">{scale.text}</span>
+        <p className="text-xs leading-snug text-ink" title={scale.basis}>
+          <span className="text-ink-subtle">That&apos;s </span>
+          <span className="border-b border-dotted border-ink-subtle">{scale.text}</span>
         </p>
       )}
       {/* The full summary, which the ticker deliberately withholds — this is the page where a reader
           who wants to check the figure has arrived, so the caveats travel with it. */}
-      <p className="pt-1 text-body leading-relaxed text-text-secondary">{o.summary}</p>
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-xs text-text-muted">
+      <p className="pt-1 text-body leading-relaxed text-ink-muted">{o.summary}</p>
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-xs text-ink-subtle">
         {note && <span title="How tightly the figure ties to the statute">{note}</span>}
         {o.as_of_date && <span>As of {formatDate(o.as_of_date)}</span>}
         {o.source_url && (
@@ -78,7 +78,7 @@ function OutcomeFigure({ outcome: o }: { outcome: BillOutcome }) {
             href={o.source_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-green-accent hover:underline"
+            className="text-action hover:underline"
           >
             Source{o.source_name ? `: ${o.source_name}` : ''} ↗
           </a>

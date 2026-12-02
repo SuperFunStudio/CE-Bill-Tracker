@@ -49,7 +49,7 @@ function ShareCaseButton({ caseId, caseName }: { caseId: number; caseName: strin
       type="button"
       onClick={onShare}
       aria-label="Copy a shareable link to this case"
-      className={`text-sm transition-colors ${copied ? 'text-green-accent' : 'text-text-muted hover:text-text-primary'}`}
+      className={`text-sm transition-colors ${copied ? 'text-action' : 'text-ink-subtle hover:text-ink'}`}
     >
       {copied ? 'Link copied' : 'Share this case'}
     </button>
@@ -82,13 +82,13 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
   if (isError || !c) {
     return (
       <div className="surface-card p-6 text-center space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">This case isn&rsquo;t available</h2>
-        <p className="text-text-secondary text-sm">
+        <h2 className="font-serif text-xl text-ink">This case isn&rsquo;t available</h2>
+        <p className="text-ink-muted text-sm">
           It may have been removed from the tracker since your alert was sent.
           {entitled && ' Every case we currently track is listed below.'}
         </p>
         {!entitled && (
-          <Link href="/" className="text-green-accent text-sm hover:underline">
+          <Link href="/" className="text-action text-sm hover:underline">
             ← Back to the Bill Explorer
           </Link>
         )}
@@ -100,7 +100,7 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
   const riskColor =
     risk !== null && risk >= 70 ? 'text-urgency-high'
     : risk !== null && risk >= 40 ? 'text-urgency-medium'
-    : 'text-green-accent';
+    : 'text-action';
 
   return (
     <div className="space-y-5">
@@ -112,14 +112,14 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
                 <span className="text-ink-muted font-mono text-xs">{c.related_state}</span>
               )}
               {c.challenge_type && (
-                <span className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-text-secondary">
+                <span className="bg-bg border border-rule rounded px-2 py-0.5 text-xs text-ink-muted">
                   {titleCase(c.challenge_type)}
                 </span>
               )}
-              {c.case_status && <span className="text-text-muted text-xs">{titleCase(c.case_status)}</span>}
+              {c.case_status && <span className="text-ink-subtle text-xs">{titleCase(c.case_status)}</span>}
             </div>
-            <h2 className="font-serif text-xl text-text-primary">{c.case_name}</h2>
-            <div className="text-text-muted text-xs mt-1">
+            <h2 className="font-serif text-xl text-ink">{c.case_name}</h2>
+            <div className="text-ink-subtle text-xs mt-1">
               {c.court_name || c.court_id?.toUpperCase()}
               {c.docket_number && ` · No. ${c.docket_number}`}
               {c.date_filed && ` · Filed ${formatDate(c.date_filed)}`}
@@ -128,20 +128,20 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
           {risk !== null && (
             <div className="text-right shrink-0">
               <div className={`font-bold text-2xl ${riskColor}`}>{risk}</div>
-              <div className="text-text-muted text-xs">Preemption risk</div>
+              <div className="text-ink-subtle text-xs">Preemption risk</div>
             </div>
           )}
         </div>
 
         {c.key_plaintiffs && c.key_plaintiffs.length > 0 && (
-          <div className="text-text-muted text-xs">Plaintiffs: {c.key_plaintiffs.join(', ')}</div>
+          <div className="text-ink-subtle text-xs">Plaintiffs: {c.key_plaintiffs.join(', ')}</div>
         )}
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 border-t border-border-default">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 border-t border-rule">
           <ShareCaseButton caseId={c.id} caseName={c.case_name} />
           {/* The law under challenge, when we've matched one — the reason a compliance reader cares. */}
           {c.related_law_id && (
-            <Link href={`/?bill=${c.related_law_id}`} className="text-sm text-green-accent hover:underline">
+            <Link href={`/?bill=${c.related_law_id}`} className="text-sm text-action hover:underline">
               The law it challenges →
             </Link>
           )}
@@ -150,7 +150,7 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
               href={c.cl_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-green-accent hover:underline"
+              className="text-sm text-action hover:underline"
             >
               Docket on CourtListener ↗
             </a>
@@ -160,9 +160,9 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
 
       {/* Timeline */}
       <div className="surface-card p-5">
-        <div className="text-text-muted text-xs uppercase mb-3">Case Events</div>
+        <div className="text-ink-subtle text-xs uppercase mb-3">Case Events</div>
         {c.events.length === 0 ? (
-          <div className="text-text-secondary text-sm">No events recorded yet.</div>
+          <div className="text-ink-muted text-sm">No events recorded yet.</div>
         ) : (
           <div className="space-y-3">
             {c.events.map(ev => (
@@ -171,9 +171,9 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
                   {formatDate(ev.date_filed)}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-text-secondary font-medium text-xs">{titleCase(ev.event_type)}</div>
+                  <div className="text-ink-muted font-medium text-xs">{titleCase(ev.event_type)}</div>
                   {(ev.summary || ev.description) && (
-                    <div className="text-text-muted text-xs mt-0.5">{ev.summary || ev.description}</div>
+                    <div className="text-ink-subtle text-xs mt-0.5">{ev.summary || ev.description}</div>
                   )}
                 </div>
               </div>
@@ -186,8 +186,8 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
           already has it — the full tracker renders right below their spotlight. */}
       {!entitled && <div className="mx-auto w-full max-w-md rounded-panel border border-rule bg-raised p-6 text-center space-y-5">
         <div>
-          <h3 className="font-serif text-lg text-text-primary mb-1">Every EPR case, not just this one</h3>
-          <p className="text-text-secondary text-sm leading-relaxed">
+          <h3 className="font-serif text-lg text-ink mb-1">Every EPR case, not just this one</h3>
+          <p className="text-ink-muted text-sm leading-relaxed">
             The full litigation tracker — every challenge to a state EPR law, scored for preemption
             risk — plus federal agency actions, is included with a Pro membership.
           </p>
@@ -198,22 +198,22 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
           shareTitle="Atlas Circular — EPR litigation tracker"
           shareText={`Following ${c.case_name} and every other challenge to state EPR law:`}
         />
-        <div className="flex items-center gap-3 text-meta uppercase tracking-wider text-text-muted">
-          <span className="h-px flex-1 bg-border-default" /> or <span className="h-px flex-1 bg-border-default" />
+        <div className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
+          <span className="h-px flex-1 bg-rule" /> or <span className="h-px flex-1 bg-rule" />
         </div>
         <div className="flex justify-center gap-2">
           {!user && (
             <button
               type="button"
               onClick={openAuth}
-              className="rounded-full border border-border-default px-5 py-2 text-sm text-text-secondary hover:text-text-primary"
+              className="rounded-md border border-rule px-5 py-2 text-sm text-ink-muted hover:text-ink"
             >
               Sign in
             </button>
           )}
           <Link
             href="/pricing"
-            className="rounded-full bg-green-accent px-5 py-2 text-sm font-medium text-bg-primary hover:opacity-90"
+            className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
           >
             See memberships
           </Link>

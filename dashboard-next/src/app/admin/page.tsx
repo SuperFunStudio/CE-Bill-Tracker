@@ -52,17 +52,17 @@ export default function AdminPage() {
   const { user, loading, isAdmin, openAuth, getToken } = useAuth();
 
   if (loading) {
-    return <Shell><p className="text-text-muted text-sm">Loading…</p></Shell>;
+    return <Shell><p className="text-ink-subtle text-sm">Loading…</p></Shell>;
   }
   if (!user) {
     return (
       <Shell>
         <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
           <LockIcon className="text-2xl text-ink-muted mx-auto" />
-          <h2 className="font-serif text-xl text-text-primary">Sign in required</h2>
+          <h2 className="font-serif text-xl text-ink">Sign in required</h2>
           <button
             onClick={openAuth}
-            className="inline-flex items-center gap-2 rounded-lg bg-green-accent text-bg-primary px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 rounded-lg bg-action text-bg px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
           >
             Sign in
           </button>
@@ -74,7 +74,7 @@ export default function AdminPage() {
     // Hidden console: a signed-in non-admin gets a plain not-found, not a hint that this exists.
     return (
       <Shell>
-        <p className="text-text-muted text-sm text-center">404 — This page could not be found.</p>
+        <p className="text-ink-subtle text-sm text-center">404 — This page could not be found.</p>
       </Shell>
     );
   }
@@ -140,7 +140,7 @@ function Console({ getToken, adminEmail }: { getToken: GetToken; adminEmail: str
 
       {/* Nested so the active tab's 2px underline sits ON the 1px divider (-mb-px) instead of
           stacking above it as a doubled line — same structure as the Insights tab bar. */}
-      <div className="border-b border-border-default">
+      <div className="border-b border-rule">
         <div className="flex flex-wrap gap-1 -mb-px" role="tablist">
           {ADMIN_TABS.map(t => {
             const active = t.id === tab;
@@ -152,8 +152,8 @@ function Console({ getToken, adminEmail }: { getToken: GetToken; adminEmail: str
                 onClick={() => setTab(t.id)}
                 className={`border-b-2 px-4 py-2 text-sm transition-colors ${
                   active
-                    ? 'border-green-accent text-text-primary font-semibold'
-                    : 'border-transparent text-text-muted hover:text-text-secondary'
+                    ? 'border-action text-ink font-semibold'
+                    : 'border-transparent text-ink-subtle hover:text-ink-muted'
                 }`}
               >
                 {t.label}
@@ -181,7 +181,7 @@ function Console({ getToken, adminEmail }: { getToken: GetToken; adminEmail: str
         <CostReviewPanel getToken={getToken} />
       ) : (
         <>
-          <p className="text-text-secondary text-sm leading-relaxed">
+          <p className="text-ink-muted text-sm leading-relaxed">
             Analysis that isn&apos;t member-facing yet. The outcome queue needs a human to verify each
             figure against its source before it publishes; the Geography views below are built on
             OpenStates sponsor and vote data that we only have backfilled for US states, so they stay
@@ -192,7 +192,7 @@ function Console({ getToken, adminEmail }: { getToken: GetToken; adminEmail: str
         </>
       )}
 
-      <p className="text-text-muted text-xs text-center pt-2">Signed in as admin · {adminEmail}</p>
+      <p className="text-ink-subtle text-xs text-center pt-2">Signed in as admin · {adminEmail}</p>
     </Shell>
   );
 }
@@ -201,9 +201,9 @@ function Console({ getToken, adminEmail }: { getToken: GetToken; adminEmail: str
 
 function Section({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-border-default bg-bg-secondary p-5 space-y-4">
+    <section className="rounded-lg border border-rule bg-raised p-5 space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-serif text-lg text-text-primary">{title}</h2>
+        <h2 className="font-serif text-lg text-ink">{title}</h2>
         {action}
       </div>
       {children}
@@ -218,7 +218,7 @@ function Pill({ children, tone = 'muted', title }: {
   title?: string;
 }) {
   const tones: Record<string, string> = {
-    muted: 'text-text-muted border-border-default',
+    muted: 'text-ink-subtle border-rule',
     green: 'text-enacted border-enacted',
     amber: 'text-moving border-moving',
     red: 'text-deadline border-deadline',
@@ -226,7 +226,7 @@ function Pill({ children, tone = 'muted', title }: {
   return (
     <span
       title={title}
-      className={`text-meta uppercase tracking-wider border rounded-full px-1.5 py-0.5 ${tones[tone]}`}
+      className={`font-mono text-xs font-medium uppercase tracking-[0.08em] border rounded px-1.5 py-0.5 ${tones[tone]}`}
     >
       {children}
     </span>
@@ -234,7 +234,7 @@ function Pill({ children, tone = 'muted', title }: {
 }
 
 function Th({ children }: { children?: React.ReactNode }) {
-  return <th className="text-left font-medium text-text-muted px-2 py-1.5 whitespace-nowrap">{children}</th>;
+  return <th className="text-left font-medium text-ink-subtle px-2 py-1.5 whitespace-nowrap">{children}</th>;
 }
 function Td({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <td className={`px-2 py-1.5 align-top ${className}`}>{children}</td>;
@@ -251,9 +251,9 @@ function SearchBar({ placeholder, onSearch }: { placeholder: string; onSearch: (
         value={q}
         onChange={e => setQ(e.target.value)}
         placeholder={placeholder}
-        className="rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+        className="rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
       />
-      <button type="submit" className="rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors">
+      <button type="submit" className="rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink-muted hover:text-ink transition-colors">
         Search
       </button>
     </form>
@@ -264,7 +264,7 @@ function SearchBar({ placeholder, onSearch }: { placeholder: string; onSearch: (
 
 function StatsPanel({ stats, error }: { stats: AdminStats | null; error: string | null }) {
   if (error) return <Section title="Overview"><p className="text-deadline text-xs">{error}</p></Section>;
-  if (!stats) return <Section title="Overview"><p className="text-text-muted text-sm">Loading…</p></Section>;
+  if (!stats) return <Section title="Overview"><p className="text-ink-subtle text-sm">Loading…</p></Section>;
   const f = stats.data_freshness;
   return (
     <Section title="Overview">
@@ -284,12 +284,12 @@ function StatsPanel({ stats, error }: { stats: AdminStats | null; error: string 
         <Stat label="Bills" value={stats.bills_total} sub={`${stats.bills_relevant} relevant`} />
         <Stat label="Fed actions" value={f.federal_last_published ? '✓' : '—'} sub="see freshness" />
       </div>
-      <div className="rounded-lg border border-border-default bg-bg-primary p-3 text-xs text-text-secondary space-y-1">
-        <p className="text-text-muted uppercase tracking-wider text-meta mb-1">Data freshness</p>
-        <p>Bills last synced (fetched): <span className="text-text-primary">{fmtDateTime(f.bills_last_fetched)}</span></p>
-        <p>Bills last updated in DB: <span className="text-text-primary">{fmtDateTime(f.bills_last_updated)}</span></p>
-        <p>Latest tracked action <span className="text-text-muted">(EPR-relevant)</span>: <span className="text-text-primary">{fmtDate(f.bills_last_action)}</span></p>
-        <p>Latest federal action: <span className="text-text-primary">{fmtDate(f.federal_last_published)}</span></p>
+      <div className="rounded-lg border border-rule bg-bg p-3 text-xs text-ink-muted space-y-1">
+        <p className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1">Data freshness</p>
+        <p>Bills last synced (fetched): <span className="text-ink">{fmtDateTime(f.bills_last_fetched)}</span></p>
+        <p>Bills last updated in DB: <span className="text-ink">{fmtDateTime(f.bills_last_updated)}</span></p>
+        <p>Latest tracked action <span className="text-ink-subtle">(EPR-relevant)</span>: <span className="text-ink">{fmtDate(f.bills_last_action)}</span></p>
+        <p>Latest federal action: <span className="text-ink">{fmtDate(f.federal_last_published)}</span></p>
       </div>
     </Section>
   );
@@ -297,10 +297,10 @@ function StatsPanel({ stats, error }: { stats: AdminStats | null; error: string 
 
 function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-3">
-      <p className="text-text-muted text-meta uppercase tracking-wider">{label}</p>
-      <p className="font-serif text-2xl text-text-primary leading-tight">{value}</p>
-      {sub && <p className="text-text-muted text-meta">{sub}</p>}
+    <div className="rounded-lg border border-rule bg-bg p-3">
+      <p className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]">{label}</p>
+      <p className="font-serif text-2xl text-ink leading-tight">{value}</p>
+      {sub && <p className="text-ink-subtle text-meta">{sub}</p>}
     </div>
   );
 }
@@ -340,8 +340,8 @@ function GrantPanel({ getToken, onChange }: { getToken: GetToken; onChange: () =
 
   return (
     <Section title="Grant complimentary Pro">
-      <p className="text-text-secondary text-sm leading-relaxed">
-        Give any email a Pro seat with no Stripe charge. Leave <span className="text-text-primary">days</span> blank for an
+      <p className="text-ink-muted text-sm leading-relaxed">
+        Give any email a Pro seat with no Stripe charge. Leave <span className="text-ink">days</span> blank for an
         indefinite grant, or set a number to auto-expire. Re-granting an existing comp account refreshes its expiry.
       </p>
       <form onSubmit={submit} className="grid gap-3 sm:grid-cols-[2fr_1fr] items-start">
@@ -351,7 +351,7 @@ function GrantPanel({ getToken, onChange }: { getToken: GetToken; onChange: () =
           value={email}
           onChange={e => setEmail(e.target.value)}
           placeholder="person@example.com"
-          className="rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+          className="rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
         />
         <input
           type="number"
@@ -359,18 +359,18 @@ function GrantPanel({ getToken, onChange }: { getToken: GetToken; onChange: () =
           value={days}
           onChange={e => setDays(e.target.value)}
           placeholder="days (blank = forever)"
-          className="rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+          className="rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
         />
         <input
           value={note}
           onChange={e => setNote(e.target.value)}
           placeholder="note — why (e.g. design-jam attendee)"
-          className="sm:col-span-2 rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+          className="sm:col-span-2 rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
         />
         <button
           type="submit"
           disabled={busy}
-          className="sm:col-span-2 justify-self-start inline-flex items-center gap-2 rounded-lg bg-green-accent text-bg-primary px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="sm:col-span-2 justify-self-start inline-flex items-center gap-2 rounded-lg bg-action text-bg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           {busy ? 'Granting…' : 'Grant Pro'}
         </button>
@@ -451,21 +451,21 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="email to look up…"
-          className="rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+          className="rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
         />
-        <button type="submit" disabled={busy} className="rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50">
+        <button type="submit" disabled={busy} className="rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink-muted hover:text-ink transition-colors disabled:opacity-50">
           {busy && !acct ? '…' : 'Look up'}
         </button>
       </form>
     }>
-      <p className="text-text-secondary text-sm leading-relaxed">
+      <p className="text-ink-muted text-sm leading-relaxed">
         Look up any account by email to inspect its identity and data, freeze sign-in, or permanently delete it.
       </p>
       {error && <p className="text-deadline text-xs">{error}</p>}
       {notice && <p className="text-ink-muted text-xs">{notice}</p>}
 
       {acct && !acct.exists && (
-        <p className="text-text-muted text-sm">No account, entitlement, or data found for <span className="text-text-primary">{acct.email}</span>.</p>
+        <p className="text-ink-subtle text-sm">No account, entitlement, or data found for <span className="text-ink">{acct.email}</span>.</p>
       )}
 
       {acct && acct.exists && (
@@ -483,7 +483,7 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
             <Field label="Sign-in" value={
               acct.firebase
                 ? (acct.firebase.disabled ? <Pill tone="red">Disabled</Pill> : <Pill tone="green">Active</Pill>)
-                : <span className="text-text-muted">{acct.firebase_error ? 'Firebase unavailable' : 'No Firebase user'}</span>
+                : <span className="text-ink-subtle">{acct.firebase_error ? 'Firebase unavailable' : 'No Firebase user'}</span>
             } />
             <Field label="Providers" value={acct.firebase?.providers?.join(', ') || '—'} />
             <Field label="Created" value={fmtDateTime(acct.firebase?.created_at)} />
@@ -497,7 +497,7 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
               <button
                 onClick={toggleDisabled}
                 disabled={busy || (!acct.firebase.disabled && isSelf)}
-                className="rounded-lg border border-border-default bg-bg-primary px-4 py-2 text-sm text-text-secondary hover:text-text-primary transition-colors disabled:opacity-40"
+                className="rounded-lg border border-rule bg-bg px-4 py-2 text-sm text-ink-muted hover:text-ink transition-colors disabled:opacity-40"
                 title={!acct.firebase.disabled && isSelf ? 'You cannot disable your own account' : undefined}
               >
                 {busy ? '…' : acct.firebase.disabled ? 'Re-enable sign-in' : 'Disable sign-in'}
@@ -509,11 +509,11 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
           {!isSelf ? (
             <div className="rounded-lg border border-deadline bg-surface p-4 space-y-2">
               <p className="text-deadline text-sm font-medium">Delete account</p>
-              <p className="text-text-secondary text-xs leading-relaxed">
+              <p className="text-ink-muted text-xs leading-relaxed">
                 Cancels Stripe, erases watchlist/settings/subscriptions/entitlement, and removes the Firebase sign-in. Cannot be undone.
               </p>
-              <label className="block text-text-muted text-xs">
-                Type <span className="text-text-primary">{acct.email}</span> to confirm:
+              <label className="block text-ink-subtle text-xs">
+                Type <span className="text-ink">{acct.email}</span> to confirm:
               </label>
               <input
                 type="email"
@@ -521,7 +521,7 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
                 value={confirm}
                 onChange={e => setConfirm(e.target.value)}
                 placeholder={acct.email}
-                className="w-full max-w-sm rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-deadline focus:outline-none"
+                className="w-full max-w-sm rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-deadline focus:outline-none"
               />
               <button
                 onClick={remove}
@@ -532,7 +532,7 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
               </button>
             </div>
           ) : (
-            <p className="text-text-muted text-xs">This is your own admin account — manage it from the Account page.</p>
+            <p className="text-ink-subtle text-xs">This is your own admin account — manage it from the Account page.</p>
           )}
         </div>
       )}
@@ -542,9 +542,9 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
 
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary px-3 py-2">
-      <p className="text-text-muted text-meta uppercase tracking-wider">{label}</p>
-      <p className="text-text-primary text-sm">{value}</p>
+    <div className="rounded-lg border border-rule bg-bg px-3 py-2">
+      <p className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]">{label}</p>
+      <p className="text-ink text-sm">{value}</p>
     </div>
   );
 }
@@ -589,13 +589,13 @@ function EntitlementsPanel({ getToken, reloadKey, onChange }: { getToken: GetTok
       {error && <p className="text-deadline text-xs">{error}</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
-          <thead><tr className="border-b border-border-default">
+          <thead><tr className="border-b border-rule">
             <Th>Email</Th><Th>Plan</Th><Th>Source</Th><Th>Renews / expires</Th><Th>Comp note</Th><Th></Th>
           </tr></thead>
           <tbody>
             {rows.map(e => (
-              <tr key={e.email} className="border-b border-border-default/50">
-                <Td className="text-text-primary">{e.email}</Td>
+              <tr key={e.email} className="border-b border-rule">
+                <Td className="text-ink">{e.email}</Td>
                 <Td>
                   <span className="inline-flex items-center gap-1.5">
                     {e.is_pro ? <Pill tone="green">Pro</Pill> : <Pill>{e.plan}</Pill>}
@@ -603,10 +603,10 @@ function EntitlementsPanel({ getToken, reloadKey, onChange }: { getToken: GetTok
                   </span>
                 </Td>
                 <Td>{e.comp ? <Pill tone="amber">Comp</Pill> : e.has_stripe ? <Pill tone="green">Stripe</Pill> : <Pill>—</Pill>}</Td>
-                <Td className="text-text-secondary whitespace-nowrap">{e.current_period_end ? fmtDate(e.current_period_end) : e.comp ? 'Indefinite' : '—'}</Td>
-                <Td className="text-text-muted max-w-[16rem]">
+                <Td className="text-ink-muted whitespace-nowrap">{e.current_period_end ? fmtDate(e.current_period_end) : e.comp ? 'Indefinite' : '—'}</Td>
+                <Td className="text-ink-subtle max-w-[16rem]">
                   {e.comp_note || '—'}
-                  {e.comp_granted_by && <span className="block text-meta text-text-muted/70">by {e.comp_granted_by}</span>}
+                  {e.comp_granted_by && <span className="block text-meta text-ink-subtle">by {e.comp_granted_by}</span>}
                 </Td>
                 <Td>
                   {e.comp && e.plan === 'pro' && (
@@ -622,7 +622,7 @@ function EntitlementsPanel({ getToken, reloadKey, onChange }: { getToken: GetTok
               </tr>
             ))}
             {rows.length === 0 && !error && (
-              <tr><Td className="text-text-muted">No entitlements.</Td></tr>
+              <tr><Td className="text-ink-subtle">No entitlements.</Td></tr>
             )}
           </tbody>
         </table>
@@ -671,17 +671,17 @@ function SubscribersPanel({ getToken, reloadKey }: { getToken: GetToken; reloadK
       {error && <p className="text-deadline text-xs">{error}</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
-          <thead><tr className="border-b border-border-default">
+          <thead><tr className="border-b border-rule">
             <Th>Email</Th><Th>Org</Th><Th>Topics</Th><Th>States</Th><Th>Joined</Th><Th>Status</Th><Th></Th>
           </tr></thead>
           <tbody>
             {rows.map(s => (
-              <tr key={s.id} className="border-b border-border-default/50">
-                <Td className="text-text-primary">{s.email || '—'}</Td>
-                <Td className="text-text-secondary">{s.organization || '—'}</Td>
-                <Td className="text-text-muted max-w-[12rem]">{(s.instrument_types || []).join(', ') || '—'}</Td>
-                <Td className="text-text-muted">{(s.states || []).join(', ') || '—'}</Td>
-                <Td className="text-text-secondary whitespace-nowrap">{fmtDate(s.created_at)}</Td>
+              <tr key={s.id} className="border-b border-rule">
+                <Td className="text-ink">{s.email || '—'}</Td>
+                <Td className="text-ink-muted">{s.organization || '—'}</Td>
+                <Td className="text-ink-subtle max-w-[12rem]">{(s.instrument_types || []).join(', ') || '—'}</Td>
+                <Td className="text-ink-subtle">{(s.states || []).join(', ') || '—'}</Td>
+                <Td className="text-ink-muted whitespace-nowrap">{fmtDate(s.created_at)}</Td>
                 {/* An admin mute and a real unsubscribe used to render identically as "Muted",
                     which made a testing artefact look like churn and vice versa. They're opposite
                     signals, so they get different labels and tones — and a row we genuinely can't
@@ -711,7 +711,7 @@ function SubscribersPanel({ getToken, reloadKey }: { getToken: GetToken; reloadK
                   <button
                     onClick={() => toggle(s)}
                     disabled={busyId === s.id}
-                    className="text-xs text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50"
+                    className="text-xs text-ink-muted hover:text-ink transition-colors disabled:opacity-50"
                   >
                     {busyId === s.id ? '…' : s.active ? 'Mute' : 'Unmute'}
                   </button>
@@ -719,7 +719,7 @@ function SubscribersPanel({ getToken, reloadKey }: { getToken: GetToken; reloadK
               </tr>
             ))}
             {rows.length === 0 && !error && (
-              <tr><Td className="text-text-muted">No subscribers.</Td></tr>
+              <tr><Td className="text-ink-subtle">No subscribers.</Td></tr>
             )}
           </tbody>
         </table>
@@ -770,36 +770,36 @@ function AccessRequestsPanel({ getToken, reloadKey }: { getToken: GetToken; relo
 
   return (
     <Section title={`Access-request leads (${total})`}>
-      <p className="text-text-muted text-xs mb-2">
-        Approving a <span className="text-text-secondary">research</span> request unlocks Researcher
+      <p className="text-ink-subtle text-xs mb-2">
+        Approving a <span className="text-ink-muted">research</span> request unlocks Researcher
         checkout for that email; other tiers are invoiced by hand, so their status is just a marker.
       </p>
       {error && <p className="text-deadline text-xs">{error}</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
-          <thead><tr className="border-b border-border-default">
+          <thead><tr className="border-b border-rule">
             <Th>Email</Th><Th>Org</Th><Th>Interest</Th><Th>Status</Th><Th>Message</Th><Th>When</Th><Th>Review</Th>
           </tr></thead>
           <tbody>
             {rows.map(r => (
-              <tr key={r.id} className="border-b border-border-default/50">
-                <Td className="text-text-primary">{r.email}</Td>
-                <Td className="text-text-secondary">{r.organization || '—'}</Td>
+              <tr key={r.id} className="border-b border-rule">
+                <Td className="text-ink">{r.email}</Td>
+                <Td className="text-ink-muted">{r.organization || '—'}</Td>
                 <Td><Pill tone="green">{r.plan_interest}</Pill></Td>
                 <Td>
                   <Pill tone={STATUS_TONE[r.status] ?? 'amber'}>{r.status}</Pill>
                   {r.reviewed_by && (
-                    <span className="block text-text-muted text-[11px] mt-0.5">by {r.reviewed_by}</span>
+                    <span className="block text-ink-subtle text-[11px] mt-0.5">by {r.reviewed_by}</span>
                   )}
                 </Td>
-                <Td className="text-text-muted max-w-[16rem]">{r.message || '—'}</Td>
-                <Td className="text-text-secondary whitespace-nowrap">{fmtDate(r.created_at)}</Td>
+                <Td className="text-ink-subtle max-w-[16rem]">{r.message || '—'}</Td>
+                <Td className="text-ink-muted whitespace-nowrap">{fmtDate(r.created_at)}</Td>
                 <Td className="whitespace-nowrap">
                   <div className="flex gap-2">
                     <button
                       onClick={() => review(r.id, 'approved')}
                       disabled={busyId === r.id || r.status === 'approved'}
-                      className="rounded border border-green-accent/50 px-2 py-0.5 text-xs text-green-accent hover:bg-green-dark/30 disabled:opacity-40"
+                      className="rounded border border-green-accent/50 px-2 py-0.5 text-xs text-action hover:bg-green-dark/30 disabled:opacity-40"
                     >
                       Approve
                     </button>
@@ -815,7 +815,7 @@ function AccessRequestsPanel({ getToken, reloadKey }: { getToken: GetToken; relo
               </tr>
             ))}
             {rows.length === 0 && !error && (
-              <tr><Td className="text-text-muted">No leads yet.</Td></tr>
+              <tr><Td className="text-ink-subtle">No leads yet.</Td></tr>
             )}
           </tbody>
         </table>
@@ -928,7 +928,7 @@ function OutcomesPanel({ getToken, reloadKey }: { getToken: GetToken; reloadKey:
   const action = (
     <button
       onClick={() => setPendingOnly(p => !p)}
-      className="rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors"
+      className="rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink-muted hover:text-ink transition-colors"
     >
       {pendingOnly ? 'Show all' : 'Pending only'}
     </button>
@@ -936,8 +936,8 @@ function OutcomesPanel({ getToken, reloadKey }: { getToken: GetToken; reloadKey:
 
   return (
     <Section title={`Real-world outcomes — ${unreviewed} pending review`} action={action}>
-      <p className="text-text-secondary text-sm leading-relaxed">
-        Machine-researched documented outcomes from <span className="text-text-primary">propose_bill_outcomes.py</span>,
+      <p className="text-ink-muted text-sm leading-relaxed">
+        Machine-researched documented outcomes from <span className="text-ink">propose_bill_outcomes.py</span>,
         awaiting a human. Each is invisible on the public Insights page until you{' '}
         <span className="text-ink-muted">approve</span> it. Verify the figure against its source, fix anything
         wrong, or reject it. {pendingOnly ? `${unreviewed} pending` : `${total} total`}.
@@ -966,7 +966,7 @@ function OutcomesPanel({ getToken, reloadKey }: { getToken: GetToken; reloadKey:
           ),
         )}
         {items.length === 0 && !error && (
-          <p className="text-text-muted text-sm">
+          <p className="text-ink-subtle text-sm">
             {pendingOnly ? 'Nothing pending — the queue is clear.' : 'No outcomes yet.'}
           </p>
         )}
@@ -987,27 +987,27 @@ function OutcomeCard({
 }) {
   const [confirmReject, setConfirmReject] = useState(false);
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-4 space-y-2">
+    <div className="rounded-lg border border-rule bg-bg p-4 space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <Pill tone={DIRECTION_TONE[o.direction] ?? 'muted'}>{o.direction}</Pill>
         {o.reviewed ? <Pill tone="green">Live</Pill> : <Pill tone="amber">Pending</Pill>}
         {o.attribution && <Pill>{o.attribution}</Pill>}
-        <span className="text-text-muted text-meta">
+        <span className="text-ink-subtle text-meta">
           {o.state} {o.bill_number} · conf {o.confidence ?? '—'}
         </span>
       </div>
-      <p className="text-text-primary text-sm font-medium">{o.law_title || `${o.state} ${o.bill_number}`}</p>
-      <p className="text-text-primary text-sm">
+      <p className="text-ink text-sm font-medium">{o.law_title || `${o.state} ${o.bill_number}`}</p>
+      <p className="text-ink text-sm">
         <span className="font-serif text-lg">{figureText(o)}</span>
-        {o.metric_label && <span className="text-text-secondary"> {o.metric_label}</span>}
+        {o.metric_label && <span className="text-ink-muted"> {o.metric_label}</span>}
       </p>
-      <p className="text-text-secondary text-sm leading-relaxed">{o.summary}</p>
-      <p className="text-text-muted text-xs">
+      <p className="text-ink-muted text-sm leading-relaxed">{o.summary}</p>
+      <p className="text-ink-subtle text-xs">
         {o.source_name || 'source'}
         {o.source_url && (
           <>
             {' · '}
-            <a href={o.source_url} target="_blank" rel="noopener noreferrer" className="text-green-accent hover:underline break-all">
+            <a href={o.source_url} target="_blank" rel="noopener noreferrer" className="text-action hover:underline break-all">
               {o.source_url}
             </a>
           </>
@@ -1018,7 +1018,7 @@ function OutcomeCard({
         <p className="text-xs text-ink-muted">
           → Fixed by {o.remediation_bill_number || 'a later law'}
           {o.remediated_by_bill_id && <Pill tone="green">linked</Pill>}{' '}
-          <span className="text-text-secondary">{o.remediation_note}</span>
+          <span className="text-ink-muted">{o.remediation_note}</span>
         </p>
       )}
       <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -1027,20 +1027,20 @@ function OutcomeCard({
             {busy ? '…' : 'Unpublish'}
           </button>
         ) : (
-          <button onClick={onApprove} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg bg-green-accent text-bg-primary px-3 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
+          <button onClick={onApprove} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg bg-action text-bg px-3 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
             {busy ? 'Approving…' : 'Approve → publish'}
           </button>
         )}
-        <button onClick={onEdit} disabled={busy} className="text-xs text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50">
+        <button onClick={onEdit} disabled={busy} className="text-xs text-ink-muted hover:text-ink transition-colors disabled:opacity-50">
           Edit
         </button>
         {confirmReject ? (
           <span className="inline-flex items-center gap-2">
-            <span className="text-text-muted text-xs">Delete?</span>
+            <span className="text-ink-subtle text-xs">Delete?</span>
             <button onClick={onReject} disabled={busy} className="text-xs text-deadline hover:text-deadline transition-colors disabled:opacity-50">
               {busy ? '…' : 'Yes, reject'}
             </button>
-            <button onClick={() => setConfirmReject(false)} className="text-xs text-text-muted hover:text-text-secondary transition-colors">
+            <button onClick={() => setConfirmReject(false)} className="text-xs text-ink-subtle hover:text-ink-muted transition-colors">
               Cancel
             </button>
           </span>
@@ -1126,7 +1126,7 @@ function OutcomeEditor({
 
   return (
     <div className="rounded-lg border border-rule bg-surface p-4 space-y-3">
-      <p className="text-text-muted text-meta uppercase tracking-wider">
+      <p className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]">
         Editing · {o.state} {o.bill_number}
       </p>
       <EditField label="Law title">
@@ -1180,7 +1180,7 @@ function OutcomeEditor({
           value={d.summary ?? ''}
           onChange={e => set({ summary: e.target.value })}
           rows={4}
-          className="w-full rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+          className="w-full rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
         />
       </EditField>
       {d.direction !== 'positive' && (
@@ -1196,13 +1196,13 @@ function OutcomeEditor({
         </div>
       )}
       <div className="flex items-center gap-3">
-        <button onClick={submit} disabled={busy} className="rounded-lg bg-green-accent text-bg-primary px-4 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
+        <button onClick={submit} disabled={busy} className="rounded-lg bg-action text-bg px-4 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
           {busy ? 'Saving…' : 'Save'}
         </button>
-        <button onClick={onCancel} disabled={busy} className="text-xs text-text-muted hover:text-text-secondary transition-colors disabled:opacity-50">
+        <button onClick={onCancel} disabled={busy} className="text-xs text-ink-subtle hover:text-ink-muted transition-colors disabled:opacity-50">
           Cancel
         </button>
-        <span className="text-text-muted text-meta">Saving does not publish — approve separately.</span>
+        <span className="text-ink-subtle text-meta">Saving does not publish — approve separately.</span>
       </div>
     </div>
   );
@@ -1211,7 +1211,7 @@ function OutcomeEditor({
 function EditField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-1">
-      <span className="text-text-muted text-meta uppercase tracking-wider">{label}</span>
+      <span className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]">{label}</span>
       {children}
     </label>
   );
@@ -1229,7 +1229,7 @@ function TextInput({
       value={value}
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+      className="w-full rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
     />
   );
 }
@@ -1245,7 +1245,7 @@ function Select({
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-primary focus:border-green-accent focus:outline-none"
+      className="w-full rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink focus:border-action focus:outline-none"
     >
       {options.map(opt => (
         <option key={opt} value={opt}>{opt}</option>

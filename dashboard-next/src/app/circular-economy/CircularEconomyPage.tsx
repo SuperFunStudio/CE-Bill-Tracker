@@ -66,11 +66,11 @@ function Seg<T extends string>({ value, options, onChange, label }: {
   value: T; options: Array<[T, string]>; onChange: (v: T) => void; label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex shrink-0 overflow-hidden rounded-md border border-border-default">
+    <div role="group" aria-label={label} className="inline-flex shrink-0 overflow-hidden rounded-md border border-rule">
       {options.map(([v, text], i) => (
         <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
-          className={`px-3 py-1.5 text-sm ${i ? 'border-l border-border-default' : ''} ${
-            value === v ? 'bg-text-primary text-bg-primary' : 'bg-bg-secondary text-text-secondary hover:text-text-primary'}`}>
+          className={`px-3 py-1.5 text-sm ${i ? 'border-l border-rule' : ''} ${
+            value === v ? 'bg-ink text-bg' : 'bg-raised text-ink-muted hover:text-ink'}`}>
           {text}
         </button>
       ))}
@@ -83,7 +83,7 @@ function RegionSelect({ id, value, onChange, label }: { id: string; value: strin
     <label htmlFor={id} className="flex items-center">
       <span className="sr-only">{label}</span>
       <select id={id} value={value} onChange={e => onChange(e.target.value)}
-        className="h-8 max-w-[11rem] rounded-md border border-border-default bg-bg-secondary px-2 text-sm text-text-primary">
+        className="h-8 max-w-[11rem] rounded-md border border-rule bg-raised px-2 text-sm text-ink">
         {REGION_CODES.map(c => <option key={c} value={c}>{regionLabel(c)}</option>)}
       </select>
     </label>
@@ -295,20 +295,20 @@ export default function CircularEconomyPage() {
   const highlight = useMemo(() => new Set([...onlyA, ...onlyB]), [onlyA, onlyB]);
 
   return (
-    <div className="flex h-[100dvh] flex-col overflow-hidden bg-bg-primary text-text-primary">
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-bg text-ink">
       {/* Slim header: the brand, the page, and the two share actions. */}
-      <header className="flex items-center gap-2 border-b border-border-default px-4 py-2">
-        <Link href="/" className="shrink-0 font-serif text-base font-semibold text-text-primary hover:text-[rgb(var(--green-accent))]">Atlas Circular</Link>
-        <span className="hidden text-text-muted sm:inline" aria-hidden>/</span>
+      <header className="flex items-center gap-2 border-b border-rule px-4 py-2">
+        <Link href="/" className="shrink-0 font-serif text-base font-semibold text-ink hover:text-[rgb(var(--green-accent))]">Atlas Circular</Link>
+        <span className="hidden text-ink-subtle sm:inline" aria-hidden>/</span>
         {/* Phones: the headline row names the scope; the title stays for assistive tech. */}
         <h1 className="sr-only min-w-0 truncate font-serif text-base sm:not-sr-only sm:text-lg">Circular Economy Policies</h1>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <button type="button" onClick={onShare}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-text-primary px-3 text-sm font-medium text-bg-primary hover:opacity-90">
+            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-ink px-3 text-sm font-medium text-bg hover:opacity-90">
             {copied ? <CheckIcon /> : null}{copied ? 'Link copied' : 'Share this view'}
           </button>
           <button type="button" onClick={onImage} disabled={busyImage} aria-label="Download this view as an image"
-            className="hidden h-8 items-center rounded-md border border-border-default px-3 text-sm text-text-secondary hover:text-text-primary disabled:opacity-50 sm:inline-flex">
+            className="hidden h-8 items-center rounded-md border border-rule px-3 text-sm text-ink-muted hover:text-ink disabled:opacity-50 sm:inline-flex">
             {busyImage ? 'Rendering…' : 'Image'}
           </button>
           <Link href="/" onClick={() => track('ce_map_exit', { target: 'explore' })}
@@ -325,7 +325,7 @@ export default function CircularEconomyPage() {
           <div className="flex items-center gap-1">
             <RegionSelect id="ce-a" label="First region" value={a} onChange={v => pick(setA, 'region_a', v)} />
             <button type="button" aria-label="Swap the two regions" onClick={() => { setA(b); setB(a); track('ce_map_filter', { filter_kind: 'swap', filter_value: '' }); }}
-              className="h-8 rounded-md px-1.5 text-text-muted hover:bg-bg-tertiary hover:text-text-primary">⇄</button>
+              className="h-8 rounded-md px-1.5 text-ink-subtle hover:bg-surface hover:text-ink">⇄</button>
             <RegionSelect id="ce-b" label="Second region" value={b} onChange={v => pick(setB, 'region_b', v)} />
           </div>
         )}
@@ -339,8 +339,8 @@ export default function CircularEconomyPage() {
           return (
             <button key={m ?? 'all'} type="button" aria-pressed={active} onClick={() => pick(setMaterial, 'material', active && m ? null : m, m ?? 'all')}
               className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-xs transition-colors ${
-                active ? 'border-text-primary bg-text-primary text-bg-primary' : 'border-border-default text-text-secondary hover:border-text-muted hover:text-text-primary'}`}>
-              {m ? materialLabel(m) : 'All materials'} <span className={`font-mono ${active ? '' : 'text-text-muted'}`}>{formatCount(n)}</span>
+                active ? 'border-ink bg-ink text-bg' : 'border-rule text-ink-muted hover:border-ink-subtle hover:text-ink'}`}>
+              {m ? materialLabel(m) : 'All materials'} <span className={`font-mono ${active ? '' : 'text-ink-subtle'}`}>{formatCount(n)}</span>
             </button>
           );
         })}
@@ -349,11 +349,11 @@ export default function CircularEconomyPage() {
       {/* The headline: the sentence a share carries. */}
       <div className="px-4 pb-1">
         <p className="font-serif text-lg leading-snug sm:text-xl">
-          <span className="text-text-muted">{title}: </span>{headline}
+          <span className="text-ink-subtle">{title}: </span>{headline}
         </p>
-        <p className="mt-0.5 truncate text-xs text-text-secondary">
+        <p className="mt-0.5 truncate text-xs text-ink-muted">
           {mode === 'compare'
-            ? <>Only {regionLabel(a)}: {onlyA.length ? listNames(onlyA) : 'none'} · Only {regionLabel(b)}: {onlyB.length ? listNames(onlyB) : 'none'} {highlight.size > 0 && <span className="text-text-muted">(ringed in gold)</span>}</>
+            ? <>Only {regionLabel(a)}: {onlyA.length ? listNames(onlyA) : 'none'} · Only {regionLabel(b)}: {onlyB.length ? listNames(onlyB) : 'none'} {highlight.size > 0 && <span className="text-ink-subtle">(ringed in gold)</span>}</>
             : counts && <>Gaps: {gaps(counts).length ? listNames(gaps(counts), 4) : 'none'}. Select a category to see its laws.</>}
         </p>
       </div>
@@ -369,11 +369,11 @@ export default function CircularEconomyPage() {
           ) : (
             <div className="grid h-full grid-rows-2 gap-2 md:grid-cols-2 md:grid-rows-1">
               {([[a, aCounts, aRef, aBills], [b, bCounts, bRef, bBills]] as const).map(([code, c, ref, xs], i) => (
-                <div key={i} className="flex min-h-0 flex-col rounded-lg border border-border-default p-2">
+                <div key={i} className="flex min-h-0 flex-col rounded-lg border border-rule p-2">
                   <div className="flex items-baseline justify-between gap-2">
                     <h2 className="truncate font-serif text-base">{regionLabel(code)}</h2>
-                    <span className="shrink-0 text-xs text-text-muted">
-                      <span className="font-mono text-text-primary">{covered(c).length}/{COUNTED.length}</span> steps · <span className="font-mono">{formatCount(xs.length)}</span> {noun}
+                    <span className="shrink-0 text-xs text-ink-subtle">
+                      <span className="font-mono text-ink">{covered(c).length}/{COUNTED.length}</span> steps · <span className="font-mono">{formatCount(xs.length)}</span> {noun}
                     </span>
                   </div>
                   <div ref={ref} className="min-h-0 flex-1">
@@ -388,39 +388,39 @@ export default function CircularEconomyPage() {
 
         {step && (
           <aside aria-label={`${stepName(step)}: laws`}
-            className="absolute inset-x-0 bottom-0 z-20 flex max-h-[62%] flex-col rounded-t-xl border border-border-default bg-bg-secondary shadow-xl md:static md:z-auto md:max-h-none md:w-80 md:shrink-0 md:rounded-xl md:shadow-none">
-            <div className="flex items-start justify-between gap-2 border-b border-border-default px-3 py-2">
+            className="absolute inset-x-0 bottom-0 z-20 flex max-h-[62%] flex-col rounded-t-xl border border-rule bg-raised shadow-pop md:static md:z-auto md:max-h-none md:w-80 md:shrink-0 md:rounded-lg md:shadow-none">
+            <div className="flex items-start justify-between gap-2 border-b border-rule px-3 py-2">
               <div>
                 <h2 className="font-serif text-lg leading-tight">{stepName(step)}</h2>
-                <p className="text-xs text-text-muted">
+                <p className="text-xs text-ink-subtle">
                   {panelGroups.map(g => `${g.name ? `${g.name} ` : ''}${formatCount(g.bills.length)}`).join(' · ')} {noun}{on}
                 </p>
               </div>
-              <button type="button" onClick={() => setStep(null)} aria-label="Close" className="rounded px-2 text-lg text-text-muted hover:text-text-primary">×</button>
+              <button type="button" onClick={() => setStep(null)} aria-label="Close" className="rounded px-2 text-lg text-ink-subtle hover:text-ink">×</button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2">
               {places.length > 1 && (
                 <ul className="mb-3 space-y-1">
                   {places.map(([name, n]) => (
                     <li key={name} className="flex items-center gap-2 text-xs">
-                      <span className="w-24 shrink-0 truncate text-text-secondary">{name}</span>
+                      <span className="w-24 shrink-0 truncate text-ink-muted">{name}</span>
                       <span className="h-2 rounded-sm bg-rose" style={{ width: `${(n / places[0][1]) * 100}%`, maxWidth: '9rem' }} />
-                      <span className="font-mono text-text-muted">{n}</span>
+                      <span className="font-mono text-ink-subtle">{n}</span>
                     </li>
                   ))}
                 </ul>
               )}
               {panelGroups.map(g => (
                 <div key={g.name} className="mb-3">
-                  {g.name && <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">{g.name}</h3>}
-                  {!g.bills.length && <p className="text-sm text-text-muted">None: a gap.</p>}
-                  <ul className="divide-y divide-border-default">
+                  {g.name && <h3 className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">{g.name}</h3>}
+                  {!g.bills.length && <p className="text-sm text-ink-subtle">None: a gap.</p>}
+                  <ul className="divide-y divide-rule">
                     {g.bills.slice(0, 60).map(x => (
                       <li key={x.id}>
                         <button type="button" onClick={() => { setOpen(x); track('ce_map_bill_open', { step }); }}
                           className="w-full py-1.5 text-left text-sm hover:text-[rgb(var(--green-accent))]">
                           <span className="line-clamp-2">{x.title}</span>
-                          <span className="block font-mono text-[11px] text-text-muted">
+                          <span className="block font-mono text-[11px] text-ink-subtle">
                             {placeName(x.region, x.state)} · {x.bill_number} · {sgroup(x) === 'enacted' ? 'In force' : sgroup(x) === 'ended' ? 'Ended' : 'Pending'}
                           </span>
                         </button>
@@ -440,7 +440,7 @@ export default function CircularEconomyPage() {
       </div>
 
       {/* Legend + credit. */}
-      <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border-default px-4 py-1.5 text-[11px] text-text-muted">
+      <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-rule px-4 py-1.5 text-[11px] text-ink-subtle">
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-technical" />Technical cycle</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-biological" />Biological cycle</span>
         <span>Number = laws on that step · Hatched = no law</span>

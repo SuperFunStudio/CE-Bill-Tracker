@@ -416,7 +416,7 @@ function citationRef(c: ResearchCitation): string {
 function inline(line: string, cites: Map<string, ResearchCitation>, onCite: (c: ResearchCitation) => void) {
   return line.split(/(\*\*[^*]+\*\*|\[[^\][]+\])/g).map((p, j) => {
     if (p.startsWith('**') && p.endsWith('**')) {
-      return <strong key={j} className="text-text-primary font-semibold">{p.slice(2, -2)}</strong>;
+      return <strong key={j} className="text-ink font-semibold">{p.slice(2, -2)}</strong>;
     }
     if (p.startsWith('[') && p.endsWith(']')) {
       const c = cites.get(p.slice(1, -1));
@@ -427,7 +427,7 @@ function inline(line: string, cites: Map<string, ResearchCitation>, onCite: (c: 
             type="button"
             onClick={() => onCite(c)}
             title={`Open ${citationRef(c)} details`}
-            className="rounded-sm font-mono text-green-accent hover:underline focus:outline-none focus-visible:underline focus-visible:ring-2 focus-visible:ring-action"
+            className="rounded-sm font-mono text-action hover:underline focus:outline-none focus-visible:underline focus-visible:ring-2 focus-visible:ring-action"
           >
             {p}
           </button>
@@ -444,17 +444,17 @@ function AnswerText({ text, cites, onCite }: {
   onCite: (c: ResearchCitation) => void;
 }) {
   return (
-    <div className="space-y-2 text-body text-text-primary leading-relaxed">
+    <div className="space-y-2 text-body text-ink leading-relaxed">
       {text.split('\n').map(l => l.trimEnd()).filter(l => l.trim()).map((line, i) => {
         const t = line.trimStart();
         const hm = t.match(/^(#{1,6})\s+(.*)$/);
         if (hm) {
           const cls = hm[1].length <= 2
-            ? 'font-serif text-lg text-text-primary mt-4 mb-1'
-            : 'text-sm font-semibold uppercase tracking-wide text-text-secondary mt-3';
+            ? 'font-serif text-lg text-ink mt-4 mb-1'
+            : 'text-sm font-semibold uppercase tracking-wide text-ink-muted mt-3';
           return <div key={i} className={cls}>{inline(hm[2], cites, onCite)}</div>;
         }
-        if (/^-{3,}$/.test(t)) return <hr key={i} className="border-border-default my-2" />;
+        if (/^-{3,}$/.test(t)) return <hr key={i} className="border-rule my-2" />;
         if (t.startsWith('- ') || t.startsWith('* ')) {
           return <p key={i} className="pl-4 -indent-4">{inline('• ' + t.slice(2), cites, onCite)}</p>;
         }
@@ -477,10 +477,10 @@ function AnswerChart({ chart }: { chart: ResearchChart }) {
     : kind === 'donut' ? <DonutChart chart={chart} />
     : <BarsChart chart={chart} />;
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-4 space-y-3">
-      <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">{title}</div>
+    <div className="rounded-lg border border-rule bg-bg p-4 space-y-3">
+      <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">{title}</div>
       {body}
-      {footnote && <div className="text-[10px] text-text-muted leading-snug pt-1">{footnote}</div>}
+      {footnote && <div className="text-[10px] text-ink-subtle leading-snug pt-1">{footnote}</div>}
     </div>
   );
 }
@@ -493,7 +493,7 @@ function BarsChart({ chart }: { chart: ResearchChart }) {
   return (
     <>
       {grouped && series && series.length === 2 && (
-        <div className="flex items-center gap-4 text-[11px] text-text-secondary">
+        <div className="flex items-center gap-4 text-[11px] text-ink-muted">
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-rose-4" />{series[0]}</span>
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-rose-2" />{series[1]}</span>
         </div>
@@ -502,17 +502,17 @@ function BarsChart({ chart }: { chart: ResearchChart }) {
         {bars.map(b => (
           <div key={b.label} className="flex items-center gap-3">
             <div className="w-48 shrink-0 text-right">
-              <div className="text-xs text-text-secondary truncate">{b.label}</div>
-              {b.note && <div className="text-[10px] text-text-muted">{b.note}</div>}
+              <div className="text-xs text-ink-muted truncate">{b.label}</div>
+              {b.note && <div className="text-[10px] text-ink-subtle">{b.note}</div>}
             </div>
-            <div className="relative flex-1 h-4 rounded bg-bg-tertiary overflow-hidden">
+            <div className="relative flex-1 h-4 rounded bg-surface overflow-hidden">
               {grouped && b.value2 != null && (
                 <div className="absolute inset-y-0 left-0 rounded bg-rose-2" style={{ width: `${(b.value2 / max) * 100}%` }} />
               )}
               <div className="absolute inset-y-0 left-0 rounded bg-rose-4" style={{ width: `${(b.value / max) * 100}%` }} />
             </div>
-            <div className="w-16 shrink-0 text-xs text-text-primary font-mono text-right">
-              {b.value}{grouped && b.value2 != null && <span className="text-text-muted"> / {b.value2}</span>}
+            <div className="w-16 shrink-0 text-xs text-ink font-mono text-right">
+              {b.value}{grouped && b.value2 != null && <span className="text-ink-subtle"> / {b.value2}</span>}
             </div>
           </div>
         ))}
@@ -605,9 +605,9 @@ function DonutChart({ chart }: { chart: ResearchChart }) {
         {arcs.map((s, i) => (
           <li key={i} className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{ background: s.color }} />
-            <span className="text-text-secondary truncate flex-1">{s.label}</span>
-            <span className="text-text-primary font-mono">{s.value}</span>
-            <span className="text-text-muted w-9 text-right tabular-nums">{s.pct}%</span>
+            <span className="text-ink-muted truncate flex-1">{s.label}</span>
+            <span className="text-ink font-mono">{s.value}</span>
+            <span className="text-ink-subtle w-9 text-right tabular-nums">{s.pct}%</span>
           </li>
         ))}
       </ul>
@@ -623,12 +623,12 @@ function CitedBills({ citations, onOpen }: { citations: ResearchCitation[]; onOp
         {citations.map((c, i) => {
           const body = (
             <>
-              <div className="text-body text-text-primary">
+              <div className="text-body text-ink">
                 <span className="font-mono text-ink-muted text-sm">{c.state} {c.bill_number}</span>
-                {c.region && c.region !== c.state && <span className="text-text-muted text-xs ml-2">{c.region}</span>}
-                {c.year && <span className="text-text-muted text-xs ml-2">{c.year}</span>}
+                {c.region && c.region !== c.state && <span className="text-ink-subtle text-xs ml-2">{c.region}</span>}
+                {c.year && <span className="text-ink-subtle text-xs ml-2">{c.year}</span>}
               </div>
-              {c.snippet && <p className="text-xs text-text-muted italic mt-0.5 leading-snug">…{c.snippet}…</p>}
+              {c.snippet && <p className="text-xs text-ink-subtle italic mt-0.5 leading-snug">…{c.snippet}…</p>}
             </>
           );
           return c.bill ? (
@@ -640,7 +640,7 @@ function CitedBills({ citations, onOpen }: { citations: ResearchCitation[]; onOp
                   track('atlas_citation_clicked', { bill_id: c.bill!.id, position: i + 1 });
                   onOpen(c.bill!);
                 }}
-                className="w-full text-left border-l-2 border-green-accent/40 pl-3 rounded-sm hover:bg-bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-action focus:bg-bg-secondary transition-colors"
+                className="w-full text-left border-l-2 border-green-accent/40 pl-3 rounded-sm hover:bg-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-action focus:bg-raised transition-colors"
               >
                 {body}
               </button>
@@ -677,13 +677,13 @@ function BillPager({ page, busy, onGo }: { page: ResearchBillPage; busy: boolean
   const end = start + page.items.length - 1;
   return (
     <div className="flex items-center justify-between gap-3 pt-1">
-      <span className="text-xs text-text-muted">{start}–{end} of {page.total}</span>
+      <span className="text-xs text-ink-subtle">{start}–{end} of {page.total}</span>
       <div className="flex items-center gap-2">
         <button onClick={() => onGo(page.page - 1)} disabled={busy || page.page <= 1}
-          className="rounded-full border border-border-default px-3 py-1 text-xs text-text-secondary hover:text-text-primary disabled:opacity-30">Prev</button>
-        <span className="text-xs text-text-muted">Page {page.page} / {pageCount}</span>
+          className="rounded border border-rule px-3 py-1 text-xs text-ink-muted hover:text-ink disabled:opacity-30">Prev</button>
+        <span className="text-xs text-ink-subtle">Page {page.page} / {pageCount}</span>
         <button onClick={() => onGo(page.page + 1)} disabled={busy || page.page >= pageCount}
-          className="rounded-full border border-border-default px-3 py-1 text-xs text-text-secondary hover:text-text-primary disabled:opacity-30">Next</button>
+          className="rounded border border-rule px-3 py-1 text-xs text-ink-muted hover:text-ink disabled:opacity-30">Next</button>
       </div>
     </div>
   );
@@ -697,10 +697,10 @@ export function ResearchWall({ wall, onSignIn }: { wall: 'signin' | 'upgrade'; o
   return (
     <div className="rounded-lg border border-rule bg-surface p-5 space-y-4">
       <div className="space-y-1">
-        <h2 className="font-serif text-lg text-text-primary">
+        <h2 className="font-serif text-lg text-ink">
           {wall === 'signin' ? 'Free question used' : 'Continue with Pro'}
         </h2>
-        <p className="text-body text-text-secondary">
+        <p className="text-body text-ink-muted">
           {wall === 'signin'
             ? 'Create a free account, then share Atlas with a colleague for a free month of Pro, including follow-ups and new questions.'
             : 'Your free question is saved in My Library. Share Atlas with a colleague for a free month of Pro, including follow-ups and new questions.'}
@@ -717,11 +717,11 @@ export function ResearchWall({ wall, onSignIn }: { wall: 'signin' | 'upgrade'; o
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         {wall === 'signin' && (
-          <button type="button" onClick={onSignIn} className="text-text-secondary underline-offset-2 hover:text-text-primary hover:underline">
+          <button type="button" onClick={onSignIn} className="text-ink-muted underline-offset-2 hover:text-ink hover:underline">
             Have an account? Sign in
           </button>
         )}
-        <Link href="/pricing" onClick={() => track('cta_click', { entry_source: 'ask_wall_plans' })} className="link-arrow text-text-secondary">
+        <Link href="/pricing" onClick={() => track('cta_click', { entry_source: 'ask_wall_plans' })} className="link-arrow text-ink-muted">
           See plans
         </Link>
       </div>
@@ -739,7 +739,7 @@ function DisclosureToggle({ open, onToggle, label, count }: {
       type="button"
       onClick={onToggle}
       aria-expanded={open}
-      className="flex items-center gap-1.5 text-text-secondary text-xs font-semibold uppercase tracking-wide transition-colors hover:text-text-primary"
+      className="flex items-center gap-1.5 text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em] transition-colors hover:text-ink"
     >
       <span>{label}{count != null ? ` (${count})` : ''}</span>
       <span className={`text-meta transition-transform ${open ? 'rotate-180' : ''}`}>▾</span>
@@ -765,17 +765,17 @@ function ThreadTurn({ turn, index, total, isLast, billPage, pageBusy, goToPage, 
   for (const c of turn.answer.citations) if (c.bill) cites.set(citationRef(c), c);
 
   return (
-    <div className="space-y-5 border-t border-border-default pt-6">
+    <div className="space-y-5 border-t border-rule pt-6">
       {/* The question row is the collapse toggle for the whole answer. */}
       <button
         type="button"
         onClick={() => setAnswerOpen(o => !o)}
         aria-expanded={answerOpen}
-        className="flex w-full items-start gap-2 text-left font-serif text-lg text-text-primary group"
+        className="flex w-full items-start gap-2 text-left font-serif text-lg text-ink group"
       >
         <span className="shrink-0 text-ink-muted">{total > 1 ? `Q${index + 1}.` : 'Q.'}</span>
         <span className="flex-1">{turn.q}</span>
-        <span className={`shrink-0 mt-1 text-sm text-text-muted transition-transform group-hover:text-text-secondary ${answerOpen ? 'rotate-180' : ''}`}>▾</span>
+        <span className={`shrink-0 mt-1 text-sm text-ink-subtle transition-transform group-hover:text-ink-muted ${answerOpen ? 'rotate-180' : ''}`}>▾</span>
       </button>
 
       {answerOpen && (
@@ -808,10 +808,10 @@ function ThreadTurn({ turn, index, total, isLast, billPage, pageBusy, goToPage, 
           {isLast && billPage && billPage.total > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
+                <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">
                   Relevant bills ({billPage.total})
                 </div>
-                <span className="text-xs text-text-muted">{strategyLabel(billPage.strategy)}</span>
+                <span className="text-xs text-ink-subtle">{strategyLabel(billPage.strategy)}</span>
               </div>
               <div className={pageBusy ? 'opacity-50 transition-opacity' : 'transition-opacity'}>
                 <BillTable bills={billPage.items} />
@@ -821,7 +821,7 @@ function ThreadTurn({ turn, index, total, isLast, billPage, pageBusy, goToPage, 
           )}
 
           {turn.answer.coverage_note && (
-            <p className="text-xs text-text-muted border-t border-border-default pt-3">{turn.answer.coverage_note}</p>
+            <p className="text-xs text-ink-subtle border-t border-rule pt-3">{turn.answer.coverage_note}</p>
           )}
         </>
       )}
@@ -838,9 +838,9 @@ export function ResearchThread({ research }: { research: ResearchState }) {
   return (
     <>
       {error && (
-        <div className="space-y-2 rounded-lg border border-border-default bg-bg-secondary p-4">
+        <div className="space-y-2 rounded-lg border border-rule bg-raised p-4">
           <p className="text-sm text-error">{error}</p>
-          <button type="button" onClick={retry} className="text-sm text-green-accent hover:underline">
+          <button type="button" onClick={retry} className="text-sm text-action hover:underline">
             Ask again
           </button>
         </div>
@@ -848,17 +848,17 @@ export function ResearchThread({ research }: { research: ResearchState }) {
 
       {/* Picking a question back up after a reload (resume) — no drop happened, so no alarm. */}
       {recovering && !dropped && (
-        <div className="space-y-3 border-t border-border-default pt-6">
-          <p className="text-sm text-text-secondary">Resuming. Fetching your answer…</p>
-          <div className="h-24 w-full animate-pulse rounded-lg bg-bg-tertiary" />
+        <div className="space-y-3 border-t border-rule pt-6">
+          <p className="text-sm text-ink-muted">Resuming. Fetching your answer…</p>
+          <div className="h-24 w-full animate-pulse rounded-lg bg-surface" />
         </div>
       )}
 
       {/* The connection dropped mid-ask. The server finishes the answer and saves it either way, so the
           honest thing is to say that and point at the saved copy — not to blank the page. */}
       {dropped && (
-        <div className="space-y-3 rounded-lg border border-border-default bg-bg-secondary p-4">
-          <p className="text-sm text-text-primary">
+        <div className="space-y-3 rounded-lg border border-rule bg-raised p-4">
+          <p className="text-sm text-ink">
             Connection lost before the answer arrived.
             {!user && ' Long questions can take a minute.'}
             {/* Careful with the tense: while we're still polling the answer may not exist YET — the
@@ -868,14 +868,14 @@ export function ResearchThread({ research }: { research: ResearchState }) {
               ? " The answer is still being written and saved. It will appear here when ready, and in your Library if you leave."
               : ' If it finished, it was saved — check your Library.')}
           </p>
-          {recovering && <div className="h-16 w-full animate-pulse rounded-lg bg-bg-tertiary" />}
+          {recovering && <div className="h-16 w-full animate-pulse rounded-lg bg-surface" />}
           <div className="flex flex-wrap items-center gap-4">
             {user && (
-              <Link href="/library" className="text-sm text-green-accent hover:underline">
+              <Link href="/library" className="text-sm text-action hover:underline">
                 Open My Library →
               </Link>
             )}
-            <button type="button" onClick={retry} className="text-sm text-green-accent hover:underline">
+            <button type="button" onClick={retry} className="text-sm text-action hover:underline">
               Ask again
             </button>
           </div>
@@ -897,13 +897,13 @@ export function ResearchThread({ research }: { research: ResearchState }) {
       ))}
 
       {busy && (
-        <div className="space-y-3 border-t border-border-default pt-6">
-          <p className="text-sm text-text-secondary">
+        <div className="space-y-3 border-t border-rule pt-6">
+          <p className="text-sm text-ink-muted">
             {turns.length > 0
               ? 'Following up: reading the most relevant bills and writing a cited answer.'
               : 'Reading the full text of the most relevant bills and writing a cited answer. This takes a moment.'}
           </p>
-          <div className="h-24 w-full animate-pulse rounded-lg bg-bg-tertiary" />
+          <div className="h-24 w-full animate-pulse rounded-lg bg-surface" />
         </div>
       )}
 

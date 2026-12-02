@@ -11,7 +11,7 @@ export function MapLegend({
 }: { palette: MapPalette; showUntracked?: boolean; className?: string }) {
   const chip = 'inline-block h-2.5 w-4 rounded-[2px] border border-rule';
   return (
-    <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-meta text-text-muted ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-meta text-ink-subtle ${className}`}>
       <span className="field-label">{MAP_METRIC}</span>
       <span className="inline-flex items-center gap-1">
         <span className={chip} style={{ background: palette.land }} />0

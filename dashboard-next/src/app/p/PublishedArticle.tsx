@@ -34,7 +34,7 @@ export function PublishedArticle() {
   if (state === 'loading') {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16">
-        <div className="h-24 w-full animate-pulse rounded-lg bg-bg-tertiary" />
+        <div className="h-24 w-full animate-pulse rounded-lg bg-surface" />
       </div>
     );
   }
@@ -42,8 +42,8 @@ export function PublishedArticle() {
   if (state === 'error' || !article) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 text-center space-y-3">
-        <p className="text-text-secondary">{error}</p>
-        <Link href="/" className="text-green-accent hover:underline text-sm">Go to Atlas Circular →</Link>
+        <p className="text-ink-muted">{error}</p>
+        <Link href="/" className="text-action hover:underline text-sm">Go to Atlas Circular →</Link>
       </div>
     );
   }
@@ -54,19 +54,19 @@ export function PublishedArticle() {
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
           Atlas Circular
         </p>
-        <h1 className="font-serif text-3xl text-text-primary leading-tight">{article.title}</h1>
-        {article.dek && <p className="text-text-secondary text-lg leading-relaxed">{article.dek}</p>}
-        {article.published_at && <p className="text-text-muted text-xs">{fmtDate(article.published_at)}</p>}
+        <h1 className="font-serif text-3xl text-ink leading-tight">{article.title}</h1>
+        {article.dek && <p className="text-ink-muted text-lg leading-relaxed">{article.dek}</p>}
+        {article.published_at && <p className="text-ink-subtle text-xs">{fmtDate(article.published_at)}</p>}
       </header>
 
-      <div className="border-t border-border-default pt-6">
+      <div className="border-t border-rule pt-6">
         <MarkdownLite text={article.body_markdown} />
       </div>
 
-      <footer className="border-t border-border-default pt-6 text-center">
-        <p className="text-text-secondary text-sm">
+      <footer className="border-t border-rule pt-6 text-center">
+        <p className="text-ink-muted text-sm">
           Grounded in the circular-economy legislation corpus at{' '}
-          <Link href="/" className="text-green-accent hover:underline">Atlas Circular</Link>.
+          <Link href="/" className="text-action hover:underline">Atlas Circular</Link>.
         </p>
       </footer>
     </article>

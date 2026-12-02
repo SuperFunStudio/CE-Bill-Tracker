@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-serif text-text-primary text-xl sm:text-2xl mb-3">{children}</h2>
+    <h2 className="font-serif text-ink text-xl sm:text-2xl mb-3">{children}</h2>
   );
 }
 
@@ -33,8 +33,8 @@ export default function AboutPage() {
       {/* Mission — product voice */}
       <section>
         <SectionTitle>What Atlas Circular does</SectionTitle>
-        <p className="text-text-secondary leading-relaxed">
-          Atlas Circular tracks <span className="text-text-primary font-medium">circular-economy</span>{' '}
+        <p className="text-ink-muted leading-relaxed">
+          Atlas Circular tracks <span className="text-ink font-medium">circular-economy</span>{' '}
           law across {REGION_COUNT_FALLBACK} regions: the United States (all 50 states and federal), the
           EU and its member states, and national law from Japan and India to Kenya, Chile and Australia.
           It covers extended producer responsibility, right to repair, deposit return, recycled content,
@@ -46,37 +46,37 @@ export default function AboutPage() {
       {/* Transparency */}
       <section>
         <SectionTitle>How it works</SectionTitle>
-        <p className="text-text-secondary leading-relaxed">
+        <p className="text-ink-muted leading-relaxed">
           Each bill is screened against fixed circularity criteria, then auto-classified for relevance,
           instrument and material streams, with a confidence score. Compliance details (deadlines,
           covered products, producer obligations) are extracted from the bill text, and a growing subset
           is reviewed by a person. Each measure shows whether it is auto-classified or reviewed.
         </p>
-        <p className="text-text-secondary leading-relaxed mt-3">
+        <p className="text-ink-muted leading-relaxed mt-3">
           US state bills come from{' '}
           <a
             href="https://openstates.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-green-accent hover:underline"
+            className="text-action hover:underline"
           >
             Open States
           </a>{' '}
           (Plural Policy); EU and national law comes from each region&apos;s official source.
           Classifications can contain errors; verify against the primary source before acting.{' '}
-          <Link href="/methodology" className="text-green-accent hover:underline">
+          <Link href="/methodology" className="text-action hover:underline">
             Methodology →
           </Link>
         </p>
       </section>
 
       {/* Free updates sign-up */}
-      <SubscribeSection className="border-t border-border-default pt-8" />
+      <SubscribeSection className="border-t border-rule pt-8" />
 
       {/* Plans — replaces the old donation ask now that pricing exists */}
-      <section className="border-t border-border-default pt-8">
+      <section className="border-t border-rule pt-8">
         <SectionTitle>Plans</SectionTitle>
-        <p className="text-text-secondary leading-relaxed mb-4">
+        <p className="text-ink-muted leading-relaxed mb-4">
           The bill explorer and region data are free, with no account required: every measure, its
           status and a link to its source document. Students with a verified .edu address get the
           research tools free. Paid access (the deadline calendar, watch lists and alerts, the full
@@ -84,27 +84,27 @@ export default function AboutPage() {
         </p>
         <Link
           href="/pricing"
-          className="inline-flex items-center gap-2 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 text-green-accent font-medium hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2 rounded-lg border border-action bg-action-tint px-5 py-2.5 text-action font-medium hover:opacity-90 transition-opacity"
         >
           Work with us →
         </Link>
       </section>
 
       {/* Footer byline */}
-      <footer className="border-t border-border-default pt-8 text-center text-sm text-text-muted">
+      <footer className="border-t border-rule pt-8 text-center text-sm text-ink-subtle">
         <p className="mb-3 space-x-3">
-          <Link href="/faq" className="text-green-accent hover:underline">FAQ</Link>
+          <Link href="/faq" className="text-action hover:underline">FAQ</Link>
           <span>·</span>
-          <Link href="/terms" className="text-green-accent hover:underline">Terms of Service</Link>
+          <Link href="/terms" className="text-action hover:underline">Terms of Service</Link>
           <span>·</span>
-          <Link href="/methodology" className="text-green-accent hover:underline">Methodology</Link>
+          <Link href="/methodology" className="text-action hover:underline">Methodology</Link>
         </p>
         Developed by{' '}
         <a
           href="https://www.kennyarnold.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-green-accent hover:underline"
+          className="text-action hover:underline"
         >
           Kenny Arnold Design
         </a>{' '}
@@ -113,7 +113,7 @@ export default function AboutPage() {
           href="https://openstates.org"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-green-accent hover:underline"
+          className="text-action hover:underline"
         >
           Open States
         </a>

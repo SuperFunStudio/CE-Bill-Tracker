@@ -61,8 +61,8 @@ export function RegionInstrumentMatrix() {
   }, [cells]);
 
   if (error) return <p className="text-sm text-error">{error}</p>;
-  if (!cells) return <div className="h-64 w-full animate-pulse rounded-lg bg-bg-tertiary" />;
-  if (regions.length === 0) return <p className="text-text-muted text-sm">No classified coverage to chart yet.</p>;
+  if (!cells) return <div className="h-64 w-full animate-pulse rounded-lg bg-surface" />;
+  if (regions.length === 0) return <p className="text-ink-subtle text-sm">No classified coverage to chart yet.</p>;
 
   return (
     <div className="space-y-4">
@@ -78,11 +78,11 @@ export function RegionInstrumentMatrix() {
         <table className="w-full border-collapse text-xs">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 bg-bg-secondary p-2 text-left font-medium text-text-muted">
+              <th className="sticky left-0 z-10 bg-raised p-2 text-left font-medium text-ink-subtle">
                 Jurisdiction
               </th>
               {instruments.map(inst => (
-                <th key={inst} className="p-2 text-center font-medium text-text-secondary align-bottom whitespace-nowrap">
+                <th key={inst} className="p-2 text-center font-medium text-ink-muted align-bottom whitespace-nowrap">
                   {formatInstrumentType(inst)}
                 </th>
               ))}
@@ -91,8 +91,8 @@ export function RegionInstrumentMatrix() {
           <tbody>
             {regions.map(region => (
               <tr key={region}>
-                <td className="sticky left-0 z-10 bg-bg-secondary p-2 text-left text-text-secondary whitespace-nowrap">
-                  {regionLabel(region)} <span className="text-text-muted">{region}</span>
+                <td className="sticky left-0 z-10 bg-raised p-2 text-left text-ink-muted whitespace-nowrap">
+                  {regionLabel(region)} <span className="text-ink-subtle">{region}</span>
                 </td>
                 {instruments.map(inst => {
                   const count = lookup.get(`${region}|${inst}`) ?? 0;
@@ -100,7 +100,7 @@ export function RegionInstrumentMatrix() {
                   return (
                     <td
                       key={inst}
-                      className={`border border-border-default p-0 text-center tabular-nums ${
+                      className={`border border-rule p-0 text-center tabular-nums ${
                         clickable ? 'cursor-pointer hover:ring-1 hover:ring-inset hover:ring-action' : ''
                       }`}
                       style={sequentialFill(count, max)}
@@ -118,7 +118,7 @@ export function RegionInstrumentMatrix() {
                           {count}
                         </button>
                       ) : (
-                        <span className="block p-2 text-text-muted/70">·</span>
+                        <span className="block p-2 text-ink-subtle">·</span>
                       )}
                     </td>
                   );
@@ -129,11 +129,11 @@ export function RegionInstrumentMatrix() {
         </table>
       </div>
 
-      <p className="text-text-muted text-xs leading-relaxed">
+      <p className="text-ink-subtle text-xs leading-relaxed">
         Read across a row to see a region&apos;s regulatory mix. Cells count instrument×material
         coverage (a bill spanning several materials is weighted by its breadth, same as the coverage
         heatmap), so compare the <em>shape</em> of each row rather than raw totals across regions.
-        <span className="text-text-secondary"> Select a cell to see its bills.</span>
+        <span className="text-ink-muted"> Select a cell to see its bills.</span>
       </p>
 
       <BillDrilldownPanel

@@ -45,9 +45,9 @@ export function MaterialPositionMap({
   const youPt = all.find(p => p.you);
 
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-4 space-y-2">
+    <div className="rounded-lg border border-rule bg-bg p-4 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-text-secondary text-xs font-semibold uppercase tracking-wide">Material-position map</span>
+        <span className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">Material-position map</span>
         {highlight && !known && (
           <span className="text-xs text-moving">plotted from estimate{confidence === 'low' ? ' · uncertain' : ''}</span>
         )}
@@ -60,10 +60,10 @@ export function MaterialPositionMap({
         {/* axes */}
         <line x1={pad} y1={H - pad} x2={W - pad} y2={H - pad} stroke="rgb(var(--border-default))" />
         <line x1={pad} y1={pad} x2={pad} y2={H - pad} stroke="rgb(var(--border-default))" />
-        <text x={W - pad} y={H - pad + 16} textAnchor="end" className="fill-text-muted" fontSize={9}>Recoverable value / tonne →</text>
-        <text x={pad - 6} y={pad - 6} textAnchor="start" className="fill-text-muted" fontSize={9}>Dispersion →</text>
-        <text x={px(0.02)} y={py(0.94)} className="fill-text-muted" fontSize={9} opacity={0.8}>critical-mass</text>
-        <text x={px(0.98)} y={py(0.06)} textAnchor="end" className="fill-text-muted" fontSize={9} opacity={0.8}>incremental</text>
+        <text x={W - pad} y={H - pad + 16} textAnchor="end" className="fill-ink-subtle" fontSize={9}>Recoverable value / tonne →</text>
+        <text x={pad - 6} y={pad - 6} textAnchor="start" className="fill-ink-subtle" fontSize={9}>Dispersion →</text>
+        <text x={px(0.02)} y={py(0.94)} className="fill-ink-subtle" fontSize={9} opacity={0.8}>critical-mass</text>
+        <text x={px(0.98)} y={py(0.06)} textAnchor="end" className="fill-ink-subtle" fontSize={9} opacity={0.8}>incremental</text>
         {/* points — native <title> gives a hover label without any state */}
         {all.map(p => (
           <circle
@@ -76,12 +76,12 @@ export function MaterialPositionMap({
           </circle>
         ))}
         {youPt && (
-          <text x={px(youPt.value_density)} y={py(youPt.dispersion) - 10} textAnchor="middle" className="fill-text-primary" fontSize={10} fontWeight={600}>
+          <text x={px(youPt.value_density)} y={py(youPt.dispersion) - 10} textAnchor="middle" className="fill-ink" fontSize={10} fontWeight={600}>
             {youPt.material}
           </text>
         )}
       </svg>
-      <p className="text-xs text-text-muted leading-relaxed">
+      <p className="text-xs text-ink-subtle leading-relaxed">
         Point size = channel maturity. High-value, concentrated materials (bottom-right) cross the collection
         valley on their own economics; low-value, dispersed ones (top-left) don&apos;t without engineered critical mass.
       </p>

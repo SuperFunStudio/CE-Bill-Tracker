@@ -40,7 +40,7 @@ export function SharedResearch() {
   if (state === 'loading') {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16">
-        <div className="h-24 w-full animate-pulse rounded-lg bg-bg-tertiary" />
+        <div className="h-24 w-full animate-pulse rounded-lg bg-surface" />
       </div>
     );
   }
@@ -48,8 +48,8 @@ export function SharedResearch() {
   if (state === 'error' || !session) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 text-center space-y-3">
-        <p className="text-text-secondary">{error}</p>
-        <Link href="/" className="text-green-accent hover:underline text-sm">
+        <p className="text-ink-muted">{error}</p>
+        <Link href="/" className="text-action hover:underline text-sm">
           Go to Atlas Circular →
         </Link>
       </div>
@@ -63,13 +63,13 @@ export function SharedResearch() {
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
           Shared research · Atlas Circular
         </p>
-        <h1 className="font-serif text-2xl text-text-primary mt-1">{session.title || 'Research thread'}</h1>
-        {session.created_at && <p className="text-text-muted text-xs mt-1">{fmtDate(session.created_at)}</p>}
+        <h1 className="font-serif text-2xl text-ink mt-1">{session.title || 'Research thread'}</h1>
+        {session.created_at && <p className="text-ink-subtle text-xs mt-1">{fmtDate(session.created_at)}</p>}
       </div>
 
       {session.turns.map((t, ti) => (
-        <div key={ti} className="space-y-4 border-t border-border-default pt-6">
-          <div className="flex gap-2 font-serif text-lg text-text-primary">
+        <div key={ti} className="space-y-4 border-t border-rule pt-6">
+          <div className="flex gap-2 font-serif text-lg text-ink">
             <span className="shrink-0 text-ink-muted">{multi ? `Q${ti + 1}.` : 'Q.'}</span>
             <span>{t.question}</span>
           </div>
@@ -78,7 +78,7 @@ export function SharedResearch() {
 
           {t.citations.length > 0 && (
             <div className="space-y-2">
-              <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
+              <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">
                 Cited bills ({t.citations.length})
               </div>
               <ul className="space-y-1">
@@ -88,11 +88,11 @@ export function SharedResearch() {
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-baseline gap-2 border-l-2 border-green-accent/40 pl-3 hover:bg-bg-secondary rounded-sm"
+                      className="inline-flex items-baseline gap-2 border-l-2 border-green-accent/40 pl-3 hover:bg-raised rounded-sm"
                     >
                       <span className="font-mono text-ink-muted text-sm">{c.ref}</span>
-                      {c.region && <span className="text-text-muted text-xs">{c.region}</span>}
-                      {c.year && <span className="text-text-muted text-xs">{c.year}</span>}
+                      {c.region && <span className="text-ink-subtle text-xs">{c.region}</span>}
+                      {c.year && <span className="text-ink-subtle text-xs">{c.year}</span>}
                     </a>
                   </li>
                 ))}
@@ -102,10 +102,10 @@ export function SharedResearch() {
         </div>
       ))}
 
-      <div className="border-t border-border-default pt-6 text-center">
-        <p className="text-text-secondary text-sm">
+      <div className="border-t border-rule pt-6 text-center">
+        <p className="text-ink-muted text-sm">
           Grounded in the circular-economy legislation corpus at{' '}
-          <Link href="/" className="text-green-accent hover:underline">
+          <Link href="/" className="text-action hover:underline">
             Atlas Circular
           </Link>
           .

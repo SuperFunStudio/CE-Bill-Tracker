@@ -25,7 +25,7 @@ const LEVERS = [
 ];
 const PAGE = 50;
 
-const inputCls = 'rounded-lg border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-primary';
+const inputCls = 'rounded-lg border border-rule bg-bg px-2 py-1 text-xs text-ink';
 
 export function DesignReviewPanel({ getToken }: { getToken: GetToken }) {
   const [query, setQuery] = useState<AdminDesignQuery>({
@@ -69,17 +69,17 @@ export function DesignReviewPanel({ getToken }: { getToken: GetToken }) {
 
   const offset = query.offset ?? 0;
   return (
-    <section className="rounded-xl border border-border-default bg-bg-secondary p-5 space-y-4">
+    <section className="rounded-lg border border-rule bg-raised p-5 space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="font-serif text-lg text-text-primary">Design guide review</h2>
+        <h2 className="font-serif text-lg text-ink">Design guide review</h2>
         {page && (
-          <p className="text-xs text-text-muted">
+          <p className="text-xs text-ink-subtle">
             {page.counts.approved} approved · {page.counts.corrected} corrected · {page.counts.rejected} rejected ·{' '}
             {page.counts.unreviewed} unreviewed (all domains)
           </p>
         )}
       </div>
-      <p className="text-text-secondary text-sm">
+      <p className="text-ink-muted text-sm">
         Check each obligation against its quoted source. Approve if the wording and tags are right, correct the
         wording if not, reject if it isn&apos;t a design obligation (e.g. a collection target). Rejected rows leave
         the guide; reviewed rows show a ✓ there.
@@ -126,14 +126,14 @@ export function DesignReviewPanel({ getToken }: { getToken: GetToken }) {
           aria-label="Search (press Enter)"
         />
         <span className="flex-1" />
-        <button disabled={busy || !page?.items.length} onClick={() => bulk('approved')} className="rounded-lg bg-green-accent px-3 py-1 text-xs font-medium text-bg-primary disabled:opacity-50">
+        <button disabled={busy || !page?.items.length} onClick={() => bulk('approved')} className="rounded-lg bg-action px-3 py-1 text-xs font-medium text-bg disabled:opacity-50">
           Approve page
         </button>
       </div>
 
       {error && <p className="text-urgency-high text-sm">{error}</p>}
       {page && (
-        <p className="text-xs text-text-muted">
+        <p className="text-xs text-ink-subtle">
           {page.total === 0 ? 'Nothing matches.' : `${offset + 1}–${Math.min(offset + PAGE, page.total)} of ${page.total}`}
         </p>
       )}
@@ -146,10 +146,10 @@ export function DesignReviewPanel({ getToken }: { getToken: GetToken }) {
 
       {page && page.total > PAGE && (
         <div className="flex gap-3 text-xs">
-          <button disabled={offset === 0} onClick={() => setQuery(q => ({ ...q, offset: Math.max(0, offset - PAGE) }))} className="text-green-accent disabled:text-text-muted">
+          <button disabled={offset === 0} onClick={() => setQuery(q => ({ ...q, offset: Math.max(0, offset - PAGE) }))} className="text-action disabled:text-ink-subtle">
             ← Previous
           </button>
-          <button disabled={offset + PAGE >= page.total} onClick={() => setQuery(q => ({ ...q, offset: offset + PAGE }))} className="text-green-accent disabled:text-text-muted">
+          <button disabled={offset + PAGE >= page.total} onClick={() => setQuery(q => ({ ...q, offset: offset + PAGE }))} className="text-action disabled:text-ink-subtle">
             Next →
           </button>
         </div>
@@ -188,15 +188,15 @@ function ReviewRow({
   const edited = wording.trim() !== (s.design_action ?? '').trim();
   const statusCls =
     s.review_status === 'approved' || s.review_status === 'corrected'
-      ? 'text-green-accent'
+      ? 'text-action'
       : s.review_status === 'rejected'
         ? 'text-urgency-high'
-        : 'text-text-muted';
+        : 'text-ink-subtle';
 
   return (
-    <li className="rounded-lg border border-border-default bg-bg-primary p-3 space-y-2 text-sm">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
-        <span className="text-text-primary font-medium">
+    <li className="rounded-lg border border-rule bg-bg p-3 space-y-2 text-sm">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle">
+        <span className="text-ink font-medium">
           {jurisdictionLabel(s.jurisdiction)} {s.bill_number}
         </span>
         <span>{s.law_status}</span>
@@ -207,12 +207,12 @@ function ReviewRow({
           {s.reviewed_by ? ` · ${s.reviewed_by}` : ''}
         </span>
       </div>
-      <blockquote className="border-l-2 border-border-default pl-2 text-xs italic text-text-secondary">“{s.source_excerpt}”</blockquote>
+      <blockquote className="border-l-2 border-rule pl-2 text-xs italic text-ink-muted">“{s.source_excerpt}”</blockquote>
       <textarea
         value={wording}
         onChange={e => setWording(e.target.value)}
         rows={2}
-        className="w-full rounded-lg border border-border-default bg-bg-secondary px-2 py-1 text-sm text-text-primary"
+        className="w-full rounded-lg border border-rule bg-raised px-2 py-1 text-sm text-ink"
         aria-label="Design obligation wording"
       />
       <div className="flex flex-wrap items-center gap-1.5">
@@ -252,11 +252,11 @@ function ReviewRow({
       </div>
       <div className="flex flex-wrap gap-2 pt-1">
         {edited ? (
-          <button disabled={saving} onClick={() => save({ review_status: 'corrected', corrected_action: wording.trim() })} className="rounded-lg bg-green-accent px-3 py-1 text-xs font-medium text-bg-primary disabled:opacity-50">
+          <button disabled={saving} onClick={() => save({ review_status: 'corrected', corrected_action: wording.trim() })} className="rounded-lg bg-action px-3 py-1 text-xs font-medium text-bg disabled:opacity-50">
             Save correction
           </button>
         ) : (
-          <button disabled={saving} onClick={() => save({ review_status: 'approved' })} className="rounded-lg bg-green-accent px-3 py-1 text-xs font-medium text-bg-primary disabled:opacity-50">
+          <button disabled={saving} onClick={() => save({ review_status: 'approved' })} className="rounded-lg bg-action px-3 py-1 text-xs font-medium text-bg disabled:opacity-50">
             Approve
           </button>
         )}
@@ -264,7 +264,7 @@ function ReviewRow({
           Reject
         </button>
         {s.review_status !== 'unreviewed' && (
-          <button disabled={saving} onClick={() => { setWording(s.design_action ?? ''); save({ review_status: 'unreviewed' }); }} className="px-3 py-1 text-xs text-text-muted hover:text-text-primary">
+          <button disabled={saving} onClick={() => { setWording(s.design_action ?? ''); save({ review_status: 'unreviewed' }); }} className="px-3 py-1 text-xs text-ink-subtle hover:text-ink">
             Reset
           </button>
         )}
@@ -278,7 +278,7 @@ function TagChip({ on, label, onClick }: { on: boolean; label: string; onClick: 
     <button
       onClick={onClick}
       aria-pressed={on}
-      className={`rounded-full border px-2 py-px text-[11px] ${on ? 'border-green-accent bg-green-dark/20 text-text-primary' : 'border-border-default text-text-muted'}`}
+      className={`rounded-md border px-2 py-px text-[11px] ${on ? 'border-action bg-green-dark/20 text-ink' : 'border-rule text-ink-subtle'}`}
     >
       {label}
     </button>

@@ -167,12 +167,12 @@ export function sequentialBreaks(max: number): number[] {
 
 /** Pulsing placeholder while a chart's data loads. Pass a Tailwind height class. */
 export function ChartSkeleton({ heightClass = 'h-[340px]' }: { heightClass?: string }) {
-  return <div className={`${heightClass} w-full animate-pulse rounded-lg bg-bg-tertiary`} />;
+  return <div className={`${heightClass} w-full animate-pulse rounded-lg bg-surface`} />;
 }
 
 /** Muted "nothing to chart yet" note. */
 export function ChartEmpty({ children }: { children: ReactNode }) {
-  return <p className="text-text-muted text-sm">{children}</p>;
+  return <p className="text-ink-subtle text-sm">{children}</p>;
 }
 
 /** Error note in the error color. */

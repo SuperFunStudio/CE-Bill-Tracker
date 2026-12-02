@@ -191,22 +191,22 @@ export default async function BillPage({ params }: { params: { id: string; slug:
       />
 
       {/* Breadcrumb / back into the app */}
-      <nav className="mb-6 text-sm text-text-muted" aria-label="Breadcrumb">
-        <Link href="/compliance" className="text-green-accent hover:underline">
+      <nav className="mb-6 text-sm text-ink-subtle" aria-label="Breadcrumb">
+        <Link href="/compliance" className="text-action hover:underline">
           Legislation
         </Link>
         <span className="mx-1.5">/</span>
         <span>{jur}</span>
       </nav>
 
-      <article className="bg-bg-secondary border border-border-default rounded-lg p-5 sm:p-6 space-y-4">
+      <article className="bg-raised border border-rule rounded-lg p-5 sm:p-6 space-y-4">
         {/* ── Identity ── */}
         <header>
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-2 flex-wrap mb-2">
               <span className="text-ink font-semibold text-sm">{jur}</span>
               {bill.bill_number && (
-                <span className="text-text-muted font-mono text-sm">{bill.bill_number}</span>
+                <span className="text-ink-subtle font-mono text-sm">{bill.bill_number}</span>
               )}
               <LiveStatusBadge billId={bill.id} status={bill.status} lastAction={bill.last_action_date || bill.status_date} />
             </div>
@@ -215,7 +215,7 @@ export default async function BillPage({ params }: { params: { id: string; slug:
               <WatchStar billId={bill.id} className="text-lg" />
             </div>
           </div>
-          <h1 lang="en" className="text-text-primary text-xl sm:text-2xl font-bold leading-snug">
+          <h1 lang="en" className="text-ink text-xl sm:text-2xl font-bold leading-snug">
             {cleanTitle}
           </h1>
           {/* Original-language title alongside the English one, with the correct lang/dir so screen
@@ -224,7 +224,7 @@ export default async function BillPage({ params }: { params: { id: string; slug:
             <p
               lang={bill.title_native_lang || undefined}
               dir="auto"
-              className="mt-1 text-text-secondary text-base leading-snug"
+              className="mt-1 text-ink-muted text-base leading-snug"
             >
               {nativeTitle}
             </p>
@@ -232,14 +232,14 @@ export default async function BillPage({ params }: { params: { id: string; slug:
         </header>
 
         {/* Metadata row */}
-        <dl className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-text-muted border-t border-border-default pt-3">
+        <dl className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-ink-subtle border-t border-rule pt-3">
           <div>
             <dt className="inline">Type: </dt>
-            <dd className="inline text-text-secondary">{instruments.join(' · ') || '—'}</dd>
+            <dd className="inline text-ink-muted">{instruments.join(' · ') || '—'}</dd>
           </div>
           <div>
             <dt className="inline">Last action: </dt>
-            <dd className="inline text-text-secondary"><LiveLastAction billId={bill.id} status={bill.status} lastAction={bill.last_action_date || bill.status_date} /></dd>
+            <dd className="inline text-ink-muted"><LiveLastAction billId={bill.id} status={bill.status} lastAction={bill.last_action_date || bill.status_date} /></dd>
           </div>
         </dl>
 
@@ -247,7 +247,7 @@ export default async function BillPage({ params }: { params: { id: string; slug:
         {bill.material_categories && bill.material_categories.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {bill.material_categories.map(cat => (
-              <span key={cat} className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-ink">
+              <span key={cat} className="bg-bg border border-rule rounded px-2 py-0.5 text-xs text-ink">
                 {cat.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
               </span>
             ))}
@@ -263,17 +263,17 @@ export default async function BillPage({ params }: { params: { id: string; slug:
         {isLaw ? (
           <NextSteps pathway={pathway} details={bill.compliance_details} showDetails={false} />
         ) : (
-          note && <p className="rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-secondary">{note}</p>
+          note && <p className="rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink-muted">{note}</p>
         )}
 
         {/* Summary, with the classification call one layer down. */}
         {summary && (
-          <p className="bg-bg-primary rounded p-3 text-body text-text-secondary leading-relaxed">{summary}</p>
+          <p className="bg-bg rounded p-3 text-body text-ink-muted leading-relaxed">{summary}</p>
         )}
         {reasoning && (
-          <details className="text-xs text-text-muted">
+          <details className="text-xs text-ink-subtle">
             <summary className="cursor-pointer">Classification details</summary>
-            <p className="mt-1.5 pl-3 border-l-2 border-border-default text-text-secondary leading-relaxed">{reasoning}</p>
+            <p className="mt-1.5 pl-3 border-l-2 border-rule text-ink-muted leading-relaxed">{reasoning}</p>
           </details>
         )}
 
@@ -285,9 +285,9 @@ export default async function BillPage({ params }: { params: { id: string; slug:
         {/* The record is complete; what Pro adds is the cross-bill view, so the CTA points at that
             rather than implying something is withheld here. */}
         {(bill.compliance_details?.deadlines?.length ?? 0) > 0 && (
-          <p className="border-t border-border-default pt-3 text-xs text-text-muted leading-relaxed">
+          <p className="border-t border-rule pt-3 text-xs text-ink-subtle leading-relaxed">
             Deadlines across all regions:{' '}
-            <Link href="/compliance" className="text-green-accent hover:underline">
+            <Link href="/compliance" className="text-action hover:underline">
               Upcoming Deadlines →
             </Link>
           </p>
@@ -295,45 +295,45 @@ export default async function BillPage({ params }: { params: { id: string; slug:
 
         {/* Source link */}
         {link && (
-          <div className="border-t border-border-default pt-3 space-y-1">
+          <div className="border-t border-rule pt-3 space-y-1">
             <a
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-green-accent text-sm hover:underline"
+              className="inline-flex items-center gap-1 text-action text-sm hover:underline"
             >
               {link.label}
             </a>
-            {link.note && <p className="text-xs text-text-muted">{link.note}</p>}
+            {link.note && <p className="text-xs text-ink-subtle">{link.note}</p>}
           </div>
         )}
 
         {/* ── Full bill text ── the deep view's reason to exist (and unique, indexable content).
             Server-rendered so it's in the HTML for search engines; the `#full-text` anchor is what the
             modal's "Read full bill text" link jumps to (scroll-mt clears the sticky masthead). */}
-        <section id="full-text" className="border-t border-border-default pt-4 scroll-mt-24">
-          <h2 className="text-text-primary font-serif text-lg mb-2">Full bill text</h2>
+        <section id="full-text" className="border-t border-rule pt-4 scroll-mt-24">
+          <h2 className="text-ink font-serif text-lg mb-2">Full bill text</h2>
           {fullText?.text ? (
             <>
-              <div className="max-h-[70vh] overflow-y-auto rounded-lg border border-border-default bg-bg-primary p-4">
-                <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary">
+              <div className="max-h-[70vh] overflow-y-auto rounded-lg border border-rule bg-bg p-4">
+                <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-ink-muted">
                   {fullText.text}
                 </pre>
               </div>
-              <p className="text-xs text-text-muted mt-1">
+              <p className="text-xs text-ink-subtle mt-1">
                 Full text as ingested{fullText.source ? ` · via ${fullText.source}` : ''}. Verify against the official source above.
               </p>
             </>
           ) : (
-            <p className="text-sm text-text-muted">
+            <p className="text-sm text-ink-subtle">
               Full text not yet in Atlas.{link ? ' Read it at the official source above.' : ''}
             </p>
           )}
         </section>
       </article>
 
-      <p className="mt-6 text-sm text-text-muted">
-        <Link href="/" className="text-green-accent hover:underline">
+      <p className="mt-6 text-sm text-ink-subtle">
+        <Link href="/" className="text-action hover:underline">
           Explore circular-economy law →
         </Link>
       </p>

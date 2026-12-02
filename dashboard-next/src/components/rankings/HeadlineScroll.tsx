@@ -66,7 +66,7 @@ export function HeadlineScroll() {
   return (
     <section aria-labelledby="rank-headlines-title">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="rank-headlines-title" className="font-serif text-2xl text-text-primary">Headlines</h2>
+        <h2 id="rank-headlines-title" className="font-serif text-2xl text-ink">Headlines</h2>
         <Link
           href="/insights"
           onClick={() => track('cta_click', { entry_source: 'rankings_all_headlines' })}
@@ -75,7 +75,7 @@ export function HeadlineScroll() {
           See all headlines
         </Link>
       </div>
-      <p className="mt-1 text-sm text-text-muted">What enacted law has been documented to produce. Scroll to step through.</p>
+      <p className="mt-1 text-sm text-ink-subtle">What enacted law has been documented to produce. Scroll to step through.</p>
 
       <div ref={trackRef} className="relative mt-4" style={{ height: items.length > 1 ? `calc(${items.length * VH_PER_HEADLINE}vh + 24rem)` : undefined }}>
         <div className="sticky top-20">
@@ -109,12 +109,12 @@ function HeadlineCard({ o, position, onStep }: {
                 <Link
                   href={billPath}
                   onClick={() => track('cta_click', { entry_source: 'rankings_outcome_bill', slug: o.slug })}
-                  className="text-text-primary underline decoration-1 underline-offset-4 hover:decoration-2"
+                  className="text-ink underline decoration-1 underline-offset-4 hover:decoration-2"
                 >
                   {o.bill_number}
                 </Link>
               ) : (
-                <span className="text-text-primary">{o.bill_number}</span>
+                <span className="text-ink">{o.bill_number}</span>
               )}
             </>
           )}
@@ -124,7 +124,7 @@ function HeadlineCard({ o, position, onStep }: {
           onClick={share}
           aria-label={shared ? 'Link copied' : 'Copy a shareable link to this outcome'}
           title={shared ? 'Copied' : 'Share'}
-          className={`-mr-1 -mt-1 inline-flex shrink-0 items-center p-1 text-lg transition-colors ${shared ? 'text-text-primary' : 'text-text-muted hover:text-text-primary'}`}
+          className={`-mr-1 -mt-1 inline-flex shrink-0 items-center p-1 text-lg transition-colors ${shared ? 'text-ink' : 'text-ink-subtle hover:text-ink'}`}
         >
           {shared ? <CheckIcon /> : <LinkGlyph />}
         </button>
@@ -132,16 +132,16 @@ function HeadlineCard({ o, position, onStep }: {
 
       <div key={o.slug} aria-live="polite" className="region-title-in mt-5 flex flex-1 flex-col">
         <BigFigure text={metric} tone={FIGURE} />
-        <p className="mt-4 line-clamp-3 text-lg leading-snug text-text-secondary">{o.metric_label}</p>
+        <p className="mt-4 line-clamp-3 text-lg leading-snug text-ink-muted">{o.metric_label}</p>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-border-default pt-4 text-sm text-text-muted">
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-rule pt-4 text-sm text-ink-subtle">
         <span>{o.as_of_date ? `As of ${formatDate(o.as_of_date)}` : ''}</span>
         {position.n > 1 && (
           <div className="flex shrink-0 items-center gap-3">
-            <button type="button" onClick={() => onStep(-1)} disabled={position.i === 0} aria-label="Previous headline" className="px-1 text-xl transition-colors hover:text-text-primary disabled:opacity-30">‹</button>
+            <button type="button" onClick={() => onStep(-1)} disabled={position.i === 0} aria-label="Previous headline" className="px-1 text-xl transition-colors hover:text-ink disabled:opacity-30">‹</button>
             <span className="tabular-nums">{position.i + 1} / {position.n}</span>
-            <button type="button" onClick={() => onStep(1)} disabled={position.i === position.n - 1} aria-label="Next headline" className="px-1 text-xl transition-colors hover:text-text-primary disabled:opacity-30">›</button>
+            <button type="button" onClick={() => onStep(1)} disabled={position.i === position.n - 1} aria-label="Next headline" className="px-1 text-xl transition-colors hover:text-ink disabled:opacity-30">›</button>
           </div>
         )}
       </div>

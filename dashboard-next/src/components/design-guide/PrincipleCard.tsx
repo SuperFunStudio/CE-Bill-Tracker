@@ -53,7 +53,7 @@ export function PrincipleCard({
   const iconTile = { background: acc(accentA * 0.24) } as const;
 
   const faceCls =
-    '[grid-area:1/1] flex flex-col overflow-hidden rounded-2xl border bg-bg-secondary shadow-lg [backface-visibility:hidden]';
+    '[grid-area:1/1] flex flex-col overflow-hidden rounded-lg border bg-raised shadow-pop [backface-visibility:hidden]';
 
   return (
     <div className="[perspective:1400px]">
@@ -65,7 +65,7 @@ export function PrincipleCard({
       >
         {/* ---- FRONT ---- */}
         <div
-          className={`${faceCls} border-border-default ${flipped ? 'pointer-events-none' : ''}`}
+          className={`${faceCls} border-rule ${flipped ? 'pointer-events-none' : ''}`}
           style={faceAccent}
           aria-hidden={flipped}
         >
@@ -80,20 +80,20 @@ export function PrincipleCard({
             <span className="shrink-0 grid place-items-center h-8 w-8 rounded-lg text-ink-muted text-lg" style={iconTile}>
               <PrincipleIcon lever={lever.lever} />
             </span>
-            <h3 className="flex-1 min-w-0 font-serif text-base sm:text-lg text-text-primary leading-tight truncate group-hover:text-green-accent transition-colors">
+            <h3 className="flex-1 min-w-0 font-serif text-base sm:text-lg text-ink leading-tight truncate group-hover:text-action transition-colors">
               {title}
             </h3>
             {index && total && (
-              <span className="shrink-0 text-meta text-text-muted tabular-nums">{index} / {total}</span>
+              <span className="shrink-0 text-meta text-ink-subtle tabular-nums">{index} / {total}</span>
             )}
           </button>
 
           {/* Body */}
           <div className="flex-1 flex flex-col px-5 sm:px-6 pb-5 sm:pb-6 pt-1">
-            <p className="text-text-primary text-sm font-medium mb-3">{lever.headline}</p>
+            <p className="text-ink text-sm font-medium mb-3">{lever.headline}</p>
 
             {/* Three concrete examples — the heart of the card. Each cites the bill it came from. */}
-            <p className="text-meta uppercase tracking-wider text-text-muted mb-2">In practice</p>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mb-2">In practice</p>
             <ol className="space-y-2.5 mb-4">
               {examples.map((ex, i) => (
                 <li key={`${ex.billId}-${i}`} className="flex gap-2.5">
@@ -101,7 +101,7 @@ export function PrincipleCard({
                     {i + 1}
                   </span>
                   <div className="min-w-0">
-                    <span className="text-text-secondary text-sm leading-relaxed">{ex.action}</span>{' '}
+                    <span className="text-ink-muted text-sm leading-relaxed">{ex.action}</span>{' '}
                     {ex.billId > 0 && ex.billNumber && (
                       <button
                         type="button"
@@ -109,7 +109,7 @@ export function PrincipleCard({
                           track('design_source_bill_open', { lever: lever.lever, bill_id: ex.billId, state: ex.state });
                           onOpenBill(ex.billId);
                         }}
-                        className="inline-flex items-center gap-1 align-baseline text-xs rounded-full border border-border-default bg-bg-tertiary px-1.5 py-0.5 text-text-muted hover:border-green-accent hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 transition-colors"
+                        className="inline-flex items-center gap-1 align-baseline text-xs rounded border border-rule bg-surface px-1.5 py-0.5 text-ink-subtle hover:border-action hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 transition-colors"
                         aria-label={`Open ${ex.state} ${ex.billNumber}`}
                       >
                         <span className="font-mono">{ex.state}</span> {ex.billNumber}
@@ -123,14 +123,14 @@ export function PrincipleCard({
             <div className="mt-auto space-y-3">
               {lever.feeImpact && (lever.feeImpact.malus || lever.feeImpact.bonus) && (
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-meta uppercase tracking-wider text-text-muted mr-1">Fees</span>
+                  <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mr-1">Fees</span>
                   {lever.feeImpact.malus && (
-                    <span className="text-xs rounded-full border border-border-default bg-bg-tertiary px-2 py-0.5 text-text-secondary">
+                    <span className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted">
                       ↑ Raises
                     </span>
                   )}
                   {lever.feeImpact.bonus && (
-                    <span className="text-xs rounded-full border border-rule bg-surface px-2 py-0.5 text-ink-muted">
+                    <span className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted">
                       ↓ Lowers
                     </span>
                   )}
@@ -138,18 +138,18 @@ export function PrincipleCard({
               )}
 
               <div>
-                <p className="text-meta uppercase tracking-wider text-text-muted mb-1.5">Applies to</p>
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mb-1.5">Applies to</p>
                 <div className="flex flex-wrap gap-1.5">
                   {lever.focus.slice(0, 5).map(f => (
                     <span
                       key={f}
-                      className="text-xs rounded-full border border-border-default bg-bg-tertiary px-2 py-0.5 text-text-secondary"
+                      className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted"
                     >
                       {f}
                     </span>
                   ))}
                   {lever.focus.length > 5 && (
-                    <span className="text-xs text-text-muted px-1 py-0.5">+{lever.focus.length - 5}</span>
+                    <span className="text-xs text-ink-subtle px-1 py-0.5">+{lever.focus.length - 5}</span>
                   )}
                 </div>
               </div>
@@ -161,7 +161,7 @@ export function PrincipleCard({
                 track('design_card_flip', { lever: lever.lever, name: lever.name, bill_count: billCount });
                 setFlipped(true);
               }}
-              className="mt-4 pt-3 border-t border-border-default flex items-center justify-between gap-2 text-left text-green-accent text-xs font-medium hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm transition-opacity"
+              className="mt-4 pt-3 border-t border-rule flex items-center justify-between gap-2 text-left text-action text-xs font-medium hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm transition-opacity"
               aria-label={`Show the ${billCount} bills behind ${title}`}
             >
               <span>Sourced from {billCount} bill{billCount === 1 ? '' : 's'}</span>
@@ -186,12 +186,12 @@ export function PrincipleCard({
               className="flex-1 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm"
               aria-label={`Scroll to ${lever.name}`}
             >
-              <h3 className="font-serif text-base text-text-primary leading-tight truncate">Sources: {lever.name}</h3>
+              <h3 className="font-serif text-base text-ink leading-tight truncate">Sources: {lever.name}</h3>
             </button>
             <button
               type="button"
               onClick={() => setFlipped(false)}
-              className="shrink-0 flex items-center gap-1 text-text-muted text-xs hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm"
+              className="shrink-0 flex items-center gap-1 text-ink-subtle text-xs hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm"
               aria-label="Back to principle"
             >
               <span aria-hidden>↩</span> Back
@@ -200,15 +200,15 @@ export function PrincipleCard({
 
           <div className="flex-1 flex flex-col min-h-0 px-5 sm:px-6 pb-5 sm:pb-6 pt-2">
             {lever.evidence && lever.evidence.quote && (
-              <blockquote className="border-l-2 border-rule pl-3 text-text-muted text-xs italic leading-relaxed mb-3">
+              <blockquote className="border-l-2 border-rule pl-3 text-ink-subtle text-xs italic leading-relaxed mb-3">
                 “{lever.evidence.quote}”
               </blockquote>
             )}
 
             {lever.feeImpact && (lever.feeImpact.setJurisdictions.length > 0 || lever.feeImpact.usPending) && (
-              <p className="text-meta text-text-muted mb-3">
+              <p className="text-meta text-ink-subtle mb-3">
                 {lever.feeImpact.examples.length > 0 && (
-                  <span className="text-text-secondary">
+                  <span className="text-ink-muted">
                     {lever.feeImpact.examples.map(e => `${e.jurisdiction} ${e.amount}`).join(' · ')}
                     {' · '}
                   </span>
@@ -221,7 +221,7 @@ export function PrincipleCard({
               </p>
             )}
 
-            <p className="text-meta uppercase tracking-wider text-text-muted mb-1.5">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mb-1.5">
               {billCount} bill{billCount === 1 ? '' : 's'} · select one to read
             </p>
             {/* Capped + scrollable so a lever with 200+ cited bills doesn't stretch the shared card
@@ -235,9 +235,9 @@ export function PrincipleCard({
                     track('design_source_bill_open', { lever: lever.lever, bill_id: b.billId, state: b.state });
                     onOpenBill(b.billId);
                   }}
-                  className="text-xs rounded-full border border-border-default bg-bg-tertiary px-2 py-0.5 text-text-secondary hover:border-green-accent hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 transition-colors"
+                  className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted hover:border-action hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 transition-colors"
                 >
-                  <span className="font-mono text-meta text-text-muted">{b.state}</span> {b.billNumber}
+                  <span className="font-mono text-meta text-ink-subtle">{b.state}</span> {b.billNumber}
                 </button>
               ))}
             </div>

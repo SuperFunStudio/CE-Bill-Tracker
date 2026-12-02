@@ -183,9 +183,9 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
     return (
       <div className="p-6 max-w-3xl mx-auto space-y-4">
         <GazetteHeader title="Unknown region" />
-        <p className="text-text-secondary text-body">
+        <p className="text-ink-muted text-body">
           We don&rsquo;t recognize &ldquo;{code}&rdquo;.{' '}
-          <Link href="/states/" className="text-green-accent hover:underline">Back to Rankings</Link>
+          <Link href="/states/" className="text-action hover:underline">Back to Rankings</Link>
         </p>
       </div>
     );
@@ -196,7 +196,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
       <GazetteHeader title={name} subtitle="Circular-economy law and incentives" />
 
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <Link href="/states/" className="link-quiet text-sm text-text-secondary">All rankings</Link>
+        <Link href="/states/" className="link-quiet text-sm text-ink-muted">All rankings</Link>
         <Link
           href={isUS && code !== 'US' ? `/?regions=US&state=${code}` : `/?regions=${region}`}
           className="link-arrow"
@@ -221,7 +221,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
       </section>
 
       {/* Tab bar — one section on screen at a time instead of a page-long scroll. */}
-      <nav role="tablist" aria-label={`${name} sections`} className="flex gap-1 overflow-x-auto border-b border-border-default">
+      <nav role="tablist" aria-label={`${name} sections`} className="flex gap-1 overflow-x-auto border-b border-rule">
         {tabs.map(t => (
           <button
             key={t}
@@ -231,7 +231,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
             aria-controls={`panel-${t}`}
             onClick={() => openTab(t)}
             className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm transition-colors ${
-              tab === t ? 'border-text-primary text-text-primary font-medium' : 'border-transparent text-text-secondary hover:text-text-primary'
+              tab === t ? 'border-ink text-ink font-medium' : 'border-transparent text-ink-muted hover:text-ink'
             }`}
           >
             {TAB_LABEL[t]}
@@ -244,35 +244,35 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
       {tab === 'comply' && (
         <section id="panel-comply" role="tabpanel" aria-labelledby="tab-comply" className="space-y-3">
           <div>
-            <h2 className="font-serif text-lg text-text-primary">How to comply</h2>
-            <p className="text-text-muted text-xs">
+            <h2 className="font-serif text-lg text-ink">How to comply</h2>
+            <p className="text-ink-subtle text-xs">
               For each enacted law, who a producer registers with and what to do next.
             </p>
           </div>
 
           {stats.stages.enacted === 0 ? (
-            <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-3 text-body text-text-secondary">
+            <p className="rounded-lg border border-rule bg-raised px-4 py-3 text-body text-ink-muted">
               No enacted EPR law in {name} yet.
             </p>
           ) : pathwaysLoading && pathways.length === 0 ? (
-            <div className="space-y-2">{[...Array(2)].map((_, i) => <div key={i} className="h-20 bg-bg-secondary rounded animate-pulse" />)}</div>
+            <div className="space-y-2">{[...Array(2)].map((_, i) => <div key={i} className="h-20 bg-raised rounded animate-pulse" />)}</div>
           ) : pathwaysError ? (
-            <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-3 text-body text-text-secondary">
+            <p className="rounded-lg border border-rule bg-raised px-4 py-3 text-body text-ink-muted">
               Compliance details failed to load. Try again shortly.
             </p>
           ) : pathways.length === 0 ? (
-            <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-3 text-body text-text-secondary">
+            <p className="rounded-lg border border-rule bg-raised px-4 py-3 text-body text-ink-muted">
               Compliance pathways for {name} aren&rsquo;t available yet.
             </p>
           ) : actionable.length === 0 ? (
-            <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-3 text-body text-text-secondary">
+            <p className="rounded-lg border border-rule bg-raised px-4 py-3 text-body text-ink-muted">
               {name} has enacted circularity law, but none imposes a producer obligation yet (for example,
               labeling, disposal-ban or study laws).
             </p>
           ) : (
             <>
               {!hasPRO && (
-                <p className="rounded-lg border border-border-default bg-bg-tertiary/40 px-4 py-2.5 text-xs text-text-muted">
+                <p className="rounded-lg border border-rule bg-surface px-4 py-2.5 text-xs text-ink-subtle">
                   No producer responsibility organization (PRO) operates in {name} yet. Obligations are met
                   through individual filings or state-run programs.
                 </p>
@@ -285,7 +285,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
               {actionable.length > PATHWAY_PAGE && (
                 <button
                   onClick={() => setShowAllPathways(s => !s)}
-                  className="link-quiet text-xs text-text-secondary"
+                  className="link-quiet text-xs text-ink-muted"
                 >
                   {showAllPathways
                     ? 'Show fewer'
@@ -293,7 +293,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
                 </button>
               )}
               {pathways.length - actionable.length > 0 && (
-                <p className="text-text-muted text-xs">
+                <p className="text-ink-subtle text-xs">
                   + {pathways.length - actionable.length} other enacted law
                   {pathways.length - actionable.length === 1 ? '' : 's'} with no producer-compliance obligation.
                 </p>
@@ -304,14 +304,14 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
           {upcomingDeadlines.length > 0 && (
             <div className="space-y-2 pt-2">
               <h3 className="field-label">Upcoming deadlines</h3>
-              <ul className="rounded-lg border border-border-default divide-y divide-border-default overflow-hidden">
+              <ul className="rounded-lg border border-rule divide-y divide-rule overflow-hidden">
                 {upcomingDeadlines.map(d => (
-                  <li key={d.id} className="px-4 py-2.5 flex items-baseline justify-between gap-3 bg-bg-secondary/40">
-                    <span className="text-sm text-text-primary min-w-0">
+                  <li key={d.id} className="px-4 py-2.5 flex items-baseline justify-between gap-3 bg-raised">
+                    <span className="text-sm text-ink min-w-0">
                       {d.description || d.deadline_type}
-                      {d.bill_number && <span className="text-text-muted"> · {d.bill_number}</span>}
+                      {d.bill_number && <span className="text-ink-subtle"> · {d.bill_number}</span>}
                     </span>
-                    <span className="text-xs text-text-muted whitespace-nowrap tabular-nums">{formatDate(d.deadline_date)}</span>
+                    <span className="text-xs text-ink-subtle whitespace-nowrap tabular-nums">{formatDate(d.deadline_date)}</span>
                   </li>
                 ))}
               </ul>
@@ -325,8 +325,8 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
       {/* Momentum bar — same visual language as the leaderboard */}
       {stats.inMotion > 0 && (
         <section className="space-y-2">
-          <h2 className="font-serif text-lg text-text-primary">Momentum</h2>
-          <span className="flex h-2.5 w-full rounded-sm overflow-hidden bg-bg-tertiary">
+          <h2 className="font-serif text-lg text-ink">Momentum</h2>
+          <span className="flex h-2.5 w-full rounded-sm overflow-hidden bg-surface">
             {STAGES.map(s =>
               stats.stages[s.key] > 0 ? (
                 <span
@@ -340,7 +340,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
               ) : null,
             )}
           </span>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-subtle">
             {STAGES.map(s => (
               <span key={s.key} className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-3 h-3 rounded-sm" style={{ backgroundColor: s.key === 'enacted' ? 'var(--atlas-status-enacted)' : `color-mix(in srgb, var(--atlas-status-moving) ${Math.round((s.opacity / 0.75) * 100)}%, transparent)` }} />
@@ -354,12 +354,12 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
       {/* Instrument mix */}
       {instrumentMix.length > 0 && (
         <section className="space-y-2">
-          <h2 className="font-serif text-lg text-text-primary">Policy mix</h2>
+          <h2 className="font-serif text-lg text-ink">Policy mix</h2>
           <div className="flex flex-wrap gap-2">
             {instrumentMix.map(([type, n]) => (
-              <span key={type} className="inline-flex items-center gap-1.5 rounded-full border border-border-default bg-bg-secondary px-3 py-1 text-xs">
-                <span className="text-text-primary">{formatInstrumentType(type)}</span>
-                <span className="font-serif tabular-nums text-text-muted">{n}</span>
+              <span key={type} className="inline-flex items-center gap-1.5 rounded border border-rule bg-raised px-3 py-1 text-xs">
+                <span className="text-ink">{formatInstrumentType(type)}</span>
+                <span className="font-serif tabular-nums text-ink-subtle">{n}</span>
               </span>
             ))}
           </div>
@@ -370,25 +370,25 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
       {programs.length > 0 && (
         <section className="space-y-3">
           <div>
-            <h2 className="font-serif text-lg text-text-primary">Notable programs &amp; incentives</h2>
-            <p className="text-text-muted text-xs">
+            <h2 className="font-serif text-lg text-ink">Notable programs &amp; incentives</h2>
+            <p className="text-ink-subtle text-xs">
               Curated non-legislative programs, such as permanent-fund investment and standing incentives.
             </p>
           </div>
           <ul className="space-y-3">
             {programs.map((p, i) => (
-              <li key={i} className="rounded-lg border border-border-default bg-bg-secondary p-4">
+              <li key={i} className="rounded-lg border border-rule bg-raised p-4">
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">
                     {PROGRAM_KIND_LABEL[p.kind]}
                   </span>
-                  <h3 className="font-serif text-text-primary">{p.title}</h3>
+                  <h3 className="font-serif text-ink">{p.title}</h3>
                 </div>
-                <p className="text-text-secondary text-body mt-1.5 leading-relaxed">{p.summary}</p>
+                <p className="text-ink-muted text-body mt-1.5 leading-relaxed">{p.summary}</p>
                 {(p.url || p.source) && (
-                  <p className="text-xs text-text-muted mt-2">
+                  <p className="text-xs text-ink-subtle mt-2">
                     {p.url ? (
-                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-green-accent hover:underline">
+                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-action hover:underline">
                         {p.source ?? 'Source'} &rarr;
                       </a>
                     ) : (
@@ -409,24 +409,24 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
       {tab === 'bills' && (
       <section id="panel-bills" role="tabpanel" aria-labelledby="tab-bills" className="space-y-2">
         <div className="flex items-baseline gap-3">
-          <h2 className="font-serif text-lg text-text-primary">Tracked bills</h2>
+          <h2 className="font-serif text-lg text-ink">Tracked bills</h2>
           {!isLoading && recentBills.length > 0 && (
-            <span className="text-text-muted text-sm">{filteredBills.length} of {recentBills.length}</span>
+            <span className="text-ink-subtle text-sm">{filteredBills.length} of {recentBills.length}</span>
           )}
         </div>
         {isLoading ? (
-          <div className="space-y-2">{[...Array(4)].map((_, i) => <div key={i} className="h-12 bg-bg-secondary rounded animate-pulse" />)}</div>
+          <div className="space-y-2">{[...Array(4)].map((_, i) => <div key={i} className="h-12 bg-raised rounded animate-pulse" />)}</div>
         ) : recentBills.length > 0 ? (
           <>
             <BillFilters filters={filters} onChange={setFilters} hideState />
             {filteredBills.length > 0 ? (
               <BillTable bills={filteredBills} autoPageSize={10} />
             ) : (
-              <p className="text-text-secondary text-body py-2">No bills match these filters.</p>
+              <p className="text-ink-muted text-body py-2">No bills match these filters.</p>
             )}
           </>
         ) : (
-          <p className="text-text-secondary text-body">
+          <p className="text-ink-muted text-body">
             No tracked circularity legislation in {name} yet.{isUS ? '' : ` Coverage of this ${noun} is in progress.`}
           </p>
         )}
@@ -438,16 +438,16 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
       {tab === 'cities' && cityBills.length > 0 && (
         <section id="panel-cities" role="tabpanel" aria-labelledby="tab-cities" className="space-y-2">
           <div>
-            <h2 className="font-serif text-lg text-text-primary">City ordinances</h2>
-            <p className="text-text-muted text-xs">
+            <h2 className="font-serif text-lg text-ink">City ordinances</h2>
+            <p className="text-ink-subtle text-xs">
               Curated city ordinances in {name}. Not counted in the statewide totals above.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {cityCounts.map(([st, n]) => (
-              <span key={st} className="inline-flex items-center gap-1.5 rounded-full border border-border-default bg-bg-secondary px-3 py-1 text-xs">
-                <span className="text-text-primary">{US_CITY_NAMES[st] ?? st}</span>
-                <span className="font-serif tabular-nums text-text-muted">{n}</span>
+              <span key={st} className="inline-flex items-center gap-1.5 rounded border border-rule bg-raised px-3 py-1 text-xs">
+                <span className="text-ink">{US_CITY_NAMES[st] ?? st}</span>
+                <span className="font-serif tabular-nums text-ink-subtle">{n}</span>
               </span>
             ))}
           </div>
@@ -461,11 +461,11 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
 function Stat({ label, value, hint, danger, onClick }: { label: string; value: number; hint?: string; danger?: boolean; onClick?: () => void }) {
   const inner = (
     <>
-      <div className={`font-serif text-2xl lining-nums proportional-nums ${danger ? 'text-urgency-high' : 'text-text-primary'}`}>{value}</div>
-      <div className="text-xs text-text-muted">{label}</div>
+      <div className={`font-serif text-2xl lining-nums proportional-nums ${danger ? 'text-urgency-high' : 'text-ink'}`}>{value}</div>
+      <div className="text-xs text-ink-subtle">{label}</div>
     </>
   );
-  const base = 'rounded-lg border border-border-default bg-bg-secondary px-3 py-2.5';
+  const base = 'rounded-lg border border-rule bg-raised px-3 py-2.5';
   if (!onClick) {
     return <div className={base} title={hint}>{inner}</div>;
   }
@@ -474,7 +474,7 @@ function Stat({ label, value, hint, danger, onClick }: { label: string; value: n
       type="button"
       onClick={onClick}
       title={hint ? `${hint}. Select to filter.` : 'Select to filter the bills below'}
-      className={`${base} text-left w-full transition-colors hover:border-text-muted hover:bg-bg-tertiary/40 focus:outline-none focus:border-text-primary`}
+      className={`${base} text-left w-full transition-colors hover:border-ink-subtle hover:bg-surface focus:outline-none focus:border-ink`}
     >
       {inner}
     </button>

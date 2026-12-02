@@ -175,17 +175,17 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
   if (status === 'pending') {
     return (
       <div className="border border-rule bg-surface rounded-lg p-6 text-center space-y-2">
-        <p className="font-serif text-text-primary text-lg">Check your inbox to confirm.</p>
-        <p className="text-text-secondary text-body">
-          Confirmation link sent to <span className="text-text-primary">{email}</span>. Updates start
+        <p className="text-lg font-semibold text-ink">Check your inbox to confirm.</p>
+        <p className="text-ink-muted text-body">
+          Confirmation link sent to <span className="text-ink">{email}</span>. Updates start
           once you confirm; nothing else is sent before then.
         </p>
-        <p className="text-text-muted text-xs">
+        <p className="text-ink-subtle text-xs">
           If nothing arrives in a few minutes, check spam or{' '}
           <button
             type="button"
             onClick={() => setStatus('idle')}
-            className="underline hover:text-text-secondary"
+            className="underline hover:text-ink-muted"
           >
             try again
           </button>
@@ -199,9 +199,9 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
     return (
       <div className="border border-rule bg-surface rounded-lg p-6 text-center space-y-2">
         <CheckIcon className="text-3xl mx-auto text-ink-muted" />
-        <p className="font-serif text-text-primary text-lg">Subscribed.</p>
-        <p className="text-text-secondary text-body">
-          Updates go to <span className="text-text-primary">{email}</span> as matching legislation
+        <p className="text-lg font-semibold text-ink">Subscribed.</p>
+        <p className="text-ink-muted text-body">
+          Updates go to <span className="text-ink">{email}</span> as matching legislation
           moves. Free; unsubscribe anytime.
         </p>
       </div>
@@ -236,7 +236,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           placeholder="All topics"
         />
       </div>
-      <p className="text-text-muted text-xs">
+      <p className="text-ink-subtle text-xs">
         Leave a field empty to follow all of it.
         {regionSel['EU']?.included && ' The EU entry covers EU-wide measures only. Select member states separately.'}
       </p>
@@ -244,8 +244,8 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
       {/* US state drill-down — the one sub-jurisdiction level we ingest, so it opens under the row
           rather than living inside the dropdown. */}
       {usSel?.included && (
-        <div className="rounded-md border border-border-default p-3">
-          <label className="flex items-center gap-2 text-sm text-text-secondary cursor-pointer">
+        <div className="rounded-md border border-rule p-3">
+          <label className="flex items-center gap-2 text-sm text-ink-muted cursor-pointer">
             <input
               type="checkbox"
               checked={usSel.all}
@@ -256,9 +256,9 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           </label>
           {!usSel.all && (
             <div className="mt-2">
-              <div className="max-h-40 overflow-y-auto rounded-md border border-border-default bg-bg-secondary p-2 grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1">
+              <div className="max-h-40 overflow-y-auto rounded-md border border-rule bg-raised p-2 grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1">
                 {subJurisdictions('US').map(([jc, name]) => (
-                  <label key={jc} className="flex items-center gap-2 text-sm text-text-secondary cursor-pointer py-0.5">
+                  <label key={jc} className="flex items-center gap-2 text-sm text-ink-muted cursor-pointer py-0.5">
                     <input
                       type="checkbox"
                       checked={usSel.codes.includes(jc)}
@@ -269,7 +269,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
                   </label>
                 ))}
               </div>
-              <p className="text-text-muted text-xs mt-1">
+              <p className="text-ink-subtle text-xs mt-1">
                 {usSel.codes.length > 0 ? `${usSel.codes.length} selected` : 'Select one or more states.'}
               </p>
             </div>
@@ -282,7 +282,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
         <div className="flex flex-col gap-1">
           <label
             htmlFor="subscribe-email"
-            className="font-serif text-text-muted text-meta uppercase tracking-wider"
+            className="font-serif text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]"
           >
             Email
           </label>
@@ -293,16 +293,16 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="rounded-none border-0 border-b border-text-primary/30 bg-transparent px-0 py-1 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+            className="rounded-none border-0 border-b border-ink bg-transparent px-0 py-1 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
           />
         </div>
 
         <div className="flex flex-col gap-1">
           <label
             htmlFor="subscribe-org"
-            className="font-serif text-text-muted text-meta uppercase tracking-wider"
+            className="font-serif text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]"
           >
-            Organization <span className="normal-case tracking-normal text-text-muted/70">(optional)</span>
+            Organization <span className="normal-case tracking-normal text-ink-subtle">(optional)</span>
           </label>
           <input
             id="subscribe-org"
@@ -310,7 +310,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
             value={organization}
             onChange={e => setOrganization(e.target.value)}
             placeholder="Company, agency, or association"
-            className="rounded-none border-0 border-b border-text-primary/30 bg-transparent px-0 py-1 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+            className="rounded-none border-0 border-b border-ink bg-transparent px-0 py-1 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
           />
         </div>
       </div>
@@ -320,7 +320,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="inline-flex items-center gap-2 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 font-serif text-green-accent font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-lg border border-action bg-action-tint px-5 py-2.5 font-serif text-action font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
       >
         {status === 'submitting' ? 'Signing you up…' : 'Get free updates'}
       </button>
@@ -329,11 +329,11 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           and expects to see what the subscriber agreed to receive, that leaving is free, and where
           the privacy policy is. Keeping it at the point of submission — rather than only in the
           emails — is what makes this a documented opt-in rather than an address capture. */}
-      <p className="text-text-muted text-xs leading-relaxed">
+      <p className="text-ink-subtle text-xs leading-relaxed">
         We&apos;ll email you a link to confirm the address — updates only start once you click it.
         By confirming you agree to receive email updates about legislation matching your selections.
         Every email includes an unsubscribe link and you can leave at any time. See our{' '}
-        <a href="/privacy" className="underline hover:text-text-secondary">
+        <a href="/privacy" className="underline hover:text-ink-muted">
           Privacy Policy
         </a>
         .

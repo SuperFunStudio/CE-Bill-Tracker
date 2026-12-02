@@ -55,9 +55,9 @@ function statusDot(status: string | null): string {
       return 'bg-moving';
     case 'vetoed':
     case 'failed':
-      return 'bg-text-muted/40';
+      return 'bg-ink-subtle';
     default:
-      return 'bg-text-muted/60';
+      return 'bg-ink-subtle';
   }
 }
 
@@ -113,12 +113,12 @@ export function LegislativeTimeline() {
   }, [bills, hideEnacted]);
 
   return (
-    <section className="rounded-xl border border-border-default bg-bg-secondary p-5 space-y-4">
+    <section className="rounded-lg border border-rule bg-raised p-5 space-y-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <h2 className="font-serif text-lg text-text-primary">
-          Legislative Timeline <span className="text-text-muted text-sm">(prototype)</span>
+        <h2 className="font-serif text-lg text-ink">
+          Legislative Timeline <span className="text-ink-subtle text-sm">(prototype)</span>
         </h2>
-        <label className="flex items-center gap-2 text-xs text-text-secondary select-none cursor-pointer">
+        <label className="flex items-center gap-2 text-xs text-ink-muted select-none cursor-pointer">
           <input
             type="checkbox"
             checked={hideEnacted}
@@ -129,27 +129,27 @@ export function LegislativeTimeline() {
         </label>
       </div>
 
-      <div className="rounded-lg border border-border-default bg-bg-primary/50 p-3 text-xs text-text-secondary leading-relaxed space-y-1.5">
+      <div className="rounded-lg border border-rule bg-bg p-3 text-xs text-ink-muted leading-relaxed space-y-1.5">
         <p>
           <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Real data</span>{' '}
-          Session windows are sourced from the <span className="text-text-primary">OpenStates monthly dump</span>; bills
+          Session windows are sourced from the <span className="text-ink">OpenStates monthly dump</span>; bills
           are real ({totalPlotted} plotted), placed by last action date.
         </p>
         <p>
-          <span className="text-moving font-medium uppercase tracking-wider text-meta">Still curated</span>{' '}
-          The dashed <span className="text-text-primary">house-of-origin / crossover</span> cutoffs are approximate.
+          <span className="text-moving font-medium font-mono text-xs font-medium uppercase tracking-[0.08em]">Still curated</span>{' '}
+          The dashed <span className="text-ink">house-of-origin / crossover</span> cutoffs are approximate.
           Biennium states (e.g. CA, NY, NJ) carry one 2-year session, so their band spans the whole window — the annual
           rhythm shows through the cutoffs, not the band.
         </p>
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-meta text-text-muted">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-meta text-ink-subtle">
         <Legend cls="bg-moving" label="introduced" />
         <Legend cls="bg-moving" label="in committee" />
         <Legend cls="bg-moving" label="passed chamber" />
         <Legend cls="bg-enacted" label="enacted" />
-        <Legend cls="bg-text-muted/40" label="failed / vetoed" />
+        <Legend cls="bg-ink-subtle" label="failed / vetoed" />
         <span className="inline-flex items-center gap-1">
           <span className="inline-block h-3 w-3 rounded-sm bg-surface border border-rule" />
           regular session
@@ -163,11 +163,11 @@ export function LegislativeTimeline() {
       {isLoading ? (
         <div className="space-y-2">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-11 bg-bg-primary rounded animate-pulse" />
+            <div key={i} className="h-11 bg-bg rounded animate-pulse" />
           ))}
         </div>
       ) : lanes.length === 0 ? (
-        <p className="text-text-muted text-sm">No tracked bills with an action date in this window.</p>
+        <p className="text-ink-subtle text-sm">No tracked bills with an action date in this window.</p>
       ) : (
         <div className="overflow-x-auto">
           <div className="min-w-[680px]">
@@ -179,7 +179,7 @@ export function LegislativeTimeline() {
                   t.label ? (
                     <span
                       key={i}
-                      className="absolute -translate-x-1/2 text-meta text-text-muted"
+                      className="absolute -translate-x-1/2 text-meta text-ink-subtle"
                       style={{ left: `${t.pos}%` }}
                     >
                       {t.label}
@@ -195,14 +195,14 @@ export function LegislativeTimeline() {
                 <div key={lane.state} className="flex items-stretch">
                   <div className="w-16 shrink-0 flex items-center" title={STATE_NAMES[lane.state] ?? lane.state}>
                     <span className="font-mono text-ink-muted text-sm">{lane.state}</span>
-                    <span className="ml-1 text-meta text-text-muted/70 tabular-nums">{lane.bills.length}</span>
+                    <span className="ml-1 text-meta text-ink-subtle tabular-nums">{lane.bills.length}</span>
                   </div>
-                  <div className="relative flex-1 h-11 rounded bg-bg-primary border border-border-default/60 overflow-hidden">
+                  <div className="relative flex-1 h-11 rounded bg-bg border border-rule overflow-hidden">
                     {/* Month gridlines */}
                     {MONTH_TICKS.map((t, i) => (
                       <span
                         key={i}
-                        className="absolute top-0 bottom-0 w-px bg-border-default/30"
+                        className="absolute top-0 bottom-0 w-px bg-rule"
                         style={{ left: `${t.pos}%` }}
                       />
                     ))}
@@ -230,7 +230,7 @@ export function LegislativeTimeline() {
                     ))}
                     {/* Today — only when in the visible window, computed client-side after mount */}
                     {today && pct(today) > 0 && pct(today) < 100 && (
-                      <span className="absolute top-0 bottom-0 w-px bg-text-primary/50" style={{ left: `${pct(today)}%` }} title={`Today — ${formatDate(today)}`} />
+                      <span className="absolute top-0 bottom-0 w-px bg-ink" style={{ left: `${pct(today)}%` }} title={`Today — ${formatDate(today)}`} />
                     )}
                     {/* Bills */}
                     {lane.bills.map((b, i) => {
@@ -240,7 +240,7 @@ export function LegislativeTimeline() {
                           key={b.id}
                           onClick={() => setSelected(b)}
                           title={`${b.bill_number ?? ''} — ${fixEncoding(b.title)} (${b.status ?? '—'}, ${formatDate(b.last_action_date)})`}
-                          className={`absolute h-2 w-2 -translate-x-1/2 rounded-full ${statusDot(b.status)} ring-1 ring-bg-primary hover:scale-150 transition-transform`}
+                          className={`absolute h-2 w-2 -translate-x-1/2 rounded-full ${statusDot(b.status)} ring-1 ring-bg hover:scale-150 transition-transform`}
                           style={{ left: `${pct(b.last_action_date!)}%`, top: `${top}px` }}
                         />
                       );
@@ -255,7 +255,7 @@ export function LegislativeTimeline() {
 
       {/* Selected-bill detail */}
       {selected && (
-        <div className="rounded-lg border border-border-default bg-bg-primary p-4 text-sm space-y-1">
+        <div className="rounded-lg border border-rule bg-bg p-4 text-sm space-y-1">
           <div className="flex items-center justify-between gap-3">
             <span className="font-mono text-ink-muted">
               {selected.state} {selected.bill_number ?? ''}
@@ -263,13 +263,13 @@ export function LegislativeTimeline() {
             <button
               onClick={() => setSelected(null)}
               aria-label="Close"
-              className="inline-flex items-center gap-1 text-text-muted hover:text-text-primary text-xs"
+              className="inline-flex items-center gap-1 text-ink-subtle hover:text-ink text-xs"
             >
               close <CloseIcon />
             </button>
           </div>
-          <p className="text-text-primary">{fixEncoding(selected.title)}</p>
-          <p className="text-text-muted text-xs">
+          <p className="text-ink">{fixEncoding(selected.title)}</p>
+          <p className="text-ink-subtle text-xs">
             {formatInstrumentType(selected.instrument_type)} · {selected.status ?? '—'} · last action{' '}
             {formatDate(selected.last_action_date)}
           </p>

@@ -164,7 +164,7 @@ export function riskLevel(score: number | null | undefined): {
   label: 'High' | 'Medium' | 'Low' | 'N/A';
   textClass: string;
 } {
-  if (score == null || Number.isNaN(score)) return { label: 'N/A', textClass: 'text-text-muted' };
+  if (score == null || Number.isNaN(score)) return { label: 'N/A', textClass: 'text-ink-subtle' };
   if (score >= 70) return { label: 'High', textClass: 'text-risk-high' };
   if (score >= 40) return { label: 'Medium', textClass: 'text-risk-medium' };
   return { label: 'Low', textClass: 'text-risk-low' };
@@ -175,7 +175,7 @@ export function urgencyTextClass(urgency: string | null | undefined): string {
   switch (urgency?.toLowerCase()) {
     case 'high': return 'text-urgency-high';
     case 'medium': return 'text-urgency-medium';
-    default: return 'text-text-muted';
+    default: return 'text-ink-subtle';
   }
 }
 
@@ -183,7 +183,7 @@ export function urgencyBgClass(urgency: string | null | undefined): string {
   switch (urgency?.toLowerCase()) {
     case 'high': return 'bg-surface text-urgency-high border-urgency-high';
     case 'medium': return 'bg-surface text-urgency-medium border-urgency-medium';
-    default: return 'bg-surface text-text-muted border-border-default';
+    default: return 'bg-surface text-ink-subtle border-rule';
   }
 }
 
@@ -193,7 +193,7 @@ export function riskBgClass(risk: string | null | undefined): string {
     case 'high': return 'bg-surface text-risk-high border-risk-high';
     case 'medium': return 'bg-surface text-risk-medium border-risk-medium';
     case 'low': return 'bg-surface text-risk-low border-risk-low';
-    default: return 'bg-surface text-text-muted border-border-default';
+    default: return 'bg-surface text-ink-subtle border-rule';
   }
 }
 

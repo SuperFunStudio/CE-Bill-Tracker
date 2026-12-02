@@ -22,7 +22,7 @@ function partyChip(party: string | null): { label: string; cls: string } | null 
     return { label: party, cls: 'border-control text-ink' };
   if (p.includes('democratic') || p.includes('working families') || p.startsWith('progressive'))
     return { label: party, cls: 'border-control text-ink' };
-  return { label: party, cls: 'border-border-default text-text-muted' };
+  return { label: party, cls: 'border-rule text-ink-subtle' };
 }
 
 function ChampionBills({ personId }: { personId: string }) {
@@ -43,14 +43,14 @@ function ChampionBills({ personId }: { personId: string }) {
     };
   }, [personId, getToken]);
 
-  if (!bills) return <div className="h-10 animate-pulse rounded bg-bg-tertiary" />;
+  if (!bills) return <div className="h-10 animate-pulse rounded bg-surface" />;
   return (
     <div className="space-y-1.5 pt-2">
       {bills.map((b, i) => (
         <div key={b.bill_id ?? i} className="flex items-center justify-between gap-2 text-xs">
-          <span className="text-text-secondary">
+          <span className="text-ink-muted">
             {[b.state, b.bill_number].filter(Boolean).join(' ')}
-            {b.instrument && <span className="text-text-muted"> · {formatInstrumentType(b.instrument)}</span>}
+            {b.instrument && <span className="text-ink-subtle"> · {formatInstrumentType(b.instrument)}</span>}
             {b.enacted && <span className="text-enacted"> · enacted</span>}
           </span>
           {b.source_url ? (
@@ -64,7 +64,7 @@ function ChampionBills({ personId }: { personId: string }) {
               source ↗
             </a>
           ) : (
-            <span className="shrink-0 italic text-text-muted opacity-70">no source</span>
+            <span className="shrink-0 italic text-ink-subtle opacity-70">no source</span>
           )}
         </div>
       ))}
@@ -77,7 +77,7 @@ function ChampionCard({ champ }: { champ: ChampionSummary }) {
   const chip = partyChip(champ.party);
   const seat = [champ.chamber, champ.district ? `Dist. ${champ.district}` : null].filter(Boolean).join(' · ');
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-3">
+    <div className="rounded-lg border border-rule bg-bg p-3">
       <button
         onClick={() => {
           setOpen((o) => !o);
@@ -87,19 +87,19 @@ function ChampionCard({ champ }: { champ: ChampionSummary }) {
       >
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-text-primary text-sm">{fixEncoding(champ.name ?? '—')}</span>
-            {chip && <span className={`rounded-full border px-1.5 py-0.5 text-meta ${chip.cls}`}>{chip.label}</span>}
+            <span className="font-semibold text-ink text-sm">{fixEncoding(champ.name ?? '—')}</span>
+            {chip && <span className={`rounded border px-1.5 py-0.5 text-meta ${chip.cls}`}>{chip.label}</span>}
           </div>
-          <div className="text-text-muted text-xs mt-0.5">
+          <div className="text-ink-subtle text-xs mt-0.5">
             {champ.states.join(', ')}{seat ? ` · ${seat}` : ''}
           </div>
         </div>
         <div className="shrink-0 text-right">
-          <div className="text-text-primary text-sm font-bold">{champ.primary_sponsorships}</div>
-          <div className="text-text-muted text-meta">lead bills</div>
+          <div className="text-ink text-sm font-bold">{champ.primary_sponsorships}</div>
+          <div className="text-ink-subtle text-meta">lead bills</div>
         </div>
       </button>
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-text-muted">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-subtle">
         {champ.cosponsorships > 0 && <span>+{champ.cosponsorships} co-sponsored</span>}
         {champ.success_rate != null && <span>{(champ.success_rate * 100).toFixed(0)}% enacted</span>}
         {champ.instruments.length > 0 && (
@@ -142,14 +142,14 @@ export function ChampionRoster() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <label className="text-text-muted text-xs">State</label>
+        <label className="text-ink-subtle text-xs">State</label>
         <select
           value={state}
           onChange={(e) => {
             setState(e.target.value);
             track('insights_roster_state', { state: e.target.value || 'all' });
           }}
-          className="rounded-md border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-secondary"
+          className="rounded-md border border-rule bg-bg px-2 py-1 text-xs text-ink-muted"
         >
           <option value="">All states (top 50)</option>
           {STATE_OPTIONS.map((s) => (
@@ -163,11 +163,11 @@ export function ChampionRoster() {
       ) : !champs ? (
         <div className="grid gap-2 sm:grid-cols-2">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-20 animate-pulse rounded-lg bg-bg-tertiary" />
+            <div key={i} className="h-20 animate-pulse rounded-lg bg-surface" />
           ))}
         </div>
       ) : champs.length === 0 ? (
-        <p className="text-text-secondary text-body">No active champions tracked for this state yet.</p>
+        <p className="text-ink-muted text-body">No active champions tracked for this state yet.</p>
       ) : (
         <div className="grid gap-2 sm:grid-cols-2">
           {champs.map((c) => (
@@ -176,7 +176,7 @@ export function ChampionRoster() {
         </div>
       )}
 
-      <p className="text-text-muted text-xs leading-relaxed">
+      <p className="text-ink-subtle text-xs leading-relaxed">
         Legislators currently in office who have sponsored advancing circular-economy bills, ranked by
         lead sponsorships. &ldquo;% enacted&rdquo; is how many of their sponsored CE bills became law. Sponsorship
         is from the OpenStates record; in-office status is as of the latest data snapshot.

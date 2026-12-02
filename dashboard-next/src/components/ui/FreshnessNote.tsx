@@ -14,7 +14,7 @@ export function FreshnessNote({ className = '' }: { className?: string }) {
 
   const meta = getSnapshotMeta();
   return (
-    <span className={`inline-flex items-center gap-1.5 text-xs text-text-muted ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 text-xs text-ink-subtle ${className}`}>
       <span className="inline-block h-1.5 w-1.5 rounded-full bg-urgency-medium animate-pulse" />
       {meta ? <>Showing saved data from {formatDate(meta.generated_at)} · reconnecting…</> : <>Reconnecting…</>}
     </span>

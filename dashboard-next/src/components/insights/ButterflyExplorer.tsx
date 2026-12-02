@@ -219,33 +219,33 @@ export function ButterflyExplorer({
             ...(jur ? [{ label: jurName(jur), n: focus.length, go: null }] : []),
           ].map((c, i) => (
             <span key={i} className="flex items-center gap-1">
-              {i > 0 && <span className="text-text-muted">›</span>}
+              {i > 0 && <span className="text-ink-subtle">›</span>}
               {c.go ? (
-                <button type="button" onClick={c.go} className="rounded px-1 text-[rgb(var(--green-accent))] hover:bg-bg-tertiary">{c.label}</button>
+                <button type="button" onClick={c.go} className="rounded px-1 text-[rgb(var(--green-accent))] hover:bg-surface">{c.label}</button>
               ) : (
-                <span className="px-1 font-medium text-text-primary">{c.label}</span>
+                <span className="px-1 font-medium text-ink">{c.label}</span>
               )}
-              <span className="font-mono text-xs text-text-muted">{formatCount(c.n)}</span>
+              <span className="font-mono text-xs text-ink-subtle">{formatCount(c.n)}</span>
             </span>
           ))}
         </nav>
         {level > 0 && (
           <>
-            <button type="button" onClick={back} className="ml-auto rounded-md border border-border-default px-3 py-1 text-xs text-text-secondary hover:text-text-primary">
+            <button type="button" onClick={back} className="ml-auto rounded-md border border-rule px-3 py-1 text-xs text-ink-muted hover:text-ink">
               Zoom out
             </button>
             <div className="flex w-full flex-wrap items-center gap-2">
-              <div role="group" aria-label="Status" className="inline-flex overflow-hidden rounded-md border border-border-default text-xs">
+              <div role="group" aria-label="Status" className="inline-flex overflow-hidden rounded-md border border-rule text-xs">
                 {(['all', 'enacted', 'pending', 'ended'] as Status[]).filter(s => baseStatus === 'all' || s === 'all' || s === baseStatus).map((s, i) => (
                   <button key={s} type="button" aria-pressed={status === s} onClick={() => setStatus(s)}
-                    className={`px-2.5 py-1 ${i ? 'border-l border-border-default' : ''} ${status === s ? 'bg-text-primary text-bg-primary' : 'text-text-secondary hover:text-text-primary'}`}>
+                    className={`px-2.5 py-1 ${i ? 'border-l border-rule' : ''} ${status === s ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'}`}>
                     {STATUS_LABEL[s]}
                   </button>
                 ))}
               </div>
               <input type="search" value={q} onChange={e => { setQ(e.target.value); setShown(30); }} placeholder="Search these bills"
                 aria-label="Search the bills in view"
-                className="h-7 w-full max-w-[16rem] rounded-md border border-border-default bg-bg-secondary px-2 text-xs text-text-primary" />
+                className="h-7 w-full max-w-[16rem] rounded-md border border-rule bg-raised px-2 text-xs text-ink" />
             </div>
           </>
         )}
@@ -256,14 +256,14 @@ export function ButterflyExplorer({
           <div key="bf" className="bf-stage" style={{ transformOrigin: origin }}>
             {/* Phones get the compact fingerprint: at that width the full diagram's labels can't be read. */}
             <ButterflyDiagram counts={counts} compact={width < 640} unit="measures" haloColor={haloColor} onStepClick={openStep} />
-            <p className="mt-2 text-xs text-text-muted">
+            <p className="mt-2 text-xs text-ink-subtle">
               {width < 640 ? 'Tap a category to see its bills. Rotate your phone for category names.' : 'Select a category to see its bills.'}
             </p>
           </div>
         ) : (
           stage && (
             <div key={`${step}-${fam}`} className="bf-stage" style={{ transformOrigin: origin }}>
-              <p className="mb-1 text-xs text-text-muted">
+              <p className="mb-1 text-xs text-ink-subtle">
                 {level === 1
                   ? `Grouped by ${groupByCountry ? 'country' : 'region'}. Select a name to split it by state or country. Select a dot to open the bill.`
                   : 'Select a name to list only that place. Select a dot to open the bill.'}
@@ -338,31 +338,31 @@ export function ButterflyExplorer({
 
       {level > 0 && (
         <div className="space-y-2">
-          <div className="flex items-center gap-4 text-xs text-text-muted">
+          <div className="flex items-center gap-4 text-xs text-ink-subtle">
             <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill={catColor} /></svg>In force</span>
             <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4.2" fill="none" stroke={catColor} strokeWidth="1.6" /></svg>Pending</span>
             <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--atlas-status-failed)" fillOpacity={0.4} /></svg>Failed or repealed</span>
           </div>
-          <h3 className="font-serif text-lg text-text-primary">
+          <h3 className="font-serif text-lg text-ink">
             {[stepName, fam && l1.label(fam), jur && jurName(jur)].filter(Boolean).join(' · ')}
-            <span className="ml-2 font-sans text-sm text-text-muted">{formatCount(listed.length)} of {formatCount(focus.length)}</span>
+            <span className="ml-2 font-sans text-sm text-ink-subtle">{formatCount(listed.length)} of {formatCount(focus.length)}</span>
           </h3>
-          <ul className="divide-y divide-border-default rounded-lg border border-border-default">
+          <ul className="divide-y divide-rule rounded-lg border border-rule">
             {listed.slice(0, shown).map(b => (
               <li key={b.id}>
-                <button type="button" onClick={() => setOpen(b)} className="flex w-full items-start gap-3 px-3 py-2 text-left hover:bg-bg-tertiary">
-                  <span className="w-28 shrink-0 font-mono text-xs text-text-muted">{b.region === 'US' ? `US · ${b.state}` : regionLabel(b.region)}</span>
-                  <span className="min-w-0 flex-1 text-sm text-text-primary">
+                <button type="button" onClick={() => setOpen(b)} className="flex w-full items-start gap-3 px-3 py-2 text-left hover:bg-surface">
+                  <span className="w-28 shrink-0 font-mono text-xs text-ink-subtle">{b.region === 'US' ? `US · ${b.state}` : regionLabel(b.region)}</span>
+                  <span className="min-w-0 flex-1 text-sm text-ink">
                     {b.title}
-                    <span className="block font-mono text-xs text-text-muted">{b.bill_number} · {STATUS_LABEL[sgroup(b)]}</span>
+                    <span className="block font-mono text-xs text-ink-subtle">{b.bill_number} · {STATUS_LABEL[sgroup(b)]}</span>
                   </span>
                 </button>
               </li>
             ))}
-            {!listed.length && <li className="px-3 py-4 text-center text-sm text-text-muted">No bills match. Clear the search or select another status.</li>}
+            {!listed.length && <li className="px-3 py-4 text-center text-sm text-ink-subtle">No bills match. Clear the search or select another status.</li>}
           </ul>
           {listed.length > shown && (
-            <button type="button" onClick={() => setShown(s => s + 30)} className="mx-auto block rounded-md border border-border-default px-4 py-1.5 text-sm text-text-secondary hover:text-text-primary">
+            <button type="button" onClick={() => setShown(s => s + 30)} className="mx-auto block rounded-md border border-rule px-4 py-1.5 text-sm text-ink-muted hover:text-ink">
               Show {Math.min(30, listed.length - shown)} more of {formatCount(listed.length - shown)}
             </button>
           )}

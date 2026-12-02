@@ -44,8 +44,8 @@ function Chip({
         on
           ? accent
             ? 'bg-action text-on-action border-action'
-            : 'bg-text-primary text-bg-primary border-text-primary'
-          : 'bg-bg-primary text-text-secondary border-border-default hover:border-text-muted'
+            : 'bg-ink text-bg border-ink'
+          : 'bg-bg text-ink-muted border-rule hover:border-ink-subtle'
       }`}
     >
       {label}
@@ -84,7 +84,7 @@ export function ProductPicker({
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-xs uppercase tracking-wider text-text-muted font-semibold mb-2">
+        <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle font-semibold mb-2">
           Materials (&ldquo;ingredients&rdquo;)
         </h3>
         <div className="flex flex-wrap gap-1.5">
@@ -97,13 +97,13 @@ export function ProductPicker({
             />
           ))}
         </div>
-        <p className="text-xs text-text-muted mt-1.5">
+        <p className="text-xs text-ink-subtle mt-1.5">
           Leave all unchecked to match every material.
         </p>
       </div>
 
       <div>
-        <h3 className="text-xs uppercase tracking-wider text-text-muted font-semibold mb-2">
+        <h3 className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle font-semibold mb-2">
           Target markets
         </h3>
         <div className="flex flex-wrap gap-1.5">
@@ -117,12 +117,12 @@ export function ProductPicker({
             />
           ))}
         </div>
-        <label className="flex items-center gap-2 text-xs text-text-muted mt-2">
+        <label className="flex items-center gap-2 text-xs text-ink-subtle mt-2">
           Add another state:
           <select
             value=""
             onChange={e => e.target.value && onAddState(e.target.value)}
-            className="px-2 py-1 text-xs bg-bg-primary border border-border-default rounded text-text-primary"
+            className="px-2 py-1 text-xs bg-bg border border-rule rounded text-ink"
           >
             <option value="">— pick —</option>
             {remainingStates.map(s => (

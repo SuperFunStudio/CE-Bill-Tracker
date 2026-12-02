@@ -52,16 +52,16 @@ function useCopy(): [boolean, (text: string) => void] {
 export default function ResearchAdminPage() {
   const { user, loading, isAdmin, openAuth, getToken } = useAuth();
 
-  if (loading) return <Shell><p className="text-text-muted text-sm">Loading…</p></Shell>;
+  if (loading) return <Shell><p className="text-ink-subtle text-sm">Loading…</p></Shell>;
   if (!user) {
     return (
       <Shell>
         <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
           <LockIcon className="text-2xl text-ink-muted mx-auto" />
-          <h2 className="font-serif text-xl text-text-primary">Sign in required</h2>
+          <h2 className="font-serif text-xl text-ink">Sign in required</h2>
           <button
             onClick={openAuth}
-            className="inline-flex items-center gap-2 rounded-lg bg-green-accent text-bg-primary px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 rounded-lg bg-action text-bg px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
           >
             Sign in
           </button>
@@ -70,7 +70,7 @@ export default function ResearchAdminPage() {
     );
   }
   if (!isAdmin) {
-    return <Shell><p className="text-text-muted text-sm text-center">404 — This page could not be found.</p></Shell>;
+    return <Shell><p className="text-ink-subtle text-sm text-center">404 — This page could not be found.</p></Shell>;
   }
   return <Console getToken={getToken} />;
 }
@@ -79,8 +79,8 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="p-6 space-y-6 max-w-5xl mx-auto">
       <GazetteHeader title="Research & Content" subtitle="Every Ask-the-Bills turn, shareable threads, and the article staging area." />
-      <p className="text-xs text-text-muted">
-        <Link href="/admin" className="text-green-accent hover:underline">← Admin console</Link>
+      <p className="text-xs text-ink-subtle">
+        <Link href="/admin" className="text-action hover:underline">← Admin console</Link>
       </p>
       {children}
     </div>
@@ -91,7 +91,7 @@ function Console({ getToken }: { getToken: GetToken }) {
   const [tab, setTab] = useState<'log' | 'pulse' | 'staging'>('log');
   return (
     <Shell>
-      <div className="flex gap-2 border-b border-border-default">
+      <div className="flex gap-2 border-b border-rule">
         <TabButton active={tab === 'log'} onClick={() => setTab('log')}>Research log</TabButton>
         <TabButton active={tab === 'pulse'} onClick={() => setTab('pulse')}>Pulse</TabButton>
         <TabButton active={tab === 'staging'} onClick={() => setTab('staging')}>Staging</TabButton>
@@ -108,7 +108,7 @@ function TabButton({ active, onClick, children }: { active: boolean; onClick: ()
     <button
       onClick={onClick}
       className={`px-4 py-2 text-sm font-medium -mb-px border-b-2 transition-colors ${
-        active ? 'border-green-accent text-text-primary' : 'border-transparent text-text-secondary hover:text-text-primary'
+        active ? 'border-action text-ink' : 'border-transparent text-ink-muted hover:text-ink'
       }`}
     >
       {children}
@@ -209,16 +209,16 @@ function ResearchLog({ getToken }: { getToken: GetToken }) {
           value={q}
           onChange={e => setQ(e.target.value)}
           placeholder="Search questions…"
-          className="flex-1 rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+          className="flex-1 rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
         />
-        <button type="submit" className="rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-secondary hover:text-text-primary transition-colors">
+        <button type="submit" className="rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink-muted hover:text-ink transition-colors">
           Search
         </button>
       </form>
 
       <div className="flex items-center justify-between">
-        <p className="text-text-muted text-xs">{threads.length} thread(s) · {total} turn(s)</p>
-        {busy && <p className="text-text-muted text-xs">Working…</p>}
+        <p className="text-ink-subtle text-xs">{threads.length} thread(s) · {total} turn(s)</p>
+        {busy && <p className="text-ink-subtle text-xs">Working…</p>}
       </div>
       {notice && <p className="text-ink-muted text-xs">{notice}</p>}
       {error && <p className="text-deadline text-xs">{error}</p>}
@@ -233,7 +233,7 @@ function ResearchLog({ getToken }: { getToken: GetToken }) {
             onStage={(seqs, opts) => stage(th, seqs, opts)}
           />
         ))}
-        {threads.length === 0 && !error && <p className="text-text-muted text-sm">No research threads yet.</p>}
+        {threads.length === 0 && !error && <p className="text-ink-subtle text-sm">No research threads yet.</p>}
       </div>
     </div>
   );
@@ -302,18 +302,18 @@ function ThreadCard({
   }
 
   return (
-    <div className="rounded-lg border border-border-default bg-bg-secondary p-4 space-y-3">
+    <div className="rounded-lg border border-rule bg-raised p-4 space-y-3">
       {/* Thread header — title + share (session-level) */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-text-primary text-base font-serif truncate">{thread.title}</p>
-          <p className="text-text-muted text-meta mt-0.5">
+          <p className="text-ink text-base font-semibold truncate">{thread.title}</p>
+          <p className="text-ink-subtle text-meta mt-0.5">
             {thread.turns.length} question{thread.turns.length > 1 ? 's' : ''} · {fmtDateTime(thread.turns[thread.turns.length - 1].created_at)}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {shared && <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">Shared</span>}
-          <button onClick={onToggleShare} disabled={busy} className="text-xs text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50">
+          <button onClick={onToggleShare} disabled={busy} className="text-xs text-ink-muted hover:text-ink transition-colors disabled:opacity-50">
             {shared ? 'Unshare' : 'Share thread'}
           </button>
         </div>
@@ -321,13 +321,13 @@ function ThreadCard({
 
       {shared && shareUrl && (
         <div className="flex items-center gap-2 text-xs">
-          <code className="flex-1 truncate rounded bg-bg-primary border border-border-default px-2 py-1 text-text-secondary">{shareUrl}</code>
-          <button onClick={() => copy(shareUrl)} className="text-green-accent hover:underline">{copied ? 'Copied' : 'Copy'}</button>
+          <code className="flex-1 truncate rounded bg-bg border border-rule px-2 py-1 text-ink-muted">{shareUrl}</code>
+          <button onClick={() => copy(shareUrl)} className="text-action hover:underline">{copied ? 'Copied' : 'Copy'}</button>
         </div>
       )}
 
       {/* Turns — each with an include checkbox */}
-      <div className="divide-y divide-border-default/60 border-y border-border-default/60">
+      <div className="divide-y divide-rule border-y border-rule">
         {thread.turns.map(t => (
           <TurnRow key={t.turn_id} turn={t} multi={multi} checked={selected.has(t.seq)} onToggle={() => toggle(t.seq)} />
         ))}
@@ -335,13 +335,13 @@ function ThreadCard({
 
       {/* Thread-level staging over the ticked questions */}
       <div className="flex flex-wrap items-center gap-3 pt-1">
-        <span className="text-text-muted text-xs">
+        <span className="text-ink-subtle text-xs">
           {selectedSeqs.length} of {thread.turns.length} selected
         </span>
         <button
           onClick={() => onStage(selectedSeqs, { editorial: true, mode: 'full' })}
           disabled={busy || selectedSeqs.length === 0}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-green-accent text-bg-primary px-3 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-action text-bg px-3 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-40"
         >
           Draft article →
         </button>
@@ -349,7 +349,7 @@ function ThreadCard({
         <button
           onClick={() => onStage(selectedSeqs, { mode: 'crop' })}
           disabled={busy || selectedSeqs.length === 0}
-          className="rounded-lg border border-border-default px-3 py-1.5 text-xs text-text-secondary hover:text-text-primary transition-colors disabled:opacity-40"
+          className="rounded-lg border border-rule px-3 py-1.5 text-xs text-ink-muted hover:text-ink transition-colors disabled:opacity-40"
           title="Crop to the thread's single most impactful finding (~150-220 words)"
         >
           Crop short
@@ -358,7 +358,7 @@ function ThreadCard({
           <button
             onClick={() => onStage(selectedSeqs, { mode: 'pair', pairSize })}
             disabled={busy || selectedSeqs.length === 0}
-            className="rounded-lg border border-border-default px-3 py-1.5 text-xs text-text-secondary hover:text-text-primary transition-colors disabled:opacity-40"
+            className="rounded-lg border border-rule px-3 py-1.5 text-xs text-ink-muted hover:text-ink transition-colors disabled:opacity-40"
             title="Contrast the selected cited bills side by side (~200 words)"
           >
             Pair bills
@@ -368,7 +368,7 @@ function ThreadCard({
             onChange={e => setPairSize(Number(e.target.value) === 4 ? 4 : 2)}
             disabled={busy}
             aria-label="Bills to pair"
-            className="rounded-lg border border-border-default bg-bg-primary px-1.5 py-1.5 text-xs text-text-secondary focus:border-green-accent focus:outline-none disabled:opacity-40"
+            className="rounded-lg border border-rule bg-bg px-1.5 py-1.5 text-xs text-ink-muted focus:border-action focus:outline-none disabled:opacity-40"
           >
             <option value={2}>2</option>
             <option value={4}>4</option>
@@ -377,7 +377,7 @@ function ThreadCard({
         <button
           onClick={() => onStage(selectedSeqs, { editorial: false, mode: 'full' })}
           disabled={busy || selectedSeqs.length === 0}
-          className="text-xs text-text-secondary hover:text-text-primary transition-colors disabled:opacity-40"
+          className="text-xs text-ink-muted hover:text-ink transition-colors disabled:opacity-40"
           title="Stage the selected answers verbatim, without the editorial LLM pass"
         >
           Stage verbatim
@@ -408,19 +408,19 @@ function TurnRow({
         />
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
-            <p className="text-text-primary text-sm">
+            <p className="text-ink text-sm">
               {multi && <span className="text-ink-muted font-mono mr-1.5">Q{t.seq}.</span>}
               {t.question}
             </p>
-            <button onClick={() => setOpen(o => !o)} className="text-xs text-text-secondary hover:text-text-primary transition-colors shrink-0">
+            <button onClick={() => setOpen(o => !o)} className="text-xs text-ink-muted hover:text-ink transition-colors shrink-0">
               {open ? 'Hide' : 'View'}
             </button>
           </div>
-          <p className="text-text-muted text-meta mt-1">
+          <p className="text-ink-subtle text-meta mt-1">
             {t.strategy || '—'} · {t.bill_total} bills · {t.cited_count} cited
           </p>
           {open && t.answer && (
-            <div className="mt-2 rounded-lg border border-border-default bg-bg-primary p-3 max-h-96 overflow-auto">
+            <div className="mt-2 rounded-lg border border-rule bg-bg p-3 max-h-96 overflow-auto">
               <MarkdownLite text={t.answer} />
             </div>
           )}
@@ -487,7 +487,7 @@ function Pulse({ getToken }: { getToken: GetToken }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-text-secondary text-sm">
+      <p className="text-ink-muted text-sm">
         What to write this week. Ranks research answers by what&apos;s moving right now — recent bill
         activity in the corpus plus recent news headlines — so you distill a timely one. Signal picks the
         topic; the fact still comes only from the answer&apos;s cited bills. Ranking is instant; nothing
@@ -498,28 +498,28 @@ function Pulse({ getToken }: { getToken: GetToken }) {
         <button
           onClick={run}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-green-accent text-bg-primary px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-action text-bg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           {busy ? 'Reading the room…' : ran ? 'Re-run pulse' : 'Run pulse'}
         </button>
-        <label className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
+        <label className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
           <input type="checkbox" checked={allBeats} onChange={e => setAllBeats(e.target.checked)} className="accent-green-accent" disabled={busy} />
           All beats (one pick per topic)
         </label>
-        <label className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
+        <label className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
           News window
           <select
             value={newsDays}
             onChange={e => setNewsDays(Number(e.target.value))}
             disabled={busy}
-            className="rounded-lg border border-border-default bg-bg-primary px-1.5 py-1 text-xs text-text-secondary focus:border-green-accent focus:outline-none disabled:opacity-40"
+            className="rounded-lg border border-rule bg-bg px-1.5 py-1 text-xs text-ink-muted focus:border-action focus:outline-none disabled:opacity-40"
           >
             <option value={14}>2 weeks</option>
             <option value={21}>3 weeks</option>
             <option value={28}>4 weeks</option>
           </select>
         </label>
-        {meta && <span className="text-text-muted text-xs">{picks.length} pick(s) · pool {meta.pool} · {meta.movers} recent mover(s)</span>}
+        {meta && <span className="text-ink-subtle text-xs">{picks.length} pick(s) · pool {meta.pool} · {meta.movers} recent mover(s)</span>}
       </div>
 
       {notice && <p className="text-ink-muted text-xs">{notice}</p>}
@@ -538,20 +538,20 @@ function Pulse({ getToken }: { getToken: GetToken }) {
           />
         ))}
         {ran && picks.length === 0 && !error && (
-          <p className="text-text-muted text-sm">Nothing scored above zero — try a wider news window or the other mode.</p>
+          <p className="text-ink-subtle text-sm">Nothing scored above zero — try a wider news window or the other mode.</p>
         )}
         {!ran && !busy && (
-          <p className="text-text-muted text-sm">Run the pulse to see this week&apos;s ranked candidates.</p>
+          <p className="text-ink-subtle text-sm">Run the pulse to see this week&apos;s ranked candidates.</p>
         )}
       </div>
 
       {skipped.length > 0 && (
-        <div className="rounded-lg border border-border-default/60 bg-bg-secondary/50 p-3">
-          <p className="text-text-muted text-meta uppercase tracking-wider mb-1.5">Beats with no pick</p>
+        <div className="rounded-lg border border-rule bg-raised p-3">
+          <p className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1.5">Beats with no pick</p>
           <ul className="space-y-0.5">
             {skipped.map(s => (
-              <li key={s.beat} className="text-text-muted text-xs">
-                <span className="text-text-secondary">{s.beat}</span> — {s.reason} ({s.headlines} headlines)
+              <li key={s.beat} className="text-ink-subtle text-xs">
+                <span className="text-ink-muted">{s.beat}</span> — {s.reason} ({s.headlines} headlines)
               </li>
             ))}
           </ul>
@@ -572,22 +572,22 @@ function PulseCard({
   onDraft: () => void;
 }) {
   return (
-    <div className="rounded-lg border border-border-default bg-bg-secondary p-4 space-y-2">
+    <div className="rounded-lg border border-rule bg-raised p-4 space-y-2">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {p.beat && <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-mutedr mb-0.5">{p.beat}</p>}
-          <p className="text-text-primary text-sm">
+          <p className="text-ink text-sm">
             {rank !== undefined && <span className="text-ink-muted font-mono mr-1.5">{rank}.</span>}
             {p.question}
           </p>
-          <p className="text-text-muted text-meta mt-1">
+          <p className="text-ink-subtle text-meta mt-1">
             score {p.score} · corpus {p.corpus} · news {p.news} · {p.cited} cited
           </p>
         </div>
         <button
           onClick={onDraft}
           disabled={disabled || staged}
-          className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-green-accent text-bg-primary px-3 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-40"
+          className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-action text-bg px-3 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-40"
           title="Distill this answer into a bite-sized Friday Fact, staged for review"
         >
           {staged ? 'Staged ✓' : busy ? 'Drafting…' : 'Draft Friday Fact →'}
@@ -597,13 +597,13 @@ function PulseCard({
       {/* Why now — the evidence behind the ranking */}
       <div className="space-y-1 text-meta">
         {p.moved_bills.length > 0 && (
-          <p className="text-text-muted"><span className="text-text-secondary">Moved:</span> {p.moved_bills.join(', ')}</p>
+          <p className="text-ink-subtle"><span className="text-ink-muted">Moved:</span> {p.moved_bills.join(', ')}</p>
         )}
         {p.hot_themes.length > 0 && (
-          <p className="text-text-muted"><span className="text-text-secondary">Themes:</span> {p.hot_themes.join(', ')}</p>
+          <p className="text-ink-subtle"><span className="text-ink-muted">Themes:</span> {p.hot_themes.join(', ')}</p>
         )}
         {p.news_terms.length > 0 && (
-          <p className="text-text-muted"><span className="text-text-secondary">In the news:</span> {p.news_terms.join(', ')}</p>
+          <p className="text-ink-subtle"><span className="text-ink-muted">In the news:</span> {p.news_terms.join(', ')}</p>
         )}
       </div>
     </div>
@@ -634,14 +634,14 @@ function Staging({ getToken }: { getToken: GetToken }) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-text-secondary text-sm">
+        <p className="text-ink-muted text-sm">
           Articles distilled from research answers — citations already linked to live bill pages. Edit here, then
           copy the markdown into Substack. Nothing publishes automatically.
         </p>
         <select
           value={statusFilter}
           onChange={e => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-primary focus:border-green-accent focus:outline-none shrink-0"
+          className="rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink focus:border-action focus:outline-none shrink-0"
         >
           <option value="">All</option>
           {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -653,7 +653,7 @@ function Staging({ getToken }: { getToken: GetToken }) {
           <DraftCard key={d.id} draft={d} getToken={getToken} onChanged={load} />
         ))}
         {items.length === 0 && !error && (
-          <p className="text-text-muted text-sm">Nothing staged yet — send an answer over from the Research log.</p>
+          <p className="text-ink-subtle text-sm">Nothing staged yet — send an answer over from the Research log.</p>
         )}
       </div>
     </div>
@@ -735,27 +735,27 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
 
   const statusTone = d.status === 'published' ? 'text-enacted border-enacted'
     : d.status === 'draft' ? 'text-moving border-moving'
-    : 'text-text-muted border-border-default';
+    : 'text-ink-subtle border-rule';
 
   return (
-    <div className="rounded-lg border border-border-default bg-bg-secondary p-4 space-y-3">
+    <div className="rounded-lg border border-rule bg-raised p-4 space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {editing ? (
             <input
               value={d.title}
               onChange={e => setD({ ...d, title: e.target.value })}
-              className="w-full rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-primary focus:border-green-accent focus:outline-none"
+              className="w-full rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink focus:border-action focus:outline-none"
             />
           ) : (
-            <p className="text-text-primary text-base font-serif">{d.title}</p>
+            <p className="text-ink text-base font-semibold">{d.title}</p>
           )}
-          {!editing && d.dek && <p className="text-text-secondary text-sm mt-0.5">{d.dek}</p>}
-          <p className="text-text-muted text-meta mt-1">
+          {!editing && d.dek && <p className="text-ink-muted text-sm mt-0.5">{d.dek}</p>}
+          <p className="text-ink-subtle text-meta mt-1">
             updated {fmtDateTime(d.updated_at)}{d.created_by ? ` · ${d.created_by}` : ''}
           </p>
         </div>
-        <span className={`text-meta uppercase tracking-wider border rounded-full px-1.5 py-0.5 shrink-0 ${statusTone}`}>{d.status}</span>
+        <span className={`font-mono text-xs font-medium uppercase tracking-[0.08em] border rounded px-1.5 py-0.5 shrink-0 ${statusTone}`}>{d.status}</span>
       </div>
 
       {editing && (
@@ -764,19 +764,19 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
             value={d.dek ?? ''}
             onChange={e => setD({ ...d, dek: e.target.value })}
             placeholder="Dek / subtitle"
-            className="w-full rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-primary placeholder:text-text-muted focus:border-green-accent focus:outline-none"
+            className="w-full rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink placeholder:text-ink-subtle focus:border-action focus:outline-none"
           />
           <textarea
             value={d.body_markdown}
             onChange={e => setD({ ...d, body_markdown: e.target.value })}
             rows={16}
-            className="w-full rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm font-mono text-text-primary focus:border-green-accent focus:outline-none"
+            className="w-full rounded-lg border border-rule bg-bg px-3 py-2 text-sm font-mono text-ink focus:border-action focus:outline-none"
           />
         </div>
       )}
 
       {!editing && preview && (
-        <div className="rounded-lg border border-border-default bg-bg-primary p-3 max-h-[32rem] overflow-auto">
+        <div className="rounded-lg border border-rule bg-bg p-3 max-h-[32rem] overflow-auto">
           <MarkdownLite text={d.body_markdown} />
         </div>
       )}
@@ -785,8 +785,8 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
       {d.status === 'published' && d.public_url && (
         <div className="flex items-center gap-2 text-xs">
           <span className="text-ink-muted shrink-0">● Live</span>
-          <a href={d.public_url} target="_blank" rel="noopener noreferrer" className="flex-1 truncate rounded bg-bg-primary border border-border-default px-2 py-1 text-text-secondary hover:text-text-primary">{d.public_url}</a>
-          <button onClick={() => copy(d.public_url!)} className="text-green-accent hover:underline shrink-0">{copied ? 'Copied' : 'Copy link'}</button>
+          <a href={d.public_url} target="_blank" rel="noopener noreferrer" className="flex-1 truncate rounded bg-bg border border-rule px-2 py-1 text-ink-muted hover:text-ink">{d.public_url}</a>
+          <button onClick={() => copy(d.public_url!)} className="text-action hover:underline shrink-0">{copied ? 'Copied' : 'Copy link'}</button>
         </div>
       )}
 
@@ -795,19 +795,19 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
       <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
         {editing ? (
           <>
-            <button onClick={save} disabled={busy} className="rounded-lg bg-green-accent text-bg-primary px-3 py-1.5 font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
+            <button onClick={save} disabled={busy} className="rounded-lg bg-action text-bg px-3 py-1.5 font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
               {busy ? 'Saving…' : 'Save'}
             </button>
-            <button onClick={() => { setD(draft); setEditing(false); }} className="text-text-muted hover:text-text-secondary transition-colors">Cancel</button>
+            <button onClick={() => { setD(draft); setEditing(false); }} className="text-ink-subtle hover:text-ink-muted transition-colors">Cancel</button>
           </>
         ) : (
           <>
-            <button onClick={() => setEditing(true)} className="text-text-secondary hover:text-text-primary transition-colors">Edit</button>
-            <button onClick={() => setPreview(p => !p)} className="text-text-secondary hover:text-text-primary transition-colors">{preview ? 'Hide preview' : 'Preview'}</button>
-            <button onClick={() => copy(draftMarkdown(d))} className="text-green-accent hover:underline">{copied ? 'Copied for Substack' : 'Copy markdown'}</button>
-            <span className="text-border-default">·</span>
+            <button onClick={() => setEditing(true)} className="text-ink-muted hover:text-ink transition-colors">Edit</button>
+            <button onClick={() => setPreview(p => !p)} className="text-ink-muted hover:text-ink transition-colors">{preview ? 'Hide preview' : 'Preview'}</button>
+            <button onClick={() => copy(draftMarkdown(d))} className="text-action hover:underline">{copied ? 'Copied for Substack' : 'Copy markdown'}</button>
+            <span className="text-rule">·</span>
             {d.status !== 'published' ? (
-              <button onClick={publish} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg bg-green-accent text-bg-primary px-3 py-1.5 font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
+              <button onClick={publish} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg bg-action text-bg px-3 py-1.5 font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
                 {busy ? 'Publishing…' : 'Publish link →'}
               </button>
             ) : (
@@ -815,9 +815,9 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
             )}
             {confirmDel ? (
               <span className="inline-flex items-center gap-2">
-                <span className="text-text-muted">Delete?</span>
+                <span className="text-ink-subtle">Delete?</span>
                 <button onClick={remove} disabled={busy} className="text-deadline hover:text-deadline transition-colors disabled:opacity-50">Yes</button>
-                <button onClick={() => setConfirmDel(false)} className="text-text-muted hover:text-text-secondary transition-colors">No</button>
+                <button onClick={() => setConfirmDel(false)} className="text-ink-subtle hover:text-ink-muted transition-colors">No</button>
               </span>
             ) : (
               <button onClick={() => setConfirmDel(true)} disabled={busy} className="text-deadline hover:text-deadline transition-colors disabled:opacity-50">Delete</button>

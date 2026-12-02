@@ -42,7 +42,7 @@ export default function PricingPage() {
       <li
         key={text}
         className={`flex items-start gap-2 text-sm ${
-          featureEmphasis(f) ? 'text-text-primary font-medium' : 'text-text-secondary'
+          featureEmphasis(f) ? 'text-ink font-medium' : 'text-ink-muted'
         }`}
       >
         <CheckIcon className="text-ink-muted text-xs mt-1 shrink-0" /><span>{text}</span>
@@ -55,19 +55,19 @@ export default function PricingPage() {
       <GazetteHeader title={WORK_HEADER.title} subtitle={WORK_HEADER.tagline} />
 
       <section aria-label="What Atlas does" className="space-y-4">
-        <p className="font-serif text-xl leading-snug text-text-primary max-w-[58ch]">{WORK_HEADER.lede}</p>
+        <p className="text-xl leading-snug text-ink max-w-[58ch]">{WORK_HEADER.lede}</p>
         <button
           onClick={() => open({
             plan: 'bespoke', label: 'a scoping call', heading: 'Book a scoping call',
             source: 'pricing_scoping_call', engagement: true,
           })}
-          className="rounded-lg bg-green-accent text-bg-primary font-semibold px-6 py-2.5 text-sm hover:opacity-90 transition-opacity"
+          className="rounded-lg bg-action text-bg font-semibold px-6 py-2.5 text-sm hover:opacity-90 transition-opacity"
         >
           Book a scoping call →
         </button>
-        <p className="text-sm text-text-muted">
+        <p className="text-sm text-ink-subtle">
           Or{' '}
-          <Link href="/producer-check" className="text-green-accent hover:underline">
+          <Link href="/producer-check" className="text-action hover:underline">
             run the free Producer Check
           </Link>{' '}
           to see the obligated producer in each region.
@@ -80,13 +80,13 @@ export default function PricingPage() {
           <div
             key={e.interest}
             className={`flex flex-col rounded-xl border p-5 ${
-              e.lead ? 'border-ink bg-raised' : 'border-border-default bg-bg-secondary'
+              e.lead ? 'border-ink bg-raised' : 'border-rule bg-raised'
             }`}
           >
             <span className={`self-start mb-3 ${chip}`}>{e.label}</span>
-            <h2 className="font-serif text-lg leading-snug text-text-primary">{e.title}</h2>
-            <p className="text-meta text-text-muted mt-1 mb-3">{e.shape}</p>
-            <p className="text-sm text-text-secondary mb-4">{e.who}</p>
+            <h2 className="font-serif text-lg leading-snug text-ink">{e.title}</h2>
+            <p className="text-meta text-ink-subtle mt-1 mb-3">{e.shape}</p>
+            <p className="text-sm text-ink-muted mb-4">{e.who}</p>
             <ul className="space-y-2 mb-5 flex-1">{e.features.map(feat)}</ul>
             <button
               onClick={() => open({
@@ -102,15 +102,15 @@ export default function PricingPage() {
       </section>
 
       {/* ── How it starts ── */}
-      <section aria-label="How an engagement starts" className="border-t border-border-default pt-6">
-        <h2 className="font-serif text-lg text-text-primary mb-4">How an engagement starts</h2>
+      <section aria-label="How an engagement starts" className="border-t border-rule pt-6">
+        <h2 className="font-serif text-lg text-ink mb-4">How an engagement starts</h2>
         <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {ENGAGEMENT_STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-3">
               <span className="font-mono text-ink-muted text-sm mt-0.5">{i + 1}</span>
               <div>
-                <p className="text-sm font-medium text-text-primary">{s.title}</p>
-                <p className="text-sm text-text-secondary leading-relaxed">{s.body}</p>
+                <p className="text-sm font-medium text-ink">{s.title}</p>
+                <p className="text-sm text-ink-muted leading-relaxed">{s.body}</p>
               </div>
             </li>
           ))}
@@ -120,18 +120,18 @@ export default function PricingPage() {
       {/* ── Data licensing — a different buyer (a platform, not a brand), so a quiet strip at the foot ── */}
       <section
         aria-label="Data licensing"
-        className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="max-w-2xl">
-          <h2 className="font-serif text-lg text-text-primary mb-1">{DATA_LICENSING.title}</h2>
-          <p className="text-text-secondary text-sm leading-relaxed">{DATA_LICENSING.blurb}</p>
+          <h2 className="font-serif text-lg text-ink mb-1">{DATA_LICENSING.title}</h2>
+          <p className="text-ink-muted text-sm leading-relaxed">{DATA_LICENSING.blurb}</p>
         </div>
         <button
           onClick={() => open({
             plan: 'api', label: 'Data licensing', heading: 'License the Atlas corpus',
             source: 'pricing_data', engagement: false,
           })}
-          className="shrink-0 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 text-sm font-medium text-green-accent hover:opacity-90 transition-opacity"
+          className="shrink-0 rounded-lg border border-action bg-action-tint px-5 py-2.5 text-sm font-medium text-action hover:opacity-90 transition-opacity"
         >
           {DATA_LICENSING.cta} →
         </button>

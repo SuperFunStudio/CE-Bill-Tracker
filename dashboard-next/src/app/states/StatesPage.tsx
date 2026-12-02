@@ -100,8 +100,8 @@ function RankingsButterfly({ regions, setRegions, scopeName }: {
     <section aria-labelledby="rank-butterfly-title" className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="rank-butterfly-title" className="font-serif text-2xl text-text-primary">What the laws cover</h2>
-          <p className="mt-1 text-sm text-text-muted">
+          <h2 id="rank-butterfly-title" className="font-serif text-2xl text-ink">What the laws cover</h2>
+          <p className="mt-1 text-sm text-ink-subtle">
             Laws in force in {scopeName}, by butterfly category. Select a category to see its laws.
           </p>
         </div>
@@ -151,8 +151,8 @@ function UsStandings() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <h2 className="font-serif text-2xl text-text-primary">US states</h2>
-        <div className="inline-flex rounded-md border border-border-default overflow-hidden text-xs">
+        <h2 className="font-serif text-2xl text-ink">US states</h2>
+        <div className="inline-flex rounded-md border border-rule overflow-hidden text-xs">
           {([['active', 'Most active'], ['enacted', 'Most enacted']] as const).map(([mode, label]) => (
             <button
               key={mode}
@@ -160,8 +160,8 @@ function UsStandings() {
               aria-pressed={sortBy === mode}
               className={`px-3 py-1.5 font-mono uppercase tracking-wide transition-colors ${
                 sortBy === mode
-                  ? 'bg-green-accent text-bg-primary'
-                  : 'bg-bg-secondary text-text-muted hover:text-text-primary'
+                  ? 'bg-action text-bg'
+                  : 'bg-raised text-ink-subtle hover:text-ink'
               }`}
             >
               {label}
@@ -170,14 +170,14 @@ function UsStandings() {
         </div>
       </div>
 
-      <p className="text-text-secondary text-body -mt-2">
+      <p className="text-ink-muted text-body -mt-2">
         {sortBy === 'enacted'
           ? 'Ranked by bills enacted. Bars show momentum: how far each state’s bills have advanced.'
           : 'Ranked by bills introduced. Bars show momentum: how far each state’s bills have advanced.'}
       </p>
 
       {/* Momentum legend */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-muted">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-subtle">
         {STAGES.map(s => (
           <span key={s.key} className="inline-flex items-center gap-1.5">
             <span
@@ -191,16 +191,16 @@ function UsStandings() {
 
       {isError ? (
         <div className="surface-inset px-4 py-8 text-center space-y-2">
-          <p className="text-body text-text-primary">Couldn&rsquo;t load state standings.</p>
-          <button onClick={() => refetch()} className="text-sm text-green-accent hover:underline">
+          <p className="text-body text-ink">Couldn&rsquo;t load state standings.</p>
+          <button onClick={() => refetch()} className="text-sm text-action hover:underline">
             Try again
           </button>
         </div>
       ) : isLoading ? (
-        <div className="space-y-2">{[...Array(8)].map((_, i) => <div key={i} className="h-9 bg-bg-secondary rounded animate-pulse" />)}</div>
+        <div className="space-y-2">{[...Array(8)].map((_, i) => <div key={i} className="h-9 bg-raised rounded animate-pulse" />)}</div>
       ) : (
-        <ol className="rounded-lg border border-border-default overflow-hidden">
-          <li className="flex items-center gap-3 bg-bg-secondary px-4 py-2 text-xs uppercase tracking-wide text-text-muted">
+        <ol className="rounded-lg border border-rule overflow-hidden">
+          <li className="flex items-center gap-3 bg-raised px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
             <span className="w-6 text-right">#</span>
             <span className="w-8">St</span>
             <span className="flex-1">Momentum</span>
@@ -208,15 +208,15 @@ function UsStandings() {
             <span className="w-12 text-right">Bills</span>
           </li>
           {active.map((r, i) => (
-            <li key={r.abbr} className="border-t border-border-default">
+            <li key={r.abbr} className="border-t border-rule">
               <Link
                 href={`/jurisdictions/us/${r.abbr.toLowerCase()}/`}
-                className="flex items-center gap-3 px-4 py-2 hover:bg-bg-secondary/60"
+                className="flex items-center gap-3 px-4 py-2 hover:bg-raised"
               >
-                <span className="font-serif text-text-muted w-6 text-right tabular-nums">{i + 1}</span>
+                <span className="font-serif text-ink-subtle w-6 text-right tabular-nums">{i + 1}</span>
                 <span className="font-mono font-bold text-ink-muted w-8" title={r.name}>{r.abbr}</span>
                 <span className="flex-1 min-w-0">
-                <span className="flex h-2.5 w-full rounded-sm overflow-hidden bg-bg-tertiary" title={momentumTitle(r)}>
+                <span className="flex h-2.5 w-full rounded-sm overflow-hidden bg-surface" title={momentumTitle(r)}>
                   {STAGES.map(s =>
                     r[s.key] > 0 ? (
                       <span
@@ -230,8 +230,8 @@ function UsStandings() {
                   )}
                 </span>
               </span>
-                <span className="text-text-muted text-sm tabular-nums w-16 text-right">{r.enacted || '—'}</span>
-                <span className="font-serif text-text-primary tabular-nums w-12 text-right">{r.count}</span>
+                <span className="text-ink-subtle text-sm tabular-nums w-16 text-right">{r.enacted || '—'}</span>
+                <span className="font-serif text-ink tabular-nums w-12 text-right">{r.count}</span>
               </Link>
             </li>
           ))}
@@ -239,9 +239,9 @@ function UsStandings() {
       )}
 
       {dormant.length > 0 && (
-        <section className="border-t border-border-default pt-5">
-          <h2 className="font-serif text-xl text-text-primary mb-1">No tracked legislation</h2>
-          <p className="text-text-secondary text-body mb-3">
+        <section className="border-t border-rule pt-5">
+          <h2 className="font-serif text-xl text-ink mb-1">No tracked legislation</h2>
+          <p className="text-ink-muted text-body mb-3">
             {dormant.length} {dormant.length === 1 ? 'state has' : 'states have'} no tracked circularity legislation yet.
           </p>
           <div className="flex flex-wrap gap-2">
@@ -250,7 +250,7 @@ function UsStandings() {
                 key={r.abbr}
                 href={`/jurisdictions/us/${r.abbr.toLowerCase()}/`}
                 title={r.name}
-                className="font-mono text-xs border border-border-default rounded px-2 py-1 text-text-muted hover:text-text-primary hover:border-text-muted"
+                className="font-mono text-xs border border-rule rounded px-2 py-1 text-ink-subtle hover:text-ink hover:border-ink-subtle"
               >
                 {r.abbr}
               </Link>
@@ -295,28 +295,28 @@ function RegionStandings() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-serif text-2xl text-text-primary">{title}</h2>
-        <p className="mt-1 text-sm text-text-muted">{subtitle}</p>
+        <h2 className="font-serif text-2xl text-ink">{title}</h2>
+        <p className="mt-1 text-sm text-ink-subtle">{subtitle}</p>
       </div>
 
-      <p className="text-text-secondary text-body -mt-2">
+      <p className="text-ink-muted text-body -mt-2">
         Ranked by tracked laws. Bars show the share enacted; most national law is already in force.
       </p>
 
       {isError ? (
         <div className="surface-inset px-4 py-8 text-center space-y-2">
-          <p className="text-body text-text-primary">Couldn&rsquo;t load standings.</p>
-          <button onClick={() => refetch()} className="text-sm text-green-accent hover:underline">Try again</button>
+          <p className="text-body text-ink">Couldn&rsquo;t load standings.</p>
+          <button onClick={() => refetch()} className="text-sm text-action hover:underline">Try again</button>
         </div>
       ) : isLoading ? (
-        <div className="space-y-2">{[...Array(6)].map((_, i) => <div key={i} className="h-9 bg-bg-secondary rounded animate-pulse" />)}</div>
+        <div className="space-y-2">{[...Array(6)].map((_, i) => <div key={i} className="h-9 bg-raised rounded animate-pulse" />)}</div>
       ) : rows.length === 0 ? (
-        <p className="rounded-lg border border-border-default bg-bg-secondary px-4 py-6 text-body text-text-secondary text-center">
+        <p className="rounded-lg border border-rule bg-raised px-4 py-6 text-body text-ink-muted text-center">
           No tracked laws in this region yet.
         </p>
       ) : (
-        <ol className="rounded-lg border border-border-default overflow-hidden">
-          <li className="flex items-center gap-3 bg-bg-secondary px-4 py-2 text-xs uppercase tracking-wide text-text-muted">
+        <ol className="rounded-lg border border-rule overflow-hidden">
+          <li className="flex items-center gap-3 bg-raised px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
             <span className="w-6 text-right">#</span>
             <span className="w-8">Jx</span>
             <span className="flex-1">Jurisdiction</span>
@@ -324,24 +324,24 @@ function RegionStandings() {
             <span className="w-12 text-right">Laws</span>
           </li>
           {rows.map((r, i) => (
-            <li key={`${r.region}/${r.code}`} className="border-t border-border-default">
+            <li key={`${r.region}/${r.code}`} className="border-t border-rule">
               <Link
                 href={`/jurisdictions/${r.region.toLowerCase()}/${r.code.toLowerCase()}/`}
-                className="flex items-center gap-3 px-4 py-2 hover:bg-bg-secondary/60"
+                className="flex items-center gap-3 px-4 py-2 hover:bg-raised"
               >
-                <span className="font-serif text-text-muted w-6 text-right tabular-nums">{i + 1}</span>
+                <span className="font-serif text-ink-subtle w-6 text-right tabular-nums">{i + 1}</span>
                 <span className="font-mono font-bold text-ink-muted w-8" title={r.name}>{r.code}</span>
                 <span className="flex-1 min-w-0 flex items-center gap-2">
-                  <span className="truncate text-sm text-text-primary">{r.name}</span>
-                  <span className="flex-1 h-2 rounded-sm overflow-hidden bg-bg-tertiary min-w-8" title={`${r.enacted} of ${r.count} enacted`}>
+                  <span className="truncate text-sm text-ink">{r.name}</span>
+                  <span className="flex-1 h-2 rounded-sm overflow-hidden bg-surface min-w-8" title={`${r.enacted} of ${r.count} enacted`}>
                     <span
                       className="block h-full"
                       style={{ width: `${r.count ? (r.enacted / r.count) * 100 : 0}%`, backgroundColor: 'var(--atlas-status-enacted)' }}
                     />
                   </span>
                 </span>
-                <span className="text-text-muted text-sm tabular-nums w-16 text-right">{r.enacted || '—'}</span>
-                <span className="font-serif text-text-primary tabular-nums w-12 text-right">{r.count}</span>
+                <span className="text-ink-subtle text-sm tabular-nums w-16 text-right">{r.enacted || '—'}</span>
+                <span className="font-serif text-ink tabular-nums w-12 text-right">{r.count}</span>
               </Link>
             </li>
           ))}
@@ -362,22 +362,22 @@ function StandingRow({ rank, code, name, href, primary, secondary, barPct, tag, 
   primary: number | string; secondary: number | string; barPct: number; tag?: string; note?: string;
 }) {
   return (
-    <li className="border-t border-border-default first:border-t-0">
-      <Link href={href} className="flex items-center gap-2.5 px-3 py-2 hover:bg-bg-secondary/60">
-        <span className="font-serif text-text-muted w-5 text-right tabular-nums shrink-0">{rank}</span>
+    <li className="border-t border-rule first:border-t-0">
+      <Link href={href} className="flex items-center gap-2.5 px-3 py-2 hover:bg-raised">
+        <span className="font-serif text-ink-subtle w-5 text-right tabular-nums shrink-0">{rank}</span>
         <span className="font-mono font-bold text-ink-muted w-9 shrink-0" title={name}>{code}</span>
-        <span className="flex-1 min-w-0 truncate text-sm text-text-primary" title={name}>{name}</span>
+        <span className="flex-1 min-w-0 truncate text-sm text-ink" title={name}>{name}</span>
         {tag && (
-          <span className="shrink-0 text-[10px] uppercase tracking-wide text-text-muted border border-border-default rounded px-1 leading-4">
+          <span className="shrink-0 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle border border-rule rounded px-1 leading-4">
             {tag}
           </span>
         )}
-        {note && <span className="shrink-0 text-[10px] text-text-muted whitespace-nowrap hidden md:inline">{note}</span>}
-        <span className="hidden sm:block w-14 h-2 rounded-sm overflow-hidden bg-bg-tertiary shrink-0" title={`${Math.round(barPct)}%`}>
+        {note && <span className="shrink-0 text-[10px] text-ink-subtle whitespace-nowrap hidden md:inline">{note}</span>}
+        <span className="hidden sm:block w-14 h-2 rounded-sm overflow-hidden bg-surface shrink-0" title={`${Math.round(barPct)}%`}>
           <span className="block h-full" style={{ width: `${Math.min(100, barPct)}%`, backgroundColor: 'var(--atlas-rose)' }} />
         </span>
-        <span className="text-text-muted text-xs tabular-nums w-8 text-right shrink-0">{secondary || '—'}</span>
-        <span className="font-serif text-text-primary tabular-nums w-9 text-right shrink-0">{primary}</span>
+        <span className="text-ink-subtle text-xs tabular-nums w-8 text-right shrink-0">{secondary || '—'}</span>
+        <span className="font-serif text-ink tabular-nums w-9 text-right shrink-0">{primary}</span>
       </Link>
     </li>
   );
@@ -489,14 +489,14 @@ function WorldStandings() {
   const Toggle = <T extends string>({ value, options, onChange }: {
     value: T; options: readonly (readonly [T, string])[]; onChange: (v: T) => void;
   }) => (
-    <div className="inline-flex rounded-md border border-border-default overflow-hidden text-xs">
+    <div className="inline-flex rounded-md border border-rule overflow-hidden text-xs">
       {options.map(([mode, label]) => (
         <button
           key={mode}
           onClick={() => onChange(mode)}
           aria-pressed={value === mode}
           className={`px-2.5 py-1 font-mono uppercase tracking-wide transition-colors ${
-            value === mode ? 'bg-green-accent text-bg-primary' : 'bg-bg-secondary text-text-muted hover:text-text-primary'
+            value === mode ? 'bg-action text-bg' : 'bg-raised text-ink-subtle hover:text-ink'
           }`}
         >
           {label}
@@ -517,12 +517,12 @@ function WorldStandings() {
   if (isError) {
     return (
       <div className="surface-inset px-4 py-8 text-center space-y-2">
-        <p className="text-body text-text-primary">Couldn&rsquo;t load the rankings.</p>
-        <button onClick={() => refetch()} className="text-sm text-green-accent hover:underline">Try again</button>
+        <p className="text-body text-ink">Couldn&rsquo;t load the rankings.</p>
+        <button onClick={() => refetch()} className="text-sm text-action hover:underline">Try again</button>
       </div>
     );
   }
-  if (isLoading) return <div className="h-11 rounded bg-bg-secondary animate-pulse" />;
+  if (isLoading) return <div className="h-11 rounded bg-raised animate-pulse" />;
 
   return (
     <div className="space-y-3">
@@ -530,10 +530,10 @@ function WorldStandings() {
           tier folded in (today the US and its states — which is what lifts the US). */}
       <RankingTicker entries={tickerEntries} controls={natToggle} />
       <details className="group text-sm">
-        <summary className="cursor-pointer list-none text-text-secondary hover:text-text-primary">
+        <summary className="cursor-pointer list-none text-ink-muted hover:text-ink">
           <span className="link-arrow">Full ranking — {tickerEntries.length} regions</span>
         </summary>
-        <ol className="mt-3 rounded-lg border border-border-default overflow-hidden">
+        <ol className="mt-3 rounded-lg border border-rule overflow-hidden">
           {sortedNations.map((r, i) => {
             const v = natRowFor(r);
             return (
@@ -543,10 +543,10 @@ function WorldStandings() {
             );
           })}
         </ol>
-        <p className="mt-2 text-meta text-text-muted">
+        <p className="mt-2 text-meta text-ink-subtle">
           Laws in force per region. The smaller figure counts pending measures.{' '}
           <span className="tabular-nums">{usRollup.federalActions}</span>{' '}
-          <Link href="/federal" className="text-green-accent hover:underline">US federal regulatory actions</Link> are tracked separately.
+          <Link href="/federal" className="text-action hover:underline">US federal regulatory actions</Link> are tracked separately.
         </p>
       </details>
     </div>

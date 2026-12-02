@@ -49,16 +49,16 @@ export function ScopeOnboarding() {
       onClick={dismiss}
     >
       <div
-        className="w-full max-w-lg max-h-[90dvh] flex flex-col rounded-t-2xl sm:rounded-xl bg-bg-secondary border border-border-default shadow-2xl"
+        className="w-full max-w-lg max-h-[90dvh] flex flex-col rounded-t-2xl sm:rounded-lg bg-raised border border-rule shadow-pop"
         onClick={e => e.stopPropagation()}
       >
         {/* Scrollable body — keeps the footer CTA pinned and visible on short screens. */}
         <div className="overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="space-y-1">
-            <h2 id="scope-onboarding-title" className="font-serif text-xl sm:text-2xl text-text-primary">
+            <h2 id="scope-onboarding-title" className="font-serif text-xl sm:text-2xl text-ink">
               {signup ? 'Set your scope' : 'Laws that apply to you'}
             </h2>
-            <p className="text-text-secondary text-body leading-relaxed">
+            <p className="text-ink-muted text-body leading-relaxed">
               {signup
                 ? 'Account created. Set what you make and where you sell; Atlas then shows only the laws and deadlines that apply.'
                 : 'Set what you make and where you sell. Atlas shows the laws and deadlines that apply and hides the rest.'}
@@ -70,8 +70,8 @@ export function ScopeOnboarding() {
         {/* Cross-device upsell — signed-out only. Sits above the actions so it can't be scrolled
             past, and reads AFTER the selections, so it lands as "keep this", not "sign in first". */}
         {showSyncPitch && (
-          <div className="shrink-0 border-t border-border-default px-4 sm:px-6 py-3">
-            <p className="text-text-muted text-xs leading-relaxed">
+          <div className="shrink-0 border-t border-rule px-4 sm:px-6 py-3">
+            <p className="text-ink-subtle text-xs leading-relaxed">
               Saved on this device.{' '}
               <button
                 type="button"
@@ -79,7 +79,7 @@ export function ScopeOnboarding() {
                   track('scope_sync_cta', { feature: 'scope_editor' });
                   openAuth();
                 }}
-                className="text-green-accent hover:underline font-medium"
+                className="text-action hover:underline font-medium"
               >
                 Create a free account
               </button>{' '}
@@ -88,8 +88,8 @@ export function ScopeOnboarding() {
           </div>
         )}
 
-        <div className="shrink-0 flex items-center justify-between gap-3 border-t border-border-default p-4 sm:px-6">
-          <button type="button" onClick={dismiss} className="text-sm text-text-muted hover:text-text-secondary">
+        <div className="shrink-0 flex items-center justify-between gap-3 border-t border-rule p-4 sm:px-6">
+          <button type="button" onClick={dismiss} className="text-sm text-ink-subtle hover:text-ink-muted">
             {editing ? 'Cancel' : signup ? 'Skip for now' : 'Skip to the full view →'}
           </button>
           <div className="flex items-center gap-3">
@@ -97,7 +97,7 @@ export function ScopeOnboarding() {
               <button
                 type="button"
                 onClick={() => saveAndClose(EMPTY_SCOPE)}
-                className="text-sm text-text-muted hover:text-text-secondary"
+                className="text-sm text-ink-subtle hover:text-ink-muted"
               >
                 Clear scope
               </button>
@@ -108,7 +108,7 @@ export function ScopeOnboarding() {
                 track('scope_saved', { ...draftEventParams(d.draft), via: signup ? 'signup' : 'editor' });
                 saveAndClose(d.draft);
               }}
-              className="inline-flex items-center gap-2 rounded-lg border border-green-accent bg-green-dark px-5 py-2 font-serif text-green-accent font-medium hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 rounded-lg border border-action bg-action-tint px-5 py-2 font-serif text-action font-medium hover:opacity-90 transition-opacity"
             >
               Show my exposure →
             </button>

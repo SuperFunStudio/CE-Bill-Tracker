@@ -375,7 +375,7 @@ export function ButterflyUnplaced({
       <span className="mr-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">Not on a step</span>
       {(Object.keys(UNPLACED_LABELS) as ButterflyUnplacedId[]).map(id => {
         const n = counts.unplaced[id] ?? 0;
-        const body = <>{UNPLACED_LABELS[id]} <span className="font-mono text-text-primary">{fmt(n)}</span></>;
+        const body = <>{UNPLACED_LABELS[id]} <span className="font-mono text-ink">{fmt(n)}</span></>;
         return onOpen && n > 0 ? (
           <button key={id} type="button" onClick={e => onOpen(id, e.currentTarget)}
             className={`${chip} border-control text-ink transition-colors hover:bg-surface`}>

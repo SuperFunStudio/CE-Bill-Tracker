@@ -26,7 +26,7 @@ export function StatusBadge({
   dashWhenEmpty = true,
 }: StatusBadgeProps) {
   if (!status) {
-    return dashWhenEmpty ? <span className="text-text-muted text-meta">—</span> : null;
+    return dashWhenEmpty ? <span className="text-ink-subtle text-meta">—</span> : null;
   }
   const { cls, label } = statusBadge(status, weakening);
   return (

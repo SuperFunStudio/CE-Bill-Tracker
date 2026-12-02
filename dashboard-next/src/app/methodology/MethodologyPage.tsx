@@ -62,7 +62,7 @@ const MATERIALS = MATERIAL_CATEGORIES
 
 /** A jurisdiction named in the lede, linked to its profile page (/jurisdictions/[region]/[code]). */
 function J({ href, children }: { href: string; children: ReactNode }) {
-  return <Link href={href} className="text-green-accent hover:underline">{children}</Link>;
+  return <Link href={href} className="text-action hover:underline">{children}</Link>;
 }
 
 export default function MethodologyPage() {
@@ -90,9 +90,9 @@ export default function MethodologyPage() {
       {/* The lede states the method, not the product: what is screened, against what, and what comes
           out. The A-to-Z region pairs are the coverage claim, so each links to its profile — a reader
           can check the claim instead of taking it. */}
-      <p className="text-text-secondary leading-relaxed">
+      <p className="text-ink-muted leading-relaxed">
         Atlas screens legislation against{' '}
-        <a href="#what-we-screen-for" className="text-green-accent hover:underline">fixed circular-economy criteria</a>,
+        <a href="#what-we-screen-for" className="text-action hover:underline">fixed circular-economy criteria</a>,
         classifies each relevant measure and extracts what it requires. Coverage runs from{' '}
         <J href="/jurisdictions/au/au/">Australia</J> to <J href="/jurisdictions/at/at/">Austria</J>,{' '}
         <J href="/jurisdictions/cn/cn/">China</J> to <J href="/jurisdictions/cl/cl/">Chile</J>, and{' '}
@@ -104,30 +104,30 @@ export default function MethodologyPage() {
           The Design Guide counts jurisdiction codes instead (each US state separately), which is why its
           region figure differs — the footnote says so rather than leaving two numbers to disagree. */}
       <section aria-label="Scope" className="space-y-2">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-border-default bg-border-default">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-rule bg-rule">
           <div className="bg-bg-card p-4 text-center">
-            <div className="font-serif text-2xl text-text-primary">{ENGINE.universe}</div>
-            <div className="mt-1 text-xs text-text-muted leading-snug">US bills screened</div>
+            <div className="font-serif text-2xl text-ink">{ENGINE.universe}</div>
+            <div className="mt-1 text-xs text-ink-subtle leading-snug">US bills screened</div>
           </div>
           <div className="bg-bg-card p-4 text-center">
-            <div className="font-serif text-2xl text-text-primary">{regionCount}</div>
-            <div className="mt-1 text-xs text-text-muted leading-snug">regions with laws in force</div>
+            <div className="font-serif text-2xl text-ink">{regionCount}</div>
+            <div className="mt-1 text-xs text-ink-subtle leading-snug">regions with laws in force</div>
           </div>
           <div className="bg-bg-card p-4 text-center">
             <div className="font-serif text-2xl text-ink">{relevant}</div>
-            <div className="mt-1 text-xs text-text-muted leading-snug">measures tracked</div>
+            <div className="mt-1 text-xs text-ink-subtle leading-snug">measures tracked</div>
           </div>
           <div className="bg-bg-card p-4 text-center">
-            <div className="font-serif text-2xl text-text-primary">{inForce}</div>
-            <div className="mt-1 text-xs text-text-muted leading-snug">laws in force</div>
+            <div className="font-serif text-2xl text-ink">{inForce}</div>
+            <div className="mt-1 text-xs text-ink-subtle leading-snug">laws in force</div>
           </div>
         </div>
-        <ul className="space-y-0.5 text-xs text-text-muted leading-relaxed">
+        <ul className="space-y-0.5 text-xs text-ink-subtle leading-relaxed">
           <li>US bills: all 50 states, D.C. and federal. Figures update as bills move.</li>
           <li>Regions: countries and the EU. The United States counts once; the Design Guide counts each US state.</li>
           <li>
             Measures: every tracked item, including pending, failed and superseded bills. Laws in force count
-            each enacted law once, the figure the <Link href="/" className="text-green-accent hover:underline">homepage globe</Link> shades by.
+            each enacted law once, the figure the <Link href="/" className="text-action hover:underline">homepage globe</Link> shades by.
           </li>
         </ul>
       </section>
@@ -135,22 +135,22 @@ export default function MethodologyPage() {
       {/* ── What we screen for ── Anchor target for the lede's criteria link. scroll-mt clears the
           sticky nav so the heading isn't parked under it on arrival. */}
       <section id="what-we-screen-for" className="scroll-mt-20 space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">What we screen for</h2>
-        <p className="text-text-secondary text-body">
-          <span className="text-text-primary font-medium">{INSTRUMENTS.length} legal instruments × {MATERIALS.length} material streams</span>,
+        <h2 className="font-serif text-xl text-ink">What we screen for</h2>
+        <p className="text-ink-muted text-body">
+          <span className="text-ink font-medium">{INSTRUMENTS.length} legal instruments × {MATERIALS.length} material streams</span>,
           mapped to the technical and biological cycles. Select a category to see its bills.
         </p>
         <MethodologyButterfly />
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <div className="text-text-muted text-xs uppercase tracking-wide mb-1">Instruments ({INSTRUMENTS.length})</div>
-            <ul className="space-y-1 text-sm text-text-secondary">
+            <div className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1">Instruments ({INSTRUMENTS.length})</div>
+            <ul className="space-y-1 text-sm text-ink-muted">
               {INSTRUMENTS.map(i => <li key={i}>· {i}</li>)}
             </ul>
           </div>
           <div>
-            <div className="text-text-muted text-xs uppercase tracking-wide mb-1">Material and product streams ({MATERIALS.length})</div>
-            <p className="text-body text-text-secondary leading-relaxed">
+            <div className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1">Material and product streams ({MATERIALS.length})</div>
+            <p className="text-body text-ink-muted leading-relaxed">
               {MATERIALS.join(', ')}.
             </p>
           </div>
@@ -158,34 +158,34 @@ export default function MethodologyPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">How bills are classified</h2>
-        <ol className="space-y-3 text-body text-text-secondary">
+        <h2 className="font-serif text-xl text-ink">How bills are classified</h2>
+        <ol className="space-y-3 text-body text-ink-muted">
           <li>
-            <span className="text-text-primary font-medium">1. Ingest.</span> Bills from all 50 states and
+            <span className="text-ink font-medium">1. Ingest.</span> Bills from all 50 states and
             D.C. come from Open States and refresh as they move. Law from the EU and national governments
             comes from each region&apos;s official source.
           </li>
           <li>
-            <span className="text-text-primary font-medium">2. Pre-screen.</span> A weighted
+            <span className="text-ink font-medium">2. Pre-screen.</span> A weighted
             circular-economy lexicon narrows the full corpus to plausible candidates. The terms and weights
             are proprietary.
           </li>
           <li>
-            <span className="text-text-primary font-medium">3. Classify.</span> Each candidate is tested
+            <span className="text-ink font-medium">3. Classify.</span> Each candidate is tested
             against the criteria above. Relevant measures get a confidence score, an instrument type and
             material tags; the rest are set aside.
           </li>
           <li>
-            <span className="text-text-primary font-medium">4. Extract.</span> Compliance details are pulled
+            <span className="text-ink font-medium">4. Extract.</span> Compliance details are pulled
             from each relevant measure&apos;s text: deadlines, covered products, producer obligations, fees
             and preemption signals.
           </li>
           <li>
-            <span className="text-text-primary font-medium">5. Review.</span> A person checks a growing
+            <span className="text-ink font-medium">5. Review.</span> A person checks a growing
             subset, which sets the measure&apos;s <span className="text-ink-muted">reviewed</span> marker.
           </li>
           <li>
-            <span className="text-text-primary font-medium">6. Re-screen.</span> When a bill advances or its
+            <span className="text-ink font-medium">6. Re-screen.</span> When a bill advances or its
             text changes, it is classified again.
           </li>
         </ol>
@@ -194,10 +194,10 @@ export default function MethodologyPage() {
       {/* ── Accuracy and review ── moved up from below the extraction list: what a marker means is the
           question a reader has as soon as they've read the pipeline. */}
       <section className="space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">Accuracy and review</h2>
-        <dl className="space-y-2 text-body text-text-secondary">
+        <h2 className="font-serif text-xl text-ink">Accuracy and review</h2>
+        <dl className="space-y-2 text-body text-ink-muted">
           <div>
-            <dt className="inline text-text-primary font-medium">Auto-classified: </dt>
+            <dt className="inline text-ink font-medium">Auto-classified: </dt>
             <dd className="inline">
               a language model reads the title, summary and text, decides whether the measure uses a tracked
               instrument, and assigns a confidence score and material streams.
@@ -208,45 +208,45 @@ export default function MethodologyPage() {
             <dd className="inline">a person has checked the classification.</dd>
           </div>
         </dl>
-        <p className="text-text-secondary text-body leading-relaxed">
+        <p className="text-ink-muted text-body leading-relaxed">
           Each measure shows which applies. Automated classifications can contain errors, so verify against the
           primary source before acting.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">What we extract from each law</h2>
-        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-body text-text-secondary">
+        <h2 className="font-serif text-xl text-ink">What we extract from each law</h2>
+        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-body text-ink-muted">
           <li>
-            <span className="text-text-primary font-medium">Compliance details:</span> deadlines, covered
+            <span className="text-ink font-medium">Compliance details:</span> deadlines, covered
             products, producer obligations, fees and penalties, shown in{' '}
-            <Link href="/compliance" className="text-green-accent hover:underline">Upcoming Deadlines</Link>.
+            <Link href="/compliance" className="text-action hover:underline">Upcoming Deadlines</Link>.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Structured dimensions:</span> eco-modulation,
+            <span className="text-ink font-medium">Structured dimensions:</span> eco-modulation,
             recycled-content and collection targets, comparable across laws and cited.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Full-text search:</span> statute text is indexed,
+            <span className="text-ink font-medium">Full-text search:</span> statute text is indexed,
             so search reaches inside the law, not only its title.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Region profiles:</span> activity by state and
-            country in <Link href="/states" className="text-green-accent hover:underline">Rankings</Link>, with
-            cross-border comparison in <Link href="/insights" className="text-green-accent hover:underline">Insights</Link>.
+            <span className="text-ink font-medium">Region profiles:</span> activity by state and
+            country in <Link href="/states" className="text-action hover:underline">Rankings</Link>, with
+            cross-border comparison in <Link href="/insights" className="text-action hover:underline">Insights</Link>.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Litigation:</span> preemption and related cases,
+            <span className="text-ink font-medium">Litigation:</span> preemption and related cases,
             linked to the bills they affect, in{' '}
-            <Link href="/federal" className="text-green-accent hover:underline">Federal Actions</Link>.
+            <Link href="/federal" className="text-action hover:underline">Federal Actions</Link>.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Research:</span> natural-language questions
+            <span className="text-ink font-medium">Research:</span> natural-language questions
             answered from the corpus with citations, in{' '}
-            <Link href="/ask" className="text-green-accent hover:underline">Ask the Atlas</Link>.
+            <Link href="/ask" className="text-action hover:underline">Ask the Atlas</Link>.
           </li>
         </ul>
-        <p className="text-text-muted text-xs leading-relaxed">
+        <p className="text-ink-subtle text-xs leading-relaxed">
           Each item links to the classified measure and its primary source.
         </p>
       </section>
@@ -254,8 +254,8 @@ export default function MethodologyPage() {
       {/* ── Coverage limits ── what the totals leave out, and why. Moved here from the caption under the
           stat row, where it was three ideas in one paragraph. */}
       <section className="space-y-3">
-        <h2 className="font-serif text-xl text-text-primary">Coverage limits</h2>
-        <ul className="space-y-2 text-body text-text-secondary leading-relaxed">
+        <h2 className="font-serif text-xl text-ink">Coverage limits</h2>
+        <ul className="space-y-2 text-body text-ink-muted leading-relaxed">
           <li>
             · US state bills are screened in full. Other regions are collected law by law from official
             sources, so a missing law is not proof that none exists.
@@ -267,42 +267,42 @@ export default function MethodologyPage() {
           <li>· City ordinances appear on state pages but are excluded from region totals.</li>
           <li>
             ·{' '}
-            <a href={`mailto:${CONTACT}?subject=Atlas%20Circular%20region%20request`} className="text-green-accent hover:underline">Request a region →</a>
+            <a href={`mailto:${CONTACT}?subject=Atlas%20Circular%20region%20request`} className="text-action hover:underline">Request a region →</a>
           </li>
         </ul>
       </section>
 
       {/* ── Common questions ── copy lives in lib/tiers FAIR_QUESTIONS; the counts are the live ones above. */}
-      <section className="border-t border-border-default pt-6 space-y-4">
-        <h2 className="font-serif text-xl text-text-primary">{FAIR_QUESTIONS.title}</h2>
+      <section className="border-t border-rule pt-6 space-y-4">
+        <h2 className="font-serif text-xl text-ink">{FAIR_QUESTIONS.title}</h2>
         <div className="space-y-5">
           {FAIR_QUESTIONS.items({ measures: relevant, regions: regionCount }).map(item => (
             <div key={item.q}>
-              <h3 className="font-serif text-base text-text-primary leading-snug">{item.q}</h3>
-              <p className="text-text-secondary text-body leading-relaxed mt-1">{item.a}</p>
+              <h3 className="font-serif text-base text-ink leading-snug">{item.q}</h3>
+              <p className="text-ink-muted text-body leading-relaxed mt-1">{item.a}</p>
             </div>
           ))}
         </div>
-        <p className="text-meta text-text-muted">
-          Plans, alerts and the API: see the <Link href="/faq" className="text-green-accent hover:underline">full FAQ</Link>.
+        <p className="text-meta text-ink-subtle">
+          Plans, alerts and the API: see the <Link href="/faq" className="text-action hover:underline">full FAQ</Link>.
         </p>
       </section>
 
-      <section className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="font-serif text-xl text-text-primary">Report an error</h2>
-          <p className="text-text-secondary text-body">Send the bill number and what looks wrong.</p>
+          <h2 className="font-serif text-xl text-ink">Report an error</h2>
+          <p className="text-ink-muted text-body">Send the bill number and what looks wrong.</p>
         </div>
         <a
           href={`mailto:${CONTACT}?subject=Atlas%20Circular%20classification%20flag&body=Bill%20(state%20%2B%20number):%0AWhat%20looks%20wrong:%0A`}
-          className="shrink-0 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 font-serif text-green-accent font-medium hover:opacity-90 transition-opacity text-center"
+          className="shrink-0 rounded-lg border border-action bg-action-tint px-5 py-2.5 font-serif text-action font-medium hover:opacity-90 transition-opacity text-center"
         >
           Report an error →
         </a>
       </section>
 
-      <footer className="border-t border-border-default pt-6 text-center">
-        <Link href="/about" className="text-sm text-green-accent hover:underline">
+      <footer className="border-t border-rule pt-6 text-center">
+        <Link href="/about" className="text-sm text-action hover:underline">
           About Atlas Circular →
         </Link>
       </footer>

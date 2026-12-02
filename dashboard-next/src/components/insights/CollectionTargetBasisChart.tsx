@@ -96,7 +96,7 @@ export function CollectionTargetBasisChart({ regions }: { regions?: string } = {
         columns={[{ key: 'label', label: 'Target basis' }, { key: 'count', label: 'Targets', numeric: true }]}
         rows={rows}
       />
-      <p className="text-xs text-text-muted">
+      <p className="text-xs text-ink-subtle">
         {total} measured target{total === 1 ? '' : 's'} across in-scope bills. Weight and value-recovered
         are highlighted as the two poles of the question — most targets are set by weight, but a minority
         (recovered value, e.g. critical metals) and material-specific mandates exist alongside them.

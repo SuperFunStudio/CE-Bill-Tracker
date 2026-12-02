@@ -418,37 +418,37 @@ export function CoverageGlobe({
     <div>
       <div
         ref={wrapRef}
-        className="relative w-full overflow-hidden rounded-lg border border-border-default"
+        className="relative w-full overflow-hidden rounded-lg border border-rule"
         style={{ height, background: palette.ocean }}
       >
         <canvas ref={canvasRef} className="block" style={{ touchAction: 'none' }} />
 
         {loading && (
           <div className="absolute inset-0 grid place-items-center">
-            <div className="h-40 w-40 animate-pulse rounded-full bg-bg-tertiary" />
+            <div className="h-40 w-40 animate-pulse rounded-full bg-surface" />
           </div>
         )}
 
         {/* Hover readout — the count preview for the country under the pointer, pinned so the canvas
             never reflows. */}
-        <div className="pointer-events-none absolute left-2 top-2 max-w-[calc(100%-1rem)] rounded-md bg-bg-primary/90 px-2.5 py-1.5 text-xs shadow-sm backdrop-blur-sm">
+        <div className="pointer-events-none absolute left-2 top-2 max-w-[calc(100%-1rem)] rounded-md bg-bg px-2.5 py-1.5 text-xs backdrop-blur-sm">
           {hover ? (
             <>
-              <span className="text-text-primary">
+              <span className="text-ink">
                 <span className="font-semibold">{regionLabel(hover.region)}</span>
                 {' · '}{fmtCount(hover.count)} {hover.count === 1 ? 'enacted law' : MAP_METRIC}
               </span>
-              {hover.note && <span className="mt-0.5 block text-text-muted">{hover.note}</span>}
+              {hover.note && <span className="mt-0.5 block text-ink-subtle">{hover.note}</span>}
             </>
           ) : (
-            <span className="text-text-muted">Drag to spin · {verb} a country to filter</span>
+            <span className="text-ink-subtle">Drag to spin · {verb} a country to filter</span>
           )}
         </div>
 
         {!loading && (
-          <div className="pointer-events-none absolute right-2 bottom-2 rounded-md bg-bg-primary/90 px-2.5 py-1.5 text-xs text-text-secondary shadow-sm backdrop-blur-sm tabular-nums">
-            <span className="font-semibold text-text-primary">{fmtCount(totals.laws)}</span> {MAP_METRIC} ·{' '}
-            <span className="font-semibold text-text-primary">{totals.jur}</span> jurisdictions
+          <div className="pointer-events-none absolute right-2 bottom-2 rounded-md bg-bg px-2.5 py-1.5 text-xs text-ink-muted backdrop-blur-sm tabular-nums">
+            <span className="font-semibold text-ink">{fmtCount(totals.laws)}</span> {MAP_METRIC} ·{' '}
+            <span className="font-semibold text-ink">{totals.jur}</span> jurisdictions
           </div>
         )}
       </div>

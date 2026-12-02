@@ -26,15 +26,15 @@ export function ClassificationBadge({
     (confidence ? ` ${confidence}.` : '');
 
   return (
-    <span className={`inline-flex flex-wrap items-center gap-1.5 text-xs text-text-muted ${className}`} title={tooltip}>
-      <span className="text-text-secondary">Circularity-relevant</span>
+    <span className={`inline-flex flex-wrap items-center gap-1.5 text-xs text-ink-subtle ${className}`} title={tooltip}>
+      <span className="text-ink-muted">Circularity-relevant</span>
       <span>
         {' · '}
         {bill.reviewed ? <span className="text-ink-muted">Reviewed</span> : 'Auto-classified'}
         {confidence && <> · {confidence}</>}
       </span>
       {showLink && (
-        <Link href="/methodology" className="text-green-accent hover:underline">
+        <Link href="/methodology" className="text-action hover:underline">
           Methodology →
         </Link>
       )}

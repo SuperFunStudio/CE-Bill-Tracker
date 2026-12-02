@@ -20,16 +20,16 @@ export function MethodologyButterfly() {
   return (
     // Breaks out of the 3xl text column on wide screens: at 768px the full diagram's labels would
     // render around 7px.
-    <figure className="space-y-3 rounded-lg border border-border-default bg-bg-secondary p-4 sm:p-5 lg:-mx-24 xl:-mx-40">
+    <figure className="space-y-3 rounded-lg border border-rule bg-raised p-4 sm:p-5 lg:-mx-24 xl:-mx-40">
       <ButterflyExplorer bills={bills ?? null} haloColor="var(--bg-secondary)" />
-      <figcaption className="text-xs text-text-muted leading-relaxed">
+      <figcaption className="text-xs text-ink-subtle leading-relaxed">
         {bills?.length ? `All ${formatCount(bills.length)} tracked measures` : 'Every tracked measure'} on the{' '}
         <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer"
-          className="text-green-accent hover:underline">Ellen MacArthur Foundation butterfly</a>: technical cycle on the
+          className="text-action hover:underline">Ellen MacArthur Foundation butterfly</a>: technical cycle on the
         right, biological cycle on the left. Each category counts the measures whose instrument, materials or
         provisions place them there; one measure can appear in several. The number on each step is its count; hatched means none
         found. Compare countries in{' '}
-        <Link href="/insights/" className="text-green-accent hover:underline">Insights</Link>.
+        <Link href="/insights/" className="text-action hover:underline">Insights</Link>.
       </figcaption>
     </figure>
   );

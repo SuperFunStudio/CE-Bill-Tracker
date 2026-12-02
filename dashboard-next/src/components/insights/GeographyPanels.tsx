@@ -26,14 +26,14 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-border-default bg-bg-secondary p-5 space-y-4">
+    <section className="rounded-lg border border-rule bg-raised p-5 space-y-4">
       <div>
         {kicker && (
           <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
             {kicker}
           </p>
         )}
-        <h2 className="font-serif text-lg text-text-primary">{title}</h2>
+        <h2 className="font-serif text-lg text-ink">{title}</h2>
       </div>
       {children}
     </section>
@@ -43,14 +43,14 @@ function Section({
 export function GeographyPanels() {
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-border-default bg-bg-primary px-4 py-3 text-sm text-text-secondary">
-        <span className="font-semibold text-text-primary">United States only.</span> These views rank
+      <div className="rounded-lg border border-rule bg-bg px-4 py-3 text-sm text-ink-muted">
+        <span className="font-semibold text-ink">United States only.</span> These views rank
         states against a passage-rate baseline and sponsor record available only for the US, so the
         region filter does not apply.
       </div>
 
       <Section kicker="Atlas Circular" title="Where circular-economy bills beat the odds">
-        <p className="text-text-secondary text-body leading-relaxed">
+        <p className="text-ink-muted text-body leading-relaxed">
           A state&apos;s circular-economy passage rate means little in isolation — Minnesota passes ~1% of{' '}
           <em>everything</em>. So we compare each state&apos;s advancing-CE rate against its <em>all-bills</em>{' '}
           baseline (computed from the full legislative record). The gap is the real signal: where CE bills
@@ -60,7 +60,7 @@ export function GeographyPanels() {
       </Section>
 
       <Section kicker="By legislative cycle" title="State circular-economy gap over time">
-        <p className="text-text-secondary text-body leading-relaxed">
+        <p className="text-ink-muted text-body leading-relaxed">
           The same gap, broken out by two-year legislative cycle, so you can see the trend — where
           circular-economy bills are gaining ground session over session, and where momentum has stalled.
           Select a state to see its cycles.
@@ -69,13 +69,13 @@ export function GeographyPanels() {
       </Section>
 
       <Section kicker="Champions" title="Who's carrying these bills">
-        <p className="text-text-secondary text-body leading-relaxed">
+        <p className="text-ink-muted text-body leading-relaxed">
           The legislators currently in office moving circular-economy bills, ranked by how many they
           lead-sponsor. Select a state to see its delegation. Expand a legislator to see their bills and sources.
         </p>
-        <div className="rounded-lg border border-border-default bg-bg-primary p-3 text-body text-text-secondary">
-          <span className="font-semibold text-text-primary">One non-obvious pattern:</span> bipartisan bills
-          (a sponsor from each party) become law at roughly <span className="text-text-primary font-semibold">
+        <div className="rounded-lg border border-rule bg-bg p-3 text-body text-ink-muted">
+          <span className="font-semibold text-ink">One non-obvious pattern:</span> bipartisan bills
+          (a sponsor from each party) become law at roughly <span className="text-ink font-semibold">
           twice the rate</span> of single-party bills (~17% vs ~9%) — the rare Republican co-sponsor is the
           strongest signal a CE bill will pass.
         </div>

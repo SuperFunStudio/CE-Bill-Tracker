@@ -77,14 +77,14 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-border-default bg-bg-secondary p-5 sm:p-6 space-y-4">
+    <section className="rounded-lg border border-rule bg-raised p-5 sm:p-6 space-y-4">
       <div>
         {kicker && (
           <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
             {kicker}
           </p>
         )}
-        <h2 className="font-serif text-xl text-text-primary">{title}</h2>
+        <h2 className="font-serif text-xl text-ink">{title}</h2>
       </div>
       {children}
     </section>
@@ -93,9 +93,9 @@ function Section({
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-4">
-      <div className="font-bold text-text-primary text-2xl">{value}</div>
-      <div className="text-text-muted text-xs mt-0.5">{label}</div>
+    <div className="rounded-lg border border-rule bg-bg p-4">
+      <div className="font-bold text-ink text-2xl">{value}</div>
+      <div className="text-ink-subtle text-xs mt-0.5">{label}</div>
     </div>
   );
 }
@@ -168,10 +168,10 @@ export default function InsightsPage() {
             <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
               Free preview
             </p>
-            <h2 className="font-serif text-xl text-text-primary">
+            <h2 className="font-serif text-xl text-ink">
               Twenty years of circular-economy law, in one line
             </h2>
-            <p className="text-text-secondary text-body leading-relaxed mt-1">
+            <p className="text-ink-muted text-body leading-relaxed mt-1">
               Every measure the Atlas tracks, by the year it moved. This is one chart of the briefing
               room — the rest is below.
             </p>
@@ -196,7 +196,7 @@ export default function InsightsPage() {
           {error ? (
             <p className="text-sm text-error">{error}</p>
           ) : !points ? (
-            <div className="h-[360px] w-full animate-pulse rounded-lg bg-bg-tertiary" />
+            <div className="h-[360px] w-full animate-pulse rounded-lg bg-surface" />
           ) : (
             <BillTimelineChart points={points} />
           )}
@@ -207,10 +207,10 @@ export default function InsightsPage() {
             legible to someone deciding. */}
         <section className="surface-card p-6 space-y-4">
           <div>
-            <h2 className="font-serif text-xl text-text-primary">More analysis with Pro</h2>
-            <p className="text-text-secondary text-body mt-1">Included with a Pro membership.</p>
+            <h2 className="font-serif text-xl text-ink">More analysis with Pro</h2>
+            <p className="text-ink-muted text-body mt-1">Included with a Pro membership.</p>
           </div>
-          <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 text-body text-text-secondary">
+          <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 text-body text-ink-muted">
             {[
               ['Momentum', 'whether bills are strengthening obligations or rolling them back'],
               ['Region-by-region trajectories', 'the enacted-law line for any set of regions'],
@@ -220,9 +220,9 @@ export default function InsightsPage() {
               ['Real-world impact', 'documented outcomes of enacted laws, with citations'],
             ].map(([title, desc]) => (
               <li key={title} className="flex gap-2">
-                <LockIcon className="text-xs mt-1 shrink-0 text-text-muted" />
+                <LockIcon className="text-xs mt-1 shrink-0 text-ink-subtle" />
                 <span>
-                  <span className="text-text-primary font-medium">{title}</span> — {desc}
+                  <span className="text-ink font-medium">{title}</span> — {desc}
                 </span>
               </li>
             ))}
@@ -232,7 +232,7 @@ export default function InsightsPage() {
               <button
                 type="button"
                 onClick={() => { track('cta_click', { entry_source: 'insights_teaser_signin' }); openAuth(); }}
-                className="rounded-full border border-border-default px-5 py-2 text-sm text-text-secondary hover:text-text-primary"
+                className="rounded-md border border-rule px-5 py-2 text-sm text-ink-muted hover:text-ink"
               >
                 Sign in
               </button>
@@ -240,7 +240,7 @@ export default function InsightsPage() {
             <Link
               href="/pricing"
               onClick={() => track('cta_click', { entry_source: 'insights_teaser_pricing' })}
-              className="rounded-full bg-green-accent px-5 py-2 text-sm font-medium text-bg-primary hover:opacity-90"
+              className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
             >
               See memberships
             </Link>
@@ -258,7 +258,7 @@ export default function InsightsPage() {
       />
 
       {/* Tab bar. The region filter is not here — it belongs to Momentum, the only view it changes. */}
-      <div className="border-b border-border-default">
+      <div className="border-b border-rule">
         <div className="-mb-px grid grid-cols-4" role="tablist">
           {TABS.map((t) => {
             const active = t.id === tab;
@@ -273,8 +273,8 @@ export default function InsightsPage() {
                 }}
                 className={`border-b-2 px-2 py-2.5 text-center text-sm transition-colors ${
                   active
-                    ? 'border-[rgb(var(--green-accent))] text-text-primary font-semibold'
-                    : 'border-transparent text-text-muted hover:text-text-secondary'
+                    ? 'border-[rgb(var(--green-accent))] text-ink font-semibold'
+                    : 'border-transparent text-ink-subtle hover:text-ink-muted'
                 }`}
               >
                 {t.label}
@@ -286,7 +286,7 @@ export default function InsightsPage() {
 
       {tab === 'butterfly' && (
         <Section kicker="Circularity" title="Law by butterfly category">
-          <p className="text-text-secondary text-body">
+          <p className="text-ink-muted text-body">
             Tracked law on the Ellen MacArthur butterfly. Select a region, or compare two.
           </p>
           <InsightsButterfly />
@@ -298,9 +298,9 @@ export default function InsightsPage() {
           {/* The region multi-select, at the top of the one tab that reads it. As the site-wide bar it
               sat above every tab and changed three charts out of a dozen — so on the tabs it did
               nothing it was noise, and on the tabs it DID something the effect was invisible. */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border-default bg-bg-primary px-4 py-3">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-rule bg-bg px-4 py-3">
             <RegionFilter selected={regions} onChange={setRegions} />
-            <p className="text-xs text-text-muted">
+            <p className="text-xs text-ink-subtle">
               {regions.length === 0
                 ? 'All regions combined. Select regions to compare their trajectories.'
                 : 'Filters the chart below only; other tabs use the whole corpus.'}
@@ -308,7 +308,7 @@ export default function InsightsPage() {
             {regions.length > 0 && (
               <button
                 onClick={() => setRegions([])}
-                className="ml-auto text-xs text-green-accent hover:underline"
+                className="ml-auto text-xs text-action hover:underline"
               >
                 All regions
               </button>
@@ -316,7 +316,7 @@ export default function InsightsPage() {
           </div>
 
           <Section kicker="Momentum" title="Policy momentum: advancing vs. rolled back">
-            <p className="text-text-secondary text-body">
+            <p className="text-ink-muted text-body">
               Above the line, bills that <em>strengthen</em> a circular-economy obligation; below it, bills
               that <em>roll one back</em>.
             </p>
@@ -327,27 +327,27 @@ export default function InsightsPage() {
 
       {tab === 'coverage' && (
         <>
-          <div className="rounded-lg border border-border-default bg-bg-primary px-4 py-3 text-sm text-text-secondary">
-            <span className="font-semibold text-text-primary">All regions.</span> These views use the whole
+          <div className="rounded-lg border border-rule bg-bg px-4 py-3 text-sm text-ink-muted">
+            <span className="font-semibold text-ink">All regions.</span> These views use the whole
             corpus as a reference for what has been tried anywhere. The region filter is on the Momentum tab.
           </div>
 
           <Section kicker="Regulatory personality" title="Instruments by region">
-            <p className="text-text-secondary text-body">
+            <p className="text-ink-muted text-body">
               Read across a row to see each region's leading instrument.
             </p>
             <RegionInstrumentMatrix />
           </Section>
 
           <Section kicker="Coverage" title="Instruments by material">
-            <p className="text-text-secondary text-body leading-relaxed">
+            <p className="text-ink-muted text-body leading-relaxed">
               Dense cells: established combinations. Empty cells: untested ones.
             </p>
             <InstrumentMaterialMatrix />
           </Section>
 
           <Section kicker="Intervention regime" title="Materials by intervention needed">
-            <p className="text-text-secondary text-body leading-relaxed">
+            <p className="text-ink-muted text-body leading-relaxed">
               High-value materials circulate on their own economics. Low-value, dispersed materials need law
               to build critical mass.
             </p>
@@ -355,7 +355,7 @@ export default function InsightsPage() {
           </Section>
 
           <Section kicker="Coverage" title="How collection targets are measured">
-            <p className="text-text-secondary text-body leading-relaxed">
+            <p className="text-ink-muted text-body leading-relaxed">
               Most targets are by <em>weight</em>; a minority measure <em>value recovered</em> or set
               material-specific mandates.
             </p>
@@ -363,14 +363,14 @@ export default function InsightsPage() {
           </Section>
 
           <Section kicker="Producer fees" title="Producer fees by region">
-            <p className="text-text-secondary text-body leading-relaxed">
+            <p className="text-ink-muted text-body leading-relaxed">
               Fees from the enacting text, with citations.
             </p>
             <FeeCoverageChart />
           </Section>
 
           <Section kicker="Outliers" title="Unclassified instruments">
-            <p className="text-text-secondary text-body leading-relaxed">
+            <p className="text-ink-muted text-body leading-relaxed">
               Bills that fit no named instrument yet. New categories often appear here first.
             </p>
             <OutliersPlaylist />
@@ -380,7 +380,7 @@ export default function InsightsPage() {
 
       {tab === 'impact' && (
         <Section kicker="Field notes" title="Real-world impact: what enacted laws actually did">
-          <p className="text-text-secondary text-body leading-relaxed">
+          <p className="text-ink-muted text-body leading-relaxed">
             What enacted laws have been documented to <em>produce</em>, positive and negative, each cited.
           </p>
           <RealWorldImpact />

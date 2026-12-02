@@ -104,24 +104,24 @@ function pickHeadline(focus: HeadlineFocus, bills: BillSummary[], index: Record<
 export function RegionHeadline({ focus, bills, className = '' }: { focus: HeadlineFocus; bills: BillSummary[]; className?: string }) {
   const { data: index } = useOutcomeIndex();
   const h = useMemo(() => pickHeadline(focus, bills, index), [focus, bills, index]);
-  if (!h) return <div className={`h-px bg-text-primary/70 ${className}`} />;
+  if (!h) return <div className={`h-px bg-ink ${className}`} />;
 
   const body = (
     <>
       <span className="field-label shrink-0">{h.kicker}</span>
-      <span className="font-serif text-lg leading-tight text-text-primary lining-nums proportional-nums sm:text-xl">{h.figure}</span>
+      <span className="font-serif text-lg leading-tight text-ink lining-nums proportional-nums sm:text-xl">{h.figure}</span>
       {/* One line, always: on a phone it drops under the figure and truncates, so the headline never
           costs more than two lines above the first law. */}
-      <span className="w-full min-w-0 truncate text-sm text-text-secondary sm:w-auto">{h.text}</span>
+      <span className="w-full min-w-0 truncate text-sm text-ink-muted sm:w-auto">{h.text}</span>
     </>
   );
   // Newspaper rules: a heavy rule over the line, a hairline under it.
   return (
-    <section aria-label="Headline" className={`border-t-2 border-b border-t-text-primary/80 border-b-border-default py-2 ${className}`}>
+    <section aria-label="Headline" className={`border-t-2 border-b border-t-ink border-b-rule py-2 ${className}`}>
       {h.href ? (
         <Link href={h.href} className="group flex flex-wrap items-baseline gap-x-3 gap-y-0.5 sm:flex-nowrap">
           {body}
-          <span aria-hidden className="ml-auto hidden shrink-0 text-sm text-text-muted transition-colors group-hover:text-text-primary sm:inline">→</span>
+          <span aria-hidden className="ml-auto hidden shrink-0 text-sm text-ink-subtle transition-colors group-hover:text-ink sm:inline">→</span>
         </Link>
       ) : (
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 sm:flex-nowrap">{body}</div>

@@ -18,10 +18,10 @@ const GOVERNING_STATE = 'New York';
 function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="font-serif text-text-primary text-lg sm:text-xl mb-2">
+      <h2 className="font-serif text-ink text-lg sm:text-xl mb-2">
         {n}. {title}
       </h2>
-      <div className="space-y-3 text-text-secondary leading-relaxed">{children}</div>
+      <div className="space-y-3 text-ink-muted leading-relaxed">{children}</div>
     </section>
   );
 }
@@ -34,9 +34,9 @@ export default function TermsPage() {
         subtitle="The agreement between you and Atlas Circular."
       />
 
-      <p className="text-text-muted text-sm">Effective date: {EFFECTIVE_DATE}</p>
+      <p className="text-ink-subtle text-sm">Effective date: {EFFECTIVE_DATE}</p>
 
-      <p className="text-text-secondary leading-relaxed">
+      <p className="text-ink-muted leading-relaxed">
         These Terms of Service (the &quot;Terms&quot;) govern your access to and use of Atlas
         Circular, including the website,
         dashboards, alerts, and API (collectively, the &quot;Service&quot;), operated by {ENTITY}. By
@@ -63,7 +63,7 @@ export default function TermsPage() {
           systems (including large language models) and may be incomplete, out of date, or
           incorrect.
         </p>
-        <p className="text-text-primary font-medium">
+        <p className="text-ink font-medium">
           You must independently verify any information against the official primary source before
           relying on it, and you should consult qualified counsel regarding your specific compliance
           obligations. You are solely responsible for your compliance decisions.
@@ -83,7 +83,7 @@ export default function TermsPage() {
         <p>
           The Service offers a free tier and paid subscriptions (&quot;Pro&quot;), as described on
           our{' '}
-          <Link href="/pricing" className="text-green-accent hover:underline">
+          <Link href="/pricing" className="text-action hover:underline">
             pricing page
           </Link>
           . Paid plans are billed in advance on a monthly or annual basis through our third-party
@@ -144,7 +144,7 @@ export default function TermsPage() {
             href="https://openstates.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-green-accent hover:underline"
+            className="text-action hover:underline"
           >
             Open States
           </a>{' '}
@@ -167,7 +167,7 @@ export default function TermsPage() {
           We collect and process account and usage information to operate the Service, including email
           for authentication and alerts. We do not sell your personal information. You may unsubscribe
           from non-essential emails at any time. For questions about data handling,{' '}
-          <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+          <a href="mailto:kenny@atlascircular.com" className="text-action hover:underline">
             contact us
           </a>
           .
@@ -223,20 +223,20 @@ export default function TermsPage() {
       <Section n={15} title="Contact">
         <p>
           For questions about these Terms,{' '}
-          <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+          <a href="mailto:kenny@atlascircular.com" className="text-action hover:underline">
             contact us
           </a>
           .
         </p>
       </Section>
 
-      <footer className="border-t border-border-default pt-8 text-sm text-text-muted">
+      <footer className="border-t border-rule pt-8 text-sm text-ink-subtle">
         See also our{' '}
-        <Link href="/faq" className="text-green-accent hover:underline">
+        <Link href="/faq" className="text-action hover:underline">
           FAQ
         </Link>{' '}
         and{' '}
-        <Link href="/methodology" className="text-green-accent hover:underline">
+        <Link href="/methodology" className="text-action hover:underline">
           methodology
         </Link>
         .

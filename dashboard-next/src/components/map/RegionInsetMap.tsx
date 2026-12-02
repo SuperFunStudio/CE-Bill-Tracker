@@ -186,7 +186,7 @@ export function RegionInsetMap({
   };
 
   if (!topo || !projection) {
-    return <div className="bg-bg-secondary rounded-lg animate-pulse" style={{ height }} />;
+    return <div className="bg-raised rounded-lg animate-pulse" style={{ height }} />;
   }
 
   const countOf = (id: string) => countsByIso ? (countsByIso[id] ?? 0) : 20;
@@ -194,7 +194,7 @@ export function RegionInsetMap({
 
   return (
     <div>
-      <div className="relative rounded-lg border border-border-default" style={{ height, background: palette.ocean }}>
+      <div className="relative rounded-lg border border-rule" style={{ height, background: palette.ocean }}>
         {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
         <ComposableMap width={VB_W} height={VB_H} projection={projection as any} style={{ width: '100%', height: '100%' }}>
           <Geographies geography={topo}>
@@ -250,19 +250,19 @@ export function RegionInsetMap({
           </Geographies>
         </ComposableMap>
         {onCountrySelect && (
-          <div className="pointer-events-none absolute left-2 top-2 rounded-md bg-bg-primary/90 px-2.5 py-1.5 text-xs shadow-sm backdrop-blur-sm">
+          <div className="pointer-events-none absolute left-2 top-2 rounded-md bg-bg px-2.5 py-1.5 text-xs backdrop-blur-sm">
             {hover && hoverCode ? (
-              <span className="text-text-primary">
+              <span className="text-ink">
                 <span className="font-semibold">{regionLabel(hoverCode)}</span>
                 {' · '}{fmtCount(countOf(hover))} {countOf(hover) === 1 ? 'enacted law' : MAP_METRIC}
               </span>
             ) : (
-              <span className="text-text-muted">{verb === 'tap' ? 'Tap' : 'Click'} a country to filter</span>
+              <span className="text-ink-subtle">{verb === 'tap' ? 'Tap' : 'Click'} a country to filter</span>
             )}
           </div>
         )}
       </div>
-      {caption && <div className="mt-1 text-center text-meta text-text-muted">{caption}</div>}
+      {caption && <div className="mt-1 text-center text-meta text-ink-subtle">{caption}</div>}
     </div>
   );
 }

@@ -53,31 +53,31 @@ export function HomeVariantVote() {
     <div
       role="dialog"
       aria-label="New homepage feedback"
-      className="fixed bottom-4 right-4 z-50 max-w-[min(340px,calc(100vw-2rem))] rounded-xl border border-border-default bg-bg-secondary shadow-panel p-4 animate-[voteIn_.35s_ease-out]"
+      className="fixed bottom-4 right-4 z-50 max-w-[min(340px,calc(100vw-2rem))] rounded-lg border border-rule bg-raised shadow-panel p-4 animate-[voteIn_.35s_ease-out]"
     >
       {phase === 'thanks' ? (
-        <p className="text-sm text-text-primary">Thanks — noted. 🙏</p>
+        <p className="text-sm text-ink">Thanks — noted. 🙏</p>
       ) : (
         <>
           <button
             onClick={() => setPhase('hidden')}
             aria-label="Dismiss"
-            className="absolute top-2.5 right-3 text-text-muted hover:text-text-primary text-lg leading-none"
+            className="absolute top-2.5 right-3 text-ink-subtle hover:text-ink text-lg leading-none"
           >
             &times;
           </button>
-          <p className="text-sm text-text-primary font-medium pr-5">We&apos;re trying out a new look</p>
-          <p className="text-xs text-text-secondary mt-1">Exploring every bill as one interactive map. What do you think?</p>
+          <p className="text-sm text-ink font-medium pr-5">We&apos;re trying out a new look</p>
+          <p className="text-xs text-ink-muted mt-1">Exploring every bill as one interactive map. What do you think?</p>
           <div className="mt-3 flex items-center gap-2">
             <button
               onClick={() => vote('up')}
-              className="flex-1 rounded-lg border border-green-accent/40 bg-green-hero text-text-primary text-sm font-medium py-2 hover:border-green-accent transition-colors"
+              className="flex-1 rounded-lg border border-green-accent/40 bg-action-tint text-ink text-sm font-medium py-2 hover:border-action transition-colors"
             >
               👍 Like it
             </button>
             <button
               onClick={() => vote('down')}
-              className="flex-1 rounded-lg border border-border-default bg-bg-primary text-text-secondary text-sm font-medium py-2 hover:text-text-primary transition-colors"
+              className="flex-1 rounded-lg border border-rule bg-bg text-ink-muted text-sm font-medium py-2 hover:text-ink transition-colors"
             >
               👎 Prefer the old one
             </button>

@@ -73,9 +73,9 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
   }, [cells]);
 
   if (error) return <p className="text-sm text-error">{error}</p>;
-  if (!cells) return <div className="h-64 w-full animate-pulse rounded-lg bg-bg-tertiary" />;
+  if (!cells) return <div className="h-64 w-full animate-pulse rounded-lg bg-surface" />;
   if (materials.length === 0) {
-    return <p className="text-text-muted text-sm">No classified coverage to chart yet.</p>;
+    return <p className="text-ink-subtle text-sm">No classified coverage to chart yet.</p>;
   }
 
   return (
@@ -92,13 +92,13 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
         <table className="w-full border-collapse text-xs">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 bg-bg-secondary p-2 text-left font-medium text-text-muted">
+              <th className="sticky left-0 z-10 bg-raised p-2 text-left font-medium text-ink-subtle">
                 Material
               </th>
               {instruments.map((inst) => (
                 <th
                   key={inst}
-                  className="p-2 text-center font-medium text-text-secondary align-bottom whitespace-nowrap"
+                  className="p-2 text-center font-medium text-ink-muted align-bottom whitespace-nowrap"
                 >
                   {formatInstrumentType(inst)}
                 </th>
@@ -108,7 +108,7 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
           <tbody>
             {materials.map((mat) => (
               <tr key={mat}>
-                <td className="sticky left-0 z-10 bg-bg-secondary p-2 text-left text-text-secondary whitespace-nowrap">
+                <td className="sticky left-0 z-10 bg-raised p-2 text-left text-ink-muted whitespace-nowrap">
                   {formatMaterial(mat)}
                 </td>
                 {instruments.map((inst) => {
@@ -117,7 +117,7 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
                   return (
                     <td
                       key={inst}
-                      className={`border border-border-default p-0 text-center tabular-nums ${
+                      className={`border border-rule p-0 text-center tabular-nums ${
                         clickable ? 'cursor-pointer hover:ring-1 hover:ring-inset hover:ring-action' : ''
                       }`}
                       style={sequentialFill(count, max)}
@@ -137,7 +137,7 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
                           {count}
                         </button>
                       ) : (
-                        <span className="block p-2 text-text-muted/70">·</span>
+                        <span className="block p-2 text-ink-subtle">·</span>
                       )}
                     </td>
                   );
@@ -148,12 +148,12 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
         </table>
       </div>
 
-      <p className="text-text-muted text-xs leading-relaxed">
+      <p className="text-ink-subtle text-xs leading-relaxed">
         Each cell counts EPR-relevant bills applying that instrument to that material; a bill spanning
         several materials counts in each. Shading is relative, not linear — read the number, not just the
         tint. The blank cells are the live signal — a material with deposit-return precedent but an empty
         EPR column is where the next bills tend to land. Auto-classified at a 0.7 confidence floor.
-        <span className="text-text-secondary"> Select a cell to see its bills.</span>
+        <span className="text-ink-muted"> Select a cell to see its bills.</span>
       </p>
 
       <BillDrilldownPanel

@@ -23,9 +23,9 @@ export function EmptyState({ icon, title, body, action, className = '' }: EmptyS
     <div
       className={`surface-inset flex flex-col items-center justify-center gap-2 px-6 py-10 text-center ${className}`}
     >
-      {icon && <div className="text-text-muted">{icon}</div>}
-      <p className="text-body font-medium text-text-primary">{title}</p>
-      {body && <p className="text-meta text-text-secondary max-w-prose">{body}</p>}
+      {icon && <div className="text-ink-subtle">{icon}</div>}
+      <p className="text-body font-medium text-ink">{title}</p>
+      {body && <p className="text-meta text-ink-muted max-w-prose">{body}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );

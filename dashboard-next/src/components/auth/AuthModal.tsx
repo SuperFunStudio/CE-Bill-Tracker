@@ -102,25 +102,25 @@ export function AuthModal() {
       onClick={dismiss}
     >
       <div
-        className="w-full max-w-md rounded-xl bg-bg-secondary border border-border-default shadow-2xl p-6 space-y-4"
+        className="w-full max-w-md rounded-lg bg-raised border border-rule shadow-pop p-6 space-y-4"
         onClick={e => e.stopPropagation()}
       >
         {verifySent ? (
           <div className="space-y-4 text-center">
-            <h2 className="font-serif text-xl text-text-primary">Check your email</h2>
-            <p className="text-text-secondary text-sm leading-relaxed">
-              We sent a verification link to <span className="text-text-primary font-medium">{email}</span>.
+            <h2 className="font-serif text-xl text-ink">Check your email</h2>
+            <p className="text-ink-muted text-sm leading-relaxed">
+              We sent a verification link to <span className="text-ink font-medium">{email}</span>.
               Confirm your address with it to activate your account.
             </p>
             <button
               onClick={async () => { try { await resendVerification(); setResent(true); } catch { /* ignore */ } }}
-              className="text-green-accent text-sm hover:underline"
+              className="text-action text-sm hover:underline"
             >
               {resent ? 'Verification email resent ✓' : 'Resend the email'}
             </button>
             <button
               onClick={dismiss}
-              className="w-full bg-green-accent text-bg-primary font-semibold px-5 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity"
+              className="w-full bg-action text-bg font-semibold px-5 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity"
             >
               Got it
             </button>
@@ -128,10 +128,10 @@ export function AuthModal() {
         ) : (
         <>
         <div>
-          <h2 className="font-serif text-xl text-text-primary">
+          <h2 className="font-serif text-xl text-ink">
             {mode === 'signin' ? 'Sign in' : 'Create your account'}
           </h2>
-          <p className="text-text-muted text-sm mt-1">
+          <p className="text-ink-subtle text-sm mt-1">
             {mode === 'signin'
               ? 'Access your Pro features and the full Design Guide.'
               : 'Create a free account — upgrade to Pro when you need the full guide.'}
@@ -141,7 +141,7 @@ export function AuthModal() {
         <button
           onClick={google}
           disabled={busy}
-          className="w-full flex items-center justify-center gap-2 rounded-lg border border-border-default bg-bg-primary px-4 py-2 text-sm font-medium text-text-primary hover:border-green-accent transition-colors disabled:opacity-60"
+          className="w-full flex items-center justify-center gap-2 rounded-lg border border-rule bg-bg px-4 py-2 text-sm font-medium text-ink hover:border-action transition-colors disabled:opacity-60"
         >
           <GoogleGlyph />
           Continue with Google
@@ -150,30 +150,30 @@ export function AuthModal() {
         <button
           onClick={microsoft}
           disabled={busy}
-          className="w-full flex items-center justify-center gap-2 rounded-lg border border-border-default bg-bg-primary px-4 py-2 text-sm font-medium text-text-primary hover:border-green-accent transition-colors disabled:opacity-60"
+          className="w-full flex items-center justify-center gap-2 rounded-lg border border-rule bg-bg px-4 py-2 text-sm font-medium text-ink hover:border-action transition-colors disabled:opacity-60"
         >
           <MicrosoftGlyph />
           Continue with Microsoft
         </button>
 
-        <div className="flex items-center gap-3 text-text-muted text-xs">
-          <span className="h-px flex-1 bg-border-default" /> or <span className="h-px flex-1 bg-border-default" />
+        <div className="flex items-center gap-3 text-ink-subtle text-xs">
+          <span className="h-px flex-1 bg-rule" /> or <span className="h-px flex-1 bg-rule" />
         </div>
 
         <form onSubmit={submit} className="space-y-3">
           <div className="flex flex-col gap-1">
-            <label className="text-text-muted text-xs uppercase">Email</label>
+            <label className="text-ink-subtle text-xs uppercase">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="bg-bg-primary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+              className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-text-muted text-xs uppercase">Password</label>
+            <label className="text-ink-subtle text-xs uppercase">Password</label>
             <input
               type="password"
               required
@@ -181,7 +181,7 @@ export function AuthModal() {
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="At least 6 characters"
-              className="bg-bg-primary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+              className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
             />
           </div>
           {error && <p className="text-urgency-high text-sm">{error}</p>}
@@ -193,7 +193,7 @@ export function AuthModal() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full bg-green-accent text-bg-primary font-semibold px-5 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
+            className="w-full bg-action text-bg font-semibold px-5 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
           >
             {busy ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}
           </button>
@@ -202,7 +202,7 @@ export function AuthModal() {
               type="button"
               onClick={forgotPassword}
               disabled={busy}
-              className="text-text-muted text-xs hover:text-green-accent transition-colors disabled:opacity-60"
+              className="text-ink-subtle text-xs hover:text-action transition-colors disabled:opacity-60"
             >
               Forgot password?
             </button>
@@ -212,11 +212,11 @@ export function AuthModal() {
         <div className="flex items-center justify-between text-xs">
           <button
             onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setError(''); setResetSent(false); }}
-            className="text-green-accent hover:underline"
+            className="text-action hover:underline"
           >
             {mode === 'signin' ? 'Need an account? Sign up' : 'Have an account? Sign in'}
           </button>
-          <button onClick={dismiss} className="text-text-muted hover:text-text-secondary">
+          <button onClick={dismiss} className="text-ink-subtle hover:text-ink-muted">
             Cancel
           </button>
         </div>

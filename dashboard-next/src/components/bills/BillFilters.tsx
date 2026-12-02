@@ -184,14 +184,14 @@ function Select({
         <select
           value={value}
           onChange={e => onChange(e.target.value)}
-          className="w-full appearance-none cursor-pointer rounded-none border-0 border-b border-text-primary/30 bg-transparent pl-0 pr-5 py-1 text-sm text-text-primary focus:outline-none focus:border-text-primary [&>option]:bg-bg-secondary [&>option]:text-text-primary"
+          className="w-full appearance-none cursor-pointer rounded-none border-0 border-b border-ink bg-transparent pl-0 pr-5 py-1 text-sm text-ink focus:outline-none focus:border-ink [&>option]:bg-raised [&>option]:text-ink"
         >
           <option value="">{placeholder}</option>
           {options.map(o => (
             <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </select>
-        <ChevronDownIcon className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-text-muted text-sm" />
+        <ChevronDownIcon className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-ink-subtle text-sm" />
       </div>
     </div>
   );
@@ -248,13 +248,13 @@ export function MultiSelect({
           onClick={() => setOpen(o => !o)}
           aria-haspopup="listbox"
           aria-expanded={open}
-          className="w-full flex items-center cursor-pointer rounded-none border-0 border-b border-text-primary/30 bg-transparent pl-0 pr-5 py-1 text-sm text-left focus:border-text-primary"
+          className="w-full flex items-center cursor-pointer rounded-none border-0 border-b border-ink bg-transparent pl-0 pr-5 py-1 text-sm text-left focus:border-ink"
         >
-          <span className={`truncate ${values.length ? 'text-text-primary' : 'text-text-muted'}`}>{summary}</span>
+          <span className={`truncate ${values.length ? 'text-ink' : 'text-ink-subtle'}`}>{summary}</span>
         </button>
-        <ChevronDownIcon className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-text-muted text-sm" />
+        <ChevronDownIcon className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-ink-subtle text-sm" />
         {open && (
-          <div className="absolute left-0 z-30 mt-1 w-max min-w-full max-h-60 overflow-y-auto rounded-md border border-border-default bg-bg-secondary shadow-lg p-1">
+          <div className="absolute left-0 z-30 mt-1 w-max min-w-full max-h-60 overflow-y-auto rounded-md border border-rule bg-raised shadow-pop p-1">
             {options.map(o => {
               const on = values.includes(o.value);
               return (
@@ -262,13 +262,13 @@ export function MultiSelect({
                   key={o.value}
                   type="button"
                   onClick={() => toggle(o.value)}
-                  className={`w-full flex items-center gap-2 rounded px-2 py-1.5 text-sm text-left whitespace-nowrap hover:bg-bg-primary ${
-                    on ? 'text-text-primary font-medium' : 'text-text-secondary'
+                  className={`w-full flex items-center gap-2 rounded px-2 py-1.5 text-sm text-left whitespace-nowrap hover:bg-bg ${
+                    on ? 'text-ink font-medium' : 'text-ink-muted'
                   }`}
                 >
                   <span
                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                      on ? 'border-text-primary bg-text-primary text-bg-primary' : 'border-border-default'
+                      on ? 'border-ink bg-ink text-bg' : 'border-rule'
                     }`}
                   >
                     {on && <CheckIcon className="text-meta" />}
@@ -308,13 +308,13 @@ function DateInput({
           type="date"
           value={value}
           onChange={e => onChange(e.target.value)}
-          className="w-full appearance-none cursor-pointer rounded-none border-0 border-b border-text-primary/30 bg-transparent px-0 py-1 pr-6 text-sm text-text-primary focus:outline-none focus:border-text-primary [color-scheme:light] dark:[color-scheme:dark] [&::-webkit-calendar-picker-indicator]:hidden"
+          className="w-full appearance-none cursor-pointer rounded-none border-0 border-b border-ink bg-transparent px-0 py-1 pr-6 text-sm text-ink focus:outline-none focus:border-ink [color-scheme:light] dark:[color-scheme:dark] [&::-webkit-calendar-picker-indicator]:hidden"
         />
         <button
           type="button"
           aria-label={`Open ${label.toLowerCase()} date picker`}
           onClick={openPicker}
-          className="absolute inset-y-0 right-0 flex items-center pl-2 text-text-muted transition-colors hover:text-text-primary"
+          className="absolute inset-y-0 right-0 flex items-center pl-2 text-ink-subtle transition-colors hover:text-ink"
         >
           <CalendarIcon className="text-base" />
         </button>
@@ -485,7 +485,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
   // Filters popover · Reset, with the host's trailing controls (scope, export) at the right end.
   if (showRegion) {
     const showToolbarState = !hideState && regions.includes('US');
-    const pill = 'inline-flex h-8 items-center gap-1.5 rounded-md border border-border-default bg-bg-secondary px-2.5 text-sm text-text-primary transition-colors hover:border-text-muted';
+    const pill = 'inline-flex h-8 items-center gap-1.5 rounded-md border border-rule bg-raised px-2.5 text-sm text-ink transition-colors hover:border-ink-subtle';
     return (
       <div className="flex min-h-12 flex-wrap items-center gap-2 py-2">
         <RegionFilter selected={regions} onChange={setRegions} variant="toolbar" />
@@ -495,12 +495,12 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
               value={filters.state}
               onChange={e => set({ state: e.target.value })}
               aria-label="State"
-              className={`${pill} appearance-none cursor-pointer pr-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-action [&>option]:bg-bg-secondary`}
+              className={`${pill} appearance-none cursor-pointer pr-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-action [&>option]:bg-raised`}
             >
               <option value="">All states</option>
               {stateOptions.map(o => <option key={o.value} value={o.value}>{STATE_NAMES[o.value]}</option>)}
             </select>
-            <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-text-muted text-sm" />
+            <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-subtle text-sm" />
           </div>
         )}
         <div className="relative" ref={moreRef}>
@@ -513,9 +513,9 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
           >
             Filters
             {secondaryActiveCount > 0 && (
-              <span className="rounded-full bg-text-primary text-bg-primary text-[11px] leading-none px-1.5 py-0.5 tabular-nums">{secondaryActiveCount}</span>
+              <span className="rounded-md bg-ink text-bg text-[11px] leading-none px-1.5 py-0.5 tabular-nums">{secondaryActiveCount}</span>
             )}
-            <ChevronDownIcon className={`text-text-muted text-sm transition-transform ${showMore ? 'rotate-180' : ''}`} />
+            <ChevronDownIcon className={`text-ink-subtle text-sm transition-transform ${showMore ? 'rotate-180' : ''}`} />
           </button>
           {showMore && (
             <div
@@ -528,7 +528,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
               </div>
               {/* On a phone the toolbar is just Regions · Filters; the trailing actions live here. */}
               {trailing && (
-                <div className="mt-4 flex items-center gap-4 border-t border-border-default pt-3 sm:hidden">{trailing}</div>
+                <div className="mt-4 flex items-center gap-4 border-t border-rule pt-3 sm:hidden">{trailing}</div>
               )}
             </div>
           )}
@@ -538,7 +538,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
             // Reset clears the facets AND the region selection — the region lives here now, so its
             // reset belongs on this bar too (there's no global region bar on the home page).
             onClick={() => { reset(); if (regions.length) setRegions([]); }}
-            className="h-8 px-2 text-sm text-text-muted underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+            className="h-8 px-2 text-sm text-ink-subtle underline-offset-2 transition-colors hover:text-ink hover:underline"
           >
             Reset ({activeCount + (regions.length > 0 ? 1 : 0)})
           </button>
@@ -549,7 +549,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
   }
 
   return (
-    <div className="space-y-4 border-y border-text-primary/15 py-4">
+    <div className="space-y-4 border-y border-ink py-4">
       {/* Search — omitted on the unified Explore surface, which hosts the adaptive search/ask bar. */}
       {!hideSearch && (
         <div className="flex flex-col gap-1">
@@ -560,12 +560,12 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
               value={filters.search}
               onChange={e => set({ search: e.target.value })}
               placeholder={`Search e.g. ${SEARCH_EXAMPLES[exampleIdx]}`}
-              className="w-full rounded-none border-0 border-b border-text-primary/30 bg-transparent px-0 py-1 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-text-primary pr-8"
+              className="w-full rounded-none border-0 border-b border-ink bg-transparent px-0 py-1 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-ink pr-8"
             />
             {filters.search && (
               <button
                 onClick={() => set({ search: '' })}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary text-sm leading-none"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink text-sm leading-none"
                 aria-label="Clear search"
               >
                 <CloseIcon />
@@ -602,7 +602,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
         <button
           onClick={reset}
           disabled={activeCount === 0}
-          className="rounded-full border border-border-default px-3 py-1 text-meta text-text-secondary transition-colors hover:border-text-primary/40 hover:text-text-primary disabled:opacity-40 disabled:hover:border-border-default disabled:hover:text-text-secondary"
+          className="rounded border border-rule px-3 py-1 text-meta text-ink-muted transition-colors hover:border-ink hover:text-ink disabled:opacity-40 disabled:hover:border-rule disabled:hover:text-ink-muted"
         >
           Reset{activeCount ? ` (${activeCount})` : ''}
         </button>

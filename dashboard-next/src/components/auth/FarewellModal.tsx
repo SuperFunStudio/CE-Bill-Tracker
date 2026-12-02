@@ -85,12 +85,12 @@ export function FarewellModal() {
       onClick={dismiss}
     >
       <div
-        className="w-full max-w-md rounded-xl bg-bg-secondary border border-border-default shadow-2xl p-6 space-y-4"
+        className="w-full max-w-md rounded-lg bg-raised border border-rule shadow-pop p-6 space-y-4"
         onClick={e => e.stopPropagation()}
       >
         <div>
-          <h2 className="font-serif text-xl text-text-primary">You&apos;re signed out 👋</h2>
-          <p className="text-text-muted text-sm mt-1">Good to have you here. Come back when the laws move.</p>
+          <h2 className="font-serif text-xl text-ink">You&apos;re signed out 👋</h2>
+          <p className="text-ink-subtle text-sm mt-1">Good to have you here. Come back when the laws move.</p>
         </div>
 
         {outcome ? (
@@ -99,20 +99,20 @@ export function FarewellModal() {
               Before you go — a win worth sharing
             </p>
             {metric && (
-              <p className="font-serif text-2xl font-bold text-text-primary leading-tight">
+              <p className="font-serif text-2xl font-bold text-ink leading-tight">
                 {metric}
               </p>
             )}
             {outcome.metric_label && (
-              <p className="text-text-secondary text-sm leading-snug">
+              <p className="text-ink-muted text-sm leading-snug">
                 {clip(outcome.metric_label, 70)}
               </p>
             )}
-            <p className="text-text-secondary text-body leading-relaxed">
+            <p className="text-ink-muted text-body leading-relaxed">
               {clip(outcome.summary, 180)}
             </p>
-            <p className="text-text-muted text-xs">
-              {lawLabel && <span className="font-medium text-text-secondary">{lawLabel}</span>}
+            <p className="text-ink-subtle text-xs">
+              {lawLabel && <span className="font-medium text-ink-muted">{lawLabel}</span>}
               {outcome.source_url && (
                 <>
                   {lawLabel ? ' · ' : ''}
@@ -120,7 +120,7 @@ export function FarewellModal() {
                     href={outcome.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-green-accent hover:underline"
+                    className="text-action hover:underline"
                   >
                     Source{outcome.source_name ? `: ${outcome.source_name}` : ''} ↗
                   </a>
@@ -129,26 +129,26 @@ export function FarewellModal() {
             </p>
           </div>
         ) : loaded ? (
-          <p className="text-text-secondary text-body">
+          <p className="text-ink-muted text-body">
             Real laws are changing what gets made and what gets thrown away every month — come back
             any time to see what&apos;s next.
           </p>
         ) : (
-          <div className="h-24 animate-pulse rounded-lg bg-bg-tertiary" />
+          <div className="h-24 animate-pulse rounded-lg bg-surface" />
         )}
 
         <div className="flex items-center gap-2">
           {outcome && (
             <button
               onClick={copyShare}
-              className="flex-1 rounded-lg border border-green-accent bg-green-dark px-4 py-2 text-sm font-medium text-green-accent hover:opacity-90 transition-opacity"
+              className="flex-1 rounded-lg border border-action bg-action-tint px-4 py-2 text-sm font-medium text-action hover:opacity-90 transition-opacity"
             >
               {copied ? 'Copied to share ✓' : 'Copy to share'}
             </button>
           )}
           <button
             onClick={dismiss}
-            className="flex-1 rounded-lg bg-green-accent text-bg-primary font-semibold px-4 py-2 text-sm hover:opacity-90 transition-opacity"
+            className="flex-1 rounded-lg bg-action text-bg font-semibold px-4 py-2 text-sm hover:opacity-90 transition-opacity"
           >
             Done
           </button>

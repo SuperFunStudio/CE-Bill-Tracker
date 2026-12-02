@@ -27,7 +27,7 @@ export function GlobalRegionBar() {
   const { regions, setRegions } = useRegion();
   const sole = regions.length === 1 ? regions[0] : null;
   return (
-    <div className="border-b border-border-default bg-bg-secondary">
+    <div className="border-b border-rule bg-raised">
       {/* flex-wrap so that on a narrow phone the "View … page" link drops to its own line instead of
           pushing past the viewport edge (it's whitespace-nowrap, so it can't break mid-label). */}
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-2 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -37,7 +37,7 @@ export function GlobalRegionBar() {
         {regions.length > 0 && (
           <button
             onClick={() => setRegions([])}
-            className="shrink-0 text-xs text-text-muted hover:text-text-primary underline underline-offset-2 whitespace-nowrap"
+            className="shrink-0 text-xs text-ink-subtle hover:text-ink underline underline-offset-2 whitespace-nowrap"
           >
             Clear filter
           </button>
@@ -45,7 +45,7 @@ export function GlobalRegionBar() {
         {sole && (
           <Link
             href={regionProfileHref(sole)}
-            className="w-full sm:w-auto sm:ml-auto shrink-0 text-sm text-green-accent hover:underline truncate max-w-full"
+            className="w-full sm:w-auto sm:ml-auto shrink-0 text-sm text-action hover:underline truncate max-w-full"
           >
             {sole === 'US' ? 'View state standings' : `View ${regionLabel(sole)} page`} &rarr;
           </Link>

@@ -108,9 +108,9 @@ const SUBSCRIBE_MATERIAL: Record<string, string> = {
 };
 
 const PRIMARY_BTN =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-green-accent text-bg-primary px-4 py-2 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60';
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-action text-bg px-4 py-2 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60';
 
-const LBL = 'text-meta uppercase tracking-wider text-text-muted';
+const LBL = 'font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle';
 
 export default function PackagingStudioPage() {
   // ---- the spec ----
@@ -401,8 +401,8 @@ export default function PackagingStudioPage() {
           <GuidesTabs />
         </div>
         <div className="surface-card p-6 mt-6 space-y-3 text-center">
-          <h2 className="font-serif text-xl text-text-primary">A Pro membership feature</h2>
-          <p className="text-text-secondary max-w-xl mx-auto">
+          <h2 className="font-serif text-xl text-ink">A Pro membership feature</h2>
+          <p className="text-ink-muted max-w-xl mx-auto">
             The Packaging Studio prices your package against live producer-fee schedules and hands you
             the exact compliance punch list. It&apos;s included with a Pro membership.
           </p>
@@ -411,12 +411,12 @@ export default function PackagingStudioPage() {
               <button
                 type="button"
                 onClick={openAuth}
-                className="rounded-full border border-border-default px-5 py-2 text-sm text-text-secondary hover:text-text-primary"
+                className="rounded-md border border-rule px-5 py-2 text-sm text-ink-muted hover:text-ink"
               >
                 Sign in
               </button>
             )}
-            <Link href="/pricing" className="rounded-full bg-green-accent px-5 py-2 text-sm font-medium text-bg-primary hover:opacity-90">
+            <Link href="/pricing" className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90">
               See memberships
             </Link>
           </div>
@@ -438,7 +438,7 @@ export default function PackagingStudioPage() {
 
         {/* Honest, non-blocking scope note when a non-CA schedule is active — one line, not a banner stack. */}
         {scheduleId !== 'ca' && (
-          <p className="text-meta text-text-muted">
+          <p className="text-meta text-ink-subtle">
             Pricing against {activeSchedule.engine.program}. Obligation tracking (the punch list and
             markets below) is US-state only today.
           </p>
@@ -459,10 +459,10 @@ export default function PackagingStudioPage() {
 
         <div className="grid gap-5 lg:grid-cols-2 items-start">
           {/* ================= LEFT · The package ================= */}
-          <section className="rounded-panel border border-border-default bg-bg-secondary p-4 space-y-4">
+          <section className="rounded-panel border border-rule bg-raised p-4 space-y-4">
             <div className="flex items-baseline justify-between">
               <span className={LBL}>The package</span>
-              <span className="font-mono text-meta text-text-muted">{totalGrams} g total</span>
+              <span className="font-mono text-meta text-ink-subtle">{totalGrams} g total</span>
             </div>
 
             {/* The package, drawn as the forms it's made of */}
@@ -474,21 +474,21 @@ export default function PackagingStudioPage() {
                 const qc = quote.components.find((q) => q.key === c.key);
                 const form = c.form ?? formForCategory(qc?.category);
                 return (
-                  <div key={c.key} className="rounded-lg border border-border-default bg-bg-tertiary p-3 space-y-2.5">
+                  <div key={c.key} className="rounded-lg border border-rule bg-surface p-3 space-y-2.5">
                     <div className="flex items-center gap-2">
                       <PackageGlyph
                         form={form}
-                        className={`w-6 h-6 shrink-0 ${qc && !qc.recyclable ? 'text-urgency-medium' : 'text-text-secondary'}`}
+                        className={`w-6 h-6 shrink-0 ${qc && !qc.recyclable ? 'text-urgency-medium' : 'text-ink-muted'}`}
                       />
                       <input
                         type="text"
                         value={c.name}
                         onChange={(e) => updateComponent(c.key, { name: e.target.value })}
-                        className="flex-1 min-w-0 rounded-sm bg-transparent text-sm font-semibold text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-action"
+                        className="flex-1 min-w-0 rounded-sm bg-transparent text-sm font-semibold text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-action"
                         aria-label="Component name"
                       />
                       {qc && (
-                        <span className="shrink-0 font-mono text-meta text-text-muted">
+                        <span className="shrink-0 font-mono text-meta text-ink-subtle">
                           {fmt.money(qc.cents_per_package)}/pkg
                         </span>
                       )}
@@ -496,7 +496,7 @@ export default function PackagingStudioPage() {
                         <button
                           type="button"
                           onClick={() => removeComponent(c.key)}
-                          className="shrink-0 text-text-muted hover:text-urgency-high text-base leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
+                          className="shrink-0 text-ink-subtle hover:text-urgency-high text-base leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
                           aria-label={`Remove ${c.name}`}
                           title="Remove component"
                         >
@@ -509,7 +509,7 @@ export default function PackagingStudioPage() {
                       <select
                         value={c.material}
                         onChange={(e) => setMaterial(c.key, e.target.value)}
-                        className="w-full rounded-md border border-border-default bg-bg-primary px-2 py-1.5 text-xs text-text-primary focus:outline-none focus:ring-2 focus:ring-green-accent/50"
+                        className="w-full rounded-md border border-rule bg-bg px-2 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-green-accent/50"
                         aria-label="Material format"
                       >
                         {families.map((g) => (
@@ -522,7 +522,7 @@ export default function PackagingStudioPage() {
                           </optgroup>
                         ))}
                       </select>
-                      <label className="flex items-center gap-1.5 text-xs text-text-secondary" htmlFor={`g-${c.key}`}>
+                      <label className="flex items-center gap-1.5 text-xs text-ink-muted" htmlFor={`g-${c.key}`}>
                         <input
                           id={`g-${c.key}`}
                           type="number"
@@ -530,7 +530,7 @@ export default function PackagingStudioPage() {
                           step={1}
                           value={c.grams}
                           onChange={(e) => updateComponent(c.key, { grams: Number(e.target.value) || 0 })}
-                          className="w-16 rounded-md border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-primary focus:outline-none focus:ring-2 focus:ring-green-accent/50"
+                          className="w-16 rounded-md border border-rule bg-bg px-2 py-1 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-green-accent/50"
                         />
                         g
                       </label>
@@ -540,7 +540,7 @@ export default function PackagingStudioPage() {
                     <FormPicker value={form} onPick={(f) => setForm(c.key, f)} />
 
                     {qc && (
-                      <p className="text-meta text-text-muted">
+                      <p className="text-meta text-ink-subtle">
                         <span className={qc.recyclable ? 'text-risk-low' : 'text-urgency-medium'}>
                           {qc.recyclable ? '♻ recyclable' : '⚠ hard to recycle'}
                         </span>
@@ -551,7 +551,7 @@ export default function PackagingStudioPage() {
                     {/* Compare formats — the full curve, opt-in, single-hue (no rainbow) */}
                     {qc && qc.cost_curve.some((x) => x.same_family) && (
                       <details className="group">
-                        <summary className="cursor-pointer text-meta text-green-accent hover:opacity-80 list-none">
+                        <summary className="cursor-pointer text-meta text-action hover:opacity-80 list-none">
                           Compare {qc.category_label.toLowerCase()} formats →
                         </summary>
                         <div className="mt-2">
@@ -576,7 +576,7 @@ export default function PackagingStudioPage() {
             <button
               type="button"
               onClick={addComponent}
-              className="w-full rounded-lg border border-dashed border-border-default px-3 py-2 text-xs text-text-secondary hover:border-green-accent hover:text-green-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
+              className="w-full rounded-lg border border-dashed border-rule px-3 py-2 text-xs text-ink-muted hover:border-action hover:text-action transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
             >
               ＋ Add component
             </button>
@@ -593,12 +593,12 @@ export default function PackagingStudioPage() {
 
             {/* CI export — a Beta power feature, demoted behind a disclosure and the /account opt-in */}
             {betaEnabled && (
-              <details className="rounded-lg border border-border-default bg-bg-tertiary p-3">
-                <summary className="cursor-pointer text-xs text-text-secondary">
+              <details className="rounded-lg border border-rule bg-surface p-3">
+                <summary className="cursor-pointer text-xs text-ink-muted">
                   Export spec for engineering (packaging.yaml)
                 </summary>
                 <div className="mt-3 space-y-3">
-                  <p className="text-xs text-text-secondary leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     A robot check that re-runs on every code change and flags the build when a new law
                     makes this spec non-compliant.
                   </p>
@@ -606,26 +606,26 @@ export default function PackagingStudioPage() {
                     <button
                       type="button"
                       onClick={downloadYaml}
-                      className="rounded-md bg-green-accent px-3 py-1.5 text-xs font-medium text-bg-primary hover:opacity-90 transition-opacity"
+                      className="rounded-md bg-action px-3 py-1.5 text-xs font-medium text-bg hover:opacity-90 transition-opacity"
                     >
                       ↓ Download packaging.yaml
                     </button>
                     <button
                       type="button"
                       onClick={() => copy('link')}
-                      className="rounded-md border border-border-default bg-bg-secondary px-3 py-1.5 text-xs text-text-secondary hover:border-green-accent hover:text-text-primary transition-colors"
+                      className="rounded-md border border-rule bg-raised px-3 py-1.5 text-xs text-ink-muted hover:border-action hover:text-ink transition-colors"
                     >
                       {copied === 'link' ? 'Link copied ✓' : 'Copy studio link'}
                     </button>
                   </div>
                   <div className="relative">
-                    <pre className="rounded-lg border border-border-default bg-bg-primary p-3 pr-16 text-[11px] leading-relaxed text-text-secondary overflow-x-auto font-mono">
+                    <pre className="rounded-lg border border-rule bg-bg p-3 pr-16 text-[11px] leading-relaxed text-ink-muted overflow-x-auto font-mono">
                       {GITHUB_ACTIONS_SNIPPET}
                     </pre>
                     <button
                       type="button"
                       onClick={() => copy('snippet')}
-                      className="absolute top-2 right-2 rounded-md border border-border-default bg-bg-secondary px-2 py-1 text-meta text-text-secondary hover:border-green-accent hover:text-text-primary transition-colors"
+                      className="absolute top-2 right-2 rounded-md border border-rule bg-raised px-2 py-1 text-meta text-ink-muted hover:border-action hover:text-ink transition-colors"
                     >
                       {copied === 'snippet' ? 'Copied ✓' : 'Copy'}
                     </button>
@@ -638,14 +638,14 @@ export default function PackagingStudioPage() {
           {/* ================= RIGHT · What it costs & what you owe ================= */}
           <section className="space-y-4">
             {/* One number */}
-            <div className="rounded-panel border border-border-default bg-bg-secondary p-5">
+            <div className="rounded-panel border border-rule bg-raised p-5">
               <p className={LBL}>What it costs</p>
-              <div className="mt-1 font-mono text-4xl font-bold text-text-primary leading-none">
+              <div className="mt-1 font-mono text-4xl font-bold text-ink leading-none">
                 {hasUnits ? fmt.amount(t.annual_fee_usd as number) : fmt.money(t.cents_per_package)}
-                <span className="text-xl text-text-secondary font-normal">{hasUnits ? '/yr' : '/pkg'}</span>
-                {pathwaysLoading && <span className="ml-2 align-middle text-meta italic text-text-muted">refreshing…</span>}
+                <span className="text-xl text-ink-muted font-normal">{hasUnits ? '/yr' : '/pkg'}</span>
+                {pathwaysLoading && <span className="ml-2 align-middle text-meta italic text-ink-subtle">refreshing…</span>}
               </div>
-              <p className="mt-2 text-xs text-text-secondary">
+              <p className="mt-2 text-xs text-ink-muted">
                 {hasUnits ? (
                   <>
                     {fmt.money(t.cents_per_package)}/pkg · {(t.units_per_year != null ? formatCount(t.units_per_year) : '')} units/yr ·
@@ -660,9 +660,9 @@ export default function PackagingStudioPage() {
             {/* The single cheapest honest swap — one move, not a rainbow */}
             {bestSwap && (
               <div className="rounded-panel border border-risk-low bg-risk-low p-4 flex items-center justify-between gap-3">
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  Switch the <b className="text-text-primary">{bestSwap.name}</b> to{' '}
-                  <b className="text-text-primary">{bestSwap.to.label.split(' — ')[0]}</b>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  Switch the <b className="text-ink">{bestSwap.name}</b> to{' '}
+                  <b className="text-ink">{bestSwap.to.label.split(' — ')[0]}</b>
                   {bestSwap.to.recyclable && ' (recyclable)'} and save{' '}
                   <b className="text-risk-low">
                     {swapAnnual != null ? `${fmt.amount(swapAnnual)}/yr` : `${fmt.money(bestSwap.savePkg)}/pkg`}
@@ -694,8 +694,8 @@ export default function PackagingStudioPage() {
 
             {/* Handled obligations — power control, tucked into a disclosure */}
             {acknowledged.length > 0 && (
-              <details className="rounded-lg border border-border-default bg-bg-secondary p-3">
-                <summary className="cursor-pointer text-xs text-text-secondary">
+              <details className="rounded-lg border border-rule bg-raised p-3">
+                <summary className="cursor-pointer text-xs text-ink-muted">
                   Handled obligations ({acknowledged.length})
                 </summary>
                 <div className="mt-2.5 space-y-2.5">
@@ -703,13 +703,13 @@ export default function PackagingStudioPage() {
                     {acknowledged.map((a) => (
                       <span
                         key={a}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border-default bg-bg-tertiary px-2 py-0.5 text-xs text-text-secondary"
+                        className="inline-flex items-center gap-1.5 rounded border border-rule bg-surface px-2 py-0.5 text-xs text-ink-muted"
                       >
                         {a}
                         <button
                           type="button"
                           onClick={() => removeAck(a)}
-                          className="text-text-muted hover:text-urgency-high leading-none"
+                          className="text-ink-subtle hover:text-urgency-high leading-none"
                           aria-label={`Un-handle ${a}`}
                         >
                           ×
@@ -729,12 +729,12 @@ export default function PackagingStudioPage() {
                       value={ackDraft}
                       onChange={(e) => setAckDraft(e.target.value)}
                       placeholder="e.g. Circular Action Alliance"
-                      className="flex-1 min-w-0 rounded-md border border-border-default bg-bg-primary px-2.5 py-1.5 text-xs text-text-primary focus:outline-none focus:ring-2 focus:ring-green-accent/50"
+                      className="flex-1 min-w-0 rounded-md border border-rule bg-bg px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-green-accent/50"
                       aria-label="Mark an obligation handled"
                     />
                     <button
                       type="submit"
-                      className="shrink-0 rounded-md border border-border-default bg-bg-tertiary px-3 py-1.5 text-xs text-text-secondary hover:border-green-accent hover:text-text-primary transition-colors"
+                      className="shrink-0 rounded-md border border-rule bg-surface px-3 py-1.5 text-xs text-ink-muted hover:border-action hover:text-ink transition-colors"
                     >
                       Add
                     </button>
@@ -750,12 +750,12 @@ export default function PackagingStudioPage() {
         {/* ================= Subscribe — keep watching this package's laws ================= */}
         <section
           aria-labelledby="watch-laws-heading"
-          className="max-w-3xl rounded-panel border border-border-default bg-bg-secondary p-5"
+          className="max-w-3xl rounded-panel border border-rule bg-raised p-5"
         >
-          <h2 id="watch-laws-heading" className="font-serif text-xl text-text-primary">
+          <h2 id="watch-laws-heading" className="font-serif text-xl text-ink">
             Watch the laws shaping this package
           </h2>
-          <p className="mt-1 mb-5 text-sm text-text-secondary leading-relaxed">
+          <p className="mt-1 mb-5 text-sm text-ink-muted leading-relaxed">
             Free email alerts when legislation touching the materials in this spec moves in the markets
             you picked. Pre-scoped to this package below; adjust anything.
           </p>
@@ -764,7 +764,7 @@ export default function PackagingStudioPage() {
 
         {/* Honest scope note kept quiet at the foot when the region view isn't US. */}
         {!isUsView && scheduleId === 'ca' && (
-          <p className="text-meta text-text-muted">
+          <p className="text-meta text-ink-subtle">
             Fees are priced on California&apos;s SB-54 schedule (US states); switch the fee schedule
             above to price against another jurisdiction.
           </p>
@@ -781,10 +781,10 @@ export default function PackagingStudioPage() {
 // ---------------------------------------------------------------------------
 function PackageShelf({ components, quote }: { components: SpecComponent[]; quote: Quote }) {
   if (!components.length) {
-    return <p className="text-text-muted italic text-sm">Add a component to draw the package.</p>;
+    return <p className="text-ink-subtle italic text-sm">Add a component to draw the package.</p>;
   }
   return (
-    <div className="flex flex-wrap items-end justify-center gap-5 rounded-lg border border-border-default bg-bg-tertiary/60 px-4 py-5">
+    <div className="flex flex-wrap items-end justify-center gap-5 rounded-lg border border-rule bg-surface px-4 py-5">
       {components.map((c) => {
         const qc = quote.components.find((q) => q.key === c.key);
         const form = c.form ?? formForCategory(qc?.category);
@@ -793,9 +793,9 @@ function PackageShelf({ components, quote }: { components: SpecComponent[]; quot
           <div key={c.key} className="flex w-16 flex-col items-center gap-1.5">
             <PackageGlyph
               form={form}
-              className={`h-14 w-11 ${recyclable ? 'text-text-secondary' : 'text-urgency-medium'}`}
+              className={`h-14 w-11 ${recyclable ? 'text-ink-muted' : 'text-urgency-medium'}`}
             />
-            <span className="w-full truncate text-center text-meta text-text-muted" title={c.name}>
+            <span className="w-full truncate text-center text-meta text-ink-subtle" title={c.name}>
               {c.name || 'Part'}
             </span>
           </div>
@@ -820,8 +820,8 @@ function FormPicker({ value, onPick }: { value: string; onPick: (form: string) =
             title={f.label}
             className={`rounded-md border p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 ${
               on
-                ? 'border-green-accent bg-green-dark/40 text-green-accent'
-                : 'border-border-default bg-bg-primary text-text-muted hover:border-green-accent/60 hover:text-text-secondary'
+                ? 'border-action bg-green-dark/40 text-action'
+                : 'border-rule bg-bg text-ink-subtle hover:border-green-accent/60 hover:text-ink-muted'
             }`}
           >
             <PackageGlyph form={f.id} className="h-5 w-5" />
@@ -851,22 +851,22 @@ function CostCurve({ c, onSwap }: { c: QuoteComponent; onSwap: (materialId: stri
             disabled={alt.is_current}
             title={alt.is_current ? 'Current material' : `Swap to ${alt.label}`}
             className={`grid w-full grid-cols-[minmax(0,1fr)_5rem_4.5rem] items-center gap-2 rounded px-1 py-1 text-left transition-colors ${
-              alt.is_current ? 'bg-green-dark/40' : 'hover:bg-bg-secondary'
+              alt.is_current ? 'bg-green-dark/40' : 'hover:bg-raised'
             }`}
           >
             <span className="min-w-0 truncate text-xs">
-              <span className={alt.is_current ? 'font-semibold text-text-primary' : 'text-text-secondary'}>{alt.label}</span>
+              <span className={alt.is_current ? 'font-semibold text-ink' : 'text-ink-muted'}>{alt.label}</span>
             </span>
-            <span className="relative block h-2 overflow-hidden rounded bg-bg-primary">
+            <span className="relative block h-2 overflow-hidden rounded bg-bg">
               <span
-                className={`absolute inset-y-0 left-0 rounded ${alt.is_current ? 'bg-green-accent' : 'bg-green-accent/45'}`}
+                className={`absolute inset-y-0 left-0 rounded ${alt.is_current ? 'bg-action' : 'bg-green-accent/45'}`}
                 style={{ width: `${(alt.rate_per_tonne / max) * 100}%` }}
               />
             </span>
-            <span className="text-right font-mono text-meta text-text-secondary">
+            <span className="text-right font-mono text-meta text-ink-muted">
               {fmt.rate(alt.rate_per_tonne)}
               <br />
-              <span className={dl < 0 ? 'text-risk-low' : dl > 0 ? 'text-urgency-medium' : 'text-text-muted'}>{dtxt}</span>
+              <span className={dl < 0 ? 'text-risk-low' : dl > 0 ? 'text-urgency-medium' : 'text-ink-subtle'}>{dtxt}</span>
             </span>
           </button>
         );
@@ -902,8 +902,8 @@ function ScheduleSwitcher({
               aria-pressed={on}
               className={`rounded-full border px-3 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 ${
                 on
-                  ? 'border-green-accent bg-green-dark/40 text-text-primary font-medium'
-                  : 'border-border-default bg-bg-tertiary text-text-secondary hover:border-green-accent/60'
+                  ? 'border-action bg-green-dark/40 text-ink font-medium'
+                  : 'border-rule bg-surface text-ink-muted hover:border-green-accent/60'
               }`}
             >
               {o.label}
@@ -911,20 +911,20 @@ function ScheduleSwitcher({
           );
         })}
       </div>
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-meta text-text-muted">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-meta text-ink-subtle">
         <span>Sources:</span>
         {SCHEDULE_OPTIONS.map((o, i) => {
           const s = sourceById.get(o.id);
           return (
             <span key={o.id} className="inline-flex items-center">
-              {i > 0 && <span aria-hidden className="mr-2 text-text-muted/50">·</span>}
+              {i > 0 && <span aria-hidden className="mr-2 text-ink-subtle">·</span>}
               {s?.sourceUrl ? (
                 <a
                   href={s.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={s.provenance ?? undefined}
-                  className="text-green-accent hover:underline"
+                  className="text-action hover:underline"
                 >
                   {o.label} ↗
                 </a>
@@ -966,7 +966,7 @@ function SpecBar({
   const fmt = useFmt();
   const t = quote.totals;
   return (
-    <div className="sticky top-[3.25rem] z-30 rounded-lg border border-border-default bg-bg-secondary/95 backdrop-blur px-3.5 py-2.5 space-y-2">
+    <div className="sticky top-[3.25rem] z-30 rounded-lg border border-rule bg-raised backdrop-blur px-3.5 py-2.5 space-y-2">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <label htmlFor="spec-product" className="sr-only">
           Product name
@@ -977,9 +977,9 @@ function SpecBar({
           value={product}
           onChange={(e) => onProduct(e.target.value)}
           placeholder="Name your product — e.g. 500ml Sparkling Water"
-          className="flex-1 min-w-[11rem] rounded-md border border-border-default bg-bg-primary px-3 py-1.5 text-sm font-semibold text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-green-accent/50"
+          className="flex-1 min-w-[11rem] rounded-md border border-rule bg-bg px-3 py-1.5 text-sm font-semibold text-ink placeholder-ink-subtle focus:outline-none focus:ring-2 focus:ring-green-accent/50"
         />
-        <label className="flex items-center gap-1.5 text-xs text-text-secondary" htmlFor="spec-units">
+        <label className="flex items-center gap-1.5 text-xs text-ink-muted" htmlFor="spec-units">
           <span className="hidden sm:inline">units/yr</span>
           <input
             id="spec-units"
@@ -991,28 +991,28 @@ function SpecBar({
             onChange={(e) => onUnits(e.target.value)}
             placeholder="units/yr"
             title="Annual units sold (optional) — unlocks the $/yr cost estimate. Max ~1B."
-            className="w-28 rounded-md border border-border-default bg-bg-primary px-2 py-1.5 text-xs text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-green-accent/50"
+            className="w-28 rounded-md border border-rule bg-bg px-2 py-1.5 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:ring-2 focus:ring-green-accent/50"
           />
         </label>
-        {loading && <span className="text-meta italic text-text-muted">refreshing…</span>}
-        <span className="ml-auto font-mono text-sm text-text-primary">
+        {loading && <span className="text-meta italic text-ink-subtle">refreshing…</span>}
+        <span className="ml-auto font-mono text-sm text-ink">
           <b>{fmt.money(t.cents_per_package)}</b>
-          <span className="text-text-muted font-normal">/pkg</span>
+          <span className="text-ink-subtle font-normal">/pkg</span>
         </span>
         {t.annual_fee_usd != null ? (
           <span className="font-mono text-sm font-bold text-urgency-medium">
             {fmt.amount(t.annual_fee_usd)}
-            <span className="font-normal text-text-muted">/yr</span>
+            <span className="font-normal text-ink-subtle">/yr</span>
           </span>
         ) : (
-          <span className="text-meta text-text-muted italic hidden sm:inline">add units for $/yr</span>
+          <span className="text-meta text-ink-subtle italic hidden sm:inline">add units for $/yr</span>
         )}
         <button
           type="button"
           onClick={onSave}
           disabled={saveState === 'saving'}
           title="Save this package to your account — it syncs across devices. Sign in if you haven't."
-          className="shrink-0 rounded-md border border-border-default bg-bg-tertiary px-2.5 py-1 text-xs text-text-secondary hover:border-green-accent hover:text-text-primary transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
+          className="shrink-0 rounded-md border border-rule bg-surface px-2.5 py-1 text-xs text-ink-muted hover:border-action hover:text-ink transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
         >
           {saveState === 'saved' ? 'Saved ✓' : saveState === 'saving' ? 'Saving…' : 'Save'}
         </button>
@@ -1029,8 +1029,8 @@ function SpecBar({
               onClick={() => onToggleMarket(m.code)}
               className={`rounded-full border px-2.5 py-0.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 ${
                 on
-                  ? 'border-green-accent bg-green-dark/40 text-text-primary font-medium'
-                  : 'border-border-default bg-bg-tertiary text-text-secondary hover:border-green-accent/60'
+                  ? 'border-action bg-green-dark/40 text-ink font-medium'
+                  : 'border-rule bg-surface text-ink-muted hover:border-green-accent/60'
               }`}
               aria-pressed={on}
             >
@@ -1056,25 +1056,25 @@ function ProvenanceFooter({
   isCa: boolean;
 }) {
   return (
-    <footer className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-meta text-text-muted">
+    <footer className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-meta text-ink-subtle">
       <span>
         Fee basis:{' '}
-        <a href={schedule.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-green-accent hover:underline">
+        <a href={schedule.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-action hover:underline">
           {schedule.engine.provenance}
         </a>{' '}
         ({schedule.engine.program}, {schedule.engine.currency})
       </span>
       {!isCa ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border-default bg-bg-tertiary px-2 py-0.5">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-rule bg-surface px-2 py-0.5">
           bundled reference table
         </span>
       ) : scheduleReady ? (
         schedule.source === 'live' ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-risk-low bg-risk-low px-2 py-0.5 text-risk-low">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-risk-low bg-risk-low px-2 py-0.5 text-risk-low">
             ● live fee schedule
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-urgency-medium bg-urgency-medium px-2 py-0.5 text-urgency-medium">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-urgency-medium bg-urgency-medium px-2 py-0.5 text-urgency-medium">
             ⚠ bundled draft rates — live fee schedule unavailable
           </span>
         )
@@ -1108,7 +1108,7 @@ function BillLink({
       onClick={() => onOpen(billId)}
       disabled={busy}
       title={`Open ${market} ${billNumber || `bill #${billId}`}`}
-      className="font-mono font-bold text-green-accent hover:underline disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
+      className="font-mono font-bold text-action hover:underline disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
     >
       {busy ? 'opening…' : billNumber || `bill #${billId}`}
     </button>
@@ -1131,8 +1131,8 @@ function AttributeControls({
   if (!inputs.length) return null;
   return (
     <details className="pt-1">
-      <summary className="cursor-pointer text-meta text-text-secondary">
-        Design attributes <span className="text-text-muted">— these modulate the fee</span>
+      <summary className="cursor-pointer text-meta text-ink-muted">
+        Design attributes <span className="text-ink-subtle">— these modulate the fee</span>
       </summary>
       <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
         {inputs.map((input) => (
@@ -1154,11 +1154,11 @@ function AttributeField({
 }) {
   const id = `attr-${input.attr}`;
   const fieldCls =
-    'w-full rounded-md border border-border-default bg-bg-primary px-2 py-1.5 text-xs text-text-primary focus:outline-none focus:ring-2 focus:ring-green-accent/50';
+    'w-full rounded-md border border-rule bg-bg px-2 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-green-accent/50';
 
   if (input.kind === 'toggle') {
     return (
-      <label htmlFor={id} className="flex items-center gap-2 text-xs text-text-secondary" title={input.help}>
+      <label htmlFor={id} className="flex items-center gap-2 text-xs text-ink-muted" title={input.help}>
         <input
           id={id}
           type="checkbox"
@@ -1173,7 +1173,7 @@ function AttributeField({
 
   if (input.kind === 'number') {
     return (
-      <label htmlFor={id} className="block text-xs text-text-secondary" title={input.help}>
+      <label htmlFor={id} className="block text-xs text-ink-muted" title={input.help}>
         <span className="block mb-1">{input.label}</span>
         <span className="flex items-center gap-1.5">
           <input
@@ -1185,7 +1185,7 @@ function AttributeField({
             onChange={(e) => onChange({ [input.attr]: Number(e.target.value) || 0 } as PackageAttributes)}
             className={`${fieldCls} w-24`}
           />
-          {input.suffix && <span className="text-text-muted">{input.suffix}</span>}
+          {input.suffix && <span className="text-ink-subtle">{input.suffix}</span>}
         </span>
       </label>
     );
@@ -1193,7 +1193,7 @@ function AttributeField({
 
   const cur = (attrs?.[input.attr] as string | undefined) ?? input.options?.[0]?.value ?? '';
   return (
-    <label htmlFor={id} className="block text-xs text-text-secondary" title={input.help}>
+    <label htmlFor={id} className="block text-xs text-ink-muted" title={input.help}>
       <span className="block mb-1">{input.label}</span>
       <select id={id} value={cur} onChange={(e) => onChange({ [input.attr]: e.target.value } as PackageAttributes)} className={fieldCls}>
         {input.options?.map((o) => (
@@ -1257,7 +1257,7 @@ function PunchList({
   const shownToHandle = open ? toHandle : toHandle.slice(0, 4);
 
   return (
-    <div className={`rounded-panel border bg-bg-secondary p-4 ${allClear ? 'border-risk-low' : 'border-urgency-high'}`}>
+    <div className={`rounded-panel border bg-raised p-4 ${allClear ? 'border-risk-low' : 'border-urgency-high'}`}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
@@ -1266,17 +1266,17 @@ function PunchList({
         >
           {allClear ? '✓ Nothing left to handle' : `${toHandle.length} to handle`}
         </span>
-        <span className="text-xs text-text-secondary">
-          <b className={handled.length ? 'text-risk-low' : 'text-text-muted'}>{handled.length} handled</b>
+        <span className="text-xs text-ink-muted">
+          <b className={handled.length ? 'text-risk-low' : 'text-ink-subtle'}>{handled.length} handled</b>
           {' · '}
-          <b className="text-text-muted">{watchOnly.length} watch-only</b>
+          <b className="text-ink-subtle">{watchOnly.length} watch-only</b>
         </span>
-        {loading && <span className="text-meta italic text-text-muted">refreshing…</span>}
+        {loading && <span className="text-meta italic text-ink-subtle">refreshing…</span>}
         {findings.length > shownToHandle.length && (
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="ml-auto text-xs text-green-accent hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
+            className="ml-auto text-xs text-action hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 rounded"
           >
             {open ? 'Collapse' : `Show everything (${findings.length})`}
           </button>
@@ -1290,22 +1290,22 @@ function PunchList({
             return (
               <li
                 key={`${f.market}-${f.billNumber}-${i}`}
-                className="flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-lg border border-border-default bg-bg-tertiary px-3 py-2"
+                className="flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-lg border border-rule bg-surface px-3 py-2"
               >
-                <span className="min-w-[min(14rem,100%)] flex-1 text-xs sm:text-sm text-text-secondary leading-relaxed">
-                  <b className="text-text-primary">{actionSentence(f)}</b>
+                <span className="min-w-[min(14rem,100%)] flex-1 text-xs sm:text-sm text-ink-muted leading-relaxed">
+                  <b className="text-ink">{actionSentence(f)}</b>
                   {f.deadline ? (
                     <>
                       {' — due '}
-                      <b className={dd !== null && dd < 0 ? 'text-urgency-high' : 'text-text-primary'}>{formatDate(f.deadline)}</b>
+                      <b className={dd !== null && dd < 0 ? 'text-urgency-high' : 'text-ink'}>{formatDate(f.deadline)}</b>
                       {dd !== null && (
-                        <span className={`text-meta ${dd < 0 ? 'text-urgency-high' : 'text-text-muted'}`}>
+                        <span className={`text-meta ${dd < 0 ? 'text-urgency-high' : 'text-ink-subtle'}`}>
                           {' '}({dd < 0 ? `overdue ${-dd} days` : `in ${dd} days`})
                         </span>
                       )}
                     </>
                   ) : (
-                    <span className="text-text-muted"> — no fixed date yet</span>
+                    <span className="text-ink-subtle"> — no fixed date yet</span>
                   )}{' '}
                   (
                   <BillLink
@@ -1324,7 +1324,7 @@ function PunchList({
                       href={f.registrationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-md border border-border-default px-2 py-0.5 text-meta text-text-secondary hover:border-green-accent hover:text-text-primary transition-colors"
+                      className="rounded-md border border-rule px-2 py-0.5 text-meta text-ink-muted hover:border-action hover:text-ink transition-colors"
                     >
                       Registration →
                     </a>
@@ -1332,7 +1332,7 @@ function PunchList({
                   <button
                     type="button"
                     onClick={() => onMarkHandled(f)}
-                    className="rounded-md border border-border-default px-2 py-0.5 text-meta text-text-secondary hover:border-green-accent hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
+                    className="rounded-md border border-rule px-2 py-0.5 text-meta text-ink-muted hover:border-action hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
                     title="Joined or registered: mark it handled"
                   >
                     Mark handled ✓
@@ -1345,7 +1345,7 @@ function PunchList({
       )}
 
       {allClear && !loading && findings.length === 0 && (
-        <p className="mt-3 text-xs italic text-text-muted">
+        <p className="mt-3 text-xs italic text-ink-subtle">
           No obligations found for these materials in the selected markets.
         </p>
       )}
@@ -1357,7 +1357,7 @@ function PunchList({
               <p className={`${LBL} mb-1.5`}>Handled</p>
               <ul className="space-y-1">
                 {handled.map((f, i) => (
-                  <li key={`${f.market}-${f.billNumber}-h${i}`} className="flex items-baseline gap-2 text-xs text-text-muted">
+                  <li key={`${f.market}-${f.billNumber}-h${i}`} className="flex items-baseline gap-2 text-xs text-ink-subtle">
                     <span className="text-risk-low" aria-hidden>✓</span>
                     <span className="min-w-0">
                       {actionSentence(f)} (
@@ -1376,7 +1376,7 @@ function PunchList({
               <p className={`${LBL} mb-1.5`}>Watch-only — nothing to file today</p>
               <ul className="space-y-1">
                 {watchOnly.map((f, i) => (
-                  <li key={`${f.market}-${f.billNumber}-w${i}`} className="flex items-baseline gap-2 text-xs text-text-secondary">
+                  <li key={`${f.market}-${f.billNumber}-w${i}`} className="flex items-baseline gap-2 text-xs text-ink-muted">
                     <span className="w-8 shrink-0 font-mono text-meta text-ink-muted">{f.market}</span>
                     <span className="min-w-0">
                       <BillLink billId={f.billId} billNumber={f.billNumber} market={f.market} onOpen={onOpenBill} openingBillId={openingBillId} />

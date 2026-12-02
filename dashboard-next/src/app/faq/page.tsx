@@ -69,7 +69,7 @@ const GROUPS: Group[] = [
               href="https://www.federalregister.gov"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-accent hover:underline"
+              className="text-action hover:underline"
             >
               Federal Register
             </a>
@@ -91,7 +91,7 @@ const GROUPS: Group[] = [
               href="https://openstates.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-accent hover:underline"
+              className="text-action hover:underline"
             >
               Open States
             </a>{' '}
@@ -108,10 +108,10 @@ const GROUPS: Group[] = [
             instrument and material streams, with a confidence score. Compliance details (deadlines,
             covered products, producer obligations) are extracted from the text, and a growing subset is
             reviewed by a person. Each measure shows whether it is auto-classified or reviewed.{' '}
-            <strong className="text-text-primary">
+            <strong className="text-ink">
               Classifications can contain errors; verify against the primary source before acting.
             </strong>{' '}
-            <Link href="/methodology" className="text-green-accent hover:underline">
+            <Link href="/methodology" className="text-action hover:underline">
               Methodology →
             </Link>
           </>
@@ -133,7 +133,7 @@ const GROUPS: Group[] = [
           <>
             No. Atlas Circular is a research tool, not legal advice. You and your counsel are responsible
             for confirming the law that applies to you. See the{' '}
-            <Link href="/terms" className="text-green-accent hover:underline">
+            <Link href="/terms" className="text-action hover:underline">
               Terms of Service
             </Link>
             .
@@ -153,7 +153,7 @@ const GROUPS: Group[] = [
             category, applied to your products, in about two weeks. A{' '}
             <strong>Priority Markets Outlook</strong> covers up to five countries with 3–5 year
             scenarios, exposure ranges and design implications. Both start with a short scoping call.{' '}
-            <Link href="/pricing" className="text-green-accent hover:underline">
+            <Link href="/pricing" className="text-action hover:underline">
               Work with Atlas →
             </Link>
           </>
@@ -177,7 +177,7 @@ const GROUPS: Group[] = [
             Engagements are scoped to the regions and products involved, with a written scope and fee
             before any commitment. Data licensing is priced per use. The explorer, region data and email
             updates are free.{' '}
-            <Link href="/pricing" className="text-green-accent hover:underline">
+            <Link href="/pricing" className="text-action hover:underline">
               Get in touch →
             </Link>
           </>
@@ -187,7 +187,7 @@ const GROUPS: Group[] = [
         q: 'How do I cancel or manage my plan?',
         a: (
           <>
-            In <Link href="/account" className="text-green-accent hover:underline">your account</Link>,
+            In <Link href="/account" className="text-action hover:underline">your account</Link>,
             open <em>Manage plan</em> to reach the billing portal. Update payment details or cancel there.
             Cancellation stops future renewals; access continues through the end of the paid period.
           </>
@@ -228,7 +228,7 @@ const GROUPS: Group[] = [
             apply to your materials, formats and volumes, today and in 3–5 years. Every figure is labeled
             sourced, estimated from public data or illustrative. Figures are ranges for prioritizing
             decisions, not precise liability.{' '}
-            <Link href="/pricing" className="text-green-accent hover:underline">
+            <Link href="/pricing" className="text-action hover:underline">
               Work with Atlas →
             </Link>
           </>
@@ -240,11 +240,11 @@ const GROUPS: Group[] = [
           <>
             Yes. Bills, statuses, deadlines and classifications for every tracked region are available by
             API, with a rate-limited free developer tier and usage-based paid plans. See the{' '}
-            <Link href="/developers" className="text-green-accent hover:underline">
+            <Link href="/developers" className="text-action hover:underline">
               developer docs
             </Link>
             , or ask about data licensing on{' '}
-            <Link href="/pricing" className="text-green-accent hover:underline">
+            <Link href="/pricing" className="text-action hover:underline">
               Work with Atlas
             </Link>
             .
@@ -274,12 +274,12 @@ const GROUPS: Group[] = [
               href="https://www.kennyarnold.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-accent hover:underline"
+              className="text-action hover:underline"
             >
               Kenny Arnold Design
             </a>
             , with data from Open States.{' '}
-            <Link href="/about" className="text-green-accent hover:underline">
+            <Link href="/about" className="text-action hover:underline">
               About Atlas Circular →
             </Link>
           </>
@@ -289,7 +289,7 @@ const GROUPS: Group[] = [
         q: 'How do I get in touch?',
         a: (
           <>
-            <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+            <a href="mailto:kenny@atlascircular.com" className="text-action hover:underline">
               Email us
             </a>{' '}
             with questions, classification corrections or partnership inquiries.
@@ -310,31 +310,31 @@ export default function FaqPage() {
 
       {GROUPS.map(group => (
         <section key={group.title}>
-          <h2 className="font-serif text-text-primary text-xl sm:text-2xl mb-4 border-b border-border-default pb-2">
+          <h2 className="font-serif text-ink text-xl sm:text-2xl mb-4 border-b border-rule pb-2">
             {group.title}
           </h2>
           <div className="space-y-6">
             {group.items.map(item => (
               <div key={item.q}>
-                <h3 className="font-medium text-text-primary mb-1.5">{item.q}</h3>
-                <p className="text-text-secondary leading-relaxed">{item.a}</p>
+                <h3 className="font-medium text-ink mb-1.5">{item.q}</h3>
+                <p className="text-ink-muted leading-relaxed">{item.a}</p>
               </div>
             ))}
           </div>
         </section>
       ))}
 
-      <footer className="border-t border-border-default pt-8 text-sm text-text-muted">
+      <footer className="border-t border-rule pt-8 text-sm text-ink-subtle">
         Other questions:{' '}
-        <a href="mailto:kenny@atlascircular.com" className="text-green-accent hover:underline">
+        <a href="mailto:kenny@atlascircular.com" className="text-action hover:underline">
           email us
         </a>
         . See also the{' '}
-        <Link href="/terms" className="text-green-accent hover:underline">
+        <Link href="/terms" className="text-action hover:underline">
           Terms of Service
         </Link>{' '}
         and{' '}
-        <Link href="/methodology" className="text-green-accent hover:underline">
+        <Link href="/methodology" className="text-action hover:underline">
           methodology
         </Link>
         .

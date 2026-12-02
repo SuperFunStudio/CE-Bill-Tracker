@@ -91,25 +91,25 @@ export function CompanySearch({
         onFocus={() => hits.length > 0 && setOpen(true)}
         placeholder="Search a company… e.g. Amazon, PepsiCo"
         autoComplete="off"
-        className="w-full px-3 py-2.5 text-sm bg-bg-primary border border-border-default rounded-lg text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-green-accent/40 focus:border-green-accent"
+        className="w-full px-3 py-2.5 text-sm bg-bg border border-rule rounded-lg text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-green-accent/40 focus:border-action"
         aria-label="Search companies"
       />
       {searching && (
-        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-muted">…</span>
+        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-ink-subtle">…</span>
       )}
       {open && (
-        <div className="absolute left-0 right-0 top-full mt-1 z-20 bg-bg-secondary border border-border-default rounded-lg shadow-panel overflow-hidden">
+        <div className="absolute left-0 right-0 top-full mt-1 z-20 bg-raised border border-rule rounded-lg shadow-panel overflow-hidden">
           {hits.map((c, i) => (
             <button
               key={c.id}
               type="button"
               onClick={() => pick(c)}
-              className={`w-full flex justify-between items-center gap-3 text-left px-3 py-2.5 text-sm border-b border-border-default last:border-b-0 hover:bg-bg-primary/60 ${
-                i === activeIdx ? 'bg-bg-primary/60' : ''
+              className={`w-full flex justify-between items-center gap-3 text-left px-3 py-2.5 text-sm border-b border-rule last:border-b-0 hover:bg-bg ${
+                i === activeIdx ? 'bg-bg' : ''
               }`}
             >
-              <span className="text-text-primary truncate">{c.name}</span>
-              <span className="text-text-muted text-xs whitespace-nowrap shrink-0">
+              <span className="text-ink truncate">{c.name}</span>
+              <span className="text-ink-subtle text-xs whitespace-nowrap shrink-0">
                 {[c.hq_state, c.operating_states?.length ? `${c.operating_states.length} states` : null]
                   .filter(Boolean)
                   .join(' · ')}

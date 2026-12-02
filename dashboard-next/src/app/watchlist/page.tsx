@@ -10,5 +10,5 @@ export default function WatchlistRedirect() {
     router.replace('/library');
   }, [router]);
 
-  return <p className="p-6 text-text-muted text-sm">Redirecting to My Library…</p>;
+  return <p className="p-6 text-ink-subtle text-sm">Redirecting to My Library…</p>;
 }

@@ -147,7 +147,7 @@ export function BillDotExplorer({ bills }: { bills: BillSummary[] }) {
         html += rowHtml(head, list);
       });
     }
-    el.innerHTML = html || '<p class="text-text-muted text-sm py-6">No bills match these filters.</p>';
+    el.innerHTML = html || '<p class="text-ink-subtle text-sm py-6">No bills match these filters.</p>';
   }, [dataKey]);
 
   // Delegated interaction on the imperative board.
@@ -178,14 +178,14 @@ export function BillDotExplorer({ bills }: { bills: BillSummary[] }) {
     <section>
       {/* Controls: view switcher + Filters */}
       <div className="flex flex-wrap items-center gap-3 mb-3">
-        <div className="inline-flex rounded-lg border border-border-default bg-bg-secondary p-0.5" role="group" aria-label="Group bills by">
+        <div className="inline-flex rounded-lg border border-rule bg-raised p-0.5" role="group" aria-label="Group bills by">
           {VIEWS.map((v) => (
             <button
               key={v.id}
               onClick={() => { setView(v.id); track('home_explorer_view', { view: v.id }); }}
               aria-pressed={view === v.id}
               className={`px-3.5 py-1.5 text-sm rounded-md transition-colors ${
-                view === v.id ? 'bg-green-accent text-bg-primary font-medium' : 'text-text-secondary hover:text-text-primary'
+                view === v.id ? 'bg-action text-bg font-medium' : 'text-ink-muted hover:text-ink'
               }`}
             >
               {v.label}
@@ -195,16 +195,16 @@ export function BillDotExplorer({ bills }: { bills: BillSummary[] }) {
         <button
           onClick={() => setMoreOpen((o) => !o)}
           aria-expanded={moreOpen}
-          className="text-sm text-text-secondary hover:text-text-primary inline-flex items-center gap-1"
+          className="text-sm text-ink-muted hover:text-ink inline-flex items-center gap-1"
         >
           Filters <ChevronDownIcon className={`text-sm transition-transform ${moreOpen ? 'rotate-180' : ''}`} />
         </button>
-        <span className="ml-auto text-sm text-text-muted tabular-nums"><b className="text-text-primary font-semibold">{formatCount(displayBills.length)}</b> bills</span>
+        <span className="ml-auto text-sm text-ink-subtle tabular-nums"><b className="text-ink font-semibold">{formatCount(displayBills.length)}</b> bills</span>
       </div>
 
       {moreOpen && (
-        <div className="mb-4 flex flex-wrap items-center gap-2 border border-border-default rounded-lg bg-bg-secondary p-3">
-          <span className="text-xs uppercase tracking-wider text-text-muted mr-1">Status</span>
+        <div className="mb-4 flex flex-wrap items-center gap-2 border border-rule rounded-lg bg-raised p-3">
+          <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mr-1">Status</span>
           {STATUS_META.map((s) => {
             const on = statusOn[s.id];
             return (
@@ -213,7 +213,7 @@ export function BillDotExplorer({ bills }: { bills: BillSummary[] }) {
                 onClick={() => setStatusOn((prev) => ({ ...prev, [s.id]: !prev[s.id] }))}
                 aria-pressed={on}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${
-                  on ? 'border-border-default bg-bg-primary text-text-primary' : 'border-border-default bg-transparent text-text-muted opacity-60 hover:opacity-100'
+                  on ? 'border-rule bg-bg text-ink' : 'border-rule bg-transparent text-ink-subtle opacity-60 hover:opacity-100'
                 }`}
               >
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: on ? `var(${s.varName})` : 'transparent', border: `1.5px solid var(${s.varName})` }} />
@@ -224,7 +224,7 @@ export function BillDotExplorer({ bills }: { bills: BillSummary[] }) {
         </div>
       )}
 
-      <p className="mb-3 text-xs text-text-muted leading-relaxed">
+      <p className="mb-3 text-xs text-ink-subtle leading-relaxed">
         Each square is one bill. Select one to open it.{' '}
         {view === 'material'
           ? 'A bill can cover several materials, so it appears under each; these counts are bill × material coverage.'

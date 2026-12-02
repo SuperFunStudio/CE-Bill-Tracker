@@ -88,64 +88,64 @@ export function RequestAccessModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-xl bg-bg-secondary border border-border-default shadow-2xl p-6"
+        className="w-full max-w-md rounded-lg bg-raised border border-rule shadow-pop p-6"
         onClick={e => e.stopPropagation()}
       >
         {status === 'done' ? (
           <div className="text-center space-y-3 py-2">
             <CheckIcon className="text-3xl mx-auto text-ink-muted" />
-            <div className="text-text-primary font-semibold">Request received</div>
-            <p className="text-text-muted text-sm">
+            <div className="text-ink font-semibold">Request received</div>
+            <p className="text-ink-subtle text-sm">
               We&apos;ll reply to{' '}
-              <span className="text-text-secondary">{email}</span> shortly.
+              <span className="text-ink-muted">{email}</span> shortly.
             </p>
-            <button onClick={onClose} className="text-text-muted text-xs underline hover:text-text-secondary">
+            <button onClick={onClose} className="text-ink-subtle text-xs underline hover:text-ink-muted">
               Close
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <h2 className="font-serif text-xl text-text-primary">{heading ?? `Request ${planLabel} access`}</h2>
-              <p className="text-text-muted text-sm mt-1">
+              <h2 className="font-serif text-xl text-ink">{heading ?? `Request ${planLabel} access`}</h2>
+              <p className="text-ink-subtle text-sm mt-1">
                 {intro ?? 'Share your contact details and how you would use Atlas. We reply personally.'}
               </p>
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-text-muted text-xs uppercase">Work email</label>
+              <label className="text-ink-subtle text-xs uppercase">Work email</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="bg-bg-primary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+                className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <label className="text-text-muted text-xs uppercase">Name</label>
+                <label className="text-ink-subtle text-xs uppercase">Name</label>
                 <input
                   type="text"
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder="Your name"
-                  className="bg-bg-primary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+                  className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-text-muted text-xs uppercase">Organization</label>
+                <label className="text-ink-subtle text-xs uppercase">Organization</label>
                 <input
                   type="text"
                   value={organization}
                   onChange={e => setOrganization(e.target.value)}
                   placeholder="Company / firm"
-                  className="bg-bg-primary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+                  className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
                 />
               </div>
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-text-muted text-xs uppercase">
+              <label className="text-ink-subtle text-xs uppercase">
                 Anything we should know? <span className="normal-case">(optional)</span>
               </label>
               <textarea
@@ -153,18 +153,18 @@ export function RequestAccessModal({
                 onChange={e => setMessage(e.target.value)}
                 rows={defaultMessage ? 4 : messagePlaceholder ? 3 : 2}
                 placeholder={messagePlaceholder ?? 'Team size, use case, must-have features…'}
-                className="bg-bg-primary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent resize-none"
+                className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action resize-none"
               />
             </div>
             {status === 'error' && <p className="text-urgency-high text-sm">{error}</p>}
             <div className="flex items-center justify-between gap-3">
-              <button type="button" onClick={onClose} className="text-text-muted text-sm hover:text-text-secondary">
+              <button type="button" onClick={onClose} className="text-ink-subtle text-sm hover:text-ink-muted">
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="bg-green-accent text-bg-primary font-semibold px-5 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
+                className="bg-action text-bg font-semibold px-5 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
               >
                 {status === 'submitting' ? 'Sending…' : submitLabel ?? 'Request access'}
               </button>

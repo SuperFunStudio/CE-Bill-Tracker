@@ -43,7 +43,7 @@ export function WatchStar({ billId, className }: { billId: number; className?: s
       aria-label={title}
       aria-pressed={watched}
       className={`p-1 leading-none transition-colors disabled:opacity-50 ${
-        watched ? 'text-green-accent' : 'text-text-muted/50 hover:text-green-accent'
+        watched ? 'text-action' : 'text-ink-subtle hover:text-action'
       } ${className ?? ''}`}
     >
       <StarIcon className="text-sm" />

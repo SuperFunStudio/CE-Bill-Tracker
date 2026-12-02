@@ -36,7 +36,7 @@ export function JurisdictionTopList({
         </h2>
         {restHref && <Link href={restHref} className="link-arrow text-xs">View all</Link>}
       </div>
-      <ol className="divide-y divide-border-default border-y border-border-default" onMouseLeave={() => onHover?.(null)}>
+      <ol className="divide-y divide-rule border-y border-rule" onMouseLeave={() => onHover?.(null)}>
         {ranked.map(([code, n], i) => {
           const on = selected === code;
           return (
@@ -47,10 +47,10 @@ export function JurisdictionTopList({
                 onMouseEnter={() => onHover?.(code)}
                 onFocus={() => onHover?.(code)}
                 aria-pressed={on}
-                className={`group relative flex w-full items-center gap-3 px-1 py-1.5 text-left text-sm transition-colors hover:bg-bg-secondary ${on ? 'bg-bg-secondary' : ''}`}
+                className={`group relative flex w-full items-center gap-3 px-1 py-1.5 text-left text-sm transition-colors hover:bg-raised ${on ? 'bg-raised' : ''}`}
               >
-                <span className="w-5 shrink-0 text-right text-xs text-text-muted tabular-nums">{i + 1}</span>
-                <span className={`flex-1 truncate ${on ? 'font-semibold text-text-primary' : 'text-text-primary'}`}>
+                <span className="w-5 shrink-0 text-right text-xs text-ink-subtle tabular-nums">{i + 1}</span>
+                <span className={`flex-1 truncate ${on ? 'font-semibold text-ink' : 'text-ink'}`}>
                   {nameOf(code)}
                 </span>
                 {/* A thin magnitude bar: data, so it may carry the accent. */}
@@ -60,7 +60,7 @@ export function JurisdictionTopList({
                     style={{ width: `${Math.max(6, (n / max) * 100)}%` }}
                   />
                 </span>
-                <span className="w-10 shrink-0 text-right text-text-secondary tabular-nums">{fmtCount(n)}</span>
+                <span className="w-10 shrink-0 text-right text-ink-muted tabular-nums">{fmtCount(n)}</span>
               </button>
             </li>
           );

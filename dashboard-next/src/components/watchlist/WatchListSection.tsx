@@ -47,13 +47,13 @@ export function WatchListSection() {
           onClick={openAuth}
         />
       ) : !ready ? (
-        <p className="text-text-muted text-sm">Loading your watchlist…</p>
+        <p className="text-ink-subtle text-sm">Loading your watchlist…</p>
       ) : watched.size === 0 ? (
-        <div className="rounded-xl border border-border-default bg-bg-secondary p-8 text-center space-y-2">
-          <StarIcon className="text-2xl text-text-muted mx-auto" />
-          <p className="text-text-primary font-medium">No bills yet</p>
-          <p className="text-text-secondary text-sm">
-            Open the <Link href="/" className="text-green-accent hover:underline">Bill Explorer</Link> and tap the ☆ on any
+        <div className="rounded-lg border border-rule bg-raised p-8 text-center space-y-2">
+          <StarIcon className="text-2xl text-ink-subtle mx-auto" />
+          <p className="text-ink font-medium">No bills yet</p>
+          <p className="text-ink-muted text-sm">
+            Open the <Link href="/" className="text-action hover:underline">Bill Explorer</Link> and tap the ☆ on any
             bill to start following it.
           </p>
         </div>
@@ -62,7 +62,7 @@ export function WatchListSection() {
           {/* Notification prefs are a Pro control (the endpoint is Pro-gated); a free account's
               starred bills still alert on status changes by default. */}
           {isPro ? <NotifyPrefs /> : (
-            <p className="text-sm text-text-secondary">
+            <p className="text-sm text-ink-muted">
               Following {watched.size} of {FREE_WATCH_LIMIT} bills on the free plan.{' '}
               <Link href="/pricing" className="link-quiet">Track more with Pro</Link>
             </p>
@@ -130,10 +130,10 @@ function NotifyPrefs() {
   };
 
   return (
-    <div className="rounded-xl border border-border-default bg-bg-secondary p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="rounded-lg border border-rule bg-raised p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="text-text-primary text-sm font-medium">Email me about these bills</p>
-        <p className="text-text-muted text-xs">
+        <p className="text-ink text-sm font-medium">Email me about these bills</p>
+        <p className="text-ink-subtle text-xs">
           An email when a bill you follow moves. Deadline reminders and the weekly digest are optional;
           turn them on here.
         </p>
@@ -147,7 +147,7 @@ function NotifyPrefs() {
               onChange={() => toggle(event)}
               className="accent-green-accent h-4 w-4"
             />
-            <span className="text-text-secondary text-sm">{label}</span>
+            <span className="text-ink-muted text-sm">{label}</span>
           </label>
         ))}
       </div>

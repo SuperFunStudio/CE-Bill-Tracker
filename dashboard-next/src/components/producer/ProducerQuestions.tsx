@@ -21,8 +21,8 @@ const STATE_ENTRIES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeComp
 
 const CHIP_ON = 'border-action bg-action-tint text-ink';
 const CHIP_OFF =
-  'border-border-default text-text-secondary hover:border-green-accent/40 hover:text-text-primary';
-const LEGEND = 'font-serif text-text-muted text-meta uppercase tracking-wider mb-2';
+  'border-rule text-ink-muted hover:border-green-accent/40 hover:text-ink';
+const LEGEND = 'font-serif text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-2';
 
 /** One toggle chip. Used for multi-select (streams, regions) and single-select (role, horizon) alike. */
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -31,7 +31,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors ${on ? CHIP_ON : CHIP_OFF}`}
+      className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-sm transition-colors ${on ? CHIP_ON : CHIP_OFF}`}
     >
       {on && <CheckIcon className="text-xs" />}
       {children}
@@ -157,7 +157,7 @@ export function ProducerQuestions({
           ))}
         </div>
         <details className="mt-2">
-          <summary className="cursor-pointer text-xs text-text-muted hover:text-text-secondary">
+          <summary className="cursor-pointer text-xs text-ink-subtle hover:text-ink-muted">
             Refine by material
             {draft.materials.length > 0 ? ` · ${draft.materials.length} selected` : ' (optional)'}
           </summary>
@@ -197,7 +197,7 @@ export function ProducerQuestions({
             </Chip>
           ))}
         </div>
-        <p className="text-text-muted text-xs mt-1.5">
+        <p className="text-ink-subtle text-xs mt-1.5">
           {draft.regions.length > 0 ? `${draft.regions.length} selected` : regionHint}
         </p>
       </fieldset>
@@ -207,9 +207,9 @@ export function ProducerQuestions({
       {showStates && (
         <fieldset>
           <legend className={LEGEND}>US States</legend>
-          <div className="max-h-44 overflow-y-auto rounded-md border border-border-default bg-bg-primary p-2 grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1">
+          <div className="max-h-44 overflow-y-auto rounded-md border border-rule bg-bg p-2 grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1">
             {STATE_ENTRIES.map(([abbr, name]) => (
-              <label key={abbr} className="flex items-center gap-2 text-sm text-text-secondary cursor-pointer py-0.5">
+              <label key={abbr} className="flex items-center gap-2 text-sm text-ink-muted cursor-pointer py-0.5">
                 <input
                   type="checkbox"
                   checked={draft.states.includes(abbr)}
@@ -220,7 +220,7 @@ export function ProducerQuestions({
               </label>
             ))}
           </div>
-          <p className="text-text-muted text-xs mt-1">
+          <p className="text-ink-subtle text-xs mt-1">
             {draft.states.length > 0
               ? `${draft.states.length} selected. Narrows the US only.`
               : 'Leave empty to follow all states.'}
@@ -232,7 +232,7 @@ export function ProducerQuestions({
           obligation in some countries (franchisor vs franchisee, brand vs supplier vs importer). */}
       <fieldset className="space-y-3">
         <legend className={LEGEND}>Business setup</legend>
-        <p className="text-text-muted text-xs -mt-1">
+        <p className="text-ink-subtle text-xs -mt-1">
           Optional. In some regions, these decide who owes the obligation.
         </p>
         <div className="flex flex-wrap gap-2">
@@ -244,14 +244,14 @@ export function ProducerQuestions({
         </div>
         {d.askFranchise && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-text-secondary mr-1">Do you have franchisees?</span>
+            <span className="text-sm text-ink-muted mr-1">Do you have franchisees?</span>
             <Chip on={draft.franchised === true} onClick={() => d.pickFranchised(true)}>Yes</Chip>
             <Chip on={draft.franchised === false} onClick={() => d.pickFranchised(false)}>No</Chip>
           </div>
         )}
         {d.askSourcing && (
           <div className="space-y-1.5">
-            <span className="block text-sm text-text-secondary">Where does your packaging come from?</span>
+            <span className="block text-sm text-ink-muted">Where does your packaging come from?</span>
             <div className="flex flex-wrap gap-2">
               {(Object.keys(SOURCING) as Sourcing[]).map(v => (
                 <Chip key={v} on={draft.sourcing === v} onClick={() => d.pickSourcing(v)}>

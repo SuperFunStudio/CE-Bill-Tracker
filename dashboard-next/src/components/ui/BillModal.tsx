@@ -35,7 +35,7 @@ export function BillModal({ bill, onClose }: BillModalProps) {
 
       {/* Modal panel — bottom sheet on mobile, right-aligned panel on desktop */}
       <div
-        className="relative z-10 w-full md:w-[480px] md:max-w-[40vw] max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-xl md:mt-16"
+        className="relative z-10 w-full md:w-[480px] md:max-w-[40vw] max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-lg md:mt-16"
         onClick={e => e.stopPropagation()}
       >
         <BillDetailPanel bill={bill} onClose={onClose} />

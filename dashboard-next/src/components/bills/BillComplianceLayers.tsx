@@ -51,7 +51,7 @@ export function BillComplianceLayers({
             return (
               <div key={i} className="flex gap-3">
                 <span className="text-deadline font-mono text-xs shrink-0 pt-0.5">{formatDate(d.date)}</span>
-                <span className="text-text-primary text-body">
+                <span className="text-ink text-body">
                   {type && desc ? `${type}: ${desc}` : desc ?? type}
                 </span>
               </div>
@@ -73,8 +73,8 @@ export function BillComplianceLayers({
         <dl className="space-y-3">
           {rows.map(r => (
             <div key={r.label} className="border-l-2 border-rule pl-3">
-              <dt className="text-text-secondary text-xs font-semibold uppercase tracking-wide mb-1">{r.label}</dt>
-              <dd className="text-text-primary text-body">{r.body}</dd>
+              <dt className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1">{r.label}</dt>
+              <dd className="text-ink text-body">{r.body}</dd>
             </div>
           ))}
         </dl>
@@ -82,18 +82,18 @@ export function BillComplianceLayers({
 
       {/* ── Structured compliance dimensions — each with a verbatim citation (see lib/dimensions.ts) ── */}
       {dimensions.length > 0 && (
-        <div className="border-t border-border-default pt-3 space-y-2.5">
-          <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
+        <div className="border-t border-rule pt-3 space-y-2.5">
+          <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">
             Compliance dimensions
           </div>
           {dimensions.map(d => (
             <div key={d.key} className="border-l-2 border-rule pl-3">
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-text-secondary text-xs font-medium">{d.label}</span>
-                <span className="text-text-primary text-body">{d.summary}</span>
+                <span className="text-ink-muted text-xs font-medium">{d.label}</span>
+                <span className="text-ink text-body">{d.summary}</span>
               </div>
               {d.excerpt && (
-                <p className="text-xs text-text-muted italic mt-0.5 leading-snug">“{d.excerpt}”</p>
+                <p className="text-xs text-ink-subtle italic mt-0.5 leading-snug">“{d.excerpt}”</p>
               )}
             </div>
           ))}
@@ -121,11 +121,11 @@ function Pair({ p, capitalize = false }: { p: { label: string | null; detail: st
   const label = p.label && capitalize ? p.label.charAt(0).toUpperCase() + p.label.slice(1) : p.label;
   if (label && p.detail) {
     return (
-      <span className="text-text-secondary">
-        <span className="font-medium text-text-primary">{label}: </span>
+      <span className="text-ink-muted">
+        <span className="font-medium text-ink">{label}: </span>
         {p.detail}
       </span>
     );
   }
-  return <span className="text-text-secondary">{label ?? p.detail}</span>;
+  return <span className="text-ink-muted">{label ?? p.detail}</span>;
 }

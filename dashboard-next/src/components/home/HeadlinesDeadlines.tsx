@@ -235,12 +235,12 @@ function OutcomeTicker() {
               <Link
                 href={billPath}
                 onClick={() => track('cta_click', { entry_source: 'home_outcome_bill', slug: o.slug })}
-                className="text-text-primary underline decoration-1 underline-offset-4 hover:decoration-2"
+                className="text-ink underline decoration-1 underline-offset-4 hover:decoration-2"
               >
                 {o.bill_number}
               </Link>
             ) : (
-              <span className="text-text-primary">{o.bill_number}</span>
+              <span className="text-ink">{o.bill_number}</span>
             )}
           </>
         )}
@@ -251,7 +251,7 @@ function OutcomeTicker() {
           onClick={share}
           aria-label={shared ? 'Link copied' : 'Copy a shareable link to this outcome'}
           title={shared ? 'Copied' : 'Share'}
-          className={`-mr-1 -mt-1 inline-flex shrink-0 items-center p-1 text-lg transition-colors ${shared ? 'text-text-primary' : 'text-text-muted hover:text-text-primary'}`}
+          className={`-mr-1 -mt-1 inline-flex shrink-0 items-center p-1 text-lg transition-colors ${shared ? 'text-ink' : 'text-ink-subtle hover:text-ink'}`}
         >
           {shared ? <CheckIcon /> : <LinkGlyph />}
         </button>
@@ -263,31 +263,31 @@ function OutcomeTicker() {
       <div aria-live="polite" className="mt-5 flex flex-1 flex-col">
         <BigFigure text={metric} tone={FIGURE} />
         <p
-          className="mt-4 line-clamp-3 min-h-[4.6rem] text-lg leading-snug text-text-secondary"
+          className="mt-4 line-clamp-3 min-h-[4.6rem] text-lg leading-snug text-ink-muted"
           title={o.metric_label ?? undefined}
         >
           {o.metric_label}
         </p>
       </div>
 
-      <div className="mt-5 border-t border-border-default pt-4">
-        <p className="min-h-[1.25rem] text-sm text-text-muted">
+      <div className="mt-5 border-t border-rule pt-4">
+        <p className="min-h-[1.25rem] text-sm text-ink-subtle">
           {o.as_of_date ? `As of ${formatDate(o.as_of_date)}` : ''}
         </p>
         <div className="mt-3 flex items-center justify-between gap-3">
           <Link
             href="/insights"
             onClick={() => track('cta_click', { entry_source: 'home_outcome_ticker', slug: o.slug })}
-            className="min-w-0 text-base font-medium text-text-primary underline-offset-4 hover:underline"
+            className="min-w-0 text-base font-medium text-ink underline-offset-4 hover:underline"
           >
             More insights <span aria-hidden>→</span>
           </Link>
           {/* Both directions; stepping stops the auto-advance (see `manual`). */}
           {items.length > 1 && (
-            <div className="flex shrink-0 items-center gap-3 text-text-muted">
-              <button type="button" onClick={() => step(-1)} aria-label="Previous outcome" className="px-1 text-xl transition-colors hover:text-text-primary">‹</button>
+            <div className="flex shrink-0 items-center gap-3 text-ink-subtle">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous outcome" className="px-1 text-xl transition-colors hover:text-ink">‹</button>
               <span className="tabular-nums text-sm">{(idx % items.length) + 1} / {items.length}</span>
-              <button type="button" onClick={() => step(1)} aria-label="Next outcome" className="px-1 text-xl transition-colors hover:text-text-primary">›</button>
+              <button type="button" onClick={() => step(1)} aria-label="Next outcome" className="px-1 text-xl transition-colors hover:text-ink">›</button>
             </div>
           )}
         </div>
@@ -328,10 +328,10 @@ export function HeadlinesDeadlines({ deadlines, notices, compact = false, id = '
 }) {
   return (
     <section aria-labelledby={id}>
-      <h2 id={id} className={`font-serif leading-tight text-text-primary ${compact ? 'text-2xl' : 'text-4xl sm:text-5xl'}`}>
+      <h2 id={id} className={`font-serif leading-tight text-ink ${compact ? 'text-2xl' : 'text-4xl sm:text-5xl'}`}>
         Headlines <span className="italic text-ink-muted">&amp;</span> Deadlines
       </h2>
-      <p className={`mt-1 text-text-muted ${compact ? 'text-sm' : 'text-lg'}`}>What moved, and what&rsquo;s due.</p>
+      <p className={`mt-1 text-ink-subtle ${compact ? 'text-sm' : 'text-lg'}`}>What moved, and what&rsquo;s due.</p>
       <div className={`grid gap-5 lg:grid-cols-2 ${compact ? 'mt-4' : 'mt-6'}`}>
         <OutcomeTicker />
         {deadlines}

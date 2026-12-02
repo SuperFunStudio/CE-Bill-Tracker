@@ -68,7 +68,7 @@ export function RegionSummary({
   const to = (tab: string) => (profileHref ? `${profileHref}#${tab}` : undefined);
   const cell = (href: string | undefined, className: string, children: ReactNode, key?: string) =>
     href
-      ? <Link key={key} href={href} className={`group block rounded transition-colors hover:bg-bg-tertiary/60 ${className}`}>{children}</Link>
+      ? <Link key={key} href={href} className={`group block rounded transition-colors hover:bg-surface ${className}`}>{children}</Link>
       : <div key={key} className={className}>{children}</div>;
 
   const metrics = [
@@ -78,11 +78,11 @@ export function RegionSummary({
 
   return (
     <section className="surface-card p-4" aria-label={`${name} highlights`}>
-      {crumbs && <div className="mb-2 flex flex-wrap items-center gap-1 text-xs text-text-muted">{crumbs}</div>}
+      {crumbs && <div className="mb-2 flex flex-wrap items-center gap-1 text-xs text-ink-subtle">{crumbs}</div>}
       <div className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
-          <h2 className="font-serif text-xl leading-tight text-text-primary">{name}</h2>
-          <p className="mt-0.5 text-xs text-text-muted">{kind}</p>
+          <h2 className="font-serif text-xl leading-tight text-ink">{name}</h2>
+          <p className="mt-0.5 text-xs text-ink-subtle">{kind}</p>
         </div>
         {/* Locator only where there's width for it; on a phone the card stays three lines tall. */}
         {locator && <div className="hidden w-36 shrink-0 sm:block">{locator}</div>}
@@ -91,32 +91,32 @@ export function RegionSummary({
       <div className={`mt-3 grid gap-x-2 ${metrics.length > 3 ? 'grid-cols-4' : 'grid-cols-3'}`}>
         {metrics.map(m => cell(to(m.tab), '-mx-1 min-w-0 px-1 py-0.5', (
           <>
-            <div className="flex items-center gap-1.5 truncate text-xs text-text-muted">
+            <div className="flex items-center gap-1.5 truncate text-xs text-ink-subtle">
               {m.tone && <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: m.tone }} aria-hidden />}
               {m.label}
             </div>
-            <div className="text-lg font-semibold text-text-primary tabular-nums group-hover:underline">{fmtCount(m.n)}</div>
+            <div className="text-lg font-semibold text-ink tabular-nums group-hover:underline">{fmtCount(m.n)}</div>
           </>
         ), m.key))}
       </div>
 
       {(nextStep || nextDeadline) && (
-        <div className="mt-3 space-y-1 border-t border-border-default pt-2.5 text-sm">
+        <div className="mt-3 space-y-1 border-t border-rule pt-2.5 text-sm">
           {nextStep && cell(to('comply'), '-mx-1 flex items-baseline gap-2 px-1 py-0.5', (
             <>
               <span className="field-label w-24 shrink-0">Next step</span>
-              <span className="min-w-0 truncate text-text-primary group-hover:underline">
+              <span className="min-w-0 truncate text-ink group-hover:underline">
                 {ACTION_LABEL[nextStep.action_type ?? ''] ?? 'Comply'}
-                {nextStep.entity?.name && <span className="text-text-secondary"> · {nextStep.entity.name}</span>}
+                {nextStep.entity?.name && <span className="text-ink-muted"> · {nextStep.entity.name}</span>}
               </span>
             </>
           ))}
           {nextDeadline && cell(to('comply'), '-mx-1 flex items-baseline gap-2 px-1 py-0.5', (
             <>
               <span className="field-label w-24 shrink-0">Deadline</span>
-              <span className="min-w-0 truncate text-text-primary group-hover:underline">
+              <span className="min-w-0 truncate text-ink group-hover:underline">
                 {formatDate(nextDeadline.next_deadline_date)}
-                {nextDeadline.bill_number && <span className="text-text-secondary"> · {nextDeadline.bill_number}</span>}
+                {nextDeadline.bill_number && <span className="text-ink-muted"> · {nextDeadline.bill_number}</span>}
               </span>
             </>
           ))}

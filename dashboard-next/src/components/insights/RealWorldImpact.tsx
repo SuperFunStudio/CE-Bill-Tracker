@@ -41,18 +41,18 @@ function OutcomeCard({ outcome }: { outcome: BillOutcome }) {
   const lawLabel = [outcome.state, outcome.bill_number].filter(Boolean).join(' ');
 
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-4 space-y-3">
+    <div className="rounded-lg border border-rule bg-bg p-4 space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {lawLabel && (
-            <p className="text-text-muted text-xs font-medium uppercase tracking-wide">{lawLabel}</p>
+            <p className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]">{lawLabel}</p>
           )}
           {outcome.law_title && (
-            <p className="text-text-secondary text-sm leading-snug mt-0.5">{outcome.law_title}</p>
+            <p className="text-ink-muted text-sm leading-snug mt-0.5">{outcome.law_title}</p>
           )}
         </div>
         <span
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-meta font-semibold ${dir.chip}`}
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-meta font-semibold ${dir.chip}`}
         >
           <span className={`h-1.5 w-1.5 rounded-full ${dir.dot}`} />
           {dir.label}
@@ -61,25 +61,25 @@ function OutcomeCard({ outcome }: { outcome: BillOutcome }) {
 
       {(metric || outcome.metric_label) && (
         <div className="flex items-baseline gap-2">
-          {metric && <span className="font-bold text-text-primary text-2xl">{metric}</span>}
+          {metric && <span className="font-bold text-ink text-2xl">{metric}</span>}
           {outcome.metric_label && (
-            <span className="text-text-secondary text-sm">{outcome.metric_label}</span>
+            <span className="text-ink-muted text-sm">{outcome.metric_label}</span>
           )}
         </div>
       )}
 
-      <p className="text-text-secondary text-body leading-relaxed">{outcome.summary}</p>
+      <p className="text-ink-muted text-body leading-relaxed">{outcome.summary}</p>
 
       {outcome.direction !== 'positive' && outcome.remediation_note && (
         <div className="rounded-md border border-rule bg-surface px-3 py-2 text-sm">
           <span className="font-semibold text-ink">
             → Fixed by {outcome.remediation_bill_number || 'a later law'}:
           </span>{' '}
-          <span className="text-text-secondary">{outcome.remediation_note}</span>
+          <span className="text-ink-muted">{outcome.remediation_note}</span>
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-muted">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-subtle">
         {outcome.attribution && ATTRIBUTION_NOTE[outcome.attribution] && (
           <span title="How tightly the figure ties to the statute">
             {ATTRIBUTION_NOTE[outcome.attribution]}
@@ -129,11 +129,11 @@ export function RealWorldImpact() {
 
   if (error) return <p className="text-sm text-error">{error}</p>;
   if (!outcomes) {
-    return <div className="h-32 w-full animate-pulse rounded-lg bg-bg-tertiary" />;
+    return <div className="h-32 w-full animate-pulse rounded-lg bg-surface" />;
   }
   if (outcomes.length === 0) {
     return (
-      <p className="text-text-secondary text-body">
+      <p className="text-ink-muted text-body">
         No documented outcomes recorded yet — measured impacts are rare and get added as they surface.
       </p>
     );

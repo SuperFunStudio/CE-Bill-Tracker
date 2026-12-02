@@ -22,7 +22,7 @@ function pct(n: number | null | undefined): string {
 }
 
 function GapBadge({ gap }: { gap: number | null }) {
-  if (gap == null) return <span className="text-text-muted text-meta">—</span>;
+  if (gap == null) return <span className="text-ink-subtle text-meta">—</span>;
   const positive = gap >= 0;
   return (
     <span
@@ -41,11 +41,11 @@ function GapBadge({ gap }: { gap: number | null }) {
 function MiniBars({ ce, base }: { ce: number | null; base: number | null }) {
   return (
     <div className="w-28 space-y-1">
-      <div className="h-1.5 w-full rounded bg-bg-tertiary">
+      <div className="h-1.5 w-full rounded bg-surface">
         <div className="h-1.5 rounded bg-rose" style={{ width: `${(ce ?? 0) * 100}%` }} />
       </div>
-      <div className="h-1.5 w-full rounded bg-bg-tertiary">
-        <div className="h-1.5 rounded bg-text-muted" style={{ width: `${(base ?? 0) * 100}%` }} />
+      <div className="h-1.5 w-full rounded bg-surface">
+        <div className="h-1.5 rounded bg-ink-subtle" style={{ width: `${(base ?? 0) * 100}%` }} />
       </div>
     </div>
   );
@@ -92,14 +92,14 @@ export function StateCyclesView() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <label className="text-text-muted text-xs">State</label>
+        <label className="text-ink-subtle text-xs">State</label>
         <select
           value={state}
           onChange={(e) => {
             setState(e.target.value);
             track('insights_cycle_state', { state: e.target.value });
           }}
-          className="rounded-md border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-secondary"
+          className="rounded-md border border-rule bg-bg px-2 py-1 text-xs text-ink-muted"
         >
           {STATE_OPTIONS.map((s) => (
             <option key={s} value={s}>{STATE_NAMES[s]}</option>
@@ -112,27 +112,27 @@ export function StateCyclesView() {
       ) : !rows ? (
         <div className="space-y-2">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-12 animate-pulse rounded-lg bg-bg-tertiary" />
+            <div key={i} className="h-12 animate-pulse rounded-lg bg-surface" />
           ))}
         </div>
       ) : rows.length === 0 ? (
-        <p className="text-text-secondary text-body">No tracked circular-economy cycles for {STATE_NAMES[state] ?? state} yet.</p>
+        <p className="text-ink-muted text-body">No tracked circular-economy cycles for {STATE_NAMES[state] ?? state} yet.</p>
       ) : (
         <div className="space-y-2">
           {rows.map((r) => (
             <button
               key={r.start_year}
               onClick={() => openCycle(r)}
-              className="flex w-full items-center gap-3 rounded-lg border border-border-default bg-bg-primary p-3 text-left transition-colors hover:bg-bg-tertiary"
+              className="flex w-full items-center gap-3 rounded-lg border border-rule bg-bg p-3 text-left transition-colors hover:bg-surface"
             >
               <div className="w-24 shrink-0">
-                <div className="font-semibold text-text-primary text-sm">{r.biennium}</div>
-                {r.in_flight && <div className="text-text-muted text-meta">in progress</div>}
+                <div className="font-semibold text-ink text-sm">{r.biennium}</div>
+                {r.in_flight && <div className="text-ink-subtle text-meta">in progress</div>}
               </div>
               <MiniBars ce={r.ce_rate} base={r.baseline_rate} />
-              <div className="min-w-0 flex-1 text-xs text-text-muted">
-                CE <span className="text-text-secondary">{pct(r.ce_rate)}</span> ({r.ce_enacted}/{r.ce_total})
-                {' '}· baseline <span className="text-text-secondary">{pct(r.baseline_rate)}</span>
+              <div className="min-w-0 flex-1 text-xs text-ink-subtle">
+                CE <span className="text-ink-muted">{pct(r.ce_rate)}</span> ({r.ce_enacted}/{r.ce_total})
+                {' '}· baseline <span className="text-ink-muted">{pct(r.baseline_rate)}</span>
               </div>
               <GapBadge gap={r.gap} />
             </button>
@@ -140,7 +140,7 @@ export function StateCyclesView() {
         </div>
       )}
 
-      <p className="text-text-muted text-xs leading-relaxed">
+      <p className="text-ink-subtle text-xs leading-relaxed">
         Each row is one two-year legislative cycle: the green bar is the state&apos;s advancing-CE passage
         rate, the gray bar its all-bills baseline. The current biennium is still in progress, so its rate
         runs low (bills haven&apos;t finished moving). Pre-2019 cycles are omitted — we hold only enacted laws

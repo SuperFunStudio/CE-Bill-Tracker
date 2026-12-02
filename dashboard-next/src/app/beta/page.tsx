@@ -17,16 +17,16 @@ import { LegislativeTimeline } from '@/components/beta/LegislativeTimeline';
 export default function BetaPage() {
   const { user, loading, isAdmin, openAuth } = useAuth();
 
-  if (loading) return <Shell><p className="text-text-muted text-sm">Loading…</p></Shell>;
+  if (loading) return <Shell><p className="text-ink-subtle text-sm">Loading…</p></Shell>;
   if (!user) {
     return (
       <Shell>
         <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
           <LockIcon className="text-2xl text-ink-muted mx-auto" />
-          <h2 className="font-serif text-xl text-text-primary">Sign in required</h2>
+          <h2 className="font-serif text-xl text-ink">Sign in required</h2>
           <button
             onClick={openAuth}
-            className="inline-flex items-center gap-2 rounded-lg bg-green-accent text-bg-primary px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 rounded-lg bg-action text-bg px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
           >
             Sign in
           </button>
@@ -35,7 +35,7 @@ export default function BetaPage() {
     );
   }
   if (!isAdmin) {
-    return <Shell><p className="text-text-muted text-sm text-center">404 — This page could not be found.</p></Shell>;
+    return <Shell><p className="text-ink-subtle text-sm text-center">404 — This page could not be found.</p></Shell>;
   }
   return (
     <Shell>
@@ -74,15 +74,15 @@ function WeakeningWatch() {
   );
 
   return (
-    <section className="rounded-xl border border-border-default bg-bg-secondary p-5 space-y-4">
+    <section className="rounded-lg border border-rule bg-raised p-5 space-y-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <h2 className="font-serif text-lg text-text-primary">
-          Weakening Watch <span className="text-text-muted text-sm">({weakening.length})</span>
+        <h2 className="font-serif text-lg text-ink">
+          Weakening Watch <span className="text-ink-subtle text-sm">({weakening.length})</span>
         </h2>
         <select
           value={stateFilter}
           onChange={e => setStateFilter(e.target.value)}
-          className="rounded-lg border border-border-default bg-bg-primary px-3 py-1.5 text-sm text-text-primary focus:border-green-accent focus:outline-none"
+          className="rounded-lg border border-rule bg-bg px-3 py-1.5 text-sm text-ink focus:border-action focus:outline-none"
         >
           <option value="">All states</option>
           {states.map(s => <option key={s} value={s}>{s} — {STATE_NAMES[s] ?? s}</option>)}
@@ -90,27 +90,27 @@ function WeakeningWatch() {
       </div>
 
       {/* Honest caveat — the whole reason this is internal-only. */}
-      <div className="rounded-lg border border-moving bg-surface p-3 text-xs text-text-secondary leading-relaxed">
-        <span className="text-moving font-medium uppercase tracking-wider text-meta">Unverified</span>{' '}
-        These are AI-flagged <span className="text-text-primary">&ldquo;weakens&rdquo;</span> calls. The confidence shown
-        is the bill&rsquo;s <span className="text-text-primary">relevance</span> score —{' '}
-        <span className="text-text-primary">there is no separate confidence for the stance</span>, and the call is made
+      <div className="rounded-lg border border-moving bg-surface p-3 text-xs text-ink-muted leading-relaxed">
+        <span className="text-moving font-medium font-mono text-xs font-medium uppercase tracking-[0.08em]">Unverified</span>{' '}
+        These are AI-flagged <span className="text-ink">&ldquo;weakens&rdquo;</span> calls. The confidence shown
+        is the bill&rsquo;s <span className="text-ink">relevance</span> score —{' '}
+        <span className="text-ink">there is no separate confidence for the stance</span>, and the call is made
         from the bill caption + first 2,000 characters. Measured precision is{' '}
-        <span className="text-text-primary">~75%</span> (scripts/measure_stance_precision.py) — about 1 in 4 is wrong,
-        and the errors skew toward branding EPR-<span className="text-text-primary">establishing</span> bills as harmful.
+        <span className="text-ink">~75%</span> (scripts/measure_stance_precision.py) — about 1 in 4 is wrong,
+        and the errors skew toward branding EPR-<span className="text-ink">establishing</span> bills as harmful.
         Treat as a review queue, not a verdict: verify against full text, then mark the bill{' '}
-        <span className="text-text-primary">reviewed</span> to earn it a public red flag. Known false positives:
+        <span className="text-ink">reviewed</span> to earn it a public red flag. Known false positives:
         RI HB-7023 (establishes packaging EPR), CA SB-1341 (deposit-pricing calibration, not a rollback).
       </div>
 
       {isLoading ? (
-        <div className="space-y-2">{[...Array(4)].map((_, i) => <div key={i} className="h-10 bg-bg-primary rounded animate-pulse" />)}</div>
+        <div className="space-y-2">{[...Array(4)].map((_, i) => <div key={i} className="h-10 bg-bg rounded animate-pulse" />)}</div>
       ) : weakening.length === 0 ? (
-        <p className="text-text-muted text-sm">No bills flagged as weakening{stateFilter ? ` in ${stateFilter}` : ''}.</p>
+        <p className="text-ink-subtle text-sm">No bills flagged as weakening{stateFilter ? ` in ${stateFilter}` : ''}.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
-            <thead><tr className="border-b border-border-default text-left text-text-muted">
+            <thead><tr className="border-b border-rule text-left text-ink-subtle">
               <th className="px-2 py-1.5 font-medium">State</th>
               <th className="px-2 py-1.5 font-medium">Bill</th>
               <th className="px-2 py-1.5 font-medium">Title</th>
@@ -133,18 +133,18 @@ function WeakeningRow({ b }: { b: BillSummary }) {
   const conf = b.confidence_score ?? null;
   const low = conf !== null && conf < 0.85;
   return (
-    <tr className="border-b border-border-default/50 align-top">
+    <tr className="border-b border-rule align-top">
       <td className="px-2 py-1.5 text-ink-muted font-mono">{b.state}</td>
-      <td className="px-2 py-1.5 text-text-secondary font-mono whitespace-nowrap">{b.bill_number ?? '—'}</td>
-      <td className="px-2 py-1.5 text-text-primary max-w-[18rem]">{fixEncoding(b.title) || '—'}</td>
-      <td className="px-2 py-1.5 text-text-muted whitespace-nowrap">{formatInstrumentType(b.instrument_type)}</td>
-      <td className="px-2 py-1.5 text-text-muted whitespace-nowrap">{b.status ?? '—'}</td>
-      <td className={`px-2 py-1.5 tabular-nums whitespace-nowrap ${low ? 'text-moving' : 'text-text-secondary'}`}>
+      <td className="px-2 py-1.5 text-ink-muted font-mono whitespace-nowrap">{b.bill_number ?? '—'}</td>
+      <td className="px-2 py-1.5 text-ink max-w-[18rem]">{fixEncoding(b.title) || '—'}</td>
+      <td className="px-2 py-1.5 text-ink-subtle whitespace-nowrap">{formatInstrumentType(b.instrument_type)}</td>
+      <td className="px-2 py-1.5 text-ink-subtle whitespace-nowrap">{b.status ?? '—'}</td>
+      <td className={`px-2 py-1.5 tabular-nums whitespace-nowrap ${low ? 'text-moving' : 'text-ink-muted'}`}>
         {conf !== null ? conf.toFixed(2) : '—'}
       </td>
-      <td className="px-2 py-1.5 text-text-muted max-w-[20rem]">
+      <td className="px-2 py-1.5 text-ink-subtle max-w-[20rem]">
         {b.ai_summary || '—'}
-        {b.last_action_date && <span className="block text-meta text-text-muted/70">last action {formatDate(b.last_action_date)}</span>}
+        {b.last_action_date && <span className="block text-meta text-ink-subtle">last action {formatDate(b.last_action_date)}</span>}
       </td>
     </tr>
   );

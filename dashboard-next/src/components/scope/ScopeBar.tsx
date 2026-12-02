@@ -30,10 +30,10 @@ export function ScopeBar() {
   if (isEmptyScope(scope)) {
     if (pathname === '/') return null;
     return (
-      <div className="border-b border-border-default bg-bg-secondary/60">
-        <div className="max-w-6xl mx-auto px-4 py-1.5 text-center text-xs text-text-muted">
+      <div className="border-b border-rule bg-raised">
+        <div className="max-w-6xl mx-auto px-4 py-1.5 text-center text-xs text-ink-subtle">
           Showing every region, material &amp; product.{' '}
-          <button onClick={() => openEditor()} className="text-green-accent hover:underline">
+          <button onClick={() => openEditor()} className="text-action hover:underline">
             Personalize your feed →
           </button>
         </div>
@@ -57,28 +57,28 @@ export function ScopeBar() {
     : '';
 
   return (
-    <div className="border-b border-border-default bg-bg-secondary/60">
+    <div className="border-b border-rule bg-raised">
       <div className="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-center gap-x-3 gap-y-1 flex-wrap text-xs">
-        <span className="text-text-muted">
+        <span className="text-ink-subtle">
           {scoped ? 'Showing your scope:' : 'Your scope:'}{' '}
-          <span className="text-text-primary font-medium">{materials}</span>
-          <span className="text-text-muted"> · </span>
-          <span className="text-text-primary font-medium">{regions}</span>
+          <span className="text-ink font-medium">{materials}</span>
+          <span className="text-ink-subtle"> · </span>
+          <span className="text-ink font-medium">{regions}</span>
           {states && (
             <>
-              <span className="text-text-muted"> · </span>
-              <span className="text-text-primary font-medium">{states}</span>
+              <span className="text-ink-subtle"> · </span>
+              <span className="text-ink font-medium">{states}</span>
             </>
           )}
         </span>
         <span className="flex items-center gap-2">
-          <button onClick={() => openEditor()} className="text-green-accent hover:underline">
+          <button onClick={() => openEditor()} className="text-action hover:underline">
             Edit
           </button>
-          <span className="text-border-default">|</span>
+          <span className="text-rule">|</span>
           <button
             onClick={() => setScoped(!scoped)}
-            className="text-text-muted hover:text-text-secondary"
+            className="text-ink-subtle hover:text-ink-muted"
           >
             {scoped ? 'Show everything' : 'Show my scope'}
           </button>

@@ -11,5 +11,5 @@ export default function CompanyRedirect() {
     router.replace('/library');
   }, [router]);
 
-  return <p className="p-6 text-text-muted text-sm">Redirecting to My Library…</p>;
+  return <p className="p-6 text-ink-subtle text-sm">Redirecting to My Library…</p>;
 }

@@ -32,17 +32,17 @@ export function AuthButton({
     return () => document.removeEventListener('mousedown', onDoc);
   }, []);
 
-  if (loading) return <span className="text-text-muted text-xs">…</span>;
+  if (loading) return <span className="text-ink-subtle text-xs">…</span>;
 
   // ── Mobile menu variant: flat rows, no nested dropdown ──────────────────────────────
   if (variant === 'menu') {
     const rowCls =
-      'flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-text-secondary hover:bg-bg-primary hover:text-text-primary transition-colors text-left';
+      'flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-ink-muted hover:bg-bg hover:text-ink transition-colors text-left';
     if (!user) {
       return (
         <button
           onClick={() => { onNavigate?.(); openAuth(); }}
-          className="flex w-full items-center justify-center rounded-lg border border-green-accent bg-green-dark px-3 py-2 text-sm font-medium text-green-accent hover:opacity-90 transition-opacity"
+          className="flex w-full items-center justify-center rounded-lg border border-action bg-action-tint px-3 py-2 text-sm font-medium text-action hover:opacity-90 transition-opacity"
         >
           Sign in / Sign up
         </button>
@@ -56,7 +56,7 @@ export function AuthButton({
               Pro
             </span>
           )}
-          <span className="text-xs text-text-muted truncate">{user.email ?? 'Account'}</span>
+          <span className="text-xs text-ink-subtle truncate">{user.email ?? 'Account'}</span>
         </div>
         <Link href="/account" onClick={onNavigate} className={rowCls}>Account settings</Link>
         <Link href="/watchlist" onClick={onNavigate} className={rowCls}>My watchlist</Link>
@@ -83,7 +83,7 @@ export function AuthButton({
     return (
       <button
         onClick={openAuth}
-        className="inline-flex items-center rounded-lg border border-green-accent bg-green-accent px-3 py-1 text-xs font-medium text-bg-primary hover:opacity-90 transition-opacity"
+        className="inline-flex items-center rounded-lg border border-action bg-action px-3 py-1 text-xs font-medium text-bg hover:opacity-90 transition-opacity"
       >
         Sign up
       </button>
@@ -95,7 +95,7 @@ export function AuthButton({
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-border-default bg-bg-primary px-3 py-1 text-xs text-text-secondary hover:text-text-primary transition-colors"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-bg px-3 py-1 text-xs text-ink-muted hover:text-ink transition-colors"
       >
         {isPro && (
           <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">
@@ -105,32 +105,32 @@ export function AuthButton({
         <span className="max-w-[12ch] truncate">{label}</span>
       </button>
       {open && (
-        <div className="absolute right-0 mt-1 w-48 rounded-lg border border-border-default bg-bg-secondary shadow-lg p-1 z-50">
+        <div className="absolute right-0 mt-1 w-48 rounded-lg border border-rule bg-raised shadow-pop p-1 z-50">
           <Link
             href="/account"
             onClick={() => setOpen(false)}
-            className="block w-full text-left px-3 py-2 text-sm text-text-secondary hover:bg-bg-primary rounded"
+            className="block w-full text-left px-3 py-2 text-sm text-ink-muted hover:bg-bg rounded"
           >
             Account settings
           </Link>
           <Link
             href="/watchlist"
             onClick={() => setOpen(false)}
-            className="block w-full text-left px-3 py-2 text-sm text-text-secondary hover:bg-bg-primary rounded"
+            className="block w-full text-left px-3 py-2 text-sm text-ink-muted hover:bg-bg rounded"
           >
             My watchlist
           </Link>
           {isPro && (
             <button
               onClick={async () => { setOpen(false); try { await openBillingPortal(getToken); } catch {} }}
-              className="block w-full text-left px-3 py-2 text-sm text-text-secondary hover:bg-bg-primary rounded"
+              className="block w-full text-left px-3 py-2 text-sm text-ink-muted hover:bg-bg rounded"
             >
               Manage plan
             </button>
           )}
           <button
             onClick={async () => { setOpen(false); await signOut(); }}
-            className="block w-full text-left px-3 py-2 text-sm text-text-secondary hover:bg-bg-primary rounded"
+            className="block w-full text-left px-3 py-2 text-sm text-ink-muted hover:bg-bg rounded"
           >
             Sign out
           </button>

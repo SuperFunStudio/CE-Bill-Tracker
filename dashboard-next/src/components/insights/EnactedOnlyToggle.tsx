@@ -21,7 +21,7 @@ export function EnactedOnlyToggle({
         aria-checked={enactedOnly}
         onClick={() => onChange(!enactedOnly)}
         className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-          enactedOnly ? 'bg-[rgb(var(--green-accent))]' : 'bg-bg-tertiary'
+          enactedOnly ? 'bg-[rgb(var(--green-accent))]' : 'bg-surface'
         }`}
       >
         <span
@@ -31,11 +31,11 @@ export function EnactedOnlyToggle({
         />
       </button>
       <label
-        className="cursor-pointer select-none text-xs text-text-secondary"
+        className="cursor-pointer select-none text-xs text-ink-muted"
         onClick={() => onChange(!enactedOnly)}
       >
         Enacted bills only
-        <span className="ml-1 text-text-muted">
+        <span className="ml-1 text-ink-subtle">
           {enactedOnly ? '— excludes introduced bills' : '— including introduced'}
         </span>
       </label>

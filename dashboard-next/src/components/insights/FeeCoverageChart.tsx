@@ -102,7 +102,7 @@ export function FeeCoverageChart() {
         rows={rows}
       />
 
-      <p className="text-xs text-text-muted leading-relaxed">
+      <p className="text-xs text-ink-subtle leading-relaxed">
         {formatCount(summary.total_rate_entries)} fee entries across {jurisdictions} regions,
         each cited to the enacting text. Composition: {kindComposition}. Top {Math.min(TOP_N, summary.by_region.length)} regions
         shown. Every amount is what the <em>law itself states</em> — most per-tonne producer rates are set later by the
@@ -114,9 +114,9 @@ export function FeeCoverageChart() {
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-3">
-      <div className="font-bold text-text-primary text-xl">{value}</div>
-      <div className="text-text-muted text-xs mt-0.5">{label}</div>
+    <div className="rounded-lg border border-rule bg-bg p-3">
+      <div className="font-bold text-ink text-xl">{value}</div>
+      <div className="text-ink-subtle text-xs mt-0.5">{label}</div>
     </div>
   );
 }

@@ -116,7 +116,7 @@ export function WorldCoverageMap() {
   const pathGen = useMemo(() => (projection ? geoPath(projection) : null), [projection]);
 
   if (error) return <p className="text-sm text-error">{error}</p>;
-  if (!topo || !counts || !pathGen) return <div className="h-[380px] w-full animate-pulse rounded-lg bg-bg-tertiary" />;
+  if (!topo || !counts || !pathGen) return <div className="h-[380px] w-full animate-pulse rounded-lg bg-surface" />;
 
   const tint = (n: number): string => fillFor(n, palette);
 
@@ -172,27 +172,27 @@ export function WorldCoverageMap() {
         </ComposableMap>
 
         {/* Hover readout, pinned so the map doesn't reflow. */}
-        <div className="pointer-events-none absolute left-3 top-3 rounded-md bg-bg-primary/90 px-2.5 py-1.5 text-xs shadow-sm">
+        <div className="pointer-events-none absolute left-3 top-3 rounded-md bg-bg px-2.5 py-1.5 text-xs">
           {hover ? (
-            <span className="text-text-primary">
+            <span className="text-ink">
               <span className="font-semibold">{regionLabel(hover.region)}</span>
               {' · '}{formatCount(hover.count)} law{hover.count === 1 ? '' : 's'} in force
             </span>
           ) : (
-            <span className="text-text-muted">Hover a region · select to filter</span>
+            <span className="text-ink-subtle">Hover a region · select to filter</span>
           )}
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <MapLegend palette={palette} showUntracked={false} />
-        <p className="text-xs text-text-secondary">
-          <span className="font-semibold text-text-primary">{totals.jur}</span> jurisdictions ·{' '}
-          <span className="font-semibold text-text-primary">{formatCount(totals.laws)}</span> CE laws in force
+        <p className="text-xs text-ink-muted">
+          <span className="font-semibold text-ink">{totals.jur}</span> jurisdictions ·{' '}
+          <span className="font-semibold text-ink">{formatCount(totals.laws)}</span> CE laws in force
         </p>
       </div>
 
-      <p className="text-text-muted text-xs leading-relaxed">
+      <p className="text-ink-subtle text-xs leading-relaxed">
         Each region is shaded by the count of enacted circular-economy laws in force that apply
         there — a country&apos;s own national laws plus the EU-central body (regulations &amp; directives)
         for EU member states. Shading is relative (√-scaled), so read the hover count, not just the tint.

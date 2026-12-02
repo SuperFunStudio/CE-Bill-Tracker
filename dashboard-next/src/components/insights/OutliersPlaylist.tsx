@@ -36,7 +36,7 @@ export function OutliersPlaylist() {
   }, [open, bills]);
 
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary">
+    <div className="rounded-lg border border-rule bg-bg">
       <button
         onClick={() => {
           const next = !open;
@@ -47,28 +47,28 @@ export function OutliersPlaylist() {
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
       >
         <span className="flex items-baseline gap-2">
-          <span className="font-serif text-text-primary text-sm font-semibold">The Outliers</span>
-          <span className="text-text-muted text-xs">
+          <span className="font-serif text-ink text-sm font-semibold">The Outliers</span>
+          <span className="text-ink-subtle text-xs">
             bills that don&apos;t fit a box{bills ? ` · ${bills.length}` : ''}
           </span>
         </span>
-        <span className="text-text-muted text-xs">{open ? '▾' : '▸'}</span>
+        <span className="text-ink-subtle text-xs">{open ? '▾' : '▸'}</span>
       </button>
 
       {open && (
-        <div className="border-t border-border-default">
+        <div className="border-t border-rule">
           {error ? (
             <p className="px-4 py-3 text-sm text-error">{error}</p>
           ) : !bills ? (
             <div className="space-y-2 p-4">
               {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="h-9 w-full animate-pulse rounded bg-bg-tertiary" />
+                <div key={i} className="h-9 w-full animate-pulse rounded bg-surface" />
               ))}
             </div>
           ) : bills.length === 0 ? (
-            <p className="px-4 py-3 text-body text-text-secondary">No outlier bills right now.</p>
+            <p className="px-4 py-3 text-body text-ink-muted">No outlier bills right now.</p>
           ) : (
-            <ul className="max-h-96 divide-y divide-border-default overflow-y-auto">
+            <ul className="max-h-96 divide-y divide-rule overflow-y-auto">
               {bills.map((bill) => (
                 <li key={bill.id}>
                   <button
@@ -76,16 +76,16 @@ export function OutliersPlaylist() {
                       setSelected(bill);
                       track('insights_outliers_bill', { bill_id: bill.id });
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-bg-tertiary"
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-surface"
                   >
-                    <span className="shrink-0 font-mono text-text-muted text-meta w-16">
+                    <span className="shrink-0 font-mono text-ink-subtle text-meta w-16">
                       {bill.state} {bill.bill_number ?? ''}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-text-secondary text-sm">
+                    <span className="min-w-0 flex-1 truncate text-ink-muted text-sm">
                       {fixEncoding(bill.title) || 'Untitled'}
                     </span>
                     {bill.status && (
-                      <span className="shrink-0 text-text-muted text-meta capitalize">
+                      <span className="shrink-0 text-ink-subtle text-meta capitalize">
                         {bill.status.replace(/_/g, ' ')}
                       </span>
                     )}

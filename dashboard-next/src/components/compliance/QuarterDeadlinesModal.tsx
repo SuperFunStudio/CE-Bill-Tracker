@@ -61,26 +61,26 @@ export function QuarterDeadlinesModal({
     >
       <div className="absolute inset-0 bg-black/60" />
       <div
-        className="relative z-10 w-full md:w-[480px] md:max-w-[40vw] max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-xl md:mt-16 bg-bg-secondary border border-border-default"
+        className="relative z-10 w-full md:w-[480px] md:max-w-[40vw] max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-lg md:mt-16 bg-raised border border-rule"
         onClick={e => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 bg-bg-secondary/95 backdrop-blur border-b border-border-default px-5 py-3 flex items-center justify-between gap-4">
+        <div className="sticky top-0 z-10 bg-raised backdrop-blur border-b border-rule px-5 py-3 flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <h3 className="text-text-primary font-semibold leading-tight">{title}</h3>
-            <p className="text-xs text-text-muted">
+            <h3 className="text-ink font-semibold leading-tight">{title}</h3>
+            <p className="text-xs text-ink-subtle">
               {sorted.length} deadline{sorted.length === 1 ? '' : 's'} · soonest first
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="text-text-muted hover:text-text-primary text-lg shrink-0"
+            className="text-ink-subtle hover:text-ink text-lg shrink-0"
           >
             ✕
           </button>
         </div>
 
-        <div className="divide-y divide-border-default">
+        <div className="divide-y divide-rule">
           {sorted.map((d, i) => {
             const rel = relDays(d.deadline_date);
             const who = [d.who_affected, [d.state, d.bill_number].filter(Boolean).join(' ')]
@@ -91,17 +91,17 @@ export function QuarterDeadlinesModal({
                 key={`${d.id}-${i}`}
                 type="button"
                 onClick={() => onSelect(d)}
-                className="w-full text-left grid grid-cols-[6rem_1fr_auto] items-center gap-x-3 py-2.5 px-5 hover:bg-bg-primary transition-colors"
+                className="w-full text-left grid grid-cols-[6rem_1fr_auto] items-center gap-x-3 py-2.5 px-5 hover:bg-bg transition-colors"
               >
-                <span className="font-mono text-sm font-semibold text-text-primary">
+                <span className="font-mono text-sm font-semibold text-ink">
                   {formatDate(d.deadline_date)}
-                  {rel && <span className="block text-meta font-normal text-text-muted">{rel}</span>}
+                  {rel && <span className="block text-meta font-normal text-ink-subtle">{rel}</span>}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm text-text-primary truncate">{headlineFor(d)}</span>
-                  {who && <span className="block text-xs text-text-muted truncate">{who}</span>}
+                  <span className="block text-sm text-ink truncate">{headlineFor(d)}</span>
+                  {who && <span className="block text-xs text-ink-subtle truncate">{who}</span>}
                 </span>
-                <span className="font-mono text-xs text-text-secondary border border-border-default rounded px-1.5 py-0.5 shrink-0">
+                <span className="font-mono text-xs text-ink-muted border border-rule rounded px-1.5 py-0.5 shrink-0">
                   {d.state}
                 </span>
               </button>

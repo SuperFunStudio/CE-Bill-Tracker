@@ -33,17 +33,17 @@ function BillRow({ bill, source }: { bill: BillSummary; source: string }) {
   const badge = statusBadge(bill.status);
   const label = [bill.state, bill.bill_number].filter(Boolean).join(' ');
   return (
-    <div className="rounded-lg border border-border-default bg-bg-primary p-3 space-y-1.5">
+    <div className="rounded-lg border border-rule bg-bg p-3 space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-semibold text-text-primary text-sm">{label || `Bill #${bill.id}`}</span>
+        <span className="font-semibold text-ink text-sm">{label || `Bill #${bill.id}`}</span>
         {bill.status && (
           <StatusTag cls={`shrink-0 ${badge.cls}`}>{bill.status.replace(/_/g, ' ')}</StatusTag>
         )}
       </div>
       {bill.title && (
-        <p className="text-text-secondary text-xs leading-snug line-clamp-2">{fixEncoding(bill.title)}</p>
+        <p className="text-ink-muted text-xs leading-snug line-clamp-2">{fixEncoding(bill.title)}</p>
       )}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-text-muted">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-subtle">
         {bill.instrument_type && <span>{formatInstrumentType(bill.instrument_type)}</span>}
         {bill.source_url ? (
           <a
@@ -101,13 +101,13 @@ export function BillDrilldownPanel({ open, onClose, title, subtitle, params, sou
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative flex h-full w-full max-w-md flex-col overflow-hidden border-l border-border-default bg-bg-secondary shadow-xl">
-        <div className="flex items-start justify-between gap-3 border-b border-border-default p-4">
+      <div className="relative flex h-full w-full max-w-md flex-col overflow-hidden border-l border-rule bg-raised shadow-pop">
+        <div className="flex items-start justify-between gap-3 border-b border-rule p-4">
           <div className="min-w-0">
-            <h3 className="font-serif text-lg text-text-primary">{title}</h3>
-            {subtitle && <p className="mt-0.5 text-xs text-text-muted">{subtitle}</p>}
+            <h3 className="font-serif text-lg text-ink">{title}</h3>
+            {subtitle && <p className="mt-0.5 text-xs text-ink-subtle">{subtitle}</p>}
             {bills && (
-              <p className="mt-0.5 text-xs text-text-muted">
+              <p className="mt-0.5 text-xs text-ink-subtle">
                 {formatCount(bills.length)} bill{bills.length === 1 ? '' : 's'} · every row links to its source
               </p>
             )}
@@ -115,7 +115,7 @@ export function BillDrilldownPanel({ open, onClose, title, subtitle, params, sou
           <button
             onClick={onClose}
             aria-label="Close"
-            className="shrink-0 rounded-md border border-border-default px-2 py-1 text-text-muted hover:bg-bg-tertiary"
+            className="shrink-0 rounded-md border border-rule px-2 py-1 text-ink-subtle hover:bg-surface"
           >
             ✕
           </button>
@@ -127,11 +127,11 @@ export function BillDrilldownPanel({ open, onClose, title, subtitle, params, sou
           ) : !bills ? (
             <div className="space-y-2">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-16 w-full animate-pulse rounded-lg bg-bg-tertiary" />
+                <div key={i} className="h-16 w-full animate-pulse rounded-lg bg-surface" />
               ))}
             </div>
           ) : bills.length === 0 ? (
-            <p className="text-body text-text-secondary">No bills in this bucket.</p>
+            <p className="text-body text-ink-muted">No bills in this bucket.</p>
           ) : (
             bills.map((b) => <BillRow key={b.id} bill={b} source={source} />)
           )}

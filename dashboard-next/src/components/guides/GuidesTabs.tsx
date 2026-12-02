@@ -16,7 +16,7 @@ const TABS = [
 export function GuidesTabs() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Guides" className="flex flex-wrap items-center gap-1.5 border-b border-border-default pb-px">
+    <nav aria-label="Guides" className="flex flex-wrap items-center gap-1.5 border-b border-rule pb-px">
       {TABS.map(({ href, label, Icon, beta }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
         return (
@@ -24,10 +24,10 @@ export function GuidesTabs() {
             key={href}
             href={href}
             aria-current={active ? 'page' : undefined}
-            className={`inline-flex items-center gap-1.5 rounded-t-lg border-b-2 px-3.5 py-2 text-sm font-serif tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60 ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-3.5 font-sans text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action ${
               active
-                ? 'border-green-accent text-green-accent'
-                : 'border-transparent text-text-secondary hover:text-text-primary'
+                ? 'border-action text-ink'
+                : 'border-transparent text-ink-muted hover:text-ink'
             }`}
           >
             <Icon className="text-[1rem] shrink-0 opacity-70" />

@@ -44,41 +44,41 @@ export function NextSteps({
         Next steps
       </div>
 
-      <p className="text-text-primary text-base font-medium leading-snug">{step.action}</p>
+      <p className="text-ink text-base font-medium leading-snug">{step.action}</p>
 
       {/* The one line that distinguishes this date from the law's other dates — a law with three
           staged deadlines otherwise renders three identical blocks. */}
       {step.requirement && (
-        <p className="text-body text-text-secondary leading-relaxed">
-          <span className="text-text-muted text-xs uppercase tracking-wide mr-1.5">This date</span>
+        <p className="text-body text-ink-muted leading-relaxed">
+          <span className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mr-1.5">This date</span>
           {step.requirement}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-muted">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-subtle">
         {due && (
           <span>
-            {dueLabel}: <span className="text-text-secondary font-mono tabular-nums">{formatDate(due)}</span>
+            {dueLabel}: <span className="text-ink-muted font-mono tabular-nums">{formatDate(due)}</span>
           </span>
         )}
-        {step.feeNote && <span className="text-text-secondary">{step.feeNote}</span>}
+        {step.feeNote && <span className="text-ink-muted">{step.feeNote}</span>}
       </div>
 
       {showDetails && step.who && (
-        <p className="text-body text-text-secondary leading-relaxed">
-          <span className="text-text-muted text-xs uppercase tracking-wide mr-1.5">Applies to</span>
+        <p className="text-body text-ink-muted leading-relaxed">
+          <span className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mr-1.5">Applies to</span>
           {step.who}
         </p>
       )}
 
       {showDetails && step.obligations.length > 0 && (
         <div>
-          <div className="text-text-muted text-xs uppercase tracking-wide mb-1">
+          <div className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1">
             {step.obligationsMatched ? 'Due on this date' : 'Obligations'}
           </div>
           <ul className="space-y-0.5">
             {step.obligations.map((o, i) => (
-              <li key={i} className="text-text-primary text-body flex gap-2">
+              <li key={i} className="text-ink text-body flex gap-2">
                 <span className="text-ink-subtle shrink-0 select-none">·</span>
                 {o}
               </li>
@@ -92,7 +92,7 @@ export function NextSteps({
           href={step.link.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-green-accent text-sm hover:underline"
+          className="inline-flex items-center gap-1 text-action text-sm hover:underline"
         >
           {step.link.label} →
         </a>
@@ -101,7 +101,7 @@ export function NextSteps({
       {/* Honesty rail: ~80% of pathways are the generic template (no designated PRO/agency action in
           the corpus). Say so rather than let a boilerplate line read as a filed-and-done instruction. */}
       {step.generic && (
-        <p className="text-xs text-text-muted leading-snug">
+        <p className="text-xs text-ink-subtle leading-snug">
           No program-specific action recorded. This is the general obligation; verify against the
           source text.
         </p>

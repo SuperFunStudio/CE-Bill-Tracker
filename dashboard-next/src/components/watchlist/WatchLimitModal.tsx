@@ -28,15 +28,15 @@ export function WatchLimitModal({ limit, onClose }: { limit: number; onClose: ()
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md space-y-5 rounded-xl border border-border-default bg-bg-secondary p-6 shadow-2xl"
+        className="w-full max-w-md space-y-5 rounded-lg border border-rule bg-raised p-6 shadow-pop"
         onClick={e => e.stopPropagation()}
       >
         <div className="space-y-2">
           <StarIcon className="text-2xl text-ink-muted" />
-          <h2 id="watch-limit-title" className="font-serif text-xl text-text-primary">
+          <h2 id="watch-limit-title" className="font-serif text-xl text-ink">
             Your tracker is full
           </h2>
-          <p className="text-sm leading-relaxed text-text-secondary">
+          <p className="text-sm leading-relaxed text-ink-muted">
             Free accounts can follow {limit} bills. The {limit} you&rsquo;ve starred are kept in{' '}
             <Link href="/library" onClick={onClose} className="link-quiet">My Library</Link>, and
             you&rsquo;ll hear when they move. Building a tracker beyond {limit} bills is a Pro feature.
@@ -52,11 +52,11 @@ export function WatchLimitModal({ limit, onClose }: { limit: number; onClose: ()
           <Link
             href="/pricing"
             onClick={() => { track('cta_click', { entry_source: 'watch_limit_plans' }); onClose(); }}
-            className="link-arrow text-text-secondary"
+            className="link-arrow text-ink-muted"
           >
             See plans
           </Link>
-          <button type="button" onClick={onClose} className="text-text-muted hover:text-text-primary">
+          <button type="button" onClick={onClose} className="text-ink-subtle hover:text-ink">
             Not now
           </button>
         </div>

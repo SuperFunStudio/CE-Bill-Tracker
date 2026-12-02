@@ -130,34 +130,34 @@ export function RegionFilter({
           aria-expanded={open}
           aria-label={variant === 'toolbar' ? `Regions: ${summary}` : undefined}
           className={variant === 'toolbar'
-            ? 'inline-flex h-8 min-w-[9rem] items-center rounded-md border border-border-default bg-bg-secondary pl-2.5 pr-7 text-sm text-left text-text-primary transition-colors hover:border-text-muted'
-            : 'w-full min-w-[10rem] flex items-center cursor-pointer rounded-none border-0 border-b border-text-primary/30 bg-transparent pl-0 pr-5 py-1 text-sm text-left focus:border-text-primary'}
+            ? 'inline-flex h-8 min-w-[9rem] items-center rounded-md border border-rule bg-raised pl-2.5 pr-7 text-sm text-left text-ink transition-colors hover:border-ink-subtle'
+            : 'w-full min-w-[10rem] flex items-center cursor-pointer rounded-none border-0 border-b border-ink bg-transparent pl-0 pr-5 py-1 text-sm text-left focus:border-ink'}
         >
-          <span className={`truncate ${selected.length || variant === 'toolbar' ? 'text-text-primary' : 'text-text-muted'}`}>
+          <span className={`truncate ${selected.length || variant === 'toolbar' ? 'text-ink' : 'text-ink-subtle'}`}>
             {summary}
           </span>
         </button>
-        <ChevronDownIcon className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-text-muted text-sm ${variant === 'toolbar' ? 'right-2' : 'right-0'}`} />
+        <ChevronDownIcon className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink-subtle text-sm ${variant === 'toolbar' ? 'right-2' : 'right-0'}`} />
         {open && (
-          <div className="absolute left-0 z-30 mt-1 w-max min-w-full max-h-72 overflow-y-auto rounded-md border border-border-default bg-bg-secondary shadow-lg p-1">
+          <div className="absolute left-0 z-30 mt-1 w-max min-w-full max-h-72 overflow-y-auto rounded-md border border-rule bg-raised shadow-pop p-1">
             {/* "All regions" reset row — clears the selection (= aggregate everything). */}
             <button
               type="button"
               onClick={() => onChange([])}
-              className={`w-full flex items-center gap-2 rounded px-2 py-1.5 text-sm text-left whitespace-nowrap hover:bg-bg-primary ${
-                selected.length === 0 ? 'text-text-primary font-medium' : 'text-text-secondary'
+              className={`w-full flex items-center gap-2 rounded px-2 py-1.5 text-sm text-left whitespace-nowrap hover:bg-bg ${
+                selected.length === 0 ? 'text-ink font-medium' : 'text-ink-muted'
               }`}
             >
               <span
                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px] ${
-                  selected.length === 0 ? 'border-text-primary bg-text-primary text-bg-primary' : 'border-border-default'
+                  selected.length === 0 ? 'border-ink bg-ink text-bg' : 'border-rule'
                 }`}
               >
                 {selected.length === 0 ? '✓' : ''}
               </span>
               All regions
             </button>
-            <div className="my-1 border-t border-border-default" />
+            <div className="my-1 border-t border-rule" />
             {REGION_CODES.map((code) => {
               const on = selected.includes(code);
               return (
@@ -165,19 +165,19 @@ export function RegionFilter({
                   key={code}
                   type="button"
                   onClick={() => toggle(code)}
-                  className={`w-full flex items-center gap-2 rounded px-2 py-1.5 text-sm text-left whitespace-nowrap hover:bg-bg-primary ${
-                    on ? 'text-text-primary font-medium' : 'text-text-secondary'
+                  className={`w-full flex items-center gap-2 rounded px-2 py-1.5 text-sm text-left whitespace-nowrap hover:bg-bg ${
+                    on ? 'text-ink font-medium' : 'text-ink-muted'
                   }`}
                 >
                   <span
                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] ${
-                      on ? 'border-text-primary bg-text-primary text-bg-primary' : 'border-border-default'
+                      on ? 'border-ink bg-ink text-bg' : 'border-rule'
                     }`}
                   >
                     {on ? '✓' : ''}
                   </span>
                   {regionLabel(code)}
-                  <span className="ml-1 text-text-muted text-[10px]">{code}</span>
+                  <span className="ml-1 text-ink-subtle text-[10px]">{code}</span>
                 </button>
               );
             })}

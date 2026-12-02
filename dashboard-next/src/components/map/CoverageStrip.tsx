@@ -22,8 +22,8 @@ export function CoverageStrip({ data, onSelect }: CoverageStripProps) {
   const max = rows[0][1];
 
   return (
-    <div className="rounded-lg border border-border-default bg-bg-secondary/40 p-4">
-      <div className="mb-3 text-meta uppercase tracking-wider text-text-muted">
+    <div className="rounded-lg border border-rule bg-raised p-4">
+      <div className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
         Coverage · laws tracked by region
       </div>
       <div className="space-y-1.5">
@@ -35,20 +35,20 @@ export function CoverageStrip({ data, onSelect }: CoverageStripProps) {
             aria-label={`${regionLabel(code)}: ${n} laws — explore`}
             className="group flex w-full items-center gap-3 text-left"
           >
-            <span className="w-40 shrink-0 truncate text-sm text-text-secondary group-hover:text-text-primary">
+            <span className="w-40 shrink-0 truncate text-sm text-ink-muted group-hover:text-ink">
               {regionLabel(code)}
             </span>
-            <span className="h-2 flex-1 overflow-hidden rounded-full bg-bg-primary">
+            <span className="h-2 flex-1 overflow-hidden rounded-full bg-bg">
               <span
                 className="block h-full rounded-full bg-rose transition-colors group-hover:bg-rose-4"
                 style={{ width: `${Math.max(4, (n / max) * 100)}%` }}
               />
             </span>
-            <span className="w-10 shrink-0 text-right text-sm tabular-nums text-text-primary">{n}</span>
+            <span className="w-10 shrink-0 text-right text-sm tabular-nums text-ink">{n}</span>
           </button>
         ))}
       </div>
-      <div className="mt-3 text-meta text-text-muted">
+      <div className="mt-3 text-meta text-ink-subtle">
         Select a region to open its map and bills.
       </div>
     </div>

@@ -40,19 +40,19 @@ import Link from 'next/link';
 
 const StateMap = dynamic(
   () => import('@/components/map/StateMap').then(m => ({ default: m.StateMap })),
-  { ssr: false, loading: () => <div className="h-[300px] bg-bg-secondary rounded-lg animate-pulse" /> }
+  { ssr: false, loading: () => <div className="h-[300px] bg-raised rounded-lg animate-pulse" /> }
 );
 
 const RegionInsetMap = dynamic(
   () => import('@/components/map/RegionInsetMap').then(m => ({ default: m.RegionInsetMap })),
-  { ssr: false, loading: () => <div className="h-[120px] bg-bg-secondary rounded-lg animate-pulse" /> }
+  { ssr: false, loading: () => <div className="h-[120px] bg-raised rounded-lg animate-pulse" /> }
 );
 
 // A slowly-rotating d3-geo globe of laws-in-force by jurisdiction — the "all regions" overview. Canvas
 // + window APIs, so client-only (ssr:false).
 const CoverageGlobe = dynamic(
   () => import('@/components/map/CoverageGlobe').then(m => ({ default: m.CoverageGlobe })),
-  { ssr: false, loading: () => <div className="h-[340px] bg-bg-secondary rounded-lg animate-pulse" /> }
+  { ssr: false, loading: () => <div className="h-[340px] bg-raised rounded-lg animate-pulse" /> }
 );
 
 // Ghost text for the Explore box, cycled while it's empty. Most visitors don't know what the corpus
@@ -418,8 +418,8 @@ export default function HomePage() {
   const topListName = (code: string) =>
     leaderboard.mode === 'us-states' ? STATE_NAMES[code] ?? code : regionLabel(code);
 
-  const crumbSep = <span aria-hidden className="text-text-muted/60">/</span>;
-  const crumbBtn = 'link-quiet text-text-secondary';
+  const crumbSep = <span aria-hidden className="text-ink-subtle">/</span>;
+  const crumbBtn = 'link-quiet text-ink-muted';
 
   // Stat card for the jurisdiction in focus. Rendered twice: above the list below lg (the sketch's
   // "Poland stat card" — the first thing under the title on a phone), and atop the map column at lg.
@@ -487,16 +487,16 @@ export default function HomePage() {
           question and is reaching for a second (useFreeAskUsed reads the marker /ask writes). One slim
           band, not a hero: the title, search and the first laws still land above the fold beneath it. */}
       {!user && freeAskUsed && (
-        <section className="mb-4 flex flex-col gap-3 rounded-lg border border-border-default bg-bg-secondary px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-text-secondary">
-            <span className="font-serif text-base text-text-primary">Laws filtered to your business.</span>{' '}
+        <section className="mb-4 flex flex-col gap-3 rounded-lg border border-rule bg-raised px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-ink-muted">
+            <span className="font-serif text-base text-ink">Laws filtered to your business.</span>{' '}
             Set what you make and where you sell; every page filters to it. Free account.
           </p>
           <div className="flex shrink-0 items-center gap-4">
             <Link href="/producer-check" className="link-arrow text-xs">Producer Check</Link>
             <button
               onClick={openAuth}
-              className="rounded-md bg-text-primary px-4 py-1.5 text-sm font-semibold text-bg-primary transition-opacity hover:opacity-90"
+              className="rounded-md bg-ink px-4 py-1.5 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
             >
               Start free
             </button>
@@ -510,7 +510,7 @@ export default function HomePage() {
       <header id="atlas" className="scroll-mt-20 border-t border-rule pt-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="min-w-0">
-            <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl leading-tight text-text-primary sm:text-[1.75rem]">
+            <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl leading-tight text-ink sm:text-[1.75rem]">
               <span>Explore</span>
               <span aria-hidden className="font-sans font-extralight text-ink-subtle">|</span>
               {profileHref ? (
@@ -518,7 +518,7 @@ export default function HomePage() {
                   key={focusTitle}
                   href={profileHref}
                   title={`Open the ${focusTitle} profile`}
-                  className="region-title-in underline decoration-border-default decoration-1 underline-offset-[6px] transition-colors hover:decoration-text-primary"
+                  className="region-title-in underline decoration-rule decoration-1 underline-offset-[6px] transition-colors hover:decoration-ink"
                 >
                   {focusTitle}
                 </Link>
@@ -528,12 +528,12 @@ export default function HomePage() {
             </h2>
             {/* The count IS the definition: "circular economy laws and bills" links to the methodology that says
                 what counts as one (it replaced a separate "See what we track" link). */}
-            <p className="mt-1 text-sm text-text-secondary">
-              <span className="font-semibold text-text-primary tabular-nums">{fmtCount(tableBills.length)}</span>{' '}
+            <p className="mt-1 text-sm text-ink-muted">
+              <span className="font-semibold text-ink tabular-nums">{fmtCount(tableBills.length)}</span>{' '}
               <Link
                 href="/methodology"
                 onClick={() => track('cta_click', { entry_source: 'explore_methodology' })}
-                className="link-quiet text-text-secondary"
+                className="link-quiet text-ink-muted"
               >
                 circular-economy measures
               </Link>
@@ -545,8 +545,8 @@ export default function HomePage() {
               (Enter hands the question to /ask). Never narrower than ~27 characters of input. Still a
               <form> so Enter is a submit, not a page navigation. */}
           <form onSubmit={submitSearch} className="w-full lg:max-w-xl" style={{ viewTransitionName: 'ask-bar' }}>
-            <div className="flex h-11 items-center gap-1.5 rounded-lg border border-control bg-bg-secondary pl-1 pr-1 transition-colors focus-within:border-action focus-within:ring-1 focus-within:ring-action sm:gap-2 sm:pl-1.5 sm:pr-1.5">
-              <div role="radiogroup" aria-label="Search mode" className="flex shrink-0 rounded-md bg-bg-tertiary p-0.5 text-xs font-medium">
+            <div className="flex h-11 items-center gap-1.5 rounded-lg border border-control bg-raised pl-1 pr-1 transition-colors focus-within:border-action focus-within:ring-1 focus-within:ring-action sm:gap-2 sm:pl-1.5 sm:pr-1.5">
+              <div role="radiogroup" aria-label="Search mode" className="flex shrink-0 rounded-md bg-surface p-0.5 text-xs font-medium">
                 {(['filter', 'ask'] as const).map(m => (
                   <button
                     key={m}
@@ -555,7 +555,7 @@ export default function HomePage() {
                     aria-checked={searchMode === m}
                     onClick={() => switchSearchMode(m)}
                     className={`rounded px-2 py-1 transition-colors sm:px-2.5 ${
-                      searchMode === m ? 'bg-bg-secondary text-text-primary shadow-sm' : 'text-text-muted hover:text-text-primary'
+                      searchMode === m ? 'bg-raised text-ink' : 'text-ink-subtle hover:text-ink'
                     }`}
                   >
                     {m === 'filter' ? 'Filter' : 'Ask'}
@@ -570,14 +570,14 @@ export default function HomePage() {
                 enterKeyHint={searchMode === 'ask' ? 'send' : 'search'}
                 // ≥27 characters of input where there's room; on a phone the field takes what's left after
                 // the toggle, so Ask never runs off a 320px screen.
-                className="min-w-0 flex-1 bg-transparent text-body text-text-primary placeholder-text-muted focus:outline-none sm:min-w-[27ch]"
+                className="min-w-0 flex-1 bg-transparent text-body text-ink placeholder-ink-subtle focus:outline-none sm:min-w-[27ch]"
               />
               {searchMode === 'ask' ? (
                 <button
                   type="submit"
                   disabled={query.trim().length < 3}
                   aria-label="Ask"
-                  className="shrink-0 rounded-md bg-green-accent px-2.5 py-1.5 text-sm font-semibold text-bg-primary transition-opacity hover:opacity-90 disabled:opacity-40 sm:px-3"
+                  className="shrink-0 rounded-md bg-action px-2.5 py-1.5 text-sm font-semibold text-bg transition-opacity hover:opacity-90 disabled:opacity-40 sm:px-3"
                 >
                   <span className="sm:hidden" aria-hidden>→</span>
                   <span className="hidden sm:inline">Ask</span>
@@ -587,7 +587,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => onSearchChange('')}
                   aria-label="Clear search"
-                  className="shrink-0 px-2 text-text-muted hover:text-text-primary"
+                  className="shrink-0 px-2 text-ink-subtle hover:text-ink"
                 >
                   ×
                 </button>
@@ -596,7 +596,7 @@ export default function HomePage() {
           </form>
         </div>
 
-        <div className="mt-2 border-b border-border-default">
+        <div className="mt-2 border-b border-rule">
           <BillFilters
             filters={billFilters}
             onChange={setBillFilters}
@@ -607,7 +607,7 @@ export default function HomePage() {
               <>
                 <button
                   onClick={() => { track('cta_click', { entry_source: 'explore_scope' }); openScopeEditor(); }}
-                  className="h-8 text-sm text-text-secondary transition-colors hover:text-text-primary hover:underline underline-offset-2"
+                  className="h-8 text-sm text-ink-muted transition-colors hover:text-ink hover:underline underline-offset-2"
                 >
                   Set scope
                 </button>
@@ -615,12 +615,12 @@ export default function HomePage() {
                   onClick={handleExport}
                   disabled={tableBills.length === 0}
                   title={isPro ? undefined : 'CSV export is a Pro feature'}
-                  className="inline-flex h-8 items-center gap-1.5 text-sm text-text-secondary transition-colors hover:text-text-primary disabled:text-text-muted"
+                  className="inline-flex h-8 items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink disabled:text-ink-subtle"
                 >
                   {!isPro && <LockIcon className="text-xs" />}
                   Export CSV
                   {!isPro && (
-                    <span className="rounded-full border border-border-default px-1.5 py-px text-[11px] uppercase tracking-wider text-text-muted">
+                    <span className="rounded border border-rule px-1.5 py-px font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
                       Pro
                     </span>
                   )}
@@ -638,12 +638,12 @@ export default function HomePage() {
           it a real filter. Only shown when the bridge actually pulled bills in (facetOnlyCount > 0),
           so it explains a visible difference rather than adding noise. */}
       {searchFacets && facetOnlyCount > 0 && (
-        <div className="mt-3 text-sm text-text-muted">
-          <span className="text-text-secondary">&ldquo;{billFilters.search.trim()}&rdquo;</span>
+        <div className="mt-3 text-sm text-ink-subtle">
+          <span className="text-ink-muted">&ldquo;{billFilters.search.trim()}&rdquo;</span>
           {' also matches the '}
-          <span className="text-text-secondary">{searchFacets.labels.join(' / ')}</span>
+          <span className="text-ink-muted">{searchFacets.labels.join(' / ')}</span>
           {' tag — including '}
-          <span className="font-semibold text-text-primary">{fmtCount(facetOnlyCount)}</span>
+          <span className="font-semibold text-ink">{fmtCount(facetOnlyCount)}</span>
           {facetOnlyCount === 1 ? ' law that never uses' : ' laws that never use'}
           {' the word (non-English statutes, and framework laws that cover it without naming it).'}
           {' '}
@@ -654,14 +654,14 @@ export default function HomePage() {
       )}
 
       {/* Below lg: the table leads; the map is one tap away. */}
-      <div role="tablist" aria-label="View" className="mt-3 inline-flex rounded-md border border-border-default p-0.5 text-sm lg:hidden">
+      <div role="tablist" aria-label="View" className="mt-3 inline-flex rounded-md border border-rule p-0.5 text-sm lg:hidden">
         {(['list', 'map'] as const).map(v => (
           <button
             key={v}
             role="tab"
             aria-selected={mobileView === v}
             onClick={() => setMobileView(v)}
-            className={`rounded px-4 py-1 transition-colors ${mobileView === v ? 'bg-text-primary text-bg-primary' : 'text-text-secondary'}`}
+            className={`rounded px-4 py-1 transition-colors ${mobileView === v ? 'bg-ink text-bg' : 'text-ink-muted'}`}
           >
             {v === 'list' ? 'List' : 'Map'}
           </button>
@@ -763,7 +763,7 @@ export default function HomePage() {
         {/* Next step — the consultancy ladder, pitched from what the reader told us (relevance lens).
             Replaced the tracker walkthrough when Atlas moved from subscription-first to engagements:
             no scope → the free Producer Check; a stated horizon → the engagement that fits it. */}
-        <section className="border-t border-border-default pt-8">
+        <section className="border-t border-rule pt-8">
           <NextStepCard
             scope={scope}
             scopeActive={scopeActive}
@@ -773,7 +773,7 @@ export default function HomePage() {
 
         {/* Get free updates — the anonymous reader's sign-up. A signed-in reader already has alerts
             (Account → notifications), so asking them for an email again is noise. */}
-        {!user && <SubscribeSection className="border-t border-border-default pt-8" />}
+        {!user && <SubscribeSection className="border-t border-rule pt-8" />}
 
         {engageOpen && (
           <RequestAccessModal
@@ -788,7 +788,7 @@ export default function HomePage() {
           />
         )}
 
-        <footer className="border-t border-border-default pt-6 pb-2 text-center">
+        <footer className="border-t border-rule pt-6 pb-2 text-center">
           <Link href="/about" className="link-arrow">About Atlas Circular</Link>
         </footer>
       </div>
@@ -822,7 +822,7 @@ function NextStepCard({
   let title: string;
   let body: string;
   let action: React.ReactNode;
-  const button = 'shrink-0 rounded-md border border-text-primary px-5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-text-primary hover:text-bg-primary';
+  const button = 'shrink-0 rounded-md border border-ink px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg';
 
   if (scopeActive && scope.horizon === 'strategy') {
     title = 'Priority Markets Outlook';
@@ -849,10 +849,10 @@ function NextStepCard({
   }
 
   return (
-    <div className="flex flex-col justify-between gap-4 rounded-lg border border-border-default bg-bg-secondary px-5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+    <div className="flex flex-col justify-between gap-4 rounded-lg border border-rule bg-raised px-5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
       <div className="max-w-2xl">
-        <h3 className="font-serif text-lg text-text-primary">{title}</h3>
-        <p className="mt-0.5 text-sm leading-relaxed text-text-secondary">{body}</p>
+        <h3 className="font-serif text-lg text-ink">{title}</h3>
+        <p className="mt-0.5 text-sm leading-relaxed text-ink-muted">{body}</p>
       </div>
       {action}
     </div>

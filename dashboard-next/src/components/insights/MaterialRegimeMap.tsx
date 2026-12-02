@@ -14,11 +14,11 @@ function Roster({ title, colorKey, materials }: { title: string; colorKey: strin
     <div className="space-y-1.5">
       <div className="flex items-center gap-1.5">
         <span className="h-2 w-2 rounded-full" style={{ background: REGIME_COLOR[colorKey] }} />
-        <span className="text-xs font-semibold text-text-primary">{title}</span>
+        <span className="text-xs font-semibold text-ink">{title}</span>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {materials.map(m => (
-          <span key={m} className="rounded-full border border-border-default bg-bg-primary px-2 py-0.5 text-xs text-text-secondary">
+          <span key={m} className="rounded border border-rule bg-bg px-2 py-0.5 text-xs text-ink-muted">
             {m}
           </span>
         ))}
@@ -36,7 +36,7 @@ export function MaterialRegimeMap() {
   }, []);
 
   if (error) return <p className="text-sm text-error">{error}</p>;
-  if (!points) return <div className="h-[300px] w-full animate-pulse rounded-lg bg-bg-tertiary" />;
+  if (!points) return <div className="h-[300px] w-full animate-pulse rounded-lg bg-surface" />;
 
   // Order each roster the way the map reads: critical-mass hardest-first (most dispersed), incremental
   // strongest-first (highest value).
@@ -51,7 +51,7 @@ export function MaterialRegimeMap() {
       <div className="space-y-4">
         <Roster title="Critical-mass-required" colorKey="critical_mass" materials={critical} />
         <Roster title="Incremental-viable" colorKey="incremental_viable" materials={incremental} />
-        <p className="text-xs text-text-muted leading-relaxed">
+        <p className="text-xs text-ink-subtle leading-relaxed">
           Hover any point for its material and recoverable value. All three axes are now data- or
           model-grounded: value in mid-2026 scrap prices (log scale), channel maturity in how many
           regions have enacted a collection law, and dispersion in a Sonnet estimate of end-of-life

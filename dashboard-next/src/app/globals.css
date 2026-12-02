@@ -102,6 +102,10 @@ body {
 /* Display face (Source Serif 4) for page titles, the wordmark and hero figures (DESIGN.md §4.2).
    Georgia is the fallback, the same serif the emails use. Lining figures: the serif's default
    old-style digits rise and dip unevenly beside each other. */
+/* Serif headings are Source Serif 600 (DESIGN.md §4.3). Tailwind's preflight resets heading weight
+   after tokens.css sets it, so restate it for serif headings here. */
+h1.font-serif, h2.font-serif, h3.font-serif { font-weight: 600; }
+
 .font-serif {
   font-family: var(--atlas-font-serif);
   font-feature-settings: 'liga' 1;
@@ -156,17 +160,16 @@ body {
     text-transform: uppercase;
   }
 
-  /* THE label style — every field label and every table column header, one treatment (sans caps,
-     muted). Field labels used to be serif caps while table headers were sans caps; two systems for
-     the same job read as two products. */
+  /* THE label style — every field label and every table column header, one treatment: the guide's
+     mono eyebrow (DESIGN.md §4.3, §6.6), 12px uppercase at +0.08em in ink-muted. */
   .field-label {
-    font-family: var(--atlas-font-sans);
-    font-size: var(--fs-meta);
+    font-family: var(--atlas-font-mono);
+    font-size: var(--atlas-text-caption);
     font-weight: 500;
     line-height: 1.3;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--atlas-ink-muted);
   }
 
   /* THE "go somewhere" link — "View all →", "See what we track →", etc. Ink, not accent: the accent is

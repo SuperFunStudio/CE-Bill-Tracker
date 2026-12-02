@@ -84,16 +84,16 @@ function DeadlineCard({
     <FeatureCard>
       <Kicker tone={tone}>
         {label}
-        <span className="text-text-muted">{' · '}{horizon}</span>
+        <span className="text-ink-subtle">{' · '}{horizon}</span>
       </Kicker>
       <div className="mt-5 flex flex-1 flex-col">
         <BigFigure text={`${count.toLocaleString('en-US')} ${unit}`} tone="var(--atlas-ink)" />
-        <p className="mt-4 line-clamp-3 min-h-[4.6rem] text-lg leading-snug text-text-secondary">{sentence}</p>
+        <p className="mt-4 line-clamp-3 min-h-[4.6rem] text-lg leading-snug text-ink-muted">{sentence}</p>
       </div>
-      <div className="mt-5 border-t border-border-default pt-4">
-        <p className="min-h-[1.25rem] text-sm text-text-muted">{nextDate ? `Nearest: ${formatDate(nextDate)}` : ''}</p>
+      <div className="mt-5 border-t border-rule pt-4">
+        <p className="min-h-[1.25rem] text-sm text-ink-subtle">{nextDate ? `Nearest: ${formatDate(nextDate)}` : ''}</p>
         <div className="mt-3">
-          <Link href="/compliance" className="text-base font-medium text-text-primary underline-offset-4 hover:underline">
+          <Link href="/compliance" className="text-base font-medium text-ink underline-offset-4 hover:underline">
             {cta} <span aria-hidden>→</span>
           </Link>
         </div>

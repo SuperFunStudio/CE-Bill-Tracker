@@ -50,8 +50,8 @@ const BANDS: { key: string; label: string; tone: Tone; test: (n: number | null) 
 ];
 const TONE: Record<Tone, { tag: string; date: string }> = {
   over:  { tag: 'text-urgency-high',   date: 'text-urgency-high' },
-  soon:  { tag: 'text-urgency-medium', date: 'text-text-primary' },
-  later: { tag: 'text-text-muted',     date: 'text-text-primary' },
+  soon:  { tag: 'text-urgency-medium', date: 'text-ink' },
+  later: { tag: 'text-ink-subtle',     date: 'text-ink' },
 };
 
 export default function CompliancePage() {
@@ -214,7 +214,7 @@ export default function CompliancePage() {
     }))), 'csv_export_deadlines');
   }
 
-  const controlCls = 'bg-bg-primary border border-border-default rounded px-2 py-1 text-sm text-text-primary focus:outline-none focus:border-green-accent';
+  const controlCls = 'bg-bg border border-rule rounded px-2 py-1 text-sm text-ink focus:outline-none focus:border-action';
 
   return (
     <div className="p-6 space-y-6 max-w-4xl mx-auto">
@@ -222,9 +222,9 @@ export default function CompliancePage() {
       <GazetteHeader title="Upcoming Deadlines" subtitle="Producer deadlines by date" />
 
       {/* One honest summary line — replaces the four metric tiles. */}
-      <p className="text-body text-text-secondary">
-        <span className="text-text-primary font-semibold">{totalUpcoming}</span> deadline{totalUpcoming === 1 ? '' : 's'} ahead
-        {nextRel && <> · next <span className="text-text-primary font-semibold">{nextRel}</span></>}
+      <p className="text-body text-ink-muted">
+        <span className="text-ink font-semibold">{totalUpcoming}</span> deadline{totalUpcoming === 1 ? '' : 's'} ahead
+        {nextRel && <> · next <span className="text-ink font-semibold">{nextRel}</span></>}
         {(stats?.within_30 ?? 0) > 0 && <> · <span className="text-urgency-medium font-semibold">{stats?.within_30} within 30 days</span></>}
         {scopeActive && overdueCount > 0 && <> · <span className="text-urgency-high font-semibold">{overdueCount} overdue</span></>}
       </p>
@@ -239,9 +239,9 @@ export default function CompliancePage() {
           <ScopeBar />
         </div>
       ) : (
-        <p className="text-sm text-text-muted -mt-3">
+        <p className="text-sm text-ink-subtle -mt-3">
           Showing all regions.{' '}
-          <button onClick={() => openEditor()} className="text-green-accent hover:underline">
+          <button onClick={() => openEditor()} className="text-action hover:underline">
             Set your scope to filter by region and material →
           </button>
         </p>
@@ -249,7 +249,7 @@ export default function CompliancePage() {
 
       {/* Quiet inline controls — no boxed filter panel. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <label className="flex items-center gap-1.5 text-xs text-text-muted uppercase tracking-wider">
+        <label className="flex items-center gap-1.5 text-xs text-ink-subtle uppercase tracking-wider">
           Horizon
           <select value={daysAhead} onChange={e => setDaysAhead(Number(e.target.value))} className={controlCls}>
             {[{ v: 90, l: '90 days' }, { v: 180, l: '6 months' }, { v: 365, l: '1 year' }, { v: 730, l: '2 years' }, { v: 1095, l: '3 years' }].map(o => (
@@ -258,7 +258,7 @@ export default function CompliancePage() {
           </select>
         </label>
         <RegionFilter selected={selectedRegions} onChange={setSelectedRegions} />
-        <label className="flex items-center gap-1.5 text-xs text-text-muted uppercase tracking-wider">
+        <label className="flex items-center gap-1.5 text-xs text-ink-subtle uppercase tracking-wider">
           State
           <select value={stateFilter} onChange={e => setStateFilter(e.target.value)} className={controlCls}>
             <option value="">All</option>
@@ -266,16 +266,16 @@ export default function CompliancePage() {
           </select>
         </label>
         {proView && (
-          <label className="flex items-center gap-2 cursor-pointer text-sm text-text-secondary">
+          <label className="flex items-center gap-2 cursor-pointer text-sm text-ink-muted">
             <input type="checkbox" checked={includePast} onChange={e => setIncludePast(e.target.checked)} className="accent-green-accent" />
             Include past
-            {overdueCount > 0 && <span className="text-text-muted tabular-nums">({overdueCount})</span>}
+            {overdueCount > 0 && <span className="text-ink-subtle tabular-nums">({overdueCount})</span>}
           </label>
         )}
         <button
           onClick={handleExport}
           title={isPro ? undefined : 'CSV export is a Pro feature'}
-          className="ml-auto text-sm text-green-accent hover:underline inline-flex items-center gap-1.5"
+          className="ml-auto text-sm text-action hover:underline inline-flex items-center gap-1.5"
         >
           {!isPro && <LockIcon className="text-xs" />}
           ↓ Export CSV
@@ -296,11 +296,11 @@ export default function CompliancePage() {
           {/* The instruction sits ABOVE the bars, not under them. Below, it read as a caption on a
               chart the reader had already decided was decorative — nothing about a bar chart says
               "tappable", so the affordance has to be announced before the eye moves past it. */}
-          <p className="text-xs text-text-muted mb-1.5">
+          <p className="text-xs text-ink-subtle mb-1.5">
             Select a quarter to see its deadlines.
           </p>
           <div
-            className="grid gap-1 items-end h-20 border-b border-border-default pb-1"
+            className="grid gap-1 items-end h-20 border-b border-rule pb-1"
             style={{ gridTemplateColumns: `repeat(${rail.length}, minmax(0, 1fr))` }}
             aria-label="Deadline density by quarter"
           >
@@ -316,17 +316,17 @@ export default function CompliancePage() {
                   title={`${b.count} deadline${b.count === 1 ? '' : 's'} · Q${b.quarter} ${b.year}`}
                   className="group flex flex-col items-center justify-end gap-1 h-full disabled:cursor-default"
                 >
-                  <span className={`text-meta tabular-nums ${b.count ? 'text-text-muted group-hover:text-text-primary' : 'text-transparent'}`}>
+                  <span className={`text-meta tabular-nums ${b.count ? 'text-ink-subtle group-hover:text-ink' : 'text-transparent'}`}>
                     {b.count || 0}
                   </span>
                   <div
                     className={`w-full max-w-[34px] rounded-t-sm transition-colors ${
-                      b.count ? 'bg-rose group-hover:bg-rose-4 cursor-pointer' : 'bg-border-default/40'
+                      b.count ? 'bg-rose group-hover:bg-rose-4 cursor-pointer' : 'bg-rule'
                     }`}
                     style={{ height: `${b.count ? Math.max(8, (b.count / railMax) * 100) : 4}%` }}
                   />
-                  <span className="text-meta text-text-muted font-mono leading-none">Q{b.quarter}</span>
-                  <span className="text-meta text-text-muted/70 font-mono leading-none">
+                  <span className="text-meta text-ink-subtle font-mono leading-none">Q{b.quarter}</span>
+                  <span className="text-meta text-ink-subtle font-mono leading-none">
                     {showYear ? `’${String(b.year).slice(2)}` : ' '}
                   </span>
                 </button>
@@ -355,22 +355,22 @@ export default function CompliancePage() {
           action={
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
               {scopeActive && (
-                <button onClick={() => setScoped(false)} className="text-green-accent hover:underline">
+                <button onClick={() => setScoped(false)} className="text-action hover:underline">
                   Show all regions
                 </button>
               )}
               {hasScope && (
-                <button onClick={() => openEditor()} className="text-green-accent hover:underline">
+                <button onClick={() => openEditor()} className="text-action hover:underline">
                   Edit your scope
                 </button>
               )}
               {selectedRegions.length > 0 && (
-                <button onClick={() => setSelectedRegions([])} className="text-green-accent hover:underline">
+                <button onClick={() => setSelectedRegions([])} className="text-action hover:underline">
                   Clear the region filter
                 </button>
               )}
               {daysAhead < 1095 && (
-                <button onClick={() => setDaysAhead(1095)} className="text-green-accent hover:underline">
+                <button onClick={() => setDaysAhead(1095)} className="text-action hover:underline">
                   Look 3 years ahead
                 </button>
               )}
@@ -386,11 +386,11 @@ export default function CompliancePage() {
             return (
               <section key={band.key}>
                 <div className="flex items-baseline gap-3 mb-2">
-                  <h2 className={`font-mono text-xs uppercase tracking-widest font-semibold ${tone.tag}`}>{band.label}</h2>
-                  <span className="text-xs text-text-muted">{band.items.length}</span>
+                  <h2 className={`font-mono text-xs font-medium uppercase tracking-[0.08em] font-semibold ${tone.tag}`}>{band.label}</h2>
+                  <span className="text-xs text-ink-subtle">{band.items.length}</span>
                   {band.key === 'overdue' && scopeActive && <span className="text-xs text-urgency-high">act now</span>}
                 </div>
-                <div className="divide-y divide-border-default border-y border-border-default">
+                <div className="divide-y divide-rule border-y border-rule">
                   {items.map((d, i) => {
                     const rel = relDays(d.deadline_date);
                     const who = [d.who_affected, [d.state, d.bill_number].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
@@ -399,17 +399,17 @@ export default function CompliancePage() {
                         key={`${d.id}-${i}`}
                         type="button"
                         onClick={() => setSelected(d)}
-                        className="w-full text-left grid grid-cols-[6.5rem_1fr_auto] items-center gap-x-4 gap-y-0.5 py-2.5 hover:bg-bg-secondary transition-colors"
+                        className="w-full text-left grid grid-cols-[6.5rem_1fr_auto] items-center gap-x-4 gap-y-0.5 py-2.5 hover:bg-raised transition-colors"
                       >
                         <span className={`font-mono text-sm font-semibold ${tone.date}`}>
                           {formatDate(d.deadline_date)}
                           {rel && <span className={`block text-meta font-normal ${tone.tag}`}>{rel}</span>}
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-sm text-text-primary truncate">{headlineFor(d)}</span>
-                          {who && <span className="block text-xs text-text-muted truncate">{who}</span>}
+                          <span className="block text-sm text-ink truncate">{headlineFor(d)}</span>
+                          {who && <span className="block text-xs text-ink-subtle truncate">{who}</span>}
                         </span>
-                        <span className="font-mono text-xs text-text-secondary border border-border-default rounded px-1.5 py-0.5 shrink-0">{d.state}</span>
+                        <span className="font-mono text-xs text-ink-muted border border-rule rounded px-1.5 py-0.5 shrink-0">{d.state}</span>
                       </button>
                     );
                   })}
@@ -418,7 +418,7 @@ export default function CompliancePage() {
                   <button
                     type="button"
                     onClick={() => setShowAllLater(v => !v)}
-                    className="mt-2 text-sm text-green-accent hover:underline"
+                    className="mt-2 text-sm text-action hover:underline"
                   >
                     {showAllLater ? 'Show fewer' : `Show all ${band.items.length} →`}
                   </button>
@@ -438,8 +438,8 @@ export default function CompliancePage() {
 
       {/* Self-serve "which laws apply to my products?" — a different job from the calendar, so it's
           tucked into a disclosure rather than competing with the deadline agenda above. */}
-      <details className="rounded-lg border border-border-default bg-bg-secondary">
-        <summary className="cursor-pointer px-4 py-3 text-sm text-text-secondary">
+      <details className="rounded-lg border border-rule bg-raised">
+        <summary className="cursor-pointer px-4 py-3 text-sm text-ink-muted">
           Check which laws apply to your products →
         </summary>
         <div className="px-4 pb-4">

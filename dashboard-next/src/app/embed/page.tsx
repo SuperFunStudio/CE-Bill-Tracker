@@ -94,18 +94,18 @@ export default function EmbedPage() {
   if (!config) return null;
 
   return (
-    <div className="bg-bg-primary text-text-primary p-4 sm:p-5 space-y-4">
+    <div className="bg-bg text-ink p-4 sm:p-5 space-y-4">
       {config.showHeading && (
         <div className="flex items-baseline justify-between gap-3">
           <div className="flex items-baseline gap-2">
-            <h2 className="font-serif text-lg text-text-primary">Bill Explorer</h2>
-            <span className="text-text-muted text-sm tabular-nums">{tableBills.length} bills</span>
+            <h2 className="font-serif text-lg text-ink">Bill Explorer</h2>
+            <span className="text-ink-subtle text-sm tabular-nums">{tableBills.length} bills</span>
           </div>
           <a
             href={siteRoot}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-green-accent text-xs hover:underline shrink-0"
+            className="text-action text-xs hover:underline shrink-0"
           >
             Open full tracker ↗
           </a>
@@ -121,14 +121,14 @@ export default function EmbedPage() {
       {isLoading ? (
         <div className="space-y-2">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="h-12 bg-bg-secondary rounded animate-pulse" />
+            <div key={i} className="h-12 bg-raised rounded animate-pulse" />
           ))}
         </div>
       ) : (
         <BillTable bills={tableBills} autoPageSize={config.rows} />
       )}
 
-      <div className="text-text-muted text-meta text-right pt-1">
+      <div className="text-ink-subtle text-meta text-right pt-1">
         Powered by{' '}
         <a href={siteRoot} target="_blank" rel="noopener noreferrer" className="hover:underline">
           Atlas Circular

@@ -63,7 +63,7 @@ export function CostStats({ costs }: { costs: GuideCosts }) {
       {items.map((it, i) => (
         <span key={it.label}>
           {i > 0 && ' · '}
-          <span className="text-text-primary font-semibold">{formatCount(it.n)}</span> {it.label}
+          <span className="text-ink font-semibold">{formatCount(it.n)}</span> {it.label}
         </span>
       ))}
     </span>
@@ -93,11 +93,11 @@ export function CostPanel({
   const [showAll, setShowAll] = useState(false);
   const markets = showAll || expandAll || marketsSelected ? costs.markets : costs.markets.slice(0, MARKET_PREVIEW);
   return (
-    <section id="costs" className="rounded-2xl border border-border-default bg-bg-secondary overflow-hidden scroll-mt-24">
-      <header className="border-b border-border-default bg-urgency-medium px-5 py-4 space-y-1">
-        <h3 className="font-serif text-xl text-text-primary">Penalties and fees</h3>
-        <p className="text-text-secondary text-sm"><CostStats costs={costs} /></p>
-        <p className="text-meta text-text-muted">
+    <section id="costs" className="rounded-lg border border-rule bg-raised overflow-hidden scroll-mt-24">
+      <header className="border-b border-rule bg-urgency-medium px-5 py-4 space-y-1">
+        <h3 className="font-serif text-xl text-ink">Penalties and fees</h3>
+        <p className="text-ink-muted text-sm"><CostStats costs={costs} /></p>
+        <p className="text-meta text-ink-subtle">
           {costDetail(costs)}{' '}
           {costs.summary.reviewed === 0
             ? 'All figures auto-classified; none reviewed yet. Check the quoted source.'
@@ -108,15 +108,15 @@ export function CostPanel({
         </p>
       </header>
       {costs.markets.length === 0 ? (
-        <p className="p-5 text-sm text-text-muted">No penalties, fees or fee modulation stated in these laws.</p>
+        <p className="p-5 text-sm text-ink-subtle">No penalties, fees or fee modulation stated in these laws.</p>
       ) : (
-        <div className="divide-y divide-border-default">
+        <div className="divide-y divide-rule">
           {markets.map(m => (
             <details key={m.jurisdiction} open={expandAll || marketsSelected} className="group px-5 py-3">
               <summary className="cursor-pointer list-none flex flex-wrap items-baseline gap-x-2 text-sm">
-                <span className="text-text-muted group-open:rotate-90 transition-transform inline-block">›</span>
-                <span className="font-medium text-text-primary">{jurisdictionLabel(m.jurisdiction)}</span>
-                <span className="text-text-muted">
+                <span className="text-ink-subtle group-open:rotate-90 transition-transform inline-block">›</span>
+                <span className="font-medium text-ink">{jurisdictionLabel(m.jurisdiction)}</span>
+                <span className="text-ink-subtle">
                   {m.laws.length} {m.laws.length === 1 ? 'law' : 'laws'}
                   {marketMax(m.laws) && <> · {marketMax(m.laws)}</>}
                 </span>
@@ -131,7 +131,7 @@ export function CostPanel({
         </div>
       )}
       {!marketsSelected && !expandAll && costs.markets.length > MARKET_PREVIEW && (
-        <button onClick={() => setShowAll(o => !o)} className="px-5 pb-4 text-xs text-green-accent hover:opacity-80 print:hidden">
+        <button onClick={() => setShowAll(o => !o)} className="px-5 pb-4 text-xs text-action hover:opacity-80 print:hidden">
           {showAll ? 'Show fewer regions' : `Show all ${costs.markets.length} regions`}
         </button>
       )}
@@ -154,47 +154,47 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
       <button
         onClick={() => onOpenBill(law.bill_id)}
         title={law.bill_title ?? undefined}
-        className="font-medium text-text-primary underline decoration-dotted hover:text-green-accent text-left"
+        className="font-medium text-ink underline decoration-dotted hover:text-action text-left"
       >
         {lawName(law)}
       </button>
       {penalty && (
         <p>
-          <span className="text-meta uppercase tracking-wider text-urgency-high mr-2">Penalty</span>
+          <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-urgency-high mr-2">Penalty</span>
           {penalty.reviewed && <Reviewed />}
           {penalty.max_amount ? (
             <>
-              up to <span className="text-text-primary font-medium">{money(penalty.max_amount, penalty.currency)}</span>
+              up to <span className="text-ink font-medium">{money(penalty.max_amount, penalty.currency)}</span>
               {penalty.per && <> {PER[penalty.per] ?? `per ${penalty.per}`}</>}
             </>
           ) : (
-            <span className="text-text-secondary">amount not stated</span>
+            <span className="text-ink-muted">amount not stated</span>
           )}
         </p>
       )}
       {fees && (
         <div>
-          <span className="text-meta uppercase tracking-wider text-urgency-medium mr-2">Fees</span>
+          <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-urgency-medium mr-2">Fees</span>
           {fees.reviewed && <Reviewed />}
           {fees.amount_set_elsewhere ? (
-            <span className="text-text-secondary">set by a regulator or producer organization, not in the law</span>
+            <span className="text-ink-muted">set by a regulator or producer organization, not in the law</span>
           ) : (
             <ul className="mt-0.5 space-y-0.5">
               {rates.map((r, i) => (
                 <li key={i}>
-                  <span className="text-text-primary font-medium">{feeText(r)}</span>
-                  {r.material && <span className="text-text-secondary"> · {r.material}</span>}
+                  <span className="text-ink font-medium">{feeText(r)}</span>
+                  {r.material && <span className="text-ink-muted"> · {r.material}</span>}
                 </li>
               ))}
               {fees.rates.length > FEE_PREVIEW && !expandAll && (
                 <li>
-                  <button onClick={() => setAllFees(o => !o)} className="text-xs text-green-accent hover:opacity-80 print:hidden">
+                  <button onClick={() => setAllFees(o => !o)} className="text-xs text-action hover:opacity-80 print:hidden">
                     {allFees ? 'Show fewer' : `+${fees.rates.length - FEE_PREVIEW} more`}
                   </button>
                 </li>
               )}
               {fees.more > 0 && (allFees || expandAll) && (
-                <li className="text-xs text-text-muted">+{fees.more} more rates in the law text</li>
+                <li className="text-xs text-ink-subtle">+{fees.more} more rates in the law text</li>
               )}
             </ul>
           )}
@@ -204,15 +204,15 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
         <p>
           <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted mr-2">Fees vary by</span>
           {eco.reviewed && <Reviewed />}
-          <span className="text-text-secondary">{eco.criteria.length ? eco.criteria.join('; ') : 'design criteria set by the producer organization'}</span>
+          <span className="text-ink-muted">{eco.criteria.length ? eco.criteria.join('; ') : 'design criteria set by the producer organization'}</span>
         </p>
       )}
       {sources.length > 0 && (
-        <details open={expandAll} className="text-xs text-text-secondary">
-          <summary className="cursor-pointer text-text-muted print:hidden">Source text</summary>
+        <details open={expandAll} className="text-xs text-ink-muted">
+          <summary className="cursor-pointer text-ink-subtle print:hidden">Source text</summary>
           {sources.map(s => (
-            <blockquote key={s.label} className="mt-1 border-l-2 border-border-default pl-2 italic">
-              <span className="not-italic text-text-muted">{s.label}: </span>“{s.text}”
+            <blockquote key={s.label} className="mt-1 border-l-2 border-rule pl-2 italic">
+              <span className="not-italic text-ink-subtle">{s.label}: </span>“{s.text}”
             </blockquote>
           ))}
         </details>

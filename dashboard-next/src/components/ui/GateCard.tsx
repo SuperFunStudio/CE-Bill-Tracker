@@ -47,14 +47,14 @@ export function GateCard({
   return (
     <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
       <div>{icon}</div>
-      <h2 className="font-serif text-xl text-text-primary">{title}</h2>
-      <p className="text-text-secondary text-sm leading-relaxed">{body}</p>
+      <h2 className="font-serif text-xl text-ink">{title}</h2>
+      <p className="text-ink-muted text-sm leading-relaxed">{body}</p>
       <button
         onClick={() => {
           trackGateHit(gate, outcome, feature);
           onClick();
         }}
-        className="inline-flex items-center gap-2 rounded-lg bg-green-accent text-bg-primary px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
+        className="inline-flex items-center gap-2 rounded-lg bg-action text-bg px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
       >
         {cta}
       </button>

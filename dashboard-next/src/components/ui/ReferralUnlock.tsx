@@ -42,15 +42,15 @@ export function ReferralUnlock({
 
   return (
     <div className="space-y-2">
-      <p className="text-sm text-text-primary font-medium">{heading}</p>
-      <p className="text-xs text-text-muted leading-relaxed">{blurb}</p>
+      <p className="text-sm text-ink font-medium">{heading}</p>
+      <p className="text-xs text-ink-subtle leading-relaxed">{blurb}</p>
       {!user ? (
         <button
           onClick={() => {
             trackGateHit('pro', 'sign_in', gateFeature);
             openAuth();
           }}
-          className="w-full rounded-lg border border-green-accent bg-green-dark px-4 py-2 text-sm font-medium text-green-accent hover:opacity-90 transition-opacity"
+          className="w-full rounded-lg border border-action bg-action-tint px-4 py-2 text-sm font-medium text-action hover:opacity-90 transition-opacity"
         >
           Sign in to get your link →
         </button>
@@ -60,7 +60,7 @@ export function ReferralUnlock({
             {copied ? 'Link copied! ' : 'Shared! '}Your month of Pro unlocks the moment a colleague
             creates their account through your link.
           </p>
-          <button onClick={() => refreshEntitlement()} className="text-meta text-green-accent underline">
+          <button onClick={() => refreshEntitlement()} className="text-meta text-action underline">
             Check access now
           </button>
         </div>
@@ -71,29 +71,29 @@ export function ReferralUnlock({
               readOnly
               value={link}
               onFocus={e => e.currentTarget.select()}
-              className="flex-1 min-w-0 rounded-lg border border-border-default bg-bg-primary px-2 py-2 text-xs text-text-secondary"
+              className="flex-1 min-w-0 rounded-lg border border-rule bg-bg px-2 py-2 text-xs text-ink-muted"
             />
             <button
               onClick={copy}
-              className="shrink-0 rounded-lg bg-green-accent text-bg-primary px-3 py-2 text-xs font-medium hover:opacity-90 transition-opacity"
+              className="shrink-0 rounded-lg bg-action text-bg px-3 py-2 text-xs font-medium hover:opacity-90 transition-opacity"
             >
               Copy
             </button>
           </div>
           <button
             onClick={onShare}
-            className="w-full rounded-lg border border-green-accent bg-green-dark px-4 py-2 text-sm font-medium text-green-accent hover:opacity-90 transition-opacity"
+            className="w-full rounded-lg border border-action bg-action-tint px-4 py-2 text-sm font-medium text-action hover:opacity-90 transition-opacity"
           >
             Share to a colleague →
           </button>
           {copyError && (
-            <p className="text-meta text-text-muted">
+            <p className="text-meta text-ink-subtle">
               Couldn&rsquo;t copy automatically — tap the link above to select it, then copy.
             </p>
           )}
         </div>
       ) : (
-        <p className="text-xs text-text-muted">Loading your link…</p>
+        <p className="text-xs text-ink-subtle">Loading your link…</p>
       )}
     </div>
   );

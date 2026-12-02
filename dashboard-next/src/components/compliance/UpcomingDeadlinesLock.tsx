@@ -60,12 +60,12 @@ export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number })
     >
         <LockIcon className="text-3xl text-ink-muted mx-auto" />
         <div>
-          <h2 className="font-serif text-xl text-text-primary mb-1">
+          <h2 className="font-serif text-xl text-ink mb-1">
             {lockedCount && lockedCount > 0
               ? `${lockedCount} more deadline${lockedCount === 1 ? '' : 's'} behind Pro`
               : 'Unlock every Upcoming Deadline'}
           </h2>
-          <p className="text-text-secondary text-sm leading-relaxed">
+          <p className="text-ink-muted text-sm leading-relaxed">
             See every EPR compliance deadline across all 50 states on one timeline, filtered to your
             scope — and never miss a date.
           </p>
@@ -76,15 +76,15 @@ export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number })
           <button
             onClick={startTrial}
             disabled={trialBusy}
-            className="w-full rounded-lg bg-green-accent text-bg-primary px-4 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
+            className="w-full rounded-lg bg-action text-bg px-4 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
           >
             {trialBusy ? 'Starting…' : user ? upgradeLabel() : 'Sign in to continue'}
           </button>
           {trialError && <p className="text-meta text-error">{trialError}</p>}
         </div>
 
-        <div className="flex items-center gap-3 text-meta uppercase tracking-wider text-text-muted">
-          <span className="h-px flex-1 bg-border-default" /> or <span className="h-px flex-1 bg-border-default" />
+        <div className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
+          <span className="h-px flex-1 bg-rule" /> or <span className="h-px flex-1 bg-rule" />
         </div>
 
         {/* Referral path — shared with the litigation case spotlight; see ReferralUnlock. */}
@@ -97,7 +97,7 @@ export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number })
 
         <Link
           href="/"
-          className="block text-xs text-text-muted hover:text-text-primary transition-colors pt-1"
+          className="block text-xs text-ink-subtle hover:text-ink transition-colors pt-1"
         >
           ← Back to the Bill Explorer
         </Link>

@@ -12,22 +12,22 @@ import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
  */
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-border-default bg-bg-secondary">
+    <footer className="mt-16 border-t border-rule bg-raised">
       {/* Link + brand rail. */}
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-4 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
-        <div className="text-text-muted">
-          <p className="font-serif text-base text-text-primary">{SITE_NAME}</p>
+        <div className="text-ink-subtle">
+          <p className="font-serif text-base text-ink">{SITE_NAME}</p>
           {/* The brand tagline lives here (and in the page metadata) rather than under the nav
               wordmark, where the bar's fixed height forced it too small to read. */}
           <p className="text-meta">{SITE_TAGLINE} · Beta</p>
         </div>
-        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-text-secondary">
-          <Link href="/about" className="transition-colors hover:text-text-primary">About</Link>
-          <Link href="/pricing" className="transition-colors hover:text-text-primary">Work with us</Link>
-          <Link href="/faq" className="transition-colors hover:text-text-primary">FAQ</Link>
-          <Link href="/methodology" className="transition-colors hover:text-text-primary">Methodology</Link>
-          <Link href="/terms" className="transition-colors hover:text-text-primary">Terms</Link>
-          <Link href="/privacy" className="transition-colors hover:text-text-primary">Privacy</Link>
+        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-ink-muted">
+          <Link href="/about" className="transition-colors hover:text-ink">About</Link>
+          <Link href="/pricing" className="transition-colors hover:text-ink">Work with us</Link>
+          <Link href="/faq" className="transition-colors hover:text-ink">FAQ</Link>
+          <Link href="/methodology" className="transition-colors hover:text-ink">Methodology</Link>
+          <Link href="/terms" className="transition-colors hover:text-ink">Terms</Link>
+          <Link href="/privacy" className="transition-colors hover:text-ink">Privacy</Link>
         </nav>
       </div>
     </footer>

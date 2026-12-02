@@ -43,10 +43,10 @@ const BASIS_LABEL: Record<string, string> = {
   per_capita: 'per capita',
 };
 
-const inputCls = 'rounded-lg border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-primary';
-const btnPrimary = 'rounded-lg bg-green-accent px-3 py-1 text-xs font-medium text-bg-primary disabled:opacity-50';
+const inputCls = 'rounded-lg border border-rule bg-bg px-2 py-1 text-xs text-ink';
+const btnPrimary = 'rounded-lg bg-action px-3 py-1 text-xs font-medium text-bg disabled:opacity-50';
 const btnReject = 'rounded-lg border border-urgency-high px-3 py-1 text-xs text-urgency-high disabled:opacity-50';
-const btnQuiet = 'px-2 py-1 text-xs text-text-muted hover:text-text-primary disabled:opacity-50';
+const btnQuiet = 'px-2 py-1 text-xs text-ink-subtle hover:text-ink disabled:opacity-50';
 
 export function CostReviewPanel({ getToken }: { getToken: GetToken }) {
   const [query, setQuery] = useState<CostQueueQuery>({ state: 'unreviewed', offset: 0, limit: PAGE });
@@ -97,17 +97,17 @@ export function CostReviewPanel({ getToken }: { getToken: GetToken }) {
 
   const offset = query.offset ?? 0;
   return (
-    <section className="rounded-xl border border-border-default bg-bg-secondary p-5 space-y-4">
+    <section className="rounded-lg border border-rule bg-raised p-5 space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="font-serif text-lg text-text-primary">Cost review</h2>
+        <h2 className="font-serif text-lg text-ink">Cost review</h2>
         {page && (
-          <p className="text-xs text-text-muted">
+          <p className="text-xs text-ink-subtle">
             {page.counts.approved} approved · {page.counts.corrected} corrected · {page.counts.rejected} rejected ·{' '}
             {page.counts.unreviewed} unreviewed{page.counts.stale ? ` · ${page.counts.stale} changed since review` : ''}
           </p>
         )}
       </div>
-      <p className="text-text-secondary text-sm">
+      <p className="text-ink-muted text-sm">
         The penalties, fees and fee modulation shown in the Design Guide&apos;s &ldquo;What it can cost&rdquo; panel, for every
         enacted law the guide cites. Check each figure against the quoted clause: approve it, fix the figures, or reject it if
         the clause doesn&apos;t support it. Rejected figures leave the guide; reviewed ones show a ✓ there.
@@ -152,7 +152,7 @@ export function CostReviewPanel({ getToken }: { getToken: GetToken }) {
 
       {error && <p className="text-urgency-high text-sm">{error}</p>}
       {page && (
-        <p className="text-xs text-text-muted">
+        <p className="text-xs text-ink-subtle">
           {page.total === 0 ? 'Nothing matches.' : `Laws ${offset + 1}–${Math.min(offset + PAGE, page.total)} of ${page.total}`}
         </p>
       )}
@@ -165,10 +165,10 @@ export function CostReviewPanel({ getToken }: { getToken: GetToken }) {
 
       {page && page.total > PAGE && (
         <div className="flex gap-3 text-xs">
-          <button disabled={offset === 0} onClick={() => setQuery(q => ({ ...q, offset: Math.max(0, offset - PAGE) }))} className="text-green-accent disabled:text-text-muted">
+          <button disabled={offset === 0} onClick={() => setQuery(q => ({ ...q, offset: Math.max(0, offset - PAGE) }))} className="text-action disabled:text-ink-subtle">
             ← Previous
           </button>
-          <button disabled={offset + PAGE >= page.total} onClick={() => setQuery(q => ({ ...q, offset: offset + PAGE }))} className="text-green-accent disabled:text-text-muted">
+          <button disabled={offset + PAGE >= page.total} onClick={() => setQuery(q => ({ ...q, offset: offset + PAGE }))} className="text-action disabled:text-ink-subtle">
             Next →
           </button>
         </div>
@@ -191,13 +191,13 @@ function LawCard({
   onError: (msg: string) => void;
 }) {
   return (
-    <li className="rounded-lg border border-border-default bg-bg-primary p-3 space-y-3 text-sm">
+    <li className="rounded-lg border border-rule bg-bg p-3 space-y-3 text-sm">
       <div className="flex flex-wrap items-baseline gap-2">
-        <span className="font-medium text-text-primary">
+        <span className="font-medium text-ink">
           {jurisdictionLabel(item.jurisdiction)} · {lawName(item)}
         </span>
         {item.bill_title && lawName(item) !== item.bill_title && (
-          <span className="text-xs text-text-muted truncate max-w-xl">{item.bill_title}</span>
+          <span className="text-xs text-ink-subtle truncate max-w-xl">{item.bill_title}</span>
         )}
       </div>
       {FIELDS.map(f => (
@@ -218,32 +218,32 @@ function LawCard({
 
 function shown(field: CostField, fact: CostFact): React.ReactNode {
   const v = (fact.review?.review_status === 'corrected' ? fact.review.corrected : fact.extracted) as CostFact['extracted'];
-  if (!v) return <span className="text-text-muted">none extracted</span>;
+  if (!v) return <span className="text-ink-subtle">none extracted</span>;
   if (field === 'penalty') {
     return v.max_amount ? (
       <>
-        up to <strong className="text-text-primary">{money(v.max_amount, v.currency ?? null)}</strong>
+        up to <strong className="text-ink">{money(v.max_amount, v.currency ?? null)}</strong>
         {v.per && <> {PER[v.per] ?? `per ${v.per}`}</>}
       </>
     ) : (
-      <span className="text-text-secondary">penalties apply; no amount stated</span>
+      <span className="text-ink-muted">penalties apply; no amount stated</span>
     );
   }
   if (field === 'fees') {
-    if (!v.rates?.length) return <span className="text-text-secondary">fee set elsewhere (no amount in the law)</span>;
+    if (!v.rates?.length) return <span className="text-ink-muted">fee set elsewhere (no amount in the law)</span>;
     return (
       <ul className="space-y-0.5">
         {v.rates.map((r, i) => (
           <li key={i}>
-            <strong className="text-text-primary">{feeText(r)}</strong>
-            {r.material && <span className="text-text-secondary"> · {r.material}</span>}
+            <strong className="text-ink">{feeText(r)}</strong>
+            {r.material && <span className="text-ink-muted"> · {r.material}</span>}
           </li>
         ))}
-        {(v.more ?? 0) > 0 && <li className="text-xs text-text-muted">…and {v.more} more rates (not shown in the guide)</li>}
+        {(v.more ?? 0) > 0 && <li className="text-xs text-ink-subtle">…and {v.more} more rates (not shown in the guide)</li>}
       </ul>
     );
   }
-  return <span className="text-text-secondary">{(v.criteria ?? []).join('; ') || 'no criteria listed'}</span>;
+  return <span className="text-ink-muted">{(v.criteria ?? []).join('; ') || 'no criteria listed'}</span>;
 }
 
 function FactRow({
@@ -286,13 +286,13 @@ function FactRow({
         ? 'text-urgency-high'
         : fact.state === 'stale'
           ? 'text-urgency-medium'
-          : 'text-text-muted';
+          : 'text-ink-subtle';
   const hasAny = Boolean(fact.extracted || fact.review);
 
   return (
-    <div className={`border-t border-border-default pt-2 space-y-1.5 ${hasAny ? '' : 'opacity-70'}`}>
+    <div className={`border-t border-rule pt-2 space-y-1.5 ${hasAny ? '' : 'opacity-70'}`}>
       <div className="flex flex-wrap items-start gap-2">
-        <span className="text-meta uppercase tracking-wider text-text-muted w-24 shrink-0 pt-0.5">{FIELD_LABEL[field]}</span>
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle w-24 shrink-0 pt-0.5">{FIELD_LABEL[field]}</span>
         <div className={`flex-1 min-w-0 ${fact.state === 'rejected' ? 'line-through opacity-60' : ''}`}>{shown(field, fact)}</div>
         {hasAny && (
           <span className={`text-xs ${stateCls}`}>
@@ -302,7 +302,7 @@ function FactRow({
         )}
       </div>
       {fact.extracted?.excerpt && (
-        <blockquote className="border-l-2 border-border-default pl-2 text-xs italic text-text-secondary sm:ml-[6.5rem]">
+        <blockquote className="border-l-2 border-rule pl-2 text-xs italic text-ink-muted sm:ml-[6.5rem]">
           “{fact.extracted.excerpt}”
         </blockquote>
       )}
@@ -315,7 +315,7 @@ function FactRow({
               Approve
             </button>
           )}
-          <button disabled={saving} onClick={() => setEditing(true)} className="rounded-lg border border-border-default px-3 py-1 text-xs text-text-primary disabled:opacity-50">
+          <button disabled={saving} onClick={() => setEditing(true)} className="rounded-lg border border-rule px-3 py-1 text-xs text-ink disabled:opacity-50">
             {fact.extracted || fact.review?.review_status === 'corrected' ? 'Correct figures' : 'Add figures'}
           </button>
           {fact.extracted && fact.state !== 'rejected' && (
@@ -377,9 +377,9 @@ function Editor({
   }
 
   return (
-    <div className="space-y-2 rounded-lg border border-rule bg-bg-secondary p-2 sm:ml-[6.5rem]">
+    <div className="space-y-2 rounded-lg border border-rule bg-raised p-2 sm:ml-[6.5rem]">
       {field === 'penalty' && (
-        <div className="flex flex-wrap items-center gap-2 text-xs text-text-secondary">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
           Up to
           <input className={`${inputCls} w-32`} inputMode="decimal" placeholder="amount (blank = none stated)" value={amount} onChange={e => setAmount(e.target.value)} aria-label="Maximum amount" />
           <input className={`${inputCls} w-16 uppercase`} maxLength={3} placeholder="USD" value={currency} onChange={e => setCurrency(e.target.value)} aria-label="Currency" />
@@ -413,10 +413,10 @@ function Editor({
               </button>
             </div>
           ))}
-          <button onClick={() => setRates(rs => [...rs, { amount: '', currency: '', basis: '', material: '' }])} className="text-xs text-green-accent">
+          <button onClick={() => setRates(rs => [...rs, { amount: '', currency: '', basis: '', material: '' }])} className="text-xs text-action">
             + Add rate
           </button>
-          {rates.length === 0 && <p className="text-xs text-text-muted">No rates = the law sets a fee but leaves the amount to a regulator or PRO.</p>}
+          {rates.length === 0 && <p className="text-xs text-ink-subtle">No rates = the law sets a fee but leaves the amount to a regulator or PRO.</p>}
         </div>
       )}
       {field === 'eco_modulation' && (
@@ -425,7 +425,7 @@ function Editor({
           value={criteria}
           onChange={e => setCriteria(e.target.value)}
           placeholder="One criterion per line"
-          className="w-full rounded-lg border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-primary"
+          className="w-full rounded-lg border border-rule bg-bg px-2 py-1 text-xs text-ink"
           aria-label="Fee modulation criteria"
         />
       )}

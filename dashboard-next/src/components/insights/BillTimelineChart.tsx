@@ -170,14 +170,14 @@ export function BillTimelineChart({
   }
 
   if (rows.length === 0) {
-    return <p className="text-text-muted text-sm">No timeline data available yet.</p>;
+    return <p className="text-ink-subtle text-sm">No timeline data available yet.</p>;
   }
 
   return (
     <div className="space-y-4">
       {/* Cumulative vs annual */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="inline-flex rounded-md border border-border-default overflow-hidden text-sm">
+        <div className="inline-flex rounded-md border border-rule overflow-hidden text-sm">
           {(['annual', 'cumulative'] as Mode[]).map((m) => (
             <button
               key={m}
@@ -188,14 +188,14 @@ export function BillTimelineChart({
               className={`px-3 py-1.5 transition-colors ${
                 mode === m
                   ? 'bg-action text-on-action'
-                  : 'bg-bg-secondary text-text-secondary hover:bg-bg-tertiary'
+                  : 'bg-raised text-ink-muted hover:bg-surface'
               }`}
             >
               {m === 'cumulative' ? 'Cumulative' : 'Per year'}
             </button>
           ))}
         </div>
-        <p className="text-text-muted text-xs">
+        <p className="text-ink-subtle text-xs">
           {mode === 'cumulative'
             ? 'Running totals — counts amendments as new laws and never removes repealed ones'
             : 'New bills reaching each status that year'}
@@ -291,28 +291,28 @@ export function BillTimelineChart({
         })}
       </div>
 
-      <p className="text-text-muted text-xs leading-relaxed">
+      <p className="text-ink-subtle text-xs leading-relaxed">
         Bills are bucketed by the year of their most recent status change, so each bill counts once,
         under its current status.{' '}
-        <span className="text-text-secondary">Read the two halves of this axis separately.</span>{' '}
+        <span className="text-ink-muted">Read the two halves of this axis separately.</span>{' '}
         Before ~2019 the corpus is enacted law reconstructed from the historical record, and it is
         overwhelmingly non-US regulation (EU, Japan, UK, Poland, France), which has no
         introduced-through-enacted pipeline to record. Continuous bill tracking — and with it every
         upstream status — begins around 2019 and is US-weighted. So the jump in total bills at 2020 is
         mostly a change in what we track, not a change in what legislatures did; the{' '}
-        <span className="text-text-secondary">Enacted</span> series is the one measure that spans both
+        <span className="text-ink-muted">Enacted</span> series is the one measure that spans both
         halves on the same basis.{' '}
         {mode === 'annual' && (
           <>The shaded years are still resolving — bills filed there haven&apos;t finished moving, so
           their enacted counts will rise.{' '}</>
         )}
-        These are counts of <span className="text-text-secondary">distinct laws</span>: 114 enacted
+        These are counts of <span className="text-ink-muted">distinct laws</span>: 114 enacted
         rows are amending acts that edit a law already counted here (&ldquo;(Amendment) Regulations
         2010&rdquo;), and they are left out rather than counted twice — which matters most for the UK
         and EU, who legislate by amendment far more than jurisdictions that re-enact. Most pre-2020
         dates are year-only: the year is derived from the law&apos;s title or identifier, so a measure
         sits in the right year but carries no month or day.{' '}
-        <span className="text-text-secondary">Select a year to see its bills, each linked to its source.</span>
+        <span className="text-ink-muted">Select a year to see its bills, each linked to its source.</span>
       </p>
 
       <BillDrilldownPanel

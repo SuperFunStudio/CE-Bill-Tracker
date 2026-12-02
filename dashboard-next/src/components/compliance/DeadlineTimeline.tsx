@@ -34,9 +34,9 @@ function DeadlineEntry({ d, onSelect }: { d: DeadlineSummary; onSelect: (d: Dead
           {d.state} {d.bill_number ?? ''}
         </div>
         {d.description && (
-          <div className="text-text-muted text-meta leading-snug line-clamp-2">{d.description}</div>
+          <div className="text-ink-subtle text-meta leading-snug line-clamp-2">{d.description}</div>
         )}
-        <div className="text-text-muted text-meta font-mono mt-0.5">{formatDate(d.deadline_date)}</div>
+        <div className="text-ink-subtle text-meta font-mono mt-0.5">{formatDate(d.deadline_date)}</div>
       </div>
     </button>
   );
@@ -61,11 +61,11 @@ export function DeadlineTimeline({
   return (
     <div>
       {/* ── Mobile: vertical spine ── */}
-      <div className="md:hidden relative pl-5 border-l border-text-primary/20 space-y-6">
+      <div className="md:hidden relative pl-5 border-l border-ink space-y-6">
         {groups.map(([ym, items]) => (
           <div key={ym} className="relative">
             <span className="absolute -left-[1.55rem] top-1 h-2.5 w-2.5 rounded-full bg-deadline ring-2 ring-bg" />
-            <h3 className="font-serif uppercase tracking-wider text-text-secondary text-xs mb-2">
+            <h3 className="font-serif uppercase tracking-wider text-ink-muted text-xs mb-2">
               {monthLabel(ym)}
             </h3>
             <div className="space-y-2.5">
@@ -78,21 +78,21 @@ export function DeadlineTimeline({
       {/* ── Desktop: horizontal-scroll spine ── */}
       <div className="hidden md:block">
         <div className="overflow-x-auto pb-2">
-          <div className="flex min-w-max border-t border-text-primary/20">
+          <div className="flex min-w-max border-t border-ink">
             {groups.map(([ym, items]) => (
               <div key={ym} className="relative w-56 shrink-0 px-4 pt-6">
                 <span className="absolute -top-[6px] left-4 h-3 w-3 rounded-full bg-deadline ring-2 ring-bg" />
-                <h3 className="font-serif uppercase tracking-wider text-text-secondary text-xs mb-3">
+                <h3 className="font-serif uppercase tracking-wider text-ink-muted text-xs mb-3">
                   {monthLabel(ym)}
                 </h3>
-                <div className="space-y-3 border-l border-text-primary/10 pl-3">
+                <div className="space-y-3 border-l border-ink pl-3">
                   {items.map((d, i) => <DeadlineEntry key={`${d.id}-${i}`} d={d} onSelect={onSelect} />)}
                 </div>
               </div>
             ))}
           </div>
         </div>
-        <p className="text-text-muted text-meta italic mt-1">
+        <p className="text-ink-subtle text-meta italic mt-1">
           Scroll horizontally to move through the timeline →
         </p>
       </div>

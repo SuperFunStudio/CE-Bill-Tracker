@@ -42,7 +42,7 @@ function DeadlineCountdown({ date }: { date: string }) {
         ? 'bg-surface text-urgency-medium border-urgency-medium'
         : 'bg-surface text-enacted border-enacted';
   const label = days === 0 ? 'Today' : days < 0 ? 'Passed' : days < 45 ? `${days} days` : `~${Math.round(days / 30)} mo`;
-  return <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${cls}`}>{label}</span>;
+  return <span className={`text-xs font-semibold px-2 py-0.5 rounded border ${cls}`}>{label}</span>;
 }
 
 function ObligationCard({ o }: { o: CompanyObligation }) {
@@ -54,9 +54,9 @@ function ObligationCard({ o }: { o: CompanyObligation }) {
         <div className="flex-1 min-w-0 basis-56">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-ink-muted font-mono text-xs font-semibold">{o.state}</span>
-            {o.bill_number && <span className="text-text-secondary text-sm font-medium">{o.bill_number}</span>}
+            {o.bill_number && <span className="text-ink-muted text-sm font-medium">{o.bill_number}</span>}
           </div>
-          <div className="text-text-primary text-sm leading-snug mb-2">{fixEncoding(o.bill_title) || 'Untitled'}</div>
+          <div className="text-ink text-sm leading-snug mb-2">{fixEncoding(o.bill_title) || 'Untitled'}</div>
           <div className="flex flex-wrap gap-1.5 items-center">
             {o.matched_materials.map(m => (
               <span key={m} className="badge-material text-xs px-2 py-0.5 rounded">
@@ -64,7 +64,7 @@ function ObligationCard({ o }: { o: CompanyObligation }) {
               </span>
             ))}
             {o.presence_types.length > 0 && (
-              <span className="text-text-muted text-xs">
+              <span className="text-ink-subtle text-xs">
                 · you operate in {STATE_NAMES[o.state] ?? o.state} ({o.presence_types.map(p => p.replace(/_/g, ' ')).join(', ')})
               </span>
             )}
@@ -76,28 +76,28 @@ function ObligationCard({ o }: { o: CompanyObligation }) {
           {dl ? (
             <>
               <div className="flex items-center justify-start sm:justify-end gap-2">
-                <span className="text-text-muted text-meta uppercase tracking-wide">{DEADLINE_TYPE_LABEL[dl.deadline_type] ?? dl.deadline_type}</span>
+                <span className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em]">{DEADLINE_TYPE_LABEL[dl.deadline_type] ?? dl.deadline_type}</span>
                 <DeadlineCountdown date={dl.deadline_date} />
               </div>
-              <div className="text-text-primary text-sm font-semibold mt-0.5">{formatDate(dl.deadline_date)}</div>
+              <div className="text-ink text-sm font-semibold mt-0.5">{formatDate(dl.deadline_date)}</div>
               {o.upcoming_deadline_count > 1 && (
-                <div className="text-text-muted text-xs mt-0.5">+{o.upcoming_deadline_count - 1} more deadline{o.upcoming_deadline_count - 1 > 1 ? 's' : ''}</div>
+                <div className="text-ink-subtle text-xs mt-0.5">+{o.upcoming_deadline_count - 1} more deadline{o.upcoming_deadline_count - 1 > 1 ? 's' : ''}</div>
               )}
             </>
           ) : (
-            <div className="text-text-muted text-xs">Enacted — no upcoming deadline</div>
+            <div className="text-ink-subtle text-xs">Enacted — no upcoming deadline</div>
           )}
         </div>
       </div>
 
       {/* Who's affected / obligation detail */}
       {dl?.who_affected && (
-        <div className="mt-3 pt-3 border-t border-border-default text-xs text-text-secondary">
-          <span className="text-text-muted">Obligation: </span>{dl.who_affected}
+        <div className="mt-3 pt-3 border-t border-rule text-xs text-ink-muted">
+          <span className="text-ink-subtle">Obligation: </span>{dl.who_affected}
         </div>
       )}
       {dl?.description && !dl.who_affected && (
-        <div className="mt-3 pt-3 border-t border-border-default text-xs text-text-secondary">{dl.description}</div>
+        <div className="mt-3 pt-3 border-t border-rule text-xs text-ink-muted">{dl.description}</div>
       )}
       {/* Financial stakes for this law */}
       {o.stakes?.has_any && <ObligationStakes s={o.stakes} />}
@@ -105,7 +105,7 @@ function ObligationCard({ o }: { o: CompanyObligation }) {
       {(dl?.source_url || o.source_url) && (
         <div className="mt-2">
           <a href={dl?.source_url || o.source_url || '#'} target="_blank" rel="noopener noreferrer"
-             className="text-green-accent text-xs hover:underline">View bill text →</a>
+             className="text-action text-xs hover:underline">View bill text →</a>
         </div>
       )}
     </div>
@@ -130,33 +130,33 @@ function StakesPanel({ ob }: { ob: CompanyObligationsResponse }) {
   if (penalty == null && feeLow == null) return null;
 
   return (
-    <div className="bg-bg-secondary border border-border-default rounded-xl p-6 space-y-5">
+    <div className="bg-raised border border-rule rounded-lg p-6 space-y-5">
       <div>
-        <div className="text-text-muted text-xs uppercase tracking-wide mb-1">What&apos;s financially at stake</div>
-        <p className="text-text-secondary text-body leading-relaxed max-w-3xl">
-          Three things drive the cost of these enacted laws: the <span className="text-text-primary font-medium">penalty</span> for
-          non-compliance, the recurring <span className="text-text-primary font-medium">program fees</span> you pay to a producer
+        <div className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1">What&apos;s financially at stake</div>
+        <p className="text-ink-muted text-body leading-relaxed max-w-3xl">
+          Three things drive the cost of these enacted laws: the <span className="text-ink font-medium">penalty</span> for
+          non-compliance, the recurring <span className="text-ink font-medium">program fees</span> you pay to a producer
           responsibility organization (PRO) on the packaging you put into each state, and the{' '}
-          <span className="text-text-primary font-medium">eco-modulation</span> built into those fees — where recyclable,
+          <span className="text-ink font-medium">eco-modulation</span> built into those fees — where recyclable,
           mono-material designs are charged far less than hard-to-recycle ones.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Penalty — grounded in statute, leads */}
-        <div className="bg-bg-primary border border-urgency-high rounded-lg p-4">
-          <div className="text-urgency-high text-meta uppercase tracking-wide font-semibold mb-1">Non-compliance penalty</div>
-          <div className="text-2xl font-bold text-text-primary">{penalty != null ? `${fmtUsd(penalty)}` : '—'}<span className="text-sm font-normal text-text-muted">{penalty != null ? ' / day' : ''}</span></div>
-          <div className="text-text-muted text-xs mt-1">Largest daily civil penalty across your affected laws — written into statute, per violation.</div>
+        <div className="bg-bg border border-urgency-high rounded-lg p-4">
+          <div className="text-urgency-high font-mono text-xs font-medium uppercase tracking-[0.08em] font-semibold mb-1">Non-compliance penalty</div>
+          <div className="text-2xl font-bold text-ink">{penalty != null ? `${fmtUsd(penalty)}` : '—'}<span className="text-sm font-normal text-ink-subtle">{penalty != null ? ' / day' : ''}</span></div>
+          <div className="text-ink-subtle text-xs mt-1">Largest daily civil penalty across your affected laws — written into statute, per violation.</div>
         </div>
 
         {/* Annual program fee */}
-        <div className="bg-bg-primary border border-border-default rounded-lg p-4">
-          <div className="text-text-muted text-meta uppercase tracking-wide font-semibold mb-1">Est. annual program fees</div>
+        <div className="bg-bg border border-rule rounded-lg p-4">
+          <div className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] font-semibold mb-1">Est. annual program fees</div>
           <div className="text-2xl font-bold text-ink">
             {feeLow != null ? `${fmtUsd(feeLow)}–${fmtUsd(feeHigh)}` : '—'}
           </div>
-          <div className="text-text-muted text-xs mt-1">
+          <div className="text-ink-subtle text-xs mt-1">
             {ob.any_fee_grounded
               ? 'From published fee schedules (CA SB 54 2027, OR CAA), apportioned to your state footprint.'
               : 'Benchmark estimate — no published schedule yet.'}
@@ -164,14 +164,14 @@ function StakesPanel({ ob }: { ob: CompanyObligationsResponse }) {
         </div>
 
         {/* Eco-modulation lever */}
-        <div className="bg-bg-primary border border-rule rounded-lg p-4">
+        <div className="bg-bg border border-rule rounded-lg p-4">
           <div className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted mb-1">Design lever (eco-modulation)</div>
-          <div className="text-2xl font-bold text-ink">{swing != null ? `${fmtUsd(swing)}` : '—'}<span className="text-sm font-normal text-text-muted">{swing != null ? ' / yr' : ''}</span></div>
-          <div className="text-text-muted text-xs mt-1">Annual fee swing between best-case recyclable formats and worst-case hard-to-recycle ones, on your materials.</div>
+          <div className="text-2xl font-bold text-ink">{swing != null ? `${fmtUsd(swing)}` : '—'}<span className="text-sm font-normal text-ink-subtle">{swing != null ? ' / yr' : ''}</span></div>
+          <div className="text-ink-subtle text-xs mt-1">Annual fee swing between best-case recyclable formats and worst-case hard-to-recycle ones, on your materials.</div>
         </div>
       </div>
 
-      <p className="text-text-muted text-meta leading-relaxed">
+      <p className="text-ink-subtle text-meta leading-relaxed">
         Fees scale with the volume you sell in each state; we apportion your reported volume by state population as a proxy.
         Penalty figures are quoted verbatim from each statute. Fee ranges reflect each program&apos;s own published low–high scenario.
       </p>
@@ -182,38 +182,38 @@ function StakesPanel({ ob }: { ob: CompanyObligationsResponse }) {
 /** Per-obligation stakes line: penalty + fee range + PRO + the design-lever formats. */
 function ObligationStakes({ s }: { s: FinancialStakes }) {
   return (
-    <div className="mt-3 pt-3 border-t border-border-default space-y-2">
+    <div className="mt-3 pt-3 border-t border-rule space-y-2">
       <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs">
         {s.penalty && (
           <span>
-            <span className="text-text-muted">Penalty: </span>
+            <span className="text-ink-subtle">Penalty: </span>
             <span className="text-urgency-high font-semibold">{fmtUsd(s.penalty.amount_usd)}/{s.penalty.unit}</span>
           </span>
         )}
         {s.fee && (
           <span>
-            <span className="text-text-muted">Annual fee: </span>
+            <span className="text-ink-subtle">Annual fee: </span>
             <span className="text-ink font-semibold">{fmtUsd(s.fee.annual_fee_low_usd)}–{fmtUsd(s.fee.annual_fee_high_usd)}</span>
-            <span className={`ml-1.5 text-meta px-1.5 py-0.5 rounded-full border ${s.fee.annual_fee_grounded ? 'border-rule text-ink' : 'border-border-default text-text-muted'}`}>
+            <span className={`ml-1.5 text-meta px-1.5 py-0.5 rounded border ${s.fee.annual_fee_grounded ? 'border-rule text-ink' : 'border-rule text-ink-subtle'}`}>
               {s.fee.annual_fee_grounded ? 'published rate' : 'estimate'}
             </span>
           </span>
         )}
         {s.pro_membership_usd != null && s.pro_membership_usd > 0 && (
           <span>
-            <span className="text-text-muted">PRO registration: </span>
-            <span className="text-text-secondary font-medium">{fmtUsd(s.pro_membership_usd)}</span>
+            <span className="text-ink-subtle">PRO registration: </span>
+            <span className="text-ink-muted font-medium">{fmtUsd(s.pro_membership_usd)}</span>
           </span>
         )}
       </div>
       {s.fee?.eco_modulation_notes && s.fee.eco_modulation_notes.length > 0 && (
-        <div className="text-meta text-text-muted">
+        <div className="text-meta text-ink-subtle">
           <span className="text-ink-muted">Design lever: </span>
           {s.fee.eco_modulation_notes.join('  ·  ')}
         </div>
       )}
       {s.fee?.fee_basis && (
-        <div className="text-meta text-text-muted italic">{s.fee.fee_basis}</div>
+        <div className="text-meta text-ink-subtle italic">{s.fee.fee_basis}</div>
       )}
     </div>
   );
@@ -235,21 +235,21 @@ function ObligationsView() {
           select can't force the row (and the page) wider than the viewport */}
       <div className="flex flex-col sm:flex-row gap-3 max-w-2xl">
         <div className="flex-1 min-w-0 flex flex-col gap-1">
-          <label className="text-text-muted text-xs uppercase">Search Company</label>
+          <label className="text-ink-subtle text-xs uppercase">Search Company</label>
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Company name…"
-            className="w-full min-w-0 bg-bg-secondary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+            className="w-full min-w-0 bg-raised border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
           />
         </div>
         <div className="flex-1 min-w-0 flex flex-col gap-1">
-          <label className="text-text-muted text-xs uppercase">Select Company</label>
+          <label className="text-ink-subtle text-xs uppercase">Select Company</label>
           <select
             value={selectedId ?? ''}
             onChange={e => setSelectedId(e.target.value || null)}
-            className="w-full min-w-0 bg-bg-secondary border border-border-default rounded px-3 py-2 text-sm text-text-primary focus:outline-none focus:border-green-accent"
+            className="w-full min-w-0 bg-raised border border-rule rounded px-3 py-2 text-sm text-ink focus:outline-none focus:border-action"
           >
             <option value="">Select a company…</option>
             {companiesLoading && <option disabled>Loading…</option>}
@@ -261,44 +261,44 @@ function ObligationsView() {
       </div>
 
       {!selectedId && (
-        <div className="text-center text-text-secondary py-12 text-body">
+        <div className="text-center text-ink-muted py-12 text-body">
           Select a company to see which enacted laws affect it and when its next deadline falls.
         </div>
       )}
 
       {selectedId && obLoading && (
-        <div className="space-y-2">{[...Array(4)].map((_, i) => <div key={i} className="h-24 bg-bg-secondary rounded-lg animate-pulse" />)}</div>
+        <div className="space-y-2">{[...Array(4)].map((_, i) => <div key={i} className="h-24 bg-raised rounded-lg animate-pulse" />)}</div>
       )}
 
       {selectedId && obligations && !obLoading && (
         <>
           {/* Hero answer */}
           {obligations.affected_bill_count === 0 ? (
-            <div className="bg-bg-secondary border border-border-default rounded-xl p-6 text-center">
-              <div className="text-text-primary text-lg font-semibold mb-1">{obligations.company_name}</div>
-              <div className="text-text-secondary text-body">
+            <div className="bg-raised border border-rule rounded-lg p-6 text-center">
+              <div className="text-ink text-lg font-semibold mb-1">{obligations.company_name}</div>
+              <div className="text-ink-muted text-body">
                 No enacted laws currently match this company&apos;s materials and operating footprint.
               </div>
             </div>
           ) : (
-            <div className="bg-bg-secondary border border-border-default rounded-xl p-6">
-              <div className="text-text-muted text-xs uppercase tracking-wide mb-1">Compliance exposure</div>
-              <div className="text-text-primary text-xl font-bold mb-3">{obligations.company_name}</div>
+            <div className="bg-raised border border-rule rounded-lg p-6">
+              <div className="text-ink-subtle font-mono text-xs font-medium uppercase tracking-[0.08em] mb-1">Compliance exposure</div>
+              <div className="text-ink text-xl font-bold mb-3">{obligations.company_name}</div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <div className="text-3xl font-bold text-ink">{obligations.affected_bill_count}</div>
-                  <div className="text-text-muted text-xs">enacted laws affect you<br />across {obligations.affected_states.length} state{obligations.affected_states.length !== 1 ? 's' : ''} ({obligations.affected_states.join(', ')})</div>
+                  <div className="text-ink-subtle text-xs">enacted laws affect you<br />across {obligations.affected_states.length} state{obligations.affected_states.length !== 1 ? 's' : ''} ({obligations.affected_states.join(', ')})</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-text-primary">{obligations.upcoming_deadline_count}</div>
-                  <div className="text-text-muted text-xs">upcoming compliance deadlines</div>
+                  <div className="text-3xl font-bold text-ink">{obligations.upcoming_deadline_count}</div>
+                  <div className="text-ink-subtle text-xs">upcoming compliance deadlines</div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <div className="text-2xl font-bold text-text-primary">{obligations.next_deadline_date ? formatDate(obligations.next_deadline_date) : '—'}</div>
+                    <div className="text-2xl font-bold text-ink">{obligations.next_deadline_date ? formatDate(obligations.next_deadline_date) : '—'}</div>
                     {obligations.next_deadline_date && <DeadlineCountdown date={obligations.next_deadline_date} />}
                   </div>
-                  <div className="text-text-muted text-xs">your next deadline</div>
+                  <div className="text-ink-subtle text-xs">your next deadline</div>
                 </div>
               </div>
             </div>
@@ -356,11 +356,11 @@ function BillView() {
     <div className="space-y-6">
       {/* Bill selector */}
       <div className="flex flex-col gap-1 max-w-lg">
-        <label className="text-text-muted text-xs uppercase">Select Bill</label>
+        <label className="text-ink-subtle text-xs uppercase">Select Bill</label>
         <select
           value={selectedBillId ?? ''}
           onChange={e => setSelectedBillId(e.target.value ? Number(e.target.value) : undefined)}
-          className="bg-bg-secondary border border-border-default rounded px-3 py-2 text-sm text-text-primary focus:outline-none focus:border-green-accent"
+          className="bg-raised border border-rule rounded px-3 py-2 text-sm text-ink focus:outline-none focus:border-action"
         >
           <option value="">Select a bill…</option>
           {billOptions.map(b => (
@@ -372,7 +372,7 @@ function BillView() {
       </div>
 
       {selectedBillId === undefined && (
-        <div className="text-center text-text-secondary py-12 text-body">Select a bill to see company exposure rankings.</div>
+        <div className="text-center text-ink-muted py-12 text-body">Select a bill to see company exposure rankings.</div>
       )}
 
       {selectedBillId !== undefined && (
@@ -394,9 +394,9 @@ function BillView() {
                   const pct = ((r.impact_score.estimated_annual_cost ?? 0) / maxCost) * 100;
                   return (
                     <div key={r.company.id} className="flex items-center gap-3 text-sm">
-                      <div className="text-text-muted w-5 text-right shrink-0 text-xs">{i + 1}</div>
-                      <div className="text-text-secondary w-40 truncate shrink-0">{r.company.name}</div>
-                      <div className="flex-1 bg-bg-primary rounded-full h-5 overflow-hidden">
+                      <div className="text-ink-subtle w-5 text-right shrink-0 text-xs">{i + 1}</div>
+                      <div className="text-ink-muted w-40 truncate shrink-0">{r.company.name}</div>
+                      <div className="flex-1 bg-bg rounded-full h-5 overflow-hidden">
                         <div
                           className="h-full bg-rose rounded-full transition-all"
                           style={{ width: `${pct}%` }}
@@ -417,12 +417,12 @@ function BillView() {
           <div>
             <SectionHeader title={`Exposure Ranking (${ranking.length} companies)`} />
             {isLoading ? (
-              <div className="space-y-2">{[...Array(6)].map((_, i) => <div key={i} className="h-10 bg-bg-secondary rounded animate-pulse" />)}</div>
+              <div className="space-y-2">{[...Array(6)].map((_, i) => <div key={i} className="h-10 bg-raised rounded animate-pulse" />)}</div>
             ) : (
-              <div className="overflow-x-auto rounded-lg border border-border-default">
+              <div className="overflow-x-auto rounded-lg border border-rule">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-bg-secondary border-b border-border-default text-text-muted text-xs uppercase">
+                    <tr className="bg-raised border-b border-rule text-ink-subtle text-xs uppercase">
                       <th className="px-3 py-2 text-left w-10">#</th>
                       <th className="px-3 py-2 text-left">Company</th>
                       <th className="px-3 py-2 text-left w-12">HQ</th>
@@ -433,17 +433,17 @@ function BillView() {
                   </thead>
                   <tbody>
                     {ranking.map((r, i) => (
-                      <tr key={r.company.id} className="border-b border-border-default hover:bg-bg-secondary transition-colors">
-                        <td className="px-3 py-2 text-text-muted text-xs">{i + 1}</td>
-                        <td className="px-3 py-2 text-text-primary font-medium">{r.company.name}</td>
-                        <td className="px-3 py-2 text-text-muted text-xs">{r.company.hq_state ?? '\u2014'}</td>
+                      <tr key={r.company.id} className="border-b border-rule hover:bg-raised transition-colors">
+                        <td className="px-3 py-2 text-ink-subtle text-xs">{i + 1}</td>
+                        <td className="px-3 py-2 text-ink font-medium">{r.company.name}</td>
+                        <td className="px-3 py-2 text-ink-subtle text-xs">{r.company.hq_state ?? '\u2014'}</td>
                         <td className="px-3 py-2 text-right">
                           <ScoreBadge score={r.impact_score.composite_score} />
                         </td>
                         <td className="px-3 py-2 text-right text-ink font-medium">
                           {formatCost(r.impact_score.estimated_annual_cost)}
                         </td>
-                        <td className="px-3 py-2 text-right text-text-muted text-xs">
+                        <td className="px-3 py-2 text-right text-ink-subtle text-xs">
                           {r.impact_score.cost_confidence != null
                             ? `${Math.round(r.impact_score.cost_confidence * 100)}%`
                             : '\u2014'}
@@ -466,9 +466,9 @@ function BillView() {
 function ExposureBriefPanel({ companyId, billId }: { companyId: string; billId: number }) {
   const { data, isLoading, error } = useExposureBrief(companyId, billId);
 
-  if (isLoading) return <div className="h-32 bg-bg-secondary rounded-lg animate-pulse" />;
+  if (isLoading) return <div className="h-32 bg-raised rounded-lg animate-pulse" />;
   if (error) return <div className="text-urgency-high text-body">Failed to load exposure brief. The brief may not exist yet — run the interpretation job first.</div>;
-  if (!data?.brief_json) return <div className="text-text-secondary text-body">No brief available for this company/bill combination.</div>;
+  if (!data?.brief_json) return <div className="text-ink-muted text-body">No brief available for this company/bill combination.</div>;
 
   const brief = data.brief_json as Record<string, unknown>;
 
@@ -479,31 +479,31 @@ function ExposureBriefPanel({ companyId, billId }: { companyId: string; billId: 
   const recommendedAction = brief.recommended_action != null ? String(brief.recommended_action) : null;
 
   return (
-    <div className="bg-bg-primary border border-border-default rounded-lg p-5 space-y-4 text-sm">
+    <div className="bg-bg border border-rule rounded-lg p-5 space-y-4 text-sm">
       {execSummary && (
         <div>
-          <div className="text-text-muted text-xs uppercase mb-1">Executive Summary</div>
-          <p className="text-text-secondary leading-relaxed text-body">{execSummary}</p>
+          <div className="text-ink-subtle text-xs uppercase mb-1">Executive Summary</div>
+          <p className="text-ink-muted leading-relaxed text-body">{execSummary}</p>
         </div>
       )}
       {costEstimate && (
         <div>
-          <div className="text-text-muted text-xs uppercase mb-1">Cost Estimate</div>
+          <div className="text-ink-subtle text-xs uppercase mb-1">Cost Estimate</div>
           <p className="text-ink font-medium">{costEstimate}</p>
         </div>
       )}
       {keyObligations.length > 0 && (
         <div>
-          <div className="text-text-muted text-xs uppercase mb-1">Key Obligations</div>
-          <ul className="list-disc list-inside space-y-0.5 text-text-secondary">
+          <div className="text-ink-subtle text-xs uppercase mb-1">Key Obligations</div>
+          <ul className="list-disc list-inside space-y-0.5 text-ink-muted">
             {keyObligations.map((o, i) => <li key={i}>{o}</li>)}
           </ul>
         </div>
       )}
       {redesignOps.length > 0 && (
         <div>
-          <div className="text-text-muted text-xs uppercase mb-1">Redesign Opportunities</div>
-          <ul className="list-disc list-inside space-y-0.5 text-text-secondary">
+          <div className="text-ink-subtle text-xs uppercase mb-1">Redesign Opportunities</div>
+          <ul className="list-disc list-inside space-y-0.5 text-ink-muted">
             {redesignOps.map((o, i) => <li key={i}>{o}</li>)}
           </ul>
         </div>
@@ -514,7 +514,7 @@ function ExposureBriefPanel({ companyId, billId }: { companyId: string; billId: 
           <p className="text-ink text-body">{recommendedAction}</p>
         </div>
       )}
-      <div className="text-text-muted text-xs">
+      <div className="text-ink-subtle text-xs">
         Generated: {data.generated_at ? new Date(data.generated_at).toLocaleDateString() : '\u2014'}
       </div>
     </div>
@@ -537,21 +537,21 @@ function CompanyView() {
       {/* Company search + selector — same responsive treatment as ObligationsView's */}
       <div className="flex flex-col sm:flex-row gap-3 max-w-2xl">
         <div className="flex-1 min-w-0 flex flex-col gap-1">
-          <label className="text-text-muted text-xs uppercase">Search Company</label>
+          <label className="text-ink-subtle text-xs uppercase">Search Company</label>
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Company name…"
-            className="w-full min-w-0 bg-bg-secondary border border-border-default rounded px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-green-accent"
+            className="w-full min-w-0 bg-raised border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
           />
         </div>
         <div className="flex-1 min-w-0 flex flex-col gap-1">
-          <label className="text-text-muted text-xs uppercase">Select Company</label>
+          <label className="text-ink-subtle text-xs uppercase">Select Company</label>
           <select
             value={selectedId ?? ''}
             onChange={e => { setSelectedId(e.target.value || null); setSelectedBillId(null); }}
-            className="w-full min-w-0 bg-bg-secondary border border-border-default rounded px-3 py-2 text-sm text-text-primary focus:outline-none focus:border-green-accent"
+            className="w-full min-w-0 bg-raised border border-rule rounded px-3 py-2 text-sm text-ink focus:outline-none focus:border-action"
           >
             <option value="">Select a company…</option>
             {companiesLoading && <option disabled>Loading…</option>}
@@ -563,21 +563,21 @@ function CompanyView() {
       </div>
 
       {!selectedId && (
-        <div className="text-center text-text-secondary py-12 text-body">Select a company to see its EPR exposure profile.</div>
+        <div className="text-center text-ink-muted py-12 text-body">Select a company to see its EPR exposure profile.</div>
       )}
 
       {selectedId && company && (
         <div className="space-y-5">
           {/* Company card */}
-          <div className="bg-bg-primary border border-border-default rounded-xl p-5">
-            <div className="text-text-primary text-xl font-bold mb-1">{company.name}</div>
-            <div className="flex flex-wrap gap-4 text-xs text-text-muted mt-2">
-              {company.hq_state && <span>HQ: <span className="text-text-secondary">{company.hq_state}</span></span>}
+          <div className="bg-bg border border-rule rounded-lg p-5">
+            <div className="text-ink text-xl font-bold mb-1">{company.name}</div>
+            <div className="flex flex-wrap gap-4 text-xs text-ink-subtle mt-2">
+              {company.hq_state && <span>HQ: <span className="text-ink-muted">{company.hq_state}</span></span>}
               {company.total_annual_volume_tonnes != null && (
-                <span>Volume: <span className="text-text-secondary">{formatCount(company.total_annual_volume_tonnes)} t/yr</span></span>
+                <span>Volume: <span className="text-ink-muted">{formatCount(company.total_annual_volume_tonnes)} t/yr</span></span>
               )}
               {company.naics_codes && company.naics_codes.length > 0 && (
-                <span>NAICS: <span className="text-text-secondary">{company.naics_codes.slice(0, 3).join(', ')}</span></span>
+                <span>NAICS: <span className="text-ink-muted">{company.naics_codes.slice(0, 3).join(', ')}</span></span>
               )}
             </div>
 
@@ -596,11 +596,11 @@ function CompanyView() {
             {/* State presences */}
             {company.state_presences && company.state_presences.length > 0 && (
               <div className="mt-3">
-                <div className="text-text-muted text-xs uppercase mb-1">State Presences</div>
+                <div className="text-ink-subtle text-xs uppercase mb-1">State Presences</div>
                 <div className="flex flex-wrap gap-2">
                   {company.state_presences.map(sp => (
-                    <span key={sp.id} className="bg-bg-secondary border border-border-default rounded px-2 py-0.5 text-xs text-text-secondary">
-                      {sp.state} <span className="text-text-muted">({sp.presence_type.replace(/_/g, ' ')})</span>
+                    <span key={sp.id} className="bg-raised border border-rule rounded px-2 py-0.5 text-xs text-ink-muted">
+                      {sp.state} <span className="text-ink-subtle">({sp.presence_type.replace(/_/g, ' ')})</span>
                       {sp.is_primary && <StarIcon className="inline-block ml-1 text-ink-muted align-[-0.1em]" />}
                     </span>
                   ))}
@@ -627,10 +627,10 @@ function CompanyView() {
                   >
                     <div className="flex-1 min-w-0">
                       <span className="text-ink-muted font-mono text-xs mr-2">{b.state}</span>
-                      {b.bill_number && <span className="text-text-muted text-xs mr-2">{b.bill_number}</span>}
-                      <span className="text-text-secondary text-sm truncate">{fixEncoding(b.title)?.slice(0, 70)}</span>
+                      {b.bill_number && <span className="text-ink-subtle text-xs mr-2">{b.bill_number}</span>}
+                      <span className="text-ink-muted text-sm truncate">{fixEncoding(b.title)?.slice(0, 70)}</span>
                     </div>
-                    <div className="text-text-muted text-xs ml-4 shrink-0">
+                    <div className="text-ink-subtle text-xs ml-4 shrink-0">
                       {selectedBillId === b.id ? 'Hide brief ▲' : 'View brief ▼'}
                     </div>
                   </div>
@@ -663,7 +663,7 @@ function ObligationsTool() {
       <DemoBanner />
       {/* Sub-tabs — Company Profile folded in here per the My Portfolio IA. Cost Estimate (BillView)
           stays disabled; the component + endpoints are intact for re-enable. */}
-      <div className="flex flex-wrap gap-1 bg-bg-secondary border border-border-default rounded-lg p-1 w-fit">
+      <div className="flex flex-wrap gap-1 bg-raised border border-rule rounded-lg p-1 w-fit">
         {[
           { id: 'obligations' as const, label: 'Obligations & Deadlines' },
           { id: 'company' as const, label: 'Company Profile' },
@@ -673,8 +673,8 @@ function ObligationsTool() {
             onClick={() => setActiveTab(id)}
             className={`px-4 py-1.5 rounded text-sm font-medium transition-colors ${
               activeTab === id
-                ? 'bg-green-dark text-green-accent'
-                : 'text-text-secondary hover:text-text-primary'
+                ? 'bg-action-tint text-action'
+                : 'text-ink-muted hover:text-ink'
             }`}
           >
             {label}
@@ -693,7 +693,7 @@ export default function MyPortfolioPage() {
   const { isAdmin, loading } = useAuth();
 
   if (loading) {
-    return <div className="p-6 max-w-6xl mx-auto"><div className="h-64 bg-bg-secondary rounded-xl animate-pulse" /></div>;
+    return <div className="p-6 max-w-6xl mx-auto"><div className="h-64 bg-raised rounded-lg animate-pulse" /></div>;
   }
 
   return (
@@ -706,26 +706,26 @@ export default function MyPortfolioPage() {
       </section>
 
       {/* ── Watch list & alerts — the self-serve Pro content; gates itself for anon/non-Pro ── */}
-      <section className="border-t border-border-default pt-8">
+      <section className="border-t border-rule pt-8">
         <WatchListSection />
       </section>
 
       {/* ── Saved studio packages — free-tier account data; gates itself for anon ── */}
-      <section className="border-t border-border-default pt-8">
+      <section className="border-t border-rule pt-8">
         <SavedPackagesSection />
       </section>
 
       {/* ── Obligations & Deadlines (Beta) — admin-only while it's still in beta; hidden entirely for
           everyone else (previously non-admins saw a bespoke-inquiry card here). ── */}
       {isAdmin && (
-        <section className="space-y-4 border-t border-border-default pt-8">
+        <section className="space-y-4 border-t border-rule pt-8">
           <div className="flex items-center gap-2">
-            <h2 className="font-serif text-2xl text-text-primary">Obligations &amp; Deadlines</h2>
+            <h2 className="font-serif text-2xl text-ink">Obligations &amp; Deadlines</h2>
             <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5">
               Beta
             </span>
           </div>
-          <p className="text-text-secondary text-body max-w-3xl">
+          <p className="text-ink-muted text-body max-w-3xl">
             Which enacted laws affect a company, what each requires, and when its next deadline falls.
           </p>
           <ObligationsTool />

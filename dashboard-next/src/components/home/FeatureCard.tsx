@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
  */
 export function FeatureCard({ children, className = '', ...rest }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={`flex h-full flex-col rounded-2xl border border-border-default bg-bg-secondary p-6 sm:p-7 ${className}`} {...rest}>
+    <div className={`flex h-full flex-col rounded-lg border border-rule bg-raised p-6 sm:p-7 ${className}`} {...rest}>
       {children}
     </div>
   );
@@ -55,7 +55,7 @@ export function BigFigure({ text, tone }: { text: string; tone: string }) {
         {split.value}
       </span>
       {split.unit && (
-        <span className="max-w-[10ch] font-serif text-2xl leading-[1.05] text-text-primary sm:text-3xl">
+        <span className="max-w-[10ch] font-serif text-2xl leading-[1.05] text-ink sm:text-3xl">
           {split.unit}
         </span>
       )}

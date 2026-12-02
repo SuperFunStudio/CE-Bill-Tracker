@@ -81,7 +81,7 @@ const GROUPS: { title: string; blurb: string; endpoints: Endpoint[] }[] = [
 
 function CodeBlock({ children }: { children: string }) {
   return (
-    <pre className="overflow-x-auto rounded-lg border border-border-default bg-bg-tertiary p-4 text-xs text-text-primary font-mono leading-relaxed">
+    <pre className="overflow-x-auto rounded-lg border border-rule bg-surface p-4 text-xs text-ink font-mono leading-relaxed">
       {children}
     </pre>
   );
@@ -90,7 +90,7 @@ function CodeBlock({ children }: { children: string }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-3">
-      <h2 className="font-serif text-xl text-text-primary border-b border-border-default pb-1">{title}</h2>
+      <h2 className="font-serif text-xl text-ink border-b border-rule pb-1">{title}</h2>
       {children}
     </section>
   );
@@ -122,11 +122,11 @@ function CorpusStats() {
 
   if (!stats) return null;
   return (
-    <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-border-default bg-border-default">
+    <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-rule bg-rule">
       {stats.map(s => (
-        <div key={s.label} className="bg-bg-tertiary px-3 py-3 text-center">
-          <dt className="font-serif text-xl text-text-primary">{s.value}</dt>
-          <dd className="text-[11px] uppercase tracking-wide text-text-muted mt-0.5 leading-tight">
+        <div key={s.label} className="bg-surface px-3 py-3 text-center">
+          <dt className="font-serif text-xl text-ink">{s.value}</dt>
+          <dd className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mt-0.5 leading-tight">
             {s.label}
           </dd>
         </div>
@@ -150,18 +150,18 @@ export default function DevelopersPage() {
         subtitle="Circular-economy legislation as structured data"
       />
 
-      <p className="text-text-secondary leading-relaxed">
+      <p className="text-ink-muted leading-relaxed">
         Every bill, status, deadline, fee, and AI classification behind Atlas Circular is available
-        over a plain REST/JSON API. <strong className="text-text-primary">Read endpoints are open and
+        over a plain REST/JSON API. <strong className="text-ink">Read endpoints are open and
         rate-limited</strong> — no key needed to start. For production volume, commercial terms, bulk
-        exports, or webhooks, <button onClick={requestAccess} className="text-green-accent hover:underline">request
-        API access</button> — see <Link href="/pricing" className="text-green-accent hover:underline">pricing</Link>.
+        exports, or webhooks, <button onClick={requestAccess} className="text-action hover:underline">request
+        API access</button> — see <Link href="/pricing" className="text-action hover:underline">pricing</Link>.
       </p>
 
       <CorpusStats />
 
-      <p className="text-text-secondary text-sm leading-relaxed">
-        Extracted figures are <strong className="text-text-primary">grounded</strong>: every fee rate,
+      <p className="text-ink-muted text-sm leading-relaxed">
+        Extracted figures are <strong className="text-ink">grounded</strong>: every fee rate,
         target, and deadline carries a <code className="text-ink-muted">source_excerpt</code> quoting
         the enacting text verbatim, so you can render the citation next to the number instead of asking
         your users to trust a model. Rows we could not tie back to statutory language are flagged rather
@@ -170,21 +170,21 @@ export default function DevelopersPage() {
 
       <Section title="Base URL">
         <CodeBlock>{API_BASE}</CodeBlock>
-        <p className="text-text-secondary text-sm leading-relaxed">
+        <p className="text-ink-muted text-sm leading-relaxed">
           Responses are JSON. All endpoints are versionless today; breaking changes will be announced to
           access-holders before they ship.
         </p>
       </Section>
 
       <Section title="Quickstart">
-        <p className="text-text-secondary text-sm">The 25 most recent enacted EPR laws, newest first:</p>
+        <p className="text-ink-muted text-sm">The 25 most recent enacted EPR laws, newest first:</p>
         <CodeBlock>{`curl "${API_BASE}/bills?ce_relevant=true&status=enacted&limit=25"`}</CodeBlock>
-        <p className="text-text-secondary text-sm">
+        <p className="text-ink-muted text-sm">
           One bill in full — Oregon’s Recycling Modernization Act, with its extracted compliance detail:
         </p>
         <CodeBlock>{`curl "${API_BASE}/bills/${EXAMPLE_BILL_ID}"`}</CodeBlock>
-        <p className="text-text-secondary text-sm leading-relaxed rounded-lg border border-border-default bg-bg-tertiary p-3">
-          <strong className="text-text-primary">Note:</strong> list results omit{' '}
+        <p className="text-ink-muted text-sm leading-relaxed rounded-lg border border-rule bg-surface p-3">
+          <strong className="text-ink">Note:</strong> list results omit{' '}
           <code className="text-ink-muted">compliance_details</code> by design — the extraction is
           per-bill, and shipping it on every row of a bulk list would make the corpus-wide dataset a
           single call. Fetch it from <code className="text-ink-muted">/bills/{'{id}'}</code>, which is
@@ -193,10 +193,10 @@ export default function DevelopersPage() {
       </Section>
 
       <Section title="Authentication & limits">
-        <ul className="space-y-2 text-text-secondary text-sm leading-relaxed list-disc pl-5">
-          <li><strong className="text-text-primary">Read endpoints</strong> need no auth — they are rate-limited per IP. Fine for prototyping, dashboards, and research.</li>
-          <li><strong className="text-text-primary">Analysis endpoints</strong> (<code className="text-ink-muted">POST /evaluate/bill</code>, <code className="text-ink-muted">POST /research/ask</code>) run large-model inference and are Pro-gated — pass a Bearer token: <code className="text-ink-muted">Authorization: Bearer &lt;token&gt;</code>.</li>
-          <li><strong className="text-text-primary">Production use</strong> — higher rate limits, a stable SLA, bulk/webhook delivery, and commercial licensing come with an API plan. Usage-based pricing.</li>
+        <ul className="space-y-2 text-ink-muted text-sm leading-relaxed list-disc pl-5">
+          <li><strong className="text-ink">Read endpoints</strong> need no auth — they are rate-limited per IP. Fine for prototyping, dashboards, and research.</li>
+          <li><strong className="text-ink">Analysis endpoints</strong> (<code className="text-ink-muted">POST /evaluate/bill</code>, <code className="text-ink-muted">POST /research/ask</code>) run large-model inference and are Pro-gated — pass a Bearer token: <code className="text-ink-muted">Authorization: Bearer &lt;token&gt;</code>.</li>
+          <li><strong className="text-ink">Production use</strong> — higher rate limits, a stable SLA, bulk/webhook delivery, and commercial licensing come with an API plan. Usage-based pricing.</li>
         </ul>
       </Section>
 
@@ -204,9 +204,9 @@ export default function DevelopersPage() {
         <div className="space-y-6">
           {GROUPS.map(g => (
             <div key={g.title} className="space-y-2">
-              <h3 className="font-serif text-base text-text-primary">{g.title}</h3>
-              <p className="text-text-muted text-sm leading-relaxed">{g.blurb}</p>
-              <div className="divide-y divide-border-default rounded-lg border border-border-default">
+              <h3 className="font-serif text-base text-ink">{g.title}</h3>
+              <p className="text-ink-subtle text-sm leading-relaxed">{g.blurb}</p>
+              <div className="divide-y divide-rule rounded-lg border border-rule">
                 {g.endpoints.map(e => (
                   <div key={e.path} className="grid grid-cols-[3rem_1fr] gap-3 px-3 py-2.5">
                     <span className={`text-[10px] font-mono font-semibold self-start mt-0.5 ${e.method === 'POST' ? 'text-moving' : 'text-ink-muted'}`}>
@@ -214,12 +214,12 @@ export default function DevelopersPage() {
                     </span>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <code className="text-xs text-text-primary font-mono">{e.path}</code>
+                        <code className="text-xs text-ink font-mono">{e.path}</code>
                         {e.auth === 'pro' && (
-                          <span className="text-[10px] uppercase tracking-wide rounded-full bg-surface text-moving px-2 py-0.5">Pro</span>
+                          <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] rounded bg-surface text-moving px-2 py-0.5">Pro</span>
                         )}
                       </div>
-                      <p className="text-xs text-text-secondary mt-0.5 leading-snug">{e.desc}</p>
+                      <p className="text-xs text-ink-muted mt-0.5 leading-snug">{e.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -230,7 +230,7 @@ export default function DevelopersPage() {
       </Section>
 
       <Section title="Example response">
-        <p className="text-text-secondary text-sm">
+        <p className="text-ink-muted text-sm">
           <code className="text-ink-muted">GET /bills/{EXAMPLE_BILL_ID}</code> returns the bill plus its
           extracted compliance envelopes — abridged here, but every field below is verbatim from the live
           response:
@@ -264,7 +264,7 @@ export default function DevelopersPage() {
     // …fee_amounts, penalties, recycled_content, bans_restrictions, labeling
   }
 }`}</CodeBlock>
-        <p className="text-text-muted text-xs leading-relaxed">
+        <p className="text-ink-subtle text-xs leading-relaxed">
           Each envelope carries a <code className="text-ink-muted">status</code> of{' '}
           <code className="text-ink-muted">present</code>,{' '}
           <code className="text-ink-muted">absent</code>, or{' '}
@@ -273,17 +273,17 @@ export default function DevelopersPage() {
         </p>
       </Section>
 
-      <section className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="max-w-xl">
-          <h3 className="font-serif text-lg text-text-primary mb-1">Production access</h3>
-          <p className="text-text-secondary text-sm leading-relaxed">
+          <h3 className="font-serif text-lg text-ink mb-1">Production access</h3>
+          <p className="text-ink-muted text-sm leading-relaxed">
             Tell us your use case and volume — we’ll set you up with an API plan, higher limits, and
-            commercial terms. See <Link href="/pricing" className="text-green-accent hover:underline">pricing</Link>.
+            commercial terms. See <Link href="/pricing" className="text-action hover:underline">pricing</Link>.
           </p>
         </div>
         <button
           onClick={requestAccess}
-          className="shrink-0 rounded-lg border border-green-accent bg-green-dark px-5 py-2.5 font-serif text-green-accent font-medium hover:opacity-90 transition-opacity"
+          className="shrink-0 rounded-lg border border-action bg-action-tint px-5 py-2.5 font-serif text-action font-medium hover:opacity-90 transition-opacity"
         >
           Request API access →
         </button>

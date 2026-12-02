@@ -151,39 +151,39 @@ export default function ProducerCheckPage() {
   const primary = draft.horizon === 'strategy' ? OUTLOOK : draft.horizon === 'compliance' ? SNAPSHOT : null;
 
   const offerBox = hasMarkets && (
-    <div className="rounded-xl border border-rule bg-surface p-4 space-y-3">
+    <div className="rounded-lg border border-rule bg-surface p-4 space-y-3">
       {primary ? (
         <>
-          <p className="text-sm text-text-secondary">{primary.pitch}</p>
+          <p className="text-sm text-ink-muted">{primary.pitch}</p>
           <button
             type="button"
             onClick={() => openOffer(primary)}
-            className="rounded-lg bg-green-accent text-bg-primary font-semibold px-5 py-2 text-sm hover:opacity-90 transition-opacity"
+            className="rounded-lg bg-action text-bg font-semibold px-5 py-2 text-sm hover:opacity-90 transition-opacity"
           >
             {primary.cta} →
           </button>
         </>
       ) : (
-        <p className="text-sm text-text-secondary">
+        <p className="text-sm text-ink-muted">
           Confirm this for your products with an{' '}
-          <button type="button" onClick={() => openOffer(SNAPSHOT)} className="text-green-accent hover:underline">
+          <button type="button" onClick={() => openOffer(SNAPSHOT)} className="text-action hover:underline">
             Exposure Snapshot
           </button>
           . Answer the last question for a recommended engagement.
         </p>
       )}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm border-t border-border-default pt-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm border-t border-rule pt-3">
         {saved ? (
-          <span className="text-text-secondary">
+          <span className="text-ink-muted">
             Saved. Atlas now filters to these answers.{' '}
-            <Link href="/" className="text-green-accent hover:underline">Go to Explore →</Link>
+            <Link href="/" className="text-action hover:underline">Go to Explore →</Link>
           </span>
         ) : (
           <>
-            <button type="button" onClick={save} className="text-green-accent hover:underline font-medium">
+            <button type="button" onClick={save} className="text-action hover:underline font-medium">
               Save as my scope
             </button>
-            <span className="text-text-muted text-xs">Filters every page to these answers.</span>
+            <span className="text-ink-subtle text-xs">Filters every page to these answers.</span>
           </>
         )}
       </div>
@@ -194,17 +194,17 @@ export default function ProducerCheckPage() {
     <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-6">
       <GazetteHeader title="Producer Check" subtitle="Who's the obligated producer?" />
       <div className="space-y-1 text-body leading-relaxed max-w-[65ch]">
-        <p className="text-text-secondary">
+        <p className="text-ink-muted">
           Packaging EPR laws don&apos;t always name the brand. Depending on the region, it&apos;s the brand
           owner, franchisor, first seller or importer.
         </p>
-        <p className="text-text-primary">Answer 4 questions → see who owes in each region, with citations.</p>
+        <p className="text-ink">Answer 4 questions → see who owes in each region, with citations.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 items-start">
         <section
           aria-label="Your answers"
-          className="rounded-xl border border-border-default bg-bg-secondary p-4 sm:p-5 space-y-5"
+          className="rounded-lg border border-rule bg-raised p-4 sm:p-5 space-y-5"
         >
           <ProducerQuestions d={d} regionHint="Select at least one region." />
         </section>
@@ -213,9 +213,9 @@ export default function ProducerCheckPage() {
           {!hasMarkets ? (
             <EmptyHint>Select where you sell to see the obligated producer in each region.</EmptyHint>
           ) : !packagingInPlay ? (
-            <div className="rounded-lg border border-border-default bg-bg-secondary p-4 space-y-2">
-              <h2 className="font-serif text-lg text-text-primary">Products not yet covered</h2>
-              <p className="text-sm text-text-secondary">
+            <div className="rounded-lg border border-rule bg-raised p-4 space-y-2">
+              <h2 className="font-serif text-lg text-ink">Products not yet covered</h2>
+              <p className="text-sm text-ink-muted">
                 Cited producer rules cover packaging only. For{' '}
                 {draft.role === 'recycler'
                   ? 'recyclers and waste operators'
@@ -232,44 +232,44 @@ export default function ProducerCheckPage() {
             <>
               {/* At a glance: one line per market, so the answer and the offer sit above the fold. */}
               {(matched.length > 0 || uncovered.length > 0) && (
-                <div className="rounded-xl border border-border-default bg-bg-secondary p-4">
-                  <h2 className="font-serif text-lg text-text-primary mb-2">Obligated producer by region</h2>
-                  <ul className="divide-y divide-border-default">
+                <div className="rounded-lg border border-rule bg-raised p-4">
+                  <h2 className="font-serif text-lg text-ink mb-2">Obligated producer by region</h2>
+                  <ul className="divide-y divide-rule">
                     {matched.map(row => (
                       <li key={cardId(row)} className="py-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                        <a href={`#${cardId(row)}`} className="text-sm text-text-secondary hover:text-text-primary">
+                        <a href={`#${cardId(row)}`} className="text-sm text-ink-muted hover:text-ink">
                           {marketLabel(row.jurisdiction)}
                           {row.regime !== 'packaging_epr' && (
-                            <span className="text-text-muted"> · {REGIME_LABELS[row.regime as AttributionRegime] ?? row.regime}</span>
+                            <span className="text-ink-subtle"> · {REGIME_LABELS[row.regime as AttributionRegime] ?? row.regime}</span>
                           )}
                         </a>
-                        <span className="text-sm text-text-primary font-medium text-right">
+                        <span className="text-sm text-ink font-medium text-right">
                           {row.liable_party_label ?? 'See rule'}
-                          <span className="ml-2 text-meta uppercase tracking-wider text-text-muted">{row.confidence}</span>
+                          <span className="ml-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">{row.confidence}</span>
                         </span>
                       </li>
                     ))}
                     {uncovered.map(m => (
                       <li key={m} className="py-2 flex flex-wrap items-baseline justify-between gap-x-3">
-                        <span className="text-sm text-text-secondary">{m}</span>
+                        <span className="text-sm text-ink-muted">{m}</span>
                         <span className="text-sm text-urgency-medium font-medium">Unknown: no cited rule</span>
                       </li>
                     ))}
                   </ul>
                   {uncovered.length > 0 && (
-                    <p className="text-xs text-text-muted mt-2">
+                    <p className="text-xs text-ink-subtle mt-2">
                       Unknown is <em>not</em> exempt. These regions are not yet researched.
                     </p>
                   )}
                   {usPickedWithoutStates && (
-                    <p className="text-xs text-text-muted mt-2">
+                    <p className="text-xs text-ink-subtle mt-2">
                       US: cited packaging rules for{' '}
                       {coveredUsStates.map(marketLabel).sort().join(', ')}. Select states to narrow.
                       Other states have no cited rule, which does not mean no obligation.
                     </p>
                   )}
                   {draft.regions.some(r => SUPRANATIONAL.has(r)) && (
-                    <p className="text-xs text-text-muted mt-2">
+                    <p className="text-xs text-ink-subtle mt-2">
                       EU: the Packaging Regulation sets common rules; producer registration and fees are
                       national. Select member states for an answer.
                     </p>
@@ -284,12 +284,12 @@ export default function ProducerCheckPage() {
               {offerBox}
 
               {matched.length > 0 && (
-                <h2 className="font-serif text-lg text-text-primary pt-2">Rules and citations</h2>
+                <h2 className="font-serif text-lg text-ink pt-2">Rules and citations</h2>
               )}
               {matched.map(row => (
                 <div key={cardId(row)} id={cardId(row)} className="space-y-1 scroll-mt-20">
                   {row.regime !== 'packaging_epr' && (
-                    <p className="text-meta uppercase tracking-wider text-text-muted">
+                    <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
                       {REGIME_LABELS[row.regime as AttributionRegime] ?? row.regime}
                     </p>
                   )}
@@ -331,7 +331,7 @@ const cardId = (row: ProducerAttributionRow) => `rule-${row.jurisdiction}-${row.
 
 function EmptyHint({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-border-default p-6 text-center text-sm text-text-muted">
+    <div className="rounded-lg border border-dashed border-rule p-6 text-center text-sm text-ink-subtle">
       {children}
     </div>
   );

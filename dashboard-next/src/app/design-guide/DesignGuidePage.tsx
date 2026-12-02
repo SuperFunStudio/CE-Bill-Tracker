@@ -100,19 +100,19 @@ export default function DesignGuidePage() {
 
       <GuidesTabs />
 
-      <p className="text-text-secondary text-body">What&apos;s required, and what non-compliance costs.</p>
+      <p className="text-ink-muted text-body">What&apos;s required, and what non-compliance costs.</p>
 
       {canGuide ? (
         <FilterableGuide getToken={getToken} onOpenBill={setSelectedBillId} />
       ) : (
       <>
-      <div className="space-y-1 text-body text-text-secondary">
+      <div className="space-y-1 text-body text-ink-muted">
         <p>
-          <span className="text-text-primary font-medium">{GUIDE_COVERAGE.bills}</span> measures ·{' '}
-          <span className="text-text-primary font-medium">{GUIDE_COVERAGE.states}</span> regions ·{' '}
+          <span className="text-ink font-medium">{GUIDE_COVERAGE.bills}</span> measures ·{' '}
+          <span className="text-ink font-medium">{GUIDE_COVERAGE.states}</span> regions ·{' '}
           enacted and proposed
         </p>
-        <p className="text-text-muted text-sm">Scroll through each principle. Flip a card (&#8635;) to see its source bills.</p>
+        <p className="text-ink-subtle text-sm">Scroll through each principle. Flip a card (&#8635;) to see its source bills.</p>
       </div>
 
       {/* ── The deck: each card's header pins at a cascading offset, so scrolling leaves a growing
@@ -153,12 +153,12 @@ export default function DesignGuidePage() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-1">
             <CompassIcon className="text-ink-muted text-lg" />
-            <h3 className="font-serif text-xl text-text-primary">Full Design Guide</h3>
+            <h3 className="font-serif text-xl text-ink">Full Design Guide</h3>
             <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5">
               Pro
             </span>
           </div>
-          <p className="text-text-secondary text-body leading-relaxed">
+          <p className="text-ink-muted text-body leading-relaxed">
             Every packaging obligation behind these cards, filterable by material, format and region,
             with numeric targets and source text. Printable.
           </p>
@@ -167,7 +167,7 @@ export default function DesignGuidePage() {
           <button
             onClick={handlePrimary}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-accent text-bg-primary px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-action text-bg px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
           >
             <LockIcon className="text-sm" />
             {ctaLabel}
@@ -180,8 +180,8 @@ export default function DesignGuidePage() {
       <BillModal bill={selectedBill} onClose={() => setSelectedBillId(null)} />
 
       {/* Enterprise / consulting line */}
-      <section className="border-t border-border-default pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-text-secondary text-body leading-relaxed max-w-2xl">
+      <section className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p className="text-ink-muted text-body leading-relaxed max-w-2xl">
           SKU-level scoping: obligations and deadlines mapped to specific products and regions, by
           engagement.
         </p>
@@ -189,7 +189,7 @@ export default function DesignGuidePage() {
           href={BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 font-serif text-green-accent font-medium hover:opacity-90 transition-opacity"
+          className="shrink-0 font-serif text-action font-medium hover:opacity-90 transition-opacity"
         >
           Get in touch →
         </a>

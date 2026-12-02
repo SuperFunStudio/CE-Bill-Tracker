@@ -18,6 +18,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { useTheme } from '@/components/layout/ThemeContext';
 import type { CSSProperties, ReactNode } from 'react';
 
 export interface ChartTheme {
@@ -31,10 +32,8 @@ export interface ChartTheme {
    */
   categorical: string[];
   /**
-   * The brand accent as a ready-to-use CSS color string, e.g. `rgb(30 106 233)`.
-   * --green-accent is stored as a bare rgb TRIPLET (so `/ alpha` opacity works in CSS);
-   * this wraps it in `rgb(...)` so it's valid anywhere a solid color is needed — including
-   * a Recharts `fill`, where a bare triplet would be an invalid color.
+   * The single-series data color: --atlas-rose (DESIGN.md §3.1). Not the action blue, which
+   * means "clickable" and never colors data.
    */
   accent: string;
   /** Reserved semantic status hues — mirror the --status-* tokens in theme.css. */
@@ -57,28 +56,29 @@ const CAT_VARS = [
 // Light-mode fallbacks for first paint (SSR / before the effect resolves the live
 // CSS vars). Must match the :root values in theme.css / globals.css.
 const FALLBACK: ChartTheme = {
-  muted: '#6b7280',
-  border: '#dee2e6',
+  muted: '#646C78',
+  border: '#E1E4E9',
   categorical: ['#2a78d6', '#008300', '#e87ba4', '#eda100', '#1baf7a', '#eb6834', '#4a3aa7', '#e34948'],
-  accent: 'rgb(30 106 233)',
+  accent: '#F0B3BE',
   status: {
-    enacted: '#16a34a',
-    weakens: '#dc2626',
-    introduced: '#0ea5e9',
-    committee: '#f59e0b',
-    advancing: '#6366f1',
-    dormant: '#9ca3af',
+    enacted: '#1E6B4A',
+    weakens: '#646C78',
+    introduced: '#9A5B00',
+    committee: '#9A5B00',
+    advancing: '#9A5B00',
+    dormant: '#646C78',
   },
 };
 
 /**
  * Resolves the active theme's chart colors from CSS custom properties, so a chart
- * tracks light/dark (and any future re-theme) without hardcoding hex. Reads once on
- * mount; the values are static per theme, and Recharts re-renders on the returned
+ * tracks light/dark (and any future re-theme) without hardcoding hex. Re-reads whenever
+ * the theme changes (toggle or OS switch), and Recharts re-renders on the returned
  * object identity change. Replaces the per-file `useThemeColors` copies.
  */
 export function useChartTheme(): ChartTheme {
   const [theme, setTheme] = useState<ChartTheme>(FALLBACK);
+  const { theme: mode } = useTheme();
   useEffect(() => {
     const root = getComputedStyle(document.documentElement);
     const get = (v: string, fb: string) => root.getPropertyValue(v).trim() || fb;
@@ -86,7 +86,7 @@ export function useChartTheme(): ChartTheme {
       muted: get('--text-muted', FALLBACK.muted),
       border: get('--border-default', FALLBACK.border),
       categorical: CAT_VARS.map((v, i) => get(v, FALLBACK.categorical[i])),
-      accent: `rgb(${get('--green-accent', '30 106 233')})`,
+      accent: get('--atlas-rose', FALLBACK.accent),
       status: {
         enacted: get('--status-enacted', FALLBACK.status.enacted),
         weakens: get('--status-weakens', FALLBACK.status.weakens),
@@ -96,7 +96,7 @@ export function useChartTheme(): ChartTheme {
         dormant: get('--status-dormant', FALLBACK.status.dormant),
       },
     });
-  }, []);
+  }, [mode]);
   return theme;
 }
 
@@ -139,12 +139,27 @@ export const chartTooltip = {
  * Sequential cell fill for coverage heatmaps: the brand accent at an alpha scaled by
  * magnitude. sqrt compresses the long tail (1..200+) so mid-range cells stay legible
  * instead of washing out next to the largest. count 0 → no fill (empty cell is signal).
- * One hue (via --green-accent), light→dark by opacity — the sequential-encoding rule.
+ * The five-class rose ramp (DESIGN.md §7.4), low → high, with a text color that holds contrast
+ * on each step in both themes.
  */
 export function sequentialFill(count: number, max: number): CSSProperties {
-  if (count <= 0 || max <= 0) return {};
-  const alpha = 0.1 + 0.85 * Math.sqrt(count / max);
-  return { background: `rgb(var(--green-accent) / ${alpha.toFixed(3)})` };
+  const cls = sequentialClass(count, max);
+  if (!cls) return {};
+  return { background: `var(--atlas-rose-${cls})`, color: `var(--atlas-seq-ink-${cls})` };
+}
+
+/**
+ * The rose-ramp class (1–5) for a count, on a square-root scale so a few very large cells don't
+ * wash out the rest. 0 = no fill. Exported so legends can show the same class breaks.
+ */
+export function sequentialClass(count: number, max: number): 0 | 1 | 2 | 3 | 4 | 5 {
+  if (count <= 0 || max <= 0) return 0;
+  return Math.min(5, Math.max(1, Math.ceil(5 * Math.sqrt(count / max)))) as 1 | 2 | 3 | 4 | 5;
+}
+
+/** The smallest count that falls in each class 1–5, for a legend's class breaks. */
+export function sequentialBreaks(max: number): number[] {
+  return [1, 2, 3, 4, 5].map(c => Math.max(1, Math.floor(max * ((c - 1) / 5) ** 2) + 1));
 }
 
 // ── Load / empty / error states ─────────────────────────────────────────────

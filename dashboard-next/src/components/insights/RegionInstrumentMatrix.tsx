@@ -101,7 +101,7 @@ export function RegionInstrumentMatrix() {
                     <td
                       key={inst}
                       className={`border border-border-default p-0 text-center tabular-nums ${
-                        clickable ? 'cursor-pointer hover:ring-1 hover:ring-inset hover:ring-[rgb(var(--green-accent))]' : ''
+                        clickable ? 'cursor-pointer hover:ring-1 hover:ring-inset hover:ring-action' : ''
                       }`}
                       style={sequentialFill(count, max)}
                       title={`${regionLabel(region)} · ${formatInstrumentType(inst)}: ${count}${clickable ? '. Select to see the bills.' : ''}`}
@@ -113,7 +113,7 @@ export function RegionInstrumentMatrix() {
                             setDrill({ region, instrument: inst });
                             track('insights_region_instrument_drilldown', { region, instrument: inst });
                           }}
-                          className="w-full h-full p-2 text-text-primary font-medium"
+                          className="w-full h-full p-2 text-inherit font-semibold"
                         >
                           {count}
                         </button>

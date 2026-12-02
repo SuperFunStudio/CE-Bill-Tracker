@@ -28,26 +28,27 @@
   --leading-body: 1.55;
 
   /* ── RADIUS (Density / Tone axis) ───────────────────────────────────────
-     Two radii only. Content cards vs. hero/gate panels. Drop ad-hoc rounded-2xl. */
+     Cards and panels are both 8px now; tags 4px and controls 6px come from tokens.css. */
   --radius-card:  8px;
-  --radius-panel: 12px;
+  --radius-panel: 8px;   /* DESIGN.md §5: 8px for cards and panels */
 
-  /* ── ELEVATION (Weight axis) ────────────────────────────────────────────
-     Surface depth maps to hierarchy: page < card < panel/popover. */
-  --shadow-card:  0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
-  --shadow-panel: 0 4px 12px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04);
+  /* ── ELEVATION ──────────────────────────────────────────────────────────
+     DESIGN.md §5: borders over shadows. Cards and panels carry a 1px rule border and no shadow;
+     only floating layers (menus, popovers, tooltips) use --atlas-shadow-pop. */
+  --shadow-card:  none;
+  --shadow-panel: none;
 
-  /* ── STATUS PALETTE (Color axis) ────────────────────────────────────────
-     ONE canonical source for "what color is a legislative stage". Consumed by
-     badges, the timeline dots, the momentum chart, and the state leaderboard so
-     a status reads as the same color everywhere (Norman: consistent code).
-     Stored as hex (recharts needs concrete colors). */
-  --status-introduced: #0ea5e9;  /* sky    */
-  --status-committee:  #f59e0b;  /* amber  */
-  --status-advancing:  #6366f1;  /* indigo */
-  --status-enacted:    #16a34a;  /* green  */
-  --status-weakens:    #dc2626;  /* red    */
-  --status-dormant:    #9ca3af;  /* gray   */
+  /* ── STATUS PALETTE ─────────────────────────────────────────────────────
+     Four status colors (DESIGN.md §3.1, founder decision 2026-12-01): every stage still in play
+     (introduced, in committee, advancing) is "moving"; dormant and weakening measures share the
+     "failed" gray. The stage names stay so call sites keep working and tags can still say which
+     stage; the colors resolve to the guide's tokens (dark values come from tokens.css). */
+  --status-introduced: var(--atlas-status-moving);
+  --status-committee:  var(--atlas-status-moving);
+  --status-advancing:  var(--atlas-status-moving);
+  --status-enacted:    var(--atlas-status-enacted);
+  --status-weakens:    var(--atlas-status-failed);
+  --status-dormant:    var(--atlas-status-failed);
 
   /* ── CHART CATEGORICAL PALETTE (Color axis) ─────────────────────────────
      Fixed-order categorical hues for chart SERIES whose identity is a plain
@@ -67,22 +68,13 @@
   --chart-cat-7: #4a3aa7;  /* violet  */
   --chart-cat-8: #e34948;  /* red     */
 
-  /* Material-category badge hue — the one sanctioned second color (distinguishes "what material"
-     from the brand accent + status palette). Tokenized so the .badge-material utility is the single
-     source instead of raw blue scattered across the company page. */
-  --material-bg:   #dbeafe;  /* blue-100 */
-  --material-text: #1d4ed8;  /* blue-700 */
+  /* Material-category badge. It was blue, but blue now means "clickable" (DESIGN.md §3.2), so it is
+     a neutral tag on the surface band. */
+  --material-bg:   var(--atlas-surface);
+  --material-text: var(--atlas-ink-muted);
 }
 
 :root[data-theme="dark"] {
-  /* Brighter status hues so they clear contrast on the dark surfaces. */
-  --status-introduced: #38bdf8;
-  --status-committee:  #fbbf24;
-  --status-advancing:  #818cf8;
-  --status-enacted:    #4ade80;
-  --status-weakens:    #f87171;
-  --status-dormant:    #6b7280;
-
   /* Same eight hues, re-stepped for the dark surface (#1f2937) and validated as
      a set — NOT an automatic flip. See the light block for the ordering rule. */
   --chart-cat-1: #3987e5;
@@ -93,12 +85,6 @@
   --chart-cat-6: #d95926;
   --chart-cat-7: #9085e9;
   --chart-cat-8: #e66767;
-
-  --material-bg:   #1e3a5f;  /* deep blue surface on dark */
-  --material-text: #93c5fd;  /* blue-300 */
-
-  --shadow-card:  0 1px 2px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.30);
-  --shadow-panel: 0 4px 12px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.30);
 }
 
 /* The utility classes that consume these tokens (.text-body, .surface-card, …) live in

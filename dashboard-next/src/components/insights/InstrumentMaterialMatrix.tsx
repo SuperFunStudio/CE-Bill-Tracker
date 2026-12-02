@@ -118,7 +118,7 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
                     <td
                       key={inst}
                       className={`border border-border-default p-0 text-center tabular-nums ${
-                        clickable ? 'cursor-pointer hover:ring-1 hover:ring-inset hover:ring-[rgb(var(--green-accent))]' : ''
+                        clickable ? 'cursor-pointer hover:ring-1 hover:ring-inset hover:ring-action' : ''
                       }`}
                       style={sequentialFill(count, max)}
                       title={`${formatInstrumentType(inst)} × ${formatMaterial(mat)}: ${count} ${
@@ -132,7 +132,7 @@ export function InstrumentMaterialMatrix({ regions }: { regions?: string } = {})
                             setDrill({ instrument: inst, material: mat });
                             track('insights_coverage_drilldown', { instrument: inst, material: mat, regions: regionForDrill });
                           }}
-                          className="w-full h-full p-2 text-text-primary font-medium"
+                          className="w-full h-full p-2 text-inherit font-semibold"
                         >
                           {count}
                         </button>

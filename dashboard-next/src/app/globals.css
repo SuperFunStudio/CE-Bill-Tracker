@@ -5,27 +5,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Light mode (default) ── */
-/* The brand accent (`--green-accent` & friends) is BLUE in light mode and PINK
-   in dark mode. The names are kept for compatibility with existing `*-green-*`
-   utility classes. Accent tokens are stored as space-separated RGB channels so
-   Tailwind opacity modifiers (e.g. `text-green-accent/60`) resolve correctly. */
+/* ── Legacy token names → design-guide tokens (DESIGN.md) ──
+   Components written before the guide use --bg-*, --text-*, --border-default and the `*-green-*`
+   accent utilities. They now resolve to the guide's tokens, so the whole site takes the new palette
+   at once; each name is retired as its call sites move to the Tailwind token names (bg, surface,
+   ink, action, rose…). Dark values come from tokens.css automatically, except the accent channels,
+   which Tailwind needs as bare RGB triplets for opacity modifiers (text-green-accent/60).
+
+   The accent is now --atlas-action (blue in both themes): "you can act on this". It used to double
+   as the data color, and those uses are being moved to rose one by one. */
 :root {
-  --bg-primary:     #f8f9fa;
-  --bg-secondary:   #ffffff;
-  --bg-tertiary:    #f1f3f5;
-  --border-default: #dee2e6;
-  --text-primary:   #1a1a2e;
-  --text-secondary: #495057;
-  --text-muted:     #6b7280;       /* darkened from #868e96 to clear WCAG AA (4.5:1) on bg */
-  --green-accent:   30 106 233;   /* #1e6ae9 — matches the State map */
-  --green-light:    96 165 250;   /* blue-400 */
-  --green-dark:     219 234 254;  /* blue-100 — subtle accent background */
-  --green-hero:     239 246 255;  /* blue-50  */
-  --scrollbar-track: #e9ecef;
-  --scrollbar-thumb: #ced4da;
-  /* Atlas Circular brand palette (map-inspired) — categorical accents for charts, badges, and
-     illustration. The primary accent stays blue (--green-accent). RGB channels for opacity modifiers. */
+  --bg-primary:     var(--atlas-bg);       /* page */
+  --bg-secondary:   var(--atlas-raised);   /* cards */
+  --bg-tertiary:    var(--atlas-surface);  /* bands, table headers */
+  --border-default: var(--atlas-rule);
+  --text-primary:   var(--atlas-ink);
+  --text-secondary: var(--atlas-ink-muted);
+  --text-muted:     var(--atlas-ink-subtle);
+  --green-accent:   29 78 216;    /* = --atlas-action #1D4ED8 */
+  --green-light:    30 64 175;    /* = --atlas-action-hover #1E40AF */
+  --green-dark:     238 243 254;  /* = --atlas-action-tint #EEF3FE */
+  --green-hero:     238 243 254;  /* = --atlas-action-tint */
+  --scrollbar-track: var(--atlas-surface);
+  --scrollbar-thumb: var(--atlas-border-control);
+  /* Old map-inspired categorical accents. Retired by the guide's "one accent per view" rule; kept only
+     until their last call sites move to rose, the cycle colors or the chart palette. */
   --atlas-green:  135 200 92;   /* #87c85c */
   --atlas-teal:   15 102 108;   /* #0f666c */
   --atlas-blue:   30 106 233;   /* #1e6ae9 */
@@ -35,21 +39,28 @@
   --atlas-coral:  214 95 84;    /* #d65f54 */
 }
 
-/* ── Dark mode ── */
+@media screen {
 :root[data-theme="dark"] {
-  --bg-primary:     #111827;
-  --bg-secondary:   #1f2937;
-  --bg-tertiary:    #0f172a;
-  --border-default: #374151;
-  --text-primary:   #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-muted:     #8b95a1;       /* lightened from #6b7280 to clear WCAG AA (4.5:1) on dark bg */
-  --green-accent:   243 188 195;  /* #f3bcc3 — matches the State map */
-  --green-light:    249 210 216;  /* paler pink for pills/highlights */
-  --green-dark:     74 39 49;     /* #4a2731 — subtle accent background */
-  --green-hero:     42 19 24;     /* near-black pink */
-  --scrollbar-track: #1f2937;
-  --scrollbar-thumb: #374151;
+  --green-accent:   122 162 255;  /* = --atlas-action #7AA2FF */
+  --green-light:    157 187 255;  /* = --atlas-action-hover #9DBBFF */
+  --green-dark:     27 42 71;     /* = --atlas-action-tint #1B2A47 */
+  --green-hero:     27 42 71;     /* = --atlas-action-tint */
+}
+}
+
+/* Text on each rose-ramp step (heatmap cells). Light ramp runs pale → deep, dark ramp deep → pale,
+   so the step that needs the page color as text differs by theme. Not new colors: references only. */
+:root {
+  --atlas-seq-ink-1: var(--atlas-ink);
+  --atlas-seq-ink-2: var(--atlas-ink);
+  --atlas-seq-ink-3: var(--atlas-ink);
+  --atlas-seq-ink-4: var(--atlas-ink);
+  --atlas-seq-ink-5: var(--atlas-bg);
+}
+@media screen {
+:root[data-theme="dark"] {
+  --atlas-seq-ink-4: var(--atlas-bg);
+}
 }
 
 /* Theme the html element too (not just body): on mobile the area behind the status bar / notch and
@@ -177,7 +188,7 @@ body {
 
   /* Semantic error text — one token (auto dark-mode), replacing ad-hoc text-red-600/dark:text-red-400. */
   .text-error {
-    color: var(--status-weakens);
+    color: var(--atlas-status-deadline);  /* DESIGN.md §6.8: errors use status-deadline text + an icon */
   }
   /* Material-category badge — the one place a second (blue) hue is sanctioned, now tokenized instead
      of raw bg-blue-100/dark:bg-[#1e3a5f]. Pair with layout utils (text-xs px-2 py-0.5 rounded). */

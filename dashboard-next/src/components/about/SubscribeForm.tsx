@@ -50,7 +50,9 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
   const [materials, setMaterials] = useState<string[]>([]);
   const [regionSel, setRegionSel] = useState<Record<string, RegionSel>>(() =>
     Object.fromEntries(
-      ALL_REGION_CODES.map(code => [code, { included: code === 'US', all: true, codes: [] }]),
+      // Nothing preselected = every region (empty region_scope). Preselecting the US undersold global
+      // coverage (revision plan §12 C); a saved scope still prefills below.
+      ALL_REGION_CODES.map(code => [code, { included: false, all: true, codes: [] }]),
     ),
   );
   // 'pending' is the normal end state for an emailed sign-up: the row exists but is inactive until
@@ -81,8 +83,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
       // followed whole.
       if (scope.regions.length > 0 || scope.states.length > 0) {
         setRegionSel(prev => {
-          // Rebuild rather than patch: the default has US included, so patching in a scope of "Japan"
-          // would silently subscribe them to the US as well. A stated scope replaces the default.
+          // Rebuild rather than patch: a stated scope replaces whatever is selected.
           const next: Record<string, RegionSel> = Object.fromEntries(
             Object.keys(prev).map(code => [code, { included: false, all: true, codes: [] }]),
           );
@@ -215,7 +216,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           three stacked blocks. */}
       <div className="grid gap-x-6 gap-y-4 sm:grid-cols-3">
         <MultiSelect
-          label="Jurisdictions"
+          label="Regions"
           values={selectedJurisdictions}
           onChange={setSelectedJurisdictions}
           options={jurisdictionOptions}

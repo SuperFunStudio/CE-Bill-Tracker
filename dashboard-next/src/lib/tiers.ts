@@ -17,7 +17,8 @@ export const featureText = (f: Feature) => (typeof f === 'string' ? f : f.text);
 export const featureEmphasis = (f: Feature) => typeof f !== 'string';
 
 // First-paint fallback for pages that render the live region count from corpus data.
-export const REGION_COUNT_FALLBACK = 37;
+// 56 = distinct Bill.region values with law in force in the 2026-12-01 snapshot (bills.json).
+export const REGION_COUNT_FALLBACK = 56;
 
 // Plan names still used by the account page, the FAQ and the in-app gates.
 export const PRO = { name: 'Pro', label: 'Professional' };
@@ -98,6 +99,19 @@ export const ENGAGEMENT_STEPS = [
 export const ENGAGEMENT_MESSAGE_PROMPT =
   'What you make, where you sell, and whether this is for this year’s compliance or a multi-year strategy.';
 
+/** The one client case study, anonymized (revision plan §12 F). The client is not named anywhere on
+ *  the site; the engagement was still running when this was written (2026-12-02), so it describes the
+ *  work, not results. Shown on /about and /pricing. */
+export const CASE_STUDY = {
+  client: 'A major quick-service restaurant group',
+  status: 'Engagement in progress',
+  body:
+    'Atlas research supports deep dives on the client’s priority countries: pending and enacted ' +
+    'legislation, party alignment and opposition, and available data on how enacted laws are ' +
+    'implemented. The deep dives inform scenarios that show which packaging SKUs carry the most ' +
+    'exposure to fees and penalties.',
+};
+
 /** Data licensing: the one data offer left on the page (a different buyer, a platform rather than a
  *  brand). Self-serve tiers are not advertised; existing subscribers keep their plans. */
 export const DATA_LICENSING = {
@@ -119,6 +133,13 @@ export const FAIR_QUESTIONS = {
         `Regions that publish a legislative API are ingested through it; elsewhere, filings are collected ` +
         `individually. The corpus is ${measures} measures, not a claim of completeness, and each one links ` +
         `to its source document.`,
+    },
+    {
+      q: 'Who is behind Atlas?',
+      a:
+        'Atlas was developed by Kenny Arnold, a circular economy strategist and product designer. He was ' +
+        'previously a Senior Manager at the Ellen MacArthur Foundation and holds an MA in Design Products ' +
+        'from the Royal College of Art.',
     },
     {
       q: 'What does the language model do?',

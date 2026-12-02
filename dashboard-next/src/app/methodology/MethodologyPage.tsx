@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { useBills, useLawsInForce } from '@/hooks/useBills';
 import { MATERIAL_CATEGORIES } from '@/components/bills/BillFilters';
-import { FAIR_QUESTIONS } from '@/lib/tiers';
+import { FAIR_QUESTIONS, REGION_COUNT_FALLBACK } from '@/lib/tiers';
 import { MethodologyButterfly } from '@/components/insights/MethodologyButterfly';
 import { formatCount } from '@/lib/format';
 
@@ -17,13 +17,12 @@ import { formatCount } from '@/lib/format';
 // fallback for first paint / offline. `universe` is the OpenStates bulk corpus the engine screens
 // wholesale — verified at 1,490,425 state/D.C./territory bills (1,560,420 incl. federal) in the
 // 2026-06 monthly Postgres dump. `jurisdictions` is the global reach: U.S. states, the EU, and
-// national governments now ingested from official sources — 37 distinct region codes carry relevant
-// law as of 2026-08 (the EU plus 35 national governments across six continents), so 37 is the
-// honest, still-growing count.
+// national governments now ingested from official sources — 56 distinct region codes carry relevant
+// law as of 2026-12 (REGION_COUNT_FALLBACK, shared with About and the FAQ).
 const ENGINE = {
   universe: '1.5 million',   // bills in the U.S. legislative corpus screened wholesale
-  jurisdictions: '37',       // EU + national governments ingested worldwide (37 region codes live, 2026-08)
-  relevant: '2,544',         // fallback only — live count comes from useBills() (~2,544 on 2026-08)
+  jurisdictions: String(REGION_COUNT_FALLBACK), // fallback only — live count comes from useLawsInForce()
+  relevant: '2,955',         // fallback only — live count comes from useBills() (2,955 in the 2026-12-01 snapshot)
   // Fallback only — live count comes from useLawsInForce(). DISTINCT LAWS: the endpoint stopped
   // counting acts that merely amend another law (migration 050), which moved this from ~1,156 to
   // ~1,064 on 2026-08-14. Not a corpus shrink — the amending acts are all still tracked; they just no

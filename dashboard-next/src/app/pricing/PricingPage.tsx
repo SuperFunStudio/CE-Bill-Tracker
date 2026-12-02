@@ -5,7 +5,7 @@ import { CheckIcon } from '@/components/ui/icons';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import {
-  WORK_HEADER, ENGAGEMENTS, ENGAGEMENT_STEPS, ENGAGEMENT_MESSAGE_PROMPT, DATA_LICENSING,
+  WORK_HEADER, ENGAGEMENTS, ENGAGEMENT_STEPS, ENGAGEMENT_MESSAGE_PROMPT, DATA_LICENSING, CASE_STUDY,
   featureText, featureEmphasis, type Feature,
 } from '@/lib/tiers';
 import { track } from '@/lib/analytics';
@@ -115,6 +115,18 @@ export default function PricingPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* ── Client work — the one anonymized case study ── */}
+      <section aria-label="Client work" className="border-t border-rule pt-6">
+        <h2 className="font-serif text-lg text-ink mb-3">Client work</h2>
+        <p className="text-sm font-medium text-ink">
+          {CASE_STUDY.client}
+          <span className="ml-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
+            {CASE_STUDY.status}
+          </span>
+        </p>
+        <p className="text-sm text-ink-muted leading-relaxed mt-1 max-w-[65ch]">{CASE_STUDY.body}</p>
       </section>
 
       {/* ── Data licensing — a different buyer (a platform, not a brand), so a quiet strip at the foot ── */}

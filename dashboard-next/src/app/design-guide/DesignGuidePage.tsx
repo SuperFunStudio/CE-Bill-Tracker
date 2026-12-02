@@ -2,21 +2,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { CompassIcon, LockIcon } from '@/components/ui/icons';
-import { CAP, useAuth } from '@/components/auth/AuthContext';
+import { CAP, useAuth, useProGate } from '@/components/auth/AuthContext';
 import { useBills } from '@/hooks/useBills';
 import { BillModal } from '@/components/ui/BillModal';
 import { PrincipleCard } from '@/components/design-guide/PrincipleCard';
 import { GuidesTabs } from '@/components/guides/GuidesTabs';
 import { FilterableGuide } from '@/components/design-guide/FilterableGuide';
+import { RequestAccessModal } from '@/components/access/RequestAccessModal';
+import { useScope, useScopeActive } from '@/components/scope/ScopeContext';
+import { inScope } from '@/lib/scope';
 import { track } from '@/lib/analytics';
-import { TEASER_LEVERS, GUIDE_COVERAGE, type TeaserLever } from '@/data/designGuideTeaser';
+import { TEASER_LEVERS, GUIDE_COVERAGE, type TeaserBill, type TeaserLever } from '@/data/designGuideTeaser';
 
 // Members (design_guide capability) get the live guide: every packaging design obligation, filterable
 // by material, format and market, split into general vs. specific (components/design-guide/
 // FilterableGuide). Everyone else gets the free teaser deck: the headline imperative per lever with
-// three grounded examples and the source bills. The SKU-scoped version is Enterprise.
-
-const BOOKING_URL = 'https://calendar.app.google/QPXh1qXWhNWxXo9n6';
+// three grounded examples and the source bills. The SKU-scoped version is an Exposure Snapshot.
 
 // Deck geometry: cards pin at DECK_TOP + i·HEADER_H so each header stacks below the previous one.
 // HEADER_H must equal PrincipleCard's header-bar height for the collapsed strip to be exactly the header.
@@ -52,8 +53,12 @@ const LEVER_DISPLAY_NAME: Record<string, string> = {
 const LEVER_BY_KEY = new Map<string, TeaserLever>(TEASER_LEVERS.map(l => [l.lever, l]));
 
 export default function DesignGuidePage() {
-  const { user, hasCapability, loading, openAuth, getToken, refreshEntitlement } = useAuth();
+  const { hasCapability, loading, getToken, refreshEntitlement } = useAuth();
   const canGuide = hasCapability(CAP.DESIGN_GUIDE);
+  const gatePro = useProGate();
+  const { scope } = useScope();
+  const scopeActive = useScopeActive();
+  const [snapshotOpen, setSnapshotOpen] = useState(false);
 
   const { data: bills = [] } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
   const billsById = useMemo(() => new Map(bills.map(b => [b.id, b])), [bills]);
@@ -69,6 +74,33 @@ export default function DesignGuidePage() {
   );
   // Deck-wide max bill count — normalizes each card's activity level (0..1) for its accent color.
   const maxBills = useMemo(() => Math.max(1, ...deck.map(d => d.lever.bills.length)), [deck]);
+
+  // Each card's source bills, most relevant first (revision plan §12 E: the back of a card was a wall
+  // of several hundred IDs). Order: in the visitor's saved regions/materials, then enacted, then the
+  // newest status date. Bills missing from the live list keep their place at the end.
+  const rankedBills = useMemo(() => {
+    const out = new Map<string, { bills: TeaserBill[]; inScopeCount: number }>();
+    for (const d of deck) {
+      const scored = d.lever.bills.map(tb => {
+        const b = billsById.get(tb.billId);
+        return {
+          tb,
+          inS: scopeActive && b ? inScope(b, scope) : false,
+          enacted: b?.status === 'enacted',
+          date: b?.status_date ?? b?.last_action_date ?? '',
+        };
+      });
+      scored.sort((x, y) =>
+        Number(y.inS) - Number(x.inS) ||
+        Number(y.enacted) - Number(x.enacted) ||
+        y.date.localeCompare(x.date));
+      out.set(d.lever.lever, {
+        bills: scored.map(s => s.tb),
+        inScopeCount: scored.filter(s => s.inS).length,
+      });
+    }
+    return out;
+  }, [deck, billsById, scope, scopeActive]);
 
   // Each card's header bar pins at a cascading offset (DECK_TOP + i·HEADER_H) so every previous
   // header stays stacked as you scroll — the accumulated stack is the table of contents, and each
@@ -86,13 +118,11 @@ export default function DesignGuidePage() {
     return () => clearInterval(t);
   }, [refreshEntitlement]);
 
+  // The full guide needs a free account; only an anonymous visitor sees this gate.
   function handlePrimary() {
-    track('design_guide_cta', { action: !user ? 'sign_in' : 'upgrade' });
-    if (!user) openAuth();
-    else window.location.href = '/pricing';
+    track('design_guide_cta', { action: 'sign_in' });
+    gatePro(() => {}, 'design_guide_full');
   }
-
-  const ctaLabel = !user ? 'Sign in to unlock →' : 'See memberships →';
 
   return (
     <div className="p-6 space-y-8 max-w-6xl mx-auto">
@@ -142,25 +172,24 @@ export default function DesignGuidePage() {
                   focusCard(i);
                 }}
                 onOpenBill={setSelectedBillId}
+                rankedBills={rankedBills.get(d.lever.lever)?.bills}
+                inScopeCount={rankedBills.get(d.lever.lever)?.inScopeCount ?? 0}
               />
             </div>
           );
         })}
       </div>
 
-      {/* Pro gate — the filterable guide */}
+      {/* Sign-in gate — the filterable guide is free with an account */}
       <section className="rounded-lg border border-rule bg-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-1">
             <CompassIcon className="text-ink-muted text-lg" />
             <h3 className="font-serif text-xl text-ink">Full Design Guide</h3>
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5">
-              Pro
-            </span>
           </div>
           <p className="text-ink-muted text-body leading-relaxed">
             Every packaging obligation behind these cards, filterable by material, format and region,
-            with numeric targets and source text. Printable.
+            with numeric targets and source text. Printable. Free with an account.
           </p>
         </div>
         <div className="shrink-0 flex flex-col items-stretch gap-1.5">
@@ -170,7 +199,7 @@ export default function DesignGuidePage() {
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-action text-bg px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
           >
             <LockIcon className="text-sm" />
-            {ctaLabel}
+            Sign in to unlock →
           </button>
         </div>
       </section>
@@ -179,21 +208,36 @@ export default function DesignGuidePage() {
 
       <BillModal bill={selectedBill} onClose={() => setSelectedBillId(null)} />
 
-      {/* Enterprise / consulting line */}
+      {/* Engagement line: the SKU-level version of this guide is an Exposure Snapshot. Opens the same
+          inquiry as the home page's SKU door instead of a bare calendar link. */}
       <section className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-ink-muted text-body leading-relaxed max-w-2xl">
-          SKU-level scoping: obligations and deadlines mapped to specific products and regions, by
-          engagement.
+          Applied to your SKUs: obligations, fees and design levers for your products, region by
+          region.
         </p>
-        <a
-          href={BOOKING_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => {
+            track('cta_click', { entry_source: 'design_guide_snapshot' });
+            setSnapshotOpen(true);
+          }}
           className="shrink-0 font-serif text-action font-medium hover:opacity-90 transition-opacity"
         >
-          Get in touch →
-        </a>
+          Get an Exposure Snapshot →
+        </button>
       </section>
+      {snapshotOpen && (
+        <RequestAccessModal
+          plan="snapshot"
+          planLabel="an Exposure Snapshot"
+          heading="Discuss an Exposure Snapshot"
+          source="design_guide_snapshot"
+          intro="Obligations, fees and design levers for your products in one region, with sources. We reply personally to set up a short scoping call; a written scope comes before any commitment."
+          messagePlaceholder="Your products and materials, where you sell, and rough annual volumes."
+          submitLabel="Get in touch"
+          onClose={() => setSnapshotOpen(false)}
+        />
+      )}
     </div>
   );
 }

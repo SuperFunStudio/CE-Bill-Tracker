@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import type { TeaserLever } from '@/data/designGuideTeaser';
+import type { TeaserBill, TeaserLever } from '@/data/designGuideTeaser';
 import { PrincipleIcon } from './leverVisuals';
 import { track } from '@/lib/analytics';
 
@@ -19,7 +19,15 @@ interface PrincipleCardProps {
   activity?: number;
   /** Fixed header-bar height in px; MUST match the deck's cascade offset so headers stack cleanly. */
   headerHeight?: number;
+  /** lever.bills ranked most relevant first (the visitor's regions, then enacted, then newest).
+   *  The back shows the first TOP_N with a "See all" toggle. Falls back to lever.bills. */
+  rankedBills?: TeaserBill[];
+  /** How many of rankedBills fall inside the visitor's saved scope (0 when no scope is set). */
+  inScopeCount?: number;
 }
+
+/** Source bills shown on the card back before "See all". */
+const TOP_N = 5;
 
 // The card has a flush, fixed-height HEADER BAR and a padded BODY. In the deck the header pins at a
 // cascading offset, so scrolling leaves a stack of headers (each a link back to its card). The body
@@ -35,9 +43,15 @@ export function PrincipleCard({
   onFocusCard,
   activity = 0,
   headerHeight = 52,
+  rankedBills,
+  inScopeCount = 0,
 }: PrincipleCardProps) {
   const [flipped, setFlipped] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const billCount = lever.bills.length;
+  const ordered = rankedBills ?? lever.bills;
+  const shownBills = showAll ? ordered : ordered.slice(0, TOP_N);
+  const orderNote = inScopeCount > 0 ? 'your regions first' : 'enacted, newest first';
   const title = displayName ?? lever.name;
   const examples =
     lever.examples.length > 0
@@ -222,12 +236,15 @@ export function PrincipleCard({
             )}
 
             <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mb-1.5">
-              {billCount} bill{billCount === 1 ? '' : 's'} · select one to read
+              {showAll || billCount <= TOP_N
+                ? `${billCount} bill${billCount === 1 ? '' : 's'} · ${orderNote}`
+                : `Top ${TOP_N} of ${billCount} bills · ${orderNote}`}
             </p>
-            {/* Capped + scrollable so a lever with 200+ cited bills doesn't stretch the shared card
-                cell (which would push the front's flip button below the fold and open a blank gap). */}
-            <div className="flex flex-wrap content-start gap-1.5 max-h-[190px] overflow-y-auto -mr-1 pr-1">
-              {lever.bills.map(b => (
+            {/* Top TOP_N by default; "See all" expands into a capped, scrollable list so a lever with
+                200+ cited bills doesn't stretch the shared card cell (which would push the front's flip
+                button below the fold and open a blank gap). */}
+            <div className={`flex flex-wrap content-start gap-1.5 ${showAll ? 'max-h-[190px] overflow-y-auto -mr-1 pr-1' : ''}`}>
+              {shownBills.map(b => (
                 <button
                   key={b.billId}
                   type="button"
@@ -241,6 +258,18 @@ export function PrincipleCard({
                 </button>
               ))}
             </div>
+            {billCount > TOP_N && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (!showAll) track('design_sources_see_all', { lever: lever.lever, bill_count: billCount });
+                  setShowAll(v => !v);
+                }}
+                className="mt-2 self-start text-action text-xs font-medium hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm"
+              >
+                {showAll ? `Show top ${TOP_N}` : `See all ${billCount} →`}
+              </button>
+            )}
           </div>
         </div>
       </div>

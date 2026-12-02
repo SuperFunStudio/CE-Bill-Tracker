@@ -204,7 +204,7 @@ export default async function BillPage({ params }: { params: { id: string; slug:
         <header>
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-2 flex-wrap mb-2">
-              <span className="text-green-accent font-semibold text-sm">{jur}</span>
+              <span className="text-ink font-semibold text-sm">{jur}</span>
               {bill.bill_number && (
                 <span className="text-text-muted font-mono text-sm">{bill.bill_number}</span>
               )}
@@ -247,7 +247,7 @@ export default async function BillPage({ params }: { params: { id: string; slug:
         {bill.material_categories && bill.material_categories.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {bill.material_categories.map(cat => (
-              <span key={cat} className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-green-light">
+              <span key={cat} className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-ink">
                 {cat.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
               </span>
             ))}

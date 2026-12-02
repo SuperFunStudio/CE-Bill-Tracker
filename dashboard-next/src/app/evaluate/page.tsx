@@ -24,12 +24,12 @@ const SAMPLE_TEXT =
   'recycled content. The plan shall include collection targets measured by weight of textiles diverted.';
 
 const BAND_STYLE: Record<string, string> = {
-  strong: 'text-green-accent border-green-accent/40',
+  strong: 'text-enacted border-enacted',
   moderate: 'text-amber-400 border-amber-400/40',
   weak: 'text-error border-error/40',
 };
 const STATUS_STYLE: Record<string, { dot: string; label: string }> = {
-  met: { dot: 'bg-green-accent', label: 'In place' },
+  met: { dot: 'bg-enacted', label: 'In place' },
   partial: { dot: 'bg-amber-400', label: 'Partial' },
   missing: { dot: 'bg-error', label: 'Missing' },
 };
@@ -113,7 +113,7 @@ function RequirementRow({ r }: { r: RequirementResult }) {
 }
 
 const OUTCOME_STYLE: Record<string, string> = {
-  positive: 'text-green-accent', negative: 'text-error', mixed: 'text-amber-400',
+  positive: 'text-enacted', negative: 'text-error', mixed: 'text-moving',
 };
 
 function AnalogCard({ a }: { a: CorpusAnalog }) {
@@ -122,10 +122,10 @@ function AnalogCard({ a }: { a: CorpusAnalog }) {
   return (
     <div className="rounded-lg border border-border-default bg-bg-primary p-3 space-y-2">
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="font-mono text-green-accent text-sm">{a.state} {a.bill_number}</span>
+        <span className="font-mono text-ink-muted text-sm">{a.state} {a.bill_number}</span>
         {a.year && <span className="text-text-muted text-xs">{a.year}</span>}
         {a.same_material
-          ? <span className="text-[10px] uppercase tracking-wide rounded-full bg-green-accent/15 text-green-accent px-2 py-0.5">same material</span>
+          ? <span className="text-[10px] uppercase tracking-wide rounded-full border border-rule text-ink-muted px-2 py-0.5">same material</span>
           : <span className="text-[10px] uppercase tracking-wide text-text-muted">{a.material}</span>}
         {a.reviewed && <span className="text-[10px] uppercase tracking-wide text-text-muted">reviewed</span>}
         <span className="ml-auto text-xs text-text-secondary">{metCount}/{total} mechanisms</span>
@@ -170,7 +170,7 @@ function CrossCheck({ corpus }: { corpus: CorpusCrossCheck }) {
             <div key={b.key} className="flex items-center gap-3">
               <div className="w-48 shrink-0 text-xs text-text-secondary text-right">{b.label}</div>
               <div className="flex-1 h-4 rounded bg-bg-tertiary overflow-hidden">
-                <div className="h-full rounded bg-green-accent/50" style={{ width: `${Math.round(b.analog_share * 100)}%` }} />
+                <div className="h-full rounded bg-rose" style={{ width: `${Math.round(b.analog_share * 100)}%` }} />
               </div>
               <div className="w-12 shrink-0 text-xs text-text-muted font-mono">{Math.round(b.analog_share * 100)}%</div>
               <div className="w-24 shrink-0 flex items-center gap-1.5">

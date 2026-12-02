@@ -70,7 +70,7 @@ export function SharedResearch() {
       {session.turns.map((t, ti) => (
         <div key={ti} className="space-y-4 border-t border-border-default pt-6">
           <div className="flex gap-2 font-serif text-lg text-text-primary">
-            <span className="shrink-0 text-green-accent">{multi ? `Q${ti + 1}.` : 'Q.'}</span>
+            <span className="shrink-0 text-ink-muted">{multi ? `Q${ti + 1}.` : 'Q.'}</span>
             <span>{t.question}</span>
           </div>
 
@@ -90,7 +90,7 @@ export function SharedResearch() {
                       rel="noopener noreferrer"
                       className="inline-flex items-baseline gap-2 border-l-2 border-green-accent/40 pl-3 hover:bg-bg-secondary rounded-sm"
                     >
-                      <span className="font-mono text-green-accent text-sm">{c.ref}</span>
+                      <span className="font-mono text-ink-muted text-sm">{c.ref}</span>
                       {c.region && <span className="text-text-muted text-xs">{c.region}</span>}
                       {c.year && <span className="text-text-muted text-xs">{c.year}</span>}
                     </a>

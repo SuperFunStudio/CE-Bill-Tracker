@@ -201,7 +201,7 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
       )}
       {eco && (
         <p>
-          <span className="text-meta uppercase tracking-wider text-green-accent mr-2">Fees vary by</span>
+          <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted mr-2">Fees vary by</span>
           {eco.reviewed && <Reviewed />}
           <span className="text-text-secondary">{eco.criteria.length ? eco.criteria.join('; ') : 'design criteria set by the producer organization'}</span>
         </p>
@@ -222,7 +222,7 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
 
 function Reviewed() {
   return (
-    <span className="text-[11px] text-green-accent mr-1.5" title="Checked against the law by our team">
+    <span className="text-[11px] text-ink-muted mr-1.5" title="Checked against the law by our team">
       ✓
     </span>
   );

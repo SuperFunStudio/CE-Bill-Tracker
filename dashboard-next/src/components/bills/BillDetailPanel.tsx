@@ -53,7 +53,7 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
             {fixEncoding(bill.title) || 'Untitled'}
           </h3>
           <div className="mt-1.5 flex items-center gap-x-2 gap-y-1 flex-wrap text-xs text-text-muted">
-            <span className="text-green-accent font-semibold">{placeName(bill.region, bill.state)}</span>
+            <span className="text-ink font-semibold">{placeName(bill.region, bill.state)}</span>
             {bill.bill_number && <><span aria-hidden>·</span><span className="font-mono">{bill.bill_number}</span></>}
             <StatusBadge status={bill.status} weakening={isWeakening(bill)} showCaption dashWhenEmpty={false} />
             {bill.last_action_date && <span>Last action {formatDate(bill.last_action_date)}</span>}
@@ -92,7 +92,7 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
       {bill.material_categories && bill.material_categories.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {bill.material_categories.map(cat => (
-            <span key={cat} className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-green-light">
+            <span key={cat} className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-ink">
               {cat.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
             </span>
           ))}

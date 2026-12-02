@@ -54,11 +54,11 @@ export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number })
 
   return (
     <div
-      className={`mx-auto w-full max-w-md rounded-panel border border-green-accent bg-bg-secondary p-7 text-center space-y-5 shadow-xl transition-opacity duration-700 ${
+      className={`mx-auto w-full max-w-md rounded-panel border border-rule bg-raised p-7 text-center space-y-5 shadow-pop transition-opacity duration-700 ${
         mounted ? 'opacity-100' : 'opacity-0'
       }`}
     >
-        <LockIcon className="text-3xl text-green-accent mx-auto" />
+        <LockIcon className="text-3xl text-ink-muted mx-auto" />
         <div>
           <h2 className="font-serif text-xl text-text-primary mb-1">
             {lockedCount && lockedCount > 0

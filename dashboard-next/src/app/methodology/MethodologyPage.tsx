@@ -113,7 +113,7 @@ export default function MethodologyPage() {
             <div className="mt-1 text-xs text-text-muted leading-snug">regions with laws in force</div>
           </div>
           <div className="bg-bg-card p-4 text-center">
-            <div className="font-serif text-2xl text-green-accent">{relevant}</div>
+            <div className="font-serif text-2xl text-ink">{relevant}</div>
             <div className="mt-1 text-xs text-text-muted leading-snug">measures tracked</div>
           </div>
           <div className="bg-bg-card p-4 text-center">
@@ -181,7 +181,7 @@ export default function MethodologyPage() {
           </li>
           <li>
             <span className="text-text-primary font-medium">5. Review.</span> A person checks a growing
-            subset, which sets the measure&apos;s <span className="text-green-accent">reviewed</span> marker.
+            subset, which sets the measure&apos;s <span className="text-ink-muted">reviewed</span> marker.
           </li>
           <li>
             <span className="text-text-primary font-medium">6. Re-screen.</span> When a bill advances or its
@@ -203,7 +203,7 @@ export default function MethodologyPage() {
             </dd>
           </div>
           <div>
-            <dt className="inline text-green-accent font-medium">Reviewed: </dt>
+            <dt className="inline text-ink-muted font-medium">Reviewed: </dt>
             <dd className="inline">a person has checked the classification.</dd>
           </div>
         </dl>

@@ -55,8 +55,8 @@ export function ReferralUnlock({
           Sign in to get your link →
         </button>
       ) : shared ? (
-        <div className="rounded-lg border border-green-accent/40 bg-green-dark/30 px-3 py-2.5 space-y-1.5">
-          <p className="text-xs text-green-accent leading-relaxed">
+        <div className="rounded-lg border border-rule bg-surface px-3 py-2.5 space-y-1.5">
+          <p className="text-xs text-ink-muted leading-relaxed">
             {copied ? 'Link copied! ' : 'Shared! '}Your month of Pro unlocks the moment a colleague
             creates their account through your link.
           </p>

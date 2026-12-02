@@ -25,8 +25,8 @@ function DeadlineOnlyPanel({ deadline, onClose }: { deadline: DeadlineSummary; o
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-2">
-            <span className="text-green-accent font-mono font-bold text-sm">{deadline.state}</span>
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border bg-green-accent/10 text-green-accent border-green-accent/30">
+            <span className="text-ink-muted font-mono font-bold text-sm">{deadline.state}</span>
+            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border text-deadline border-deadline">
               {typeLabel(deadline.deadline_type)}
             </span>
             {days !== null && days >= 0 && days <= 30 && (

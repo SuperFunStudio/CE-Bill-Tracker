@@ -21,8 +21,8 @@ export default function BetaPage() {
   if (!user) {
     return (
       <Shell>
-        <div className="rounded-xl border border-green-accent bg-green-dark/20 p-8 text-center space-y-3 max-w-xl mx-auto">
-          <LockIcon className="text-2xl text-green-accent mx-auto" />
+        <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
+          <LockIcon className="text-2xl text-ink-muted mx-auto" />
           <h2 className="font-serif text-xl text-text-primary">Sign in required</h2>
           <button
             onClick={openAuth}
@@ -134,7 +134,7 @@ function WeakeningRow({ b }: { b: BillSummary }) {
   const low = conf !== null && conf < 0.85;
   return (
     <tr className="border-b border-border-default/50 align-top">
-      <td className="px-2 py-1.5 text-green-accent font-mono">{b.state}</td>
+      <td className="px-2 py-1.5 text-ink-muted font-mono">{b.state}</td>
       <td className="px-2 py-1.5 text-text-secondary font-mono whitespace-nowrap">{b.bill_number ?? '—'}</td>
       <td className="px-2 py-1.5 text-text-primary max-w-[18rem]">{fixEncoding(b.title) || '—'}</td>
       <td className="px-2 py-1.5 text-text-muted whitespace-nowrap">{formatInstrumentType(b.instrument_type)}</td>

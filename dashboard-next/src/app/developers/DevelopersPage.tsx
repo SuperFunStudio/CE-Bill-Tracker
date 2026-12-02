@@ -161,7 +161,7 @@ export default function DevelopersPage() {
 
       <p className="text-text-secondary text-sm leading-relaxed">
         Extracted figures are <strong className="text-text-primary">grounded</strong>: every fee rate,
-        target, and deadline carries a <code className="text-green-accent">source_excerpt</code> quoting
+        target, and deadline carries a <code className="text-ink-muted">source_excerpt</code> quoting
         the enacting text verbatim, so you can render the citation next to the number instead of asking
         your users to trust a model. Rows we could not tie back to statutory language are flagged rather
         than dropped.
@@ -184,9 +184,9 @@ export default function DevelopersPage() {
         <CodeBlock>{`curl "${API_BASE}/bills/${EXAMPLE_BILL_ID}"`}</CodeBlock>
         <p className="text-text-secondary text-sm leading-relaxed rounded-lg border border-border-default bg-bg-tertiary p-3">
           <strong className="text-text-primary">Note:</strong> list results omit{' '}
-          <code className="text-green-accent">compliance_details</code> by design — the extraction is
+          <code className="text-ink-muted">compliance_details</code> by design — the extraction is
           per-bill, and shipping it on every row of a bulk list would make the corpus-wide dataset a
-          single call. Fetch it from <code className="text-green-accent">/bills/{'{id}'}</code>, which is
+          single call. Fetch it from <code className="text-ink-muted">/bills/{'{id}'}</code>, which is
           free and needs no key. If the field looks missing, you’re reading a list response.
         </p>
       </Section>
@@ -194,7 +194,7 @@ export default function DevelopersPage() {
       <Section title="Authentication & limits">
         <ul className="space-y-2 text-text-secondary text-sm leading-relaxed list-disc pl-5">
           <li><strong className="text-text-primary">Read endpoints</strong> need no auth — they are rate-limited per IP. Fine for prototyping, dashboards, and research.</li>
-          <li><strong className="text-text-primary">Analysis endpoints</strong> (<code className="text-green-accent">POST /evaluate/bill</code>, <code className="text-green-accent">POST /research/ask</code>) run large-model inference and are Pro-gated — pass a Bearer token: <code className="text-green-accent">Authorization: Bearer &lt;token&gt;</code>.</li>
+          <li><strong className="text-text-primary">Analysis endpoints</strong> (<code className="text-ink-muted">POST /evaluate/bill</code>, <code className="text-ink-muted">POST /research/ask</code>) run large-model inference and are Pro-gated — pass a Bearer token: <code className="text-ink-muted">Authorization: Bearer &lt;token&gt;</code>.</li>
           <li><strong className="text-text-primary">Production use</strong> — higher rate limits, a stable SLA, bulk/webhook delivery, and commercial licensing come with an API plan. Usage-based pricing.</li>
         </ul>
       </Section>
@@ -208,7 +208,7 @@ export default function DevelopersPage() {
               <div className="divide-y divide-border-default rounded-lg border border-border-default">
                 {g.endpoints.map(e => (
                   <div key={e.path} className="grid grid-cols-[3rem_1fr] gap-3 px-3 py-2.5">
-                    <span className={`text-[10px] font-mono font-semibold self-start mt-0.5 ${e.method === 'POST' ? 'text-amber-400' : 'text-green-accent'}`}>
+                    <span className={`text-[10px] font-mono font-semibold self-start mt-0.5 ${e.method === 'POST' ? 'text-amber-400' : 'text-ink-muted'}`}>
                       {e.method}
                     </span>
                     <div>
@@ -230,7 +230,7 @@ export default function DevelopersPage() {
 
       <Section title="Example response">
         <p className="text-text-secondary text-sm">
-          <code className="text-green-accent">GET /bills/{EXAMPLE_BILL_ID}</code> returns the bill plus its
+          <code className="text-ink-muted">GET /bills/{EXAMPLE_BILL_ID}</code> returns the bill plus its
           extracted compliance envelopes — abridged here, but every field below is verbatim from the live
           response:
         </p>
@@ -264,10 +264,10 @@ export default function DevelopersPage() {
   }
 }`}</CodeBlock>
         <p className="text-text-muted text-xs leading-relaxed">
-          Each envelope carries a <code className="text-green-accent">status</code> of{' '}
-          <code className="text-green-accent">present</code>,{' '}
-          <code className="text-green-accent">absent</code>, or{' '}
-          <code className="text-green-accent">not_applicable</code> — so a dimension a law genuinely
+          Each envelope carries a <code className="text-ink-muted">status</code> of{' '}
+          <code className="text-ink-muted">present</code>,{' '}
+          <code className="text-ink-muted">absent</code>, or{' '}
+          <code className="text-ink-muted">not_applicable</code> — so a dimension a law genuinely
           does not address is distinguishable from one we have not extracted.
         </p>
       </Section>

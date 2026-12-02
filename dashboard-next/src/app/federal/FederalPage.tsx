@@ -49,10 +49,10 @@ function FederalActionCard({ action }: { action: FederalActionSummary }) {
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            {action.agency && <span className="text-green-accent text-xs font-mono">{action.agency}</span>}
+            {action.agency && <span className="text-ink-muted text-xs font-mono">{action.agency}</span>}
             <ActionTypeBadge type={action.action_type} />
             {action.instrument_type && action.instrument_type !== 'other' && (
-              <span className="bg-bg-primary border border-green-accent/40 rounded px-2 py-0.5 text-xs text-green-accent">
+              <span className="bg-bg-primary border border-rule rounded px-2 py-0.5 text-xs text-ink-muted">
                 {formatInstrumentType(action.instrument_type)}
               </span>
             )}
@@ -115,7 +115,7 @@ function LitigationCaseRow({ caseData, onSelect, isSelected }: {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
             {caseData.related_state && (
-              <span className="text-green-accent font-mono text-xs">{caseData.related_state}</span>
+              <span className="text-ink-muted font-mono text-xs">{caseData.related_state}</span>
             )}
             {caseData.challenge_type && (
               <span className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-text-secondary">
@@ -164,7 +164,7 @@ function LitigationCaseDetail({ caseId }: { caseId: number }) {
       <div className="text-text-muted text-xs uppercase mb-2">Case Events</div>
       {data.events.map(ev => (
         <div key={ev.id} className="flex gap-3 text-sm">
-          <div className="text-green-accent font-mono text-xs shrink-0 pt-0.5">{formatDate(ev.date_filed)}</div>
+          <div className="text-ink-muted font-mono text-xs shrink-0 pt-0.5">{formatDate(ev.date_filed)}</div>
           <div>
             <div className="text-text-secondary font-medium text-xs">{ev.event_type.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</div>
             {ev.summary && <div className="text-text-muted text-xs mt-0.5">{ev.summary}</div>}

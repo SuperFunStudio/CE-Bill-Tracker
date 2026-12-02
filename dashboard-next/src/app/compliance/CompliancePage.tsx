@@ -280,7 +280,7 @@ export default function CompliancePage() {
           {!isPro && <LockIcon className="text-xs" />}
           ↓ Export CSV
           {!isPro && (
-            <span className="text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-1.5 py-px no-underline">Pro</span>
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-px no-underline">Pro</span>
           )}
         </button>
       </div>
@@ -321,7 +321,7 @@ export default function CompliancePage() {
                   </span>
                   <div
                     className={`w-full max-w-[34px] rounded-t-sm transition-colors ${
-                      b.count ? 'bg-green-accent/50 group-hover:bg-green-accent cursor-pointer' : 'bg-border-default/40'
+                      b.count ? 'bg-rose group-hover:bg-rose-4 cursor-pointer' : 'bg-border-default/40'
                     }`}
                     style={{ height: `${b.count ? Math.max(8, (b.count / railMax) * 100) : 4}%` }}
                   />

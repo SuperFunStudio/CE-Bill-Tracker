@@ -34,7 +34,7 @@ export function RankingTicker({ entries, controls }: { entries: TickerEntry[]; c
                 >
                   <span className="text-sm text-text-muted tabular-nums">{(i % entries.length) + 1}.</span>
                   <span className="font-serif text-text-primary">{e.name}</span>
-                  <span className="text-sm font-semibold tabular-nums text-green-accent">{e.count}</span>
+                  <span className="text-sm font-semibold tabular-nums text-ink">{e.count}</span>
                 </Link>
               </li>
             );

@@ -198,7 +198,7 @@ export function riskBgClass(risk: string | null | undefined): string {
 export function scoreColor(score: number): string {
   if (score >= 70) return 'text-urgency-high';
   if (score >= 40) return 'text-urgency-medium';
-  return 'text-green-accent';
+  return 'text-ink-muted';
 }
 
 const INSTRUMENT_DISPLAY: Record<string, string> = {

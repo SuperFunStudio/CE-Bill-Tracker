@@ -194,7 +194,7 @@ export function LegislativeTimeline() {
               {lanes.map((lane) => (
                 <div key={lane.state} className="flex items-stretch">
                   <div className="w-16 shrink-0 flex items-center" title={STATE_NAMES[lane.state] ?? lane.state}>
-                    <span className="font-mono text-green-accent text-sm">{lane.state}</span>
+                    <span className="font-mono text-ink-muted text-sm">{lane.state}</span>
                     <span className="ml-1 text-meta text-text-muted/70 tabular-nums">{lane.bills.length}</span>
                   </div>
                   <div className="relative flex-1 h-11 rounded bg-bg-primary border border-border-default/60 overflow-hidden">
@@ -257,7 +257,7 @@ export function LegislativeTimeline() {
       {selected && (
         <div className="rounded-lg border border-border-default bg-bg-primary p-4 text-sm space-y-1">
           <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-green-accent">
+            <span className="font-mono text-ink-muted">
               {selected.state} {selected.bill_number ?? ''}
             </span>
             <button

@@ -23,7 +23,7 @@ export function PathwayCard({ p }: { p: CompliancePathway }) {
   return (
     <li className="rounded-lg border border-border-default bg-bg-secondary p-4">
       <div className="flex items-baseline gap-2 flex-wrap">
-        <span className="font-mono text-meta uppercase tracking-wide text-green-accent border border-green-accent/40 rounded px-1.5 py-0.5">
+        <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">
           {actionLabel}
         </span>
         <h3 className="font-serif text-text-primary">

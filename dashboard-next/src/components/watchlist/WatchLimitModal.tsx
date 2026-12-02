@@ -32,7 +32,7 @@ export function WatchLimitModal({ limit, onClose }: { limit: number; onClose: ()
         onClick={e => e.stopPropagation()}
       >
         <div className="space-y-2">
-          <StarIcon className="text-2xl text-green-accent" />
+          <StarIcon className="text-2xl text-ink-muted" />
           <h2 id="watch-limit-title" className="font-serif text-xl text-text-primary">
             Your tracker is full
           </h2>

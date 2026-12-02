@@ -40,7 +40,7 @@ export function CoverageStrip({ data, onSelect }: CoverageStripProps) {
             </span>
             <span className="h-2 flex-1 overflow-hidden rounded-full bg-bg-primary">
               <span
-                className="block h-full rounded-full bg-green-accent/70 transition-colors group-hover:bg-green-accent"
+                className="block h-full rounded-full bg-rose transition-colors group-hover:bg-rose-4"
                 style={{ width: `${Math.max(4, (n / max) * 100)}%` }}
               />
             </span>

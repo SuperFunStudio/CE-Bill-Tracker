@@ -56,7 +56,7 @@ export function JurisdictionTopList({
                 {/* A thin magnitude bar: data, so it may carry the accent. */}
                 <span className="hidden w-16 sm:block" aria-hidden>
                   <span
-                    className="block h-1 rounded-full bg-green-accent/70"
+                    className="block h-1 rounded-full bg-rose"
                     style={{ width: `${Math.max(6, (n / max) * 100)}%` }}
                   />
                 </span>

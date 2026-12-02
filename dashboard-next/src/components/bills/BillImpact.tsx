@@ -31,7 +31,7 @@ export function BillImpact({ outcomes }: { outcomes: BillOutcome[] }) {
       id="impact"
       // scroll-mt: the anchor lands the shared link here, and without the offset the heading sits
       // flush against the top edge of the viewport.
-      className="scroll-mt-4 rounded-lg border border-green-accent/40 bg-green-dark/20 p-4 space-y-4"
+      className="scroll-mt-4 rounded-lg border border-rule bg-surface p-4 space-y-4"
       aria-labelledby="impact-heading"
     >
       <h2 id="impact-heading" className="font-serif text-base text-text-primary">
@@ -54,7 +54,7 @@ function OutcomeFigure({ outcome: o }: { outcome: BillOutcome }) {
   return (
     <div className="space-y-1.5">
       {metric && (
-        <p className="font-serif text-2xl leading-tight text-green-accent tabular-nums sm:text-3xl">
+        <p className="font-serif text-2xl leading-tight text-ink tabular-nums sm:text-3xl">
           {metric}
         </p>
       )}

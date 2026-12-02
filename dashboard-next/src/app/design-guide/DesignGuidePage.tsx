@@ -149,12 +149,12 @@ export default function DesignGuidePage() {
       </div>
 
       {/* Pro gate — the filterable guide */}
-      <section className="rounded-xl border border-green-accent bg-green-dark/20 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <section className="rounded-lg border border-rule bg-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-1">
-            <CompassIcon className="text-green-accent text-lg" />
+            <CompassIcon className="text-ink-muted text-lg" />
             <h3 className="font-serif text-xl text-text-primary">Full Design Guide</h3>
-            <span className="text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-2 py-0.5">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5">
               Pro
             </span>
           </div>

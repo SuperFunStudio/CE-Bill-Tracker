@@ -110,7 +110,7 @@ export function AskHistorySection() {
           {sessions.map(s => (
             <li
               key={s.session_id}
-              className="flex items-start gap-3 border-l-2 border-green-accent/40 pl-3 py-1 rounded-sm hover:bg-bg-secondary transition-colors group"
+              className="flex items-start gap-3 border-l-2 border-rule pl-3 py-1 rounded-sm hover:bg-bg-secondary transition-colors group"
             >
               <Link
                 href={`/ask/?session=${s.session_id}`}
@@ -119,7 +119,7 @@ export function AskHistorySection() {
                 <div className="flex items-center gap-2">
                   <span className="text-body text-text-primary font-medium group-hover:text-green-accent transition-colors">{s.title}</span>
                   {s.shared && (
-                    <span className="text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-2 py-0.5">
+                    <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5">
                       Shared
                     </span>
                   )}

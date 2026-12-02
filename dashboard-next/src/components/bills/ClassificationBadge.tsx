@@ -30,7 +30,7 @@ export function ClassificationBadge({
       <span className="text-text-secondary">Circularity-relevant</span>
       <span>
         {' · '}
-        {bill.reviewed ? <span className="text-green-accent">Reviewed</span> : 'Auto-classified'}
+        {bill.reviewed ? <span className="text-ink-muted">Reviewed</span> : 'Auto-classified'}
         {confidence && <> · {confidence}</>}
       </span>
       {showLink && (

@@ -109,7 +109,7 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-1.5">
               {c.related_state && (
-                <span className="text-green-accent font-mono text-xs">{c.related_state}</span>
+                <span className="text-ink-muted font-mono text-xs">{c.related_state}</span>
               )}
               {c.challenge_type && (
                 <span className="bg-bg-primary border border-border-default rounded px-2 py-0.5 text-xs text-text-secondary">
@@ -167,7 +167,7 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
           <div className="space-y-3">
             {c.events.map(ev => (
               <div key={ev.id} className="flex gap-3 text-sm">
-                <div className="text-green-accent font-mono text-xs shrink-0 pt-0.5 w-20">
+                <div className="text-ink-muted font-mono text-xs shrink-0 pt-0.5 w-20">
                   {formatDate(ev.date_filed)}
                 </div>
                 <div className="min-w-0">
@@ -184,7 +184,7 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
 
       {/* Where the flow ends: keep the rest of the tracker, by sharing or by joining. A member
           already has it — the full tracker renders right below their spotlight. */}
-      {!entitled && <div className="mx-auto w-full max-w-md rounded-panel border border-green-accent bg-bg-secondary p-6 text-center space-y-5">
+      {!entitled && <div className="mx-auto w-full max-w-md rounded-panel border border-rule bg-raised p-6 text-center space-y-5">
         <div>
           <h3 className="font-serif text-lg text-text-primary mb-1">Every EPR case, not just this one</h3>
           <p className="text-text-secondary text-sm leading-relaxed">

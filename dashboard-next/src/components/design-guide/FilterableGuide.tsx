@@ -45,7 +45,7 @@ const OBLIGATION: Record<string, { label: string; cls: string }> = {
   banned: { label: 'Prohibited', cls: 'text-urgency-high border-urgency-high/40' },
   required: { label: 'Required', cls: 'text-text-primary border-border-default' },
   penalized: { label: 'Fee-penalized', cls: 'text-urgency-medium border-urgency-medium/40' },
-  rewarded: { label: 'Fee-advantaged', cls: 'text-green-accent border-green-accent/40' },
+  rewarded: { label: 'Fee-advantaged', cls: 'text-enacted border-enacted' },
   exempted: { label: 'Exemption available', cls: 'text-text-secondary border-border-default' },
   named: { label: 'Referenced', cls: 'text-text-muted border-border-default' },
 };
@@ -325,7 +325,7 @@ function FeeEffect({ lever }: { lever: GuideLever }) {
         <p><span className="text-urgency-medium">Higher fees</span> for non-compliance in: {list(up)}</p>
       )}
       {down.length > 0 && (
-        <p><span className="text-green-accent">Lower fees</span> in: {list(down)}</p>
+        <p><span className="text-ink-muted">Lower fees</span> in: {list(down)}</p>
       )}
     </div>
   );
@@ -383,8 +383,8 @@ function LeverSection({
 }) {
   return (
     <section className="rounded-2xl border border-border-default bg-bg-secondary overflow-hidden break-inside-avoid-page">
-      <header className="flex items-start gap-3 border-b border-border-default bg-green-dark/10 px-5 py-4">
-        <span className="mt-0.5 rounded-lg bg-green-dark/30 p-2 text-green-accent">
+      <header className="flex items-start gap-3 border-b border-border-default bg-surface px-5 py-4">
+        <span className="mt-0.5 rounded-lg bg-surface p-2 text-ink-muted">
           <PrincipleIcon lever={lever.lever} className="text-lg" />
         </span>
         <div className="min-w-0">
@@ -496,7 +496,7 @@ function SignalRow({
           </span>
         ))}
         {s.review_status !== 'unreviewed' && (
-          <span className="text-[11px] text-green-accent" title="Reviewed against the law text">
+          <span className="text-[11px] text-ink-muted" title="Reviewed against the law text">
             ✓ reviewed
           </span>
         )}

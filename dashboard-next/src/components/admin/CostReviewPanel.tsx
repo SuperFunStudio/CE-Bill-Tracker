@@ -281,7 +281,7 @@ function FactRow({
 
   const stateCls =
     fact.state === 'approved' || fact.state === 'corrected'
-      ? 'text-green-accent'
+      ? 'text-ink-muted'
       : fact.state === 'rejected'
         ? 'text-urgency-high'
         : fact.state === 'stale'
@@ -377,7 +377,7 @@ function Editor({
   }
 
   return (
-    <div className="space-y-2 rounded-lg border border-green-accent/40 bg-bg-secondary p-2 sm:ml-[6.5rem]">
+    <div className="space-y-2 rounded-lg border border-rule bg-bg-secondary p-2 sm:ml-[6.5rem]">
       {field === 'penalty' && (
         <div className="flex flex-wrap items-center gap-2 text-xs text-text-secondary">
           Up to

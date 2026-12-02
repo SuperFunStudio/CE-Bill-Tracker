@@ -94,8 +94,8 @@ export function FarewellModal() {
         </div>
 
         {outcome ? (
-          <div className="rounded-lg border border-green-accent/40 bg-green-dark/20 p-4 space-y-2">
-            <p className="text-meta uppercase tracking-wider text-green-accent">
+          <div className="rounded-lg border border-rule bg-surface p-4 space-y-2">
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
               Before you go — a win worth sharing
             </p>
             {metric && (

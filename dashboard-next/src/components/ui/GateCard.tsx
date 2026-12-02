@@ -45,7 +45,7 @@ export function GateCard({
   }, [gate, feature]);
 
   return (
-    <div className="rounded-xl border border-green-accent bg-green-dark/20 p-8 text-center space-y-3 max-w-xl mx-auto">
+    <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
       <div>{icon}</div>
       <h2 className="font-serif text-xl text-text-primary">{title}</h2>
       <p className="text-text-secondary text-sm leading-relaxed">{body}</p>

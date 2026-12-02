@@ -494,8 +494,8 @@ function BarsChart({ chart }: { chart: ResearchChart }) {
     <>
       {grouped && series && series.length === 2 && (
         <div className="flex items-center gap-4 text-[11px] text-text-secondary">
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-green-accent" />{series[0]}</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-green-accent/25" />{series[1]}</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-rose-4" />{series[0]}</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-rose-2" />{series[1]}</span>
         </div>
       )}
       <div className="space-y-2">
@@ -507,9 +507,9 @@ function BarsChart({ chart }: { chart: ResearchChart }) {
             </div>
             <div className="relative flex-1 h-4 rounded bg-bg-tertiary overflow-hidden">
               {grouped && b.value2 != null && (
-                <div className="absolute inset-y-0 left-0 rounded bg-green-accent/25" style={{ width: `${(b.value2 / max) * 100}%` }} />
+                <div className="absolute inset-y-0 left-0 rounded bg-rose-2" style={{ width: `${(b.value2 / max) * 100}%` }} />
               )}
-              <div className="absolute inset-y-0 left-0 rounded bg-green-accent/80" style={{ width: `${(b.value / max) * 100}%` }} />
+              <div className="absolute inset-y-0 left-0 rounded bg-rose-4" style={{ width: `${(b.value / max) * 100}%` }} />
             </div>
             <div className="w-16 shrink-0 text-xs text-text-primary font-mono text-right">
               {b.value}{grouped && b.value2 != null && <span className="text-text-muted"> / {b.value2}</span>}
@@ -624,7 +624,7 @@ function CitedBills({ citations, onOpen }: { citations: ResearchCitation[]; onOp
           const body = (
             <>
               <div className="text-body text-text-primary">
-                <span className="font-mono text-green-accent text-sm">{c.state} {c.bill_number}</span>
+                <span className="font-mono text-ink-muted text-sm">{c.state} {c.bill_number}</span>
                 {c.region && c.region !== c.state && <span className="text-text-muted text-xs ml-2">{c.region}</span>}
                 {c.year && <span className="text-text-muted text-xs ml-2">{c.year}</span>}
               </div>
@@ -646,7 +646,7 @@ function CitedBills({ citations, onOpen }: { citations: ResearchCitation[]; onOp
               </button>
             </li>
           ) : (
-            <li key={c.bill_id} className="border-l-2 border-green-accent/40 pl-3">{body}</li>
+            <li key={c.bill_id} className="border-l-2 border-rule pl-3">{body}</li>
           );
         })}
       </ul>
@@ -695,7 +695,7 @@ export function ResearchWall({ wall, onSignIn }: { wall: 'signin' | 'upgrade'; o
   // seen their first answer is a likely referrer, and a cold Stripe page here was where people left.
   // Plans are the second option, and they go to /pricing (context first), never straight to checkout.
   return (
-    <div className="rounded-lg border border-green-accent/40 bg-green-dark/40 p-5 space-y-4">
+    <div className="rounded-lg border border-rule bg-surface p-5 space-y-4">
       <div className="space-y-1">
         <h2 className="font-serif text-lg text-text-primary">
           {wall === 'signin' ? 'Free question used' : 'Continue with Pro'}
@@ -773,7 +773,7 @@ function ThreadTurn({ turn, index, total, isLast, billPage, pageBusy, goToPage, 
         aria-expanded={answerOpen}
         className="flex w-full items-start gap-2 text-left font-serif text-lg text-text-primary group"
       >
-        <span className="shrink-0 text-green-accent">{total > 1 ? `Q${index + 1}.` : 'Q.'}</span>
+        <span className="shrink-0 text-ink-muted">{total > 1 ? `Q${index + 1}.` : 'Q.'}</span>
         <span className="flex-1">{turn.q}</span>
         <span className={`shrink-0 mt-1 text-sm text-text-muted transition-transform group-hover:text-text-secondary ${answerOpen ? 'rotate-180' : ''}`}>▾</span>
       </button>

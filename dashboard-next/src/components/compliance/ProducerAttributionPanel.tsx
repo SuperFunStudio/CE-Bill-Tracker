@@ -210,7 +210,7 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
           title={confHint}
           className={`text-meta uppercase tracking-wider rounded-full border px-1.5 py-px ${
             conf === 'statutory'
-              ? 'border-green-accent/40 text-green-accent'
+              ? 'border-enacted text-enacted'
               : conf === 'unresolved'
                 ? 'border-urgency-high/40 text-urgency-high'
                 : 'border-border-default text-text-secondary'
@@ -249,7 +249,7 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
           <summary className="cursor-pointer text-xs text-text-muted hover:text-text-primary">
             What the law says, verbatim →
           </summary>
-          <blockquote className="mt-2 border-l-2 border-green-accent/40 pl-3 text-sm italic text-text-secondary">
+          <blockquote className="mt-2 border-l-2 border-rule pl-3 text-sm italic text-text-secondary">
             {row.quote}
           </blockquote>
         </details>
@@ -271,7 +271,7 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
                 {e.applies_to_chain === false && (
                   <span className="text-urgency-medium"> · doesn&apos;t apply to a chain</span>
                 )}
-                {e.applies_to_chain === true && <span className="text-green-accent"> · available</span>}
+                {e.applies_to_chain === true && <span className="text-enacted"> · available</span>}
                 {e.detail && <span className="block text-xs text-text-muted">{e.detail}</span>}
               </li>
             ))}

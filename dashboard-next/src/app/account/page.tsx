@@ -35,8 +35,8 @@ export default function AccountPage() {
       {loading ? (
         <p className="text-text-muted text-sm">Loading…</p>
       ) : !user ? (
-        <div className="rounded-xl border border-green-accent bg-green-dark/20 p-8 text-center space-y-3 max-w-xl mx-auto">
-          <LockIcon className="text-2xl text-green-accent mx-auto" />
+        <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
+          <LockIcon className="text-2xl text-ink-muted mx-auto" />
           <h2 className="font-serif text-xl text-text-primary">Sign in to manage your account</h2>
           <p className="text-text-secondary text-sm leading-relaxed">
             Sign in to view your profile, change your plan, or delete your account.
@@ -143,11 +143,11 @@ function PlanCard({
         value={
           isPaid ? (
             <span className="inline-flex items-center gap-1.5">
-              <span className="text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-1.5 py-0.5">
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">
                 {PRO.name}
               </span>
               {founding && (
-                <span className="text-meta uppercase tracking-wider text-green-accent bg-green-dark/40 border border-green-accent/40 rounded-full px-1.5 py-0.5">
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">
                   Founding Member
                 </span>
               )}
@@ -199,7 +199,7 @@ function DataCard() {
         href="/library"
         className="inline-flex items-center gap-2 rounded-lg border border-border-default bg-bg-primary px-4 py-2 text-sm text-text-secondary hover:text-text-primary transition-colors"
       >
-        <StarIcon className="text-green-accent" />
+        <StarIcon className="text-ink-muted" />
         My watch list &amp; alert preferences
       </Link>
     </Section>

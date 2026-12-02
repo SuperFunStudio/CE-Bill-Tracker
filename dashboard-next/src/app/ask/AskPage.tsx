@@ -103,7 +103,7 @@ export default function AskPage() {
       {/* The bar the homepage hands off to. `ask-bar` is the shared element the view transition flies
           from its place on the homepage into this one — see globals.css. */}
       <form onSubmit={e => { e.preventDefault(); submit(); }} style={{ viewTransitionName: 'ask-bar' }}>
-        <div className="flex items-center gap-2 rounded-xl border-2 border-green-accent/60 bg-bg-secondary px-3 py-2 focus-within:border-green-accent transition-colors">
+        <div className="flex items-center gap-2 rounded-xl border border-control bg-bg-secondary px-3 py-2 focus-within:border-action transition-colors">
           <span aria-hidden className="text-text-muted text-lg leading-none">⌕</span>
           <input
             value={query}

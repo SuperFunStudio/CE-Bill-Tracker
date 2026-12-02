@@ -1376,7 +1376,7 @@ function PunchList({
               <ul className="space-y-1">
                 {watchOnly.map((f, i) => (
                   <li key={`${f.market}-${f.billNumber}-w${i}`} className="flex items-baseline gap-2 text-xs text-text-secondary">
-                    <span className="w-8 shrink-0 font-mono text-meta text-green-accent">{f.market}</span>
+                    <span className="w-8 shrink-0 font-mono text-meta text-ink-muted">{f.market}</span>
                     <span className="min-w-0">
                       <BillLink billId={f.billId} billNumber={f.billNumber} market={f.market} onOpen={onOpenBill} openingBillId={openingBillId} />
                       {' — '}

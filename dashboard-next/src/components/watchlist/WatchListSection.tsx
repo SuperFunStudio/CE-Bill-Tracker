@@ -40,7 +40,7 @@ export function WatchListSection() {
           gate="pro"
           feature="watchlist"
           outcome="sign_in"
-          icon={<StarIcon className="text-2xl text-green-accent" />}
+          icon={<StarIcon className="text-2xl text-ink-muted" />}
           title="Sign in to use watch lists"
           body="Star any bill to follow it, and it'll show up here across all your devices."
           cta="Sign in"

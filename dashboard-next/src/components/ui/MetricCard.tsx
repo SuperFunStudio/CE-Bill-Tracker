@@ -12,7 +12,7 @@ export function MetricCard({ label, value, sublabel, accent, compact }: MetricCa
       <div className={`text-text-muted uppercase tracking-wider mb-0.5 ${compact ? 'text-meta' : 'text-xs'}`}>
         {label}
       </div>
-      <div className={`font-bold ${accent ? 'text-green-accent' : 'text-text-primary'} ${compact ? 'text-lg' : 'text-2xl'}`}>
+      <div className={`font-bold ${accent ? 'text-ink' : 'text-text-primary'} ${compact ? 'text-lg' : 'text-2xl'}`}>
         {value}
       </div>
       {sublabel && !compact && (

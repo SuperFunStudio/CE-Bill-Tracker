@@ -33,7 +33,7 @@ export function GuidesTabs() {
             <Icon className="text-[1rem] shrink-0 opacity-70" />
             <span>{label}</span>
             {beta && (
-              <span className="rounded-full border border-green-accent/40 px-1.5 py-px text-[0.6rem] font-sans uppercase tracking-wider text-green-accent">
+              <span className="rounded border border-rule px-1.5 py-px font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
                 Beta
               </span>
             )}

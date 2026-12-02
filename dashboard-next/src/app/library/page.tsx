@@ -52,7 +52,7 @@ function ObligationCard({ o }: { o: CompanyObligation }) {
         {/* Left: what law, why it applies to you */}
         <div className="flex-1 min-w-0 basis-56">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-green-accent font-mono text-xs font-semibold">{o.state}</span>
+            <span className="text-ink-muted font-mono text-xs font-semibold">{o.state}</span>
             {o.bill_number && <span className="text-text-secondary text-sm font-medium">{o.bill_number}</span>}
           </div>
           <div className="text-text-primary text-sm leading-snug mb-2">{fixEncoding(o.bill_title) || 'Untitled'}</div>
@@ -152,7 +152,7 @@ function StakesPanel({ ob }: { ob: CompanyObligationsResponse }) {
         {/* Annual program fee */}
         <div className="bg-bg-primary border border-border-default rounded-lg p-4">
           <div className="text-text-muted text-meta uppercase tracking-wide font-semibold mb-1">Est. annual program fees</div>
-          <div className="text-2xl font-bold text-green-light">
+          <div className="text-2xl font-bold text-ink">
             {feeLow != null ? `${fmtUsd(feeLow)}–${fmtUsd(feeHigh)}` : '—'}
           </div>
           <div className="text-text-muted text-xs mt-1">
@@ -163,9 +163,9 @@ function StakesPanel({ ob }: { ob: CompanyObligationsResponse }) {
         </div>
 
         {/* Eco-modulation lever */}
-        <div className="bg-bg-primary border border-green-accent/30 rounded-lg p-4">
-          <div className="text-green-accent text-meta uppercase tracking-wide font-semibold mb-1">Design lever (eco-modulation)</div>
-          <div className="text-2xl font-bold text-green-accent">{swing != null ? `${fmtUsd(swing)}` : '—'}<span className="text-sm font-normal text-text-muted">{swing != null ? ' / yr' : ''}</span></div>
+        <div className="bg-bg-primary border border-rule rounded-lg p-4">
+          <div className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted mb-1">Design lever (eco-modulation)</div>
+          <div className="text-2xl font-bold text-ink">{swing != null ? `${fmtUsd(swing)}` : '—'}<span className="text-sm font-normal text-text-muted">{swing != null ? ' / yr' : ''}</span></div>
           <div className="text-text-muted text-xs mt-1">Annual fee swing between best-case recyclable formats and worst-case hard-to-recycle ones, on your materials.</div>
         </div>
       </div>
@@ -192,8 +192,8 @@ function ObligationStakes({ s }: { s: FinancialStakes }) {
         {s.fee && (
           <span>
             <span className="text-text-muted">Annual fee: </span>
-            <span className="text-green-light font-semibold">{fmtUsd(s.fee.annual_fee_low_usd)}–{fmtUsd(s.fee.annual_fee_high_usd)}</span>
-            <span className={`ml-1.5 text-meta px-1.5 py-0.5 rounded-full border ${s.fee.annual_fee_grounded ? 'border-green-accent/40 text-green-accent' : 'border-border-default text-text-muted'}`}>
+            <span className="text-ink font-semibold">{fmtUsd(s.fee.annual_fee_low_usd)}–{fmtUsd(s.fee.annual_fee_high_usd)}</span>
+            <span className={`ml-1.5 text-meta px-1.5 py-0.5 rounded-full border ${s.fee.annual_fee_grounded ? 'border-rule text-ink' : 'border-border-default text-text-muted'}`}>
               {s.fee.annual_fee_grounded ? 'published rate' : 'estimate'}
             </span>
           </span>
@@ -207,7 +207,7 @@ function ObligationStakes({ s }: { s: FinancialStakes }) {
       </div>
       {s.fee?.eco_modulation_notes && s.fee.eco_modulation_notes.length > 0 && (
         <div className="text-meta text-text-muted">
-          <span className="text-green-accent">Design lever: </span>
+          <span className="text-ink-muted">Design lever: </span>
           {s.fee.eco_modulation_notes.join('  ·  ')}
         </div>
       )}
@@ -285,7 +285,7 @@ function ObligationsView() {
               <div className="text-text-primary text-xl font-bold mb-3">{obligations.company_name}</div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <div className="text-3xl font-bold text-green-accent">{obligations.affected_bill_count}</div>
+                  <div className="text-3xl font-bold text-ink">{obligations.affected_bill_count}</div>
                   <div className="text-text-muted text-xs">enacted laws affect you<br />across {obligations.affected_states.length} state{obligations.affected_states.length !== 1 ? 's' : ''} ({obligations.affected_states.join(', ')})</div>
                 </div>
                 <div>
@@ -397,11 +397,11 @@ function BillView() {
                       <div className="text-text-secondary w-40 truncate shrink-0">{r.company.name}</div>
                       <div className="flex-1 bg-bg-primary rounded-full h-5 overflow-hidden">
                         <div
-                          className="h-full bg-green-dark rounded-full transition-all"
+                          className="h-full bg-rose rounded-full transition-all"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
-                      <div className="text-green-light font-medium w-20 text-right shrink-0">
+                      <div className="text-ink font-medium w-20 text-right shrink-0">
                         {formatCost(r.impact_score.estimated_annual_cost)}
                       </div>
                       <ScoreBadge score={r.impact_score.composite_score} size="sm" />
@@ -439,7 +439,7 @@ function BillView() {
                         <td className="px-3 py-2 text-right">
                           <ScoreBadge score={r.impact_score.composite_score} />
                         </td>
-                        <td className="px-3 py-2 text-right text-green-light font-medium">
+                        <td className="px-3 py-2 text-right text-ink font-medium">
                           {formatCost(r.impact_score.estimated_annual_cost)}
                         </td>
                         <td className="px-3 py-2 text-right text-text-muted text-xs">
@@ -488,7 +488,7 @@ function ExposureBriefPanel({ companyId, billId }: { companyId: string; billId: 
       {costEstimate && (
         <div>
           <div className="text-text-muted text-xs uppercase mb-1">Cost Estimate</div>
-          <p className="text-green-light font-medium">{costEstimate}</p>
+          <p className="text-ink font-medium">{costEstimate}</p>
         </div>
       )}
       {keyObligations.length > 0 && (
@@ -508,9 +508,9 @@ function ExposureBriefPanel({ companyId, billId }: { companyId: string; billId: 
         </div>
       )}
       {recommendedAction && (
-        <div className="bg-green-dark/40 border border-green-accent/20 rounded p-3">
-          <div className="text-green-accent text-xs uppercase mb-1">Recommended Action</div>
-          <p className="text-green-light text-body">{recommendedAction}</p>
+        <div className="bg-surface border border-rule rounded p-3">
+          <div className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted mb-1">Recommended Action</div>
+          <p className="text-ink text-body">{recommendedAction}</p>
         </div>
       )}
       <div className="text-text-muted text-xs">
@@ -600,7 +600,7 @@ function CompanyView() {
                   {company.state_presences.map(sp => (
                     <span key={sp.id} className="bg-bg-secondary border border-border-default rounded px-2 py-0.5 text-xs text-text-secondary">
                       {sp.state} <span className="text-text-muted">({sp.presence_type.replace(/_/g, ' ')})</span>
-                      {sp.is_primary && <StarIcon className="inline-block ml-1 text-green-accent align-[-0.1em]" />}
+                      {sp.is_primary && <StarIcon className="inline-block ml-1 text-ink-muted align-[-0.1em]" />}
                     </span>
                   ))}
                 </div>
@@ -625,7 +625,7 @@ function CompanyView() {
                     className={`list-card px-4 py-3 flex items-center justify-between ${selectedBillId === b.id ? '!border-green-accent/60' : ''}`}
                   >
                     <div className="flex-1 min-w-0">
-                      <span className="text-green-accent font-mono text-xs mr-2">{b.state}</span>
+                      <span className="text-ink-muted font-mono text-xs mr-2">{b.state}</span>
                       {b.bill_number && <span className="text-text-muted text-xs mr-2">{b.bill_number}</span>}
                       <span className="text-text-secondary text-sm truncate">{fixEncoding(b.title)?.slice(0, 70)}</span>
                     </div>
@@ -720,7 +720,7 @@ export default function MyPortfolioPage() {
         <section className="space-y-4 border-t border-border-default pt-8">
           <div className="flex items-center gap-2">
             <h2 className="font-serif text-2xl text-text-primary">Obligations &amp; Deadlines</h2>
-            <span className="text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-2 py-0.5">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5">
               Beta
             </span>
           </div>

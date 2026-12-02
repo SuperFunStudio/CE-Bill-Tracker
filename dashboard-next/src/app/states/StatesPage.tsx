@@ -214,7 +214,7 @@ function UsStandings() {
                 className="flex items-center gap-3 px-4 py-2 hover:bg-bg-secondary/60"
               >
                 <span className="font-serif text-text-muted w-6 text-right tabular-nums">{i + 1}</span>
-                <span className="font-mono font-bold text-green-accent w-8" title={r.name}>{r.abbr}</span>
+                <span className="font-mono font-bold text-ink-muted w-8" title={r.name}>{r.abbr}</span>
                 <span className="flex-1 min-w-0">
                 <span className="flex h-2.5 w-full rounded-sm overflow-hidden bg-bg-tertiary" title={momentumTitle(r)}>
                   {STAGES.map(s =>
@@ -330,7 +330,7 @@ function RegionStandings() {
                 className="flex items-center gap-3 px-4 py-2 hover:bg-bg-secondary/60"
               >
                 <span className="font-serif text-text-muted w-6 text-right tabular-nums">{i + 1}</span>
-                <span className="font-mono font-bold text-green-accent w-8" title={r.name}>{r.code}</span>
+                <span className="font-mono font-bold text-ink-muted w-8" title={r.name}>{r.code}</span>
                 <span className="flex-1 min-w-0 flex items-center gap-2">
                   <span className="truncate text-sm text-text-primary">{r.name}</span>
                   <span className="flex-1 h-2 rounded-sm overflow-hidden bg-bg-tertiary min-w-8" title={`${r.enacted} of ${r.count} enacted`}>
@@ -365,7 +365,7 @@ function StandingRow({ rank, code, name, href, primary, secondary, barPct, tag, 
     <li className="border-t border-border-default first:border-t-0">
       <Link href={href} className="flex items-center gap-2.5 px-3 py-2 hover:bg-bg-secondary/60">
         <span className="font-serif text-text-muted w-5 text-right tabular-nums shrink-0">{rank}</span>
-        <span className="font-mono font-bold text-green-accent w-9 shrink-0" title={name}>{code}</span>
+        <span className="font-mono font-bold text-ink-muted w-9 shrink-0" title={name}>{code}</span>
         <span className="flex-1 min-w-0 truncate text-sm text-text-primary" title={name}>{name}</span>
         {tag && (
           <span className="shrink-0 text-[10px] uppercase tracking-wide text-text-muted border border-border-default rounded px-1 leading-4">

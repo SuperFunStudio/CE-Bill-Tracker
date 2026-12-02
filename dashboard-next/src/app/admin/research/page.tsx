@@ -56,8 +56,8 @@ export default function ResearchAdminPage() {
   if (!user) {
     return (
       <Shell>
-        <div className="rounded-xl border border-green-accent bg-green-dark/20 p-8 text-center space-y-3 max-w-xl mx-auto">
-          <LockIcon className="text-2xl text-green-accent mx-auto" />
+        <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
+          <LockIcon className="text-2xl text-ink-muted mx-auto" />
           <h2 className="font-serif text-xl text-text-primary">Sign in required</h2>
           <button
             onClick={openAuth}
@@ -220,7 +220,7 @@ function ResearchLog({ getToken }: { getToken: GetToken }) {
         <p className="text-text-muted text-xs">{threads.length} thread(s) · {total} turn(s)</p>
         {busy && <p className="text-text-muted text-xs">Working…</p>}
       </div>
-      {notice && <p className="text-green-accent text-xs">{notice}</p>}
+      {notice && <p className="text-ink-muted text-xs">{notice}</p>}
       {error && <p className="text-red-400 text-xs">{error}</p>}
 
       <div className="space-y-3">
@@ -312,7 +312,7 @@ function ThreadCard({
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          {shared && <span className="text-meta uppercase tracking-wider border rounded-full px-1.5 py-0.5 text-green-accent border-green-accent/40">Shared</span>}
+          {shared && <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">Shared</span>}
           <button onClick={onToggleShare} disabled={busy} className="text-xs text-text-secondary hover:text-text-primary transition-colors disabled:opacity-50">
             {shared ? 'Unshare' : 'Share thread'}
           </button>
@@ -409,7 +409,7 @@ function TurnRow({
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <p className="text-text-primary text-sm">
-              {multi && <span className="text-green-accent font-mono mr-1.5">Q{t.seq}.</span>}
+              {multi && <span className="text-ink-muted font-mono mr-1.5">Q{t.seq}.</span>}
               {t.question}
             </p>
             <button onClick={() => setOpen(o => !o)} className="text-xs text-text-secondary hover:text-text-primary transition-colors shrink-0">
@@ -522,7 +522,7 @@ function Pulse({ getToken }: { getToken: GetToken }) {
         {meta && <span className="text-text-muted text-xs">{picks.length} pick(s) · pool {meta.pool} · {meta.movers} recent mover(s)</span>}
       </div>
 
-      {notice && <p className="text-green-accent text-xs">{notice}</p>}
+      {notice && <p className="text-ink-muted text-xs">{notice}</p>}
       {error && <p className="text-red-400 text-xs">{error}</p>}
 
       <div className="space-y-3">
@@ -575,9 +575,9 @@ function PulseCard({
     <div className="rounded-lg border border-border-default bg-bg-secondary p-4 space-y-2">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          {p.beat && <p className="text-green-accent text-meta uppercase tracking-wider mb-0.5">{p.beat}</p>}
+          {p.beat && <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-mutedr mb-0.5">{p.beat}</p>}
           <p className="text-text-primary text-sm">
-            {rank !== undefined && <span className="text-green-accent font-mono mr-1.5">{rank}.</span>}
+            {rank !== undefined && <span className="text-ink-muted font-mono mr-1.5">{rank}.</span>}
             {p.question}
           </p>
           <p className="text-text-muted text-meta mt-1">
@@ -733,7 +733,7 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
     }
   }
 
-  const statusTone = d.status === 'published' ? 'text-green-accent border-green-accent/40'
+  const statusTone = d.status === 'published' ? 'text-enacted border-enacted'
     : d.status === 'draft' ? 'text-amber-400 border-amber-400/40'
     : 'text-text-muted border-border-default';
 
@@ -784,7 +784,7 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
       {/* Live self-hosted article link (own domain, independent of Substack) */}
       {d.status === 'published' && d.public_url && (
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-green-accent shrink-0">● Live</span>
+          <span className="text-ink-muted shrink-0">● Live</span>
           <a href={d.public_url} target="_blank" rel="noopener noreferrer" className="flex-1 truncate rounded bg-bg-primary border border-border-default px-2 py-1 text-text-secondary hover:text-text-primary">{d.public_url}</a>
           <button onClick={() => copy(d.public_url!)} className="text-green-accent hover:underline shrink-0">{copied ? 'Copied' : 'Copy link'}</button>
         </div>

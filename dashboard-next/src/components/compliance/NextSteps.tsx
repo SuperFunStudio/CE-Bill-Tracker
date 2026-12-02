@@ -38,9 +38,9 @@ export function NextSteps({
   return (
     <section
       aria-label="Next steps"
-      className="rounded-lg border border-green-accent/40 bg-green-accent/[0.06] p-4 space-y-2.5"
+      className="rounded-lg border border-rule bg-surface p-4 space-y-2.5"
     >
-      <div className="text-meta font-mono uppercase tracking-widest text-green-accent">
+      <div className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
         Next steps
       </div>
 
@@ -79,7 +79,7 @@ export function NextSteps({
           <ul className="space-y-0.5">
             {step.obligations.map((o, i) => (
               <li key={i} className="text-text-primary text-body flex gap-2">
-                <span className="text-green-accent/60 shrink-0 select-none">·</span>
+                <span className="text-ink-subtle shrink-0 select-none">·</span>
                 {o}
               </li>
             ))}

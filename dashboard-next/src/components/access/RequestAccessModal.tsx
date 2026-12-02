@@ -93,7 +93,7 @@ export function RequestAccessModal({
       >
         {status === 'done' ? (
           <div className="text-center space-y-3 py-2">
-            <CheckIcon className="text-3xl mx-auto text-green-accent" />
+            <CheckIcon className="text-3xl mx-auto text-ink-muted" />
             <div className="text-text-primary font-semibold">Request received</div>
             <p className="text-text-muted text-sm">
               We&apos;ll reply to{' '}

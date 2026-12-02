@@ -64,7 +64,7 @@ export function DeadlineTimeline({
       <div className="md:hidden relative pl-5 border-l border-text-primary/20 space-y-6">
         {groups.map(([ym, items]) => (
           <div key={ym} className="relative">
-            <span className="absolute -left-[1.55rem] top-1 h-2.5 w-2.5 rounded-full bg-green-accent ring-2 ring-bg-primary" />
+            <span className="absolute -left-[1.55rem] top-1 h-2.5 w-2.5 rounded-full bg-deadline ring-2 ring-bg" />
             <h3 className="font-serif uppercase tracking-wider text-text-secondary text-xs mb-2">
               {monthLabel(ym)}
             </h3>
@@ -81,7 +81,7 @@ export function DeadlineTimeline({
           <div className="flex min-w-max border-t border-text-primary/20">
             {groups.map(([ym, items]) => (
               <div key={ym} className="relative w-56 shrink-0 px-4 pt-6">
-                <span className="absolute -top-[6px] left-4 h-3 w-3 rounded-full bg-green-accent ring-2 ring-bg-primary" />
+                <span className="absolute -top-[6px] left-4 h-3 w-3 rounded-full bg-deadline ring-2 ring-bg" />
                 <h3 className="font-serif uppercase tracking-wider text-text-secondary text-xs mb-3">
                   {monthLabel(ym)}
                 </h3>

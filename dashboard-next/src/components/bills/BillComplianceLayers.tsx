@@ -50,7 +50,7 @@ export function BillComplianceLayers({
             const desc = cleanValue(d.description);
             return (
               <div key={i} className="flex gap-3">
-                <span className="text-green-accent font-mono text-xs shrink-0 pt-0.5">{formatDate(d.date)}</span>
+                <span className="text-deadline font-mono text-xs shrink-0 pt-0.5">{formatDate(d.date)}</span>
                 <span className="text-text-primary text-body">
                   {type && desc ? `${type}: ${desc}` : desc ?? type}
                 </span>
@@ -72,7 +72,7 @@ export function BillComplianceLayers({
       {rows.length > 0 && (
         <dl className="space-y-3">
           {rows.map(r => (
-            <div key={r.label} className="border-l-2 border-green-accent/40 pl-3">
+            <div key={r.label} className="border-l-2 border-rule pl-3">
               <dt className="text-text-secondary text-xs font-semibold uppercase tracking-wide mb-1">{r.label}</dt>
               <dd className="text-text-primary text-body">{r.body}</dd>
             </div>
@@ -87,7 +87,7 @@ export function BillComplianceLayers({
             Compliance dimensions
           </div>
           {dimensions.map(d => (
-            <div key={d.key} className="border-l-2 border-green-accent/40 pl-3">
+            <div key={d.key} className="border-l-2 border-rule pl-3">
               <div className="flex flex-wrap items-baseline gap-x-2">
                 <span className="text-text-secondary text-xs font-medium">{d.label}</span>
                 <span className="text-text-primary text-body">{d.summary}</span>
@@ -108,7 +108,7 @@ function Bullets({ items }: { items: string[] }) {
     <ul className="space-y-0.5">
       {items.map((x, i) => (
         <li key={i} className="flex gap-2">
-          <span className="text-green-accent/60 shrink-0 select-none">·</span>
+          <span className="text-ink-subtle shrink-0 select-none">·</span>
           {x}
         </li>
       ))}

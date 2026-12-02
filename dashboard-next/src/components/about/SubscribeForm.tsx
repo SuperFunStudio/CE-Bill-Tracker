@@ -174,7 +174,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
   // a typo is the most common reason the confirmation never arrives.
   if (status === 'pending') {
     return (
-      <div className="border border-green-accent/40 bg-green-dark/30 rounded-lg p-6 text-center space-y-2">
+      <div className="border border-rule bg-surface rounded-lg p-6 text-center space-y-2">
         <p className="font-serif text-text-primary text-lg">Check your inbox to confirm.</p>
         <p className="text-text-secondary text-body">
           Confirmation link sent to <span className="text-text-primary">{email}</span>. Updates start
@@ -197,8 +197,8 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
 
   if (status === 'done') {
     return (
-      <div className="border border-green-accent/40 bg-green-dark/30 rounded-lg p-6 text-center space-y-2">
-        <CheckIcon className="text-3xl mx-auto text-green-accent" />
+      <div className="border border-rule bg-surface rounded-lg p-6 text-center space-y-2">
+        <CheckIcon className="text-3xl mx-auto text-ink-muted" />
         <p className="font-serif text-text-primary text-lg">Subscribed.</p>
         <p className="text-text-secondary text-body">
           Updates go to <span className="text-text-primary">{email}</span> as matching legislation

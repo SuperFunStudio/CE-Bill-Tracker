@@ -33,9 +33,9 @@ export default function PricingPage() {
     setModal(m);
   }
 
-  const chip = 'text-meta uppercase tracking-wider text-green-accent border border-green-accent/40 rounded-full px-2 py-0.5';
-  const primaryBtn = 'w-full rounded-lg bg-green-accent text-bg-primary px-4 py-2 font-medium text-sm transition-opacity hover:opacity-90';
-  const secondaryBtn = 'block w-full text-center rounded-lg border border-green-accent bg-green-dark px-4 py-2 font-medium text-sm text-green-accent transition-opacity hover:opacity-90';
+  const chip = 'font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5';
+  const primaryBtn = 'w-full rounded-md bg-action text-on-action px-[18px] py-3 font-semibold text-[15px] transition-colors hover:bg-action-hover active:bg-action-press';
+  const secondaryBtn = 'block w-full text-center rounded-md border border-action bg-transparent px-[18px] py-3 font-semibold text-[15px] text-action no-underline transition-colors hover:border-action-hover hover:text-action-hover';
   const feat = (f: Feature) => {
     const text = featureText(f);
     return (
@@ -45,7 +45,7 @@ export default function PricingPage() {
           featureEmphasis(f) ? 'text-text-primary font-medium' : 'text-text-secondary'
         }`}
       >
-        <CheckIcon className="text-green-accent text-xs mt-1 shrink-0" /><span>{text}</span>
+        <CheckIcon className="text-ink-muted text-xs mt-1 shrink-0" /><span>{text}</span>
       </li>
     );
   };
@@ -80,7 +80,7 @@ export default function PricingPage() {
           <div
             key={e.interest}
             className={`flex flex-col rounded-xl border p-5 ${
-              e.lead ? 'border-green-accent bg-green-dark/20' : 'border-border-default bg-bg-secondary'
+              e.lead ? 'border-ink bg-raised' : 'border-border-default bg-bg-secondary'
             }`}
           >
             <span className={`self-start mb-3 ${chip}`}>{e.label}</span>
@@ -107,7 +107,7 @@ export default function PricingPage() {
         <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {ENGAGEMENT_STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-3">
-              <span className="font-mono text-green-accent text-sm mt-0.5">{i + 1}</span>
+              <span className="font-mono text-ink-muted text-sm mt-0.5">{i + 1}</span>
               <div>
                 <p className="text-sm font-medium text-text-primary">{s.title}</p>
                 <p className="text-sm text-text-secondary leading-relaxed">{s.body}</p>

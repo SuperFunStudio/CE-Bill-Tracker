@@ -186,7 +186,7 @@ export function AuthModal() {
           </div>
           {error && <p className="text-urgency-high text-sm">{error}</p>}
           {resetSent && (
-            <p className="text-green-accent text-sm">
+            <p className="text-ink-muted text-sm">
               If an account exists for that email, we’ve sent a password-reset link. Check your inbox.
             </p>
           )}

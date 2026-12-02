@@ -19,7 +19,7 @@ export function formatMaterial(slug: string): string {
 
 const STATE_ENTRIES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]));
 
-const CHIP_ON = 'border-green-accent bg-green-dark text-green-accent';
+const CHIP_ON = 'border-action bg-action-tint text-ink';
 const CHIP_OFF =
   'border-border-default text-text-secondary hover:border-green-accent/40 hover:text-text-primary';
 const LEGEND = 'font-serif text-text-muted text-meta uppercase tracking-wider mb-2';

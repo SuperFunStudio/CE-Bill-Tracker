@@ -151,7 +151,7 @@ export default function ProducerCheckPage() {
   const primary = draft.horizon === 'strategy' ? OUTLOOK : draft.horizon === 'compliance' ? SNAPSHOT : null;
 
   const offerBox = hasMarkets && (
-    <div className="rounded-xl border border-green-accent/40 bg-green-dark/20 p-4 space-y-3">
+    <div className="rounded-xl border border-rule bg-surface p-4 space-y-3">
       {primary ? (
         <>
           <p className="text-sm text-text-secondary">{primary.pitch}</p>

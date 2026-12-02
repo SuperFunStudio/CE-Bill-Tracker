@@ -57,8 +57,8 @@ export default function AdminPage() {
   if (!user) {
     return (
       <Shell>
-        <div className="rounded-xl border border-green-accent bg-green-dark/20 p-8 text-center space-y-3 max-w-xl mx-auto">
-          <LockIcon className="text-2xl text-green-accent mx-auto" />
+        <div className="rounded-lg border border-rule bg-surface p-8 text-center space-y-3 max-w-xl mx-auto">
+          <LockIcon className="text-2xl text-ink-muted mx-auto" />
           <h2 className="font-serif text-xl text-text-primary">Sign in required</h2>
           <button
             onClick={openAuth}
@@ -216,7 +216,7 @@ function Pill({ children, tone = 'muted', title }: {
 }) {
   const tones: Record<string, string> = {
     muted: 'text-text-muted border-border-default',
-    green: 'text-green-accent border-green-accent/40',
+    green: 'text-enacted border-enacted',
     amber: 'text-amber-400 border-amber-400/40',
     red: 'text-red-400 border-red-400/40',
   };
@@ -372,7 +372,7 @@ function GrantPanel({ getToken, onChange }: { getToken: GetToken; onChange: () =
           {busy ? 'Granting…' : 'Grant Pro'}
         </button>
       </form>
-      {msg && <p className={`text-xs ${msg.ok ? 'text-green-accent' : 'text-red-400'}`}>{msg.text}</p>}
+      {msg && <p className={`text-xs ${msg.ok ? 'text-ink' : 'text-red-400'}`}>{msg.text}</p>}
     </Section>
   );
 }
@@ -459,7 +459,7 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
         Look up any account by email to inspect its identity and data, freeze sign-in, or permanently delete it.
       </p>
       {error && <p className="text-red-400 text-xs">{error}</p>}
-      {notice && <p className="text-green-accent text-xs">{notice}</p>}
+      {notice && <p className="text-ink-muted text-xs">{notice}</p>}
 
       {acct && !acct.exists && (
         <p className="text-text-muted text-sm">No account, entitlement, or data found for <span className="text-text-primary">{acct.email}</span>.</p>
@@ -936,7 +936,7 @@ function OutcomesPanel({ getToken, reloadKey }: { getToken: GetToken; reloadKey:
       <p className="text-text-secondary text-sm leading-relaxed">
         Machine-researched documented outcomes from <span className="text-text-primary">propose_bill_outcomes.py</span>,
         awaiting a human. Each is invisible on the public Insights page until you{' '}
-        <span className="text-green-accent">approve</span> it. Verify the figure against its source, fix anything
+        <span className="text-ink-muted">approve</span> it. Verify the figure against its source, fix anything
         wrong, or reject it. {pendingOnly ? `${unreviewed} pending` : `${total} total`}.
       </p>
       {error && <p className="text-red-400 text-xs">{error}</p>}
@@ -1012,7 +1012,7 @@ function OutcomeCard({
         {o.as_of_date && <span> · as of {fmtDate(o.as_of_date)}</span>}
       </p>
       {o.direction !== 'positive' && o.remediation_note && (
-        <p className="text-xs text-green-accent">
+        <p className="text-xs text-ink-muted">
           → Fixed by {o.remediation_bill_number || 'a later law'}
           {o.remediated_by_bill_id && <Pill tone="green">linked</Pill>}{' '}
           <span className="text-text-secondary">{o.remediation_note}</span>
@@ -1122,7 +1122,7 @@ function OutcomeEditor({
   }
 
   return (
-    <div className="rounded-lg border border-green-accent/40 bg-green-dark/10 p-4 space-y-3">
+    <div className="rounded-lg border border-rule bg-surface p-4 space-y-3">
       <p className="text-text-muted text-meta uppercase tracking-wider">
         Editing · {o.state} {o.bill_number}
       </p>

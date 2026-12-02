@@ -76,7 +76,7 @@ export function PrincipleCard({
             className="group shrink-0 w-full flex items-center gap-3 px-5 sm:px-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-accent/50"
             aria-label={`Scroll to ${title}`}
           >
-            <span className="shrink-0 grid place-items-center h-8 w-8 rounded-lg text-green-accent text-lg" style={iconTile}>
+            <span className="shrink-0 grid place-items-center h-8 w-8 rounded-lg text-ink-muted text-lg" style={iconTile}>
               <PrincipleIcon lever={lever.lever} />
             </span>
             <h3 className="flex-1 min-w-0 font-serif text-base sm:text-lg text-text-primary leading-tight truncate group-hover:text-green-accent transition-colors">
@@ -96,7 +96,7 @@ export function PrincipleCard({
             <ol className="space-y-2.5 mb-4">
               {examples.map((ex, i) => (
                 <li key={`${ex.billId}-${i}`} className="flex gap-2.5">
-                  <span className="mt-0.5 shrink-0 grid place-items-center h-5 w-5 rounded-full border border-green-accent/40 text-green-accent text-[11px] font-medium tabular-nums">
+                  <span className="mt-0.5 shrink-0 grid place-items-center h-5 w-5 rounded-full border border-rule text-ink-muted text-[11px] font-medium tabular-nums">
                     {i + 1}
                   </span>
                   <div className="min-w-0">
@@ -129,7 +129,7 @@ export function PrincipleCard({
                     </span>
                   )}
                   {lever.feeImpact.bonus && (
-                    <span className="text-xs rounded-full border border-green-accent/40 bg-green-dark/20 px-2 py-0.5 text-green-accent">
+                    <span className="text-xs rounded-full border border-rule bg-surface px-2 py-0.5 text-ink-muted">
                       ↓ Lowers
                     </span>
                   )}
@@ -171,12 +171,12 @@ export function PrincipleCard({
 
         {/* ---- BACK ---- */}
         <div
-          className={`${faceCls} border-green-accent/50 [transform:rotateY(180deg)] ${flipped ? '' : 'pointer-events-none'}`}
+          className={`${faceCls} border-rule [transform:rotateY(180deg)] ${flipped ? '' : 'pointer-events-none'}`}
           style={faceAccent}
           aria-hidden={!flipped}
         >
           <div style={headerStyle} className="shrink-0 w-full flex items-center gap-3 px-5 sm:px-6">
-            <span className="shrink-0 grid place-items-center h-8 w-8 rounded-lg text-green-accent text-lg" style={iconTile}>
+            <span className="shrink-0 grid place-items-center h-8 w-8 rounded-lg text-ink-muted text-lg" style={iconTile}>
               <PrincipleIcon lever={lever.lever} />
             </span>
             <button
@@ -199,7 +199,7 @@ export function PrincipleCard({
 
           <div className="flex-1 flex flex-col min-h-0 px-5 sm:px-6 pb-5 sm:pb-6 pt-2">
             {lever.evidence && lever.evidence.quote && (
-              <blockquote className="border-l-2 border-green-accent/40 pl-3 text-text-muted text-xs italic leading-relaxed mb-3">
+              <blockquote className="border-l-2 border-rule pl-3 text-text-muted text-xs italic leading-relaxed mb-3">
                 “{lever.evidence.quote}”
               </blockquote>
             )}

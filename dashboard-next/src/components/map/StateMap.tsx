@@ -48,14 +48,16 @@ export function StateMap({ data, selectedState, highlightState, onStateClick, he
                 const count = abbr ? (data[abbr] ?? 0) : 0;
                 const fill = fillFor(count, palette);
                 const outlined = isOutlined(abbr);
-                const strokeWidth = abbr === selectedState ? 2.25 : outlined ? 1.75 : 0.75;
+                // DESIGN.md §7.4: selected (and the table-row preview) = 2px ink; hover = 2px action.
+                const hoverOnly = !!abbr && abbr === hover && abbr !== selectedState && abbr !== highlightState;
+                const strokeWidth = outlined ? 2 : 1;
 
                 return (
                   <Geography
                     key={geo.rsmKey}
                     geography={geo}
                     fill={fill}
-                    stroke={outlined ? palette.outline : palette.stroke}
+                    stroke={hoverOnly ? palette.hover : outlined ? palette.outline : palette.stroke}
                     strokeWidth={strokeWidth}
                     onClick={() => abbr && onStateClick?.(abbr)}
                     onMouseEnter={() => abbr && setHover(abbr)}

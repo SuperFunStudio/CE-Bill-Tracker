@@ -10,6 +10,8 @@ import { EU_MEMBER_IDS, codeForIso } from '@/components/map/RegionInsetMap';
 import { regionLabel } from './RegionFilter';
 import { fetchLawsInForce } from '@/lib/api';
 import { track } from '@/lib/analytics';
+import { fillFor, mapPalette } from '@/lib/mapScale';
+import { MapLegend } from '@/components/map/MapLegend';
 
 /**
  * World choropleth of circular-economy laws in force, by jurisdiction — the cross-region overview the
@@ -49,9 +51,9 @@ function regionCodeForCountry(id: string): string | undefined {
 export function WorldCoverageMap() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const accent = isDark ? '#f3bcc3' : '#1e6ae9';
-  const stroke = isDark ? '#111827' : '#f8f9fa';
-  const land = isDark ? '#1f2937' : '#e5e7eb';
+  // The site-wide choropleth (lib/mapScale, DESIGN.md §7.4): five rose classes, rule outlines, hover
+  // as an action outline rather than a fill change.
+  const palette = useMemo(() => mapPalette(isDark), [isDark]);
 
   const { setRegions } = useRegion();
   const [topo, setTopo] = useState<any>(TOPO_CACHE);
@@ -93,7 +95,7 @@ export function WorldCoverageMap() {
     };
   }, [counts]);
 
-  const { projection, max, totals } = useMemo(() => {
+  const { projection, totals } = useMemo(() => {
     if (!topo || !counts) return { projection: null, geographies: [] as any[], max: 0, totals: { jur: 0, laws: 0 } };
     const fc: any = feature(topo, topo.objects.countries);
     const drawn = fc.features.filter((f: any) => String(f.id) !== ANTARCTICA);
@@ -115,10 +117,7 @@ export function WorldCoverageMap() {
   if (error) return <p className="text-sm text-error">{error}</p>;
   if (!topo || !counts || !pathGen) return <div className="h-[380px] w-full animate-pulse rounded-lg bg-bg-tertiary" />;
 
-  // sqrt tint so the long tail (3 … 1500) stays legible instead of everything but the US washing out.
-  const tint = (n: number): string => (n <= 0 || max <= 0)
-    ? land
-    : `color-mix(in srgb, ${accent} ${(15 + 80 * Math.sqrt(n / max)).toFixed(1)}%, ${land})`;
+  const tint = (n: number): string => fillFor(n, palette);
 
   return (
     <div className="space-y-3">
@@ -148,8 +147,8 @@ export function WorldCoverageMap() {
                     key={geo.rsmKey}
                     geography={geo}
                     fill={tint(n)}
-                    stroke={stroke}
-                    strokeWidth={0.4}
+                    stroke={palette.stroke}
+                    strokeWidth={1}
                     onMouseEnter={() => n > 0 && region && setHover({ name, region, count: n })}
                     onMouseLeave={() => setHover(null)}
                     onClick={clickable ? go : undefined}
@@ -161,7 +160,7 @@ export function WorldCoverageMap() {
                     } : undefined}
                     style={{
                       default: { outline: 'none', cursor: clickable ? 'pointer' : 'default' },
-                      hover: { outline: 'none', fill: clickable ? accent : tint(n), fillOpacity: clickable ? 0.85 : 1 },
+                      hover: { outline: 'none', stroke: clickable ? palette.hover : palette.stroke, strokeWidth: clickable ? 2 : 1 },
                       pressed: { outline: 'none' },
                     }}
                   />
@@ -185,11 +184,7 @@ export function WorldCoverageMap() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs text-text-muted">
-          <span>Fewer</span>
-          <span className="h-2.5 w-28 rounded-full" style={{ background: `linear-gradient(to right, ${land}, ${accent})` }} />
-          <span>More laws in force</span>
-        </div>
+        <MapLegend palette={palette} showUntracked={false} />
         <p className="text-xs text-text-secondary">
           <span className="font-semibold text-text-primary">{totals.jur}</span> jurisdictions ·{' '}
           <span className="font-semibold text-text-primary">{totals.laws.toLocaleString()}</span> CE laws in force

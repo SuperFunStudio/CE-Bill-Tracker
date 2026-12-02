@@ -217,8 +217,8 @@ export function RegionInsetMap({
                     key={geo.rsmKey}
                     geography={geo}
                     fill={fill}
-                    stroke={outlined ? palette.outline : palette.stroke}
-                    strokeWidth={outlined ? 1.75 : 0.5}
+                    stroke={outlineSet.has(id) ? palette.outline : outlined ? palette.hover : palette.stroke}
+                    strokeWidth={outlined ? 2 : 1}
                     onClick={clickable ? select : undefined}
                     onMouseEnter={on ? () => setHover(id) : undefined}
                     onMouseLeave={on ? () => setHover(h => (h === id ? null : h)) : undefined}

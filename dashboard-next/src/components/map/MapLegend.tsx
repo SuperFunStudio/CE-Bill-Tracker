@@ -9,7 +9,7 @@ import { ENACTED_BINS, MAP_METRIC, binLabel, hatchBackground, type MapPalette } 
 export function MapLegend({
   palette, showUntracked = true, className = '',
 }: { palette: MapPalette; showUntracked?: boolean; className?: string }) {
-  const chip = 'inline-block h-2.5 w-4 rounded-[2px] border border-black/5 dark:border-white/10';
+  const chip = 'inline-block h-2.5 w-4 rounded-[2px] border border-rule';
   return (
     <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-meta text-text-muted ${className}`}>
       <span className="field-label">{MAP_METRIC}</span>

@@ -9,8 +9,8 @@
 // levels spread across the ramp.
 //
 // Encoding rules (see the Explore redesign notes):
-//  - Colour means "more enacted laws" and nothing else. Selection and hover are an OUTLINE, never a
-//    fill change, so the accent never doubles as "selected".
+//  - Colour means "more enacted laws" and nothing else. Selection (ink) and hover (action) are an
+//    OUTLINE, never a fill change.
 //  - "Not tracked" (we ingest nothing there) is hatched, with its own legend swatch, so it can't be
 //    mistaken for the lightest data bin. Tracked-but-zero is the plain land fill.
 
@@ -34,42 +34,49 @@ export function binLabel(i: number): string {
   return next === undefined ? `${lo}+` : `${lo}–${next - 1}`;
 }
 
-// Mix weight of the accent over the land base for each bin. Starts high enough (0.3) that the lightest
-// data bin separates clearly from plain land, and steps evenly to the full accent.
-const BIN_WEIGHT = [0.3, 0.47, 0.64, 0.82, 1];
-
-type RGB = [number, number, number];
-const hex = (h: string): RGB => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) as RGB;
-const css = ([r, g, b]: RGB) => `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
-const mix = (a: RGB, b: RGB, w: number): RGB => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * w) as RGB;
+// DESIGN.md §7.4: the five-class sequential rose ramp (--atlas-rose-1…5), 1px rule outlines on every
+// unit, hatched "not tracked". Selection is a 2px ink outline and hover a 2px action outline: colour
+// only ever means count. Concrete hex (mirroring tokens.css) because the globe paints to a canvas,
+// which can't resolve CSS variables.
+const LIGHT = {
+  land: '#E1E4E9',      // --atlas-nodata
+  ocean: '#F6F7F9',     // --atlas-surface
+  stroke: '#E1E4E9',    // --atlas-rule
+  hatch: '#848D9A',     // --atlas-border-control
+  outline: '#141A23',   // --atlas-ink
+  hover: '#1D4ED8',     // --atlas-action
+  bins: ['#FBE7EB', '#F6CDD5', '#F0B3BE', '#D9738A', '#A3304E'],
+};
+const DARK = {
+  land: '#2C3A50',
+  ocean: '#172131',
+  stroke: '#2C3A50',
+  hatch: '#6B7CA3',
+  outline: '#EEF2F7',
+  hover: '#7AA2FF',
+  bins: ['#3A2830', '#6B3D4A', '#A35A6E', '#D98A9C', '#F3BCC3'],
+};
 
 export interface MapPalette {
-  /** Land with no enacted laws (tracked, zero). */
+  /** Land with no enacted laws (tracked, zero): --atlas-nodata. */
   land: string;
-  /** Sea / page behind the map. */
+  /** Sea / the panel behind the map: --atlas-surface. */
   ocean: string;
-  /** Hairline between units — the page background, so borders read as gaps. */
+  /** 1px outline on every unit: --atlas-rule. */
   stroke: string;
   /** Hatch line colour for "not tracked". */
   hatch: string;
-  /** Selection / hover outline — the ink colour, deliberately NOT the accent. */
+  /** Selected-unit outline (2px): ink. */
   outline: string;
-  /** The five bin fills, lightest → darkest. Solid colours (not alpha) so SVG, canvas and the legend
-   *  swatches render identically. */
+  /** Hovered-unit outline (2px): action — the unit is clickable. */
+  hover: string;
+  /** The five rose-ramp fills, lightest → darkest in light mode (darkest → palest in dark). */
   bins: string[];
 }
 
 export function mapPalette(isDark: boolean): MapPalette {
-  const land = isDark ? '#273241' : '#e2e8f0';
-  const accent = isDark ? '#f3bcc3' : '#1e6ae9';
-  return {
-    land,
-    ocean: isDark ? '#0b1220' : '#eef2f6',
-    stroke: isDark ? '#111827' : '#f8f9fa',
-    hatch: isDark ? '#4b5563' : '#a8b3c2',
-    outline: isDark ? '#f3f4f6' : '#1a1a2e',
-    bins: BIN_WEIGHT.map(w => css(mix(hex(land), hex(accent), w))),
-  };
+  const t = isDark ? DARK : LIGHT;
+  return { ...t, bins: [...t.bins] };
 }
 
 /** Fill for a count: a bin colour, or the land base for zero. */

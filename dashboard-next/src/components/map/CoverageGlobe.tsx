@@ -247,7 +247,7 @@ export function CoverageGlobe({
       ctx.globalAlpha = 1;
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const outlined: any[] = [];
+      const outlined: { f: any; color: string }[] = [];
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       for (const f of features as any[]) {
         const id = String(f.id);
@@ -255,17 +255,19 @@ export function CoverageGlobe({
         path(f);
         ctx.fillStyle = isTracked(id) ? fillFor(countForCountry(id), palette) : (hatch ?? palette.land);
         ctx.fill();
-        ctx.lineWidth = 0.5;
+        ctx.lineWidth = 1;
         ctx.strokeStyle = palette.stroke;
         ctx.stroke();
-        if (id === hoverIdRef.current || highlightRef.current.has(id)) outlined.push(f);
+        if (highlightRef.current.has(id)) outlined.push({ f, color: palette.outline });
+        else if (id === hoverIdRef.current) outlined.push({ f, color: palette.hover });
       }
-      // Outlines last so a neighbour's hairline never paints over them.
-      for (const f of outlined) {
+      // Outlines last so a neighbour's hairline never paints over them. DESIGN.md §7.4: the table-row
+      // preview / selection is 2px ink, the hovered country 2px action.
+      for (const { f, color } of outlined) {
         ctx.beginPath();
         path(f);
-        ctx.lineWidth = 1.75;
-        ctx.strokeStyle = palette.outline;
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = color;
         ctx.stroke();
       }
 

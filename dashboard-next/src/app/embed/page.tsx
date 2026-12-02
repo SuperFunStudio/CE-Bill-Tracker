@@ -70,7 +70,7 @@ export default function EmbedPage() {
     const c = readConfig();
     setConfig(c);
     setFilters({ ...DEFAULT_FILTERS, ...c.preset });
-    document.documentElement.classList.toggle('dark', c.theme === 'dark');
+    document.documentElement.dataset.theme = c.theme === 'dark' ? 'dark' : 'light';
     setSiteRoot(window.location.origin + '/');
   }, []);
 

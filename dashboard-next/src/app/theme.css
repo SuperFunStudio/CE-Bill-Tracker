@@ -74,7 +74,7 @@
   --material-text: #1d4ed8;  /* blue-700 */
 }
 
-.dark {
+:root[data-theme="dark"] {
   /* Brighter status hues so they clear contrast on the dark surfaces. */
   --status-introduced: #38bdf8;
   --status-committee:  #fbbf24;

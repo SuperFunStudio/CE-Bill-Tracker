@@ -103,18 +103,21 @@ const ORG_JSONLD = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+      <head>
+        {/* Anti-FOUC: set <html data-theme> synchronously, before first paint, so a dark visit never
+            flashes the light surface (DESIGN.md §8.2). An explicit choice in localStorage 'atlas-theme'
+            wins; otherwise the OS preference applies. The pre-2026-12 key 'theme' is carried over once,
+            so visitors who had picked a theme keep it. Mirrors ThemeContext. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage,t=s.getItem('atlas-theme');if(!t){var o=s.getItem('theme');if(o==='dark'||o==='light'){t=o;s.setItem('atlas-theme',o);}s.removeItem('theme');}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#0F1622':'#FFFFFF');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="bg-bg-primary text-text-primary antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }}
-        />
-        {/* Anti-FOUC: apply the saved (or OS-preferred) theme synchronously, BEFORE first paint, so a
-            dark-mode load never flashes the light surface. Runs during HTML parse, ahead of the app.
-            Mirrors ThemeContext's resolution so there's no post-hydration correction. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}if(t==='dark'){document.documentElement.classList.add('dark');}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#111827':'#ffffff');}}catch(e){}})();`,
-          }}
         />
         {/* gtag SHIM — must run during HTML parse, before React hydrates. `window.gtag` only queues
             into dataLayer; the remote gtag/js script below drains that queue when it finishes loading,

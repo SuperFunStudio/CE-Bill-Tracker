@@ -36,7 +36,7 @@
 }
 
 /* ── Dark mode ── */
-.dark {
+:root[data-theme="dark"] {
   --bg-primary:     #111827;
   --bg-secondary:   #1f2937;
   --bg-tertiary:    #0f172a;

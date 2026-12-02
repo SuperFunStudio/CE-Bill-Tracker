@@ -67,10 +67,13 @@ export function formatDate(dateStr: string | null | undefined): string {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
-const STATUS_GREEN = 'bg-green-100 dark:bg-green-900/40 border-green-400 dark:border-green-700/50 text-green-700 dark:text-green-300';
-const STATUS_GRAY = 'bg-gray-100 dark:bg-gray-800 border-border-default text-text-muted';
-const STATUS_DEFAULT = 'bg-bg-primary border-border-default text-text-secondary';
-const STATUS_RED = 'bg-red-100 dark:bg-red-900/40 border-red-400 dark:border-red-700/50 text-red-700 dark:text-red-300';
+// DESIGN.md §6.3: a status tag is a dot plus a mono label, both in one of the four status colors, with
+// no fill. These are the text-color classes; the tag markup lives in components/ui/StatusBadge.
+const STATUS_GREEN = 'text-enacted';
+const STATUS_GRAY = 'text-failed';
+const STATUS_DEFAULT = 'text-moving';
+const STATUS_RED = 'text-failed'; // weakening measures share the failed color (founder decision 2026-12-01)
+const ENDED = new Set(['failed', 'tabled', 'vetoed', 'repealed', 'dead', 'withdrawn', 'expired', 'dormant']);
 
 /**
  * A bill "weakens" the circular economy when it exempts/narrows/repeals/preempts a policy rather
@@ -108,7 +111,7 @@ export function statusBadge(
   const s = (status ?? '').toLowerCase();
   const statusCls = s === 'enacted'
     ? STATUS_GREEN
-    : s === 'failed' || s === 'tabled'
+    : ENDED.has(s)
       ? STATUS_GRAY
       : STATUS_DEFAULT;
   return { cls: statusCls, marker: '', markerCls: '', label: '' };

@@ -47,20 +47,23 @@ import { BillDrilldownPanel } from './BillDrilldownPanel';
 interface StatusConfig {
   key: string;
   label: string;
-  color: string;
+  /** Status color role (DESIGN.md §3.1: four status colors). Stages sharing a role differ by dash. */
+  tone: 'enacted' | 'moving' | 'failed';
+  /** SVG dash pattern; undefined = solid. */
+  dash?: string;
   /** "score" = the goal (enacted); "shot" = upstream pipeline activity. */
   kind: 'score' | 'shot';
 }
 
 // Order matters: legend/toggle order and stacking read top→bottom of the funnel.
 const STATUS_CONFIG: StatusConfig[] = [
-  { key: 'enacted', label: 'Enacted (law)', color: '#16a34a', kind: 'score' },
-  { key: 'introduced', label: 'Introduced', color: '#3b82f6', kind: 'shot' },
-  { key: 'in_committee', label: 'In committee', color: '#f59e0b', kind: 'shot' },
-  { key: 'passed_chamber', label: 'Passed a chamber', color: '#8b5cf6', kind: 'shot' },
-  { key: 'passed', label: 'Passed both chambers', color: '#14b8a6', kind: 'shot' },
-  { key: 'vetoed', label: 'Vetoed', color: '#ef4444', kind: 'shot' },
-  { key: 'failed', label: 'Failed / died', color: '#9ca3af', kind: 'shot' },
+  { key: 'enacted', label: 'Enacted (law)', tone: 'enacted', kind: 'score' },
+  { key: 'introduced', label: 'Introduced', tone: 'moving', dash: '2 3', kind: 'shot' },
+  { key: 'in_committee', label: 'In committee', tone: 'moving', dash: '6 3', kind: 'shot' },
+  { key: 'passed_chamber', label: 'Passed a chamber', tone: 'moving', dash: '10 3 2 3', kind: 'shot' },
+  { key: 'passed', label: 'Passed both chambers', tone: 'moving', kind: 'shot' },
+  { key: 'vetoed', label: 'Vetoed', tone: 'failed', dash: '6 3', kind: 'shot' },
+  { key: 'failed', label: 'Failed / died', tone: 'failed', kind: 'shot' },
 ];
 
 type Mode = 'cumulative' | 'annual';
@@ -78,6 +81,10 @@ export function BillTimelineChart({
   const [drillYear, setDrillYear] = useState<number | null>(null);
 
   const colors = useChartTheme();
+
+  const toneColor = (t: StatusConfig['tone']) =>
+
+    t === 'enacted' ? colors.status.enacted : t === 'moving' ? colors.status.committee : colors.status.dormant;
 
   // Clicking the chart drills the whole year (the timeline is multi-series, so a single point isn't
   // one status); the panel lists every bill active that year with its own status + source link.
@@ -241,7 +248,8 @@ export function BillTimelineChart({
                   type="monotone"
                   dataKey={c.key}
                   name={c.label}
-                  stroke={c.key === 'enacted' ? colors.status.enacted : c.color}
+                  stroke={toneColor(c.tone)}
+                  strokeDasharray={c.dash}
                   strokeWidth={c.kind === 'score' ? 2.5 : 1.75}
                   dot={false}
                   activeDot={{ r: 4 }}
@@ -256,22 +264,21 @@ export function BillTimelineChart({
       <div className="flex flex-wrap gap-2">
         {series.map((c) => {
           const on = visible.has(c.key);
-          const chipColor = c.key === 'enacted' ? colors.status.enacted : c.color;
           return (
             <button
               key={c.key}
               onClick={() => toggle(c.key)}
               aria-pressed={on}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-md border px-3 text-sm transition-colors ${
                 on
-                  ? 'border-border-default bg-bg-secondary text-text-primary'
-                  : 'border-border-default bg-bg-primary text-text-muted opacity-60 hover:opacity-100'
+                  ? 'border-control bg-raised text-ink'
+                  : 'border-rule bg-bg text-ink-subtle hover:text-ink'
               }`}
             >
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ background: on ? chipColor : 'transparent', border: `1.5px solid ${chipColor}` }}
-              />
+              {/* The legend sample is the series' own line: same color role, same dash. */}
+              <svg width="22" height="8" aria-hidden className={on ? '' : 'opacity-50'}>
+                <line x1="1" y1="4" x2="21" y2="4" stroke={toneColor(c.tone)} strokeWidth={c.kind === 'score' ? 2.5 : 1.75} strokeDasharray={c.dash} />
+              </svg>
               {c.label}
             </button>
           );

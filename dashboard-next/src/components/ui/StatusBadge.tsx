@@ -31,17 +31,28 @@ export function StatusBadge({
   const { cls, label } = statusBadge(status, weakening);
   return (
     <span className="inline-flex flex-col gap-0.5">
-      <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-meta font-medium border whitespace-nowrap ${cls}`}
-        title={label || undefined}
-      >
-        {formatStatusLabel(status)}
-      </span>
+      <StatusTag cls={cls} title={label || undefined}>{formatStatusLabel(status)}</StatusTag>
       {showCaption && label && (
-        <span className="text-meta font-medium uppercase tracking-wide text-status-weakens">
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-failed">
           {label}
         </span>
       )}
+    </span>
+  );
+}
+
+/**
+ * DESIGN.md §6.3 status tag: `● IN FORCE`, a 7px dot plus a mono 12px uppercase label, both in the
+ * status color, no fill. Always the word with the dot, never the dot alone.
+ */
+export function StatusTag({ cls, title, children }: { cls: string; title?: string; children: React.ReactNode }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.08em] whitespace-nowrap ${cls}`}
+      title={title}
+    >
+      <span aria-hidden className="inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-current" />
+      {children}
     </span>
   );
 }

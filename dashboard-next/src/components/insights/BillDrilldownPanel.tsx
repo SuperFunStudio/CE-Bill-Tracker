@@ -1,5 +1,6 @@
 'use client';
 
+import { StatusTag } from '@/components/ui/StatusBadge';
 import { useEffect, useState } from 'react';
 import { fetchBills } from '@/lib/api';
 import { formatInstrumentType, fixEncoding, statusBadge } from '@/lib/utils';
@@ -35,9 +36,7 @@ function BillRow({ bill, source }: { bill: BillSummary; source: string }) {
       <div className="flex items-center justify-between gap-2">
         <span className="font-semibold text-text-primary text-sm">{label || `Bill #${bill.id}`}</span>
         {bill.status && (
-          <span className={`shrink-0 rounded-full border px-2 py-0.5 text-meta ${badge.cls}`}>
-            {bill.status.replace(/_/g, ' ')}
-          </span>
+          <StatusTag cls={`shrink-0 ${badge.cls}`}>{bill.status.replace(/_/g, ' ')}</StatusTag>
         )}
       </div>
       {bill.title && (

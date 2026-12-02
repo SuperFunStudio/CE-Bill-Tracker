@@ -23,7 +23,9 @@ import { ScopeOnboarding } from '@/components/scope/ScopeOnboarding';
 // is the same case: it describes how the whole engine works, and its counts are the whole-corpus totals.
 // '/insights' hosts the Regions selector inside its Momentum panel — the only tab whose charts read it.
 // Site-wide, it hovered above a dozen visualizations and changed three of them.
-const FOCUS_ROUTES = ['/circular-economy'];
+// '/estimate' is a client deliverable: a standalone document with its own wordmark header that prints
+// cleanly, so it gets none of the site chrome either.
+const FOCUS_ROUTES = ['/circular-economy', '/estimate'];
 const REGION_BAR_HIDDEN = ['/', '/compliance', '/federal', '/studio', '/ask', '/pricing', '/methodology', '/insights'];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

@@ -130,8 +130,11 @@ function Console({ getToken, adminEmail }: { getToken: GetToken; adminEmail: str
   return (
     <Shell>
       <div className="flex flex-wrap gap-3">
-        <a href="/admin/research" className="rounded-lg border border-green-accent/40 bg-green-dark/10 px-4 py-2 text-sm text-green-accent hover:bg-green-dark/20 transition-colors">
+        <a href="/admin/research" className="inline-flex min-h-[44px] items-center rounded-md border border-action px-4 text-[15px] font-semibold text-action no-underline transition-colors hover:border-action-hover hover:text-action-hover">
           Research &amp; Content →
+        </a>
+        <a href="/admin/estimates" className="inline-flex min-h-[44px] items-center rounded-md border border-action px-4 text-[15px] font-semibold text-action no-underline transition-colors hover:border-action-hover hover:text-action-hover">
+          Exposure Estimates →
         </a>
       </div>
 

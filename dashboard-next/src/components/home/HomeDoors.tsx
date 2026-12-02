@@ -31,7 +31,7 @@ export function HomeDoors({ onEstimate }: { onEstimate: () => void }) {
           id="home-headline"
           className="font-serif text-[36px] font-semibold leading-[1.1] tracking-[-0.01em] text-ink sm:text-[48px]"
         >
-          Know how EPR rules hit your products.
+          See which EPR rules affect your products.
         </h1>
         <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-muted">
           Packaging and product rules in every region we track: who pays, how much and by when.

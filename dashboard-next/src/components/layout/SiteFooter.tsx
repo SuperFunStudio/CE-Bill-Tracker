@@ -19,7 +19,7 @@ export function SiteFooter() {
           <p className="font-serif text-base text-ink">{SITE_NAME}</p>
           {/* The brand tagline lives here (and in the page metadata) rather than under the nav
               wordmark, where the bar's fixed height forced it too small to read. */}
-          <p className="text-meta">{SITE_TAGLINE} · Beta</p>
+          <p className="text-meta">{SITE_TAGLINE}</p>
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-ink-muted">
           <Link href="/about" className="transition-colors hover:text-ink">About</Link>

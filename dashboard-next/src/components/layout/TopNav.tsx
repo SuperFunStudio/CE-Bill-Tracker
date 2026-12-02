@@ -263,7 +263,7 @@ export function TopNav() {
               <AuthButton variant="menu" onNavigate={() => setMenuOpen(false)} />
             </div>
             <div className="text-ink-subtle text-xs text-center pt-2">
-              {SITE_TAGLINE} · Beta
+              {SITE_TAGLINE}
             </div>
           </div>
         </nav>

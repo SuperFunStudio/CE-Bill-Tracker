@@ -8,7 +8,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
-from app.api import access, admin, admin_costs, admin_design, auth_email, bills, alerts, pipeline, health, federal, companies, webhooks, billing, design, user, compliance, referrals, insights, research, evaluate, scope
+from app.api import access, admin, admin_costs, admin_design, auth_email, bills, alerts, pipeline, health, federal, companies, webhooks, billing, design, user, compliance, referrals, insights, research, evaluate, scope, estimates
 from app.api.federal import litigation_router, public_litigation_router
 from app.ratelimit import limiter
 from app.utils.logging_config import configure_logging
@@ -123,3 +123,4 @@ app.include_router(insights.router)
 app.include_router(research.router)
 app.include_router(evaluate.router)
 app.include_router(scope.router)
+app.include_router(estimates.router)

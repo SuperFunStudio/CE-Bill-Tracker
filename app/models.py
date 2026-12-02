@@ -2,6 +2,7 @@ import uuid
 from datetime import date, datetime, timezone
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     Computed,
     Date,
@@ -1437,3 +1438,65 @@ class IngestionCursor(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+
+
+class ExposureEstimate(Base):
+    """A client's SKU-level fee estimate, served as a private page at /estimate/?t=<token>
+    (DESIGN.md §8.5, migration 056). Created by an admin from Category-map rows; `rows` is the
+    page's own shape (see app/api/estimates.EstimateRow). `status` = active | revoked — a revoked
+    estimate 404s on its public link but keeps its history for the admin."""
+
+    __tablename__ = "exposure_estimates"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PG_UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid()
+    )
+    token: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    company_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    regions: Mapped[list] = mapped_column(JSONB, nullable=False, default=list, server_default="[]")
+    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    method_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    as_of: Mapped[date] = mapped_column(Date, nullable=False)
+    rows: Mapped[list] = mapped_column(JSONB, nullable=False, default=list, server_default="[]")
+    # Who the link was sent to, as the admin wants to see it ("Anna, COO"). Admin-only; never served.
+    recipient_label: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="active")
+    created_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class EstimateShareLink(Base):
+    """A sub-link minted when a viewer presses "Share" on an estimate, so opens through it are
+    attributed to that share (migration 056)."""
+
+    __tablename__ = "estimate_share_links"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PG_UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid()
+    )
+    estimate_id: Mapped[uuid.UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("exposure_estimates.id", ondelete="CASCADE"), nullable=False
+    )
+    token: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    created_by_visitor: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class EstimateEvent(Base):
+    """One open / print / share on an estimate page (migration 056). `visitor_id` is a random id the
+    page keeps in the viewer's browser — the only viewer identifier stored (no IP, no user agent)."""
+
+    __tablename__ = "estimate_events"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    estimate_id: Mapped[uuid.UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("exposure_estimates.id", ondelete="CASCADE"), nullable=False
+    )
+    event: Mapped[str] = mapped_column(String(24), nullable=False)
+    visitor_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    share_link_id: Mapped[uuid.UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("estimate_share_links.id", ondelete="SET NULL"), nullable=True
+    )
+    referrer_host: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

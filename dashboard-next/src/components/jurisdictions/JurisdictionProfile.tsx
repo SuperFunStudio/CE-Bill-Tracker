@@ -461,7 +461,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
 function Stat({ label, value, hint, danger, onClick }: { label: string; value: number; hint?: string; danger?: boolean; onClick?: () => void }) {
   const inner = (
     <>
-      <div className={`font-serif text-2xl tabular-nums ${danger ? 'text-urgency-high' : 'text-text-primary'}`}>{value}</div>
+      <div className={`font-serif text-2xl lining-nums proportional-nums ${danger ? 'text-urgency-high' : 'text-text-primary'}`}>{value}</div>
       <div className="text-xs text-text-muted">{label}</div>
     </>
   );

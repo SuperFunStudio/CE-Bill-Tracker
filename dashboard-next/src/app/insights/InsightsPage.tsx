@@ -20,6 +20,7 @@ import Link from 'next/link';
 import { fetchBillTimeline } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import type { BillTimelinePoint } from '@/lib/types';
+import { formatCount } from '@/lib/format';
 
 // Tabs group the visualizations so the page isn't one long scroll.
 //
@@ -179,12 +180,12 @@ export default function InsightsPage() {
           {stats && (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <Stat
-                value={stats.enacted.toLocaleString()}
+                value={formatCount(stats.enacted)}
                 label="Circular-economy laws enacted to date"
               />
               {stats.latestIntro.year > 0 && (
                 <Stat
-                  value={stats.latestIntro.count.toLocaleString()}
+                  value={formatCount(stats.latestIntro.count)}
                   label={`Bills introduced in ${stats.latestIntro.year} so far`}
                 />
               )}

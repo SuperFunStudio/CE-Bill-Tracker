@@ -13,6 +13,7 @@ import {
 import { fetchFeeSummary } from '@/lib/api';
 import { ChartError, ChartSkeleton, useChartTheme } from '@/lib/charts/theme';
 import type { FeeAmountsSummary } from '@/lib/types';
+import { formatCount } from '@/lib/format';
 
 /**
  * "Bill-sourced fees across jurisdictions" — a horizontal bar of how many cited fee facts we've
@@ -75,10 +76,10 @@ export function FeeCoverageChart() {
     <div className="space-y-4">
       {/* Headline stats — the breadth pitch. */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Stat value={jurisdictions.toLocaleString()} label="Regions with fee data" />
-        <Stat value={summary.bills_with_fees.toLocaleString()} label="Laws with a stated fee" />
-        <Stat value={summary.numeric_rate_entries.toLocaleString()} label="Cited fee amounts" />
-        <Stat value={summary.bills_with_numeric.toLocaleString()} label="Laws with a numeric fee" />
+        <Stat value={formatCount(jurisdictions)} label="Regions with fee data" />
+        <Stat value={formatCount(summary.bills_with_fees)} label="Laws with a stated fee" />
+        <Stat value={formatCount(summary.numeric_rate_entries)} label="Cited fee amounts" />
+        <Stat value={formatCount(summary.bills_with_numeric)} label="Laws with a numeric fee" />
       </div>
 
       <ResponsiveContainer width="100%" height={Math.max(200, rows.length * 26)}>
@@ -96,7 +97,7 @@ export function FeeCoverageChart() {
       </ResponsiveContainer>
 
       <p className="text-xs text-text-muted leading-relaxed">
-        {summary.total_rate_entries.toLocaleString()} fee entries across {jurisdictions} regions,
+        {formatCount(summary.total_rate_entries)} fee entries across {jurisdictions} regions,
         each cited to the enacting text. Composition: {kindComposition}. Top {Math.min(TOP_N, summary.by_region.length)} regions
         shown. Every amount is what the <em>law itself states</em> — most per-tonne producer rates are set later by the
         PRO/agency, so a law more often states a registration fee, a revenue threshold, or that fees are eco-modulated.

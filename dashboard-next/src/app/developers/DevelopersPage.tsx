@@ -6,6 +6,7 @@ import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { fetchBillTextCoverage, fetchFeeSummary } from '@/lib/api';
 import { track } from '@/lib/analytics';
+import { formatCount } from '@/lib/format';
 
 // Developer docs — the public API surface, drafted for the "Developers — build on the data" buyer.
 // Read endpoints are open + rate-limited today (no key); write/LLM endpoints (evaluate, ask) are Pro.
@@ -107,8 +108,8 @@ function CorpusStats() {
       .then(([coverage, fees]) => {
         if (!live) return;
         setStats([
-          { label: 'bills tracked', value: coverage.total_bills.toLocaleString() },
-          { label: 'cited fee rates', value: fees.total_rate_entries.toLocaleString() },
+          { label: 'bills tracked', value: formatCount(coverage.total_bills) },
+          { label: 'cited fee rates', value: formatCount(fees.total_rate_entries) },
           { label: 'jurisdictions with fee data', value: String(fees.by_region.length) },
           { label: 'currencies', value: String(fees.by_currency.length) },
         ]);

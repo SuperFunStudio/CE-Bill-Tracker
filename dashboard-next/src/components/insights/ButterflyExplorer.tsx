@@ -10,6 +10,7 @@ import {
   type ButterflyStepId, type ButterflyUnplacedId,
 } from './ButterflyDiagram';
 import { track } from '@/lib/analytics';
+import { formatCount } from '@/lib/format';
 
 /**
  * The zoomable butterfly: the diagram, and behind every step its bills as dots. Click a step to open it
@@ -225,7 +226,7 @@ export function ButterflyExplorer({
               ) : (
                 <span className="px-1 font-medium text-text-primary">{c.label}</span>
               )}
-              <span className="font-mono text-xs text-text-muted">{c.n.toLocaleString()}</span>
+              <span className="font-mono text-xs text-text-muted">{formatCount(c.n)}</span>
             </span>
           ))}
         </nav>
@@ -292,7 +293,7 @@ export function ButterflyExplorer({
                           {g.label}{level === 1 ? ' ›' : ''}
                         </text>
                         <text x={g.cx} y={g.cy - g.rad - 6} textAnchor="middle" style={{ fontSize: width < 640 ? 11.5 : 13, fill: 'var(--text-muted)', fontFamily: 'var(--atlas-font-mono)' }}>
-                          {g.bills.length.toLocaleString()} · {g.bills.filter(b => sgroup(b) === 'enacted').length.toLocaleString()} in force
+                          {formatCount(g.bills.length)} · {formatCount(g.bills.filter(b => sgroup(b) === 'enacted').length)} in force
                         </text>
                       </g>
                       {sorted.map((b, i) => {
@@ -344,7 +345,7 @@ export function ButterflyExplorer({
           </div>
           <h3 className="font-serif text-lg text-text-primary">
             {[stepName, fam && l1.label(fam), jur && jurName(jur)].filter(Boolean).join(' · ')}
-            <span className="ml-2 font-sans text-sm text-text-muted">{listed.length.toLocaleString()} of {focus.length.toLocaleString()}</span>
+            <span className="ml-2 font-sans text-sm text-text-muted">{formatCount(listed.length)} of {formatCount(focus.length)}</span>
           </h3>
           <ul className="divide-y divide-border-default rounded-lg border border-border-default">
             {listed.slice(0, shown).map(b => (
@@ -362,7 +363,7 @@ export function ButterflyExplorer({
           </ul>
           {listed.length > shown && (
             <button type="button" onClick={() => setShown(s => s + 30)} className="mx-auto block rounded-md border border-border-default px-4 py-1.5 text-sm text-text-secondary hover:text-text-primary">
-              Show {Math.min(30, listed.length - shown)} more of {(listed.length - shown).toLocaleString()}
+              Show {Math.min(30, listed.length - shown)} more of {formatCount(listed.length - shown)}
             </button>
           )}
         </div>

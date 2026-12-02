@@ -15,6 +15,7 @@ import { AskHistorySection } from '@/components/research/AskHistorySection';
 import { useAuth } from '@/components/auth/AuthContext';
 import { formatCost, fixEncoding, formatDate, daysUntil, STATE_NAMES } from '@/lib/utils';
 import type { CompanyObligation, CompanyObligationsResponse, FinancialStakes } from '@/lib/types';
+import { formatCount } from '@/lib/format';
 
 // ─── Obligations View ("Are you affected + here's your next deadline") ───────
 
@@ -116,7 +117,7 @@ function fmtUsd(n: number | null | undefined): string {
   if (n == null) return '—';
   if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}m`;
   if (n >= 1_000) return `$${Math.round(n / 1_000)}k`;
-  return `$${Math.round(n).toLocaleString()}`;
+  return `$${formatCount(Math.round(n))}`;
 }
 
 /** Portfolio "what's at stake" hero. Leads with the statutory penalty (grounded), then
@@ -573,7 +574,7 @@ function CompanyView() {
             <div className="flex flex-wrap gap-4 text-xs text-text-muted mt-2">
               {company.hq_state && <span>HQ: <span className="text-text-secondary">{company.hq_state}</span></span>}
               {company.total_annual_volume_tonnes != null && (
-                <span>Volume: <span className="text-text-secondary">{company.total_annual_volume_tonnes.toLocaleString()} t/yr</span></span>
+                <span>Volume: <span className="text-text-secondary">{formatCount(company.total_annual_volume_tonnes)} t/yr</span></span>
               )}
               {company.naics_codes && company.naics_codes.length > 0 && (
                 <span>NAICS: <span className="text-text-secondary">{company.naics_codes.slice(0, 3).join(', ')}</span></span>
@@ -586,7 +587,7 @@ function CompanyView() {
                 {company.materials.map(m => (
                   <span key={m.id} className="badge-material text-xs px-2 py-0.5 rounded">
                     {m.material_category.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
-                    {m.annual_volume_tonnes != null && ` \u00b7 ${m.annual_volume_tonnes.toLocaleString()}t`}
+                    {m.annual_volume_tonnes != null && ` \u00b7 ${formatCount(m.annual_volume_tonnes)}t`}
                   </span>
                 ))}
               </div>

@@ -326,7 +326,7 @@ export function ButterflyDiagram({
                   x={nd.x}
                   y={withIcon ? nd.y + r * (compact ? 0.6 : 0.5) : nd.y + fs * 0.35}
                   textAnchor="middle"
-                  style={{ fontFamily: serif, fontWeight: 700, fontSize: fs, fill: '#ffffff', fontVariantNumeric: 'tabular-nums' }}
+                  style={{ fontFamily: serif, fontWeight: 700, fontSize: fs, fill: '#ffffff', fontVariantNumeric: 'lining-nums proportional-nums' }}
                 >
                   {fmt(n)}
                 </text>

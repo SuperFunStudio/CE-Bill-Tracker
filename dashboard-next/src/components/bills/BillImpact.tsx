@@ -54,7 +54,7 @@ function OutcomeFigure({ outcome: o }: { outcome: BillOutcome }) {
   return (
     <div className="space-y-1.5">
       {metric && (
-        <p className="font-serif text-2xl leading-tight text-ink tabular-nums sm:text-3xl">
+        <p className="font-serif text-2xl leading-tight text-ink lining-nums proportional-nums sm:text-3xl">
           {metric}
         </p>
       )}

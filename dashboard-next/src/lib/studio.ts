@@ -25,6 +25,7 @@ import {
   type ModulationRule,
   type PackageAttributes,
 } from './feeSchedule';
+import { formatCount } from '@/lib/format';
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:8000').replace(/\/$/, '');
 
@@ -443,7 +444,7 @@ export interface Fmt {
 
 export function makeFmt(currency: CurrencyCode): Fmt {
   const { symbol, minorPerMajor, minorSuffix } = CURRENCY_META[currency];
-  const amount = (n: number) => `${symbol}${Math.round(n).toLocaleString()}`;
+  const amount = (n: number) => `${symbol}${formatCount(Math.round(n))}`;
   return {
     currency,
     symbol,
@@ -453,9 +454,9 @@ export function makeFmt(currency: CurrencyCode): Fmt {
         : m >= minorPerMajor
           ? `${symbol}${(m / minorPerMajor).toFixed(2)}`
           : `${m.toFixed(2)}${minorSuffix}`,
-    rate: (v: number) => `${symbol}${Math.round(v).toLocaleString()}/t`,
+    rate: (v: number) => `${symbol}${formatCount(Math.round(v))}/t`,
     amount,
-    compact: (n: number) => (n >= 10000 ? `${symbol}${Math.round(n / 1000).toLocaleString()}k` : amount(n)),
+    compact: (n: number) => (n >= 10000 ? `${symbol}${formatCount(Math.round(n / 1000))}k` : amount(n)),
   };
 }
 

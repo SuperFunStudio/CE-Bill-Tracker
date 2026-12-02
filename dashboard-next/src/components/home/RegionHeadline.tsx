@@ -109,7 +109,7 @@ export function RegionHeadline({ focus, bills, className = '' }: { focus: Headli
   const body = (
     <>
       <span className="field-label shrink-0">{h.kicker}</span>
-      <span className="font-serif text-lg leading-tight text-text-primary tabular-nums sm:text-xl">{h.figure}</span>
+      <span className="font-serif text-lg leading-tight text-text-primary lining-nums proportional-nums sm:text-xl">{h.figure}</span>
       {/* One line, always: on a phone it drops under the figure and truncates, so the headline never
           costs more than two lines above the first law. */}
       <span className="w-full min-w-0 truncate text-sm text-text-secondary sm:w-auto">{h.text}</span>

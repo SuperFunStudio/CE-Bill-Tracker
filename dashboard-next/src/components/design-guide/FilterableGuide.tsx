@@ -22,6 +22,7 @@ import {
   type GuideResponse,
   type GuideSignal,
 } from '@/lib/designGuide';
+import { formatCount } from '@/lib/format';
 
 type GetToken = () => Promise<string | null>;
 
@@ -84,7 +85,7 @@ function formatThreshold(value: number, unit: string | null): string {
   if (/year|date|deadline/i.test(u) || (Number.isInteger(value) && value >= 1990 && value <= 2100)) {
     return `by ${value}`;
   }
-  return `${value.toLocaleString()}${u ? ` ${u}` : ''}`;
+  return `${formatCount(value)}${u ? ` ${u}` : ''}`;
 }
 
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -104,12 +105,12 @@ function statesThreshold(action: string | null, value: number): boolean {
  *  reviewed, or a mix (the old "N reviewed; the rest are…" broke when N was the total). */
 function reviewedLine(reviewed: number, total: number): string {
   if (total === 0) return '';
-  if (reviewed >= total) return total === 1 ? 'Reviewed.' : `All ${total.toLocaleString()} reviewed.`;
+  if (reviewed >= total) return total === 1 ? 'Reviewed.' : `All ${formatCount(total)} reviewed.`;
   if (reviewed === 0) return 'All auto-classified; none reviewed yet.';
-  return `${reviewed.toLocaleString()} reviewed · ${(total - reviewed).toLocaleString()} auto-classified.`;
+  return `${formatCount(reviewed)} reviewed · ${formatCount(total - reviewed)} auto-classified.`;
 }
 
-const plural = (n: number, one: string, many: string) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+const plural = (n: number, one: string, many: string) => `${formatCount(n)} ${n === 1 ? one : many}`;
 
 function toggle(list: string[], v: string) {
   return list.includes(v) ? list.filter(x => x !== v) : [...list, v];
@@ -176,9 +177,9 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
       {data && (
         <div className="space-y-1">
           <p className="text-body text-text-secondary">
-            <span className="text-text-primary font-semibold">{data.coverage.signals.toLocaleString()}</span>{' '}
+            <span className="text-text-primary font-semibold">{formatCount(data.coverage.signals)}</span>{' '}
             {data.coverage.signals === 1 ? 'obligation' : 'obligations'} ·{' '}
-            <span className="text-text-primary font-semibold">{data.coverage.laws.toLocaleString()}</span>{' '}
+            <span className="text-text-primary font-semibold">{formatCount(data.coverage.laws)}</span>{' '}
             {filters.lawStatus === 'enacted'
               ? (data.coverage.laws === 1 ? 'law' : 'laws')
               : (data.coverage.laws === 1 ? 'measure' : 'measures')} ·{' '}

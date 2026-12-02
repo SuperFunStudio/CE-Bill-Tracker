@@ -1,3 +1,4 @@
+import { formatCount } from '@/lib/format';
 /**
  * Relatable-scale equivalences for a documented outcome's headline figure.
  *
@@ -53,7 +54,7 @@ const EARTH_CIRCUMFERENCE_KM = 40_075;
 
 /** Round to a precision that matches the magnitude — an approximation shouldn't print six digits. */
 function tidy(n: number): string {
-  if (n >= 100) return Math.round(n).toLocaleString();
+  if (n >= 100) return formatCount(Math.round(n));
   if (n >= 10) return String(Math.round(n));
   if (n >= 1) return n.toFixed(1).replace(/\.0$/, '');
   return n.toFixed(2);

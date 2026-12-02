@@ -16,6 +16,7 @@ import { RegionFilter, REGION_CODES, regionLabel } from '@/components/insights/R
 import { buildShareLink, captureShareLanding, trackShare } from '@/lib/ceShare';
 import { renderShareCard } from '@/lib/svgImage';
 import { track } from '@/lib/analytics';
+import { formatCount } from '@/lib/format';
 
 /**
  * /circular-economy: the butterfly as a single-screen, shareable explorer. One region (or the world) on
@@ -200,7 +201,7 @@ export default function CircularEconomyPage() {
     : mode === 'compare'
       ? `${regionLabel(a)} covers ${covered(aCounts).length} of ${COUNTED.length} circular-economy categories${on}; ${regionLabel(b)} covers ${covered(bCounts).length}.`
       : counts.total
-        ? `${counts.total.toLocaleString()} ${noun}${on} cover ${covered(counts).length} of ${COUNTED.length} circular-economy categories.`
+        ? `${formatCount(counts.total)} ${noun}${on} cover ${covered(counts).length} of ${COUNTED.length} circular-economy categories.`
         : `No ${noun}${on} yet: every category is a gap.`;
 
   // ── actions ──
@@ -339,7 +340,7 @@ export default function CircularEconomyPage() {
             <button key={m ?? 'all'} type="button" aria-pressed={active} onClick={() => pick(setMaterial, 'material', active && m ? null : m, m ?? 'all')}
               className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-xs transition-colors ${
                 active ? 'border-text-primary bg-text-primary text-bg-primary' : 'border-border-default text-text-secondary hover:border-text-muted hover:text-text-primary'}`}>
-              {m ? materialLabel(m) : 'All materials'} <span className={`font-mono ${active ? '' : 'text-text-muted'}`}>{n.toLocaleString()}</span>
+              {m ? materialLabel(m) : 'All materials'} <span className={`font-mono ${active ? '' : 'text-text-muted'}`}>{formatCount(n)}</span>
             </button>
           );
         })}
@@ -372,7 +373,7 @@ export default function CircularEconomyPage() {
                   <div className="flex items-baseline justify-between gap-2">
                     <h2 className="truncate font-serif text-base">{regionLabel(code)}</h2>
                     <span className="shrink-0 text-xs text-text-muted">
-                      <span className="font-mono text-text-primary">{covered(c).length}/{COUNTED.length}</span> steps · <span className="font-mono">{xs.length.toLocaleString()}</span> {noun}
+                      <span className="font-mono text-text-primary">{covered(c).length}/{COUNTED.length}</span> steps · <span className="font-mono">{formatCount(xs.length)}</span> {noun}
                     </span>
                   </div>
                   <div ref={ref} className="min-h-0 flex-1">
@@ -392,7 +393,7 @@ export default function CircularEconomyPage() {
               <div>
                 <h2 className="font-serif text-lg leading-tight">{stepName(step)}</h2>
                 <p className="text-xs text-text-muted">
-                  {panelGroups.map(g => `${g.name ? `${g.name} ` : ''}${g.bills.length.toLocaleString()}`).join(' · ')} {noun}{on}
+                  {panelGroups.map(g => `${g.name ? `${g.name} ` : ''}${formatCount(g.bills.length)}`).join(' · ')} {noun}{on}
                 </p>
               </div>
               <button type="button" onClick={() => setStep(null)} aria-label="Close" className="rounded px-2 text-lg text-text-muted hover:text-text-primary">×</button>
@@ -428,7 +429,7 @@ export default function CircularEconomyPage() {
                   </ul>
                   {g.bills.length > 60 && (
                     <Link href="/" className="mt-1 block text-xs text-[rgb(var(--green-accent))] hover:underline">
-                      {(g.bills.length - 60).toLocaleString()} more in the full explorer →
+                      {formatCount(g.bills.length - 60)} more in the full explorer →
                     </Link>
                   )}
                 </div>

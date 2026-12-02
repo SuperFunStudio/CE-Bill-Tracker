@@ -1,3 +1,4 @@
+import { formatCount } from '@/lib/format';
 /**
  * Formatting for a documented outcome's headline figure — one implementation, four surfaces (the
  * homepage ticker, the Insights impact table, the bill page's impact block, the farewell modal).
@@ -35,7 +36,7 @@ export function outcomeMetricText(o: OutcomeFigure): string | null {
   if (o.metric_display) return o.metric_display;
   if (o.metric_value == null) return null;
 
-  const value = o.metric_value.toLocaleString();
+  const value = formatCount(o.metric_value);
   const unit = o.metric_unit?.trim();
   if (!unit) return value;
 

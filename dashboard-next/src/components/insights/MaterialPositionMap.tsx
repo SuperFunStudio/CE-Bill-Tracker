@@ -1,6 +1,7 @@
 'use client';
 
 import type { MaterialMapPoint, RegimeAxes } from '@/lib/types';
+import { formatCount } from '@/lib/format';
 
 // The value×dispersion quadrant. x = material value (low→high), y = dispersion (low→high). Critical-mass
 // materials cluster top-left (low value, spread thin); incremental-viable bottom-right (high value,
@@ -71,7 +72,7 @@ export function MaterialPositionMap({
             fill={REGIME_COLOR[p.regime] ?? '#888'} opacity={p.you ? 1 : 0.55}
             stroke={p.you ? 'rgb(var(--text-primary))' : 'none'} strokeWidth={p.you ? 2 : 0}
           >
-            <title>{p.material}{p.value_usd_per_tonne != null ? ` · ~$${p.value_usd_per_tonne.toLocaleString()}/t recoverable` : ''}</title>
+            <title>{p.material}{p.value_usd_per_tonne != null ? ` · ~$${formatCount(p.value_usd_per_tonne)}/t recoverable` : ''}</title>
           </circle>
         ))}
         {youPt && (

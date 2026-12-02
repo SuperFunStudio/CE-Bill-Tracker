@@ -63,6 +63,13 @@
 }
 }
 
+/* DESIGN.md §4.4: numbers that get compared use lining, tabular figures — chart axes and tooltips,
+   and mono IDs and counts. Standalone hero figures use proportional lining figures instead (set where
+   they're drawn): tabular spacing gives a comma a full digit's width, which read as "1 , 411". */
+.recharts-wrapper, .recharts-tooltip-wrapper, .font-mono {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
 /* Theme the html element too (not just body): on mobile the area behind the status bar / notch and
    the overscroll "rubber band" zone paint the html background, so without this it flashes white in
    dark mode. Pairs with the pre-paint theme script + <meta name="theme-color"> in layout.tsx. */

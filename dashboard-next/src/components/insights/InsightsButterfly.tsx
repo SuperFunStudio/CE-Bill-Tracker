@@ -8,6 +8,7 @@ import { RegionFilter, REGION_CODES, regionLabel } from './RegionFilter';
 import { BUTTERFLY_NODES, ButterflyDiagram } from './ButterflyDiagram';
 import { ButterflyExplorer } from './ButterflyExplorer';
 import { track } from '@/lib/analytics';
+import { formatCount } from '@/lib/format';
 
 /**
  * Insights "Butterfly" tab: where a jurisdiction's law sits on the circular-economy butterfly.
@@ -118,7 +119,7 @@ export function InsightsButterfly() {
         <div className="space-y-3">
           <p className="text-sm text-text-secondary">
             {oneBills
-              ? <><span className="font-mono text-text-primary">{inScope.toLocaleString()}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched categories have no law. Select a category to see its bills.</>
+              ? <><span className="font-mono text-text-primary">{formatCount(inScope)}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched categories have no law. Select a category to see its bills.</>
               : 'Loading…'}
           </p>
           <ButterflyExplorer
@@ -136,7 +137,7 @@ export function InsightsButterfly() {
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-serif text-lg text-text-primary">{regionLabel(code)}</h3>
                   <span className="text-xs text-text-muted">
-                    {s.data ? <><span className="font-mono text-text-primary">{s.data.total.toLocaleString()}</span> {noun}</> : s.error ? 'unavailable' : '…'}
+                    {s.data ? <><span className="font-mono text-text-primary">{formatCount(s.data.total)}</span> {noun}</> : s.error ? 'unavailable' : '…'}
                   </span>
                 </div>
                 <ButterflyDiagram counts={s.data} compact unit={noun} ariaLabel={`Coverage fingerprint for ${regionLabel(code)}`} />
@@ -180,8 +181,8 @@ function CompareTable({ aName, bName, a, b }: { aName: string; bName: string; a:
               return (
                 <tr key={id} className={`border-b border-border-default last:border-0 ${gap ? 'bg-surface' : ''}`}>
                   <td className="px-3 py-1.5 text-text-secondary">{name}</td>
-                  <td className={`px-3 py-1.5 text-right font-mono ${x ? 'text-text-primary' : 'text-text-muted'}`}>{x ? x.toLocaleString() : '—'}</td>
-                  <td className={`px-3 py-1.5 text-right font-mono ${y ? 'text-text-primary' : 'text-text-muted'}`}>{y ? y.toLocaleString() : '—'}</td>
+                  <td className={`px-3 py-1.5 text-right font-mono ${x ? 'text-text-primary' : 'text-text-muted'}`}>{x ? formatCount(x) : '—'}</td>
+                  <td className={`px-3 py-1.5 text-right font-mono ${y ? 'text-text-primary' : 'text-text-muted'}`}>{y ? formatCount(y) : '—'}</td>
                 </tr>
               );
             })}

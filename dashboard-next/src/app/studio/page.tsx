@@ -59,6 +59,7 @@ import {
   type SaveState,
 } from '@/components/studio/SavedPackages';
 import { track } from '@/lib/analytics';
+import { formatCount } from '@/lib/format';
 
 // ---------------------------------------------------------------------------
 // Currency-aware formatting — the active schedule's Fmt, supplied via context so
@@ -647,7 +648,7 @@ export default function PackagingStudioPage() {
               <p className="mt-2 text-xs text-text-secondary">
                 {hasUnits ? (
                   <>
-                    {fmt.money(t.cents_per_package)}/pkg · {t.units_per_year?.toLocaleString()} units/yr ·
+                    {fmt.money(t.cents_per_package)}/pkg · {(t.units_per_year != null ? formatCount(t.units_per_year) : '')} units/yr ·
                     priced on {activeSchedule.engine.program}
                   </>
                 ) : (

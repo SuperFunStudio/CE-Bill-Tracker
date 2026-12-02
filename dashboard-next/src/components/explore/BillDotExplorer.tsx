@@ -6,6 +6,7 @@ import { formatInstrumentType, fixEncoding } from '@/lib/utils';
 import { regionLabel } from '@/components/insights/RegionFilter';
 import { track } from '@/lib/analytics';
 import { ChevronDownIcon } from '@/components/ui/icons';
+import { formatCount } from '@/lib/format';
 
 /**
  * Homepage-B explorer: the whole (already-filtered) bill set drawn as one mark per bill, grouped by a
@@ -198,7 +199,7 @@ export function BillDotExplorer({ bills }: { bills: BillSummary[] }) {
         >
           Filters <ChevronDownIcon className={`text-sm transition-transform ${moreOpen ? 'rotate-180' : ''}`} />
         </button>
-        <span className="ml-auto text-sm text-text-muted tabular-nums"><b className="text-text-primary font-semibold">{displayBills.length.toLocaleString()}</b> bills</span>
+        <span className="ml-auto text-sm text-text-muted tabular-nums"><b className="text-text-primary font-semibold">{formatCount(displayBills.length)}</b> bills</span>
       </div>
 
       {moreOpen && (

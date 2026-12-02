@@ -90,5 +90,5 @@ export function hatchBackground(p: MapPalette): string {
   return `repeating-linear-gradient(135deg, ${p.hatch} 0 1px, ${p.land} 1px 4px)`;
 }
 
-/** Locale-aware thousands separators everywhere a count is shown. */
-export const fmtCount = (n: number) => n.toLocaleString('en-US');
+/** Thousands separators everywhere a count is shown — the shared en-US formatter (lib/format). */
+export { formatCount as fmtCount } from './format';

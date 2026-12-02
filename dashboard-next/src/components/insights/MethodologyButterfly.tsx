@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useBills } from '@/hooks/useBills';
 import { ButterflyExplorer } from './ButterflyExplorer';
+import { formatCount } from '@/lib/format';
 
 /**
  * The methodology page's opening figure: the whole tracked corpus on the circular-economy butterfly,
@@ -22,7 +23,7 @@ export function MethodologyButterfly() {
     <figure className="space-y-3 rounded-lg border border-border-default bg-bg-secondary p-4 sm:p-5 lg:-mx-24 xl:-mx-40">
       <ButterflyExplorer bills={bills ?? null} haloColor="var(--bg-secondary)" />
       <figcaption className="text-xs text-text-muted leading-relaxed">
-        {bills?.length ? `All ${bills.length.toLocaleString()} tracked measures` : 'Every tracked measure'} on the{' '}
+        {bills?.length ? `All ${formatCount(bills.length)} tracked measures` : 'Every tracked measure'} on the{' '}
         <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer"
           className="text-green-accent hover:underline">Ellen MacArthur Foundation butterfly</a>: technical cycle on the
         right, biological cycle on the left. Each category counts the measures whose instrument, materials or

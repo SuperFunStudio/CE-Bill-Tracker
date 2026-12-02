@@ -26,6 +26,7 @@ import {
 } from '@/lib/charts/theme';
 import { BillDrilldownPanel } from './BillDrilldownPanel';
 import type { BillStancePoint, BillParams } from '@/lib/types';
+import { formatCount } from '@/lib/format';
 
 /**
  * "Policy momentum" — a diverging bar chart that answers "is the field advancing or being rolled
@@ -150,14 +151,14 @@ export function StanceMomentumChart({ regions }: { regions?: string } = {}) {
           <div className="flex flex-wrap items-center gap-4 text-xs">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: advances }} />
-              Advances ({totals.advances.toLocaleString()})
+              Advances ({formatCount(totals.advances)})
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: weakens }} />
-              Weakens ({totals.weakens.toLocaleString()})
+              Weakens ({formatCount(totals.weakens)})
             </span>
             <span className="text-text-muted">
-              {totals.neutral.toLocaleString()} neutral (administrative — not plotted)
+              {formatCount(totals.neutral)} neutral (administrative — not plotted)
             </span>
           </div>
 

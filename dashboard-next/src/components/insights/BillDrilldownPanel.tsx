@@ -6,6 +6,7 @@ import { fetchBills } from '@/lib/api';
 import { formatInstrumentType, fixEncoding, statusBadge } from '@/lib/utils';
 import { track } from '@/lib/analytics';
 import type { BillSummary, BillParams } from '@/lib/types';
+import { formatCount } from '@/lib/format';
 
 /**
  * The drill-down behind every Insights aggregate: given a chart bucket (a timeline year or a momentum
@@ -107,7 +108,7 @@ export function BillDrilldownPanel({ open, onClose, title, subtitle, params, sou
             {subtitle && <p className="mt-0.5 text-xs text-text-muted">{subtitle}</p>}
             {bills && (
               <p className="mt-0.5 text-xs text-text-muted">
-                {bills.length.toLocaleString()} bill{bills.length === 1 ? '' : 's'} · every row links to its source
+                {formatCount(bills.length)} bill{bills.length === 1 ? '' : 's'} · every row links to its source
               </p>
             )}
           </div>

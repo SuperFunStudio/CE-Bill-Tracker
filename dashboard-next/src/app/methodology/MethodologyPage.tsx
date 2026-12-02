@@ -6,6 +6,7 @@ import { useBills, useLawsInForce } from '@/hooks/useBills';
 import { MATERIAL_CATEGORIES } from '@/components/bills/BillFilters';
 import { FAIR_QUESTIONS } from '@/lib/tiers';
 import { MethodologyButterfly } from '@/components/insights/MethodologyButterfly';
+import { formatCount } from '@/lib/format';
 
 // Public engine snapshot. Only observable facts live here — the numbers a reader could verify
 // from the site itself (corpus scale, jurisdiction breadth, the live relevant count). The engine
@@ -69,12 +70,12 @@ export default function MethodologyPage() {
   // relevance count here is the whole corpus rather than the US-only default (which read ~900 low and
   // silently contradicted every other surface). Snapshot-backed, so it's never 0.
   const { data: bills } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
-  const relevant = bills?.length ? bills.length.toLocaleString() : ENGINE.relevant;
+  const relevant = bills?.length ? formatCount(bills.length) : ENGINE.relevant;
   // The globe's headline: enacted laws currently in force, from the same endpoint it shades from.
   // Shown alongside the tracked total so the two figures read as one story, not two conflicting ones.
   const { data: lawsInForce } = useLawsInForce();
   const inForce = lawsInForce?.length
-    ? lawsInForce.reduce((s, p) => s + p.count, 0).toLocaleString()
+    ? formatCount(lawsInForce.reduce((s, p) => s + p.count, 0))
     : ENGINE.inForce;
   // Distinct regions carrying relevant law — the same derivation the pricing page uses, so the FAQ's
   // breadth answer and ENGINE.jurisdictions can't tell two different stories.

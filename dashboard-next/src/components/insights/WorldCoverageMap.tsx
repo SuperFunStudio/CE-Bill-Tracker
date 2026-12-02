@@ -12,6 +12,7 @@ import { fetchLawsInForce } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { fillFor, mapPalette } from '@/lib/mapScale';
 import { MapLegend } from '@/components/map/MapLegend';
+import { formatCount } from '@/lib/format';
 
 /**
  * World choropleth of circular-economy laws in force, by jurisdiction — the cross-region overview the
@@ -175,7 +176,7 @@ export function WorldCoverageMap() {
           {hover ? (
             <span className="text-text-primary">
               <span className="font-semibold">{regionLabel(hover.region)}</span>
-              {' · '}{hover.count.toLocaleString()} law{hover.count === 1 ? '' : 's'} in force
+              {' · '}{formatCount(hover.count)} law{hover.count === 1 ? '' : 's'} in force
             </span>
           ) : (
             <span className="text-text-muted">Hover a region · select to filter</span>
@@ -187,7 +188,7 @@ export function WorldCoverageMap() {
         <MapLegend palette={palette} showUntracked={false} />
         <p className="text-xs text-text-secondary">
           <span className="font-semibold text-text-primary">{totals.jur}</span> jurisdictions ·{' '}
-          <span className="font-semibold text-text-primary">{totals.laws.toLocaleString()}</span> CE laws in force
+          <span className="font-semibold text-text-primary">{formatCount(totals.laws)}</span> CE laws in force
         </p>
       </div>
 

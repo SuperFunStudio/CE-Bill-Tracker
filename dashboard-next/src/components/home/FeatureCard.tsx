@@ -44,14 +44,14 @@ export function BigFigure({ text, tone }: { text: string; tone: string }) {
   const split = splitFigure(text);
   if (!split) {
     return (
-      <p className="font-serif text-4xl leading-tight tabular-nums sm:text-5xl" style={{ color: tone }}>
+      <p className="font-serif text-4xl leading-tight lining-nums proportional-nums sm:text-5xl" style={{ color: tone }}>
         {text}
       </p>
     );
   }
   return (
     <div className="flex items-center gap-x-4">
-      <span className="font-serif text-7xl leading-[0.9] tabular-nums sm:text-8xl" style={{ color: tone }}>
+      <span className="font-serif text-7xl leading-[0.9] lining-nums proportional-nums sm:text-8xl" style={{ color: tone }}>
         {split.value}
       </span>
       {split.unit && (

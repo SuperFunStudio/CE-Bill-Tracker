@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { jurisdictionLabel, type CostLaw, type GuideCosts } from '@/lib/designGuide';
 import { lawName } from './lawName';
+import { formatCount } from '@/lib/format';
 
 const MARKET_PREVIEW = 8;
 const FEE_PREVIEW = 3;
@@ -62,7 +63,7 @@ export function CostStats({ costs }: { costs: GuideCosts }) {
       {items.map((it, i) => (
         <span key={it.label}>
           {i > 0 && ' · '}
-          <span className="text-text-primary font-semibold">{it.n.toLocaleString()}</span> {it.label}
+          <span className="text-text-primary font-semibold">{formatCount(it.n)}</span> {it.label}
         </span>
       ))}
     </span>
@@ -73,9 +74,9 @@ export function CostStats({ costs }: { costs: GuideCosts }) {
 function costDetail(c: GuideCosts): string {
   const s = c.summary;
   const max = s.with_penalty_amount
-    ? ` ${s.with_penalty_amount.toLocaleString()} of the ${s.with_penalty.toLocaleString()} with penalties state a maximum amount.`
+    ? ` ${formatCount(s.with_penalty_amount)} of the ${formatCount(s.with_penalty)} with penalties state a maximum amount.`
     : '';
-  return `${s.laws.toLocaleString()} ${s.laws === 1 ? 'law' : 'laws'} in this view.${max}`;
+  return `${formatCount(s.laws)} ${s.laws === 1 ? 'law' : 'laws'} in this view.${max}`;
 }
 
 export function CostPanel({

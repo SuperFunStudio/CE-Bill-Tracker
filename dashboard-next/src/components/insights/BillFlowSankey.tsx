@@ -4,6 +4,7 @@ import { useBills } from '@/hooks/useBills';
 import { formatInstrumentType } from '@/lib/utils';
 import { regionLabel } from '@/components/insights/RegionFilter';
 import { track } from '@/lib/analytics';
+import { formatCount } from '@/lib/format';
 
 /**
  * Bill-flow Sankey for Insights: how the corpus flows between two dimensions. Two flows —
@@ -126,7 +127,7 @@ export function BillFlowSankey() {
     wrap.querySelectorAll('.hot').forEach((x) => x.classList.remove('hot'));
     if (link) {
       wrap.classList.add('dim'); link.classList.add('hot');
-      tip.innerHTML = `<div class="n">${esc(link.dataset.sl || '')} → ${esc(link.dataset.tl || '')}</div><div class="t">${Number(link.dataset.c).toLocaleString()} bills</div>`;
+      tip.innerHTML = `<div class="n">${esc(link.dataset.sl || '')} → ${esc(link.dataset.tl || '')}</div><div class="t">${formatCount(Number(link.dataset.c))} bills</div>`;
       tip.classList.add('on');
       const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
       let x = e.clientX + 16, ty = e.clientY + 16;

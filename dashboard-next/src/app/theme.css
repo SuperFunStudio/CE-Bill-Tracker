@@ -56,10 +56,13 @@
      uses the --status-* palette above. The ORDER is the colorblind-safety
      mechanism, not cosmetic: it was validated (adjacent-pair OKLab ΔE, CVD +
      normal-vision floors, lightness band) with the dataviz palette validator
-     against the #ffffff / #1f2937 chart surfaces. Do NOT reorder or cycle, and
-     never synthesize a 9th hue — a 9th series folds to "Other" or a facet.
+     against the chart surfaces (#FFFFFF light, #1D2A3D dark). Do NOT reorder or
+     cycle, and never synthesize a 9th hue — a 9th series folds to "Other" or a facet.
+     Slot 1 was blue until 2026-12-01; blue now means "clickable" (DESIGN.md §3.2),
+     so it is magenta, re-validated as a set in both modes. It also stays >=15 ΔE
+     (normal vision) from red, pink and violet in light mode.
      Consumed via useChartTheme() in lib/charts/theme. */
-  --chart-cat-1: #2a78d6;  /* blue    */
+  --chart-cat-1: #c0399a;  /* magenta */
   --chart-cat-2: #008300;  /* green   */
   --chart-cat-3: #e87ba4;  /* magenta */
   --chart-cat-4: #eda100;  /* yellow  */
@@ -75,9 +78,9 @@
 }
 
 :root[data-theme="dark"] {
-  /* Same eight hues, re-stepped for the dark surface (#1f2937) and validated as
-     a set — NOT an automatic flip. See the light block for the ordering rule. */
-  --chart-cat-1: #3987e5;
+  /* Same eight hues, re-stepped for the dark card surface (#1D2A3D) and validated
+     as a set — NOT an automatic flip. See the light block for the ordering rule. */
+  --chart-cat-1: #b83fb8;  /* magenta, cooler than slot 3's pink so the two stay apart */
   --chart-cat-2: #008300;
   --chart-cat-3: #d55181;
   --chart-cat-4: #c98500;

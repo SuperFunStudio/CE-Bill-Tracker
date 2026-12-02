@@ -58,7 +58,7 @@ const CAT_VARS = [
 const FALLBACK: ChartTheme = {
   muted: '#646C78',
   border: '#E1E4E9',
-  categorical: ['#2a78d6', '#008300', '#e87ba4', '#eda100', '#1baf7a', '#eb6834', '#4a3aa7', '#e34948'],
+  categorical: ['#c0399a', '#008300', '#e87ba4', '#eda100', '#1baf7a', '#eb6834', '#4a3aa7', '#e34948'],
   accent: '#F0B3BE',
   status: {
     enacted: '#1E6B4A',

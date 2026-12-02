@@ -71,7 +71,7 @@ const GROUPS: { title: string; blurb: string; endpoints: Endpoint[] }[] = [
   },
   {
     title: 'Analysis (AI)',
-    blurb: 'Structured judgment over the corpus. These accept a request body and are Pro-gated (Bearer token).',
+    blurb: 'Structured judgment over the corpus. These accept a request body and need a free account (Bearer token).',
     endpoints: [
       { method: 'POST', path: '/research/ask', desc: 'Ask a natural-language question over the corpus; returns a cited answer + optional SQL-backed chart.', auth: 'pro' },
       { method: 'POST', path: '/evaluate/bill', desc: 'Score a draft or enacted bill against the regime baseline for its material — where it is strong, where it is thin.', auth: 'pro' },
@@ -195,7 +195,7 @@ export default function DevelopersPage() {
       <Section title="Authentication & limits">
         <ul className="space-y-2 text-ink-muted text-sm leading-relaxed list-disc pl-5">
           <li><strong className="text-ink">Read endpoints</strong> need no auth — they are rate-limited per IP. Fine for prototyping, dashboards, and research.</li>
-          <li><strong className="text-ink">Analysis endpoints</strong> (<code className="text-ink-muted">POST /evaluate/bill</code>, <code className="text-ink-muted">POST /research/ask</code>) run large-model inference and are Pro-gated — pass a Bearer token: <code className="text-ink-muted">Authorization: Bearer &lt;token&gt;</code>.</li>
+          <li><strong className="text-ink">Analysis endpoints</strong> (<code className="text-ink-muted">POST /evaluate/bill</code>, <code className="text-ink-muted">POST /research/ask</code>) run large-model inference and need a free account. Pass a Bearer token: <code className="text-ink-muted">Authorization: Bearer &lt;token&gt;</code>.</li>
           <li><strong className="text-ink">Production use</strong> — higher rate limits, a stable SLA, bulk/webhook delivery, and commercial licensing come with an API plan. Usage-based pricing.</li>
         </ul>
       </Section>
@@ -216,7 +216,7 @@ export default function DevelopersPage() {
                       <div className="flex items-center gap-2 flex-wrap">
                         <code className="text-xs text-ink font-mono">{e.path}</code>
                         {e.auth === 'pro' && (
-                          <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] rounded bg-surface text-moving px-2 py-0.5">Pro</span>
+                          <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] rounded bg-surface text-moving px-2 py-0.5">Account</span>
                         )}
                       </div>
                       <p className="text-xs text-ink-muted mt-0.5 leading-snug">{e.desc}</p>

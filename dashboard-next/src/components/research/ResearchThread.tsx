@@ -9,11 +9,10 @@
  * useResearch()   — the ask state machine (turns, session, relevant-bills paging, walls, restore).
  * ResearchThread  — renders the conversation: each turn's question, cited answer, chart, cited bills,
  *                   and the paginated relevant-bills table on the latest turn. Owns its citation modal.
- * ResearchWall    — the sign-in / upgrade wall shown when the reader hits their access limit.
+ * ResearchWall    — the sign-in wall shown when an anonymous reader has used their free question.
  */
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ReferralUnlock } from '@/components/ui/ReferralUnlock';
 import { CAP, useAuth } from '@/components/auth/AuthContext';
 import { ApiError, askResearch, fetchMyResearchSessions, fetchResearchBills, fetchResearchSession } from '@/lib/api';
 import type { BillSummary, ResearchAnswer, ResearchBillPage, ResearchChart, ResearchCitation } from '@/lib/types';
@@ -689,42 +688,31 @@ function BillPager({ page, busy, onGo }: { page: ResearchBillPage; busy: boolean
   );
 }
 
-/** The sign-in / upgrade wall — shown when the reader hits their ask limit. */
+/** The sign-in wall — shown when an anonymous reader has used their free question. Questions are
+ *  free with an account (no paid tier). 'upgrade' is the API's legacy ask_upgrade_required reply,
+ *  which no account should hit now that every plan carries CAP_ASK; it gets a plain retry line. */
 export function ResearchWall({ wall, onSignIn }: { wall: 'signin' | 'upgrade'; onSignIn: () => void }) {
-  // The way past the wall leads with the free month for sharing, not a payment: a reader who has just
-  // seen their first answer is a likely referrer, and a cold Stripe page here was where people left.
-  // Plans are the second option, and they go to /pricing (context first), never straight to checkout.
   return (
     <div className="rounded-lg border border-rule bg-surface p-5 space-y-4">
       <div className="space-y-1">
         <h2 className="font-serif text-lg text-ink">
-          {wall === 'signin' ? 'Free question used' : 'Continue with Pro'}
+          {wall === 'signin' ? 'Free question used' : 'Question not sent'}
         </h2>
         <p className="text-body text-ink-muted">
           {wall === 'signin'
-            ? 'Create a free account, then share Atlas with a colleague for a free month of Pro, including follow-ups and new questions.'
-            : 'Your free question is saved in My Library. Share Atlas with a colleague for a free month of Pro, including follow-ups and new questions.'}
+            ? 'Questions and follow-ups are free with an account, saved to My Library.'
+            : 'Your earlier questions are saved in My Library. Reload the page and ask again.'}
         </p>
       </div>
-      <div className="max-w-md">
-        <ReferralUnlock
-          source="ask_wall"
-          gateFeature="ask"
-          heading="A free month of Pro"
-          blurb="Your month of Pro starts when a colleague creates a free account with your link. No card required."
-          shareTitle="Ask the Atlas: circular-economy law, answered with citations"
-        />
-      </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        {wall === 'signin' && (
-          <button type="button" onClick={onSignIn} className="text-ink-muted underline-offset-2 hover:text-ink hover:underline">
-            Have an account? Sign in
-          </button>
-        )}
-        <Link href="/pricing" onClick={() => track('cta_click', { entry_source: 'ask_wall_plans' })} className="link-arrow text-ink-muted">
-          See plans
-        </Link>
-      </div>
+      {wall === 'signin' && (
+        <button
+          type="button"
+          onClick={() => { track('cta_click', { entry_source: 'ask_wall_signin' }); onSignIn(); }}
+          className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
+        >
+          Sign in to keep asking
+        </button>
+      )}
     </div>
   );
 }

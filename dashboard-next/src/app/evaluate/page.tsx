@@ -272,7 +272,7 @@ export default function EvaluatePage() {
 
   async function run() {
     if (text.trim().length < 200 || busy) return;
-    // The Pro gate routes anonymous → sign-in and Free → checkout; a subscriber falls through.
+    // Anonymous visitors are routed to sign-in; any account falls through.
     if (!canEvaluate) { gatePro(() => {}, 'evaluate_bill'); return; }
     setBusy(true); setError(null); setResult(null);
     try {
@@ -292,8 +292,8 @@ export default function EvaluatePage() {
     setTitle(SAMPLE_TITLE); setJurisdiction('CA'); setText(SAMPLE_TEXT);
   }
 
-  // Graduated from the admin-only prototype: Pro members use it, everyone else sees what it is and
-  // the way in (require_pro guards the endpoint server-side regardless).
+  // Graduated from the admin-only prototype: any signed-in account uses it; an anonymous visitor sees
+  // what it is and the way in (require_pro, which now means "signed in", guards the endpoint).
   if (authLoading) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-10">
@@ -309,13 +309,13 @@ export default function EvaluatePage() {
           <h1 className="font-serif text-2xl text-ink">Bill strength evaluation</h1>
           <p className="text-ink-muted text-body max-w-xl mx-auto">
             Paste a draft or enacted measure to score it against the intervention regime its target
-            material needs, on the same dimensions as every tracked bill. Pro feature.
+            material needs, on the same dimensions as every tracked bill. Free with an account.
           </p>
           <button
             onClick={() => gatePro(() => {}, 'evaluate_bill')}
             className="inline-block rounded-lg bg-action px-4 py-2 text-sm font-semibold text-bg hover:opacity-90"
           >
-            Unlock with Pro →
+            Sign in to evaluate →
           </button>
         </div>
       </div>
@@ -356,7 +356,6 @@ export default function EvaluatePage() {
         />
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs text-ink-subtle">Pro feature</span>
             <button onClick={loadSample} className="text-xs text-action hover:underline">Load a sample</button>
           </div>
           <button

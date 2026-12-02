@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
-import { PRO, REGION_COUNT_FALLBACK, STUDENT } from '@/lib/tiers';
+import { REGION_COUNT_FALLBACK } from '@/lib/tiers';
 
 /**
  * Tier names below are READ FROM lib/tiers.ts, never typed in. Since 2026-11 the site quotes no
@@ -121,9 +121,10 @@ const GROUPS: Group[] = [
         q: 'How current is the data?',
         a: (
           <>
-            New and updated US bills are pulled from Open States on a regular cycle, with bulk backfills
-            for historical sessions. Coverage is most complete from 2017 onward and usable back to about
-            2009.
+            New and updated US state bills are pulled from Open States on a regular cycle, with bulk
+            backfills for historical sessions. US state coverage is most complete from 2017 onward and
+            usable back to about 2009. EU and national law is updated from each region&apos;s official
+            source.
           </>
         ),
       },
@@ -143,7 +144,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    title: 'Plans and billing',
+    title: 'Engagements and access',
     items: [
       {
         q: 'How do I work with Atlas?',
@@ -163,10 +164,10 @@ const GROUPS: Group[] = [
         q: 'What do I get without paying?',
         a: (
           <>
-            The Bill Explorer and region data: every tracked measure, its status and a link to its source
-            document, in every region. Deadlines, alerts, watch lists, the full Design Guide, the Packaging
-            Studio and Federal Actions require {PRO.label} access. Students get most of the research tools
-            free.
+            Everything on the site. The Bill Explorer and region data need no account: every tracked
+            measure, its status and a link to its source document. A free account adds the deadline
+            calendar, watch lists and alerts, the full Design Guide, the Packaging Studio, Federal Actions
+            and Ask the Atlas.
           </>
         ),
       },
@@ -183,16 +184,6 @@ const GROUPS: Group[] = [
           </>
         ),
       },
-      {
-        q: 'How do I cancel or manage my plan?',
-        a: (
-          <>
-            In <Link href="/account" className="text-action hover:underline">your account</Link>,
-            open <em>Manage plan</em> to reach the billing portal. Update payment details or cancel there.
-            Cancellation stops future renewals; access continues through the end of the paid period.
-          </>
-        ),
-      },
     ],
   },
   {
@@ -202,9 +193,9 @@ const GROUPS: Group[] = [
         q: 'What are watch lists and alerts?',
         a: (
           <>
-            Watch lists ({PRO.label}) follow specific bills and notify you and your team when their status
-            or deadlines change. Alerts ({PRO.label}) email you about new and changing legislation, with
-            custom filters. Free email updates are open to anyone: select regions, materials and topics,
+            Watch lists follow specific bills and notify you and your team when their status or deadlines
+            change. Alerts email you about new and changing legislation, with custom filters. Both come
+            with a free account. Free email updates are open to anyone: select regions, materials and topics,
             confirm the address, and updates arrive when matching legislation moves. Every email has an
             unsubscribe link.
           </>
@@ -215,8 +206,8 @@ const GROUPS: Group[] = [
         a: (
           <>
             Packaging design obligations from enacted EPR and circular-economy law, each citing its source
-            clause. Signed-out visitors see the headline principles; the full guide requires{' '}
-            {STUDENT.label} access or above.
+            clause. Signed-out visitors see the headline principles; the full guide comes with a free
+            account.
           </>
         ),
       },
@@ -261,8 +252,8 @@ const GROUPS: Group[] = [
         a: (
           <>
             No account is needed to browse the Bill Explorer and map or to subscribe to free email updates.
-            An account carries a plan: {STUDENT.label} for the research tools, {PRO.label} for the deadline
-            calendar, watch lists, alerts and export. Sign in with email or Google.
+            A free account adds the deadline calendar, watch lists, alerts, CSV export and Ask the Atlas.
+            Sign in with email, Google or Microsoft.
           </>
         ),
       },
@@ -276,9 +267,10 @@ const GROUPS: Group[] = [
               rel="noopener noreferrer"
               className="text-action hover:underline"
             >
-              Kenny Arnold Design
+              Kenny Arnold
             </a>
-            , with data from Open States.{' '}
+            , a circular economy strategist and product designer, previously a Senior Manager at the Ellen
+            MacArthur Foundation. Data comes from Open States and official EU and national sources.{' '}
             <Link href="/about" className="text-action hover:underline">
               About Atlas Circular →
             </Link>

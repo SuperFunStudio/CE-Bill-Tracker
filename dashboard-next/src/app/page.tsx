@@ -614,16 +614,11 @@ export default function HomePage() {
                 <button
                   onClick={handleExport}
                   disabled={tableBills.length === 0}
-                  title={isPro ? undefined : 'CSV export is a Pro feature'}
+                  title={isPro ? undefined : 'Sign in to export (free account)'}
                   className="inline-flex h-8 items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink disabled:text-ink-subtle"
                 >
                   {!isPro && <LockIcon className="text-xs" />}
                   Export CSV
-                  {!isPro && (
-                    <span className="rounded border border-rule px-1.5 py-px font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
-                      Pro
-                    </span>
-                  )}
                 </button>
               </>
             }

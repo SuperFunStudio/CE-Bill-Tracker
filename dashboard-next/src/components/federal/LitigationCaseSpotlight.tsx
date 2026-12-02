@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/components/auth/AuthContext';
 import { useLitigationCase } from '@/hooks/useFederal';
-import { ReferralUnlock } from '@/components/ui/ReferralUnlock';
 import { SkeletonList } from '@/components/ui/SkeletonList';
 import { formatDate } from '@/lib/utils';
 import { track, trackGateShown } from '@/lib/analytics';
@@ -67,14 +66,14 @@ function ShareCaseButton({ caseId, caseName }: { caseId: number; caseName: strin
  * to: the docket the reader came for, then a way to keep it (share for a month, or sign in).
  */
 export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: number; entitled?: boolean }) {
-  const { user, openAuth } = useAuth();
+  const { openAuth } = useAuth();
   const { data: c, isLoading, isError } = useLitigationCase(caseId);
 
   useEffect(() => {
     // For an unentitled reader the spotlight IS the wall — record it like one so the litigation
     // alert's downstream conversion is comparable to every other gate. A Pro reader gets the same
     // card pinned above the full tracker (see FederalPage), so it's just a view.
-    if (!entitled) trackGateShown('pro', 'litigation_case');
+    if (!entitled) trackGateShown('account', 'litigation_case');
     track('litigation_case_view', { case_id: caseId, entitled });
   }, [caseId, entitled]);
 
@@ -182,42 +181,23 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
         )}
       </div>
 
-      {/* Where the flow ends: keep the rest of the tracker, by sharing or by joining. A member
+      {/* Where the flow ends: the rest of the tracker comes with a free account. A signed-in reader
           already has it — the full tracker renders right below their spotlight. */}
-      {!entitled && <div className="mx-auto w-full max-w-md rounded-panel border border-rule bg-raised p-6 text-center space-y-5">
+      {!entitled && <div className="mx-auto w-full max-w-md rounded-panel border border-rule bg-raised p-6 text-center space-y-4">
         <div>
           <h3 className="font-serif text-lg text-ink mb-1">Every EPR case, not just this one</h3>
           <p className="text-ink-muted text-sm leading-relaxed">
-            The full litigation tracker — every challenge to a state EPR law, scored for preemption
-            risk — plus federal agency actions, is included with a Pro membership.
+            The full litigation tracker (every challenge to a state EPR law, scored for preemption
+            risk) and federal agency actions. Free with an account.
           </p>
         </div>
-        <ReferralUnlock
-          source="litigation_case"
-          gateFeature="litigation_referral_link"
-          shareTitle="Atlas Circular — EPR litigation tracker"
-          shareText={`Following ${c.case_name} and every other challenge to state EPR law:`}
-        />
-        <div className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
-          <span className="h-px flex-1 bg-rule" /> or <span className="h-px flex-1 bg-rule" />
-        </div>
-        <div className="flex justify-center gap-2">
-          {!user && (
-            <button
-              type="button"
-              onClick={openAuth}
-              className="rounded-md border border-rule px-5 py-2 text-sm text-ink-muted hover:text-ink"
-            >
-              Sign in
-            </button>
-          )}
-          <Link
-            href="/pricing"
-            className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
-          >
-            See memberships
-          </Link>
-        </div>
+        <button
+          type="button"
+          onClick={openAuth}
+          className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
+        >
+          Sign in
+        </button>
       </div>}
     </div>
   );

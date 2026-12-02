@@ -64,40 +64,35 @@ async def test_optional_capability_returns_false_rather_than_raising(monkeypatch
 
 
 @pytest.mark.asyncio
-async def test_optional_capability_true_only_for_a_carrying_plan(monkeypatch):
+async def test_every_signed_in_plan_carries_every_capability(monkeypatch):
+    """Dec 2026: no paid tier gates a feature. Any signed-in account, free or a legacy paid seat,
+    carries every capability; only an anonymous caller (covered above) gets the teaser. A legacy
+    Student/Researcher seat must never carry less than a free account."""
     async def _user(_authorization):
         return auth_mod.AuthedUser(uid="u1", email="a@example.com", email_verified=True)
 
     monkeypatch.setattr(auth_mod, "get_current_user", _user)
     monkeypatch.setattr(auth_mod, "is_admin", lambda _u: False)
+    for cap in (CAP_FEDERAL, CAP_INSIGHTS_IMPACT):
+        dep = get_optional_capability(cap)
+        for plan in ("free", "student", "research", "pro", "enterprise"):
+            monkeypatch.setattr(auth_mod, "get_entitlement", _entitlement_returning(plan))
+            assert await dep(authorization="Bearer t", db=None) is True, (cap, plan)
 
-    dep = get_optional_capability(CAP_FEDERAL)
-    for plan, expected in [("pro", True), ("research", False), ("student", False), ("free", False)]:
-        monkeypatch.setattr(auth_mod, "get_entitlement", _entitlement_returning(plan))
-        assert await dep(authorization="Bearer t", db=None) is expected, plan
 
+def test_free_account_without_an_entitlement_row_is_full_access():
+    """A brand-new account has no Entitlement row at all (ent=None); it resolves to the free plan,
+    which now carries the whole set, so is_pro (the shim behind require_pro) is True."""
+    from app.api.auth import PLAN_CAPS, effective_capabilities, is_pro
 
-@pytest.mark.asyncio
-async def test_insights_impact_is_pro_only(monkeypatch):
-    """The Insights briefing room is a Pro feature — what the page has always said and what /pricing
-    sells. CAP_INSIGHTS_IMPACT sat in the Researcher set while nothing enforced it, so the
-    discrepancy was invisible until the capability was wired to a route. Pinned at Pro-only so it
-    can't drift back down without someone deciding to sell it there.
-    """
-    async def _user(_authorization):
-        return auth_mod.AuthedUser(uid="u1", email="a@example.com", email_verified=True)
-
-    monkeypatch.setattr(auth_mod, "get_current_user", _user)
-    monkeypatch.setattr(auth_mod, "is_admin", lambda _u: False)
-    dep = get_optional_capability(CAP_INSIGHTS_IMPACT)
-    for plan, expected in [("pro", True), ("enterprise", True), ("research", False), ("student", False)]:
-        monkeypatch.setattr(auth_mod, "get_entitlement", _entitlement_returning(plan))
-        assert await dep(authorization="Bearer t", db=None) is expected, plan
+    assert effective_capabilities(None) == set(PLAN_CAPS["pro"])
+    assert is_pro(None) is True
 
 
 def test_researcher_keeps_what_it_is_actually_sold_on():
     """The other side of moving CAP_INSIGHTS_IMPACT up: Researcher must not lose the capabilities its
-    pricing card promises (Student's set, plus citation/export workflow which isn't capability-gated).
+    pricing card promised (Student's set, plus citation/export workflow which isn't capability-gated).
+    Now trivially true (every plan carries the full set); kept so a future re-tiering can't undercut it.
     """
     from app.api.auth import CAP_ASK, CAP_DESIGN_GUIDE, CAP_EXPLORE, PLAN_CAPS
 

@@ -133,8 +133,8 @@ export function AuthModal() {
           </h2>
           <p className="text-ink-subtle text-sm mt-1">
             {mode === 'signin'
-              ? 'Access your Pro features and the full Design Guide.'
-              : 'Create a free account — upgrade to Pro when you need the full guide.'}
+              ? 'Access your watchlist, alerts and saved research.'
+              : 'Free. Unlocks the deadline calendar, the full Design Guide, alerts and Ask the Atlas.'}
           </p>
         </div>
 

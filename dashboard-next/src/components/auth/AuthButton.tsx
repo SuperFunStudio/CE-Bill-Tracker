@@ -20,7 +20,9 @@ export function AuthButton({
   variant?: 'bar' | 'menu';
   onNavigate?: () => void;
 } = {}) {
-  const { user, loading, isPro, openAuth, signOut, getToken } = useAuth();
+  const { user, loading, entitlement, openAuth, signOut, getToken } = useAuth();
+  // Only a legacy paid subscriber has a Stripe plan to manage; no new subscriptions are sold.
+  const hasBilling = !!entitlement && entitlement.plan !== 'free';
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -51,16 +53,11 @@ export function AuthButton({
     return (
       <div className="space-y-1">
         <div className="flex items-center gap-2 px-3 py-1">
-          {isPro && (
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">
-              Pro
-            </span>
-          )}
           <span className="text-xs text-ink-subtle truncate">{user.email ?? 'Account'}</span>
         </div>
         <Link href="/account" onClick={onNavigate} className={rowCls}>Account settings</Link>
         <Link href="/watchlist" onClick={onNavigate} className={rowCls}>My watchlist</Link>
-        {isPro && (
+        {hasBilling && (
           <button
             onClick={async () => { onNavigate?.(); try { await openBillingPortal(getToken); } catch {} }}
             className={rowCls}
@@ -97,11 +94,6 @@ export function AuthButton({
         onClick={() => setOpen(o => !o)}
         className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-bg px-3 py-1 text-xs text-ink-muted hover:text-ink transition-colors"
       >
-        {isPro && (
-          <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-0.5">
-            Pro
-          </span>
-        )}
         <span className="max-w-[12ch] truncate">{label}</span>
       </button>
       {open && (
@@ -120,7 +112,7 @@ export function AuthButton({
           >
             My watchlist
           </Link>
-          {isPro && (
+          {hasBilling && (
             <button
               onClick={async () => { setOpen(false); try { await openBillingPortal(getToken); } catch {} }}
               className="block w-full text-left px-3 py-2 text-sm text-ink-muted hover:bg-bg rounded"

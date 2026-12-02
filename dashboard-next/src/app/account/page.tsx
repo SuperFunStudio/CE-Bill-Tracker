@@ -55,13 +55,15 @@ export default function AccountPage() {
             created={formatDate(user.metadata?.creationTime)}
             provider={providerLabel(user.providerData?.[0]?.providerId)}
           />
-          <PlanCard
+          {/* Billing only for a legacy paid subscriber: no plans are sold, and every account has
+              full access, so a free account has nothing to manage here. */}
+          {entitlement && entitlement.plan !== 'free' && <PlanCard
             plan={entitlement?.plan ?? 'free'}
             status={entitlement?.status ?? null}
             periodEnd={entitlement?.current_period_end ?? null}
             founding={!!entitlement?.is_founding}
             getToken={getToken}
-          />
+          />}
           <DataCard />
           <BetaCard />
           <DangerZone
@@ -169,15 +171,7 @@ function PlanCard({
           >
             {busy ? 'Opening…' : 'Manage plan'}
           </button>
-        ) : (
-          <Link
-            href="/pricing"
-            onClick={() => track('account_upgrade')}
-            className="inline-flex items-center gap-2 rounded-lg bg-action text-bg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
-          >
-            See plans →
-          </Link>
-        )}
+        ) : null}
         {isPaid && (
           <p className="text-ink-subtle text-xs mt-2">
             Opens the Stripe portal to update payment, view invoices, or cancel.

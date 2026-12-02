@@ -1,6 +1,5 @@
 'use client';
 import { useState, useMemo, useEffect } from 'react';
-import Link from 'next/link';
 import { useAuth } from '@/components/auth/AuthContext';
 import { useFederalActions, useLitigationCases, useLitigationCase } from '@/hooks/useFederal';
 import { LitigationCaseSpotlight } from '@/components/federal/LitigationCaseSpotlight';
@@ -176,7 +175,7 @@ function LitigationCaseDetail({ caseId }: { caseId: number }) {
 }
 
 export default function FederalPage() {
-  const { isPro, isAdmin, user, openAuth, loading: authLoading } = useAuth();
+  const { isPro, isAdmin, openAuth, loading: authLoading } = useAuth();
   const [instrumentFilter, setInstrumentFilter] = useState('');
   const [materialFilter, setMaterialFilter] = useState('');
   const [riskFilter, setRiskFilter] = useState('');
@@ -253,7 +252,7 @@ export default function FederalPage() {
     );
   }
 
-  // Arrived from a litigation alert without a membership: show them the case. The alert emails go
+  // Arrived from a litigation alert without an account: show them the case. The alert emails go
   // to every active subscription regardless of tier and get forwarded onward, so the one thing this
   // page must not do is answer that link with a bare wall. One case is public; the tracker is not.
   if (!isPro && !isAdmin && deepLinkedCaseId !== null) {
@@ -266,31 +265,26 @@ export default function FederalPage() {
     );
   }
 
-  // Federal Actions is a Pro feature (US-only via the nav's usOnly flag). Non-members get a lock.
+  // Federal Actions needs a free account (US-only via the nav's usOnly flag). Anonymous visitors get
+  // a sign-in card.
   if (!isPro && !isAdmin) {
     return (
       <div className="p-6 max-w-3xl mx-auto space-y-6">
         <DeadlinesTabs />
         <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption and EPR litigation" />
         <div className="surface-card p-6 mt-6 space-y-3 text-center">
-          <h2 className="font-serif text-xl text-ink">Pro feature</h2>
+          <h2 className="font-serif text-xl text-ink">Free with an account</h2>
           <p className="text-ink-muted max-w-xl mx-auto">
-            Federal Register actions, preemption risk and EPR litigation, updated as they move. Included
-            with Pro.
+            Federal Register actions, preemption risk and EPR litigation, updated as they move.
           </p>
           <div className="flex justify-center gap-2 pt-1">
-            {!user && (
-              <button
-                type="button"
-                onClick={openAuth}
-                className="rounded-md border border-rule px-5 py-2 text-sm text-ink-muted hover:text-ink"
-              >
-                Sign in
-              </button>
-            )}
-            <Link href="/pricing" className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90">
-              See memberships
-            </Link>
+            <button
+              type="button"
+              onClick={openAuth}
+              className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
+            >
+              Sign in
+            </button>
           </div>
         </div>
       </div>

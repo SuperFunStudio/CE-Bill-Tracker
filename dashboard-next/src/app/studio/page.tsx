@@ -389,7 +389,7 @@ export default function PackagingStudioPage() {
       ? Math.round((t.annual_fee_usd as number) * (bestSwap.savePkg / t.cents_per_package))
       : null;
 
-  // Packaging Studio is a Pro membership feature (admins see it too). All hooks above already ran.
+  // Packaging Studio needs a free account (admins see it too). All hooks above already ran.
   if (!isPro && !isAdmin) {
     return (
       <div className="p-6 max-w-3xl mx-auto">
@@ -401,24 +401,19 @@ export default function PackagingStudioPage() {
           <GuidesTabs />
         </div>
         <div className="surface-card p-6 mt-6 space-y-3 text-center">
-          <h2 className="font-serif text-xl text-ink">A Pro membership feature</h2>
+          <h2 className="font-serif text-xl text-ink">Free with an account</h2>
           <p className="text-ink-muted max-w-xl mx-auto">
-            The Packaging Studio prices your package against live producer-fee schedules and hands you
-            the exact compliance punch list. It&apos;s included with a Pro membership.
+            The Packaging Studio prices a package against live producer-fee schedules and lists the
+            obligations that apply to it.
           </p>
           <div className="flex justify-center gap-2 pt-1">
-            {!user && (
-              <button
-                type="button"
-                onClick={openAuth}
-                className="rounded-md border border-rule px-5 py-2 text-sm text-ink-muted hover:text-ink"
-              >
-                Sign in
-              </button>
-            )}
-            <Link href="/pricing" className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90">
-              See memberships
-            </Link>
+            <button
+              type="button"
+              onClick={openAuth}
+              className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
+            >
+              Sign in
+            </button>
           </div>
         </div>
       </div>

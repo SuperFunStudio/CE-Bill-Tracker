@@ -7,7 +7,7 @@ import { SkeletonList } from '@/components/ui/SkeletonList';
 import { StarIcon } from '@/components/ui/icons';
 import { GateCard } from '@/components/ui/GateCard';
 import { useAuth } from '@/components/auth/AuthContext';
-import { useWatchlist, FREE_WATCH_LIMIT } from '@/components/watchlist/WatchlistContext';
+import { useWatchlist } from '@/components/watchlist/WatchlistContext';
 import { useBills } from '@/hooks/useBills';
 import {
   getWatchlistPrefs,
@@ -17,10 +17,10 @@ import {
 } from '@/lib/userSettings';
 
 /** The user's watch list — their starred bills + per-account alert preferences. Self-gating:
- *  routes anon→sign-in; a free account sees its bills (up to FREE_WATCH_LIMIT). Lives at the top of /library ("My Library"); the
+ *  routes anon→sign-in; a signed-in account sees its bills. Lives at the top of /library ("My Library"); the
  *  old standalone /watchlist route now redirects here. */
 export function WatchListSection() {
-  const { user, isPro, loading, openAuth } = useAuth();
+  const { user, loading, openAuth } = useAuth();
   const { watched, ready } = useWatchlist();
   const { data: bills = [] } = useBills({ ce_relevant: true, limit: 5000 });
 
@@ -37,7 +37,7 @@ export function WatchListSection() {
         <SkeletonList rows={4} />
       ) : !user ? (
         <GateCard
-          gate="pro"
+          gate="account"
           feature="watchlist"
           outcome="sign_in"
           icon={<StarIcon className="text-2xl text-ink-muted" />}
@@ -59,14 +59,7 @@ export function WatchListSection() {
         </div>
       ) : (
         <>
-          {/* Notification prefs are a Pro control (the endpoint is Pro-gated); a free account's
-              starred bills still alert on status changes by default. */}
-          {isPro ? <NotifyPrefs /> : (
-            <p className="text-sm text-ink-muted">
-              Following {watched.size} of {FREE_WATCH_LIMIT} bills on the free plan.{' '}
-              <Link href="/pricing" className="link-quiet">Track more with Pro</Link>
-            </p>
-          )}
+          <NotifyPrefs />
           <BillTable bills={watchedBills} />
         </>
       )}

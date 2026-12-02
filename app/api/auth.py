@@ -115,10 +115,18 @@ _CAPS_PRO = _CAPS_RESEARCH | {
 
 # plan → the capabilities it carries. Enterprise mirrors Pro on features (its extras are seats/support,
 # handled operationally, not by a feature flag).
+#
+# Dec 2026: no paid tier gates any feature. Atlas sells engagements (Snapshot / Outlook), not
+# subscriptions, so a free signed-in account carries the full set. An anonymous caller still gets
+# only the public/teaser responses (the optional-capability deps return False without a token), so
+# "sign in" is the one remaining gate. Spend stays bounded per account by the /research/ask daily cap
+# and the /evaluate rate limit. The tier names and Stripe plumbing stay for any legacy subscriber.
 PLAN_CAPS: dict[str, frozenset[str]] = {
-    "free": frozenset({CAP_EXPLORE}),
-    "student": frozenset(_CAPS_STUDENT),
-    "research": frozenset(_CAPS_RESEARCH),
+    "free": frozenset(_CAPS_PRO),
+    # Legacy paid tiers keep the full set too: a Student/Researcher seat must never carry less than a
+    # free account does.
+    "student": frozenset(_CAPS_PRO),
+    "research": frozenset(_CAPS_PRO),
     "pro": frozenset(_CAPS_PRO),
     "enterprise": frozenset(_CAPS_PRO),
 }

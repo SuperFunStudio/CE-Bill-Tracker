@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { CAP, useAuth } from '@/components/auth/AuthContext';
+import { useAuth } from '@/components/auth/AuthContext';
 import { fetchMyResearchSessions, type ResearchSessionListItem } from '@/lib/api';
 import { shareSession, unshareSession } from '@/lib/research-admin';
 import { track } from '@/lib/analytics';
@@ -13,8 +13,7 @@ import { track } from '@/lib/analytics';
  * account (no `ask` capability) shows an upgrade nudge, a member sees their threads.
  */
 export function AskHistorySection() {
-  const { user, hasCapability, getToken } = useAuth();
-  const canAsk = hasCapability(CAP.ASK);
+  const { user, getToken } = useAuth();
   const [sessions, setSessions] = useState<ResearchSessionListItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -88,13 +87,6 @@ export function AskHistorySection() {
         </p>
       )}
 
-      {user && !canAsk && sessions && sessions.length > 0 && (
-        <p className="text-ink-muted text-body">
-          Your free question is saved below.{' '}
-          <Link href="/pricing" className="text-action hover:underline">See memberships</Link> to
-          keep asking and build your research history.
-        </p>
-      )}
 
       {error && <p className="text-sm text-error">{error}</p>}
 

@@ -16,7 +16,6 @@ import { useRegion } from '@/components/layout/RegionContext';
 import { RegionFilter } from '@/components/insights/RegionFilter';
 import { useAuth } from '@/components/auth/AuthContext';
 import { LockIcon } from '@/components/ui/icons';
-import Link from 'next/link';
 import { fetchBillTimeline } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import type { BillTimelinePoint } from '@/lib/types';
@@ -106,7 +105,7 @@ export default function InsightsPage() {
   // nav (which /insights no longer renders — see REGION_BAR_HIDDEN in AppShell). It's still the same
   // shared RegionContext, so a selection made here survives a nav to Explore and back.
   const { regions, setRegions, regionsParam: regionsCsv } = useRegion();
-  const { isPro, isAdmin, user, openAuth } = useAuth();
+  const { isPro, isAdmin, openAuth } = useAuth();
 
   const [points, setPoints] = useState<BillTimelinePoint[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -147,9 +146,9 @@ export default function InsightsPage() {
     return { enacted, latestIntro, firstYear: Number.isFinite(firstYear) ? firstYear : null };
   }, [points]);
 
-  // Insights is a Pro membership feature, but a locked door sells nothing — a visitor who can't see
-  // any of it has no way to judge whether it's worth paying for. So non-members get one real chart
-  // rather than a wall: the enacted-laws-over-time view, with the headline figures above it.
+  // The full Insights page needs a free account (no paid tier gates it any more). An anonymous visitor
+  // gets one real chart rather than a wall: the enacted-laws-over-time view, with the headline figures
+  // above it, then a sign-in card naming what the account opens.
   //
   // The teaser is built from data that is ALREADY PUBLIC (/bills/timeline — the same aggregate the
   // pricing ledger sums), not from a softened version of the gated routes. That distinction is what
@@ -202,13 +201,12 @@ export default function InsightsPage() {
           )}
         </section>
 
-        {/* What's behind the gate, named specifically. "Global coverage maps, momentum charts,
-            scorecards" is a list of nouns; saying what each one answers is what makes the price
-            legible to someone deciding. */}
+        {/* What's behind the sign-in, named specifically: saying what each view answers is what makes
+            the account worth creating. */}
         <section className="surface-card p-6 space-y-4">
           <div>
-            <h2 className="font-serif text-xl text-ink">More analysis with Pro</h2>
-            <p className="text-ink-muted text-body mt-1">Included with a Pro membership.</p>
+            <h2 className="font-serif text-xl text-ink">More analysis</h2>
+            <p className="text-ink-muted text-body mt-1">Free with an account.</p>
           </div>
           <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 text-body text-ink-muted">
             {[
@@ -228,22 +226,13 @@ export default function InsightsPage() {
             ))}
           </ul>
           <div className="flex flex-wrap gap-2 pt-1">
-            {!user && (
-              <button
-                type="button"
-                onClick={() => { track('cta_click', { entry_source: 'insights_teaser_signin' }); openAuth(); }}
-                className="rounded-md border border-rule px-5 py-2 text-sm text-ink-muted hover:text-ink"
-              >
-                Sign in
-              </button>
-            )}
-            <Link
-              href="/pricing"
-              onClick={() => track('cta_click', { entry_source: 'insights_teaser_pricing' })}
+            <button
+              type="button"
+              onClick={() => { track('cta_click', { entry_source: 'insights_teaser_signin' }); openAuth(); }}
               className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
             >
-              See memberships
-            </Link>
+              Sign in
+            </button>
           </div>
         </section>
       </div>

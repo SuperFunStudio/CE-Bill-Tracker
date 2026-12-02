@@ -1,10 +1,7 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/components/auth/AuthContext';
-import { startProCheckout } from '@/lib/billing';
-import { upgradeLabel } from '@/lib/tiers';
-import { ReferralUnlock } from '@/components/ui/ReferralUnlock';
 import { track, trackGateShown, trackGateHit } from '@/lib/analytics';
 import { LockIcon } from '@/components/ui/icons';
 
@@ -12,45 +9,27 @@ import { LockIcon } from '@/components/ui/icons';
 const FEATURE = 'upcoming_deadlines';
 
 /**
- * The unlock card shown below the free teaser rows (the soonest few deadlines a non-Pro visitor is
- * allowed to see — the full calendar is served only to Pro, server-side). Two ways out: start the
- * 90-day Pro trial, or share a referral link — when a colleague creates a free account through it, the
- * sharer earns a month of Pro (granted server-side; we poll to flip the gate open).
+ * The sign-in card shown below the teaser rows (the soonest few deadlines an anonymous visitor sees;
+ * the full calendar is served to any signed-in account, server-side). Only anonymous visitors reach
+ * it: no paid tier gates the calendar any more, so the one way through is a free account.
  */
 export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number }) {
-  const { user, openAuth, getToken } = useAuth();
+  const { openAuth } = useAuth();
   const [mounted, setMounted] = useState(false);
-  const [trialBusy, setTrialBusy] = useState(false);
-  const [trialError, setTrialError] = useState<string | null>(null);
 
   useEffect(() => {
     setMounted(true); // triggers the fade-in transition
     // Impression. deadlines_lock_shown is kept alongside the generic gate_shown purely to preserve the
     // existing time series — new analysis should use gate_shown, which every wall now emits.
     track('deadlines_lock_shown', { feature: FEATURE });
-    trackGateShown('pro', FEATURE);
+    trackGateShown('account', FEATURE);
   }, []);
 
-  const startTrial = useCallback(async () => {
-    // This card hand-rolls what useProGate does (openAuth vs startProCheckout), so it never emitted
-    // gate_hit and stayed invisible in the conversion funnel despite being the highest-volume paywall
-    // on the site. Mirror the hook's exact param shape (gate/outcome/feature) so the two are comparable.
-    trackGateHit('pro', user ? 'checkout' : 'sign_in', FEATURE);
-    track('deadlines_lock_cta', { action: 'trial' });
-    if (!user) {
-      openAuth();
-      return;
-    }
-    setTrialError(null);
-    setTrialBusy(true);
-    try {
-      await startProCheckout(getToken);
-      // On success the browser redirects to Stripe; leave the button in its busy state.
-    } catch (e) {
-      setTrialError(e instanceof Error ? e.message : 'Could not start checkout. Please try again.');
-      setTrialBusy(false);
-    }
-  }, [user, getToken, openAuth]);
+  function signIn() {
+    trackGateHit('account', 'sign_in', FEATURE);
+    track('deadlines_lock_cta', { action: 'sign_in' });
+    openAuth();
+  }
 
   return (
     <div
@@ -62,38 +41,20 @@ export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number })
         <div>
           <h2 className="font-serif text-xl text-ink mb-1">
             {lockedCount && lockedCount > 0
-              ? `${lockedCount} more deadline${lockedCount === 1 ? '' : 's'} behind Pro`
-              : 'Unlock every Upcoming Deadline'}
+              ? `${lockedCount} more deadline${lockedCount === 1 ? '' : 's'}`
+              : 'Every upcoming deadline'}
           </h2>
           <p className="text-ink-muted text-sm leading-relaxed">
-            See every EPR compliance deadline across all 50 states on one timeline, filtered to your
-            scope — and never miss a date.
+            Every compliance deadline on one timeline, filtered to your scope. Free with an account.
           </p>
         </div>
 
-        {/* Pro path */}
-        <div className="space-y-1.5">
-          <button
-            onClick={startTrial}
-            disabled={trialBusy}
-            className="w-full rounded-lg bg-action text-bg px-4 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
-          >
-            {trialBusy ? 'Starting…' : user ? upgradeLabel() : 'Sign in to continue'}
-          </button>
-          {trialError && <p className="text-meta text-error">{trialError}</p>}
-        </div>
-
-        <div className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
-          <span className="h-px flex-1 bg-rule" /> or <span className="h-px flex-1 bg-rule" />
-        </div>
-
-        {/* Referral path — shared with the litigation case spotlight; see ReferralUnlock. */}
-        <ReferralUnlock
-          source="deadlines_lock"
-          gateFeature="deadlines_referral_link"
-          shareTitle="Atlas Circular — Upcoming EPR Deadlines"
-          shareText="Track every EPR compliance deadline across all 50 states."
-        />
+        <button
+          onClick={signIn}
+          className="w-full rounded-lg bg-action text-bg px-4 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
+        >
+          Sign in to see all
+        </button>
 
         <Link
           href="/"

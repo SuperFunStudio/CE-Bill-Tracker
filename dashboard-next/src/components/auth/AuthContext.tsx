@@ -14,7 +14,7 @@ import {
 import { auth, googleProvider, microsoftProvider } from '@/lib/firebase';
 import { track, trackGateHit, setUserProperties, setUserId } from '@/lib/analytics';
 import { captureAttribution, attributionParams } from '@/lib/attribution';
-import { startProCheckout, startSignupTrial, billingErrorMessage } from '@/lib/billing';
+import { startSignupTrial } from '@/lib/billing';
 import { attributeReferral, PENDING_REF_KEY } from '@/lib/referrals';
 import { sendBrandedPasswordReset, sendBrandedVerification } from '@/lib/authEmails';
 
@@ -63,6 +63,7 @@ interface AuthState {
   user: User | null;
   loading: boolean;
   entitlement: Entitlement | null;
+  /** Legacy name: true for any signed-in account (no paid tier gates features any more). */
   isPro: boolean;
   /** True if the signed-in account's plan carries `capability` (admins always true). Drives
    *  conditional rendering of tier-gated UI. See app/api/auth.py PLAN_CAPS. */
@@ -371,10 +372,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     user,
     loading,
     entitlement,
-    isPro: !!entitlement?.is_pro,
-    // Admins see everything; otherwise read the plan's capability list from /billing/me.
-    hasCapability: (capability: string) =>
-      isAdmin || !!entitlement?.capabilities?.includes(capability),
+    // No paid tier gates any page (Dec 2026: Atlas sells engagements, not subscriptions). Every
+    // signed-in account carries every capability — the API's free plan does too (app/api/auth.py
+    // PLAN_CAPS), so the API must deploy first. `isPro` keeps its name for the existing call sites
+    // but now means "signed in"; an anonymous visitor is the only one who meets a gate.
+    isPro: !!user,
+    hasCapability: () => isAdmin || !!user,
     isAdmin,
     authModalOpen,
     signupCount,
@@ -407,47 +410,35 @@ export function useAuth(): AuthState {
 }
 
 /**
- * Routes a Pro-only action through the right conversion step: an anonymous visitor is sent to
- * sign-in (a free account is the first gate), a signed-in Free user to Stripe Checkout, and a Pro
- * subscriber runs the action. Returns true only when the action actually ran.
+ * Routes an account-only action: an anonymous visitor is sent to sign-in (a free account), and anyone
+ * signed in runs the action. Returns true only when the action actually ran. (Formerly the Pro gate;
+ * the name stays for its call sites. There is no checkout step any more.)
  */
 export function useProGate(): (action: () => void, feature?: string) => boolean {
-  const { user, isPro, openAuth, getToken, showToast } = useAuth();
+  const { user, openAuth } = useAuth();
   return useCallback(
     (action: () => void, feature?: string) => {
-      // gate_hit captures the conversion decision at every gated feature: did it wall the visitor at
-      // sign-in, send a Free user to checkout, or pass a subscriber through? `feature` says which CTA.
       if (!user) {
-        trackGateHit('pro', 'sign_in', feature ?? 'unlabeled');
+        trackGateHit('account', 'sign_in', feature ?? 'unlabeled');
         openAuth();
         return false;
       }
-      if (!isPro) {
-        trackGateHit('pro', 'checkout', feature ?? 'unlabeled');
-        // startProCheckout redirects to Stripe on success; on failure it rejects. Catch it so a
-        // failed checkout gives the user feedback instead of a dead click + unhandled rejection.
-        startProCheckout(getToken).catch(e => showToast(billingErrorMessage(e)));
-        return false;
-      }
-      trackGateHit('pro', 'allowed', feature ?? 'unlabeled');
+      trackGateHit('account', 'allowed', feature ?? 'unlabeled');
       action();
       return true;
     },
-    [user, isPro, openAuth, getToken, showToast],
+    [user, openAuth],
   );
 }
 
 /**
- * Generalized gate for any capability (Student/Research tiers, not just Pro). Routes an anonymous
- * visitor to sign-in, a signed-in account whose plan lacks the capability to the pricing page (where
- * they pick the right tier — Student edu-PWYW, Research, or Pro), and a holder runs the action.
- * Returns true only when the action ran. For strictly-Pro features, useProGate is the more direct path
- * (it opens Pro Checkout inline); use this for features a lower tier can also unlock.
+ * Capability-named variant of useProGate, kept for its call sites. Every signed-in account carries
+ * every capability, so this is the same sign-in gate.
  */
 export function useCapabilityGate(
   capability: string,
 ): (action: () => void, feature?: string) => boolean {
-  const { user, hasCapability, openAuth } = useAuth();
+  const { user, openAuth } = useAuth();
   return useCallback(
     (action: () => void, feature?: string) => {
       if (!user) {
@@ -455,15 +446,10 @@ export function useCapabilityGate(
         openAuth();
         return false;
       }
-      if (!hasCapability(capability)) {
-        trackGateHit(capability, 'pricing', feature ?? 'unlabeled');
-        if (typeof window !== 'undefined') window.location.href = '/pricing';
-        return false;
-      }
       trackGateHit(capability, 'allowed', feature ?? 'unlabeled');
       action();
       return true;
     },
-    [user, hasCapability, capability, openAuth],
+    [user, capability, openAuth],
   );
 }

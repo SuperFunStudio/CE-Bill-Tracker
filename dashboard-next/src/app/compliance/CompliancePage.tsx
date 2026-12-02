@@ -274,14 +274,11 @@ export default function CompliancePage() {
         )}
         <button
           onClick={handleExport}
-          title={isPro ? undefined : 'CSV export is a Pro feature'}
+          title={isPro ? undefined : 'Sign in to export (free account)'}
           className="ml-auto text-sm text-action hover:underline inline-flex items-center gap-1.5"
         >
           {!isPro && <LockIcon className="text-xs" />}
           ↓ Export CSV
-          {!isPro && (
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-1.5 py-px no-underline">Pro</span>
-          )}
         </button>
       </div>
 

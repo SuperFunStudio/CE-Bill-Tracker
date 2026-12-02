@@ -198,7 +198,7 @@ export function TopNav() {
                 }`}
               >
                 <span>More</span>
-                <span className={`text-[0.6rem] transition-transform ${moreOpen ? 'rotate-180' : ''}`}>▼</span>
+                <span className={`text-xs transition-transform ${moreOpen ? 'rotate-180' : ''}`}>▼</span>
               </button>
               {moreOpen && (
                 <div

@@ -480,7 +480,7 @@ function AnswerChart({ chart }: { chart: ResearchChart }) {
     <div className="rounded-lg border border-rule bg-bg p-4 space-y-3">
       <div className="text-ink-muted font-mono text-xs font-medium uppercase tracking-[0.08em]">{title}</div>
       {body}
-      {footnote && <div className="text-[10px] text-ink-subtle leading-snug pt-1">{footnote}</div>}
+      {footnote && <div className="text-xs text-ink-subtle leading-snug pt-1">{footnote}</div>}
     </div>
   );
 }
@@ -493,7 +493,7 @@ function BarsChart({ chart }: { chart: ResearchChart }) {
   return (
     <>
       {grouped && series && series.length === 2 && (
-        <div className="flex items-center gap-4 text-[11px] text-ink-muted">
+        <div className="flex items-center gap-4 text-xs text-ink-muted">
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-rose-4" />{series[0]}</span>
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-rose-2" />{series[1]}</span>
         </div>
@@ -503,7 +503,7 @@ function BarsChart({ chart }: { chart: ResearchChart }) {
           <div key={b.label} className="flex items-center gap-3">
             <div className="w-48 shrink-0 text-right">
               <div className="text-xs text-ink-muted truncate">{b.label}</div>
-              {b.note && <div className="text-[10px] text-ink-subtle">{b.note}</div>}
+              {b.note && <div className="text-xs text-ink-subtle">{b.note}</div>}
             </div>
             <div className="relative flex-1 h-4 rounded bg-surface overflow-hidden">
               {grouped && b.value2 != null && (

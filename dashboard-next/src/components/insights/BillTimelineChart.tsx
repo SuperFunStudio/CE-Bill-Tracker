@@ -223,7 +223,7 @@ export function BillTimelineChart({
                 label={{
                   value: 'still resolving',
                   position: 'insideTop',
-                  fontSize: 10,
+                  fontSize: 12,
                   fill: colors.muted,
                 }}
               />
@@ -236,7 +236,7 @@ export function BillTimelineChart({
                 label={{
                   value: 'continuous tracking begins',
                   position: 'insideTopLeft',
-                  fontSize: 10,
+                  fontSize: 12,
                   fill: colors.muted,
                 }}
               />

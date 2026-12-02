@@ -789,7 +789,7 @@ function AccessRequestsPanel({ getToken, reloadKey }: { getToken: GetToken; relo
                 <Td>
                   <Pill tone={STATUS_TONE[r.status] ?? 'amber'}>{r.status}</Pill>
                   {r.reviewed_by && (
-                    <span className="block text-ink-subtle text-[11px] mt-0.5">by {r.reviewed_by}</span>
+                    <span className="block text-ink-subtle text-xs mt-0.5">by {r.reviewed_by}</span>
                   )}
                 </Td>
                 <Td className="text-ink-subtle max-w-[16rem]">{r.message || '—'}</Td>

@@ -420,7 +420,7 @@ export default function CircularEconomyPage() {
                         <button type="button" onClick={() => { setOpen(x); track('ce_map_bill_open', { step }); }}
                           className="w-full py-1.5 text-left text-sm hover:text-[rgb(var(--green-accent))]">
                           <span className="line-clamp-2">{x.title}</span>
-                          <span className="block font-mono text-[11px] text-ink-subtle">
+                          <span className="block font-mono text-xs text-ink-subtle">
                             {placeName(x.region, x.state)} · {x.bill_number} · {sgroup(x) === 'enacted' ? 'In force' : sgroup(x) === 'ended' ? 'Ended' : 'Pending'}
                           </span>
                         </button>
@@ -440,7 +440,7 @@ export default function CircularEconomyPage() {
       </div>
 
       {/* Legend + credit. */}
-      <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-rule px-4 py-1.5 text-[11px] text-ink-subtle">
+      <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-rule px-4 py-1.5 text-xs text-ink-subtle">
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-technical" />Technical cycle</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-biological" />Biological cycle</span>
         <span>Number = laws on that step · Hatched = no law</span>

@@ -209,7 +209,7 @@ export default function DevelopersPage() {
               <div className="divide-y divide-rule rounded-lg border border-rule">
                 {g.endpoints.map(e => (
                   <div key={e.path} className="grid grid-cols-[3rem_1fr] gap-3 px-3 py-2.5">
-                    <span className={`text-[10px] font-mono font-semibold self-start mt-0.5 ${e.method === 'POST' ? 'text-moving' : 'text-ink-muted'}`}>
+                    <span className={`text-xs font-mono font-semibold self-start mt-0.5 ${e.method === 'POST' ? 'text-moving' : 'text-ink-muted'}`}>
                       {e.method}
                     </span>
                     <div>

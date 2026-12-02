@@ -97,7 +97,7 @@ export function PrincipleCard({
             <ol className="space-y-2.5 mb-4">
               {examples.map((ex, i) => (
                 <li key={`${ex.billId}-${i}`} className="flex gap-2.5">
-                  <span className="mt-0.5 shrink-0 grid place-items-center h-5 w-5 rounded-full border border-rule text-ink-muted text-[11px] font-medium tabular-nums">
+                  <span className="mt-0.5 shrink-0 grid place-items-center h-5 w-5 rounded-full border border-rule text-ink-muted text-xs font-medium tabular-nums">
                     {i + 1}
                   </span>
                   <div className="min-w-0">

@@ -278,7 +278,7 @@ function TagChip({ on, label, onClick }: { on: boolean; label: string; onClick: 
     <button
       onClick={onClick}
       aria-pressed={on}
-      className={`rounded-md border px-2 py-px text-[11px] ${on ? 'border-action bg-green-dark/20 text-ink' : 'border-rule text-ink-subtle'}`}
+      className={`rounded-md border px-2 py-px text-xs ${on ? 'border-action bg-green-dark/20 text-ink' : 'border-rule text-ink-subtle'}`}
     >
       {label}
     </button>

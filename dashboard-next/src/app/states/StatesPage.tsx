@@ -372,7 +372,7 @@ function StandingRow({ rank, code, name, href, primary, secondary, barPct, tag, 
             {tag}
           </span>
         )}
-        {note && <span className="shrink-0 text-[10px] text-ink-subtle whitespace-nowrap hidden md:inline">{note}</span>}
+        {note && <span className="shrink-0 text-xs text-ink-subtle whitespace-nowrap hidden md:inline">{note}</span>}
         <span className="hidden sm:block w-14 h-2 rounded-sm overflow-hidden bg-surface shrink-0" title={`${Math.round(barPct)}%`}>
           <span className="block h-full" style={{ width: `${Math.min(100, barPct)}%`, backgroundColor: 'var(--atlas-rose)' }} />
         </span>

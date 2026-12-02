@@ -223,7 +223,7 @@ function CostLawRow({ law, expandAll, onOpenBill }: { law: CostLaw; expandAll: b
 
 function Reviewed() {
   return (
-    <span className="text-[11px] text-ink-muted mr-1.5" title="Checked against the law by our team">
+    <span className="text-xs text-ink-muted mr-1.5" title="Checked against the law by our team">
       ✓
     </span>
   );

@@ -107,7 +107,7 @@ export function useChartTheme(): ChartTheme {
 /** XAxis/YAxis shared styling — recessive muted ink, no tick line. Spread onto both. */
 export const chartAxis = (t: ChartTheme) => ({
   stroke: t.muted,
-  tick: { fontSize: 11, fill: t.muted },
+  tick: { fontSize: 12, fill: t.muted },  // 12px: the guide's floor for any text
   tickLine: false,
 });
 

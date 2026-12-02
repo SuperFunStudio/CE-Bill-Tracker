@@ -490,14 +490,14 @@ function SignalRow({
   return (
     <li className="text-sm leading-relaxed">
       <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-        <span className={`rounded-md border px-2 py-px text-[11px] ${ob.cls}`}>{ob.label}</span>
+        <span className={`rounded-md border px-2 py-px text-xs ${ob.cls}`}>{ob.label}</span>
         {tags.map(t => (
-          <span key={t} className="rounded-md bg-bg px-2 py-px text-[11px] text-ink-muted">
+          <span key={t} className="rounded-md bg-bg px-2 py-px text-xs text-ink-muted">
             {t}
           </span>
         ))}
         {s.review_status !== 'unreviewed' && (
-          <span className="text-[11px] text-ink-muted" title="Reviewed against the law text">
+          <span className="text-xs text-ink-muted" title="Reviewed against the law text">
             ✓ reviewed
           </span>
         )}

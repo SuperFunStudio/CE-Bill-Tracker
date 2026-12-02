@@ -177,7 +177,7 @@ export function ProducerQuestions({
                     on ? CHIP_ON : CHIP_OFF
                   } ${implied ? 'opacity-70 cursor-default' : ''}`}
                 >
-                  {on && <CheckIcon className="text-[10px]" />}
+                  {on && <CheckIcon className="text-xs" />}
                   {formatMaterial(m)}
                 </button>
               );

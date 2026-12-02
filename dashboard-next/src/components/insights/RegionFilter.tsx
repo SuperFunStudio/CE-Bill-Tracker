@@ -149,7 +149,7 @@ export function RegionFilter({
               }`}
             >
               <span
-                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px] ${
+                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-xs ${
                   selected.length === 0 ? 'border-ink bg-ink text-bg' : 'border-rule'
                 }`}
               >
@@ -170,14 +170,14 @@ export function RegionFilter({
                   }`}
                 >
                   <span
-                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] ${
+                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border text-xs ${
                       on ? 'border-ink bg-ink text-bg' : 'border-rule'
                     }`}
                   >
                     {on ? '✓' : ''}
                   </span>
                   {regionLabel(code)}
-                  <span className="ml-1 text-ink-subtle text-[10px]">{code}</span>
+                  <span className="ml-1 text-ink-subtle text-xs">{code}</span>
                 </button>
               );
             })}

@@ -619,7 +619,7 @@ export default function PackagingStudioPage() {
                     </button>
                   </div>
                   <div className="relative">
-                    <pre className="rounded-lg border border-rule bg-bg p-3 pr-16 text-[11px] leading-relaxed text-ink-muted overflow-x-auto font-mono">
+                    <pre className="rounded-lg border border-rule bg-bg p-3 pr-16 text-xs leading-relaxed text-ink-muted overflow-x-auto font-mono">
                       {GITHUB_ACTIONS_SNIPPET}
                     </pre>
                     <button

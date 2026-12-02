@@ -513,7 +513,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
           >
             Filters
             {secondaryActiveCount > 0 && (
-              <span className="rounded-md bg-ink text-bg text-[11px] leading-none px-1.5 py-0.5 tabular-nums">{secondaryActiveCount}</span>
+              <span className="rounded-md bg-ink text-bg text-xs leading-none px-1.5 py-0.5 tabular-nums">{secondaryActiveCount}</span>
             )}
             <ChevronDownIcon className={`text-ink-subtle text-sm transition-transform ${showMore ? 'rotate-180' : ''}`} />
           </button>

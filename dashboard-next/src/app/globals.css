@@ -320,7 +320,7 @@ h1.font-serif, h2.font-serif, h3.font-serif { font-weight: 600; }
 .bde-name { font-family: var(--atlas-font-serif); font-size: 1.2rem; line-height: 1.16; color: var(--text-primary); }
 .bde-count { margin-top: 6px; font-size: 0.8125rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .bde-count b { color: rgb(var(--green-accent)); font-weight: 600; }
-.bde-ytd { margin-left: 5px; font-size: 0.625rem; letter-spacing: 0.1em; color: var(--text-muted); border: 1px solid var(--border-default); border-radius: 4px; padding: 1px 4px; }
+.bde-ytd { margin-left: 5px; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--text-muted); border: 1px solid var(--border-default); border-radius: 4px; padding: 1px 4px; }
 .bde-dots { display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; }
 /* No per-dot entrance animation on purpose: the board can hold thousands of marks, so animating each
    would jank hard (and re-trigger on every rebuild). The board fades in once as a whole instead. */
@@ -359,7 +359,7 @@ h1.font-serif, h2.font-serif, h3.font-serif { font-weight: 600; }
 .bfs-node.tgt rect { fill: var(--text-muted); }
 .bfs-name { fill: var(--text-secondary); font-size: 12px; font-family: var(--atlas-font-sans); }
 .bfs-name .v { fill: var(--text-muted); }
-.bfs-col { fill: var(--text-muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-family: var(--atlas-font-sans); }
+.bfs-col { fill: var(--text-muted); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-family: var(--atlas-font-sans); }
 
 /* ---- Butterfly diagram + zoomable bill clusters (components/insights/ButterflyDiagram, ButterflyExplorer) ---- */
 .bf-step > circle { transition: stroke-width .12s; }

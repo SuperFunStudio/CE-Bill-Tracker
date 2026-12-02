@@ -27,7 +27,7 @@ export function MethodologyButterfly() {
         <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer"
           className="text-green-accent hover:underline">Ellen MacArthur Foundation butterfly</a>: technical cycle on the
         right, biological cycle on the left. Each category counts the measures whose instrument, materials or
-        provisions place them there; one measure can appear in several. Darker means more law; hatched means none
+        provisions place them there; one measure can appear in several. The number on each step is its count; hatched means none
         found. Compare countries in{' '}
         <Link href="/insights/" className="text-green-accent hover:underline">Insights</Link>.
       </figcaption>

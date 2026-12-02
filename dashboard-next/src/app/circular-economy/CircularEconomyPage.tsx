@@ -441,9 +441,9 @@ export default function CircularEconomyPage() {
 
       {/* Legend + credit. */}
       <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border-default px-4 py-1.5 text-[11px] text-text-muted">
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#1e6ae9]" />Technical cycle</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#637c25]" />Biological cycle</span>
-        <span>Darker = more laws · Hatched = no law</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-technical" />Technical cycle</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-biological" />Biological cycle</span>
+        <span>Number = laws on that step · Hatched = no law</span>
         <span className="ml-auto hidden sm:inline">
           After the <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer" className="hover:underline">Ellen MacArthur Foundation butterfly</a>
           {' · '}<Link href="/methodology/" className="hover:underline">How categories are assigned</Link>

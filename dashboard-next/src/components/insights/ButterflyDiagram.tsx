@@ -65,12 +65,15 @@ const BOXES: Array<{ y: number; title: string; step: ButterflyStepId | null; cap
   { y: 226, title: 'Service provider', step: 'service', caption: ' labeling rules', icon: 'store' },
 ];
 
-// Colours. Nodes keep these tones in both themes so the white counts always read; lines and text use
-// the site's theme tokens.
-const NODE = { tech: '#1e6ae9', bio: '#637c25', out: '#9aa1ab', ink: '#0b1633' };
-const LINE = { tech: '#1e6ae9', bio: '#6f8a2e', out: '#9aa1ab' };
-/** The gap ring: the same gold the zoomed explorer uses for a picked cluster. */
-const RING = '#f2b84b';
+// Colours (DESIGN.md §7.2): the technical cycle is the quiet slate --atlas-cycle-technical, never the
+// action blue, so a data category can't be mistaken for a control; the biological cycle is
+// --atlas-cycle-biological; leakage steps are neutral. Text and icons on a node use --atlas-cycle-label
+// (white in light mode, dark ink on the lighter dark-mode fills). All tokens, so dark mode follows.
+const NODE = { tech: 'var(--atlas-cycle-technical)', bio: 'var(--atlas-cycle-biological)', out: 'var(--atlas-ink-subtle)' };
+const LINE = NODE;
+const LABEL = 'var(--atlas-cycle-label)';
+/** The highlight ring (a gap or a related step): dashed, neutral. Selection is solid ink. */
+const RING = 'var(--atlas-ink-muted)';
 
 const BASE = 568;
 // One user, where both cycles meet: the biological loops leave from its left (x 590), the technical
@@ -84,13 +87,10 @@ const loop = (x0: number, yIn: number, xIn: number, rx: number, sweep: 0 | 1) =>
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 
-// The quietest step is a lightened wing hue, but no lighter than white text can sit on without an
-// outline (70% hue at the pale end); the busiest deepens toward ink.
-function nodeFill(base: string, n: number, max: number) {
-  const t = Math.sqrt(n / Math.max(1, max));
-  return t < 0.5
-    ? `color-mix(in srgb, ${base} ${Math.round(70 + 60 * t)}%, #ffffff)`
-    : `color-mix(in srgb, ${base} ${Math.round(100 - 80 * (t - 0.5))}%, ${NODE.ink})`;
+// Every node is its cycle's colour (DESIGN.md §7.2). The printed count carries magnitude; a
+// lightness ramp on top would fight the label contrast the guide's tokens are validated for.
+function nodeFill(base: string) {
+  return base;
 }
 
 function Icon({ name, cx, cy, size, color }: { name: string; cx: number; cy: number; size: number; color: string }) {
@@ -152,7 +152,7 @@ export function ButterflyDiagram({
   const lineProps = (w: keyof typeof LINE, width = 3.5) => ({ fill: 'none', stroke: LINE[w], strokeWidth: width });
 
   const labelStyle = {
-    fontSize: 12.5, fontWeight: 700, letterSpacing: '.05em', textTransform: 'uppercase' as const,
+    fontSize: 12.5, fontWeight: 600, letterSpacing: '.05em', textTransform: 'uppercase' as const,
     fill: 'var(--text-primary)', paintOrder: 'stroke' as const, stroke: haloColor, strokeWidth: 5, strokeLinejoin: 'round' as const,
   };
   const subStyle = { fontSize: 11.5, fill: 'var(--text-muted)', paintOrder: 'stroke' as const, stroke: haloColor, strokeWidth: 4 };
@@ -184,7 +184,7 @@ export function ButterflyDiagram({
         ))}
         <pattern id={hatch} width={7} height={7} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width={7} height={7} fill="var(--bg-primary)" />
-          <line x1={0} y1={0} x2={0} y2={7} stroke="#c3c8cf" strokeWidth={2.5} />
+          <line x1={0} y1={0} x2={0} y2={7} stroke="var(--atlas-border-control)" strokeWidth={2.5} />
         </pattern>
       </defs>
 
@@ -226,7 +226,7 @@ export function ButterflyDiagram({
               <>
                 <Icon name={b.icon} cx={b.step ? BOX.x + 44 : 650} cy={b.y + BOX.h / 2} size={34} color="var(--text-secondary)" />
                 {b.step && (
-                  <text x={668} y={b.y + 41} textAnchor="middle" style={{ fontFamily: serif, fontWeight: 700, fontSize: 38, fill: 'var(--text-primary)' }}>
+                  <text x={668} y={b.y + 41} textAnchor="middle" style={{ fontFamily: serif, fontWeight: 600, fontSize: 38, fill: 'var(--text-primary)', fontVariantNumeric: 'lining-nums proportional-nums' }}>
                     {fmt(n)}
                   </text>
                 )}
@@ -235,7 +235,7 @@ export function ButterflyDiagram({
               <>
                 <Icon name={b.icon} cx={BOX.x + 21} cy={b.y + BOX.h / 2} size={18} color="var(--text-secondary)" />
                 <text x={650} y={b.y + 23} textAnchor="middle"
-                  style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', fill: 'var(--text-primary)' }}>
+                  style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.06em', textTransform: 'uppercase', fill: 'var(--text-primary)' }}>
                   {b.title}
                 </text>
                 <text x={650} y={b.y + 41} textAnchor="middle" style={{ fontSize: 12, fill: 'var(--text-secondary)' }}>
@@ -262,12 +262,12 @@ export function ButterflyDiagram({
         <path d={`M ${USER.x} ${USER.y - USER.r} A ${USER.r} ${USER.r} 0 0 0 ${USER.x} ${USER.y + USER.r} Z`} fill={NODE.bio} />
         <path d={`M ${USER.x} ${USER.y - USER.r} A ${USER.r} ${USER.r} 0 0 1 ${USER.x} ${USER.y + USER.r} Z`} fill={NODE.tech} />
         {compact ? (
-          <Icon name="user" cx={USER.x} cy={USER.y} size={64} color="#ffffff" />
+          <Icon name="user" cx={USER.x} cy={USER.y} size={64} color={LABEL} />
         ) : (
           <>
-            <Icon name="user" cx={USER.x} cy={USER.y - 13} size={38} color="#ffffff" />
+            <Icon name="user" cx={USER.x} cy={USER.y - 13} size={38} color={LABEL} />
             <text x={USER.x} y={USER.y + 30} textAnchor="middle"
-              style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', fill: '#ffffff' }}>
+              style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', fill: LABEL }}>
               User
             </text>
           </>
@@ -313,20 +313,20 @@ export function ButterflyDiagram({
                 <Icon name={nd.icon} cx={nd.x} cy={nd.noSource ? nd.y : nd.y - r * 0.3} size={r * (nd.noSource ? 0.95 : 0.55)} color="var(--text-muted)" />
                 {!nd.noSource && (
                   <text x={nd.x} y={nd.y + r * 0.55} textAnchor="middle"
-                    style={{ fontFamily: serif, fontWeight: 700, fontSize: fs, fill: 'var(--text-muted)' }}>0</text>
+                    style={{ fontFamily: serif, fontWeight: 600, fontSize: fs, fill: 'var(--text-muted)', fontVariantNumeric: 'lining-nums' }}>0</text>
                 )}
               </>
             ) : (
               <>
-                <circle cx={nd.x} cy={nd.y} r={r} fill={nodeFill(base, n, max)} stroke={base} strokeWidth={2.5} />
+                <circle cx={nd.x} cy={nd.y} r={r} fill={nodeFill(base)} stroke={base} strokeWidth={2.5} />
                 {withIcon && (
-                  <Icon name={nd.icon} cx={nd.x} cy={nd.y - r * (compact ? 0.36 : 0.34)} size={r * (compact ? 0.62 : 0.5)} color="#ffffff" />
+                  <Icon name={nd.icon} cx={nd.x} cy={nd.y - r * (compact ? 0.36 : 0.34)} size={r * (compact ? 0.62 : 0.5)} color={LABEL} />
                 )}
                 <text
                   x={nd.x}
                   y={withIcon ? nd.y + r * (compact ? 0.6 : 0.5) : nd.y + fs * 0.35}
                   textAnchor="middle"
-                  style={{ fontFamily: serif, fontWeight: 700, fontSize: fs, fill: '#ffffff', fontVariantNumeric: 'lining-nums proportional-nums' }}
+                  style={{ fontFamily: serif, fontWeight: 600, fontSize: fs, fill: LABEL, fontVariantNumeric: 'lining-nums proportional-nums' }}
                 >
                   {fmt(n)}
                 </text>
@@ -368,20 +368,21 @@ export function ButterflyUnplaced({
   onOpen?: (id: ButterflyUnplacedId, el: HTMLElement) => void;
 }) {
   if (!counts) return null;
-  const chip = 'rounded border border-dashed border-border-default px-2 py-1 text-text-secondary';
+  // DESIGN.md §7.2: the chips are Quiet buttons — ink text, 1px control border, 6px radius, 44px tall.
+  const chip = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 text-sm';
   return (
-    <div className="flex flex-wrap gap-2 text-xs">
-      <span className="text-text-muted uppercase tracking-wide self-center mr-1">Not on a step</span>
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="mr-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">Not on a step</span>
       {(Object.keys(UNPLACED_LABELS) as ButterflyUnplacedId[]).map(id => {
         const n = counts.unplaced[id] ?? 0;
         const body = <>{UNPLACED_LABELS[id]} <span className="font-mono text-text-primary">{fmt(n)}</span></>;
         return onOpen && n > 0 ? (
           <button key={id} type="button" onClick={e => onOpen(id, e.currentTarget)}
-            className={`${chip} hover:border-solid hover:text-text-primary hover:bg-bg-tertiary`}>
+            className={`${chip} border-control text-ink transition-colors hover:bg-surface`}>
             {body}
           </button>
         ) : (
-          <span key={id} className={chip}>{body}</span>
+          <span key={id} className={`${chip} border-dashed border-rule text-ink-muted`}>{body}</span>
         );
       })}
     </div>

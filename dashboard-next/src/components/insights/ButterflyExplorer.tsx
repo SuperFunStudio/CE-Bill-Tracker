@@ -43,14 +43,12 @@ const familyName = (k: string) => FAMILIES.find(([key]) => key === k)?.[1] ?? k;
 const jurOf = (b: BillSummary) => (b.region === 'US' ? (b.state === 'US' || !b.state ? 'US federal' : b.state.split('-')[0]) : b.region);
 const jurName = (j: string) => (j === 'US federal' ? 'US federal' : j.length === 2 && j === j.toUpperCase() ? regionLabel(j) : j);
 
-const COLOR = { t: '#1e6ae9', b: '#6f8a2e', x: '#3f7a8c', u: '#9aa1ab' };
-const BIO = new Set(['organics', 'biobased', 'agriculture', 'biodiversity']);
-const CROSS = new Set(['textiles', 'water']);
-function dotColor(b: BillSummary) {
-  const mats = (b.material_categories ?? []) as string[];
-  const bio = mats.some(m => BIO.has(m) || CROSS.has(m));
-  const tech = mats.some(m => (!BIO.has(m) && m !== 'other') || CROSS.has(m));
-  return bio && tech ? COLOR.x : bio ? COLOR.b : tech ? COLOR.t : COLOR.u;
+// DESIGN.md §7.3: every dot in a drill-down is the open category's cycle colour; status is shown by
+// fill alone (solid = in force, outline = pending, failed gray at 40% = failed or repealed).
+const CYCLE_COLOR = { tech: 'var(--atlas-cycle-technical)', bio: 'var(--atlas-cycle-biological)', out: 'var(--atlas-ink-subtle)' } as const;
+function categoryColor(step: string | null): string {
+  const wing = BUTTERFLY_NODES.find(n => n.id === step)?.wing;
+  return wing ? CYCLE_COLOR[wing] : 'var(--atlas-ink-muted)';
 }
 
 // The "Not on a step" buckets. They overlap (an incentive with no step counts in both), like the steps do.
@@ -140,6 +138,7 @@ export function ButterflyExplorer({
   haloColor?: string;
 }) {
   const [step, setStep] = useState<ButterflyStepId | ButterflyUnplacedId | null>(null);
+  const catColor = categoryColor(step);
   const [fam, setFam] = useState<string | null>(null);
   const [jur, setJur] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('all');
@@ -284,12 +283,12 @@ export function ButterflyExplorer({
                   };
                   return (
                     <g key={g.key} style={{ opacity: dim ? 0.28 : 1, transition: 'opacity .2s' }}>
-                      <circle cx={g.cx} cy={g.cy} r={g.rad} fill="var(--bg-primary)" stroke={selected ? '#f2b84b' : 'var(--border-default)'}
-                        strokeWidth={selected ? 3 : 1} onClick={drill} style={{ cursor: 'pointer' }} />
+                      <circle cx={g.cx} cy={g.cy} r={g.rad} fill="var(--bg-primary)" stroke={selected ? 'var(--atlas-ink)' : 'var(--border-default)'}
+                        strokeWidth={selected ? 2 : 1} onClick={drill} style={{ cursor: 'pointer' }} />
                       <g role="button" tabIndex={0} onClick={drill} style={{ cursor: 'pointer' }}
                         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drill(); } }}>
                         <text x={g.cx} y={g.cy - g.rad - 22} textAnchor="middle"
-                          style={{ fontSize: width < 640 ? 13 : 15, fontWeight: 700, fill: level === 1 ? 'rgb(var(--green-accent))' : 'var(--text-primary)' }}>
+                          style={{ fontSize: width < 640 ? 13 : 15, fontWeight: 600, fill: level === 1 ? 'var(--atlas-action)' : 'var(--text-primary)' }}>
                           {g.label}{level === 1 ? ' ›' : ''}
                         </text>
                         <text x={g.cx} y={g.cy - g.rad - 6} textAnchor="middle" style={{ fontSize: width < 640 ? 11.5 : 13, fill: 'var(--text-muted)', fontFamily: 'var(--atlas-font-mono)' }}>
@@ -305,7 +304,7 @@ export function ButterflyExplorer({
                           const a = Math.atan2(y - g.cy, x - g.cx) || i * GOLD;
                           tx = g.cx + (g.rad - 4) * Math.cos(a); ty = g.cy + (g.rad - 4) * Math.sin(a); scale = 0.55;
                         }
-                        const sg = sgroup(b), col = dotColor(b);
+                        const sg = sgroup(b), col = catColor;
                         return (
                           <g key={b.id} className={`bf-dw${hit ? '' : ' fade'}`}
                             style={{ transform: tx === x && ty === y && scale === 1 ? undefined : `translate(${tx - x}px, ${ty - y}px) scale(${scale})`,
@@ -314,7 +313,8 @@ export function ButterflyExplorer({
                               className="bf-dot"
                               cx={x} cy={y}
                               r={sg === 'enacted' ? d : sg === 'pending' ? d * 0.88 : d * 0.82}
-                              fill={sg === 'enacted' ? col : sg === 'pending' ? 'var(--bg-secondary)' : '#c3c8cf'}
+                              fill={sg === 'enacted' ? col : sg === 'pending' ? 'var(--bg-secondary)' : 'var(--atlas-status-failed)'}
+                              fillOpacity={sg === 'ended' ? 0.4 : undefined}
                               stroke={sg === 'pending' ? col : undefined}
                               strokeWidth={sg === 'pending' ? d * 0.4 : undefined}
                               style={{ ['--dx' as string]: `${g.cx - x}px`, ['--dy' as string]: `${g.cy - y}px`, animationDelay: `${Math.min(i * 1.4, 420)}ms` }}
@@ -339,9 +339,9 @@ export function ButterflyExplorer({
       {level > 0 && (
         <div className="space-y-2">
           <div className="flex items-center gap-4 text-xs text-text-muted">
-            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--text-secondary)" /></svg>In force</span>
-            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4.2" fill="none" stroke="var(--text-secondary)" strokeWidth="1.6" /></svg>Pending</span>
-            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="#c3c8cf" /></svg>Failed or repealed</span>
+            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill={catColor} /></svg>In force</span>
+            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4.2" fill="none" stroke={catColor} strokeWidth="1.6" /></svg>Pending</span>
+            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--atlas-status-failed)" fillOpacity={0.4} /></svg>Failed or repealed</span>
           </div>
           <h3 className="font-serif text-lg text-text-primary">
             {[stepName, fam && l1.label(fam), jur && jurName(jur)].filter(Boolean).join(' · ')}

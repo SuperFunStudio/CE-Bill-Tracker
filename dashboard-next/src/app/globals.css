@@ -346,7 +346,8 @@ body {
 .bf-step > circle { transition: stroke-width .12s; }
 .bf-step:hover > circle, .bf-step:focus-visible > circle { stroke-width: 4.5; }
 .bf-step:focus { outline: none; }
-.bf-step:focus-visible > circle, .bf-step:focus-visible > rect { stroke: var(--text-primary); }
+/* DESIGN.md §7.2: keyboard focus is the action focus ring; hover thickens the outline, never recolours. */
+.bf-step:focus-visible > circle, .bf-step:focus-visible > rect { stroke: var(--atlas-focus); stroke-width: 4.5; }
 /* A dot's wrapper carries the filter regroup (translate/scale); the circle carries the burst-in and hover. */
 .bf-dw { transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.3,.7,.2,1), opacity .4s; }
 .bf-dw.fade { opacity: .12; }

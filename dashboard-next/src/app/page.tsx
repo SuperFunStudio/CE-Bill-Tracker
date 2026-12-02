@@ -487,7 +487,7 @@ export default function HomePage() {
           <div className="min-w-0">
             <h1 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl leading-tight text-text-primary sm:text-[1.75rem]">
               <span>Explore</span>
-              <span aria-hidden className="font-sans font-extralight text-text-muted/50">|</span>
+              <span aria-hidden className="font-sans font-extralight text-ink-subtle">|</span>
               {profileHref ? (
                 <Link
                   key={focusTitle}

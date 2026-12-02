@@ -42,7 +42,7 @@ export function ScopedDeadlineBanner() {
     const statePhrase = stats.states.length > 0 ? ` in ${stats.states.join(', ')}` : '';
     return (
       <DeadlineCard
-        tone={urgent ? 'var(--status-weakens)' : 'var(--status-committee)'}
+        tone="var(--atlas-status-deadline)"
         horizon={urgent ? 'Next 30 days' : 'Next 90 days'}
         label="Your deadlines"
         count={count}
@@ -61,7 +61,7 @@ export function ScopedDeadlineBanner() {
   if (stats.total_upcoming === 0) return null;
   return (
     <DeadlineCard
-      tone="var(--status-committee)"
+      tone="var(--atlas-status-deadline)"
       horizon="Next 3 years"
       label="Deadlines"
       count={stats.total_upcoming}
@@ -87,7 +87,7 @@ function DeadlineCard({
         <span className="text-text-muted">{' · '}{horizon}</span>
       </Kicker>
       <div className="mt-5 flex flex-1 flex-col">
-        <BigFigure text={`${count.toLocaleString('en-US')} ${unit}`} tone={tone} />
+        <BigFigure text={`${count.toLocaleString('en-US')} ${unit}`} tone="var(--atlas-ink)" />
         <p className="mt-4 line-clamp-3 min-h-[4.6rem] text-lg leading-snug text-text-secondary">{sentence}</p>
       </div>
       <div className="mt-5 border-t border-border-default pt-4">

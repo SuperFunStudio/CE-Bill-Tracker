@@ -11,7 +11,10 @@ import {
 import { FeatureCard, Kicker, BigFigure } from '@/components/home/FeatureCard';
 import type { BillOutcome } from '@/lib/types';
 
-const ACCENT = 'rgb(var(--green-accent))';
+// DESIGN.md §4.3/§3.2: the kicker is an eyebrow in ink-muted and the hero figure is ink — data and
+// labels never take the action blue.
+const KICKER = 'var(--atlas-ink-muted)';
+const FIGURE = 'var(--atlas-ink)';
 // How many headlines the scroll walks through, and how much page each one gets. Six at ~45vh is a
 // couple of screens of scroll: long enough to read each figure, short of trapping the reader.
 const MAX_HEADLINES = 6;
@@ -97,7 +100,7 @@ function HeadlineCard({ o, position, onStep }: {
   return (
     <FeatureCard className="min-h-[22rem]">
       <div className="flex items-start justify-between gap-4">
-        <Kicker tone={ACCENT}>
+        <Kicker tone={KICKER}>
           {place ? `${possessive(place)} impact on ${topicOf(o)}` : `Impact on ${topicOf(o)}`}
           {o.bill_number && (
             <>
@@ -128,7 +131,7 @@ function HeadlineCard({ o, position, onStep }: {
       </div>
 
       <div key={o.slug} aria-live="polite" className="region-title-in mt-5 flex flex-1 flex-col">
-        <BigFigure text={metric} tone={ACCENT} />
+        <BigFigure text={metric} tone={FIGURE} />
         <p className="mt-4 line-clamp-3 text-lg leading-snug text-text-secondary">{o.metric_label}</p>
       </div>
 

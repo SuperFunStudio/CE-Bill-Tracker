@@ -53,7 +53,10 @@ export function topicOf(o: BillOutcome): string {
 }
 export const possessive = (place: string) => (place.endsWith('s') ? `${place}’` : `${place}’s`);
 
-const ACCENT = 'rgb(var(--green-accent))';
+// DESIGN.md §4.3/§3.2: the kicker is an eyebrow in ink-muted and the hero figure is ink — data and
+// labels never take the action blue.
+const KICKER = 'var(--atlas-ink-muted)';
+const FIGURE = 'var(--atlas-ink)';
 
 /** The documented POSITIVE outcomes of enacted law that have a displayable figure, newest first. Shared
  *  by the Explore headline card and the Rankings headline scroll. */
@@ -222,7 +225,7 @@ function OutcomeTicker() {
       {/* Kicker left, share pinned top-right — away from the footer's "More insights" link, which it
           used to crowd. */}
       <div className="flex items-start justify-between gap-4">
-      <Kicker tone={ACCENT}>
+      <Kicker tone={KICKER}>
         {place ? `${possessive(place)} impact on ${topicOf(o)}` : `Impact on ${topicOf(o)}`}
         {o.bill_number && (
           <>
@@ -258,7 +261,7 @@ function OutcomeTicker() {
           Fixed rows (figure at a set size, the sentence clamped AND floored) keep the card the same
           height for every entry, so the rotation never makes the page jump. */}
       <div aria-live="polite" className="mt-5 flex flex-1 flex-col">
-        <BigFigure text={metric} tone={ACCENT} />
+        <BigFigure text={metric} tone={FIGURE} />
         <p
           className="mt-4 line-clamp-3 min-h-[4.6rem] text-lg leading-snug text-text-secondary"
           title={o.metric_label ?? undefined}
@@ -326,7 +329,7 @@ export function HeadlinesDeadlines({ deadlines, notices, compact = false, id = '
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className={`font-serif leading-tight text-text-primary ${compact ? 'text-2xl' : 'text-4xl sm:text-5xl'}`}>
-        Headlines <span className="italic" style={{ color: ACCENT }}>&amp;</span> Deadlines
+        Headlines <span className="italic text-ink-muted">&amp;</span> Deadlines
       </h2>
       <p className={`mt-1 text-text-muted ${compact ? 'text-sm' : 'text-lg'}`}>What moved, and what&rsquo;s due.</p>
       <div className={`grid gap-5 lg:grid-cols-2 ${compact ? 'mt-4' : 'mt-6'}`}>

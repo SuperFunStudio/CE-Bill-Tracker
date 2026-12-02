@@ -18,7 +18,7 @@ export function FeatureCard({ children, className = '', ...rest }: { children: R
 
 export function Kicker({ tone, children }: { tone: string; children: ReactNode }) {
   return (
-    <p className="text-xs font-semibold uppercase tracking-[0.2em] sm:text-[0.8125rem]" style={{ color: tone }}>
+    <p className="font-mono text-xs font-medium uppercase tracking-[0.08em]" style={{ color: tone }}>
       {children}
     </p>
   );

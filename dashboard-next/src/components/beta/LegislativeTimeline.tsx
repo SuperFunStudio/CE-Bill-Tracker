@@ -45,7 +45,7 @@ const pct = (d: string) => Math.min(100, Math.max(0, ((ms(d) - ms(AXIS_START)) /
 function statusDot(status: string | null): string {
   switch (status) {
     case 'enacted':
-      return 'bg-[rgb(var(--green-accent))]';
+      return 'bg-enacted';
     case 'passed':
     case 'passed_chamber':
       return 'bg-sky-400';
@@ -131,7 +131,7 @@ export function LegislativeTimeline() {
 
       <div className="rounded-lg border border-border-default bg-bg-primary/50 p-3 text-xs text-text-secondary leading-relaxed space-y-1.5">
         <p>
-          <span className="text-[rgb(var(--green-accent))] font-medium uppercase tracking-wider text-meta">Real data</span>{' '}
+          <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Real data</span>{' '}
           Session windows are sourced from the <span className="text-text-primary">OpenStates monthly dump</span>; bills
           are real ({totalPlotted} plotted), placed by last action date.
         </p>
@@ -148,10 +148,10 @@ export function LegislativeTimeline() {
         <Legend cls="bg-amber-300/80" label="introduced" />
         <Legend cls="bg-amber-400" label="in committee" />
         <Legend cls="bg-sky-400" label="passed chamber" />
-        <Legend cls="bg-[rgb(var(--green-accent))]" label="enacted" />
+        <Legend cls="bg-enacted" label="enacted" />
         <Legend cls="bg-text-muted/40" label="failed / vetoed" />
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-3 w-3 rounded-sm bg-[rgb(var(--green-accent))]/15 border border-[rgb(var(--green-accent))]/30" />
+          <span className="inline-block h-3 w-3 rounded-sm bg-surface border border-rule" />
           regular session
         </span>
         <span className="inline-flex items-center gap-1">
@@ -214,7 +214,7 @@ export function LegislativeTimeline() {
                         className={`absolute bottom-0 ${
                           s.special
                             ? 'top-1/2 bg-violet-400/15 border-x border-violet-400/40'
-                            : 'top-0 bg-[rgb(var(--green-accent))]/10 border-x border-[rgb(var(--green-accent))]/25'
+                            : 'top-0 bg-surface border-x border-rule'
                         }`}
                         style={{ left: `${pct(s.start)}%`, width: `${Math.max(0.4, pct(s.end) - pct(s.start))}%` }}
                       />

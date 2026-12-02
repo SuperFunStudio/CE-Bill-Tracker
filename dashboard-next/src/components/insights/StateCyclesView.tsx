@@ -28,8 +28,8 @@ function GapBadge({ gap }: { gap: number | null }) {
     <span
       className={`shrink-0 rounded-full border px-2 py-0.5 text-meta font-semibold ${
         positive
-          ? 'border-[rgb(var(--green-accent))] text-[rgb(var(--green-accent))]'
-          : 'border-red-500 text-red-600 dark:text-red-400'
+          ? 'border-enacted text-enacted'
+          : 'border-deadline text-deadline'
       }`}
     >
       {positive ? '+' : ''}{Math.round(gap * 100)}pt
@@ -42,7 +42,7 @@ function MiniBars({ ce, base }: { ce: number | null; base: number | null }) {
   return (
     <div className="w-28 space-y-1">
       <div className="h-1.5 w-full rounded bg-bg-tertiary">
-        <div className="h-1.5 rounded bg-[rgb(var(--green-accent))]" style={{ width: `${(ce ?? 0) * 100}%` }} />
+        <div className="h-1.5 rounded bg-rose" style={{ width: `${(ce ?? 0) * 100}%` }} />
       </div>
       <div className="h-1.5 w-full rounded bg-bg-tertiary">
         <div className="h-1.5 rounded bg-text-muted" style={{ width: `${(base ?? 0) * 100}%` }} />

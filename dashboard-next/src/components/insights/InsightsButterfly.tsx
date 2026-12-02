@@ -178,7 +178,7 @@ function CompareTable({ aName, bName, a, b }: { aName: string; bName: string; a:
               const x = a.steps[id] ?? 0, y = b.steps[id] ?? 0;
               const gap = (x === 0) !== (y === 0);
               return (
-                <tr key={id} className={`border-b border-border-default last:border-0 ${gap ? 'bg-[rgb(var(--green-accent))]/5' : ''}`}>
+                <tr key={id} className={`border-b border-border-default last:border-0 ${gap ? 'bg-surface' : ''}`}>
                   <td className="px-3 py-1.5 text-text-secondary">{name}</td>
                   <td className={`px-3 py-1.5 text-right font-mono ${x ? 'text-text-primary' : 'text-text-muted'}`}>{x ? x.toLocaleString() : '—'}</td>
                   <td className={`px-3 py-1.5 text-right font-mono ${y ? 'text-text-primary' : 'text-text-muted'}`}>{y ? y.toLocaleString() : '—'}</td>

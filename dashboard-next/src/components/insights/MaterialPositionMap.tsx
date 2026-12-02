@@ -11,8 +11,9 @@ import type { MaterialMapPoint, RegimeAxes } from '@/lib/types';
 // from estimated axes when it isn't a known material); Insights renders it plain with hover labels.
 
 export const REGIME_COLOR: Record<string, string> = {
-  critical_mass: '#f59e0b',                 // amber — engineer critical mass
-  incremental_viable: 'rgb(var(--green-accent))',
+  // One data accent per view (DESIGN.md §3.3): rose for the viable regime, neutral for the other.
+  critical_mass: 'var(--atlas-ink-subtle)',  // engineer critical mass
+  incremental_viable: 'var(--atlas-rose-ink)',
 };
 
 type PlottedPoint = MaterialMapPoint & { you?: boolean };
@@ -53,7 +54,7 @@ export function MaterialPositionMap({
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Materials on the value-by-dispersion map">
         {/* regime regions + the collection-valley diagonal */}
         <polygon points={`${px(0)},${py(0)} ${px(0)},${py(1)} ${px(1)},${py(1)}`} fill="#f59e0b" opacity={0.06} />
-        <polygon points={`${px(0)},${py(0)} ${px(1)},${py(0)} ${px(1)},${py(1)}`} fill="rgb(var(--green-accent))" opacity={0.06} />
+        <polygon points={`${px(0)},${py(0)} ${px(1)},${py(0)} ${px(1)},${py(1)}`} fill="var(--atlas-rose)" opacity={0.18} />
         <line x1={px(0)} y1={py(0)} x2={px(1)} y2={py(1)} stroke="rgb(var(--border-default))" strokeDasharray="4 4" />
         {/* axes */}
         <line x1={pad} y1={H - pad} x2={W - pad} y2={H - pad} stroke="rgb(var(--border-default))" />

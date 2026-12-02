@@ -182,7 +182,7 @@ function UsStandings() {
           <span key={s.key} className="inline-flex items-center gap-1.5">
             <span
               className="inline-block w-3 h-3 rounded-sm"
-              style={{ backgroundColor: `rgb(var(--green-accent) / ${s.opacity})` }}
+              style={{ backgroundColor: s.key === 'enacted' ? 'var(--atlas-status-enacted)' : `color-mix(in srgb, var(--atlas-status-moving) ${Math.round((s.opacity / 0.75) * 100)}%, transparent)` }}
             />
             {s.label}
           </span>
@@ -223,7 +223,7 @@ function UsStandings() {
                         key={s.key}
                         style={{
                           width: `${(r[s.key] / r.inMotion) * 100}%`,
-                          backgroundColor: `rgb(var(--green-accent) / ${s.opacity})`,
+                          backgroundColor: s.key === 'enacted' ? 'var(--atlas-status-enacted)' : `color-mix(in srgb, var(--atlas-status-moving) ${Math.round((s.opacity / 0.75) * 100)}%, transparent)`,
                         }}
                       />
                     ) : null,
@@ -336,7 +336,7 @@ function RegionStandings() {
                   <span className="flex-1 h-2 rounded-sm overflow-hidden bg-bg-tertiary min-w-8" title={`${r.enacted} of ${r.count} enacted`}>
                     <span
                       className="block h-full"
-                      style={{ width: `${r.count ? (r.enacted / r.count) * 100 : 0}%`, backgroundColor: 'rgb(var(--green-accent))' }}
+                      style={{ width: `${r.count ? (r.enacted / r.count) * 100 : 0}%`, backgroundColor: 'var(--atlas-status-enacted)' }}
                     />
                   </span>
                 </span>
@@ -374,7 +374,7 @@ function StandingRow({ rank, code, name, href, primary, secondary, barPct, tag, 
         )}
         {note && <span className="shrink-0 text-[10px] text-text-muted whitespace-nowrap hidden md:inline">{note}</span>}
         <span className="hidden sm:block w-14 h-2 rounded-sm overflow-hidden bg-bg-tertiary shrink-0" title={`${Math.round(barPct)}%`}>
-          <span className="block h-full" style={{ width: `${Math.min(100, barPct)}%`, backgroundColor: 'rgb(var(--green-accent))' }} />
+          <span className="block h-full" style={{ width: `${Math.min(100, barPct)}%`, backgroundColor: 'var(--atlas-rose)' }} />
         </span>
         <span className="text-text-muted text-xs tabular-nums w-8 text-right shrink-0">{secondary || '—'}</span>
         <span className="font-serif text-text-primary tabular-nums w-9 text-right shrink-0">{primary}</span>

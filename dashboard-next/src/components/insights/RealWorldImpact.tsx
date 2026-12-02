@@ -18,19 +18,19 @@ import type { BillOutcome } from '@/lib/types';
 
 const DIRECTION_STYLES: Record<string, { dot: string; label: string; chip: string }> = {
   positive: {
-    dot: 'bg-[rgb(var(--green-accent))]',
+    dot: 'bg-enacted',
     label: 'Positive',
-    chip: 'border-[rgb(var(--green-accent))] text-[rgb(var(--green-accent))]',
+    chip: 'border-enacted text-enacted',
   },
   negative: {
-    dot: 'bg-red-500',
+    dot: 'bg-deadline',
     label: 'Negative',
-    chip: 'border-red-500 text-red-600 dark:text-red-400',
+    chip: 'border-deadline text-deadline',
   },
   mixed: {
-    dot: 'bg-amber-500',
+    dot: 'bg-moving',
     label: 'Mixed',
-    chip: 'border-amber-500 text-amber-600 dark:text-amber-400',
+    chip: 'border-moving text-moving',
   },
 };
 
@@ -71,8 +71,8 @@ function OutcomeCard({ outcome }: { outcome: BillOutcome }) {
       <p className="text-text-secondary text-body leading-relaxed">{outcome.summary}</p>
 
       {outcome.direction !== 'positive' && outcome.remediation_note && (
-        <div className="rounded-md border border-[rgb(var(--green-accent))]/40 bg-[rgb(var(--green-accent))]/5 px-3 py-2 text-sm">
-          <span className="font-semibold text-[rgb(var(--green-accent))]">
+        <div className="rounded-md border border-rule bg-surface px-3 py-2 text-sm">
+          <span className="font-semibold text-ink">
             → Fixed by {outcome.remediation_bill_number || 'a later law'}:
           </span>{' '}
           <span className="text-text-secondary">{outcome.remediation_note}</span>

@@ -129,7 +129,7 @@ export function StanceMomentumChart({ regions }: { regions?: string } = {}) {
               aria-pressed={active}
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                 active
-                  ? 'border-[rgb(var(--green-accent))] bg-[rgb(var(--green-accent))] text-white'
+                  ? 'border-action bg-action text-on-action'
                   : 'border-border-default bg-bg-primary text-text-secondary hover:bg-bg-tertiary'
               }`}
             >

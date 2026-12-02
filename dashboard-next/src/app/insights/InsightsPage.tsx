@@ -79,7 +79,7 @@ function Section({
     <section className="rounded-xl border border-border-default bg-bg-secondary p-5 sm:p-6 space-y-4">
       <div>
         {kicker && (
-          <p className="text-[rgb(var(--green-accent))] text-xs font-semibold uppercase tracking-wider">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
             {kicker}
           </p>
         )}
@@ -164,7 +164,7 @@ export default function InsightsPage() {
 
         <section className="space-y-4">
           <div>
-            <p className="text-[rgb(var(--green-accent))] text-xs font-semibold uppercase tracking-wider">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
               Free preview
             </p>
             <h2 className="font-serif text-xl text-text-primary">

@@ -305,7 +305,7 @@ export default function EvaluatePage() {
     return (
       <div className="mx-auto max-w-3xl px-6 py-10">
         <div className="mt-16 text-center space-y-3">
-          <p className="text-[rgb(var(--green-accent))] text-xs font-semibold uppercase tracking-wider">Evaluate a Bill</p>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Evaluate a Bill</p>
           <h1 className="font-serif text-2xl text-text-primary">Bill strength evaluation</h1>
           <p className="text-text-secondary text-body max-w-xl mx-auto">
             Paste a draft or enacted measure to score it against the intervention regime its target
@@ -325,7 +325,7 @@ export default function EvaluatePage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 space-y-6">
       <div>
-        <p className="text-[rgb(var(--green-accent))] text-xs font-semibold uppercase tracking-wider">Evaluate a Bill</p>
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Evaluate a Bill</p>
         <h1 className="font-serif text-2xl text-text-primary mt-1">Bill strength evaluation</h1>
         <p className="text-text-secondary text-body mt-2 leading-relaxed">
           Paste a draft or enacted measure. It is read into the same compliance dimensions as every tracked

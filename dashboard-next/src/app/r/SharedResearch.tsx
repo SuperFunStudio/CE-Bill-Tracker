@@ -60,7 +60,7 @@ export function SharedResearch() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 space-y-6">
       <div>
-        <p className="text-[rgb(var(--green-accent))] text-xs font-semibold uppercase tracking-wider">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
           Shared research · Atlas Circular
         </p>
         <h1 className="font-serif text-2xl text-text-primary mt-1">{session.title || 'Research thread'}</h1>

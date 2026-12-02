@@ -43,7 +43,7 @@ function Chip({
       className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
         on
           ? accent
-            ? 'bg-green-accent text-white border-green-accent'
+            ? 'bg-action text-on-action border-action'
             : 'bg-text-primary text-bg-primary border-text-primary'
           : 'bg-bg-primary text-text-secondary border-border-default hover:border-text-muted'
       }`}

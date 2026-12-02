@@ -27,8 +27,8 @@ function GapBadge({ gap }: { gap: number | null }) {
     <span
       className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${
         positive
-          ? 'border-[rgb(var(--green-accent))] text-[rgb(var(--green-accent))]'
-          : 'border-red-500 text-red-600 dark:text-red-400'
+          ? 'border-enacted text-enacted'
+          : 'border-deadline text-deadline'
       }`}
       title={positive ? 'CE bills pass more readily than the state average' : 'CE bills pass below the state average (contested-policy drag)'}
     >

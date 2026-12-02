@@ -46,7 +46,8 @@ export function PrincipleCard({
 
   const a01 = Math.max(0, Math.min(1, activity));
   const accentA = 0.25 + 0.7 * Math.sqrt(a01);
-  const acc = (a: number) => `rgb(var(--green-accent) / ${a.toFixed(3)})`;
+  // Activity intensity is data, so it is rose (DESIGN.md §3.2), never the action blue.
+  const acc = (a: number) => `color-mix(in srgb, var(--atlas-rose-4) ${(a * 100).toFixed(1)}%, transparent)`;
   const faceAccent = { borderTopColor: acc(accentA), borderTopWidth: 3 } as const;
   const headerStyle = { height: headerHeight, background: acc(accentA * 0.16) } as const;
   const iconTile = { background: acc(accentA * 0.24) } as const;

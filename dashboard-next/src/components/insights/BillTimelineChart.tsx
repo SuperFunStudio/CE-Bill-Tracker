@@ -186,7 +186,7 @@ export function BillTimelineChart({
               }}
               className={`px-3 py-1.5 transition-colors ${
                 mode === m
-                  ? 'bg-[rgb(var(--green-accent))] text-white'
+                  ? 'bg-action text-on-action'
                   : 'bg-bg-secondary text-text-secondary hover:bg-bg-tertiary'
               }`}
             >

@@ -51,7 +51,7 @@ function ChampionBills({ personId }: { personId: string }) {
           <span className="text-text-secondary">
             {[b.state, b.bill_number].filter(Boolean).join(' ')}
             {b.instrument && <span className="text-text-muted"> · {formatInstrumentType(b.instrument)}</span>}
-            {b.enacted && <span className="text-[rgb(var(--green-accent))]"> · enacted</span>}
+            {b.enacted && <span className="text-enacted"> · enacted</span>}
           </span>
           {b.source_url ? (
             <a

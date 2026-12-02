@@ -403,7 +403,7 @@ export default function CircularEconomyPage() {
                   {places.map(([name, n]) => (
                     <li key={name} className="flex items-center gap-2 text-xs">
                       <span className="w-24 shrink-0 truncate text-text-secondary">{name}</span>
-                      <span className="h-2 rounded-sm bg-[rgb(var(--green-accent))]" style={{ width: `${(n / places[0][1]) * 100}%`, maxWidth: '9rem' }} />
+                      <span className="h-2 rounded-sm bg-rose" style={{ width: `${(n / places[0][1]) * 100}%`, maxWidth: '9rem' }} />
                       <span className="font-mono text-text-muted">{n}</span>
                     </li>
                   ))}

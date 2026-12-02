@@ -334,7 +334,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
                   title={`${stats.stages[s.key]} ${s.label.toLowerCase()}`}
                   style={{
                     width: `${(stats.stages[s.key] / stats.inMotion) * 100}%`,
-                    backgroundColor: `rgb(var(--green-accent) / ${s.opacity})`,
+                    backgroundColor: s.key === 'enacted' ? 'var(--atlas-status-enacted)' : `color-mix(in srgb, var(--atlas-status-moving) ${Math.round((s.opacity / 0.75) * 100)}%, transparent)`,
                   }}
                 />
               ) : null,
@@ -343,7 +343,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
             {STAGES.map(s => (
               <span key={s.key} className="inline-flex items-center gap-1.5">
-                <span className="inline-block w-3 h-3 rounded-sm" style={{ backgroundColor: `rgb(var(--green-accent) / ${s.opacity})` }} />
+                <span className="inline-block w-3 h-3 rounded-sm" style={{ backgroundColor: s.key === 'enacted' ? 'var(--atlas-status-enacted)' : `color-mix(in srgb, var(--atlas-status-moving) ${Math.round((s.opacity / 0.75) * 100)}%, transparent)` }} />
                 {s.label} · {stats.stages[s.key]}
               </span>
             ))}

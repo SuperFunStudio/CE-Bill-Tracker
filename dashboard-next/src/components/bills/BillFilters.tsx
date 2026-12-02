@@ -495,7 +495,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
               value={filters.state}
               onChange={e => set({ state: e.target.value })}
               aria-label="State"
-              className={`${pill} appearance-none cursor-pointer pr-7 focus:outline-none [&>option]:bg-bg-secondary`}
+              className={`${pill} appearance-none cursor-pointer pr-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-action [&>option]:bg-bg-secondary`}
             >
               <option value="">All states</option>
               {stateOptions.map(o => <option key={o.value} value={o.value}>{STATE_NAMES[o.value]}</option>)}

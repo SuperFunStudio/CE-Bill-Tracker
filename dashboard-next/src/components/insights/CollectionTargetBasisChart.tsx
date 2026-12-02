@@ -14,6 +14,7 @@ import {
 import { fetchCollectionTargetBasis } from '@/lib/api';
 import { ChartEmpty, ChartError, ChartSkeleton, useChartTheme } from '@/lib/charts/theme';
 import type { CollectionTargetBasisPoint } from '@/lib/types';
+import { ChartDataTable } from '@/components/ui/ChartDataTable';
 
 /**
  * "How collection targets are measured" — a horizontal bar chart of the measurement basis across
@@ -90,6 +91,11 @@ export function CollectionTargetBasisChart({ regions }: { regions?: string } = {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
+      <ChartDataTable
+        caption="Measured collection targets by basis"
+        columns={[{ key: 'label', label: 'Target basis' }, { key: 'count', label: 'Targets', numeric: true }]}
+        rows={rows}
+      />
       <p className="text-xs text-text-muted">
         {total} measured target{total === 1 ? '' : 's'} across in-scope bills. Weight and value-recovered
         are highlighted as the two poles of the question — most targets are set by weight, but a minority

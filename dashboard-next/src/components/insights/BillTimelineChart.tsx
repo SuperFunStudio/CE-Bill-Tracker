@@ -17,6 +17,7 @@ import { track } from '@/lib/analytics';
 import { formatInstrumentType } from '@/lib/utils';
 import { chartAxis, chartGrid, chartTooltip, countAxis, useChartTheme } from '@/lib/charts/theme';
 import { BillDrilldownPanel } from './BillDrilldownPanel';
+import { ChartDataTable } from '@/components/ui/ChartDataTable';
 
 /**
  * "Shots on goal" timeline — the ONE momentum chart. Enacted is the headline series; the upstream
@@ -259,6 +260,11 @@ export function BillTimelineChart({
           </LineChart>
         </ResponsiveContainer>
       </div>
+      <ChartDataTable
+        caption={`Bills by year and status (${mode === 'annual' ? 'per year' : 'cumulative'})`}
+        columns={[{ key: 'year', label: 'Year' }, ...series.map(c => ({ key: c.key, label: c.label, numeric: true }))]}
+        rows={rows}
+      />
 
       {/* Status toggles */}
       <div className="flex flex-wrap gap-2">

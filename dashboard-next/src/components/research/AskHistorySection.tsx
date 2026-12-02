@@ -114,7 +114,7 @@ export function AskHistorySection() {
             >
               <Link
                 href={`/ask/?session=${s.session_id}`}
-                className="block flex-1 min-w-0 focus:outline-none"
+                className="block flex-1 min-w-0 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-action"
               >
                 <div className="flex items-center gap-2">
                   <span className="text-body text-text-primary font-medium group-hover:text-green-accent transition-colors">{s.title}</span>

@@ -70,6 +70,22 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+/* Touch targets (DESIGN.md §5, §11): on touch screens every control is at least 44px tall. Desktop keeps
+   its denser toolbars, where a pointer doesn't need the extra height. Inline text links are left alone. */
+@media (pointer: coarse) {
+  button, select, summary, [role="button"]:not(g):not(circle):not(path),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) {
+    min-height: 44px;
+  }
+}
+
+/* Keyboard focus on map regions (DESIGN.md §11). react-simple-maps sets an inline outline:none on each
+   region, which no stylesheet can override, so the focus ring is drawn as the region's stroke. */
+.rsm-geography:focus-visible {
+  stroke: var(--atlas-focus) !important;
+  stroke-width: 2.5px !important;
+}
+
 /* Theme the html element too (not just body): on mobile the area behind the status bar / notch and
    the overscroll "rubber band" zone paint the html background, so without this it flashes white in
    dark mode. Pairs with the pre-paint theme script + <meta name="theme-color"> in layout.tsx. */

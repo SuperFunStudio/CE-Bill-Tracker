@@ -14,6 +14,7 @@ import { fetchFeeSummary } from '@/lib/api';
 import { ChartError, ChartSkeleton, useChartTheme } from '@/lib/charts/theme';
 import type { FeeAmountsSummary } from '@/lib/types';
 import { formatCount } from '@/lib/format';
+import { ChartDataTable } from '@/components/ui/ChartDataTable';
 
 /**
  * "Bill-sourced fees across jurisdictions" — a horizontal bar of how many cited fee facts we've
@@ -95,6 +96,11 @@ export function FeeCoverageChart() {
           <Bar dataKey="count" fill={colors.accent} radius={[0, 4, 4, 0]} />
         </BarChart>
       </ResponsiveContainer>
+      <ChartDataTable
+        caption="Laws with a stated fee, by region"
+        columns={[{ key: 'label', label: 'Region' }, { key: 'count', label: 'Laws', numeric: true }]}
+        rows={rows}
+      />
 
       <p className="text-xs text-text-muted leading-relaxed">
         {formatCount(summary.total_rate_entries)} fee entries across {jurisdictions} regions,

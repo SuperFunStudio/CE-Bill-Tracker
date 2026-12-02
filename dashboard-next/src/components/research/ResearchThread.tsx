@@ -427,7 +427,7 @@ function inline(line: string, cites: Map<string, ResearchCitation>, onCite: (c: 
             type="button"
             onClick={() => onCite(c)}
             title={`Open ${citationRef(c)} details`}
-            className="font-mono text-green-accent hover:underline focus:outline-none focus:underline"
+            className="rounded-sm font-mono text-green-accent hover:underline focus:outline-none focus-visible:underline focus-visible:ring-2 focus-visible:ring-action"
           >
             {p}
           </button>
@@ -640,7 +640,7 @@ function CitedBills({ citations, onOpen }: { citations: ResearchCitation[]; onOp
                   track('atlas_citation_clicked', { bill_id: c.bill!.id, position: i + 1 });
                   onOpen(c.bill!);
                 }}
-                className="w-full text-left border-l-2 border-green-accent/40 pl-3 rounded-sm hover:bg-bg-secondary focus:outline-none focus:bg-bg-secondary transition-colors"
+                className="w-full text-left border-l-2 border-green-accent/40 pl-3 rounded-sm hover:bg-bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-action focus:bg-bg-secondary transition-colors"
               >
                 {body}
               </button>

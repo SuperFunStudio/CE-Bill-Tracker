@@ -27,6 +27,7 @@ import {
 import { BillDrilldownPanel } from './BillDrilldownPanel';
 import type { BillStancePoint, BillParams } from '@/lib/types';
 import { formatCount } from '@/lib/format';
+import { ChartDataTable } from '@/components/ui/ChartDataTable';
 
 /**
  * "Policy momentum" — a diverging bar chart that answers "is the field advancing or being rolled
@@ -195,6 +196,11 @@ export function StanceMomentumChart({ regions }: { regions?: string } = {}) {
               </BarChart>
             </ResponsiveContainer>
           </div>
+          <ChartDataTable
+            caption="Bills strengthening or weakening circular-economy obligations, by year"
+            columns={[{ key: 'year', label: 'Year' }, { key: 'advances', label: 'Advances', numeric: true }, { key: 'weakens', label: 'Weakens', numeric: true }]}
+            rows={rows.map(r => ({ year: r.year, advances: r.advances, weakens: Math.abs(r.weakens) }))}
+          />
 
           <p className="text-text-muted text-xs leading-relaxed">
             Bars are bucketed by the year of each bill&apos;s most recent status change and its classified

@@ -545,7 +545,7 @@ export default function HomePage() {
               (Enter hands the question to /ask). Never narrower than ~27 characters of input. Still a
               <form> so Enter is a submit, not a page navigation. */}
           <form onSubmit={submitSearch} className="w-full lg:max-w-xl" style={{ viewTransitionName: 'ask-bar' }}>
-            <div className="flex h-11 items-center gap-1.5 rounded-lg border border-border-default bg-bg-secondary pl-1 pr-1 transition-colors focus-within:border-text-primary sm:gap-2 sm:pl-1.5 sm:pr-1.5">
+            <div className="flex h-11 items-center gap-1.5 rounded-lg border border-control bg-bg-secondary pl-1 pr-1 transition-colors focus-within:border-action focus-within:ring-1 focus-within:ring-action sm:gap-2 sm:pl-1.5 sm:pr-1.5">
               <div role="radiogroup" aria-label="Search mode" className="flex shrink-0 rounded-md bg-bg-tertiary p-0.5 text-xs font-medium">
                 {(['filter', 'ask'] as const).map(m => (
                   <button

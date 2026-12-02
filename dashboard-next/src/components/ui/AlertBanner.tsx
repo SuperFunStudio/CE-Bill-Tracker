@@ -7,10 +7,10 @@ interface AlertBannerProps {
 }
 
 const VARIANTS = {
-  red:   'bg-red-100   border-red-400   text-red-800   dark:bg-red-900/50   dark:border-red-700   dark:text-red-200',
-  amber: 'bg-amber-100 border-amber-400 text-amber-800 dark:bg-amber-900/50 dark:border-amber-700 dark:text-amber-200',
+  red:   'bg-surface   border-deadline   text-deadline      ',
+  amber: 'bg-surface border-moving text-moving',
   green: 'bg-surface border-rule text-ink',
-  blue:  'bg-blue-100  border-blue-400  text-blue-800  dark:bg-blue-900/50  dark:border-blue-700  dark:text-blue-200',
+  blue:  'bg-surface  border-rule  text-ink   ',
 };
 
 // Warning variants lead with the line alert icon; green/blue read as success/info, so no icon.

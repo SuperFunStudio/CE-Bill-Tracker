@@ -184,7 +184,7 @@ function PlanCard({
           </p>
         )}
       </div>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
     </Section>
   );
 }
@@ -275,8 +275,8 @@ function DangerZone({
   }
 
   return (
-    <section className="rounded-xl border border-red-500/40 bg-red-500/5 p-5 space-y-4">
-      <h2 className="font-serif text-lg text-red-400">Delete account</h2>
+    <section className="rounded-xl border border-deadline bg-surface p-5 space-y-4">
+      <h2 className="font-serif text-lg text-deadline">Delete account</h2>
       <p className="text-text-secondary text-sm leading-relaxed">
         This permanently cancels your subscription, erases your watchlist and preferences, and
         removes your sign-in. <span className="text-text-primary font-medium">This cannot be undone.</span>
@@ -292,17 +292,17 @@ function DangerZone({
           value={confirm}
           onChange={e => setConfirm(e.target.value)}
           placeholder={email}
-          className="w-full max-w-sm rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-red-500/60 focus:outline-none"
+          className="w-full max-w-sm rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-deadline focus:outline-none"
         />
       </div>
       <button
         onClick={remove}
         disabled={!armed || busy}
-        className="inline-flex items-center gap-2 rounded-lg bg-red-600 text-white px-4 py-2 text-sm font-medium hover:bg-red-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-2 rounded-lg bg-deadline text-on-action px-4 py-2 text-sm font-medium hover:opacity-90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
       >
         {busy ? 'Deleting…' : 'Delete account'}
       </button>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
     </section>
   );
 }

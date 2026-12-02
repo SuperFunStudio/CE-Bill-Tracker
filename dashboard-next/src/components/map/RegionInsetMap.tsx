@@ -131,7 +131,8 @@ export function RegionInsetMap({
   const isDark = theme === 'dark';
   const palette = useMemo(() => mapPalette(isDark), [isDark]);
   // Context countries outside the subject sit back as a flat, faint landmass.
-  const backdrop = isDark ? '#1c2533' : '#e9edf2';
+  // Countries outside the region are context only: the ocean fill with rule outlines (DESIGN.md §7.4).
+  const backdrop = palette.ocean;
   const verb = useTapOrClick();
   const [hover, setHover] = useState<string | null>(null);
   const outlineSet = useMemo(

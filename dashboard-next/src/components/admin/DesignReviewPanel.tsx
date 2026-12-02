@@ -260,7 +260,7 @@ function ReviewRow({
             Approve
           </button>
         )}
-        <button disabled={saving} onClick={() => save({ review_status: 'rejected' })} className="rounded-lg border border-urgency-high/50 px-3 py-1 text-xs text-urgency-high disabled:opacity-50">
+        <button disabled={saving} onClick={() => save({ review_status: 'rejected' })} className="rounded-lg border border-urgency-high px-3 py-1 text-xs text-urgency-high disabled:opacity-50">
           Reject
         </button>
         {s.review_status !== 'unreviewed' && (

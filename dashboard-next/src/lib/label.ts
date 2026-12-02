@@ -152,14 +152,14 @@ export interface ProductSelection {
 /** Verdict tiers ported from compliance-cliff (public/index.html verdict()). */
 export function cliffVerdict(s: number): CliffVerdict {
   if (s >= 80)
-    return { key: 'sheer', title: 'Sheer drop', color: '#ff5a5f', description: 'Broad, imminent, and expensive exposure. This is a board-level risk.' };
+    return { key: 'sheer', title: 'Sheer drop', color: 'var(--atlas-status-deadline)', description: 'Broad, imminent, and expensive exposure. This is a board-level risk.' };
   if (s >= 62)
-    return { key: 'steep', title: 'Steep face', color: '#ff884d', description: 'Multiple active obligations with real money and near-term deadlines.' };
+    return { key: 'steep', title: 'Steep face', color: 'var(--atlas-rose-4)', description: 'Multiple active obligations with real money and near-term deadlines.' };
   if (s >= 42)
-    return { key: 'exposed', title: 'Exposed edge', color: '#e8a010', description: 'On the map in several markets — deadlines are coming into view.' };
+    return { key: 'exposed', title: 'Exposed edge', color: 'var(--atlas-status-moving)', description: 'On the map in several markets — deadlines are coming into view.' };
   if (s >= 22)
-    return { key: 'foothills', title: 'Foothills', color: '#a3ad2f', description: 'Early exposure. A good time to get ahead of it.' };
-  return { key: 'solid', title: 'Solid ground', color: '#1a7f5a', description: 'No enacted obligations matched yet — worth monitoring.' };
+    return { key: 'foothills', title: 'Foothills', color: 'var(--atlas-ink-subtle)', description: 'Early exposure. A good time to get ahead of it.' };
+  return { key: 'solid', title: 'Solid ground', color: 'var(--atlas-status-enacted)', description: 'No enacted obligations matched yet — worth monitoring.' };
 }
 
 function urgencyTerm(nextDeadlineDate: string | null): number {

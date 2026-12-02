@@ -136,7 +136,7 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
 
       {/* ── Litigation: risk-accented ── */}
       {litigationCases.length > 0 && (
-        <div className="border-l-2 border-amber-600/50 pl-3 space-y-2">
+        <div className="border-l-2 border-moving pl-3 space-y-2">
           <div className="text-text-secondary text-xs font-semibold uppercase tracking-wide">
             Related litigation
           </div>

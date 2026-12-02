@@ -49,12 +49,12 @@ export function MaterialPositionMap({
       <div className="flex items-center justify-between">
         <span className="text-text-secondary text-xs font-semibold uppercase tracking-wide">Material-position map</span>
         {highlight && !known && (
-          <span className="text-xs text-amber-400">plotted from estimate{confidence === 'low' ? ' · uncertain' : ''}</span>
+          <span className="text-xs text-moving">plotted from estimate{confidence === 'low' ? ' · uncertain' : ''}</span>
         )}
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Materials on the value-by-dispersion map">
         {/* regime regions + the collection-valley diagonal */}
-        <polygon points={`${px(0)},${py(0)} ${px(0)},${py(1)} ${px(1)},${py(1)}`} fill="#f59e0b" opacity={0.06} />
+        <polygon points={`${px(0)},${py(0)} ${px(0)},${py(1)} ${px(1)},${py(1)}`} fill="var(--atlas-ink-subtle)" opacity={0.08} />
         <polygon points={`${px(0)},${py(0)} ${px(1)},${py(0)} ${px(1)},${py(1)}`} fill="var(--atlas-rose)" opacity={0.18} />
         <line x1={px(0)} y1={py(0)} x2={px(1)} y2={py(1)} stroke="rgb(var(--border-default))" strokeDasharray="4 4" />
         {/* axes */}

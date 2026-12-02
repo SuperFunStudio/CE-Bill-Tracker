@@ -45,7 +45,7 @@ const BASIS_LABEL: Record<string, string> = {
 
 const inputCls = 'rounded-lg border border-border-default bg-bg-primary px-2 py-1 text-xs text-text-primary';
 const btnPrimary = 'rounded-lg bg-green-accent px-3 py-1 text-xs font-medium text-bg-primary disabled:opacity-50';
-const btnReject = 'rounded-lg border border-urgency-high/50 px-3 py-1 text-xs text-urgency-high disabled:opacity-50';
+const btnReject = 'rounded-lg border border-urgency-high px-3 py-1 text-xs text-urgency-high disabled:opacity-50';
 const btnQuiet = 'px-2 py-1 text-xs text-text-muted hover:text-text-primary disabled:opacity-50';
 
 export function CostReviewPanel({ getToken }: { getToken: GetToken }) {

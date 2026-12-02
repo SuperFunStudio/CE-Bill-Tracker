@@ -69,12 +69,13 @@ const config: Config = {
         'atlas-yellow': 'rgb(var(--atlas-yellow) / <alpha-value>)',
         'atlas-orange': 'rgb(var(--atlas-orange) / <alpha-value>)',
         'atlas-coral':  'rgb(var(--atlas-coral) / <alpha-value>)',
-        'urgency-high':   '#ef4444',
-        'urgency-medium': '#f59e0b',
-        'urgency-low':    '#6b7280',
-        'risk-high':      '#ef4444',
-        'risk-medium':    '#f59e0b',
-        'risk-low':       '#22c55e',
+        // Legacy urgency/risk scales on the status tokens (DESIGN.md §3.1): AA in both themes.
+        'urgency-high':   'var(--atlas-status-deadline)',
+        'urgency-medium': 'var(--atlas-status-moving)',
+        'urgency-low':    'var(--atlas-status-failed)',
+        'risk-high':      'var(--atlas-status-deadline)',
+        'risk-medium':    'var(--atlas-status-moving)',
+        'risk-low':       'var(--atlas-status-enacted)',
         // Canonical legislative-stage palette (see theme.css). Use these instead
         // of ad-hoc sky/amber/green so a status reads as one color everywhere.
         'status-introduced': 'var(--status-introduced)',

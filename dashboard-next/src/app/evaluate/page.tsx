@@ -25,12 +25,12 @@ const SAMPLE_TEXT =
 
 const BAND_STYLE: Record<string, string> = {
   strong: 'text-enacted border-enacted',
-  moderate: 'text-amber-400 border-amber-400/40',
+  moderate: 'text-moving border-moving',
   weak: 'text-error border-error/40',
 };
 const STATUS_STYLE: Record<string, { dot: string; label: string }> = {
   met: { dot: 'bg-enacted', label: 'In place' },
-  partial: { dot: 'bg-amber-400', label: 'Partial' },
+  partial: { dot: 'bg-moving', label: 'Partial' },
   missing: { dot: 'bg-error', label: 'Missing' },
 };
 const IMPORTANCE_LABEL: Record<string, string> = {
@@ -47,8 +47,8 @@ function RegimeCard({ regime }: { regime: EvaluateResponse['regime'] }) {
         </div>
         <div className="text-right">
           <div className="text-sm text-text-primary">{regime.material}</div>
-          {regime.confidence === 'estimated' && <div className="text-xs text-amber-400">axes estimated from bill text</div>}
-          {regime.confidence === 'low' && <div className="text-xs text-amber-400">positioning uncertain</div>}
+          {regime.confidence === 'estimated' && <div className="text-xs text-moving">axes estimated from bill text</div>}
+          {regime.confidence === 'low' && <div className="text-xs text-moving">positioning uncertain</div>}
         </div>
       </div>
       <p className="text-sm text-text-secondary leading-relaxed">{regime.rationale}</p>
@@ -73,7 +73,7 @@ function DimensionDiff({ draft, baseline }: { draft: EvaluateResponse['complianc
           return (
             <div key={key} className="grid grid-cols-[8rem_1fr_1fr] gap-2 px-3 py-2 text-xs">
               <div className="text-text-secondary font-medium flex items-center gap-1.5">
-                {gap && <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" title="gap vs baseline" />}
+                {gap && <span className="h-1.5 w-1.5 rounded-full bg-moving shrink-0" title="gap vs baseline" />}
                 {DIMENSION_LABELS[key]}
               </div>
               <div className={d ? 'text-text-primary' : 'text-text-muted italic'}>
@@ -87,7 +87,7 @@ function DimensionDiff({ draft, baseline }: { draft: EvaluateResponse['complianc
         })}
       </div>
       <div className="flex gap-4 px-1 text-[10px] text-text-muted">
-        <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> gap vs baseline</span>
+        <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-moving" /> gap vs baseline</span>
         <span>middle column: your bill · right column: strong model bill</span>
       </div>
     </div>
@@ -231,7 +231,7 @@ function Result({ data, mapPoints }: { data: EvaluateResponse; mapPoints: Materi
       {data.flags.length > 0 && (
         <div className="space-y-2">
           {data.flags.map((f, i) => (
-            <p key={i} className="rounded-lg border border-amber-400/30 bg-amber-400/5 px-3 py-2 text-sm text-text-secondary leading-relaxed">
+            <p key={i} className="rounded-lg border border-moving bg-surface px-3 py-2 text-sm text-text-secondary leading-relaxed">
               {f}
             </p>
           ))}

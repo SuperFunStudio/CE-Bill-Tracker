@@ -36,7 +36,7 @@ function ActionTypeBadge({ type }: { type: string | null | undefined }) {
 function FrictionBadge({ friction }: { friction: string | null | undefined }) {
   if (!friction || friction === 'none') return null;
   return (
-    <span className="bg-amber-100 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded px-2 py-0.5 text-xs text-amber-800 dark:text-amber-300">
+    <span className="bg-surface border border-moving rounded px-2 py-0.5 text-xs text-moving">
       {titleCase(friction)}
     </span>
   );
@@ -322,7 +322,7 @@ export default function FederalPage() {
           stays reserved for the data-driven "High Preemption Risk" metric below. */}
       <div className="surface-card p-4 space-y-1">
         <div className="flex items-center gap-2 text-text-secondary font-semibold text-sm">
-          <AlertIcon className="text-base shrink-0 text-amber-500" /> Federal Preemption Context
+          <AlertIcon className="text-base shrink-0 text-moving" /> Federal Preemption Context
         </div>
         <p className="text-text-secondary text-sm">
           <strong className="text-text-primary">Oregon NAW v. Oregon DEQ</strong> ({trialPhrase}) challenges Oregon&rsquo;s packaging EPR law under the Dormant Commerce Clause.

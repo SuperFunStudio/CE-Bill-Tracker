@@ -10,7 +10,7 @@ export function CliffGauge({ score, color }: { score: number; color: string }) {
   return (
     <div
       className={styles.gauge}
-      style={{ background: `conic-gradient(${color} ${pct}%, #e2ddd2 0)` }}
+      style={{ background: `conic-gradient(${color} ${pct}%, var(--atlas-rule) 0)` }}
       role="img"
       aria-label={`Cliff score ${pct} out of 100`}
     >

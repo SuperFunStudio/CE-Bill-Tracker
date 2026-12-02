@@ -19,9 +19,9 @@ function partyChip(party: string | null): { label: string; cls: string } | null 
   if (!party) return null;
   const p = party.toLowerCase();
   if (p.includes('republican'))
-    return { label: party, cls: 'border-red-500 text-red-600 dark:text-red-400' };
+    return { label: party, cls: 'border-control text-ink' };
   if (p.includes('democratic') || p.includes('working families') || p.startsWith('progressive'))
-    return { label: party, cls: 'border-blue-500 text-blue-600 dark:text-blue-400' };
+    return { label: party, cls: 'border-control text-ink' };
   return { label: party, cls: 'border-border-default text-text-muted' };
 }
 

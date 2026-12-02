@@ -167,7 +167,7 @@ export const RegulationLabelPanel = forwardRef<HTMLDivElement, { label: Regulati
             <span>
               <b>Eco-modulation lever</b>
             </span>
-            <b style={{ color: '#1a7f5a' }}>
+            <b style={{ color: 'var(--atlas-status-enacted)' }}>
               up to {formatMoney(label.finance.ecoModulationSwingUsd)} swing
             </b>
           </div>

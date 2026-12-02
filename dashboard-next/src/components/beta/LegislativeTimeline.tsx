@@ -48,11 +48,11 @@ function statusDot(status: string | null): string {
       return 'bg-enacted';
     case 'passed':
     case 'passed_chamber':
-      return 'bg-sky-400';
+      return 'bg-moving';
     case 'in_committee':
-      return 'bg-amber-400';
+      return 'bg-moving';
     case 'introduced':
-      return 'bg-amber-300/80';
+      return 'bg-moving';
     case 'vetoed':
     case 'failed':
       return 'bg-text-muted/40';
@@ -136,7 +136,7 @@ export function LegislativeTimeline() {
           are real ({totalPlotted} plotted), placed by last action date.
         </p>
         <p>
-          <span className="text-amber-400 font-medium uppercase tracking-wider text-meta">Still curated</span>{' '}
+          <span className="text-moving font-medium uppercase tracking-wider text-meta">Still curated</span>{' '}
           The dashed <span className="text-text-primary">house-of-origin / crossover</span> cutoffs are approximate.
           Biennium states (e.g. CA, NY, NJ) carry one 2-year session, so their band spans the whole window — the annual
           rhythm shows through the cutoffs, not the band.
@@ -145,9 +145,9 @@ export function LegislativeTimeline() {
 
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-meta text-text-muted">
-        <Legend cls="bg-amber-300/80" label="introduced" />
-        <Legend cls="bg-amber-400" label="in committee" />
-        <Legend cls="bg-sky-400" label="passed chamber" />
+        <Legend cls="bg-moving" label="introduced" />
+        <Legend cls="bg-moving" label="in committee" />
+        <Legend cls="bg-moving" label="passed chamber" />
         <Legend cls="bg-enacted" label="enacted" />
         <Legend cls="bg-text-muted/40" label="failed / vetoed" />
         <span className="inline-flex items-center gap-1">
@@ -155,7 +155,7 @@ export function LegislativeTimeline() {
           regular session
         </span>
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-3 w-3 rounded-sm bg-violet-400/15 border border-violet-400/40" />
+          <span className="inline-block h-3 w-3 rounded-sm bg-surface border border-rule" />
           special session
         </span>
       </div>
@@ -213,7 +213,7 @@ export function LegislativeTimeline() {
                         title={`${s.label}: ${formatDate(s.start)} – ${formatDate(s.end)}${s.special ? ' (special)' : ''}`}
                         className={`absolute bottom-0 ${
                           s.special
-                            ? 'top-1/2 bg-violet-400/15 border-x border-violet-400/40'
+                            ? 'top-1/2 bg-surface border-x border-rule'
                             : 'top-0 bg-surface border-x border-rule'
                         }`}
                         style={{ left: `${pct(s.start)}%`, width: `${Math.max(0.4, pct(s.end) - pct(s.start))}%` }}
@@ -224,7 +224,7 @@ export function LegislativeTimeline() {
                       <span
                         key={i}
                         title={`${c.label} cutoff: ${formatDate(c.date)}`}
-                        className="absolute top-0 bottom-0 w-px border-l border-dashed border-rose-400/70"
+                        className="absolute top-0 bottom-0 w-px border-l border-dashed border-deadline"
                         style={{ left: `${pct(c.date)}%` }}
                       />
                     ))}

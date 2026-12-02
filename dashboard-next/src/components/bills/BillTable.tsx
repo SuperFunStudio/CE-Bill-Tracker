@@ -103,9 +103,9 @@ export function BillTable({
     if (bill.litigation_case_count === 0) return null;
     const risk = bill.max_preemption_risk ?? 0;
     const cls = risk >= 70
-      ? 'bg-red-100 dark:bg-red-950/50 border-red-400 dark:border-red-700 text-red-700 dark:text-red-300'
+      ? 'bg-surface border-deadline text-deadline'
       : risk >= 40
-        ? 'bg-amber-100 dark:bg-amber-950/50 border-amber-400 dark:border-amber-700 text-amber-700 dark:text-amber-300'
+        ? 'bg-surface border-moving text-moving'
         : 'bg-bg-primary border-border-default text-text-muted';
     const n = bill.litigation_case_count;
     return (

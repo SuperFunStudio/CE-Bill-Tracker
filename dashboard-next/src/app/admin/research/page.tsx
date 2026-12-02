@@ -221,7 +221,7 @@ function ResearchLog({ getToken }: { getToken: GetToken }) {
         {busy && <p className="text-text-muted text-xs">Working…</p>}
       </div>
       {notice && <p className="text-ink-muted text-xs">{notice}</p>}
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
 
       <div className="space-y-3">
         {threads.map(th => (
@@ -523,7 +523,7 @@ function Pulse({ getToken }: { getToken: GetToken }) {
       </div>
 
       {notice && <p className="text-ink-muted text-xs">{notice}</p>}
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
 
       <div className="space-y-3">
         {picks.map((p, i) => (
@@ -647,7 +647,7 @@ function Staging({ getToken }: { getToken: GetToken }) {
           {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
         </select>
       </div>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
       <div className="space-y-3">
         {items.map(d => (
           <DraftCard key={d.id} draft={d} getToken={getToken} onChanged={load} />
@@ -734,7 +734,7 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
   }
 
   const statusTone = d.status === 'published' ? 'text-enacted border-enacted'
-    : d.status === 'draft' ? 'text-amber-400 border-amber-400/40'
+    : d.status === 'draft' ? 'text-moving border-moving'
     : 'text-text-muted border-border-default';
 
   return (
@@ -790,7 +790,7 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
         </div>
       )}
 
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
 
       <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
         {editing ? (
@@ -811,16 +811,16 @@ function DraftCard({ draft, getToken, onChanged }: { draft: ContentDraft; getTok
                 {busy ? 'Publishing…' : 'Publish link →'}
               </button>
             ) : (
-              <button onClick={unpublish} disabled={busy} className="text-amber-400 hover:text-amber-300 transition-colors disabled:opacity-50">Unpublish</button>
+              <button onClick={unpublish} disabled={busy} className="text-moving hover:text-moving transition-colors disabled:opacity-50">Unpublish</button>
             )}
             {confirmDel ? (
               <span className="inline-flex items-center gap-2">
                 <span className="text-text-muted">Delete?</span>
-                <button onClick={remove} disabled={busy} className="text-red-400 hover:text-red-300 transition-colors disabled:opacity-50">Yes</button>
+                <button onClick={remove} disabled={busy} className="text-deadline hover:text-deadline transition-colors disabled:opacity-50">Yes</button>
                 <button onClick={() => setConfirmDel(false)} className="text-text-muted hover:text-text-secondary transition-colors">No</button>
               </span>
             ) : (
-              <button onClick={() => setConfirmDel(true)} disabled={busy} className="text-red-400/80 hover:text-red-300 transition-colors disabled:opacity-50">Delete</button>
+              <button onClick={() => setConfirmDel(true)} disabled={busy} className="text-deadline hover:text-deadline transition-colors disabled:opacity-50">Delete</button>
             )}
           </>
         )}

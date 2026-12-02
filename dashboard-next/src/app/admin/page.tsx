@@ -220,8 +220,8 @@ function Pill({ children, tone = 'muted', title }: {
   const tones: Record<string, string> = {
     muted: 'text-text-muted border-border-default',
     green: 'text-enacted border-enacted',
-    amber: 'text-amber-400 border-amber-400/40',
-    red: 'text-red-400 border-red-400/40',
+    amber: 'text-moving border-moving',
+    red: 'text-deadline border-deadline',
   };
   return (
     <span
@@ -263,7 +263,7 @@ function SearchBar({ placeholder, onSearch }: { placeholder: string; onSearch: (
 // ── Stats ───────────────────────────────────────────────────────────────────
 
 function StatsPanel({ stats, error }: { stats: AdminStats | null; error: string | null }) {
-  if (error) return <Section title="Overview"><p className="text-red-400 text-xs">{error}</p></Section>;
+  if (error) return <Section title="Overview"><p className="text-deadline text-xs">{error}</p></Section>;
   if (!stats) return <Section title="Overview"><p className="text-text-muted text-sm">Loading…</p></Section>;
   const f = stats.data_freshness;
   return (
@@ -375,7 +375,7 @@ function GrantPanel({ getToken, onChange }: { getToken: GetToken; onChange: () =
           {busy ? 'Granting…' : 'Grant Pro'}
         </button>
       </form>
-      {msg && <p className={`text-xs ${msg.ok ? 'text-ink' : 'text-red-400'}`}>{msg.text}</p>}
+      {msg && <p className={`text-xs ${msg.ok ? 'text-ink' : 'text-deadline'}`}>{msg.text}</p>}
     </Section>
   );
 }
@@ -461,7 +461,7 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
       <p className="text-text-secondary text-sm leading-relaxed">
         Look up any account by email to inspect its identity and data, freeze sign-in, or permanently delete it.
       </p>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
       {notice && <p className="text-ink-muted text-xs">{notice}</p>}
 
       {acct && !acct.exists && (
@@ -507,8 +507,8 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
 
           {/* Delete — type-to-confirm */}
           {!isSelf ? (
-            <div className="rounded-lg border border-red-500/40 bg-red-500/5 p-4 space-y-2">
-              <p className="text-red-400 text-sm font-medium">Delete account</p>
+            <div className="rounded-lg border border-deadline bg-surface p-4 space-y-2">
+              <p className="text-deadline text-sm font-medium">Delete account</p>
               <p className="text-text-secondary text-xs leading-relaxed">
                 Cancels Stripe, erases watchlist/settings/subscriptions/entitlement, and removes the Firebase sign-in. Cannot be undone.
               </p>
@@ -521,12 +521,12 @@ function AccountPanel({ getToken, adminEmail, onChange }: { getToken: GetToken; 
                 value={confirm}
                 onChange={e => setConfirm(e.target.value)}
                 placeholder={acct.email}
-                className="w-full max-w-sm rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-red-500/60 focus:outline-none"
+                className="w-full max-w-sm rounded-lg border border-border-default bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-deadline focus:outline-none"
               />
               <button
                 onClick={remove}
                 disabled={!armed || busy}
-                className="inline-flex items-center gap-2 rounded-lg bg-red-600 text-white px-4 py-2 text-sm font-medium hover:bg-red-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 rounded-lg bg-deadline text-on-action px-4 py-2 text-sm font-medium hover:opacity-90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {busy ? 'Deleting…' : 'Delete account'}
               </button>
@@ -586,7 +586,7 @@ function EntitlementsPanel({ getToken, reloadKey, onChange }: { getToken: GetTok
 
   return (
     <Section title={`Entitlements (${total})`} action={<SearchBar placeholder="Search email…" onSearch={setSearch} />}>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead><tr className="border-b border-border-default">
@@ -613,7 +613,7 @@ function EntitlementsPanel({ getToken, reloadKey, onChange }: { getToken: GetTok
                     <button
                       onClick={() => revoke(e.email)}
                       disabled={busyEmail === e.email}
-                      className="text-xs text-red-400 hover:text-red-300 transition-colors disabled:opacity-50"
+                      className="text-xs text-deadline hover:text-deadline transition-colors disabled:opacity-50"
                     >
                       {busyEmail === e.email ? '…' : 'Revoke'}
                     </button>
@@ -668,7 +668,7 @@ function SubscribersPanel({ getToken, reloadKey }: { getToken: GetToken; reloadK
 
   return (
     <Section title={`Free sign-ups (${total})`} action={<SearchBar placeholder="Search email / org…" onSearch={setSearch} />}>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead><tr className="border-b border-border-default">
@@ -774,7 +774,7 @@ function AccessRequestsPanel({ getToken, reloadKey }: { getToken: GetToken; relo
         Approving a <span className="text-text-secondary">research</span> request unlocks Researcher
         checkout for that email; other tiers are invoiced by hand, so their status is just a marker.
       </p>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead><tr className="border-b border-border-default">
@@ -806,7 +806,7 @@ function AccessRequestsPanel({ getToken, reloadKey }: { getToken: GetToken; relo
                     <button
                       onClick={() => review(r.id, 'denied')}
                       disabled={busyId === r.id || r.status === 'denied'}
-                      className="rounded border border-red-400/40 px-2 py-0.5 text-xs text-red-400 hover:bg-red-400/10 disabled:opacity-40"
+                      className="rounded border border-deadline px-2 py-0.5 text-xs text-deadline hover:bg-surface disabled:opacity-40"
                     >
                       Deny
                     </button>
@@ -942,7 +942,7 @@ function OutcomesPanel({ getToken, reloadKey }: { getToken: GetToken; reloadKey:
         <span className="text-ink-muted">approve</span> it. Verify the figure against its source, fix anything
         wrong, or reject it. {pendingOnly ? `${unreviewed} pending` : `${total} total`}.
       </p>
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-deadline text-xs">{error}</p>}
       <div className="space-y-3">
         {items.map(o =>
           editId === o.id ? (
@@ -1023,7 +1023,7 @@ function OutcomeCard({
       )}
       <div className="flex flex-wrap items-center gap-3 pt-1">
         {o.reviewed ? (
-          <button onClick={onUnapprove} disabled={busy} className="text-xs text-amber-400 hover:text-amber-300 transition-colors disabled:opacity-50">
+          <button onClick={onUnapprove} disabled={busy} className="text-xs text-moving hover:text-moving transition-colors disabled:opacity-50">
             {busy ? '…' : 'Unpublish'}
           </button>
         ) : (
@@ -1037,7 +1037,7 @@ function OutcomeCard({
         {confirmReject ? (
           <span className="inline-flex items-center gap-2">
             <span className="text-text-muted text-xs">Delete?</span>
-            <button onClick={onReject} disabled={busy} className="text-xs text-red-400 hover:text-red-300 transition-colors disabled:opacity-50">
+            <button onClick={onReject} disabled={busy} className="text-xs text-deadline hover:text-deadline transition-colors disabled:opacity-50">
               {busy ? '…' : 'Yes, reject'}
             </button>
             <button onClick={() => setConfirmReject(false)} className="text-xs text-text-muted hover:text-text-secondary transition-colors">
@@ -1045,7 +1045,7 @@ function OutcomeCard({
             </button>
           </span>
         ) : (
-          <button onClick={() => setConfirmReject(true)} disabled={busy} className="text-xs text-red-400/80 hover:text-red-300 transition-colors disabled:opacity-50">
+          <button onClick={() => setConfirmReject(true)} disabled={busy} className="text-xs text-deadline hover:text-deadline transition-colors disabled:opacity-50">
             Reject
           </button>
         )}
@@ -1153,7 +1153,7 @@ function OutcomeEditor({
               maxLength: the Insights table has room for the long form, so this is a nudge to write
               the short one, not a hard limit. */}
           {(d.metric_label?.length ?? 0) > METRIC_LABEL_MOBILE_BUDGET && (
-            <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+            <p className="mt-1 text-xs text-moving">
               {d.metric_label!.length}/{METRIC_LABEL_MOBILE_BUDGET} characters — the homepage ticker
               will clip this on a phone.
             </p>

@@ -181,19 +181,19 @@ export function urgencyTextClass(urgency: string | null | undefined): string {
 
 export function urgencyBgClass(urgency: string | null | undefined): string {
   switch (urgency?.toLowerCase()) {
-    case 'high': return 'bg-red-100 dark:bg-red-900/40 text-urgency-high border-urgency-high/30';
-    case 'medium': return 'bg-amber-100 dark:bg-amber-900/40 text-urgency-medium border-urgency-medium/30';
-    default: return 'bg-gray-100 dark:bg-gray-800 text-text-muted border-border-default';
+    case 'high': return 'bg-surface text-urgency-high border-urgency-high';
+    case 'medium': return 'bg-surface text-urgency-medium border-urgency-medium';
+    default: return 'bg-surface text-text-muted border-border-default';
   }
 }
 
 /** Tailwind classes for risk level */
 export function riskBgClass(risk: string | null | undefined): string {
   switch (risk?.toLowerCase()) {
-    case 'high': return 'bg-red-100 dark:bg-red-900/40 text-risk-high border-risk-high/30';
-    case 'medium': return 'bg-amber-100 dark:bg-amber-900/40 text-risk-medium border-risk-medium/30';
-    case 'low': return 'bg-green-100 dark:bg-green-900/40 text-risk-low border-risk-low/30';
-    default: return 'bg-gray-100 dark:bg-gray-800 text-text-muted border-border-default';
+    case 'high': return 'bg-surface text-risk-high border-risk-high';
+    case 'medium': return 'bg-surface text-risk-medium border-risk-medium';
+    case 'low': return 'bg-surface text-risk-low border-risk-low';
+    default: return 'bg-surface text-text-muted border-border-default';
   }
 }
 

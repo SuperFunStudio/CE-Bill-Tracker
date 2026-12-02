@@ -94,7 +94,7 @@ export function CostPanel({
   const markets = showAll || expandAll || marketsSelected ? costs.markets : costs.markets.slice(0, MARKET_PREVIEW);
   return (
     <section id="costs" className="rounded-2xl border border-border-default bg-bg-secondary overflow-hidden scroll-mt-24">
-      <header className="border-b border-border-default bg-urgency-medium/5 px-5 py-4 space-y-1">
+      <header className="border-b border-border-default bg-urgency-medium px-5 py-4 space-y-1">
         <h3 className="font-serif text-xl text-text-primary">Penalties and fees</h3>
         <p className="text-text-secondary text-sm"><CostStats costs={costs} /></p>
         <p className="text-meta text-text-muted">

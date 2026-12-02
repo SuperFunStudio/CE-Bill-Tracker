@@ -170,7 +170,7 @@ export default function LabelPage() {
     setDownloading(true);
     try {
       const { toPng } = await import('html-to-image');
-      const dataUrl = await toPng(node, { pixelRatio: 2, backgroundColor: '#fffef9' });
+      const dataUrl = await toPng(node, { pixelRatio: 2, backgroundColor: '#FFFFFF' });
       const a = document.createElement('a');
       const slug = label.subjectName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'label';
       a.download = `regulation-facts-${slug}.png`;

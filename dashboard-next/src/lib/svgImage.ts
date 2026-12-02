@@ -41,7 +41,7 @@ export interface CardPanel { svg: SVGSVGElement; caption?: string }
 export async function renderShareCard(opts: { title: string; headline: string; panels: CardPanel[]; footer: string }): Promise<Blob> {
   const css = getComputedStyle(document.documentElement);
   const v = (n: string, fb: string) => css.getPropertyValue(n).trim() || fb;
-  const bg = v('--bg-primary', '#f8f9fa'), ink = v('--text-primary', '#1a1a2e'), muted = v('--text-muted', '#6b7280');
+  const bg = v('--atlas-bg', '#FFFFFF'), ink = v('--atlas-ink', '#141A23'), muted = v('--atlas-ink-subtle', '#646C78');
   const serif = 'Georgia, "Times New Roman", serif', sans = '-apple-system, "Segoe UI", Arial, sans-serif';
 
   const scale = 2; // crisp on retina feeds

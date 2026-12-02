@@ -37,10 +37,10 @@ function DeadlineCountdown({ date }: { date: string }) {
   if (days === null) return null;
   const cls =
     days <= 30
-      ? 'bg-red-100 dark:bg-red-900/40 text-urgency-high border-urgency-high/30'
+      ? 'bg-surface text-urgency-high border-urgency-high'
       : days <= 90
-        ? 'bg-amber-100 dark:bg-amber-900/40 text-urgency-medium border-urgency-medium/30'
-        : 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 border-green-400/30';
+        ? 'bg-surface text-urgency-medium border-urgency-medium'
+        : 'bg-surface text-enacted border-enacted';
   const label = days === 0 ? 'Today' : days < 0 ? 'Passed' : days < 45 ? `${days} days` : `~${Math.round(days / 30)} mo`;
   return <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${cls}`}>{label}</span>;
 }
@@ -144,7 +144,7 @@ function StakesPanel({ ob }: { ob: CompanyObligationsResponse }) {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Penalty — grounded in statute, leads */}
-        <div className="bg-bg-primary border border-urgency-high/30 rounded-lg p-4">
+        <div className="bg-bg-primary border border-urgency-high rounded-lg p-4">
           <div className="text-urgency-high text-meta uppercase tracking-wide font-semibold mb-1">Non-compliance penalty</div>
           <div className="text-2xl font-bold text-text-primary">{penalty != null ? `${fmtUsd(penalty)}` : '—'}<span className="text-sm font-normal text-text-muted">{penalty != null ? ' / day' : ''}</span></div>
           <div className="text-text-muted text-xs mt-1">Largest daily civil penalty across your affected laws — written into statute, per violation.</div>

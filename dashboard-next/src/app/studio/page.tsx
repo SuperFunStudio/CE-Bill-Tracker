@@ -484,7 +484,7 @@ export default function PackagingStudioPage() {
                         type="text"
                         value={c.name}
                         onChange={(e) => updateComponent(c.key, { name: e.target.value })}
-                        className="flex-1 min-w-0 bg-transparent text-sm font-semibold text-text-primary focus:outline-none"
+                        className="flex-1 min-w-0 rounded-sm bg-transparent text-sm font-semibold text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-action"
                         aria-label="Component name"
                       />
                       {qc && (
@@ -659,7 +659,7 @@ export default function PackagingStudioPage() {
 
             {/* The single cheapest honest swap — one move, not a rainbow */}
             {bestSwap && (
-              <div className="rounded-panel border border-risk-low/40 bg-risk-low/10 p-4 flex items-center justify-between gap-3">
+              <div className="rounded-panel border border-risk-low bg-risk-low p-4 flex items-center justify-between gap-3">
                 <p className="text-sm text-text-secondary leading-relaxed">
                   Switch the <b className="text-text-primary">{bestSwap.name}</b> to{' '}
                   <b className="text-text-primary">{bestSwap.to.label.split(' — ')[0]}</b>
@@ -672,7 +672,7 @@ export default function PackagingStudioPage() {
                 <button
                   type="button"
                   onClick={() => setMaterial(bestSwap.key, bestSwap.to.material_id)}
-                  className="shrink-0 rounded-md border border-risk-low px-3 py-1.5 text-xs font-medium text-risk-low hover:bg-risk-low/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
+                  className="shrink-0 rounded-md border border-risk-low px-3 py-1.5 text-xs font-medium text-risk-low hover:bg-risk-low transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/60"
                 >
                   Apply
                 </button>
@@ -1070,11 +1070,11 @@ function ProvenanceFooter({
         </span>
       ) : scheduleReady ? (
         schedule.source === 'live' ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-risk-low/50 bg-risk-low/10 px-2 py-0.5 text-risk-low">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-risk-low bg-risk-low px-2 py-0.5 text-risk-low">
             ● live fee schedule
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-urgency-medium/50 bg-urgency-medium/10 px-2 py-0.5 text-urgency-medium">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-urgency-medium bg-urgency-medium px-2 py-0.5 text-urgency-medium">
             ⚠ bundled draft rates — live fee schedule unavailable
           </span>
         )
@@ -1257,11 +1257,11 @@ function PunchList({
   const shownToHandle = open ? toHandle : toHandle.slice(0, 4);
 
   return (
-    <div className={`rounded-panel border bg-bg-secondary p-4 ${allClear ? 'border-risk-low/50' : 'border-urgency-high/50'}`}>
+    <div className={`rounded-panel border bg-bg-secondary p-4 ${allClear ? 'border-risk-low' : 'border-urgency-high'}`}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-            allClear ? 'bg-risk-low/15 text-risk-low' : 'bg-urgency-high/15 text-urgency-high'
+            allClear ? 'bg-risk-low text-risk-low' : 'bg-urgency-high text-urgency-high'
           }`}
         >
           {allClear ? '✓ Nothing left to handle' : `${toHandle.length} to handle`}

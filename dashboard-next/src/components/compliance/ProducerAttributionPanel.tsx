@@ -212,7 +212,7 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
             conf === 'statutory'
               ? 'border-enacted text-enacted'
               : conf === 'unresolved'
-                ? 'border-urgency-high/40 text-urgency-high'
+                ? 'border-urgency-high text-urgency-high'
                 : 'border-border-default text-text-secondary'
           }`}
         >
@@ -329,7 +329,7 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
 /** The absent-row answer. Amber and explicit: unknown must not look safe. */
 export function UnknownCard({ regime }: { regime: AttributionRegime }) {
   return (
-    <div className="rounded-lg border border-urgency-medium/40 bg-bg-primary p-4 space-y-2">
+    <div className="rounded-lg border border-urgency-medium bg-bg-primary p-4 space-y-2">
       <h3 className="text-urgency-medium font-semibold">Unknown: no cited rule</h3>
       <p className="text-sm text-text-secondary">
         The obligated producer for {REGIME_LABELS[regime].toLowerCase()} in this region is not yet

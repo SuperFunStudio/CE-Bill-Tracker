@@ -209,14 +209,14 @@ export default function DevelopersPage() {
               <div className="divide-y divide-border-default rounded-lg border border-border-default">
                 {g.endpoints.map(e => (
                   <div key={e.path} className="grid grid-cols-[3rem_1fr] gap-3 px-3 py-2.5">
-                    <span className={`text-[10px] font-mono font-semibold self-start mt-0.5 ${e.method === 'POST' ? 'text-amber-400' : 'text-ink-muted'}`}>
+                    <span className={`text-[10px] font-mono font-semibold self-start mt-0.5 ${e.method === 'POST' ? 'text-moving' : 'text-ink-muted'}`}>
                       {e.method}
                     </span>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <code className="text-xs text-text-primary font-mono">{e.path}</code>
                         {e.auth === 'pro' && (
-                          <span className="text-[10px] uppercase tracking-wide rounded-full bg-amber-400/15 text-amber-400 px-2 py-0.5">Pro</span>
+                          <span className="text-[10px] uppercase tracking-wide rounded-full bg-surface text-moving px-2 py-0.5">Pro</span>
                         )}
                       </div>
                       <p className="text-xs text-text-secondary mt-0.5 leading-snug">{e.desc}</p>

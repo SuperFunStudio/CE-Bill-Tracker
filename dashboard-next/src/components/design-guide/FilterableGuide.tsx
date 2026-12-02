@@ -43,9 +43,9 @@ const LEVER_NAME: Record<string, string> = {
   labeling_marking: 'Labeling & Marking',
 };
 const OBLIGATION: Record<string, { label: string; cls: string }> = {
-  banned: { label: 'Prohibited', cls: 'text-urgency-high border-urgency-high/40' },
+  banned: { label: 'Prohibited', cls: 'text-urgency-high border-urgency-high' },
   required: { label: 'Required', cls: 'text-text-primary border-border-default' },
-  penalized: { label: 'Fee-penalized', cls: 'text-urgency-medium border-urgency-medium/40' },
+  penalized: { label: 'Fee-penalized', cls: 'text-urgency-medium border-urgency-medium' },
   rewarded: { label: 'Fee-advantaged', cls: 'text-enacted border-enacted' },
   exempted: { label: 'Exemption available', cls: 'text-text-secondary border-border-default' },
   named: { label: 'Referenced', cls: 'text-text-muted border-border-default' },

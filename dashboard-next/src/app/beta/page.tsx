@@ -90,8 +90,8 @@ function WeakeningWatch() {
       </div>
 
       {/* Honest caveat — the whole reason this is internal-only. */}
-      <div className="rounded-lg border border-amber-400/40 bg-amber-400/5 p-3 text-xs text-text-secondary leading-relaxed">
-        <span className="text-amber-400 font-medium uppercase tracking-wider text-meta">Unverified</span>{' '}
+      <div className="rounded-lg border border-moving bg-surface p-3 text-xs text-text-secondary leading-relaxed">
+        <span className="text-moving font-medium uppercase tracking-wider text-meta">Unverified</span>{' '}
         These are AI-flagged <span className="text-text-primary">&ldquo;weakens&rdquo;</span> calls. The confidence shown
         is the bill&rsquo;s <span className="text-text-primary">relevance</span> score —{' '}
         <span className="text-text-primary">there is no separate confidence for the stance</span>, and the call is made
@@ -139,7 +139,7 @@ function WeakeningRow({ b }: { b: BillSummary }) {
       <td className="px-2 py-1.5 text-text-primary max-w-[18rem]">{fixEncoding(b.title) || '—'}</td>
       <td className="px-2 py-1.5 text-text-muted whitespace-nowrap">{formatInstrumentType(b.instrument_type)}</td>
       <td className="px-2 py-1.5 text-text-muted whitespace-nowrap">{b.status ?? '—'}</td>
-      <td className={`px-2 py-1.5 tabular-nums whitespace-nowrap ${low ? 'text-amber-400' : 'text-text-secondary'}`}>
+      <td className={`px-2 py-1.5 tabular-nums whitespace-nowrap ${low ? 'text-moving' : 'text-text-secondary'}`}>
         {conf !== null ? conf.toFixed(2) : '—'}
       </td>
       <td className="px-2 py-1.5 text-text-muted max-w-[20rem]">

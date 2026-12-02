@@ -30,6 +30,7 @@ import { HomeVariantVote } from '@/components/experiment/HomeVariantVote';
 import { BillDotExplorer } from '@/components/explore/BillDotExplorer';
 import { CorpusJsonLd } from '@/components/seo/CorpusJsonLd';
 import { HeadlinesDeadlines } from '@/components/home/HeadlinesDeadlines';
+import { HomeDoors } from '@/components/home/HomeDoors';
 import { JurisdictionTopList } from '@/components/home/JurisdictionTopList';
 import { RegionSummary } from '@/components/home/RegionSummary';
 import { usePathwaysScoped } from '@/hooks/useCompliancePathways';
@@ -109,6 +110,16 @@ export default function HomePage() {
   // Engagement capture from the home page's next-step card (Snapshot or Outlook, by the reader's
   // horizon). Opens the shared request-access form, tagged source="home_engagement".
   const [engageOpen, setEngageOpen] = useState(false);
+  // The first screen's "Estimate fees by SKU" door and primary button open the Exposure Snapshot inquiry.
+  const [doorOpen, setDoorOpen] = useState(false);
+
+  // A visitor who lands with a filter or search in the URL (a shared link, ?state=CA, a session) came
+  // for the atlas, not the chooser, so take them straight to it.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const deep = ['q', 'state', 'region', 'regions', 'session'].some(k => p.has(k)) || window.location.hash === '#atlas';
+    if (deep) document.getElementById('atlas')?.scrollIntoView();
+  }, []);
 
   // The Explore bar carries both modes INSIDE the field: a Filter | Ask segmented toggle at its left
   // edge. Filter (the default) narrows the table live on every keystroke; Ask sends the question to
@@ -458,6 +469,20 @@ export default function HomePage() {
           component. See components/seo/CorpusJsonLd. */}
       <CorpusJsonLd />
 
+      <HomeDoors onEstimate={() => setDoorOpen(true)} />
+      {doorOpen && (
+        <RequestAccessModal
+          plan="snapshot"
+          planLabel="an Exposure Snapshot"
+          heading="Discuss an Exposure Snapshot"
+          source="home_door_sku"
+          intro="An estimate of fees for each SKU in each region, based on published fee schedules. We reply personally to set up a short scoping call; a written scope comes before any commitment."
+          messagePlaceholder="Your products and materials, where you sell, and rough annual volumes."
+          submitLabel="Get in touch"
+          onClose={() => setDoorOpen(false)}
+        />
+      )}
+
       {/* Value prop + primary CTA — held back until a signed-out visitor has spent their one free
           question and is reaching for a second (useFreeAskUsed reads the marker /ask writes). One slim
           band, not a hero: the title, search and the first laws still land above the fold beneath it. */}
@@ -482,10 +507,10 @@ export default function HomePage() {
       {/* ── Top of page: capped at ~25% of the viewport. One line of title + scoped count beside the
           search field, then ONE toolbar row (region · state · filters · scope · export). Nothing else
           stacks above the table. ── */}
-      <header>
+      <header id="atlas" className="scroll-mt-20 border-t border-rule pt-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="min-w-0">
-            <h1 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl leading-tight text-text-primary sm:text-[1.75rem]">
+            <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl leading-tight text-text-primary sm:text-[1.75rem]">
               <span>Explore</span>
               <span aria-hidden className="font-sans font-extralight text-ink-subtle">|</span>
               {profileHref ? (
@@ -500,7 +525,7 @@ export default function HomePage() {
               ) : (
                 <span key={focusTitle} className="region-title-in">{focusTitle}</span>
               )}
-            </h1>
+            </h2>
             {/* The count IS the definition: "circular economy laws and bills" links to the methodology that says
                 what counts as one (it replaced a separate "See what we track" link). */}
             <p className="mt-1 text-sm text-text-secondary">

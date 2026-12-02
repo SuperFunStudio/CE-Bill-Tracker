@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Playfair_Display, Roboto, Roboto_Mono } from 'next/font/google';
+import { Source_Serif_4, Source_Sans_3, Source_Code_Pro } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { Providers } from '@/components/layout/Providers';
@@ -8,13 +8,12 @@ import { RouteAnalytics } from '@/components/layout/RouteAnalytics';
 import { AnalyticsSignals } from '@/components/layout/AnalyticsSignals';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
 
-// Atlas Circular brand type: Playfair Display is the display/masthead face (`--font-serif` — the token
-// name is kept so the many existing masthead call sites don't have to change), Roboto is the body/UI
-// face (`--font-sans`), Roboto Mono for labels/mono. Playfair falls back to Georgia (mirrors the email
-// gazette face) and Roboto to Arial, so web and email read as one system.
-const roboto = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-sans', display: 'swap' });
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-serif', display: 'swap' });
-const robotoMono = Roboto_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-mono', display: 'swap' });
+// Atlas Circular type (DESIGN.md §4): one superfamily in three styles. Serif for page titles and hero
+// figures, Sans for everything you read or click, Code for IDs, counts and eyebrow labels. tokens.css
+// points --atlas-font-* at these variables; emails use the Georgia / system-sans fallbacks instead.
+const serif = Source_Serif_4({ subsets: ['latin'], axes: ['opsz'], variable: '--font-source-serif', display: 'swap' });
+const sans = Source_Sans_3({ subsets: ['latin'], variable: '--font-source-sans', display: 'swap' });
+const mono = Source_Code_Pro({ subsets: ['latin'], variable: '--font-source-code', display: 'swap' });
 
 const SITE_URL = 'https://www.atlascircular.com';
 const TITLE = 'Atlas Circular — Circular Economy Legislation Tracker';
@@ -103,7 +102,7 @@ const ORG_JSONLD = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${roboto.variable} ${playfair.variable} ${robotoMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body className="bg-bg-primary text-text-primary antialiased">
         <script
           type="application/ld+json"

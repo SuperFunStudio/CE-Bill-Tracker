@@ -156,7 +156,7 @@ export function ButterflyDiagram({
     fill: 'var(--text-primary)', paintOrder: 'stroke' as const, stroke: haloColor, strokeWidth: 5, strokeLinejoin: 'round' as const,
   };
   const subStyle = { fontSize: 11.5, fill: 'var(--text-muted)', paintOrder: 'stroke' as const, stroke: haloColor, strokeWidth: 4 };
-  const serif = 'var(--font-serif), Georgia, serif';
+  const serif = 'var(--atlas-font-serif)';
   const stepHandlers = (id: ButterflyStepId) => ({
     role: 'button',
     tabIndex: 0,
@@ -174,7 +174,7 @@ export function ButterflyDiagram({
       className={className}
       role="img"
       aria-label={ariaLabel ?? 'Circular economy butterfly diagram with law counts per category'}
-      style={{ width: '100%', height: fit ? '100%' : 'auto', display: 'block', fontFamily: 'var(--font-sans), Roboto, system-ui, sans-serif' }}
+      style={{ width: '100%', height: fit ? '100%' : 'auto', display: 'block', fontFamily: 'var(--atlas-font-sans)' }}
     >
       <defs>
         {(['bio', 'tech', 'out'] as const).map(w => (

@@ -291,7 +291,7 @@ export function ButterflyExplorer({
                           style={{ fontSize: width < 640 ? 13 : 15, fontWeight: 700, fill: level === 1 ? 'rgb(var(--green-accent))' : 'var(--text-primary)' }}>
                           {g.label}{level === 1 ? ' ›' : ''}
                         </text>
-                        <text x={g.cx} y={g.cy - g.rad - 6} textAnchor="middle" style={{ fontSize: width < 640 ? 11.5 : 13, fill: 'var(--text-muted)', fontFamily: 'var(--font-mono), monospace' }}>
+                        <text x={g.cx} y={g.cy - g.rad - 6} textAnchor="middle" style={{ fontSize: width < 640 ? 11.5 : 13, fill: 'var(--text-muted)', fontFamily: 'var(--atlas-font-mono)' }}>
                           {g.bills.length.toLocaleString()} · {g.bills.filter(b => sgroup(b) === 'enacted').length.toLocaleString()} in force
                         </text>
                       </g>

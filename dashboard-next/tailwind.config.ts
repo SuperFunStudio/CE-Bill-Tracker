@@ -10,11 +10,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        // Atlas Circular type system: Roboto for body/UI (--font-sans), Playfair Display for the
-        // display/masthead face (--font-serif token repurposed), Roboto Mono for labels.
-        sans: ['var(--font-sans)', 'Roboto', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Playfair Display', 'Georgia', 'serif'],
-        mono: ['var(--font-mono)', 'Roboto Mono', 'ui-monospace', 'monospace'],
+        // DESIGN.md §4 — Source Serif 4 / Source Sans 3 / Source Code Pro via the tokens in tokens.css.
+        sans: ['var(--atlas-font-sans)'],
+        serif: ['var(--atlas-font-serif)'],
+        mono: ['var(--atlas-font-mono)'],
       },
       colors: {
         'bg-primary':     'var(--bg-primary)',

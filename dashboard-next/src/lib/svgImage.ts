@@ -2,7 +2,7 @@
 //
 // An SVG drawn as an <img> can't see the page's CSS, so the theme tokens it uses (var(--text-primary)…)
 // are resolved to their computed values before serialising. Web fonts don't load inside an SVG image
-// either; the font stacks already end in system fallbacks (Georgia, Roboto/system-ui), so text still sets.
+// either; the font stacks already end in system fallbacks (Georgia, system sans), so text still sets.
 
 const W = 1200;
 const H = 630;
@@ -42,7 +42,7 @@ export async function renderShareCard(opts: { title: string; headline: string; p
   const css = getComputedStyle(document.documentElement);
   const v = (n: string, fb: string) => css.getPropertyValue(n).trim() || fb;
   const bg = v('--bg-primary', '#f8f9fa'), ink = v('--text-primary', '#1a1a2e'), muted = v('--text-muted', '#6b7280');
-  const serif = 'Georgia, "Times New Roman", serif', sans = 'Roboto, system-ui, Arial, sans-serif';
+  const serif = 'Georgia, "Times New Roman", serif', sans = '-apple-system, "Segoe UI", Arial, sans-serif';
 
   const scale = 2; // crisp on retina feeds
   const canvas = document.createElement('canvas');

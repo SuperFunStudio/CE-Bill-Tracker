@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Atlas Circular — design tokens
+   Source of truth for color, type, spacing, radius and motion (DESIGN.md).
+   Light mode ("Gazette") is the base. Dark mode ("Night Band") applies when
+   <html data-theme="dark">: the pre-paint script in app/layout.tsx sets it
+   from the visitor's saved choice (localStorage "atlas-theme"), else from
+   their OS preference.
+   Every text/background pair used below passes WCAG 2.2 AA (4.5:1);
+   ratios are listed in DESIGN.md §3.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Surfaces ---------------------------------------------------------- */
+  --atlas-bg:            #FFFFFF;  /* page */
+  --atlas-surface:       #F6F7F9;  /* bands, table headers, sidebars */
+  --atlas-raised:        #FFFFFF;  /* cards sitting on --atlas-surface */
+  --atlas-rule:          #E1E4E9;  /* decorative dividers only */
+  --atlas-border-control:#848D9A;  /* input/checkbox/select outlines (≥3:1) */
+
+  /* ---- Text -------------------------------------------------------------- */
+  --atlas-ink:           #141A23;  /* headings, body */
+  --atlas-ink-muted:     #535B66;  /* secondary text, captions */
+  --atlas-ink-subtle:    #646C78;  /* tertiary text, metadata (min 12px) */
+
+  /* ---- Action (interactive only — never decorative) ---------------------- */
+  --atlas-action:        #1D4ED8;
+  --atlas-action-hover:  #1E40AF;
+  --atlas-action-press:  #1E3A8A;
+  --atlas-on-action:     #FFFFFF;
+  --atlas-action-tint:   #EEF3FE;  /* selected row / active filter background */
+  --atlas-focus:         #1D4ED8;  /* 2px outline, 2px offset */
+
+  /* ---- Status (always paired with a text label) -------------------------- */
+  --atlas-status-enacted:  #1E6B4A;  /* in force / enacted */
+  --atlas-status-moving:   #9A5B00;  /* pending / in committee / moving */
+  --atlas-status-deadline: #A3304E;  /* upcoming compliance date */
+  --atlas-status-failed:   #646C78;  /* failed / repealed / weakens */
+
+  /* ---- Data: circular-economy cycles (butterfly diagram etc.) ------------ */
+  --atlas-cycle-technical:  #2B3F66; /* deliberately darker than --atlas-action */
+  --atlas-cycle-biological: #5B7530;
+  --atlas-cycle-label:      #FFFFFF; /* text on cycle-colored nodes */
+
+  /* ---- Data: map rose (choropleth, estimate bars) ------------------------ */
+  --atlas-rose:          #F0B3BE;  /* default single-series fill */
+  --atlas-rose-ink:      #A3304E;  /* rose used as text */
+  --atlas-rose-1:        #FBE7EB;  /* sequential ramp, low → high */
+  --atlas-rose-2:        #F6CDD5;
+  --atlas-rose-3:        #F0B3BE;
+  --atlas-rose-4:        #D9738A;
+  --atlas-rose-5:        #A3304E;
+  --atlas-nodata:        #E1E4E9;  /* use with hatch pattern for "no law" */
+
+  /* ---- Type families ------------------------------------------------------ */
+  /* next/font (app/layout.tsx) sets --font-source-* on <html> to its hashed family names. */
+  --atlas-font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --atlas-font-sans:  var(--font-source-sans), -apple-system, "Segoe UI", Arial, sans-serif;
+  --atlas-font-mono:  var(--font-source-code), ui-monospace, Menlo, Consolas, monospace;
+
+  /* ---- Type scale (rem at 16px root) ------------------------------------- */
+  --atlas-text-display: 3rem;      /* 48 — homepage headline only */
+  --atlas-text-h1:      2.25rem;   /* 36 */
+  --atlas-text-h2:      1.75rem;   /* 28 */
+  --atlas-text-h3:      1.25rem;   /* 20 */
+  --atlas-text-body:    1rem;      /* 16 */
+  --atlas-text-small:   0.875rem;  /* 14 */
+  --atlas-text-caption: 0.75rem;   /* 12 — floor for any text */
+  --atlas-text-figure:  4rem;      /* 64 — hero statistics */
+
+  /* ---- Spacing (4px base) ------------------------------------------------ */
+  --atlas-space-1: 4px;
+  --atlas-space-2: 8px;
+  --atlas-space-3: 12px;
+  --atlas-space-4: 16px;
+  --atlas-space-5: 24px;
+  --atlas-space-6: 32px;
+  --atlas-space-7: 48px;
+  --atlas-space-8: 64px;
+  --atlas-space-9: 96px;
+
+  /* ---- Shape & depth ----------------------------------------------------- */
+  --atlas-radius-sm: 4px;   /* tags, chips */
+  --atlas-radius-md: 6px;   /* buttons, inputs */
+  --atlas-radius-lg: 8px;   /* cards, panels */
+  --atlas-shadow-pop: 0 8px 24px rgba(20, 26, 35, 0.12); /* menus, popovers only */
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --atlas-width-page:    1200px;
+  --atlas-width-reading: 680px;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --atlas-duration: 160ms;
+  --atlas-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ==========================================================================
+   Dark mode — "Night Band". Follows the OS until the visitor toggles.
+   ========================================================================== */
+@media screen {
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --atlas-bg:            #0F1622;
+  --atlas-surface:       #172131;
+  --atlas-raised:        #1D2A3D;
+  --atlas-rule:          #2C3A50;
+  --atlas-border-control:#6B7CA3;
+
+  --atlas-ink:           #EEF2F7;
+  --atlas-ink-muted:     #A3AEBF;
+  --atlas-ink-subtle:    #8D99AC;
+
+  --atlas-action:        #7AA2FF;
+  --atlas-action-hover:  #9DBBFF;
+  --atlas-action-press:  #5B8CFF;
+  --atlas-on-action:     #0F1622;
+  --atlas-action-tint:   #1B2A47;
+  --atlas-focus:         #9DBBFF;
+
+  --atlas-status-enacted:  #5FC596;
+  --atlas-status-moving:   #F0B65A;
+  --atlas-status-deadline: #F3BCC3;
+  --atlas-status-failed:   #8D99AC;
+
+  --atlas-cycle-technical:  #6F86B8;
+  --atlas-cycle-biological: #A9C46E;
+  --atlas-cycle-label:      #0F1622;
+
+  --atlas-rose:          #F3BCC3;
+  --atlas-rose-ink:      #F3BCC3;
+  --atlas-rose-1:        #3A2830;
+  --atlas-rose-2:        #6B3D4A;
+  --atlas-rose-3:        #A35A6E;
+  --atlas-rose-4:        #D98A9C;
+  --atlas-rose-5:        #F3BCC3;
+  --atlas-nodata:        #2C3A50;
+
+  --atlas-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+} /* end @media screen — dark tokens never apply to print, so estimates print light */
+
+/* ==========================================================================
+   Base styles
+   ========================================================================== */
+html {
+  background: var(--atlas-bg);
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-sans);
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-size: var(--atlas-text-body);
+  line-height: 1.55;
+}
+
+h1, h2, .atlas-display {
+  font-family: var(--atlas-font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+
+/* All numbers in data contexts: lining, tabular figures */
+.atlas-num, table, .atlas-mono, [data-numeric] {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+a {
+  color: var(--atlas-action);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--atlas-action-hover); }
+
+:focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print: light tokens always apply (dark block is screen-only); flatten bands */
+@media print {
+  :root { --atlas-surface: #FFFFFF; }
+  nav, .atlas-theme-toggle { display: none; }
+}

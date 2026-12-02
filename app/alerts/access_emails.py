@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import structlog
 
+from app.alerts.email_shell import render_shell
 from app.alerts.digest import _ACCENT, _INK, _INK_SOFT, _MUTED, _PAPER, _RULE, _SERIF
 from app.config import settings
 
@@ -40,23 +41,14 @@ def plan_label(slug: str | None) -> str:
 
 
 def _shell(title: str, body: str) -> str:
-    return f"""
-<html><body style="margin:0;padding:0;background:{_PAPER};">
- <div style="max-width:600px;margin:0 auto;background:#fff;">
-  <div style="background:{_PAPER};padding:24px 28px 16px;text-align:center;border-bottom:3px double {_INK};">
-    <div style="border-top:1px solid {_INK};border-bottom:1px solid {_INK};padding:3px 0;
-         font:11px {_SERIF};letter-spacing:0.18em;text-transform:uppercase;color:{_MUTED};">
-      Atlas Circular · {title}
-    </div>
-    <h1 style="font:bold 34px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;
-        color:{_INK};margin:14px 0 4px;line-height:1.05;">Atlas Circular</h1>
-  </div>
-  <div style="padding:22px 28px;font:16px {_SERIF};color:{_INK};line-height:1.55;">
+    return render_shell(
+        f"""
     {body}
-  </div>
- </div>
-</body></html>
-"""
+        """,
+        kicker=f"{title}",
+        tagline=None,
+        colophon="",
+    )
 
 
 def render_confirmation_subject(plan: str | None) -> str:

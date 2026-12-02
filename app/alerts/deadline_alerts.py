@@ -23,6 +23,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.alerts.email_shell import render_shell
 from app.alerts.digest import (
     _ACCENT,
     _DASHBOARD_URL,
@@ -235,29 +236,16 @@ def _deadline_footer(sub: AlertSubscription) -> str:
 
 
 def _shell(inner: str, footer: str) -> str:
-    return f"""
-<html><body style="margin:0;padding:0;background:{_PAPER};">
- <div style="max-width:640px;margin:0 auto;background:#fff;">
-  <div style="background:{_PAPER};padding:26px 28px 18px;text-align:center;border-bottom:3px double {_INK};">
-    <div style="border-top:1px solid {_INK};border-bottom:1px solid {_INK};padding:3px 0;
-         font:11px {_SERIF};letter-spacing:0.18em;text-transform:uppercase;color:{_MUTED};">
-      Atlas Circular · Compliance Deadline Reminder
-    </div>
-    <h1 style="font:bold 40px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;
-        color:{_INK};margin:16px 0 6px;line-height:1.05;">Atlas Circular</h1>
-    <p style="font:italic 15px {_SERIF};color:{_INK_SOFT};margin:0;">
-      A deadline you're tracking is coming due</p>
-  </div>
-  <div style="padding:18px 28px 24px;">
+    return render_shell(
+        f"""
     {inner}
-  </div>
-  <div style="padding:18px 28px;font:italic 12px {_SERIF};color:{_MUTED};text-align:center;
-       border-top:3px double {_INK};">
-    {footer}
-  </div>
- </div>
-</body></html>
-"""
+        """,
+        kicker=f"Compliance Deadline Reminder",
+        tagline=f"A deadline you're tracking is coming due",
+        colophon=f"""
+{footer}
+        """,
+    )
 
 
 def _render_single(item: DeadlineItem) -> str:

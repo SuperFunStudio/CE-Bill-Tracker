@@ -25,6 +25,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.alerts.applinks import DASHBOARD_URL, bill_url, state_url
+from app.alerts.email_shell import render_shell
 from app.alerts.digest import (
     _ACCENT,
     _INK,
@@ -249,19 +250,8 @@ def render_onboarding_html(content: OnboardingContent) -> str:
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0;">
       <strong>{topic_str}</strong> in {state_str} — you'll get these updates in the same alerts.</p>"""
 
-    return f"""
-<html><body style="margin:0;padding:0;background:{_PAPER};">
- <div style="max-width:640px;margin:0 auto;background:#fff;">
-  <div style="background:{_PAPER};padding:26px 28px 18px;text-align:center;border-bottom:3px double {_INK};">
-    <div style="border-top:1px solid {_INK};border-bottom:1px solid {_INK};padding:3px 0;
-         font:11px {_SERIF};letter-spacing:0.18em;text-transform:uppercase;color:{_MUTED};">
-      Atlas Circular · EPR Legislative Intelligence
-    </div>
-    <h1 style="font:bold 38px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;
-        color:{_INK};margin:16px 0 6px;line-height:1.05;">Atlas Circular</h1>
-    <p style="font:italic 15px {_SERIF};color:{_INK_SOFT};margin:0;">Your watch list is live</p>
-  </div>
-  <div style="padding:20px 28px 24px;">
+    return render_shell(
+        f"""
     <p style="font:18px {_SERIF};color:{_INK};margin:6px 0 10px;font-weight:bold;">
       You're now tracking {len(content.bills)} {'bill' if len(content.bills) == 1 else 'bills'}.</p>
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 14px;">
@@ -280,13 +270,12 @@ def render_onboarding_html(content: OnboardingContent) -> str:
     <a href="{DASHBOARD_URL}/company" style="display:inline-block;background:{_ACCENT};color:#fff;
        text-decoration:none;font:bold 14px {_SERIF};padding:11px 24px;border-radius:4px;">
       Open your watch list →</a>
-  </div>
-  <div style="padding:18px 28px;font:italic 12px {_SERIF};color:{_MUTED};text-align:center;
-       border-top:3px double {_INK};">
-    You're receiving this because you started a watch list on Atlas Circular.
+        """,
+        kicker=f"EPR Legislative Intelligence",
+        tagline=f"Your watch list is live",
+        colophon=f"""
+You're receiving this because you started a watch list on Atlas Circular.
     <br><a href="{unsubscribe_url(content.sub.id)}" style="color:{_MUTED};text-decoration:underline;">
       Unsubscribe from these alerts</a>
-  </div>
- </div>
-</body></html>
-"""
+        """,
+    )

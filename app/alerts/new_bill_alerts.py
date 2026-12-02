@@ -19,6 +19,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.alerts.detector import STALE_STATUS_ACTION_DAYS
+from app.alerts.email_shell import render_shell
 from app.alerts.digest import (
     _ACCENT,
     _INK,
@@ -165,27 +166,14 @@ def render_new_bill_alert_html(sub: AlertSubscription, content: NewBillAlertCont
         filter(None, [_topics_summary(sub), _materials_summary(sub), _jurisdictions_summary(sub)])
     )
     following = f"Following: {scope}"
-    return f"""
-<html><body style="margin:0;padding:0;background:{_PAPER};">
- <div style="max-width:640px;margin:0 auto;background:#fff;">
-  <div style="background:{_PAPER};padding:26px 28px 18px;text-align:center;border-bottom:3px double {_INK};">
-    <div style="border-top:1px solid {_INK};border-bottom:1px solid {_INK};padding:3px 0;
-         font:11px {_SERIF};letter-spacing:0.18em;text-transform:uppercase;color:{_MUTED};">
-      Atlas Circular · New Legislation
-    </div>
-    <h1 style="font:bold 40px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;
-        color:{_INK};margin:16px 0 6px;line-height:1.05;">Atlas Circular</h1>
-    <p style="font:italic 15px {_SERIF};color:{_INK_SOFT};margin:0;">
-      Something moved on the topics &amp; states you follow</p>
-  </div>
-  <div style="padding:14px 28px 24px;">
+    return render_shell(
+        f"""
     {blocks}
-  </div>
-  <div style="padding:18px 28px;font:italic 12px {_SERIF};color:{_MUTED};text-align:center;
-       border-top:3px double {_INK};">
-    {following}. Reply to change your alerts, or
+        """,
+        kicker=f"New Legislation",
+        tagline=f"Something moved on the topics &amp; states you follow",
+        colophon=f"""
+{following}. Reply to change your alerts, or
     <a href="{unsubscribe_url(sub.id)}" style="color:{_MUTED};text-decoration:underline;">unsubscribe</a>.
-  </div>
- </div>
-</body></html>
-"""
+        """,
+    )

@@ -48,7 +48,7 @@ from app.alerts.digest import (
     topic_label,
 )
 from app.alerts.applinks import bill_url, substack_url
-from app.alerts.email_shell import cta_button, render_shell
+from app.alerts.email_shell import _ENACTED, cta_button, render_shell
 from app.alerts.unsubscribe import confirm_url, unsubscribe_url
 from app.config import settings
 from app.models import AlertSubscription, Bill
@@ -513,7 +513,7 @@ def _standings_table(rows: list[StandingRow]) -> str:
         <td style="padding:8px 0;border-bottom:1px solid {_RULE};font:15px {_SERIF};
             color:{_INK};font-weight:bold;">{r.label}</td>
         <td style="padding:8px 0;border-bottom:1px solid {_RULE};font:14px {_SERIF};
-            color:{_ACCENT};text-align:right;white-space:nowrap;">{r.enacted} enacted</td>
+            color:{_ENACTED};text-align:right;white-space:nowrap;">{r.enacted} enacted</td>
         <td style="padding:8px 0 8px 16px;border-bottom:1px solid {_RULE};font:14px {_SERIF};
             color:{_MUTED};text-align:right;white-space:nowrap;">{r.active} active</td>
       </tr>"""
@@ -578,7 +578,7 @@ def render_welcome_html(
   <table style="width:100%;border-collapse:collapse;margin:6px 0 2px;">
     <tr>
       <td style="text-align:center;padding:12px;border:1px solid {_RULE};">
-        <div style="font:bold 34px {_SERIF};color:{_ACCENT};">{sop.enacted_recent}</div>
+        <div style="font:bold 34px {_SERIF};color:{_INK};">{sop.enacted_recent}</div>
         <div style="font:12px {_SERIF};text-transform:uppercase;letter-spacing:0.08em;color:{_MUTED};">
           enacted</div>
       </td>
@@ -600,7 +600,7 @@ def render_welcome_html(
             for p in paras
         )
         sections.append(f"""
-  <div style="margin:20px 0 4px;padding:2px 0 2px 18px;border-left:3px solid {_ACCENT};">
+  <div style="margin:20px 0 4px;padding:2px 0 2px 18px;border-left:3px solid {_RULE};">
     {para_html}</div>""")
 
     # The two catch-up tables come FIRST, before the aggregate breakdowns: a reader wants the named
@@ -687,7 +687,7 @@ def render_welcome_html(
 
     inner = f"""{letter}
     <p style="font:14px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:18px 0 16px;
-        padding:10px 14px;background:{_PAPER};border-left:3px solid {_ACCENT};">
+        padding:10px 14px;background:{_PAPER};border-left:3px solid {_RULE};">
       <strong>Your watch list</strong> · {scope_line}</p>
     {body}
     <h2 style="font:bold 15px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;color:{_INK};
@@ -700,7 +700,7 @@ def render_welcome_html(
       tracking. Only genuinely recent action, never a months-old event dressed up as news.
       Those arrive from <strong>{settings.email_from}</strong> — worth adding to your contacts so
       they don't land in spam.</p>
-    <p style="margin:16px 0 0;">{cta_button(_DASHBOARD_URL, "Open your dashboard →")}</p>
+    <div>{cta_button(_DASHBOARD_URL, "Open your dashboard →")}</div>
     <p style="font:14px {_SERIF};color:{_MUTED};line-height:1.6;margin:18px 0 0;">
       For the analysis behind the data — why these laws are landing now, and what they mean —
       <a href="{substack_url('welcome')}" style="color:{_ACCENT};">read the Atlas on Substack →</a></p>
@@ -829,7 +829,7 @@ def render_confirm_html(sub: AlertSubscription) -> str:
       Someone — we hope you — asked for <strong>Atlas Circular</strong> updates at this address.
       Confirm it and we'll start sending you movement on the laws you picked:</p>
     <p style="font:14px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 18px;
-        padding:10px 14px;background:{_PAPER};border-left:3px solid {_ACCENT};">
+        padding:10px 14px;background:{_PAPER};border-left:3px solid {_RULE};">
       <strong>Your watch list</strong> · {scope_line}</p>
     {cta_button(confirm_url(sub.id), "Confirm my subscription →")}
     <p style="font:14px {_SERIF};color:{_MUTED};line-height:1.6;margin:20px 0 0;">
@@ -1042,7 +1042,7 @@ def render_pro_welcome_subject(is_trial: bool = False) -> str:
 def render_pro_welcome_html(is_trial: bool = False, founding: bool = False) -> str:
     founding_badge = (
         f"""
-    <p style="font:13px {_SERIF};color:{_ACCENT};margin:0 0 14px;font-weight:bold;
+    <p style="font:13px {_SERIF};color:{_INK};margin:0 0 14px;font-weight:bold;
         text-transform:uppercase;letter-spacing:0.06em;">★ Founding member · 50% off for life</p>"""
         if founding
         else ""

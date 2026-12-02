@@ -26,14 +26,24 @@ import structlog
 from app.alerts.applinks import bill_url, subscribe_url
 from app.alerts.email_shell import (
     _ACCENT,
+    _DEADLINE,
+    _ENACTED,
     _INK,
     _INK_SOFT,
+    _MONO,
     _MUTED,
+    _PAPER,
     _RULE,
+    _SANS,
     _SERIF,
     cta_button,
+    eyebrow,
     identity_text,
     render_shell,
+    secondary_button,
+    status_color,
+    status_tag,
+    us_date,
 )
 from app.config import settings
 from app.models import Bill, BillChange
@@ -371,9 +381,9 @@ def _diff_html(diff: dict) -> str:
             if line.startswith("@@"):
                 color, weight = _MUTED, "normal"
             elif line.startswith("+"):
-                color, weight = "#166534", "bold"
+                color, weight = _ENACTED, "bold"
             elif line.startswith("-"):
-                color, weight = "#b91c1c", "normal"
+                color, weight = _DEADLINE, "normal"
             else:
                 color, weight = _INK_SOFT, "normal"
             line_html += (
@@ -388,7 +398,7 @@ def _diff_html(diff: dict) -> str:
         if diff.get("truncated") else ""
     )
     return (
-        '<div style="font:12px/1.5 Consolas,Menlo,monospace;background:#f8f8f5;'
+        f'<div style="font:12px/1.5 {_MONO};background:{_PAPER};'
         f"border:1px solid {_RULE};border-radius:4px;padding:10px 14px;margin:10px 0 0;"
         'overflow-x:auto;">'
         f"{line_html}</div>{truncated_note}"
@@ -403,72 +413,99 @@ _ALERT_COLOPHON = "You're receiving this because you subscribed to Atlas Circula
 
 
 def _bill_block(bill: Bill, changes: list[BillChange], litigation_context: str = "") -> str:
-    """Render one bill's section (heading, changes, metadata, CTA) — no shell. Shared by the single
-    and consolidated alert builders. The CTA lands in the in-app bill panel (bill_url), consistent
-    with the new-bill / welcome / onboarding emails, rather than the external legislature page."""
-    state_name = bill.state
+    """One bill as the DESIGN.md §6.5 alert card — no shell. Shared by the single and consolidated
+    alert builders:
+
+        [● MOVING]                          STATUS CHANGE · Dec 1, 2026
+        ME LD 1909 · Bottles and cans                          (h3, sans 600)
+        Plain-language summary                                  (body, ink-muted)
+        What changed (+ a redline when the text moved)
+        Affects: packaging · ME                                 (small, mono labels)
+        [Read the bill →]  Source · retrieved Nov 30, 2026
+
+    The button lands in the in-app bill panel (bill_url); "Source" opens the official document and
+    carries the date we retrieved it (§6.4)."""
     bill_num = bill.bill_number or "Unknown"
     title = bill.title or "Untitled"
+    status = (bill.status or "").replace("_", " ") or "updated"
 
     change_lines = ""
     diff_blocks = ""
+    kinds: list[str] = []
     for c in changes:
         if c.change_type == "status_change":
             old = (c.old_value or {}).get("status", "unknown")
             new = (c.new_value or {}).get("status", "unknown")
-            change_lines += f"<li><strong>Status changed:</strong> {old} → <strong>{new}</strong></li>"
+            kinds.append("Status change")
+            change_lines += (
+                f"<li>Status changed: {str(old).replace('_', ' ')} → "
+                f"<strong>{str(new).replace('_', ' ')}</strong></li>"
+            )
         elif c.change_type == "text_update":
             # The text refresh stamps a trimmed diff onto the change row (app/alerts/text_diff.py);
             # when it's there, show WHAT changed — that's the difference between an alert someone
-            # forwards to counsel and one they archive. No diff (older rows, unindexable text) falls
-            # back to the bare line.
+            # forwards to counsel and one they archive.
+            kinds.append("Text amended")
             diff = (c.new_value or {}).get("diff")
             if isinstance(diff, dict) and diff.get("hunks"):
                 change_lines += (
-                    f"<li><strong>Bill text amended</strong> "
+                    f"<li>Bill text amended "
                     f"(+{diff.get('added', 0)} / −{diff.get('removed', 0)} lines)</li>"
                 )
                 diff_blocks += _diff_html(diff)
             else:
-                change_lines += "<li><strong>Bill text updated</strong></li>"
+                change_lines += "<li>Bill text updated</li>"
+    kind = " · ".join(dict.fromkeys(kinds)) or "Update"
 
-    categories = ", ".join(bill.material_categories or []) or "Not classified"
+    categories = " · ".join(bill.material_categories or []) or "Not classified"
     confidence_pct = f"{int((bill.confidence_score or 0) * 100)}%"
 
     summary_html = (
-        f'<p style="font:14px {_SERIF};color:{_INK_SOFT};line-height:1.6;background:#fbf7e9;'
-        f'border-left:3px solid {_ACCENT};padding:10px 14px;margin:14px 0 0;">{bill.ai_summary}</p>'
+        f'<p style="font:16px/1.55 {_SANS};color:{_INK_SOFT};margin:8px 0 0;">{bill.ai_summary}</p>'
         if bill.ai_summary else ""
     )
+    changes_html = (
+        f'<ul style="font:15px/1.6 {_SANS};color:{_INK};margin:12px 0 0;padding-left:20px;">{change_lines}</ul>'
+        if change_lines else ""
+    )
     litigation_html = (
-        f'<div style="font:14px {_SERIF};color:#7f1d1d;background:#fdf1f1;border:1px solid #f3c9c9;'
-        f'border-radius:4px;padding:10px 14px;margin:14px 0 0;white-space:pre-line;">'
+        f'<div style="font:14px/1.55 {_SANS};color:{_INK};background:{_PAPER};border:1px solid {_RULE};'
+        f'border-radius:6px;padding:12px 14px;margin:14px 0 0;white-space:pre-line;">'
+        f'<div style="margin:0 0 4px;">{eyebrow("Litigation", _DEADLINE)}</div>'
         f"{_linkify(litigation_context)}</div>"
         if litigation_context else ""
     )
-    # Primary CTA in-app; the external legislature link rides along as a muted secondary link.
+    retrieved = getattr(bill, "last_fetched_at", None) or getattr(bill, "source_url_checked_at", None)
+    retrieved_html = (
+        f'<span style="font:12px {_SANS};color:{_MUTED};vertical-align:middle;">'
+        f" · retrieved {us_date(retrieved)}</span>"
+        if retrieved else ""
+    )
     source_link = (
-        f'<a href="{bill.source_url}" style="color:{_MUTED};text-decoration:underline;font:13px {_SERIF};'
-        f'margin-left:14px;">View on the legislature site</a>'
+        f'<a href="{bill.source_url}" style="font:500 12px {_MONO};color:{_ACCENT};text-decoration:underline;'
+        f'margin-left:14px;vertical-align:middle;">Source</a>{retrieved_html}'
         if bill.source_url else ""
     )
     return f"""
-    <h2 style="font:bold 18px {_SERIF};color:{_INK};margin:6px 0 4px;">{state_name} — {bill_num}</h2>
-    <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 12px;">{title}</p>
-    <ul style="font:15px {_SERIF};color:{_INK};line-height:1.7;margin:0 0 4px;padding-left:20px;">
-      {change_lines}
-    </ul>
-    {diff_blocks}
-    <table style="width:100%;border-collapse:collapse;font:13px {_SERIF};color:{_MUTED};margin-top:10px;
-        border-top:1px solid {_RULE};padding-top:8px;">
-      <tr>
-        <td style="padding-top:8px;"><strong>Materials:</strong> {categories}</td>
-        <td style="padding-top:8px;text-align:right;"><strong>Confidence:</strong> {confidence_pct}</td>
-      </tr>
-    </table>
-    {summary_html}
-    {litigation_html}
-    <p style="margin:18px 0 0;">{cta_button(bill_url(bill.id), "View bill →")}{source_link}</p>"""
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+        style="border:1px solid {_RULE};border-radius:8px;border-collapse:separate;background:#FFFFFF;">
+      <tr><td style="padding:24px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td style="text-align:left;">{status_tag(status, status_color(bill.status))}</td>
+          <td style="text-align:right;">{eyebrow(f"{kind} · {us_date(date.today())}")}</td>
+        </tr></table>
+        <h3 style="font:600 18px/1.3 {_SANS};color:{_INK};margin:12px 0 0;">{bill.state} {bill_num} · {title}</h3>
+        {summary_html}
+        {changes_html}
+        {diff_blocks}
+        <p style="font:14px/1.5 {_SANS};color:{_INK_SOFT};margin:14px 0 0;">
+          Affects: <span style="font:13px {_MONO};color:{_INK};">{categories} · {bill.state}</span>
+          <span style="color:{_MUTED};"> · classification confidence {confidence_pct}</span>
+        </p>
+        {litigation_html}
+        <div style="margin:18px 0 0;">{secondary_button(bill_url(bill.id), "Read the bill →")}{source_link}</div>
+      </td></tr>
+    </table>"""
 
 
 DEFAULT_TEXT_ALERT_CTA = "Read more at Atlas Circular →"
@@ -489,7 +526,7 @@ def build_text_alert_html(
     No tagline: the kicker already classifies the message, and "Tracking the circular economy" under
     a wordmark the reader has just read is a third label for the same thing.
     """
-    cta = f'<p style="margin:20px 0 0;">{cta_button(cta_url, cta_label)}</p>' if cta_url else ""
+    cta = f'<div>{cta_button(cta_url, cta_label)}</div>' if cta_url else ""
     body = (
         f'<div style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.65;'
         f'white-space:pre-line;">{_linkify(body_text)}</div>{cta}'
@@ -515,8 +552,7 @@ def _build_email_html(bill: Bill, changes: list[BillChange], litigation_context:
 
 def _alert_kicker(today: date | None = None) -> str:
     """Edition line for the bill alerts — same shape as the litigation one."""
-    stamp = (today or date.today()).strftime("%d %B %Y").lstrip("0").upper()
-    return f"LEGISLATIVE UPDATE · {stamp}"
+    return f"Legislative update · {us_date(today or date.today())}"
 
 
 def _alert_preheader(items: list[AlertItem]) -> str:
@@ -538,8 +574,9 @@ def _build_consolidated_html(
 ) -> str:
     """One email covering every bill that moved for a single recipient this cycle. Blocks are joined
     by a rule so the recipient gets one message, not one per bill."""
-    divider = f'<div style="border-top:1px solid {_RULE};margin:22px 0 0;"></div>'
-    body = divider.join(_bill_block(b, ch, lit) for b, ch, lit in items)
+    # Cards stack with a gap; each card carries its own border, so no divider rule.
+    gap = '<div style="height:16px;line-height:16px;font-size:16px;">&nbsp;</div>'
+    body = gap.join(_bill_block(b, ch, lit) for b, ch, lit in items)
     return render_shell(
         body,
         tagline=None,

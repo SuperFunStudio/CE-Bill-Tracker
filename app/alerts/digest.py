@@ -509,6 +509,7 @@ def _materials_summary(sub: AlertSubscription) -> str:
 # import surface is kept stable while the definitions moved.
 from app.alerts.email_shell import (  # noqa: E402  (re-export for downstream email modules)
     _ACCENT,
+    _ENACTED,
     _INK,
     _INK_SOFT,
     _MUTED,
@@ -572,7 +573,7 @@ def render_digest_html(
             when = f" · {_us_date(acted)}" if acted else ""
             stance = ""
             if b.policy_stance == "advances":
-                stance = f' <span style="color:{_ACCENT};">▲ advances</span>'
+                stance = f' <span style="color:{_ENACTED};">▲ advances</span>'
             elif b.policy_stance == "weakens":
                 stance = ' <span style="color:#b91c1c;">▼ weakens</span>'
             rows += f"""

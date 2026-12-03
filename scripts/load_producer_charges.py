@@ -34,6 +34,7 @@ import asyncpg  # noqa: E402
 from app.synthesis import producer_charges as pc  # noqa: E402
 import producer_charges_curated as curated  # noqa: E402
 import fee_programs_curated as programs  # noqa: E402
+import source_watches_curated as watches  # noqa: E402
 
 CLASSIFIED = ROOT / "scripts" / "data" / "producer_charge_classified.jsonl"
 FILE_ORIGINS = ("curated_reference", "deep_dive", "encoded_schedule")
@@ -334,6 +335,26 @@ async def main():
                                        [[r.get(c) for c in PROGRAM_COLUMNS] for r in prog_rows])
             else:
                 print("fee_program does not exist (migration 058): programs not loaded.")
+            # Source watches (migration 059): upsert by key, keeping each watch's polling state; watches
+            # removed from the file are switched off, not deleted, so their history stays.
+            if await conn.fetchval("select to_regclass('public.source_watch') is not null"):
+                for w in watches.WATCHES:
+                    await conn.execute(
+                        """insert into source_watch (key, jurisdiction, category, kind, url, label, keywords, title_only, active)
+                           values ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, true)
+                           on conflict (key) do update set jurisdiction = excluded.jurisdiction,
+                             category = excluded.category, kind = excluded.kind, label = excluded.label,
+                             keywords = excluded.keywords, title_only = excluded.title_only, active = true,
+                             url = excluded.url,
+                             page_hash = case when source_watch.url = excluded.url then source_watch.page_hash end,
+                             page_text = case when source_watch.url = excluded.url then source_watch.page_text end""",
+                        w["key"], w["jurisdiction"], w["category"], w["kind"], w["url"], w["label"],
+                        json.dumps(w["keywords"]), w.get("title_only", False))
+                await conn.execute("update source_watch set active = false where not (key = any($1::text[]))",
+                                   [w["key"] for w in watches.WATCHES])
+                print(f"source watches: {len(watches.WATCHES)} loaded.")
+            else:
+                print("source_watch does not exist (migration 059): watches not loaded.")
         total = await conn.fetchval("select count(*) from producer_charge")
         print(f"\nCommitted. producer_charge now has {total} rows ({gone} stale extracted rows removed).")
     finally:

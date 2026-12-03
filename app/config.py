@@ -414,6 +414,9 @@ class Settings(BaseSettings):
     # for a re-check (deadline passed or near, or past their window) and open research items. Dormant
     # by default; on in prod via cloudbuild.yaml.
     enable_fee_recheck_reminders: bool = False
+    # Daily source watch (app/alerts/source_watch.py): regulator feeds and fee pages in source_watch;
+    # findings go into the weekly reminder above. Dormant by default; on in prod via cloudbuild.yaml.
+    enable_source_watch: bool = False
 
     # Full-text search index refresh (Layer B). When on, run_bill_text_refresh_cycle fetches text for
     # bills that have no bill_texts row yet or whose change_hash has moved since last indexed, and

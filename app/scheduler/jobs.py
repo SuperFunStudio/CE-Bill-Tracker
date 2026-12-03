@@ -210,6 +210,20 @@ def setup_scheduler() -> AsyncIOScheduler:
             replace_existing=True,
         )
 
+    # Source watch — daily 06:00 UTC: regulator feeds and fee pages behind the fee-program statuses.
+    # Findings wait for the Monday reminder. Dormant unless enabled.
+    if settings.enable_source_watch:
+        from app.alerts.source_watch import run_source_watch
+
+        scheduler.add_job(
+            run_source_watch,
+            "cron",
+            hour=6,
+            minute=0,
+            id="source_watch",
+            replace_existing=True,
+        )
+
     if settings.enable_link_audit:
         scheduler.add_job(
             run_source_link_audit_cycle,

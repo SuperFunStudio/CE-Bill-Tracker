@@ -463,6 +463,48 @@ class FeeProgram(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class SourceWatch(Base):
+    """A regulator feed or page watched for one market's fee-program news (migration 059). Feeds are
+    filtered by `keywords`; pages are fingerprinted. Loaded from scripts/source_watches_curated.py;
+    polled daily by app/alerts/source_watch.py."""
+    __tablename__ = "source_watch"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    key: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
+    jurisdiction: Mapped[str] = mapped_column(String(32), nullable=False)
+    category: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    kind: Mapped[str] = mapped_column(String(8), nullable=False)
+    url: Mapped[str] = mapped_column(Text, nullable=False)
+    label: Mapped[str] = mapped_column(String(200), nullable=False)
+    keywords: Mapped[list] = mapped_column(JSONB, nullable=False, server_default=sa_text("'[]'::jsonb"))
+    title_only: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sa_text("false"))
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sa_text("true"))
+    last_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_status: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    page_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    page_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class SourceWatchItem(Base):
+    """A new feed item or page change found by a source watch; reported once in the admin reminder."""
+    __tablename__ = "source_watch_item"
+    __table_args__ = (UniqueConstraint("watch_id", "guid", name="uq_source_watch_item"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    watch_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("source_watch.id", ondelete="CASCADE"), nullable=False)
+    guid: Mapped[str] = mapped_column(String(500), nullable=False)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    link: Mapped[str | None] = mapped_column(Text, nullable=True)
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    matched: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    excerpt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    found_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    reported_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
 class BillProductCoverage(Base):
     """One (product, obligation) the bill scopes — the atom behind the product-coverage grid.
 

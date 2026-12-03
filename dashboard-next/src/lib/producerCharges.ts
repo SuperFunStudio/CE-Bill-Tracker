@@ -93,8 +93,8 @@ export interface ChargeCoverage {
 }
 
 /** First-paint fallback for the home page's count: markets with a current, priced business line on
- *  prod's producer_charge table, 2026-12-03 load (38; 13 of them backed by verified tariffs). */
-export const FEE_MARKETS_FALLBACK = 38;
+ *  prod's producer_charge table, 2026-12-03 research-pass load (52; 31 backed by tariffs or schedules). */
+export const FEE_MARKETS_FALLBACK = 52;
 
 export async function fetchReceipt(market: string, category: string, payers: string[] | null): Promise<Receipt> {
   const url = new URL(`${API}/compliance/producer-charges/receipt`);

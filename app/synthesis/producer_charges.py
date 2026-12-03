@@ -61,6 +61,122 @@ STATUSES = ("in_force", "scheduled", "proposed", "deferred", "expired", "illustr
 # sources; extracted = read from law text by the extractor, unreviewed; unverified = desk knowledge.
 CONFIDENCE = ("verified", "web_checked", "extracted", "unverified")
 
+# ── Program status (fee_program, migration 058) ───────────────────────────────────────────────────
+
+# Where a market's fee program stands, in the order it moves. A bill with no priced line shows the
+# stage's sentence instead of a blank.
+STAGES = (
+    "none",            # no producer fee law for this category
+    "proposed",        # bills pending, nothing enacted
+    "enacted",         # law in force or adopted; no PRO or fee yet
+    "pro_approved",    # PRO appointed or approved; fees not set
+    "plan_approved",   # program plan approved; fee schedule still to come
+    "fees_published",  # fees published, not yet charged
+    "fees_in_force",   # producers are paying
+)
+
+# The bill material tags (bills.material_categories) that belong to each fee category: used to count the
+# laws and pending bills behind a market's bill. Mirrors STREAMS in dashboard-next/src/lib/producerProfile.ts.
+CATEGORY_MATERIALS = {
+    "packaging": ("plastic_packaging", "paper_packaging", "glass", "metals"),
+    "textiles": ("textiles",),
+    "electronics": ("electronics", "lighting"),
+    "batteries": ("batteries", "nickel_cadmium"),
+    "solar": ("solar_panels",),
+    "furniture": ("furniture", "mattresses", "carpet"),
+    "vehicles": ("vehicles", "tires", "used_oil", "auto_switches"),
+    "construction": ("construction",),
+    "chemicals": ("paint", "hazardous_materials", "mercury", "pesticides"),
+    "pharma": ("pharmaceuticals", "medical_sharps"),
+}
+
+PENDING_STATUSES = ("introduced", "in_committee", "passed_chamber", "passed")
+
+# ── Fee classes: which rate applies to an item (producer_charge.fee_class) ─────────────────────────
+
+# A small shared vocabulary for per-kg and per-item rates, so an estimate can pick, in each program,
+# the rates that apply to one item. *_any classes are a program's single rate for a whole material family.
+FEE_CLASSES = (
+    "paper_board", "carton", "glass", "aluminium", "steel", "metal_any",
+    "rigid_pet", "rigid_pe_pp", "rigid_ps", "rigid_other_plastic", "flexible_plastic", "plastic_any",
+    "compostable", "wood", "composite",
+    "sup_cup", "sup_food_container", "sup_bev_container", "sup_bag", "sup_cutlery",
+    "textile_kg", "textile_tshirt", "textile_footwear", "textile_item",
+)
+
+_MATERIAL_TAG_CLASS = {
+    "aluminum_packaging": "aluminium", "glass_packaging": "glass", "plastic_film": "flexible_plastic",
+    "paper_packaging": "paper_board", "compostable_packaging": "compostable", "wood_packaging": "wood",
+    "pet_bottle_packaging": "rigid_pet", "plastic_packaging": "plastic_any",
+}
+
+
+def fee_class(label: str, category: str, basis: str, materials=None) -> str | None:
+    """The fee class of a curated or encoded rate, from its label (and material tags as a fallback).
+    None when the line isn't a volume rate an item estimate should use: flat fees, credits and
+    maluses, reusable-item rates, ceramics."""
+    import re
+    if basis not in ("per_kg", "per_tonne", "per_unit"):
+        return None
+    t = (label or "").lower()
+    if re.search(r"\b(bonus|credit|malus|penalt)", t) or "reusable" in t or "ceramic" in t \
+            or re.search(r"non-consumer|tertiary|transport packaging|pallet", t):
+        return None
+    if category == "textiles":
+        if "t-shirt" in t or "tee" in t.split():
+            return "textile_tshirt"
+        if re.search(r"trainer|shoe|footwear|sneaker", t):
+            return "textile_footwear"
+        return "textile_kg" if basis in ("per_kg", "per_tonne") else "textile_item"
+    if category != "packaging":
+        return None
+    # Single-use plastics items (fund levies, city taxes, litter charges) before materials.
+    if re.search(r"carrier bag|light.*bag", t):
+        return "sup_bag"
+    if re.search(r"cutlery|straw", t):
+        return "sup_cutlery"
+    if re.search(r"\bcups?\b", t):
+        return "sup_cup"
+    if re.search(r"food container|food packaging|takeaway|take-away|single-use container|tableware|\bplates?\b|\bbowls?\b", t):
+        return "sup_food_container"
+    if re.search(r"beverage container|drinks? container", t):
+        return "sup_bev_container"
+    if "composite" in t:
+        return "composite"
+    if re.search(r"\bcartons?\b|aseptic|gable-top", t):
+        return "carton"
+    if re.search(r"flexible|film|\bbags?\b|wrap|pouch", t) and not re.search(r"kraft|paper", t):
+        return "flexible_plastic"
+    if re.search(r"\bpet\b", t):
+        return "rigid_pet"
+    if re.search(r"\bps\b|xps|\beps\b|polystyrene", t):
+        return "rigid_ps"
+    if re.search(r"hdpe|ldpe|\bpe\b|\bpp\b|pe/pp|polyethylene|polypropylene", t):
+        return "rigid_pe_pp"
+    if re.search(r"pvc|other rigid|mixed rigid|other plastic|other / mixed", t):
+        return "rigid_other_plastic"
+    if "compostable" in t:
+        return "compostable"
+    if "glass" in t:
+        return "glass"
+    if "alumin" in t:
+        return "aluminium"
+    if re.search(r"steel|\btin\b|ferrous", t):
+        return "steel"
+    if re.search(r"paper|board|kraft|corrugated", t):
+        return "paper_board"
+    if "plastic" in t:
+        return "plastic_any"
+    if re.search(r"\bmetals?\b", t):
+        return "metal_any"
+    if "wood" in t:
+        return "wood"
+    for m in materials or ():
+        if m in _MATERIAL_TAG_CLASS:
+            return _MATERIAL_TAG_CLASS[m]
+    return None
+
+
 # ── The receipt ────────────────────────────────────────────────────────────────────────────────────
 
 # Business roles that sit on the producer's side of the counter. A consumer-paid line is still shown
@@ -120,6 +236,19 @@ def build_receipt(rows, jurisdiction, category, *, payers=None, as_of=None, incl
                      if r["origin"] != "law_extraction" and not expired(r) and not not_yet(r)}
     superseded = sum(1 for r in pick if r["origin"] == "law_extraction" and r["line_type"] in curated_types)
     pick = [r for r in pick if not (r["origin"] == "law_extraction" and r["line_type"] in curated_types)]
+    # Likewise a confirmed tariff replaces an illustrative schedule for the same kind of fee (PackUK's
+    # confirmed 2026/27 rates over the encoded illustrative ones).
+    # Matched on line type and fee class, so an illustrative rate for a material the tariff doesn't
+    # cover yet (UK aluminium, steel) stays.
+    def cls(r):
+        return r.get("fee_class") or fee_class(r["label"], r["category"], r.get("basis"), r.get("materials"))
+
+    confirmed = {(r["line_type"], cls(r)) for r in pick
+                 if r["origin"] != "law_extraction" and r["status"] != "illustrative"
+                 and r.get("basis") in ("per_kg", "per_tonne") and not expired(r) and not not_yet(r)}
+    replaced = [r for r in pick if r["status"] == "illustrative" and (r["line_type"], cls(r)) in confirmed]
+    superseded += len(replaced)
+    pick = [r for r in pick if not any(r is x for x in replaced)]
 
     out = {k: [] for k in ("costs", "contingent", "pass_through", "upcoming", "paid_by_others", "other_parties")}
     for r in pick:

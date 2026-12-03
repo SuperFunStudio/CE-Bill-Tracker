@@ -38,6 +38,35 @@ export interface ChargeLine {
   program_year: number | null;
   /** Set on a city's line: the city code within the market ("FREIBURG"). */
   where?: string;
+  /** Which item rates this line prices (rigid_pet, sup_cup, textile_kg...); null for flat fees and law text. */
+  fee_class?: string | null;
+}
+
+export type ProgramStage =
+  | 'none' | 'proposed' | 'enacted' | 'pro_approved' | 'plan_approved' | 'fees_published' | 'fees_in_force';
+
+/** Where a market's fee program stands, in one dated sentence (fee_program, migration 058). */
+export interface FeeProgram {
+  jurisdiction: string;
+  stage: ProgramStage;
+  summary: string;
+  next_step: string | null;
+  next_date: string | null;
+  pro_name: string | null;
+  bill_id: number | null;
+  source_label: string | null;
+  source_url: string | null;
+  checked_on: string;
+  confidence: 'verified' | 'web_checked' | 'unverified';
+  /** Past its re-check window: show the date as possibly out of date. */
+  stale: boolean;
+}
+
+export interface LawContext {
+  enacted: number;
+  /** Bills on this category in this market with an action in the past year. */
+  pending: number;
+  pending_bills: { id: number; bill_number: string | null; title: string | null; status: string; last_action: string | null }[];
 }
 
 export type ReceiptSection = 'costs' | 'contingent' | 'pass_through' | 'upcoming' | 'paid_by_others' | 'other_parties';
@@ -48,7 +77,13 @@ export interface Receipt {
   as_of: string;
   sections: Record<ReceiptSection, ChargeLine[]>;
   superseded_by_tariffs: number;
+  program: FeeProgram | null;
+  /** The EU-wide frame, for member states. */
+  frame: FeeProgram | null;
+  laws: LawContext;
 }
+
+export interface ProgramMarket { market: string; program: FeeProgram | null; priced_lines: number }
 
 export interface ChargeCoverage {
   markets: number;
@@ -69,6 +104,13 @@ export async function fetchReceipt(market: string, category: string, payers: str
   const res = await fetch(url.toString());
   if (!res.ok) throw new Error(`API error ${res.status}: producer-charges/receipt`);
   return (await res.json()) as Receipt;
+}
+
+/** Markets under a region (US states) with a fee program or a priced line in this category. */
+export async function fetchProgramMarkets(region: string, category: string): Promise<ProgramMarket[]> {
+  const res = await fetch(`${API}/compliance/producer-charges/markets?region=${region}&category=${category}`);
+  if (!res.ok) throw new Error(`API error ${res.status}: producer-charges/markets`);
+  return ((await res.json()) as { markets: ProgramMarket[] }).markets;
 }
 
 export async function fetchChargeCoverage(): Promise<ChargeCoverage> {
@@ -116,9 +158,14 @@ export function payerRoles(role: Role | null, franchised: boolean | null): strin
 
 /** The (market, category) pairs to bill, in the reader's order. Markets are countries, US states and
  *  EU countries; the EU itself and an unnarrowed US are left out (they have no single bill). */
-export function billPairs(scope: Scope, max = 8): { market: string; category: string }[] {
+/** The fee categories the reader's products fall under (packaging when none is named). */
+export function billCategories(scope: Scope): string[] {
   const cats = [...new Set(scope.streams.map(s => STREAM_CATEGORY[s]).filter(Boolean))];
-  const categories = cats.length ? cats : ['packaging'];
+  return cats.length ? cats : ['packaging'];
+}
+
+export function billPairs(scope: Scope, max = 8): { market: string; category: string }[] {
+  const categories = billCategories(scope);
   const markets = [
     ...scope.states.map(s => `US-${s}`),
     ...scope.regions.filter(r => r !== 'US' && r !== 'EU'),
@@ -147,7 +194,7 @@ export function sourceTag(line: ChargeLine): string {
 /** "€0.177/kg", "up to €200,000", "PLN 0.20 per item". */
 export function formatCharge(line: ChargeLine): string {
   const cur = line.currency ?? '';
-  const sym: Record<string, string> = { EUR: '€', GBP: '£', USD: '$', JPY: '¥', INR: '₹' };
+  const sym: Record<string, string> = { EUR: '€', GBP: '£', USD: '$', JPY: '¥', INR: '₹', CLF: 'UF ' };
   // Tariffs are published to three or four decimals (Citeo €2.1001/kg, the EWKFonds €3.801/kg); keep
   // them. Large amounts (fines, flat fees) read better as whole currency.
   const money = (v: number) => {
@@ -175,4 +222,130 @@ export function compactOrder(lines: ChargeLine[]): ChargeLine[] {
   const rank = (l: ChargeLine) =>
     !isPriced(l) ? 2 : ['per_kg', 'per_tonne', 'per_unit', 'per_order'].includes(l.basis) ? 0 : 1;
   return lines.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(x => x.l);
+}
+
+// ── A rough yearly estimate for one item ───────────────────────────────────────────────────────────
+
+/** A typical item: what it's made of and roughly what it weighs. Weights are typical figures for the
+ *  format, to be replaced with the reader's own; a Snapshot uses their actual specs. */
+export interface EstimateItem {
+  id: string;
+  label: string;
+  grams: number;
+  /** The material rate that applies, by fee class. */
+  material: string;
+  /** The item rate that applies too (single-use cup, T-shirt...), if any. */
+  item?: string;
+}
+
+export const ESTIMATE_ITEMS: Record<string, EstimateItem[]> = {
+  packaging: [
+    { id: 'paper_cup', label: 'Paper cup, 12 oz', grams: 12, material: 'paper_board', item: 'sup_cup' },
+    { id: 'plastic_container', label: 'Plastic takeaway container', grams: 25, material: 'rigid_pe_pp', item: 'sup_food_container' },
+    { id: 'paper_box', label: 'Paperboard food box', grams: 30, material: 'paper_board', item: 'sup_food_container' },
+    { id: 'pet_bottle', label: 'PET bottle, 500 ml', grams: 20, material: 'rigid_pet', item: 'sup_bev_container' },
+    { id: 'can', label: 'Aluminum can', grams: 13, material: 'aluminium', item: 'sup_bev_container' },
+    { id: 'carton', label: 'Beverage carton, 1 liter', grams: 28, material: 'carton' },
+    { id: 'glass_jar', label: 'Glass jar', grams: 200, material: 'glass' },
+    { id: 'film', label: 'Plastic bag or film wrap', grams: 5, material: 'flexible_plastic' },
+    { id: 'box', label: 'Corrugated shipping box', grams: 300, material: 'paper_board' },
+  ],
+  textiles: [
+    { id: 'tshirt', label: 'T-shirt', grams: 200, material: 'textile_kg', item: 'textile_tshirt' },
+    { id: 'jeans', label: 'Jeans', grams: 600, material: 'textile_kg', item: 'textile_item' },
+    { id: 'trainers', label: 'Pair of trainers', grams: 800, material: 'textile_kg', item: 'textile_footwear' },
+  ],
+};
+
+/** A program's single rate for a whole material family stands in when it has no rate for the exact form. */
+const FALLBACK: Record<string, string[]> = {
+  rigid_pet: ['plastic_any'], rigid_pe_pp: ['plastic_any'], rigid_ps: ['plastic_any'],
+  rigid_other_plastic: ['plastic_any'], flexible_plastic: ['plastic_any'],
+  aluminium: ['metal_any'], steel: ['metal_any'], carton: ['composite', 'paper_board'],
+  textile_tshirt: ['textile_item'], textile_footwear: ['textile_item'],
+};
+
+export interface BillEstimate {
+  low: number;
+  high: number;
+  currency: string;
+  /** Lines that went into it. */
+  used: number;
+  /** A program has a rate for this material but none matched the item's form exactly (fallback used). */
+  approximate: boolean;
+  /** Cities whose packaging taxes apply on top, only to sales in those cities (not estimated). */
+  cities: string[];
+  /** Only flat fees went in: no per-kg or per-item rate applied to the item. */
+  flatOnly: boolean;
+}
+
+/** A year of fees for `units` of one item in one market, from the bill's current cost lines. Programs
+ *  (a payee and line type) with several matching rates (Oregon prices HDPE bottles and tubs apart) give
+ *  a range. Only tariffs and coded schedules count; rates read from law text aren't used. Null when no
+ *  rate applies. */
+export function estimateBill(receipt: Receipt, it: EstimateItem, units: number, grams: number): BillEstimate | null {
+  if (!(units > 0) || !(grams >= 0)) return null;
+  const kg = (grams / 1000) * units;
+  const groups = new Map<string, { exact: number[]; fallback: number[] }>();
+  let currency = '';
+  let floor = 0;
+  let flat = 0;
+  let used = 0;
+  const cities = new Set<string>();
+  for (const l of receipt.sections.costs) {
+    if (l.origin === 'law_extraction' || l.amount == null) continue;
+    // A city's tax applies only to sales in that city: can't be spread over national volume.
+    if (l.where) { cities.add(l.where); continue; }
+    if (l.basis === 'flat_annual') {
+      if (/minimum/i.test(l.label)) floor = Math.max(floor, l.amount);
+      else flat += l.amount;
+      currency ||= l.currency ?? '';
+      used++;
+      continue;
+    }
+    const c = l.fee_class;
+    if (!c) continue;
+    let value: number | null = null;
+    let exact = true;
+    const perMass = l.basis === 'per_kg' ? l.amount * kg : l.basis === 'per_tonne' ? (l.amount / 1000) * kg : null;
+    const isItem = it.item != null && (c === it.item || (l.line_type === 'municipal_tax' && c.startsWith('sup_') && it.item.startsWith('sup_')));
+    if (isItem) {
+      value = l.basis === 'per_unit' ? l.amount * units : perMass;
+    } else if (c === it.material) {
+      value = perMass;
+    } else if ((FALLBACK[it.material] ?? []).includes(c) || (it.item && (FALLBACK[it.item] ?? []).includes(c))) {
+      value = l.basis === 'per_unit' ? l.amount * units : perMass;
+      exact = false;
+    }
+    if (value == null) continue;
+    currency ||= l.currency ?? '';
+    const key = `${l.line_type}|${l.payee_name ?? ''}|${l.where ?? ''}|${isItem ? 'item' : 'material'}`;
+    const g = groups.get(key) ?? { exact: [], fallback: [] };
+    (exact ? g.exact : g.fallback).push(value);
+    groups.set(key, g);
+    used++;
+  }
+  // A minimum fee alone says nothing about this item: no estimate rather than a misleading floor.
+  if (!groups.size && !flat) return null;
+  let low = flat, high = flat, approximate = false;
+  for (const g of groups.values()) {
+    const vals = g.exact.length ? g.exact : g.fallback;
+    if (!g.exact.length) approximate = true;
+    low += Math.min(...vals);
+    high += Math.max(...vals);
+  }
+  return {
+    low: Math.max(low, floor), high: Math.max(high, floor), currency, used, approximate,
+    cities: [...cities], flatOnly: groups.size === 0,
+  };
+}
+
+/** "€1,240" or "€1,240–€1,610", whole currency units. */
+export function formatRange(e: { low: number; high: number; currency: string }): string {
+  const sym: Record<string, string> = { EUR: '€', GBP: '£', USD: '$', JPY: '¥', INR: '₹', CLF: 'UF ' };
+  const m = (v: number) => {
+    const s = Math.round(v).toLocaleString('en-US');
+    return sym[e.currency] ? `${sym[e.currency]}${s}` : `${e.currency} ${s}`;
+  };
+  return Math.round(e.low) === Math.round(e.high) ? m(e.low) : `${m(e.low)}–${m(e.high)}`;
 }

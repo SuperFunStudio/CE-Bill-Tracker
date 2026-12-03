@@ -220,8 +220,12 @@ ROWS += [
     _dd(DD_DE, "DE-FREIBURG", "packaging", "municipal_tax", "Freiburg packaging tax, per cup or dish",
         "retailer_or_outlet", "per_unit", amount=0.50, currency="EUR", payee="City of Freiburg",
         conditions="Charged per component, uncapped; cups only from 1 Jan 2027."),
-    _dd(DD_DE, "DE-KONSTANZ", "packaging", "municipal_tax", "Konstanz packaging tax", "retailer_or_outlet",
-        "per_unit", currency="EUR", payee="City of Konstanz", conditions="Live; rates not captured."),
+    _r("DE-KONSTANZ", "packaging", "municipal_tax", "Konstanz packaging tax, per cup or dish", "retailer_or_outlet",
+       "per_unit", amount=0.50, currency="EUR", payee="City of Konstanz", effective_from="2025-01-01",
+       conditions="Net, per single-use cup, plate, bowl or box sold for immediate consumption; €0.20 per "
+                  "cutlery set or straw.",
+       source_label="Konstanz Verpackungssteuersatzung (from 1 Jan 2025)",
+       source_url="https://www.konstanz.de/leben+in+konstanz/umwelt/verpackungssteuer"),
     _dd(DD_DE, "DE-POTSDAM", "packaging", "municipal_tax", "Potsdam packaging tax", "retailer_or_outlet",
         "per_unit", currency="EUR", payee="City of Potsdam", effective_from="2026-10-01",
         conditions="Live from 1 Oct 2026; rates not captured."),
@@ -277,3 +281,70 @@ for scope, rate in [("rigid plastic", 870), ("flexible plastic", 1500)]:
                     "per_tonne", amount=rate, currency="INR", confidence="web_checked", product_scope=scope,
                     conditions="Approximate market price, trading at the floor (30% of the environmental-"
                                "compensation rate)."))
+
+
+# ── Added 2026-12-03 (program-status research pass) ──────────────────────────────────────────────────
+PACKUK = "https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027"
+GEKAP = "https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf"
+LANDBELL_CA = "https://www.americancirculartextiles.com/sb-707-implementation-tracker"
+CA_SB1215 = "https://calrecycle.ca.gov/electronics/embeddedbatteries/"
+
+# UK: PackUK's confirmed 2026/27 disposal fees (published 25 Nov 2026). Amber is the base rate; red is
+# 1.2x amber; green plastic is shown where reported. Further materials to add from the GOV.UK table.
+for mat, rate in [("plastic", 505), ("paper and card", 215), ("glass", 207), ("wood", 581)]:
+    ROWS.append(_r("UK", "packaging", "government_epr_fee", f"PackUK disposal fee, {mat} (amber), per tonne", "producer",
+                   "per_tonne", amount=rate, currency="GBP", payee="PackUK", program_year=2026,
+                   effective_from="2026-04-01", effective_to="2027-03-31", confidence="web_checked",
+                   conditions="2026/27 confirmed fee at the amber (base) rating; red-rated packaging pays 1.2x, "
+                              "green less. Large producers only.",
+                   source_label="PackUK confirmed fees 2026 to 2027 (GOV.UK, 25 Nov 2026)", source_url=PACKUK))
+ROWS.append(_r("UK", "packaging", "government_epr_fee", "PackUK disposal fee, plastic (green), per tonne", "producer",
+               "per_tonne", amount=467, currency="GBP", payee="PackUK", program_year=2026,
+               effective_from="2026-04-01", effective_to="2027-03-31", confidence="web_checked",
+               conditions="2026/27 confirmed fee for green-rated plastic.",
+               source_label="PackUK confirmed fees 2026 to 2027 (GOV.UK, 25 Nov 2026)", source_url=PACKUK))
+
+# Türkiye: recovery contribution fee (GEKAP), 2026 amounts, Official Gazette 30 Dec 2025 (Tebliğ 2026/1).
+for label, basis, rate in [("plastic packaging (not bags), per kg", "per_kg", 7.00),
+                           ("metal packaging, per kg", "per_kg", 8.00),
+                           ("composite packaging, per kg", "per_kg", 8.00),
+                           ("paper and board packaging, per kg", "per_kg", 3.30),
+                           ("glass packaging, per kg", "per_kg", 3.30),
+                           ("plastic carrier bag, per item", "per_unit", 1.07)]:
+    ROWS.append(_r("TR", "packaging", "government_epr_fee", f"Recovery contribution fee (GEKAP), {label}",
+                   "producer", basis, amount=rate, currency="TRY", payee="Ministry of Environment (GEKAP)",
+                   program_year=2026, effective_from="2026-01-01", effective_to="2026-12-31",
+                   confidence="web_checked",
+                   conditions="Owed by those placing packaging on the market unless they meet recovery "
+                              "obligations through an authorized scheme; carrier bags are charged at the till.",
+                   source_label="GEKAP Tebliğ 2026/1, Resmî Gazete 33123 (30 Dec 2025)", source_url=GEKAP))
+
+# California SB 707 (textiles): Landbell USA's first-cycle flat fee.
+ROWS.append(_r("US-CA", "textiles", "pro_fee", "Landbell USA first-cycle fee", "producer", "flat_annual",
+               amount=1000, currency="USD", payee="Landbell USA", program_year=2026,
+               effective_from="2026-07-01", effective_to="2027-06-30", confidence="web_checked",
+               conditions="Flat fee for July 2026 to June 2027, funding the needs assessment; per-item fees "
+                          "come only after CalRecycle approves the plan. Producers under $1M worldwide revenue "
+                          "reported exempt.",
+               source_label="SB 707 implementation tracker (American Circular Textiles)", source_url=LANDBELL_CA))
+
+# California SB 1215: fee on products with embedded batteries, collected at retail since 1 Jan 2026.
+ROWS.append(_r("US-CA", "batteries", "collected_charge", "Battery-embedded product fee, % of price", "consumer",
+               "percent_value", amount=1.5, currency="USD", payee="CDTFA (CalRecycle program)",
+               effective_from="2026-01-01", confidence="web_checked",
+               conditions="1.5% of the retail price, capped at $15 per product; retailers collect and remit.",
+               source_label="CalRecycle SB 1215 covered battery-embedded products", source_url=CA_SB1215))
+
+# Chile: ReSimple "Tarifario 2026" (published Oct 2025), household (domiciliario) packaging, non-hazardous,
+# without grease, UF per tonne (currency CLF = Unidad de Fomento). Read at the primary page 2026-12-03.
+RESIMPLE = "https://resimple.cl/empresas/tarifas/"
+for label, rate in [("aluminium cans", 1.98), ("tinplate steel", 3.02), ("PET bottles", 2.99),
+                    ("other PET packaging", 4.06), ("flexible PE/PP", 2.95), ("rigid PE/PP", 4.18),
+                    ("PS and EPS", 5.09), ("PVC and other plastics", 5.09), ("paper and cardboard", 2.92),
+                    ("beverage cartons", 4.24), ("glass", 0.75), ("compostable plastic", 5.09)]:
+    ROWS.append(_r("CL", "packaging", "pro_fee", f"ReSimple household fee, {label}, per tonne", "producer",
+                   "per_tonne", amount=rate, currency="CLF", payee="ReSimple", program_year=2026,
+                   effective_from="2026-01-01", effective_to="2026-12-31",
+                   conditions="Household packaging, non-hazardous, clean; greasy plastics UF 5.09/t, packaging of "
+                              "hazardous products UF 6.11/t. Non-household packaging pays far less (PET UF 0.21/t).",
+                   source_label="ReSimple Tarifario 2026 (published Oct 2025)", source_url=RESIMPLE))

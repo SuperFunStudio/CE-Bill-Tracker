@@ -3,14 +3,20 @@
 // producer_charge table (GET /compliance/producer-charges/receipt). The compact form sits in the
 // Producer Check's answer; the full form, with every section and source, is on /producer-check.
 //
-// Every line shows where its figure came from. A rate read from law text is labelled as such and
-// never presented as a verified tariff, and a market with no priced line says so rather than
-// implying nothing is owed.
+// Every bill opens with where the market's program stands, in one dated sentence (fee_program): "PRO
+// approved; per-item fees not set yet · Checked Dec 3, 2026". A market with no program on record says
+// what Atlas's law records show instead, never just "not researched". Every line shows where its figure
+// came from: a rate read from law text is labelled as such and never presented as a verified tariff.
+//
+// With units and an item weight, each bill also shows a rough year of fees, and the bills add up to a
+// total per currency (no FX). Typical weights are a starting point; a Snapshot uses the client's specs.
+import { useState } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import type { Scope } from '@/lib/scope';
 import {
-  CATEGORY_LABEL, billPairs, compactOrder, fetchReceipt, formatCharge, payerRoles, sourceTag,
-  type ChargeLine, type Receipt, type ReceiptSection,
+  CATEGORY_LABEL, ESTIMATE_ITEMS, billCategories, billPairs, compactOrder, estimateBill, fetchProgramMarkets, fetchReceipt,
+  formatCharge, formatRange, payerRoles, sourceTag,
+  type BillEstimate, type ChargeLine, type EstimateItem, type FeeProgram, type Receipt, type ReceiptSection,
 } from '@/lib/producerCharges';
 import { marketLabel } from './useProducerResult';
 
@@ -29,10 +35,31 @@ const SUMMARY_NOUN: Partial<Record<ReceiptSection, [string, string]>> = {
   paid_by_others: ['charge paid by another business in the chain', 'charges paid by another business in the chain'],
 };
 const COMPACT_LINES = 4;
+const US_STATES_SHOWN = 8;
 
-export function FeeBills({ scope, compact = false, enabled = true }: { scope: Scope; compact?: boolean; enabled?: boolean }) {
-  const pairs = billPairs(scope);
+interface EstimateInput { itemId: string; units: string; grams: string }
+
+/** The bills for a scope: the (market, category) pairs it names, plus, when it sells across the US
+ *  without naming states, the states with a program on record. Shared by FeeBills and WhatsComing, which
+ *  read the same cached receipts. */
+export function useFeeBills(scope: Scope, enabled = true) {
   const payers = payerRoles(scope.role, scope.franchised);
+  const named = billPairs(scope);
+  const categories = billCategories(scope);
+  const usWithoutStates = scope.regions.includes('US') && scope.states.length === 0;
+  const usLists = useQueries({
+    queries: (usWithoutStates ? categories : []).map(c => ({
+      queryKey: ['program-markets', 'US', c],
+      queryFn: () => fetchProgramMarkets('US', c),
+      enabled,
+      staleTime: 30 * 60 * 1000,
+    })),
+  });
+  const usPairs = usWithoutStates
+    ? categories.flatMap((c, i) => (usLists[i]?.data ?? []).slice(0, US_STATES_SHOWN).map(m => ({ market: m.market, category: c })))
+    : [];
+  const usCounts = usWithoutStates ? categories.map((c, i) => ({ c, n: usLists[i]?.data?.length ?? 0, loading: usLists[i]?.isLoading })) : [];
+  const pairs = [...named, ...usPairs].slice(0, 16);
   const results = useQueries({
     queries: pairs.map(p => ({
       queryKey: ['receipt', p.market, p.category, payers?.join(',') ?? ''],
@@ -41,42 +68,139 @@ export function FeeBills({ scope, compact = false, enabled = true }: { scope: Sc
       staleTime: 30 * 60 * 1000, // loaded from research and tariffs; changes on a reload, not per visit
     })),
   });
+  return { pairs, results, categories, usWithoutStates, usCounts };
+}
 
-  const usWithoutStates = scope.regions.includes('US') && scope.states.length === 0;
-  const notes = usWithoutStates ? (
-    <p className="text-xs text-ink-subtle">US fees are set state by state. Pick states to see their bills.</p>
-  ) : null;
+export function FeeBills({ scope, compact = false, enabled = true }: { scope: Scope; compact?: boolean; enabled?: boolean }) {
+  const showPending = !compact || scope.horizon === 'strategy';
+  const { pairs, results, categories, usWithoutStates, usCounts } = useFeeBills(scope, enabled);
+
+  // The estimate inputs, one item per category that has typical items.
+  const estCats = categories.filter(c => ESTIMATE_ITEMS[c]);
+  const [inputs, setInputs] = useState<Record<string, EstimateInput>>({});
+  const input = (c: string): EstimateInput => inputs[c] ?? { itemId: ESTIMATE_ITEMS[c][0].id, units: '', grams: '' };
+  const itemOf = (c: string): EstimateItem | null => {
+    const items = ESTIMATE_ITEMS[c];
+    return items ? items.find(i => i.id === input(c).itemId) ?? items[0] : null;
+  };
+  const estimates: (BillEstimate | null)[] = pairs.map((p, i) => {
+    const r = results[i]?.data;
+    const it = itemOf(p.category);
+    if (!r || !it) return null;
+    const units = Number(input(p.category).units.replace(/,/g, ''));
+    const g = input(p.category).grams === '' ? it.grams : Number(input(p.category).grams);
+    return estimateBill(r, it, units, g);
+  });
+  const totals = new Map<string, { low: number; high: number; currency: string }>();
+  for (const e of estimates) {
+    if (!e) continue;
+    const t = totals.get(e.currency) ?? { low: 0, high: 0, currency: e.currency };
+    t.low += e.low; t.high += e.high;
+    totals.set(e.currency, t);
+  }
 
   if (pairs.length === 0) {
-    return notes ?? <p className="text-sm text-ink-subtle">Pick where you sell to see how your fees add up.</p>;
+    if (usWithoutStates && usCounts.some(u => u.loading)) return <p className="text-sm text-ink-subtle">Finding the states with fee programs…</p>;
+    if (usWithoutStates) {
+      return <p className="text-sm text-ink-muted">No US state has a fee program on record for these products yet.</p>;
+    }
+    return <p className="text-sm text-ink-subtle">Pick where you sell to see how your fees add up.</p>;
   }
 
   return (
     <div className="space-y-3">
+      {estCats.length > 0 && (
+        <div className="rounded-lg border border-rule bg-surface p-3 sm:p-4 space-y-2">
+          <p className="text-sm text-ink">Estimate a year of fees</p>
+          {estCats.map(c => {
+            const it = itemOf(c)!;
+            const v = input(c);
+            const set = (patch: Partial<EstimateInput>) => setInputs(prev => ({ ...prev, [c]: { ...v, ...patch } }));
+            return (
+              <div key={c} className="grid grid-cols-1 sm:grid-cols-[1fr_7rem_6rem] gap-2 items-end">
+                <label className="text-xs text-ink-subtle">
+                  {estCats.length > 1 ? `${CATEGORY_LABEL[c]}: item` : 'Item'}
+                  <select
+                    value={v.itemId}
+                    onChange={e => set({ itemId: e.target.value, grams: '' })}
+                    className="mt-0.5 block w-full rounded-md border border-rule bg-raised px-2 py-1.5 text-sm text-ink"
+                  >
+                    {ESTIMATE_ITEMS[c].map(i => <option key={i.id} value={i.id}>{i.label}</option>)}
+                  </select>
+                </label>
+                <label className="text-xs text-ink-subtle">
+                  Units a year
+                  <input
+                    inputMode="numeric"
+                    value={v.units}
+                    onChange={e => set({ units: e.target.value.replace(/[^\d,]/g, '') })}
+                    placeholder="e.g. 1,000,000"
+                    className="mt-0.5 block w-full rounded-md border border-rule bg-raised px-2 py-1.5 text-sm text-ink tabular-nums"
+                  />
+                </label>
+                <label className="text-xs text-ink-subtle">
+                  Grams each
+                  <input
+                    inputMode="decimal"
+                    value={v.grams}
+                    onChange={e => set({ grams: e.target.value.replace(/[^\d.]/g, '') })}
+                    placeholder={`${it.grams} typical`}
+                    className="mt-0.5 block w-full rounded-md border border-rule bg-raised px-2 py-1.5 text-sm text-ink tabular-nums"
+                  />
+                </label>
+              </div>
+            );
+          })}
+          {totals.size > 0 ? (
+            <p className="text-sm text-ink">
+              Rough total: <span className="font-mono tabular-nums">{[...totals.values()].map(formatRange).join(' + ')}</span> a year
+              <span className="block text-xs text-ink-subtle mt-0.5">
+                From published tariffs and schedules, at {estCats.length > 1 ? 'these items’' : 'this item’s'} weight. Fees in
+                force today only; rates read from law text and fees you collect from customers aren&apos;t included. An
+                Exposure Snapshot does this for every SKU.
+              </span>
+            </p>
+          ) : (
+            <p className="text-xs text-ink-subtle">
+              Enter how many you sell a year. Weights default to a typical item; use your own for a closer figure.
+            </p>
+          )}
+        </div>
+      )}
+
       {pairs.map((p, i) => {
         const q = results[i];
         return (
           <Bill
             key={`${p.market}-${p.category}`}
             title={`${marketLabel(p.market)} · ${CATEGORY_LABEL[p.category] ?? p.category}`}
+            category={p.category}
             receipt={q.data}
             loading={q.isLoading}
             error={q.isError}
             compact={compact}
+            showPending={showPending}
+            estimate={estimates[i]}
+            estimating={totals.size > 0}
           />
         );
       })}
-      {notes}
+      {usCounts.filter(u => u.n > US_STATES_SHOWN).map(u => (
+        <p key={u.c} className="text-xs text-ink-subtle">
+          {u.n - US_STATES_SHOWN} more US states have a {CATEGORY_LABEL[u.c]?.toLowerCase()} program on record. Pick states to see their bills.
+        </p>
+      ))}
       <p className="text-xs text-ink-subtle">
-        Rates are per unit of material or item, as each source publishes them. An Exposure Snapshot applies
-        them to your SKUs and volumes.
+        Rates are per unit of material or item, as each source publishes them.
+        {usWithoutStates && ' Across the US, fees are set state by state; these are the states with a program on record.'}
       </p>
     </div>
   );
 }
 
-function Bill({ title, receipt, loading, error, compact }: {
-  title: string; receipt?: Receipt; loading: boolean; error: boolean; compact: boolean;
+function Bill({ title, category, receipt, loading, error, compact, showPending, estimate, estimating }: {
+  title: string; category: string; receipt?: Receipt; loading: boolean; error: boolean; compact: boolean;
+  showPending: boolean; estimate: BillEstimate | null; estimating: boolean;
 }) {
   const head = <h4 className="font-serif text-base text-ink">{title}</h4>;
   if (loading) return <div className="rounded-lg border border-rule bg-surface p-3">{head}<p className="text-sm text-ink-subtle mt-1">Loading the fees…</p></div>;
@@ -86,15 +210,45 @@ function Bill({ title, receipt, loading, error, compact }: {
   const costs = s.costs;
   const empty = (['costs', 'contingent', 'pass_through', 'upcoming', 'paid_by_others'] as ReceiptSection[])
     .every(k => s[k].length === 0);
+  const cat = (CATEGORY_LABEL[category] ?? category).toLowerCase();
 
   return (
     <div className="rounded-lg border border-rule bg-surface p-3 sm:p-4">
-      {head}
-      {empty ? (
-        <p className="text-sm text-ink-muted mt-1">
-          No published fees on record yet. That doesn&apos;t mean none apply; this market isn&apos;t researched yet.
+      <div className="flex items-baseline justify-between gap-3">
+        {head}
+        {estimate ? (
+          <span className="shrink-0 font-mono text-sm text-ink tabular-nums">
+            {formatRange(estimate)}<span className="text-ink-subtle"> /yr</span>
+          </span>
+        ) : estimating && costs.length > 0 ? (
+          <span className="shrink-0 text-xs text-ink-subtle">No rate for this item</span>
+        ) : null}
+      </div>
+      {estimate?.approximate && (
+        <p className="text-xs text-ink-subtle">Uses a general material rate; the program has no rate for this exact form.</p>
+      )}
+      {estimate?.flatOnly && (
+        <p className="text-xs text-ink-subtle">Flat fee only; no per-item rate is set yet.</p>
+      )}
+      {estimate && estimate.cities.length > 0 && (
+        <p className="text-xs text-ink-subtle">
+          Plus city packaging taxes on sales in {estimate.cities.map(cityName).join(', ')}, not included.
         </p>
-      ) : compact ? (
+      )}
+
+      <Status program={receipt.program} frame={receipt.frame} />
+      {!receipt.program && empty && <LawFallback laws={receipt.laws} cat={cat} />}
+      {showPending && receipt.laws.pending > 0 && (
+        <p className="text-xs text-ink-muted mt-1">
+          {receipt.laws.pending} bill{receipt.laws.pending === 1 ? '' : 's'} on {cat} moved here in the past year
+          {!compact && receipt.laws.pending_bills.length > 0 && (
+            <>: {receipt.laws.pending_bills.map(b => b.bill_number || b.title).filter(Boolean).join(', ')}</>
+          )}
+          .
+        </p>
+      )}
+
+      {empty ? null : compact ? (
         <>
           {costs.length > 0 ? (
             <Lines lines={compactOrder(costs).slice(0, COMPACT_LINES)} />
@@ -120,14 +274,62 @@ function Bill({ title, receipt, loading, error, compact }: {
           ))}
           {receipt.superseded_by_tariffs > 0 && (
             <p className="text-xs text-ink-subtle">
-              {receipt.superseded_by_tariffs} rate{receipt.superseded_by_tariffs === 1 ? '' : 's'} stated in law text
-              {' '}left out where a published tariff covers the same fee.
+              {receipt.superseded_by_tariffs} rate{receipt.superseded_by_tariffs === 1 ? '' : 's'} from law text or illustrative
+              {' '}schedules left out where a published tariff covers the same fee.
             </p>
           )}
         </div>
       )}
     </div>
   );
+}
+
+/** The program's one dated sentence, and the EU frame under it for member states. */
+function Status({ program, frame }: { program: FeeProgram | null; frame: FeeProgram | null }) {
+  if (!program && !frame) return null;
+  return (
+    <div className="mt-1 space-y-1">
+      {program && (
+        <p className="text-sm text-ink-muted">
+          {program.summary}{' '}
+          <span className="text-xs text-ink-subtle whitespace-nowrap">
+            · {checkedLabel(program)}
+            {program.source_url && (
+              <>
+                {' · '}
+                <a href={program.source_url} target="_blank" rel="noopener noreferrer" className="text-action hover:underline">Source</a>
+              </>
+            )}
+          </span>
+        </p>
+      )}
+      {frame && (
+        <p className="text-xs text-ink-subtle">
+          EU: {frame.summary}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** No program on record: say what the law records show, so the bill is never a bare "not researched". */
+function LawFallback({ laws, cat }: { laws: Receipt['laws']; cat: string }) {
+  const parts: string[] = [];
+  if (laws.enacted) parts.push(`${laws.enacted} law${laws.enacted === 1 ? '' : 's'} in force on ${cat}`);
+  if (laws.pending) parts.push(`${laws.pending} bill${laws.pending === 1 ? '' : 's'} moving`);
+  return (
+    <p className="text-sm text-ink-muted mt-1">
+      {parts.length
+        ? `No producer fee on record. Atlas tracks ${parts.join(' and ')} here; none sets a published fee yet.`
+        : `Atlas has no producer fee law on record for ${cat} here.`}
+    </p>
+  );
+}
+
+function checkedLabel(p: FeeProgram): string {
+  if (p.confidence === 'unverified') return 'Not re-checked yet';
+  const d = fmtDate(p.checked_on);
+  return p.stale ? `Checked ${d}; may be out of date` : `Checked ${d}`;
 }
 
 function Lines({ lines, detail = false }: { lines: ChargeLine[]; detail?: boolean }) {

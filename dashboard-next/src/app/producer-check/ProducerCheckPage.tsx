@@ -16,6 +16,7 @@ import {
 } from '@/components/producer/ObligatedByMarket';
 import { ruleCardId, useProducerResult } from '@/components/producer/useProducerResult';
 import { FeeBills } from '@/components/producer/FeeBills';
+import { WhatsComing } from '@/components/producer/WhatsComing';
 import { useScope } from '@/components/scope/ScopeContext';
 import { track } from '@/lib/analytics';
 import { REGIME_LABELS, type AttributionRegime } from '@/lib/producerAttribution';
@@ -80,10 +81,20 @@ export default function ProducerCheckPage() {
             <FeeBills scope={scope} />
           </div>
 
+          {scope.horizon === 'strategy' && (
+            <div className="space-y-2 pt-2">
+              <h2 className="font-serif text-lg text-ink">What&apos;s coming in the next 5 years</h2>
+              <WhatsComing scope={scope} />
+            </div>
+          )}
+
           {/* The engagement that fits the horizon; without one, the option, not a pitch. */}
           <div className="rounded-lg border border-rule bg-surface p-4 space-y-3">
             {primary ? (
               <>
+                {scope.horizon === 'strategy' && (
+                  <p className="text-sm text-ink">That&apos;s the brief. For the full picture, market by market:</p>
+                )}
                 <p className="text-sm text-ink-muted">{primary.pitch}</p>
                 <button
                   type="button"

@@ -124,3 +124,61 @@ def test_future_tariff_does_not_hide_current_law_charges():
     # From 2027 the tariff takes over.
     rec = pc.build_receipt(rows, "ES", "packaging", as_of=date(2027, 2, 1))
     assert [l["label"] for l in rec["costs"]] == ["Ecoembes 2027"] and rec["superseded_by_tariffs"] == 1
+
+
+# ── Migration 058: fee_program and fee_class ─────────────────────────────────────────────────────────
+
+def test_stages_match_migration_058():
+    spec = importlib.util.spec_from_file_location(
+        "m058", Path(__file__).resolve().parents[1] / "alembic" / "versions" / "058_fee_program.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert set(mod.STAGES) == set(pc.STAGES)
+    assert set(mod.CATEGORIES) == set(pc.CATEGORIES)
+
+
+def test_every_program_row_validates():
+    import load_producer_charges as L
+    import fee_programs_curated as fp
+    seen = set()
+    for r in fp.PROGRAMS:
+        row = L.validate_program(dict(r))
+        key = (row["jurisdiction"], row["category"])
+        assert key not in seen, f"duplicate program {key}"
+        seen.add(key)
+        assert row["confidence"] in ("verified", "web_checked", "unverified")
+        assert len(row["summary"]) <= 300
+
+
+def test_fee_class_examples():
+    f = pc.fee_class
+    assert f("Citeo household fee, rigid PET, per kg", "packaging", "per_kg") == "rigid_pet"
+    assert f("Single-use plastics fund levy, single-use beverage cups, per kg", "packaging", "per_kg") == "sup_cup"
+    assert f("Single-use plastics fund levy, light carrier bags, per kg", "packaging", "per_kg") == "sup_bag"
+    assert f("Ecoembes household fee, film and flexibles, per kg", "packaging", "per_kg") == "flexible_plastic"
+    assert f("Oregon RMA: Kraft paper (bags, wraps)", "packaging", "per_tonne") == "paper_board"
+    assert f("Oregon RMA: HDPE/LDPE pallet wrap — non-consumer", "packaging", "per_tonne") is None
+    assert f("Verpact fee, reusable cups, per kg", "packaging", "per_kg") is None
+    assert f("Refashion durability bonus, per item (credit)", "textiles", "per_unit") is None
+    assert f("Refashion eco-contribution, men's T-shirt, per item", "textiles", "per_unit") == "textile_tshirt"
+    assert f("STUPV textile fee, per kg", "textiles", "per_kg") == "textile_kg"
+    assert f("Citeo minimum annual fee", "packaging", "flat_annual") is None
+    assert all(c in pc.FEE_CLASSES for c in ("rigid_pet", "sup_cup", "composite", "textile_kg"))
+
+
+def test_confirmed_tariff_replaces_illustrative_rate_of_same_material_only():
+    base = dict(jurisdiction="UK", category="packaging", line_type="government_epr_fee", payer="producer",
+                basis="per_tonne", currency="GBP", effective_from=None, effective_to=None)
+    rows = [
+        dict(base, label="PackUK disposal fee, plastic (amber), per tonne", amount=505, status="in_force",
+             origin="curated_reference", fee_class="plastic_any"),
+        dict(base, label="UK pEPR (PackUK): Plastic", amount=455, status="illustrative",
+             origin="encoded_schedule", fee_class="plastic_any"),
+        dict(base, label="UK pEPR (PackUK): Steel", amount=290, status="illustrative",
+             origin="encoded_schedule", fee_class="steel"),
+    ]
+    rec = pc.build_receipt(rows, "UK", "packaging", as_of="2026-12-03")
+    labels = [r["label"] for r in rec["costs"]]
+    assert "UK pEPR (PackUK): Plastic" not in labels
+    assert "UK pEPR (PackUK): Steel" in labels
+    assert rec["superseded_by_tariffs"] == 1

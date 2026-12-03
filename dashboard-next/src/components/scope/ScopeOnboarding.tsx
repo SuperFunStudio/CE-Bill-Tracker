@@ -12,6 +12,7 @@ import {
 } from '@/components/producer/ProducerQuestions';
 import { coverageOf, useProducerResult } from '@/components/producer/useProducerResult';
 import { FeeBills } from '@/components/producer/FeeBills';
+import { WhatsComing } from '@/components/producer/WhatsComing';
 import {
   ObligatedByMarket, SNAPSHOT_OFFER, answersSummary, offerFor, type Offer,
 } from '@/components/producer/ObligatedByMarket';
@@ -278,10 +279,21 @@ export function ScopeOnboarding() {
                 ))}
               </dl>
 
+              {/* Planning 2–5 years out: a short dated briefing, then the Outlook that gives the full picture. */}
+              {result.hasMarkets && d.draft.horizon === 'strategy' && (
+                <section aria-label="What's coming" className="space-y-2">
+                  <h3 className="font-serif text-lg text-ink">What&apos;s coming in the next 5 years</h3>
+                  <WhatsComing scope={d.draft} enabled={open} />
+                </section>
+              )}
+
               {/* The engagement that fits the horizon; without one, the option, not a pitch. */}
               {result.hasMarkets && (
                 primaryOffer ? (
                   <div className="rounded-lg border border-rule bg-surface p-4 space-y-3">
+                    {d.draft.horizon === 'strategy' && (
+                      <p className="text-sm text-ink">That&apos;s the brief. For the full picture, market by market:</p>
+                    )}
                     <p className="text-sm leading-relaxed text-ink-muted">{primaryOffer.pitch}</p>
                     <button
                       type="button"

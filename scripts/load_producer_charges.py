@@ -5,6 +5,8 @@
 
 Sources:
 1. curated  - scripts/producer_charges_curated.py (PRO tariffs, levies, city taxes, fines; verified research).
+   Program status (fee_program, migration 058) comes from scripts/fee_programs_curated.py and is replaced
+   wholesale; rows past checked_on + recheck_days are listed as overdue for a re-check.
 2. encoded  - the fee schedules the site runs (dashboard-next/src/lib/feeSchedule.ts), exported by
               dashboard-next/scripts/export-fee-schedules.cjs. Run automatically unless --schedules is given.
 3. extracted - every stated charge in bills.compliance_details.fee_amounts, typed by line type, payer and
@@ -31,6 +33,7 @@ import asyncpg  # noqa: E402
 
 from app.synthesis import producer_charges as pc  # noqa: E402
 import producer_charges_curated as curated  # noqa: E402
+import fee_programs_curated as programs  # noqa: E402
 
 CLASSIFIED = ROOT / "scripts" / "data" / "producer_charge_classified.jsonl"
 FILE_ORIGINS = ("curated_reference", "deep_dive", "encoded_schedule")
@@ -38,7 +41,9 @@ PENDING_STATUSES = {"introduced", "in_committee", "passed_chamber", "passed"}
 COLUMNS = ("jurisdiction", "region", "category", "materials", "product_scope", "line_type", "label", "payer",
            "payee_name", "basis", "amount", "amount_min", "amount_max", "currency", "conditions",
            "effective_from", "effective_to", "program_year", "status", "confidence", "origin", "bill_id",
-           "rate_index", "source_label", "source_url", "source_excerpt", "classified_by")
+           "rate_index", "source_label", "source_url", "source_excerpt", "classified_by", "fee_class")
+PROGRAM_COLUMNS = ("jurisdiction", "category", "stage", "summary", "next_step", "next_date", "pro_name", "bill_id",
+                   "source_label", "source_url", "checked_on", "confidence", "recheck_days", "notes")
 
 
 # ── Row builders (pure, tested in tests/test_producer_charges.py) ────────────────────────────────────
@@ -137,6 +142,20 @@ def validate(row):
 
 
 # ── Loading ───────────────────────────────────────────────────────────────────────────────────────
+
+def validate_program(r):
+    """A fee_program row from fee_programs_curated.PROGRAMS, checked against the vocabulary."""
+    assert r["category"] in pc.CATEGORIES, r
+    assert r["stage"] in pc.STAGES, r
+    assert r.get("summary") and len(r["summary"]) <= 300, r
+    assert r.get("source_url") or r.get("source_label"), r
+    r["checked_on"] = date.fromisoformat(r["checked_on"])
+    if r.get("next_date"):
+        r["next_date"] = date.fromisoformat(r["next_date"])
+    r.setdefault("recheck_days", 90)
+    r.setdefault("confidence", "unverified")
+    return r
+
 
 def load_schedules(path):
     if path:
@@ -242,6 +261,11 @@ async def main():
     dsn = (a.dsn or "").replace("postgresql+asyncpg://", "postgresql://")
 
     file_rows = [validate(dict(r)) for r in curated.ROWS] + [validate(r) for r in encoded_rows(load_schedules(a.schedules))]
+    for r in file_rows:
+        r["fee_class"] = pc.fee_class(r["label"], r["category"], r["basis"], r.get("materials"))
+    prog_rows = [validate_program(dict(r)) for r in programs.PROGRAMS]
+    overdue = [r for r in prog_rows
+               if (date.today() - r["checked_on"]).days > r.get("recheck_days", 90)]
     conn = await asyncpg.connect(dsn, ssl=False)
     try:
         has_table = await conn.fetchval("select to_regclass('public.producer_charge') is not null")
@@ -254,6 +278,10 @@ async def main():
             parts = [f"{lt}={c[(origin, lt)]}" for lt in pc.LINE_TYPES if c[(origin, lt)]]
             if parts:
                 print(f"  {origin}: " + ", ".join(parts))
+        print(f"fee programs: {len(prog_rows)} ({Counter(r['stage'] for r in prog_rows).most_common()}); "
+              f"overdue for a re-check: {len(overdue)}")
+        for r in overdue:
+            print(f"  OVERDUE {r['jurisdiction']}:{r['category']} checked {r['checked_on']}")
         for spec in [s for s in a.receipts.split(",") if s]:
             m, k = spec.split(":")
             print_receipt(rows, m, k)
@@ -292,6 +320,20 @@ async def main():
                 delete from producer_charge p where origin = 'law_extraction' and not reviewed
                   and not exists (select 1 from unnest($1::int[], $2::int[]) k(b, i) where k.b = p.bill_id and k.i = p.rate_index)""",
                 [k[0] for k in keep], [k[1] for k in keep])
+            has_programs = await conn.fetchval("select to_regclass('public.fee_program') is not null")
+            if has_programs:
+                for r in prog_rows:
+                    ref = r.pop("bill", None)
+                    r["bill_id"] = await conn.fetchval(
+                        "select id from bills where region = $1 and state = $2 and bill_number = $3 order by id limit 1",
+                        *ref) if ref else None
+                pcols = ", ".join(PROGRAM_COLUMNS)
+                pph = ", ".join(f"${i}" for i in range(1, len(PROGRAM_COLUMNS) + 1))
+                await conn.execute("delete from fee_program")
+                await conn.executemany(f"insert into fee_program ({pcols}) values ({pph})",
+                                       [[r.get(c) for c in PROGRAM_COLUMNS] for r in prog_rows])
+            else:
+                print("fee_program does not exist (migration 058): programs not loaded.")
         total = await conn.fetchval("select count(*) from producer_charge")
         print(f"\nCommitted. producer_charge now has {total} rows ({gone} stale extracted rows removed).")
     finally:

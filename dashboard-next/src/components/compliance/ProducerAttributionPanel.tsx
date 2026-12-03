@@ -20,11 +20,13 @@ import {
 // so the unknown card is something the reader asked for and reads as an answer.
 const OTHER = '__other__';
 
-const CONFIDENCE_HINTS: Record<string, string> = {
-  statutory: 'written in the statute itself',
-  regulatory: 'set by regulation, easier to amend than statute',
-  guidance: 'agency guidance, not binding',
-  unresolved: 'no authority has settled this yet',
+// How firm the answer is, in words a reader doesn't need a law degree for. The badge names where the
+// rule lives; the line under it says what that means for how binding and how stable it is.
+const CONFIDENCE_LABELS: Record<string, { badge: string; means: string }> = {
+  statutory: { badge: 'In the law', means: 'Written into the law itself. Only the legislature can change it.' },
+  regulatory: { badge: 'In regulations', means: "Set by the regulator's rules under the law. Binding, but easier to change than the law." },
+  guidance: { badge: 'Agency guidance', means: "The regulator's published reading of the law. Not binding; a court could read it differently." },
+  unresolved: { badge: 'Not settled', means: 'No law, rule or guidance answers this yet. Treat it as open.' },
 };
 
 /**
@@ -199,7 +201,7 @@ export function ProducerAttributionPanel() {
 
 export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow; sourcing: AttributionSourcing | null }) {
   const conf = row.confidence;
-  const confHint = CONFIDENCE_HINTS[conf] ?? '';
+  const confLabel = CONFIDENCE_LABELS[conf] ?? { badge: conf, means: '' };
   return (
     <div className="rounded-lg border border-rule bg-bg p-4 space-y-3">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -207,8 +209,7 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
           {row.jurisdiction_label} · {row.liable_party_label ?? 'See the rule below'}
         </h3>
         <span
-          title={confHint}
-          className={`font-mono text-xs font-medium uppercase tracking-[0.08em] rounded-full border px-1.5 py-px ${
+          className={`text-xs font-medium rounded-full border px-2 py-px ${
             conf === 'statutory'
               ? 'border-enacted text-enacted'
               : conf === 'unresolved'
@@ -216,11 +217,12 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
                 : 'border-rule text-ink-muted'
           }`}
         >
-          {conf}
+          {confLabel.badge}
         </span>
       </div>
 
       <p className="text-sm text-ink-muted">{row.because}</p>
+      {confLabel.means && <p className="text-xs text-ink-subtle">How firm: {confLabel.means}</p>}
 
       <p className="text-xs text-ink-subtle">
         {row.atlas_bill ? (

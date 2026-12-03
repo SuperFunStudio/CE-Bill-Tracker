@@ -63,3 +63,14 @@ def test_receipt_rejects_bad_market_and_category_before_querying():
     client = TestClient(app)
     assert client.get("/compliance/producer-charges/receipt", params={"market": "DE;drop", "category": "packaging"}).status_code == 422
     assert client.get("/compliance/producer-charges/receipt", params={"market": "DE", "category": "toys"}).status_code == 422
+
+
+def test_to_program_marks_rows_past_their_recheck_window():
+    from datetime import date
+    from app.api.producer_charges import to_program
+    row = {"jurisdiction": "US-CA", "stage": "pro_approved", "summary": "PRO approved; fees not set.",
+           "checked_on": date(2026, 12, 3), "recheck_days": 30, "confidence": "web_checked"}
+    assert to_program(row, date(2026, 12, 20))["stale"] is False
+    out = to_program(row, date(2027, 1, 10))
+    assert out["stale"] is True and out["checked_on"] == "2026-12-03"
+    assert to_program(None, date(2026, 12, 3)) is None

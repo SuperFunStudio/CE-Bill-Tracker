@@ -425,10 +425,39 @@ class ProducerCharge(Base):
     source_label: Mapped[str | None] = mapped_column(String(200), nullable=True)
     source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     source_excerpt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    fee_class: Mapped[str | None] = mapped_column(String(32), nullable=True)  # migration 058
     classified_by: Mapped[str | None] = mapped_column(String(40), nullable=True)
     reviewed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sa_text("false"))
     reviewed_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class FeeProgram(Base):
+    """Where one market's fee program for one product category stands (migration 058): a stage, the
+    sentence a reader sees ("PRO approved; per-unit fees not set yet"), and when it was last checked.
+    Rows for "EU" are the bloc-wide frame shown under member states. Loaded from
+    scripts/fee_programs_curated.py by scripts/load_producer_charges.py."""
+    __tablename__ = "fee_program"
+    __table_args__ = (UniqueConstraint("jurisdiction", "category", name="uq_fee_program_market"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    jurisdiction: Mapped[str] = mapped_column(String(32), nullable=False)
+    category: Mapped[str] = mapped_column(String(16), nullable=False)
+    stage: Mapped[str] = mapped_column(String(16), nullable=False)
+    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    next_step: Mapped[str | None] = mapped_column(Text, nullable=True)
+    next_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    pro_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    bill_id: Mapped[int | None] = mapped_column(
+        Integer, ForeignKey("bills.id", ondelete="SET NULL"), nullable=True)
+    source_label: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    checked_on: Mapped[date] = mapped_column(Date, nullable=False)
+    confidence: Mapped[str] = mapped_column(String(16), nullable=False, server_default="unverified")
+    recheck_days: Mapped[int] = mapped_column(Integer, nullable=False, server_default=sa_text("90"))
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

@@ -21,11 +21,39 @@ sources are recorded in `notes`.
 
 C = "2026-12-03"
 
+# Research still owed, listed in the weekly admin re-check reminder (app/alerts/fee_recheck.py) until
+# cleared. Clear an item by deleting it here once done, updating the row's checked_on, and reloading.
+OPEN_ITEMS = {
+    ("FR", "packaging"): "Load Citeo Pro / Léko Pro / Twiice 2027 EPRO rates (published Oct 2026, may change) before "
+                         "Jan 1, 2027; current Citeo Pro rows are the June 2026 offer.",
+    ("ES", "packaging"): "Read Ecoembes 2026/2027 rates at ecoembesempresas.com (blocks automated reads; current "
+                         "2026 rows via eprrates.com).",
+    ("CA", "packaging"): "Ontario (Circular Materials) 2026 rates are portal-only; other provinces are in the CM "
+                         "national workbook (knowledge.werecycle.ca), not loaded.",
+    ("KR", "packaging"): "Find the official 2026 recycling-contribution unit costs (환경부 고시 / KORA); none loaded.",
+    ("KR", "electronics"): "Find 2026 WEEE cooperative fee rates; none loaded.",
+    ("US-CA", "packaging"): "CalRecycle decision on CAA's program plan due by Jan 1, 2027; load the approved 2027 "
+                            "rates.",
+    ("US-CA", "textiles"): "Watch the AAFA suit against Landbell USA's selection and the plan timeline.",
+    ("US-ME", "packaging"): "Maine's re-tender for a stewardship organization; update when a contract is signed.",
+    ("KE", "packaging"): "Confirm NEMA's decision on KEPRO's revised fee structure.",
+    ("TW", "packaging"): "Load the remaining container classes from the 2026 MOENV handbook and the April 2026 "
+                         "rate revision outcome.",
+    ("US-MN", "packaging"): "Track MPCA rulemaking and CAA's fee setting ahead of Feb 1, 2029.",
+    ("US-MD", "packaging"): "Load fees once MDE approves CAA's program plan.",
+    ("ES", "textiles"): "Spain's textile EPR royal decree expected December 2026; update stage and any fees.",
+    ("IT", "textiles"): "Italy's textile EPR decree awaiting final sign-off; update stage.",
+    ("DE", "textiles"): "Germany's draft textile EPR law; update when published.",
+    ("CO", "packaging"): "Unverified: confirm Colombia's packaging EPR plan structure and any published fees.",
+    ("EU", "electronics"): "Unverified frame: confirm against the WEEE Directive text.",
+}
+
 
 def _p(jurisdiction, category, stage, summary, *, source_url=None, source_label=None, checked_on=C,
        confidence="web_checked", recheck_days=90, next_step=None, next_date=None, pro_name=None, bill=None,
-       notes=None):
+       notes=None, open_item=None):
     return {
+        "open_item": OPEN_ITEMS.get((jurisdiction, category), open_item),
         "jurisdiction": jurisdiction, "category": category, "stage": stage, "summary": summary,
         "source_url": source_url, "source_label": source_label, "checked_on": checked_on,
         "confidence": confidence, "recheck_days": recheck_days, "next_step": next_step, "next_date": next_date,

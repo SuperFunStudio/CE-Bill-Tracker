@@ -195,6 +195,21 @@ def setup_scheduler() -> AsyncIOScheduler:
     # Source-link health audit — weekly Saturday 5am UTC (a quiet slot). Re-checks the most-stale
     # batch of bill "View Source" links so the UI's fallback (redirect fix / LegiScan backup) stays
     # current. Dormant unless enabled; preview via scripts/audit_bill_source_links.py --dry-run.
+    # Fee research reminder — Mondays 13:00 UTC, to the admins: program statuses to re-check before
+    # their deadlines, and open research items. Dormant unless enabled.
+    if settings.enable_fee_recheck_reminders:
+        from app.alerts.fee_recheck import run_fee_recheck_reminder
+
+        scheduler.add_job(
+            run_fee_recheck_reminder,
+            "cron",
+            day_of_week="mon",
+            hour=13,
+            minute=0,
+            id="fee_recheck_reminder",
+            replace_existing=True,
+        )
+
     if settings.enable_link_audit:
         scheduler.add_job(
             run_source_link_audit_cycle,

@@ -410,6 +410,11 @@ class Settings(BaseSettings):
     enable_link_audit: bool = False
     link_audit_batch_size: int = 400
 
+    # Weekly fee-research reminder to admin_emails (app/alerts/fee_recheck.py): fee_program statuses due
+    # for a re-check (deadline passed or near, or past their window) and open research items. Dormant
+    # by default; on in prod via cloudbuild.yaml.
+    enable_fee_recheck_reminders: bool = False
+
     # Full-text search index refresh (Layer B). When on, run_bill_text_refresh_cycle fetches text for
     # bills that have no bill_texts row yet or whose change_hash has moved since last indexed, and
     # upserts it (the generated tsvector + GIN index keep search current). Bounded per run

@@ -43,7 +43,7 @@ COLUMNS = ("jurisdiction", "region", "category", "materials", "product_scope", "
            "effective_from", "effective_to", "program_year", "status", "confidence", "origin", "bill_id",
            "rate_index", "source_label", "source_url", "source_excerpt", "classified_by", "fee_class")
 PROGRAM_COLUMNS = ("jurisdiction", "category", "stage", "summary", "next_step", "next_date", "pro_name", "bill_id",
-                   "source_label", "source_url", "checked_on", "confidence", "recheck_days", "notes")
+                   "source_label", "source_url", "checked_on", "confidence", "recheck_days", "notes", "open_item")
 
 
 # ── Row builders (pure, tested in tests/test_producer_charges.py) ────────────────────────────────────

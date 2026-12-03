@@ -53,6 +53,9 @@ def upgrade() -> None:
         sa.Column("confidence", sa.String(16), nullable=False, server_default="unverified"),
         sa.Column("recheck_days", sa.Integer(), nullable=False, server_default=sa.text("90")),
         sa.Column("notes", sa.Text(), nullable=True),                # internal: caveats, conflicting sources
+        # Internal: what research is still owed on this row ("load Citeo Pro 2027 rates"). Rows with one
+        # are listed in the weekly admin re-check reminder until it is cleared.
+        sa.Column("open_item", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.CheckConstraint(_in("stage", STAGES), name="ck_fee_program_stage"),

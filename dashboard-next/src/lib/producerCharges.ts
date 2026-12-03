@@ -329,13 +329,18 @@ export function estimateBill(receipt: Receipt, it: EstimateItem, units: number, 
     let value: number | null = null;
     let exact = true;
     const perMass = l.basis === 'per_kg' ? l.amount * kg : l.basis === 'per_tonne' ? (l.amount / 1000) * kg : null;
-    const isItem = it.item != null && (c === it.item || (l.line_type === 'municipal_tax' && c.startsWith('sup_') && it.item.startsWith('sup_')));
+    // A stand-in rate competes with the exact rate in the same group (item or material), never adds to it:
+    // Refashion's trousers rate stands in for jeans only where no jeans rate exists.
+    const itemFallback = it.item != null && (FALLBACK[it.item] ?? []).includes(c);
+    const isItem = it.item != null && (c === it.item || itemFallback
+      || (l.line_type === 'municipal_tax' && c.startsWith('sup_') && it.item.startsWith('sup_')));
     if (isItem) {
       value = l.basis === 'per_unit' ? l.amount * units : perMass;
+      exact = !itemFallback;
     } else if (c === it.material) {
       value = perMass;
-    } else if ((FALLBACK[it.material] ?? []).includes(c) || (it.item && (FALLBACK[it.item] ?? []).includes(c))) {
-      value = l.basis === 'per_unit' ? l.amount * units : perMass;
+    } else if ((FALLBACK[it.material] ?? []).includes(c)) {
+      value = perMass;
       exact = false;
     }
     if (value == null) continue;

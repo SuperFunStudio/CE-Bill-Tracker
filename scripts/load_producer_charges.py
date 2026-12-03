@@ -1,0 +1,294 @@
+"""Load producer_charge (migration 057) from its four sources, or preview the receipts without writing.
+
+    venv/Scripts/python scripts/load_producer_charges.py --dsn postgresql://... [--commit]
+        [--receipts DE:packaging,FR:textiles] [--schedules schedules.json]
+
+Sources:
+1. curated  - scripts/producer_charges_curated.py (PRO tariffs, levies, city taxes, fines; verified research).
+2. encoded  - the fee schedules the site runs (dashboard-next/src/lib/feeSchedule.ts), exported by
+              dashboard-next/scripts/export-fee-schedules.cjs. Run automatically unless --schedules is given.
+3. extracted - every stated charge in bills.compliance_details.fee_amounts, typed by line type, payer and
+              category. Types come from the existing producer_charge row when its text is unchanged, else
+              from scripts/data/producer_charge_classified.jsonl when its text matches; anything else is
+              reported as unclassified (run scripts/classify_producer_charges.py, then append the results).
+
+Without --commit nothing is written: it prints row counts and the receipts for --receipts.
+With --commit, in one transaction: curated, encoded and deep-dive rows are replaced wholesale (their
+source of truth is the files), extracted rows are upserted on (bill_id, rate_index) keeping any review,
+and extracted rows whose fee entry no longer exists are deleted unless reviewed.
+"""
+import argparse, asyncio, json, os, subprocess, sys
+from collections import Counter
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import asyncpg  # noqa: E402
+
+from app.synthesis import producer_charges as pc  # noqa: E402
+import producer_charges_curated as curated  # noqa: E402
+
+CLASSIFIED = ROOT / "scripts" / "data" / "producer_charge_classified.jsonl"
+FILE_ORIGINS = ("curated_reference", "deep_dive", "encoded_schedule")
+PENDING_STATUSES = {"introduced", "in_committee", "passed_chamber", "passed"}
+COLUMNS = ("jurisdiction", "region", "category", "materials", "product_scope", "line_type", "label", "payer",
+           "payee_name", "basis", "amount", "amount_min", "amount_max", "currency", "conditions",
+           "effective_from", "effective_to", "program_year", "status", "confidence", "origin", "bill_id",
+           "rate_index", "source_label", "source_url", "source_excerpt", "classified_by")
+
+
+# ── Row builders (pure, tested in tests/test_producer_charges.py) ────────────────────────────────────
+
+def market_of(region, state):
+    """Market code used across the site: country/bloc, "US-CA" for a state, "US-OR-PORTLAND" for a city."""
+    if region == "US":
+        st = state or "US"
+        return "US" if st == "US" else f"US-{st}"
+    return region
+
+
+def num(v):
+    if v in (None, ""):
+        return None
+    try:
+        return Decimal(str(v))
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def basis_of(raw, label):
+    return {"per_ton": "per_tonne", "per_tonne": "per_tonne", "per_kg": "per_kg", "per_unit": "per_unit",
+            "percent_revenue": "percent_revenue"}.get(raw) or (
+        "flat_annual" if raw == "flat" and "annual" in (label or "").lower() else "other")
+
+
+def encoded_rows(schedules):
+    """One row per format in each encoded schedule. Rates are stored per tonne in native currency."""
+    rows = []
+    for s in schedules:
+        illustrative = "ILLUSTRATIVE" in s["provenance"].upper()
+        confirmed = "CONFIRMED" in s["provenance"].upper()
+        uk = s["jurisdiction"] == "UK"
+        eff_to = s.get("effectiveTo")
+        if s["id"] == "jp-jcpra-2025" and not eff_to:
+            eff_to = "2026-03-31"  # FY2025 = Apr 2025 to Mar 2026; the FY2026/27 rates are curated rows
+        year = next((int(t) for t in s["id"].split("-") if t.isdigit() and len(t) == 4), None)
+        mods = "; ".join(s.get("modulation") or [])
+        for f in s["formats"]:
+            rows.append({
+                "jurisdiction": s["jurisdiction"], "region": s["jurisdiction"][:2], "category": "packaging",
+                "materials": [f["category"]], "product_scope": f["label"],
+                "line_type": "government_epr_fee" if uk else "pro_fee",
+                "label": f"{s['program']}: {f['label']}"[:120], "payer": "producer", "payee_name": s["program"],
+                "basis": "per_tonne", "amount": num(round(f["ratePerTonne"], 4)), "amount_min": None,
+                "amount_max": None, "currency": s["currency"],
+                "conditions": (f"Native rate {f['nativeRate']} ({s['rateUnit'].replace('_', ' ')})."
+                               + (f" Modulation: {mods}." if mods else "")),
+                "effective_from": s.get("effectiveFrom"), "effective_to": eff_to, "program_year": year,
+                "status": "illustrative" if illustrative else "in_force",
+                "confidence": "verified" if confirmed else ("unverified" if s["jurisdiction"] == "US-CA" else "web_checked"),
+                "origin": "encoded_schedule", "bill_id": None, "rate_index": None,
+                "source_label": s["provenance"][:200], "source_url": s.get("sourceUrl"), "source_excerpt": None,
+                "classified_by": None,
+            })
+    return rows
+
+
+def extracted_row(bill, idx, rate, cls, excerpt):
+    """A producer_charge row for one fee_amounts entry, typed by `cls`. None for non-charges and bills
+    that will never take effect."""
+    if cls["line_type"] == "not_a_charge" or bill["status"] in ("failed", "vetoed", "repealed"):
+        return None
+    status = "in_force" if bill["status"] == "enacted" else "proposed"
+    if status == "in_force" and bill.get("effective_date") and bill["effective_date"] > date.today():
+        status = "scheduled"
+    mats = bill.get("material_categories")
+    return {
+        "jurisdiction": market_of(bill["region"], bill["state"]), "region": bill["region"],
+        "category": cls["category"], "materials": mats if isinstance(mats, list) else None,
+        "product_scope": (rate.get("material") or "")[:500] or None, "line_type": cls["line_type"],
+        "label": cls["label"][:120], "payer": cls["payer"] if cls["payer"] in pc.PAYERS else "unclear",
+        "payee_name": None, "basis": basis_of(rate.get("basis"), cls["label"]), "amount": num(rate.get("amount")),
+        "amount_min": None, "amount_max": None, "currency": (rate.get("currency") or None) and str(rate["currency"])[:3],
+        "conditions": None, "effective_from": bill.get("effective_date"), "effective_to": None, "program_year": None,
+        "status": status, "confidence": "extracted", "origin": "law_extraction", "bill_id": bill["id"],
+        "rate_index": idx, "source_label": bill.get("bill_number"), "source_url": bill.get("source_url"),
+        "source_excerpt": (excerpt or "")[:2000] or None, "classified_by": cls.get("classified_by"),
+    }
+
+
+def validate(row):
+    """The CHECK constraints, in Python, so a bad curated row fails before the transaction does."""
+    for col, allowed in (("line_type", pc.LINE_TYPES), ("payer", pc.PAYERS), ("category", pc.CATEGORIES),
+                         ("basis", pc.BASES), ("origin", pc.ORIGINS), ("status", pc.STATUSES),
+                         ("confidence", pc.CONFIDENCE)):
+        if row[col] not in allowed:
+            raise ValueError(f"{row['label']}: {col}={row[col]!r}")
+    if row["origin"] == "law_extraction":
+        if row["bill_id"] is None or row["rate_index"] is None:
+            raise ValueError(f"{row['label']}: extracted row without bill_id/rate_index")
+    elif not (row["source_url"] or row["source_label"]):
+        raise ValueError(f"{row['label']}: curated row without a source")
+    return row
+
+
+# ── Loading ───────────────────────────────────────────────────────────────────────────────────────
+
+def load_schedules(path):
+    if path:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    out = subprocess.run(["node", str(ROOT / "dashboard-next" / "scripts" / "export-fee-schedules.cjs")],
+                         capture_output=True, text=True, check=True, encoding="utf-8")
+    return json.loads(out.stdout)
+
+
+def load_classified():
+    cache = {}
+    if CLASSIFIED.exists():
+        for line in CLASSIFIED.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                c = json.loads(line)
+                cache[(c["bill_id"], c["rate_index"])] = c
+    return cache
+
+
+async def build_extracted(conn, has_table):
+    bills = await conn.fetch("""
+        select id, region, state, status, bill_number, source_url, effective_date, material_categories,
+               compliance_details->'fee_amounts' fa
+        from bills where ce_relevant and jsonb_typeof(compliance_details->'fee_amounts'->'rates') = 'array'""")
+    existing = {}
+    if has_table:
+        for r in await conn.fetch("""select bill_id, rate_index, product_scope, line_type, payer, category, label,
+                                            classified_by from producer_charge where origin = 'law_extraction'"""):
+            existing[(r["bill_id"], r["rate_index"])] = dict(r)
+    cache = load_classified()
+    rows, unclassified, stale = [], 0, 0
+    for b in bills:
+        b = dict(b)
+        for k in ("fa", "material_categories"):
+            if isinstance(b[k], str):
+                b[k] = json.loads(b[k])
+        fa = b["fa"] or {}
+        for i, rate in enumerate(fa.get("rates") or []):
+            if not isinstance(rate, dict):
+                continue
+            text = (rate.get("material") or "")
+            prev = existing.get((b["id"], i))
+            if prev and (prev["product_scope"] or "") == text[:500]:
+                cls = prev
+            else:
+                c = cache.get((b["id"], i))
+                if c and c["material"] == text[:200]:
+                    cls = c
+                else:
+                    stale += bool(c)
+                    unclassified += 1
+                    continue
+            row = extracted_row(b, i, rate, cls, fa.get("source_excerpt"))
+            if row:
+                rows.append(validate(row))
+    return rows, unclassified, stale
+
+
+def fmt_amount(r):
+    def n(v):
+        return f"{float(v):,.4f}".rstrip("0").rstrip(".")
+    if r["amount"] is not None:
+        a = n(r["amount"])
+    elif r["amount_min"] is None and r["amount_max"] is not None:
+        return f"up to {r['currency'] or ''} {n(r['amount_max'])}".replace("  ", " ")
+    elif r["amount_min"] is not None or r["amount_max"] is not None:
+        a = f"{n(r['amount_min'])}–{n(r['amount_max'])}" if r["amount_max"] is not None else f"from {n(r['amount_min'])}"
+    else:
+        return "rate not stated"
+    unit = {"per_kg": "/kg", "per_tonne": "/t", "per_unit": "/item", "per_order": "/order", "flat_annual": "/yr",
+            "percent_revenue": "% of revenue", "per_violation": " max"}.get(r["basis"], "")
+    return f"{r['currency'] or ''} {a}{unit}".strip()
+
+
+def print_receipt(rows, market, category):
+    rec = pc.build_receipt(rows, market, category)
+    print(f"\n{'=' * 78}\n{market} · {category}")
+    titles = {"costs": "Costs", "contingent": "Only if a target is missed or a rule broken",
+              "pass_through": "Collected from customers and passed on", "upcoming": "Not yet in force",
+              "paid_by_others": "Paid by another party in the chain", "other_parties": "Other parties' costs"}
+    for sec, title in titles.items():
+        lines = rec[sec]
+        if not lines:
+            continue
+        print(f"  {title}")
+        for r in lines[:14]:
+            where = f"[{r['where']}] " if r.get("where") else ""
+            tag = {"law_extraction": "law", "curated_reference": "ref", "deep_dive": "dd", "encoded_schedule": "sched"}[r["origin"]]
+            print(f"    {where}{r['label'][:58]:<58} {fmt_amount(r):>22}  {r['status']}/{tag}")
+        if len(lines) > 14:
+            print(f"    … {len(lines) - 14} more")
+    if rec["superseded_by_tariffs"]:
+        print(f"  ({rec['superseded_by_tariffs']} law-text lines superseded by tariffs)")
+
+
+async def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dsn", default=os.environ.get("DATABASE_URL"))
+    ap.add_argument("--schedules")
+    ap.add_argument("--receipts", default="DE:packaging,FR:packaging,FR:textiles,PL:packaging,US-OR:packaging,KR:electronics")
+    ap.add_argument("--commit", action="store_true")
+    a = ap.parse_args()
+    dsn = (a.dsn or "").replace("postgresql+asyncpg://", "postgresql://")
+
+    file_rows = [validate(dict(r)) for r in curated.ROWS] + [validate(r) for r in encoded_rows(load_schedules(a.schedules))]
+    conn = await asyncpg.connect(dsn, ssl=False)
+    try:
+        has_table = await conn.fetchval("select to_regclass('public.producer_charge') is not null")
+        ext_rows, unclassified, stale = await build_extracted(conn, has_table)
+        rows = file_rows + ext_rows
+        c = Counter((r["origin"], r["line_type"]) for r in rows)
+        print(f"rows: {len(rows)}  (file-sourced {len(file_rows)}, extracted {len(ext_rows)}); "
+              f"unclassified fee entries {unclassified} (of which stale {stale}); table exists: {has_table}")
+        for origin in pc.ORIGINS:
+            parts = [f"{lt}={c[(origin, lt)]}" for lt in pc.LINE_TYPES if c[(origin, lt)]]
+            if parts:
+                print(f"  {origin}: " + ", ".join(parts))
+        for spec in [s for s in a.receipts.split(",") if s]:
+            m, k = spec.split(":")
+            print_receipt(rows, m, k)
+
+        if not a.commit:
+            print("\nDry run: nothing written. Re-run with --commit to load.")
+            return
+        if not has_table:
+            raise SystemExit("producer_charge does not exist: run `alembic upgrade head` (migration 057) first.")
+        cols = ", ".join(COLUMNS)
+        ph = ", ".join(f"${i}" for i in range(1, len(COLUMNS) + 1))
+        upd = ", ".join(f"{c} = excluded.{c}" for c in COLUMNS if c not in ("bill_id", "rate_index", "origin"))
+
+        def vals(r):
+            return [json.dumps(r[c]) if c == "materials" and r[c] is not None else
+                    (date.fromisoformat(str(r[c])[:10]) if c in ("effective_from", "effective_to") and r[c] else r[c])
+                    for c in COLUMNS]
+
+        async with conn.transaction():
+            await conn.execute("delete from producer_charge where origin = any($1::text[])", list(FILE_ORIGINS))
+            await conn.executemany(f"insert into producer_charge ({cols}) values ({ph})", [vals(r) for r in file_rows])
+            await conn.executemany(
+                f"insert into producer_charge ({cols}) values ({ph}) "
+                f"on conflict (bill_id, rate_index) where origin = 'law_extraction' do update set {upd}, updated_at = now()",
+                [vals(r) for r in ext_rows])
+            keep = [(r["bill_id"], r["rate_index"]) for r in ext_rows]
+            gone = await conn.execute("""
+                delete from producer_charge p where origin = 'law_extraction' and not reviewed
+                  and not exists (select 1 from unnest($1::int[], $2::int[]) k(b, i) where k.b = p.bill_id and k.i = p.rate_index)""",
+                [k[0] for k in keep], [k[1] for k in keep])
+        total = await conn.fetchval("select count(*) from producer_charge")
+        print(f"\nCommitted. producer_charge now has {total} rows ({gone} stale extracted rows removed).")
+    finally:
+        await conn.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

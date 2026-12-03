@@ -31,3 +31,96 @@ def test_derived_sets_are_line_types():
         assert s <= set(pc.LINE_TYPES)
     # A line is either a cost the business bears, a pass-through, a contingency or someone else's cost.
     assert not (pc.CONTINGENT_TYPES & pc.PASS_THROUGH_TYPES)
+
+
+# ── Loader row builders and the receipt ──────────────────────────────────────────────────────────
+import sys
+from datetime import date
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import load_producer_charges as loader  # noqa: E402
+import producer_charges_curated as curated  # noqa: E402
+
+
+def test_every_curated_row_passes_the_table_constraints():
+    assert len(curated.ROWS) > 50
+    for row in curated.ROWS:
+        loader.validate(dict(row))
+
+
+def test_encoded_schedule_rows():
+    sched = [{
+        "id": "us-or-caa-2026", "jurisdiction": "US-OR", "program": "CAA Oregon", "currency": "USD",
+        "rateUnit": "cents_per_lb", "effectiveFrom": None, "effectiveTo": None, "sourceUrl": "https://x",
+        "provenance": "Oregon PY2026 CONFIRMED — binding", "modulation": [],
+        "formats": [{"id": "g", "label": "Glass", "category": "glass_packaging", "nativeRate": 10,
+                     "ratePerTonne": 220.462, "recyclable": True}],
+    }]
+    (row,) = loader.encoded_rows(sched)
+    loader.validate(row)
+    assert row["line_type"] == "pro_fee" and row["status"] == "in_force" and row["confidence"] == "verified"
+    assert row["basis"] == "per_tonne" and float(row["amount"]) == 220.462 and row["program_year"] == 2026
+
+
+def test_extracted_row_mapping_and_skips():
+    bill = {"id": 7, "region": "US", "state": "OR-PORTLAND", "status": "enacted", "bill_number": "X-1",
+            "source_url": None, "effective_date": None, "material_categories": ["plastic_packaging"]}
+    cls = {"line_type": "collected_charge", "payer": "consumer", "category": "packaging", "label": "Bag fee"}
+    row = loader.extracted_row(bill, 2, {"material": "Bags", "basis": "per_unit", "amount": "0.10", "currency": "USD"},
+                               cls, "excerpt")
+    loader.validate(row)
+    assert row["jurisdiction"] == "US-OR-PORTLAND" and row["rate_index"] == 2 and row["status"] == "in_force"
+    assert loader.extracted_row(bill, 0, {}, dict(cls, line_type="not_a_charge"), "") is None
+    assert loader.extracted_row(dict(bill, status="failed"), 0, {}, cls, "") is None
+    assert loader.extracted_row(dict(bill, status="introduced"), 0, {"material": "x"}, cls, "")["status"] == "proposed"
+
+
+def _row(**k):
+    base = {"jurisdiction": "DE", "category": "packaging", "line_type": "pro_fee", "label": "x", "payer": "producer",
+            "origin": "curated_reference", "status": "in_force", "effective_from": None, "effective_to": None}
+    base.update(k)
+    return base
+
+
+def test_receipt_sections_and_precedence():
+    rows = [
+        _row(label="Dual system"),
+        _row(line_type="pro_fee", origin="law_extraction", label="law restates fee"),       # superseded
+        _row(line_type="government_epr_fee", origin="law_extraction", label="levy in law"),  # kept: no curated levy
+        _row(jurisdiction="DE-FREIBURG", line_type="municipal_tax", payer="retailer_or_outlet", label="city tax"),
+        _row(line_type="deposit", payer="consumer", label="Pfand"),
+        _row(line_type="penalty", label="fine"),
+        _row(line_type="other_party_cost", payer="waste_operator", label="landfill"),
+        _row(status="scheduled", effective_from="2099-01-01", label="future fee"),
+        _row(status="expired", label="old fee"),
+        _row(category="textiles", label="other category"),
+        _row(jurisdiction="DK", label="other market"),
+    ]
+    rec = pc.build_receipt(rows, "DE", "packaging", as_of=date(2026, 12, 3))
+    labels = {k: [l["label"] for l in v] for k, v in rec.items() if isinstance(v, list)}
+    assert labels["costs"] == ["Dual system", "levy in law", "city tax"]
+    assert [l.get("where") for l in rec["costs"]] == [None, None, "FREIBURG"]
+    assert labels["pass_through"] == ["Pfand"] and labels["contingent"] == ["fine"]
+    assert labels["other_parties"] == ["landfill"] and labels["upcoming"] == ["future fee"]
+    assert rec["superseded_by_tariffs"] == 1
+
+
+def test_receipt_payer_filter():
+    rows = [_row(label="brand fee"), _row(line_type="municipal_tax", payer="retailer_or_outlet", label="city tax")]
+    rec = pc.build_receipt(rows, "DE", "packaging", payers={"franchisor", "producer"}, as_of=date(2026, 12, 3))
+    assert [l["label"] for l in rec["costs"]] == ["brand fee"]
+    assert [l["label"] for l in rec["paid_by_others"]] == ["city tax"]
+
+
+def test_future_tariff_does_not_hide_current_law_charges():
+    rows = [
+        _row(jurisdiction="ES", status="scheduled", effective_from="2027-01-01", label="Ecoembes 2027"),
+        _row(jurisdiction="ES", origin="law_extraction", label="fee stated in law"),
+    ]
+    rec = pc.build_receipt(rows, "ES", "packaging", as_of=date(2026, 12, 3))
+    assert [l["label"] for l in rec["costs"]] == ["fee stated in law"]
+    assert [l["label"] for l in rec["upcoming"]] == ["Ecoembes 2027"]
+    assert rec["superseded_by_tariffs"] == 0
+    # From 2027 the tariff takes over.
+    rec = pc.build_receipt(rows, "ES", "packaging", as_of=date(2027, 2, 1))
+    assert [l["label"] for l in rec["costs"]] == ["Ecoembes 2027"] and rec["superseded_by_tariffs"] == 1

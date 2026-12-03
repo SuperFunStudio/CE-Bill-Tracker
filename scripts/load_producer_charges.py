@@ -268,9 +268,17 @@ async def main():
         upd = ", ".join(f"{c} = excluded.{c}" for c in COLUMNS if c not in ("bill_id", "rate_index", "origin"))
 
         def vals(r):
-            return [json.dumps(r[c]) if c == "materials" and r[c] is not None else
-                    (date.fromisoformat(str(r[c])[:10]) if c in ("effective_from", "effective_to") and r[c] else r[c])
-                    for c in COLUMNS]
+            out = []
+            for c in COLUMNS:
+                v = r.get(c)  # curated rows leave bill_id, materials, excerpt etc. unset
+                if v is not None and c == "materials":
+                    v = json.dumps(v)
+                elif v is not None and c in ("effective_from", "effective_to"):
+                    v = date.fromisoformat(str(v)[:10])
+                elif c in ("amount", "amount_min", "amount_max"):
+                    v = num(v)
+                out.append(v)
+            return out
 
         async with conn.transaction():
             await conn.execute("delete from producer_charge where origin = any($1::text[])", list(FILE_ORIGINS))

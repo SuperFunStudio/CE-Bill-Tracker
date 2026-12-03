@@ -100,7 +100,8 @@ PROGRAMS = [
     _p("US-CA", "packaging", "pro_approved",
        "Circular Action Alliance is the approved PRO; its program plan, with one 2027 fee rate per material, "
        "awaits CalRecycle approval, due by Jan 1, 2027.",
-       next_step="First fee payment due Mar 1, 2027, once the plan is approved.", next_date="2027-03-01",
+       next_step="CalRecycle's decision on CAA's program plan is due; the first fee payment follows Mar 1, 2027.",
+       next_date="2027-01-01",
        pro_name="Circular Action Alliance", bill=("US", "CA", "SB-54"), recheck_days=30,
        source_url="https://epratlas.com/updates/2026-10-12-caa-submits-final-draft-california-plan-to-calrecycle/",
        source_label="CAA final draft California plan, submitted Oct 13, 2026",

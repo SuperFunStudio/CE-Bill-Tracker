@@ -110,7 +110,7 @@ export default function HomePage() {
   // Engagement capture from the home page's next-step card (Snapshot or Outlook, by the reader's
   // horizon). Opens the shared request-access form, tagged source="home_engagement".
   const [engageOpen, setEngageOpen] = useState(false);
-  // The first screen's "Estimate fees by SKU" door and primary button open the Exposure Snapshot inquiry.
+  // The first screen's primary button opens the Exposure Snapshot inquiry (which carries SKU fee estimates).
   const [doorOpen, setDoorOpen] = useState(false);
 
   // A visitor who lands with a filter or search in the URL (a shared link, ?state=CA, a session) came
@@ -469,15 +469,15 @@ export default function HomePage() {
           component. See components/seo/CorpusJsonLd. */}
       <CorpusJsonLd />
 
-      <HomeDoors onEstimate={() => setDoorOpen(true)} />
+      <HomeDoors onCheck={() => openScopeEditor('check')} onSnapshot={() => setDoorOpen(true)} />
       {doorOpen && (
         <RequestAccessModal
           plan="snapshot"
           planLabel="an Exposure Snapshot"
           heading="Discuss an Exposure Snapshot"
-          source="home_door_sku"
-          intro="An estimate of fees for each SKU in each region, based on published fee schedules. We reply personally to set up a short scoping call; a written scope comes before any commitment."
-          messagePlaceholder="Your products and materials, where you sell, and rough annual volumes."
+          source="home_snapshot"
+          intro="Who the obligated producer is in each market you sell in, the obligations and deadlines that apply, and fee estimates for each packaging SKU from your product specs and the published fee schedules. We reply personally to set up a short scoping call; a written scope comes before any commitment."
+          messagePlaceholder="Your packaging SKUs (format, material, weight), where you sell, and rough annual volumes."
           submitLabel="Get in touch"
           onClose={() => setDoorOpen(false)}
         />
@@ -493,7 +493,13 @@ export default function HomePage() {
             Set what you make and where you sell; every page filters to it. Free account.
           </p>
           <div className="flex shrink-0 items-center gap-4">
-            <Link href="/producer-check" className="link-arrow text-xs">Producer Check</Link>
+            <button
+              type="button"
+              onClick={() => { track('cta_click', { entry_source: 'home_band_producer_check' }); openScopeEditor('check'); }}
+              className="link-arrow text-xs"
+            >
+              Producer Check
+            </button>
             <button
               onClick={openAuth}
               className="rounded-md bg-ink px-4 py-1.5 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
@@ -763,6 +769,7 @@ export default function HomePage() {
             scope={scope}
             scopeActive={scopeActive}
             onEngage={() => { track('cta_click', { entry_source: 'home_engagement' }); setEngageOpen(true); }}
+            onCheck={() => { track('cta_click', { entry_source: 'home_producer_check' }); openScopeEditor('check'); }}
           />
         </section>
 
@@ -802,10 +809,12 @@ function NextStepCard({
   scope,
   scopeActive,
   onEngage,
+  onCheck,
 }: {
   scope: Scope;
   scopeActive: boolean;
   onEngage: () => void;
+  onCheck: () => void;
 }) {
   const markets = [
     ...scope.regions.filter(r => r !== 'US' || scope.states.length === 0).map(regionLabel),
@@ -825,21 +834,17 @@ function NextStepCard({
     action = <button onClick={onEngage} className={button}>Scope an Outlook</button>;
   } else if (scopeActive && scope.horizon === 'compliance') {
     title = 'Exposure Snapshot';
-    body = `The obligated producer${where ? ` in ${where}` : ''}${what ? ` for ${what}` : ''}, current obligations, the next deadline and a cost range for your volumes. About two weeks.`;
+    body = `The obligated producer${where ? ` in ${where}` : ''}${what ? ` for ${what}` : ''}, current obligations, the next deadline and packaging fee estimates by SKU. About two weeks.`;
     action = <button onClick={onEngage} className={button}>Discuss a Snapshot</button>;
   } else {
     title = "Who's the obligated producer?";
     body = where
       ? `Packaging EPR laws don't always name the brand. See who owes in ${where}, with citations.`
-      : "Packaging EPR laws don't always name the brand. Answer 4 questions to see who owes in each region.";
+      : "Packaging EPR laws don't always name the brand. A few questions, one at a time, show who owes in each market.";
     action = (
-      <Link
-        href="/producer-check"
-        onClick={() => track('cta_click', { entry_source: 'home_producer_check' })}
-        className={button}
-      >
+      <button type="button" onClick={onCheck} className={button}>
         Run the Producer Check
-      </Link>
+      </button>
     );
   }
 

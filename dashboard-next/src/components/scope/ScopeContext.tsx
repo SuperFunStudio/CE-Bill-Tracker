@@ -28,7 +28,10 @@ interface ScopeContextValue {
   reset: () => void;
 }
 
-export type EditorReason = 'edit' | 'signup';
+/** Why the editor opened. 'edit' = the scope editor (Explore's "Set scope", the ScopeBar); 'signup' =
+ *  the last step of creating an account; 'check' = the Producer Check (home door, nav page, next-step
+ *  card). All three ask the same questions; they differ in framing and in where they start. */
+export type EditorReason = 'edit' | 'signup' | 'check';
 
 const ScopeContext = createContext<ScopeContextValue>({
   ready: false,

@@ -1,19 +1,21 @@
 'use client';
-import Link from 'next/link';
 import { track } from '@/lib/analytics';
 
 /**
- * The homepage's first screen (DESIGN.md §6.2, §8.1): one headline, one subline, the three-door
- * chooser and one primary button — nothing else above the fold, and nothing loads over it. The atlas
- * (Explore) starts below, at #atlas.
+ * The homepage's first screen (DESIGN.md §6.2, §8.1): one headline, one subline, two doors and one
+ * primary button — nothing else above the fold. The atlas (Explore) starts below, at #atlas.
  *
- * Doors, in order:
- *  1. Estimate fees by SKU → the Exposure Snapshot inquiry (the SKU fee estimate is delivered as a
- *     Snapshot for now; founder decision 2026-12-01).
- *  2. Check if you're a producer → the free Producer Check.
- *  3. Explore the atlas → the Explore view below.
+ * Doors:
+ *  1. Check if you're a producer → the Producer Check modal (questions one at a time, ends on who
+ *     owes in each market, then saves as the reader's scope and lands on Explore).
+ *  2. Explore the atlas → the Explore view below.
+ *
+ * The primary button is the Exposure Snapshot, which is also where SKU fee estimates live: Atlas has
+ * no public fee calculator (2026-12-02: cited rate tables exist for packaging only, in a handful of
+ * markets), so "estimate fees by SKU" is a Snapshot deliverable, said as such, not a separate door
+ * that implied a calculator and opened the same form.
  */
-export function HomeDoors({ onEstimate }: { onEstimate: () => void }) {
+export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnapshot: () => void }) {
   const row =
     'group flex w-full min-h-[44px] items-center justify-between gap-4 px-3 py-4 text-left no-underline ' +
     'transition-colors duration-[160ms] hover:bg-action-tint focus-visible:bg-action-tint';
@@ -42,25 +44,14 @@ export function HomeDoors({ onEstimate }: { onEstimate: () => void }) {
           <button
             type="button"
             className={row}
-            onClick={() => { track('cta_click', { entry_source: 'home_door_sku' }); onEstimate(); }}
-          >
-            <span>
-              <span className={label}>Estimate fees by SKU</span>
-              <span className={desc}>For producers who know their materials</span>
-            </span>
-            {arrow}
-          </button>
-          <Link
-            href="/producer-check"
-            className={row}
-            onClick={() => track('cta_click', { entry_source: 'home_door_producer_check' })}
+            onClick={() => { track('cta_click', { entry_source: 'home_door_producer_check' }); onCheck(); }}
           >
             <span>
               <span className={label}>Check if you&apos;re a producer</span>
-              <span className={desc}>For producers who aren&apos;t sure yet</span>
+              <span className={desc}>Who owes packaging fees in your markets, with citations</span>
             </span>
             {arrow}
-          </Link>
+          </button>
           <a
             href="#atlas"
             className={row}
@@ -74,13 +65,18 @@ export function HomeDoors({ onEstimate }: { onEstimate: () => void }) {
           </a>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => { track('cta_click', { entry_source: 'home_primary_snapshot' }); onEstimate(); }}
-          className="mt-8 inline-flex min-h-[44px] items-center rounded-md bg-action px-[18px] py-3 font-sans text-[15px] font-semibold text-on-action transition-colors duration-[160ms] hover:bg-action-hover active:bg-action-press"
-        >
-          Get an Exposure Snapshot
-        </button>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <button
+            type="button"
+            onClick={() => { track('cta_click', { entry_source: 'home_primary_snapshot' }); onSnapshot(); }}
+            className="inline-flex min-h-[44px] shrink-0 items-center self-start rounded-md bg-action px-[18px] py-3 font-sans text-[15px] font-semibold text-on-action transition-colors duration-[160ms] hover:bg-action-hover active:bg-action-press"
+          >
+            Get an Exposure Snapshot
+          </button>
+          <p className="text-[15px] leading-snug text-ink-muted">
+            Packaging fee estimates by SKU, from your product specs.
+          </p>
+        </div>
       </div>
     </section>
   );

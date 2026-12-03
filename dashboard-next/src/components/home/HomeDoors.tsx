@@ -1,5 +1,7 @@
 'use client';
+import { useQuery } from '@tanstack/react-query';
 import { track } from '@/lib/analytics';
+import { FEE_MARKETS_FALLBACK, fetchChargeCoverage } from '@/lib/producerCharges';
 
 /**
  * The homepage's first screen (DESIGN.md §6.2, §8.1): one headline, one subline, two doors and one
@@ -7,7 +9,8 @@ import { track } from '@/lib/analytics';
  *
  * Doors:
  *  1. Check if you're a producer → the Producer Check modal (questions one at a time, ends on who
- *     owes in each market, then saves as the reader's scope and lands on Explore).
+ *     owes in each market and how their fees add up, then saves as the reader's scope and lands on
+ *     Explore). N is the markets with a current, priced fee line (GET /compliance/producer-charges/coverage).
  *  2. Explore the atlas → the Explore view below.
  *
  * The primary button is the Exposure Snapshot, which is also where SKU fee estimates live: Atlas has
@@ -16,6 +19,12 @@ import { track } from '@/lib/analytics';
  * that implied a calculator and opened the same form.
  */
 export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnapshot: () => void }) {
+  const { data: coverage } = useQuery({
+    queryKey: ['charge-coverage'],
+    queryFn: fetchChargeCoverage,
+    staleTime: 60 * 60 * 1000,
+  });
+  const feeMarkets = coverage?.markets || FEE_MARKETS_FALLBACK;
   const row =
     'group flex w-full min-h-[44px] items-center justify-between gap-4 px-3 py-4 text-left no-underline ' +
     'transition-colors duration-[160ms] hover:bg-action-tint focus-visible:bg-action-tint';
@@ -48,7 +57,7 @@ export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnap
           >
             <span>
               <span className={label}>Check if you&apos;re a producer</span>
-              <span className={desc}>Who owes packaging fees in your markets, with citations</span>
+              <span className={desc}>Understand how your EPR fees add up in {feeMarkets} markets</span>
             </span>
             {arrow}
           </button>

@@ -11,6 +11,7 @@ import {
   type StepKey,
 } from '@/components/producer/ProducerQuestions';
 import { coverageOf, useProducerResult } from '@/components/producer/useProducerResult';
+import { FeeBills } from '@/components/producer/FeeBills';
 import {
   ObligatedByMarket, SNAPSHOT_OFFER, answersSummary, offerFor, type Offer,
 } from '@/components/producer/ObligatedByMarket';
@@ -254,6 +255,11 @@ export function ScopeOnboarding() {
               </h2>
 
               <ObligatedByMarket result={result} draft={d.draft} />
+
+              <section aria-label="How your fees add up" className="space-y-2">
+                <h3 className="font-serif text-lg text-ink">How your fees add up</h3>
+                <FeeBills scope={d.draft} compact enabled={open} />
+              </section>
 
               {/* The answers, each one tap from changing. */}
               <dl className="divide-y divide-rule border-y border-rule text-sm">

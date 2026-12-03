@@ -15,6 +15,7 @@ import {
   ObligatedByMarket, SNAPSHOT_OFFER, answersSummary, offerFor, type Offer,
 } from '@/components/producer/ObligatedByMarket';
 import { ruleCardId, useProducerResult } from '@/components/producer/useProducerResult';
+import { FeeBills } from '@/components/producer/FeeBills';
 import { useScope } from '@/components/scope/ScopeContext';
 import { track } from '@/lib/analytics';
 import { REGIME_LABELS, type AttributionRegime } from '@/lib/producerAttribution';
@@ -73,6 +74,11 @@ export default function ProducerCheckPage() {
       {ready && result.hasMarkets && (
         <section aria-label="Who owes the obligation" className="space-y-4">
           <ObligatedByMarket result={result} draft={scope} linkRows />
+
+          <div className="space-y-2 pt-2">
+            <h2 className="font-serif text-lg text-ink">How your fees add up</h2>
+            <FeeBills scope={scope} />
+          </div>
 
           {/* The engagement that fits the horizon; without one, the option, not a pitch. */}
           <div className="rounded-lg border border-rule bg-surface p-4 space-y-3">

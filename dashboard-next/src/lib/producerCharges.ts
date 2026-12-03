@@ -137,6 +137,21 @@ const STREAM_CATEGORY: Record<Stream, string> = {
   pharma_medical: 'pharma',
 };
 
+/** The bill material tags behind each fee category, for alert sign-ups. Mirrors CATEGORY_MATERIALS in
+ *  app/synthesis/producer_charges.py. */
+export const CATEGORY_MATERIALS: Record<string, string[]> = {
+  packaging: ['plastic_packaging', 'paper_packaging', 'glass', 'metals'],
+  textiles: ['textiles'],
+  electronics: ['electronics', 'lighting'],
+  batteries: ['batteries', 'nickel_cadmium'],
+  solar: ['solar_panels'],
+  furniture: ['furniture', 'mattresses', 'carpet'],
+  vehicles: ['vehicles', 'tires', 'used_oil', 'auto_switches'],
+  construction: ['construction'],
+  chemicals: ['paint', 'hazardous_materials', 'mercury', 'pesticides'],
+  pharma: ['pharmaceuticals', 'medical_sharps'],
+};
+
 export const CATEGORY_LABEL: Record<string, string> = {
   packaging: 'Packaging', textiles: 'Textiles & footwear', electronics: 'Electronics', batteries: 'Batteries',
   vehicles: 'Vehicles & tyres', furniture: 'Furniture & mattresses', chemicals: 'Paint & chemicals',
@@ -252,7 +267,11 @@ export const ESTIMATE_ITEMS: Record<string, EstimateItem[]> = {
   ],
   textiles: [
     { id: 'tshirt', label: 'T-shirt', grams: 200, material: 'textile_kg', item: 'textile_tshirt' },
-    { id: 'jeans', label: 'Jeans', grams: 600, material: 'textile_kg', item: 'textile_item' },
+    { id: 'shirt', label: 'Shirt or blouse', grams: 250, material: 'textile_kg', item: 'textile_shirt' },
+    { id: 'sweater', label: 'Sweater', grams: 450, material: 'textile_kg', item: 'textile_sweater' },
+    { id: 'jeans', label: 'Jeans', grams: 600, material: 'textile_kg', item: 'textile_jeans' },
+    { id: 'trousers', label: 'Trousers (not jeans)', grams: 450, material: 'textile_kg', item: 'textile_trousers' },
+    { id: 'coat', label: 'Coat or jacket', grams: 1200, material: 'textile_kg', item: 'textile_coat' },
     { id: 'trainers', label: 'Pair of trainers', grams: 800, material: 'textile_kg', item: 'textile_footwear' },
   ],
 };
@@ -262,7 +281,9 @@ const FALLBACK: Record<string, string[]> = {
   rigid_pet: ['plastic_any'], rigid_pe_pp: ['plastic_any'], rigid_ps: ['plastic_any'],
   rigid_other_plastic: ['plastic_any'], flexible_plastic: ['plastic_any'],
   aluminium: ['metal_any'], steel: ['metal_any'], carton: ['composite', 'paper_board'],
-  textile_tshirt: ['textile_item'], textile_footwear: ['textile_item'],
+  textile_tshirt: ['textile_item'], textile_shirt: ['textile_item'], textile_sweater: ['textile_item'],
+  textile_jeans: ['textile_trousers', 'textile_item'], textile_trousers: ['textile_item'],
+  textile_coat: ['textile_item'], textile_footwear: ['textile_item'],
 };
 
 export interface BillEstimate {

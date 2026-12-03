@@ -106,7 +106,10 @@ def to_program(row: dict | None, as_of: date) -> dict | None:
     if not row:
         return None
     out = {k: _json(row.get(k)) for k in _PROGRAM_FIELDS}
-    out["stale"] = (as_of - row["checked_on"]).days > (row.get("recheck_days") or 90)
+    # Stale once past its window, or once its next dated step has arrived since the check; a check
+    # that's merely due because a deadline is near isn't shown as stale to readers.
+    due = pc.program_due(row, as_of)
+    out["stale"] = due in ("window", "deadline_passed")
     return out
 
 

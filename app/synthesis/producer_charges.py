@@ -92,6 +92,33 @@ CATEGORY_MATERIALS = {
 
 PENDING_STATUSES = ("introduced", "in_committee", "passed_chamber", "passed")
 
+# A program's re-check window tightens as its next dated step nears: a status read a month ago is fine
+# for a settled scheme, not for one whose plan is due for approval next week.
+NEAR_DEADLINE_DAYS = 60     # within this many days of next_date...
+NEAR_DEADLINE_RECHECK = 7   # ...a check older than this is due
+
+
+def program_due(row: dict, as_of=None) -> str | None:
+    """Why a fee_program row needs re-checking on `as_of`, or None when it's fresh.
+
+    - "deadline_passed": its next dated step has arrived since it was checked, so the sentence is
+      probably out of date (a plan approved, fees started).
+    - "deadline_near": the next step is within NEAR_DEADLINE_DAYS and the check is over a week old.
+    - "window": older than its own recheck_days.
+    """
+    from datetime import date
+    as_of = _d(as_of) or date.today()
+    checked = _d(row["checked_on"])
+    nxt = _d(row.get("next_date"))
+    age = (as_of - checked).days
+    if nxt and checked < nxt <= as_of:
+        return "deadline_passed"
+    if nxt and 0 <= (nxt - as_of).days <= NEAR_DEADLINE_DAYS and age > NEAR_DEADLINE_RECHECK:
+        return "deadline_near"
+    if age > (row.get("recheck_days") or 90):
+        return "window"
+    return None
+
 # ── Fee classes: which rate applies to an item (producer_charge.fee_class) ─────────────────────────
 
 # A small shared vocabulary for per-kg and per-item rates, so an estimate can pick, in each program,
@@ -101,7 +128,8 @@ FEE_CLASSES = (
     "rigid_pet", "rigid_pe_pp", "rigid_ps", "rigid_other_plastic", "flexible_plastic", "plastic_any",
     "compostable", "wood", "composite",
     "sup_cup", "sup_food_container", "sup_bev_container", "sup_bag", "sup_cutlery",
-    "textile_kg", "textile_tshirt", "textile_footwear", "textile_item",
+    "textile_kg", "textile_tshirt", "textile_shirt", "textile_sweater", "textile_jeans", "textile_trousers",
+    "textile_coat", "textile_footwear", "textile_item",
 )
 
 _MATERIAL_TAG_CLASS = {
@@ -119,7 +147,7 @@ def fee_class(label: str, category: str, basis: str, materials=None) -> str | No
     if basis not in ("per_kg", "per_tonne", "per_unit"):
         return None
     t = (label or "").lower()
-    if re.search(r"\b(bonus|credit|malus|penalt)", t) or "reusable" in t or "ceramic" in t \
+    if re.search(r"\b(bonus|credit|malus|penalt)", t) or "reusable" in t or ("ceramic" in t and "glass" not in t) \
             or re.search(r"non-consumer|tertiary|transport packaging|pallet", t):
         return None
     if category == "textiles":
@@ -127,6 +155,16 @@ def fee_class(label: str, category: str, basis: str, materials=None) -> str | No
             return "textile_tshirt"
         if re.search(r"trainer|shoe|footwear|sneaker", t):
             return "textile_footwear"
+        if re.search(r"trouser|pants", t):
+            return "textile_trousers"
+        if re.search(r"jeans|denim", t):
+            return "textile_jeans"
+        if re.search(r"\bshirt|blouse", t):
+            return "textile_shirt"
+        if re.search(r"sweater|jumper|knit|pullover", t):
+            return "textile_sweater"
+        if re.search(r"\bcoat|jacket", t):
+            return "textile_coat"
         return "textile_kg" if basis in ("per_kg", "per_tonne") else "textile_item"
     if category != "packaging":
         return None

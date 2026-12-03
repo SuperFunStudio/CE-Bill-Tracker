@@ -182,3 +182,13 @@ def test_confirmed_tariff_replaces_illustrative_rate_of_same_material_only():
     assert "UK pEPR (PackUK): Plastic" not in labels
     assert "UK pEPR (PackUK): Steel" in labels
     assert rec["superseded_by_tariffs"] == 1
+
+
+def test_program_due_tightens_near_deadlines():
+    row = {"checked_on": "2026-12-03", "next_date": "2027-01-01", "recheck_days": 90}
+    assert pc.program_due(row, "2026-12-08") is None             # checked 5 days ago
+    assert pc.program_due(row, "2026-12-12") == "deadline_near"  # 9 days old, deadline in 20 days
+    assert pc.program_due(row, "2027-01-02") == "deadline_passed"
+    far = {"checked_on": "2026-12-03", "next_date": "2028-04-17", "recheck_days": 90}
+    assert pc.program_due(far, "2027-01-15") is None
+    assert pc.program_due(far, "2027-03-15") == "window"

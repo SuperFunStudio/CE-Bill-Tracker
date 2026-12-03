@@ -58,12 +58,15 @@ PROGRAMS = [
     _u("EU", "electronics", "fees_in_force",
        "The WEEE Directive requires producer-funded take-back in every member state; fees are set by national "
        "compliance schemes.", recheck_days=365),
-    _u("EU", "batteries", "fees_in_force",
+    _p("EU", "batteries", "fees_in_force",
        "The EU Batteries Regulation (2023/1542) has required producer responsibility for all batteries since "
-       "Aug 18, 2025; fees are set by national schemes.", recheck_days=365),
-    _u("EU", "vehicles", "fees_in_force",
-       "The End-of-Life Vehicles Directive requires producers to take back vehicles at no cost to the last "
-       "owner; a replacement regulation is in negotiation.", recheck_days=365),
+       "Aug 18, 2025; fees are set by national schemes.", recheck_days=365,
+       source_url="https://eur-lex.europa.eu/eli/reg/2023/1542", source_label="Regulation (EU) 2023/1542 (EUR-Lex)"),
+    _p("EU", "vehicles", "enacted",
+       "A new End-of-Life Vehicles Regulation entered into force Aug 13, 2026, adding recycled-content targets and "
+       "stronger producer responsibility; the 2000 directive applies until it does, about two years on.",
+       source_url="https://environment.ec.europa.eu/waste/elv/", source_label="European Commission, End-of-life vehicles",
+       notes="Application date (~2028) from secondary sources; confirm in the Official Journal."),
 
     # ── United States: packaging ─────────────────────────────────────────────────────────────────
     _p("US-CA", "packaging", "pro_approved",
@@ -106,8 +109,9 @@ PROGRAMS = [
        "Circular Action Alliance published 2027 early fees per pound on Oct 1, 2026; first invoices are planned "
        "for January 2027.",
        next_date="2027-01-01", pro_name="Circular Action Alliance", recheck_days=30,
-       source_url="https://epratlas.com/washington/", source_label="EPR Atlas, Washington",
-       notes="Rates in secondary sources ($0.01/lb rigid plastic, $0.03/lb flexible) not yet read at CAA."),
+       source_url="https://circularactionalliance.org/wa-2027-early-fees", source_label="CAA 2027 Washington Early Fees",
+       confidence="verified",
+       notes="CAA 2027 early fee PDF read 2026-12-03; rates loaded as scheduled."),
 
     # ── United States: other categories ──────────────────────────────────────────────────────────
     _p("US-CA", "textiles", "pro_approved",
@@ -128,34 +132,40 @@ PROGRAMS = [
 
     # ── Europe: packaging ────────────────────────────────────────────────────────────────────────
     _p("FR", "packaging", "fees_in_force",
-       "Producers pay Citeo (or Léko) per kg by material; Citeo Pro starts charging for business packaging on "
-       "Jan 1, 2027.", next_date="2027-01-01", pro_name="Citeo", checked_on="2026-11-18",
-       next_step="Citeo Pro starts charging for business (professional) packaging.",
-       source_label="France country profile (Claude Docs, 18 Nov 2026)",
-       source_url="https://www.citeo.com/le-mag/economie-circulaire-et-rep-ce-qui-change-en-2026/",
-       notes="GAP: Citeo household paper/board 2026 rate not loaded; secondary sources conflict (€0.108–0.26/kg). "
-             "Read the official barème."),
+       "Producers pay Citeo (or Léko) per kg by material for household packaging; business packaging joins EPR on "
+       "Jan 1, 2027, through Citeo Pro, Léko Pro or Twiice.", next_date="2027-01-01", pro_name="Citeo",
+       next_step="Business (professional) packaging fees start; producers must join an approved scheme by then.",
+       recheck_days=30,
+       source_url="https://www.banquedesterritoires.fr/emballages-professionnels-le-demarrage-de-la-filiere-rep-officiellement-reporte-au-1er-janvier-2027",
+       source_label="Banque des Territoires on the EPRO start (Jan 1, 2027)",
+       notes="No professional fees on 2026 volumes (2026 barèmes withdrawn). Citeo Pro rows loaded are from its "
+             "June 2026 offer; the 2027 barèmes (Oct 2026, may change) are NOT loaded yet. Household paper/glass/"
+             "carton rates from a secondary table that matches Citeo's verified rates on 7 materials."),
     _p("DE", "packaging", "fees_in_force",
        "Producers license packaging with a dual system at privately negotiated rates, pay the single-use "
        "plastics fund levy, and four cities tax takeaway packaging.", checked_on="2026-11-18",
        source_label="Germany country profile (Claude Docs, 18 Nov 2026)",
        source_url="https://claude.ai/artifact/UfSDGF8fitp6nRKc8ZJYjB",
-       notes="Potsdam's rate (reported €0.50 like the others) not yet read in its statute."),
+       notes="Potsdam €0.50 confirmed on the city's page (live Oct 1, 2026)."),
     _p("ES", "packaging", "fees_in_force",
        "Producers pay Ecoembes per kg; its 2027 rates were published Jul 2, 2026, and Spain also taxes "
        "non-recycled plastic packaging at €0.45/kg.", pro_name="Ecoembes",
        source_url="https://ecoembesempresas.com/en/prices", source_label="Ecoembes prices",
-       notes="2026 rates: aggregators give PET other bottles ~€0.26/kg, paper €0.115/kg; not read at Ecoembes."),
-    _u("IT", "packaging", "fees_in_force",
+       notes="2026 rates loaded from eprrates.com's transcription of Ecoembes Precios 2026; ecoembesempresas.com "
+             "blocks automated reads."),
+    _p("IT", "packaging", "fees_in_force",
        "Producers pay CONAI's environmental contribution per tonne by material, collected on the first "
        "transfer of packaging.", pro_name="CONAI",
-       source_url="https://www.conai.org/download/guida-al-contributo-ambientale-2026/"),
-    _u("NL", "packaging", "fees_in_force",
+       source_url="https://www.conai.org/download/guida-al-contributo-ambientale-2026/", checked_on="2026-08-11", confidence="verified",
+       recheck_days=180, source_label="pro_fee_reference.py (verified tier)"),
+    _p("NL", "packaging", "fees_in_force",
        "Producers pay Verpact's waste management contribution per kg by material.", pro_name="Verpact",
-       source_url="https://www.verpact.nl/nl/tarieven"),
-    _u("IE", "packaging", "fees_in_force",
+       source_url="https://www.verpact.nl/nl/tarieven", checked_on="2026-08-11", confidence="verified",
+       recheck_days=180, source_label="pro_fee_reference.py (verified tier)"),
+    _p("IE", "packaging", "fees_in_force",
        "Producers above the threshold join Repak and pay fees per tonne by material.", pro_name="Repak",
-       source_url="https://repak.ie/"),
+       source_url="https://repak.ie/", checked_on="2026-08-11", confidence="verified",
+       recheck_days=180, source_label="pro_fee_reference.py (verified tier)"),
     _p("PL", "packaging", "fees_in_force",
        "Producers pay a product fee on missed recycling targets and the outlet collects a till charge on "
        "takeaway cups and containers; a full packaging EPR reform is still pending.",
@@ -166,26 +176,25 @@ PROGRAMS = [
        "quarterly.", pro_name="MOHU",
        source_url="https://eprhungary.com/blog/hungary-epr-fees-and-costs", source_label="EPR Hungary on 2026 fees",
        notes="2026 fees HUF 22–219/kg by material (Decree 33/2025), from secondary sources."),
-    _u("AT", "packaging", "fees_in_force", "Producers license packaging with a collection system such as ARA and pay per kg.",
-       pro_name="ARA"),
-    _u("BE", "packaging", "fees_in_force", "Producers pay Fost Plus (household) or Valipac (business) per kg.",
-       pro_name="Fost Plus"),
-    _u("CZ", "packaging", "fees_in_force", "Producers pay EKO-KOM per kg by material.", pro_name="EKO-KOM"),
-    _u("FI", "packaging", "fees_in_force", "Producers pay Rinki per kg by material.", pro_name="Rinki"),
-    _u("LU", "packaging", "fees_in_force", "Producers pay Valorlux per kg by material.", pro_name="Valorlux"),
-    _u("PT", "packaging", "fees_in_force", "Producers pay a licensed scheme such as Sociedade Ponto Verde per kg.",
-       pro_name="Sociedade Ponto Verde"),
-    _u("SK", "packaging", "fees_in_force", "Producers pay a licensed producer responsibility organization per kg."),
-    _u("SI", "packaging", "fees_in_force", "Producers pay a licensed packaging scheme per kg."),
-    _u("GR", "packaging", "fees_in_force", "Producers pay a licensed scheme such as HERRCO per kg.", pro_name="HERRCO"),
-    _u("MT", "packaging", "fees_in_force", "Producers pay a licensed scheme such as GreenPak per kg.", pro_name="GreenPak"),
-    _u("CY", "packaging", "fees_in_force", "Producers pay Green Dot Cyprus per kg.", pro_name="Green Dot Cyprus"),
-    _u("EE", "packaging", "fees_in_force", "Producers pay a packaging recovery organization per kg, or the packaging excise."),
-    _u("LT", "packaging", "fees_in_force", "Producers pay a licensed packaging scheme, or the pollution tax if they don't."),
-    _u("LV", "packaging", "fees_in_force", "Producers pay a licensed scheme, or the natural resources tax if they don't."),
-    _u("BG", "packaging", "fees_in_force", "Producers pay a recovery organization such as Ecopack, or the product fee if they don't."),
-    _u("HR", "packaging", "fees_in_force", "Producers pay packaging fees to the Environmental Protection and Energy Efficiency Fund."),
-    _u("RO", "packaging", "fees_in_force", "Producers pay a licensed scheme (OIREP), or the Environment Fund contribution if they miss targets."),
+    _p("AT", "packaging", "fees_in_force", "Producers license packaging with a collection system; ARA, the largest, charges 2026 rates per kg by material (plastic €1.04/kg).", pro_name="ARA", source_url="https://eprrates.com/austria/2026/", source_label="ARA tariff 2026, via eprrates.com"),
+    _p("BE", "packaging", "fees_in_force", "Producers pay Fost Plus (household) per kg by material and color, from €0.05/kg (rigid aluminium) to €2.21/kg (PP film).", pro_name="Fost Plus", source_url="https://eprrates.com/belgium/2026/", source_label="Fost Plus rates 2026, via eprrates.com"),
+    _p("CZ", "packaging", "fees_in_force", "Producers pay EKO-KOM per kg by material under its 2026 price list "
+       "(rigid plastics CZK 15.84/kg), less for recycled PET.", pro_name="EKO-KOM",
+       source_url="https://www.ekokom.cz/cz/klienti/poplatky/", source_label="EKO-KOM fees page; rates via eprrates.com"),
+    _p("FI", "packaging", "fees_in_force", "Producers pay Rinki per kg, graded by recyclability class (plastic €0.21–0.36/kg).", pro_name="Rinki", source_url="https://eprrates.com/finland/2026/", source_label="Rinki/SPT price list 2026, via eprrates.com"),
+    _p("LU", "packaging", "fees_in_force", "Producers pay Valorlux per kg by material and color (PET bottles €0.25–0.49/kg).", pro_name="Valorlux", source_url="https://eprrates.com/luxembourg/2026/", source_label="Valorlux Point Vert 2026, via eprrates.com"),
+    _p("PT", "packaging", "fees_in_force", "Producers pay Sociedade Ponto Verde per kg by material (plastics €0.54/kg), with about 10% off for eco-designed packaging.", pro_name="Sociedade Ponto Verde", source_url="https://eprrates.com/portugal/2026/", source_label="Valor Ponto Verde 2026, via eprrates.com"),
+    _p("SK", "packaging", "fees_in_force", "Producers contract with a producer responsibility organization (e.g. NATUR-PACK, ENVI-PAK); prices are set in private contracts, not published.", source_url="https://eprrates.com/slovakia/2026/", source_label="eprrates.com, Slovakia"),
+    _p("SI", "packaging", "fees_in_force", "Producers pay one of several packaging schemes, which don't publish tariffs; a single designated scheme cleared the Constitutional Court in January 2026 but isn't running yet.", source_url="https://podcrto.si/the-problems-with-plastics-slovenia-risks-eu-fines-while-the-new-epr-regulation-is-under-constitutional-review-part-2/", source_label="Pod črto on Slovenia's EPR regulation", confidence="web_checked"),
+    _p("GR", "packaging", "fees_in_force", "Producers join HERRCO under a one-year contract; contributions are calculated per member, not published.", pro_name="HERRCO", source_url="https://eprrates.com/greece/2026/", source_label="eprrates.com, Greece"),
+    _p("MT", "packaging", "fees_in_force", "Producers pay GreenPak (or another licensed scheme) member fees by quantity placed on the market; packaging rates aren't published.", source_url="https://www.pro-e.org/Financing_malta.html", source_label="PRO Europe, financing in Malta", confidence="web_checked"),
+    _p("CY", "packaging", "fees_in_force", "Green Dot Cyprus is the only approved packaging system; contributions depend on material and quantity and are quoted on request.", source_url="https://lappa.org/guides/epr/cyprus-epr/", source_label="Lappa, Cyprus EPR guide", confidence="web_checked"),
+    _p("EE", "packaging", "fees_in_force", "Producers pay a recovery organization; ETO, one of them, publishes 2026 fees per tonne (plastic €230/t).", pro_name="ETO", source_url="https://eprrates.com/estonia/2026/", source_label="ETO service fees 2026, via eprrates.com"),
+    _p("LT", "packaging", "fees_in_force", "Producers pay a licensed scheme; Gamtos ateitis publishes 2026 rates per tonne (plastic €540/t), with non-recyclable packaging at €992/t.", pro_name="Gamtos ateitis", source_url="https://eprrates.com/lithuania/2026/", source_label="Gamtos ateitis 2026, via eprrates.com"),
+    _p("LV", "packaging", "fees_in_force", "Producers join an approved recovery system or pay the natural resources tax per kg (plastics €1.25/kg).", source_url="https://eprrates.com/latvia/2026/", source_label="Natural Resources Tax Law, via eprrates.com"),
+    _p("BG", "packaging", "fees_in_force", "Producers pay a recovery organization; Ecopack publishes 2026 contributions per kg (plastics €0.13/kg).", pro_name="Ecopack", source_url="https://eprrates.com/bulgaria/2026/", source_label="Ecopack 2026, via eprrates.com"),
+    _p("HR", "packaging", "fees_in_force", "Producers pay the Environmental Protection Fund a statutory fee per tonne (PET €54.42/t), adjusted by eco-modulation, unless an approved organization covers them.", source_url="https://eprrates.com/croatia/2026/", source_label="Regulation NN 137/2024, via eprrates.com"),
+    _p("RO", "packaging", "fees_in_force", "Producers transfer obligations to a licensed OIREP, each setting its own rates; missed targets cost the Environment Fund contribution.", source_url="https://eprrates.com/romania/2026/", source_label="eprrates.com, Romania"),
     _p("UK", "packaging", "fees_in_force",
        "PackUK confirmed 2026/27 fees on Nov 25, 2026 (amber plastic £505/t); notices of liability go out from "
        "late November 2026.", pro_name="PackUK", recheck_days=60,
@@ -196,23 +205,28 @@ PROGRAMS = [
        "recovery obligation.",
        source_url="https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf",
        source_label="GEKAP Tebliğ 2026/1 (Resmî Gazete, 30 Dec 2025)"),
-    _u("NO", "packaging", "fees_in_force", "Producers pay Grønt Punkt Norge per kg by material.",
-       pro_name="Grønt Punkt Norge"),
+    _p("NO", "packaging", "fees_in_force", "Producers pay Grønt Punkt Norge fees per kg (plastic, paper) or per "
+       "unit (glass, cans); household plastic is NOK 6.00/kg.", pro_name="Grønt Punkt Norge",
+       source_url="https://www.grontpunkt.no/medlemskap/vederlagssatser", source_label="Grønt Punkt Norge vederlagssatser",
+       notes="Page states no year; detailed list is members-only. No rates loaded."),
 
     # ── Europe: textiles ─────────────────────────────────────────────────────────────────────────
     _p("FR", "textiles", "fees_in_force",
-       "Producers pay Refashion per item, with a durability bonus and an ultra-fast-fashion malus coming.",
-       pro_name="Refashion", checked_on="2026-11-16",
-       source_label="EU Textile EPR Briefing deck (16 Nov 2026)",
-       source_url="https://claude.ai/artifact/TZgPVpWpgQ6BxDrTESU6Ms"),
+       "Producers pay Refashion a fee per piece by garment type (2026: €0.03–0.17 for adult clothing), with a "
+       "durability bonus now and an ultra-fast-fashion malus from 2027.",
+       pro_name="Refashion", confidence="verified", next_date="2027-01-01",
+       next_step="Ultra-fast-fashion malus starts.",
+       source_label="Refashion barèmes éco-contribution 2026",
+       source_url="https://media-pro.refashion.fr/2025/11/refashion_baremes_eco-contribution_2026_vdef.pdf"),
     _p("NL", "textiles", "fees_in_force",
-       "Producers pay STUPV per kg of textiles placed on the market.", pro_name="STUPV", checked_on="2026-11-16",
-       source_label="EU Textile EPR Briefing deck (16 Nov 2026)",
-       source_url="https://claude.ai/artifact/TZgPVpWpgQ6BxDrTESU6Ms"),
+       "Producers pay Stichting UPV Textiel €0.24 per kg of textiles placed on the Dutch market in 2026, settled "
+       "against actual sales each April.", pro_name="Stichting UPV Textiel", confidence="verified",
+       source_label="Stichting UPV Textiel, producers", source_url="https://www.stichtingupvtextiel.nl/producenten/"),
     _p("HU", "textiles", "fees_in_force",
        "Textiles are in MOHU's EPR system: producers pay a fee per kg, invoiced quarterly.", pro_name="MOHU",
-       source_url="https://cogma.hu/en/blog/epr-fee-hungary-2026.html", source_label="Cogma on Hungary's 2026 EPR fees",
-       notes="Sources give 148 or 164 HUF/kg for textiles; unresolved."),
+       source_url="https://eprhungary.com/blog/hungary-epr-fees-and-costs", source_label="EPR Hungary, 2026 fee table",
+       notes="2026: textile products HUF 164/kg, textile packaging HUF 148/kg (PwC tax summary agrees). Decree "
+             "basis cited as 33/2025 or 80/2023; annex not read."),
     _p("LV", "textiles", "fees_in_force",
        "Textile EPR has run since Jul 1, 2024: producers join a licensed scheme or pay the natural resources tax.",
        source_url="https://gramta.com/articles/epr-latvia", source_label="Gramta on Latvia's natural resources tax",
@@ -236,7 +250,7 @@ PROGRAMS = [
     # ── Americas (outside the US) ────────────────────────────────────────────────────────────────
     _p("CA", "packaging", "fees_in_force",
        "Packaging EPR is provincial: Ontario's producers have funded all residential recycling since Jan 1, 2026, "
-       "and BC has run Recycle BC since 2014; PROs set the fees.",
+       "and BC has run Recycle BC since 2014 (2026 rates loaded); PROs set the fees.",
        source_url="https://www.dlapiper.com/en/insights/publications/2026/09/epr-across-north-america",
        source_label="DLA Piper, EPR across North America (Sep 2026)"),
     _p("CL", "packaging", "fees_in_force",
@@ -250,9 +264,12 @@ PROGRAMS = [
        "are set privately and not published.",
        source_url="https://www.enhesa.com/resources/article/exploring-diverse-approaches-to-epr-in-latin-america/",
        source_label="Enhesa on EPR in Latin America", confidence="unverified"),
-    _u("UY", "packaging", "fees_in_force",
-       "Under the packaging law (17.849), producers and importers fund the national packaging plan through a "
-       "levy."),
+    _p("UY", "packaging", "fees_in_force",
+       "Under Plan Vale, producers and importers of non-returnable packaging must register (enforced from May 2, "
+       "2026) and fund recovery, with a deposit-refund for beverage containers coming.",
+       source_url="https://www.gub.uy/ministerio-ambiente/comunicacion/noticias/gobierno-industrias-aceleran-plan-vale-inversiones-millonarias",
+       source_label="Ministerio de Ambiente on Plan Vale",
+       notes="Contribution rates not found; enforcement date from TÜV summary."),
     _p("MX", "packaging", "enacted",
        "The General Circular Economy Law (January 2026) sets up producer responsibility, but its rules and fees "
        "aren't issued yet.", checked_on="2026-11-11",
@@ -278,7 +295,8 @@ PROGRAMS = [
        "national rate tables aren't captured yet.",
        source_url="https://recore-circpack.veolia.com/national-and-local-reports/asia-oceania/south-korea/",
        source_label="Veolia ReCore on Korea's packaging EPR",
-       notes="Plastic toys joined Jan 2026 at a KRW 343/kg standard cost. Check KORA / ministry notices (Korean)."),
+       notes="Press (Hankook Ilbo, Dec 2025): film/sheet resin ~KRW 379/kg, clear PET ~KRW 162/kg; 2026 rates "
+             "indexed +2.5%. Official 2026 notice not found; no rates loaded."),
     _p("KR", "electronics", "fees_in_force",
        "Since January 2026 EPR covers all electrical and electronic products; producers pay recycling "
        "cooperative fees, which aren't published as a public schedule.",
@@ -288,7 +306,8 @@ PROGRAMS = [
        "Producers and importers pay recycling, clearance and disposal fees per kg into the national recycling "
        "fund; container rates were put out for revision in April 2026.",
        source_url="https://recycle.epa.gov.tw/en/NAV04Content.htm", source_label="Taiwan Ministry of Environment, recycling system",
-       notes="Current per-kg container table not captured; plastic sheet NT$10.2/kg (PET) from Jul 2025."),
+       notes="2026 handbook rates loaded for PET A, aluminium, steel, sealed paper cartons; other classes and "
+             "plastic sheet (NT$10.2/kg PET from Jul 2025) not loaded."),
     _p("TW", "electronics", "fees_published",
        "New electronics recycling fees take effect Jan 1, 2027, with lower rates for products with compliant "
        "recycled plastic.", next_date="2027-01-01",
@@ -308,14 +327,54 @@ PROGRAMS = [
        "2028); the cost is recovery or offset credits, not a fee.",
        source_url="https://foodpackagingforum.org/news/philippines-steps-up-enforcement-of-plastic-packaging-recovery-requirements",
        source_label="Food Packaging Forum on Philippine enforcement"),
-    _u("AU", "packaging", "proposed",
-       "Australia has no mandatory packaging EPR fee; national packaging reform is under way."),
+    _p("AU", "packaging", "proposed", "Australia has no mandatory packaging EPR fee; a crossbench bill for a national scheme went to a Senate inquiry in May 2026, and the government hasn't committed.", source_url="https://tuv.com/ae-en/market-access-services/regulations-and-standards/australia-extended-producer-responsibility-scheme-for-packaging-no-time-to-waste-6084", source_label="TÜV on the EPR Scheme for Packaging (No Time to Waste) Bill 2026", confidence="web_checked"),
 
     # ── Africa ───────────────────────────────────────────────────────────────────────────────────
     _p("KE", "packaging", "enacted",
-       "EPR regulations (2024) require producers to join a compliance scheme such as KEPRO; in June 2026 NEMA "
-       "ordered KEPRO's fee framework suspended and reassessed.", recheck_days=30, pro_name="KEPRO",
-       source_url="https://nema.go.ke/extended-producer-responsibility-epr/",
-       source_label="NEMA, Extended Producer Responsibility",
-       notes="Suspension reported by one aggregator (Jun 26, 2026); confirm at NEMA."),
+       "EPR regulations (2024) require producers to join a compliance scheme such as KEPRO; on Jun 26, 2026 NEMA "
+       "ruled KEPRO's KSh 150-per-item fee non-compliant and ordered a revised fee structure, not yet published.",
+       recheck_days=30, pro_name="KEPRO",
+       source_url="https://www.kenyans.co.ke/news/124662-nema-orders-review-epr-fee-collection-over-compliance-concerns",
+       source_label="Kenyans.co.ke on NEMA's KEPRO fee order",
+       notes="Outlets differ on whether collection was suspended or only put under review. No update found after "
+             "late June 2026; check NEMA and KEPRO."),
+
+    # ── United States: furniture, paint, carpet, electronics ─────────────────────────────────────
+    _p("US-CA", "furniture", "fees_in_force",
+       "Retailers collect an $18 recycling fee per mattress (since Apr 1, 2026) for the Mattress Recycling Council; "
+       "carpet makers pay a CARE assessment per square yard.",
+       source_url="https://mattressrecyclingcouncil.org/2026-california-mattress-recycling-fee-adjustment/",
+       source_label="Mattress Recycling Council", notes="CARE carpet 2026 assessment conflicting ($0.68–1.49/sq yd)."),
+    _p("US-CT", "furniture", "fees_in_force",
+       "Retailers collect a $19.50 recycling fee per mattress from Oct 1, 2026 for the Mattress Recycling Council.",
+       source_url="https://mattressrecyclingcouncil.org/new-recycling-fee-set-for-connecticut/",
+       source_label="Mattress Recycling Council"),
+    _p("US-RI", "furniture", "fees_in_force",
+       "Retailers collect a $22.50 recycling fee per mattress (since Jan 1, 2026) for the Mattress Recycling Council.",
+       source_url="https://mattressrecyclingcouncil.org/2026-rhode-island-recycling-fee-adjustment/",
+       source_label="Mattress Recycling Council"),
+    _p("US-OR", "furniture", "fees_in_force",
+       "Retailers collect a $22.50 stewardship assessment per mattress for the Mattress Recycling Council.",
+       source_url="https://www.oregon.gov/deq/recycling/Documents/MRC090326slides.pdf",
+       source_label="MRC budget slides, Oregon DEQ (Sep 2026)"),
+] + [
+    _p("SE", "packaging", "fees_in_force",
+       "Producers pay NPA (or the other approved organization) per kg by recyclability, from Apr 1, 2026 (plastic SEK "
+       "13.40–19.56/kg).", pro_name="NPA", source_url="https://eprrates.com/sweden/2026/",
+       source_label="NPA packaging fees 2026, via eprrates.com"),
+    _p("DK", "packaging", "fees_in_force",
+       "Producer responsibility for packaging started Oct 1, 2025: register with Dansk Producentansvar and contract a "
+       "collective scheme, which sets its own prices.", source_url="https://eprrates.com/denmark/2026/",
+       source_label="eprrates.com, Denmark"),
+] + [
+    _p(st, "chemicals", "fees_in_force",
+       f"PaintCare charges {lo}–{hi} per container of paint, built into the retail price{extra}.",
+       source_url="https://www.paintcare.org/fee", source_label="PaintCare fee page", confidence="verified",
+       next_date="2027-05-01" if extra else None, next_step="PaintCare fees rise." if extra else None)
+    for st, lo, hi, extra in [
+        ("US-CA", "$0.30", "$1.50", "; rising May 1, 2027"), ("US-CO", "$0.50", "$2.25", ""),
+        ("US-CT", "$0.50", "$2.25", ""), ("US-DC", "$0.30", "$1.60", ""), ("US-IL", "$0.45", "$1.95", ""),
+        ("US-ME", "$0.50", "$2.00", ""), ("US-MD", "$0.50", "$2.25", ""), ("US-MN", "$0.49", "$1.99", ""),
+        ("US-NY", "$0.45", "$1.95", ""), ("US-OR", "$0.45", "$1.95", "; rising May 1, 2027"),
+        ("US-RI", "$0.35", "$1.60", ""), ("US-VT", "$0.65", "$2.45", ""), ("US-WA", "$0.65", "$2.75", "")]
 ]

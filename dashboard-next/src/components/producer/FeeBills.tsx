@@ -11,10 +11,11 @@
 // With units and an item weight, each bill also shows a rough year of fees, and the bills add up to a
 // total per currency (no FX). Typical weights are a starting point; a Snapshot uses the client's specs.
 import { useState } from 'react';
+import { SubscribeForm } from '@/components/about/SubscribeForm';
 import { useQueries } from '@tanstack/react-query';
 import type { Scope } from '@/lib/scope';
 import {
-  CATEGORY_LABEL, ESTIMATE_ITEMS, billCategories, billPairs, compactOrder, estimateBill, fetchProgramMarkets, fetchReceipt,
+  CATEGORY_LABEL, CATEGORY_MATERIALS, ESTIMATE_ITEMS, billCategories, billPairs, compactOrder, estimateBill, fetchProgramMarkets, fetchReceipt,
   formatCharge, formatRange, payerRoles, sourceTag,
   type BillEstimate, type ChargeLine, type EstimateItem, type FeeProgram, type Receipt, type ReceiptSection,
 } from '@/lib/producerCharges';
@@ -174,6 +175,7 @@ export function FeeBills({ scope, compact = false, enabled = true }: { scope: Sc
           <Bill
             key={`${p.market}-${p.category}`}
             title={`${marketLabel(p.market)} · ${CATEGORY_LABEL[p.category] ?? p.category}`}
+            market={p.market}
             category={p.category}
             receipt={q.data}
             loading={q.isLoading}
@@ -198,8 +200,8 @@ export function FeeBills({ scope, compact = false, enabled = true }: { scope: Sc
   );
 }
 
-function Bill({ title, category, receipt, loading, error, compact, showPending, estimate, estimating }: {
-  title: string; category: string; receipt?: Receipt; loading: boolean; error: boolean; compact: boolean;
+function Bill({ title, market, category, receipt, loading, error, compact, showPending, estimate, estimating }: {
+  title: string; market: string; category: string; receipt?: Receipt; loading: boolean; error: boolean; compact: boolean;
   showPending: boolean; estimate: BillEstimate | null; estimating: boolean;
 }) {
   const head = <h4 className="font-serif text-base text-ink">{title}</h4>;
@@ -220,10 +222,12 @@ function Bill({ title, category, receipt, loading, error, compact, showPending, 
           <span className="shrink-0 font-mono text-sm text-ink tabular-nums">
             {formatRange(estimate)}<span className="text-ink-subtle"> /yr</span>
           </span>
-        ) : estimating && costs.length > 0 ? (
-          <span className="shrink-0 text-xs text-ink-subtle">No rate for this item</span>
         ) : null}
       </div>
+      {/* No official rate for this item, or none published at all: say we're watching, offer alerts. */}
+      {((estimating && !estimate) || (!estimating && !costs.some(isPricedCost))) && (
+        <NoRateYet market={market} category={category} label={title} item={estimating} />
+      )}
       {estimate?.approximate && (
         <p className="text-xs text-ink-subtle">Uses a general material rate; the program has no rate for this exact form.</p>
       )}
@@ -232,7 +236,7 @@ function Bill({ title, category, receipt, loading, error, compact, showPending, 
       )}
       {estimate && estimate.cities.length > 0 && (
         <p className="text-xs text-ink-subtle">
-          Plus city packaging taxes on sales in {estimate.cities.map(cityName).join(', ')}, not included.
+          Plus fees that apply only to sales in {estimate.cities.map(cityName).join(', ')}, not included.
         </p>
       )}
 
@@ -278,6 +282,37 @@ function Bill({ title, category, receipt, loading, error, compact, showPending, 
               {' '}schedules left out where a published tariff covers the same fee.
             </p>
           )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const isPricedCost = (l: ChargeLine) => l.amount != null || l.amount_max != null;
+
+/** "No rate for this item yet": what we're doing about it, and alerts for this market and topic. The
+ *  alerts are today's bill alerts (new laws, status changes, deadlines) for the market and the
+ *  category's materials. */
+function NoRateYet({ market, category, label, item }: { market: string; category: string; label: string; item: boolean }) {
+  const [open, setOpen] = useState(false);
+  const us = market.startsWith('US-');
+  return (
+    <div className="mt-1">
+      <p className="text-sm text-ink-muted">
+        {item ? 'No rate for this item yet.' : 'No published rate yet.'} We regularly check for pending updates.{' '}
+        <button type="button" onClick={() => setOpen(o => !o)} className="text-action hover:underline">
+          {open ? 'Hide' : `Get alerts on ${label.replace(' · ', ' ').toLowerCase().replace(/^\w/, c => c.toUpperCase())}`}
+        </button>
+      </p>
+      {open && (
+        <div className="mt-2 rounded-md border border-rule bg-raised p-3">
+          <SubscribeForm
+            prefill={{
+              usStates: us ? [market.slice(3)] : undefined,
+              regions: us ? undefined : [market.split('-')[0]],
+              materials: CATEGORY_MATERIALS[category],
+            }}
+          />
         </div>
       )}
     </div>
@@ -362,7 +397,9 @@ function Lines({ lines, detail = false }: { lines: ChargeLine[]; detail?: boolea
 }
 
 // City codes are stored ASCII-upper ("TUEBINGEN"); names that need more than title case are listed.
-const CITY_NAMES: Record<string, string> = { TUEBINGEN: 'Tübingen' };
+const CITY_NAMES: Record<string, string> = {
+  TUEBINGEN: 'Tübingen', BC: 'British Columbia', ON: 'Ontario', QC: 'Quebec', AB: 'Alberta',
+};
 const cityName = (code: string) =>
   CITY_NAMES[code] ?? code.split(/[-_ ]/).map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
 const fmtDate = (iso: string) =>

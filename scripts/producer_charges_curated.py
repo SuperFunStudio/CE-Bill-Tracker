@@ -102,12 +102,6 @@ ROWS += [
 
 # ── France · textiles ─────────────────────────────────────────────────────────────────────────────
 ROWS += [
-    _dd(DD_TEX, "FR", "textiles", "pro_fee", "Refashion eco-contribution, men's T-shirt, per item", "producer",
-        "per_unit", amount=0.0396, currency="EUR", payee="Refashion", program_year=2026, product_scope="men's T-shirt",
-        conditions="Rising about 10% a year. Declared in units, not kg."),
-    _dd(DD_TEX, "FR", "textiles", "pro_fee", "Refashion eco-contribution, men's trainers, per item", "producer",
-        "per_unit", amount=0.1243, currency="EUR", payee="Refashion", program_year=2026,
-        product_scope="men's trainers"),
     _dd(DD_TEX, "FR", "textiles", "pro_fee", "Refashion durability bonus, per item (credit)", "producer", "per_unit",
         amount=-0.70, currency="EUR", payee="Refashion", program_year=2026,
         conditions="A credit against the eco-contribution, on the first 100,000 pieces."),
@@ -226,9 +220,12 @@ ROWS += [
                   "cutlery set or straw.",
        source_label="Konstanz Verpackungssteuersatzung (from 1 Jan 2025)",
        source_url="https://www.konstanz.de/leben+in+konstanz/umwelt/verpackungssteuer"),
-    _dd(DD_DE, "DE-POTSDAM", "packaging", "municipal_tax", "Potsdam packaging tax", "retailer_or_outlet",
-        "per_unit", currency="EUR", payee="City of Potsdam", effective_from="2026-10-01",
-        conditions="Live from 1 Oct 2026; rates not captured."),
+    _r("DE-POTSDAM", "packaging", "municipal_tax", "Potsdam packaging tax, per cup or dish", "retailer_or_outlet",
+       "per_unit", amount=0.50, currency="EUR", payee="City of Potsdam", effective_from="2026-10-01",
+       conditions="Owed by end sellers of food and drink, per single-use cup, can, bottle, dish or food "
+                  "container; €0.20 per cutlery set. Filed quarterly.",
+       source_label="Potsdam Verpackungssteuer (city information page)",
+       source_url="http://www.potsdam.de/de/wichtige-informationen-zur-verpackungssteuer"),
     _ref("DE", "packaging", "deposit", "Single-use deposit (Pfand), per container", "consumer", "per_unit",
          amount=0.25, currency="EUR", conditions="At least €0.25."),
     _dd(DD_DE, "DE", "packaging", "penalty", "Fine for no registration or no system participation", "producer",
@@ -348,3 +345,214 @@ for label, rate in [("aluminium cans", 1.98), ("tinplate steel", 3.02), ("PET bo
                    conditions="Household packaging, non-hazardous, clean; greasy plastics UF 5.09/t, packaging of "
                               "hazardous products UF 6.11/t. Non-household packaging pays far less (PET UF 0.21/t).",
                    source_label="ReSimple Tarifario 2026 (published Oct 2025)", source_url=RESIMPLE))
+
+# France: Refashion 2026 eco-contribution, per piece, excl. VAT (official barème, Nov 2025, read at the
+# primary PDF 2026-12-03). Adult women's and men's rates; children's rates are lower.
+REFASHION = "https://media-pro.refashion.fr/2025/11/refashion_baremes_eco-contribution_2026_vdef.pdf"
+for item, code, women, men in [("T-shirt", "V-11", 0.0323, 0.0396), ("shirt", "V-12", 0.0323, 0.0481),
+                               ("sweater", "V-13", 0.0614, 0.0844), ("jeans", "V-16", 0.0831, 0.1098),
+                               ("trousers (not jeans)", "V-17", 0.0662, 0.0844), ("coat", "V-25", 0.1582, 0.1666),
+                               ("trainers (pair)", "C-04", 0.1134, 0.1243)]:
+    for who, rate in [("women's", women), ("men's", men)]:
+        ROWS.append(_r("FR", "textiles", "pro_fee", f"Refashion eco-contribution, {who} {item}, per item", "producer",
+                       "per_unit", amount=rate, currency="EUR", payee="Refashion", program_year=2026,
+                       effective_from="2026-01-01", effective_to="2026-12-31", product_scope=f"{who} {item} ({code})",
+                       conditions="Before eco-modulation (durability bonus, coming malus). Under 5,000 pieces a "
+                                  "year, a flat €0.5799 per clothing piece or €0.6414 per pair of shoes may apply.",
+                       source_label="Refashion barèmes éco-contribution 2026 (Nov 2025)", source_url=REFASHION))
+
+# Spain: Ecoembes household Punto Verde 2026, EUR/kg, as transcribed by eprrates.com from Ecoembes's
+# Precios 2026 sheet (approved 24 Jun 2025); the primary site blocks automated reads.
+ECOEMBES_2026 = "https://eprrates.com/spain/2026/"
+for label, rate in [("PET other bottles", 0.26), ("PET single-use beverage bottles", 0.271),
+                    ("PET trays and other rigid", 0.659), ("HDPE rigid", 0.285),
+                    ("other rigid plastics (PP, PS, PVC, EPS)", 0.748), ("film and flexibles", 1.243),
+                    ("paper and board", 0.115), ("paper and board with plastic (single-use)", 0.126),
+                    ("beverage and food cartons", 0.533), ("steel", 0.197), ("aluminium", 0.04),
+                    ("compostables", 0.205), ("wood and cork", 0.03)]:
+    ROWS.append(_r("ES", "packaging", "pro_fee", f"Ecoembes household fee 2026, {label}, per kg", "producer",
+                   "per_kg", amount=rate, currency="EUR", payee="Ecoembes", program_year=2026,
+                   effective_from="2026-01-01", effective_to="2026-12-31", confidence="web_checked",
+                   conditions="Single-use-plastics (SUP) versions of each material pay about €0.011/kg more.",
+                   source_label="Ecoembes Precios 2026, via eprrates.com (verified 16 Sep 2026)",
+                   source_url=ECOEMBES_2026))
+
+# France: Citeo household 2026 rates for materials the verified reference lacks, from a secondary table
+# (eprrepresentative.com) that matches Citeo's verified 2026 figures on all seven overlapping materials.
+CITEO_2026_SECONDARY = "https://eprrepresentative.com/baremes-rep-2026"
+for label, rate in [("paper and board", 0.2581), ("beverage cartons", 0.4679), ("glass", 0.0201),
+                    ("clear PET bottles", 0.70), ("coloured PET bottles", 0.7351), ("flexible PE", 0.7701),
+                    ("complex or other plastics (not PVC)", 1.4001), ("compostable plastic", 0.8401)]:
+    ROWS.append(_r("FR", "packaging", "pro_fee", f"Citeo household fee, {label}, per kg", "producer", "per_kg",
+                   amount=rate, currency="EUR", payee="Citeo", program_year=2026, effective_from="2026-01-01",
+                   effective_to="2026-12-31", confidence="web_checked",
+                   conditions="Weight rate before eco-modulation; a per-unit component is charged on top.",
+                   source_label="Citeo 2026 rates, via eprrepresentative.com", source_url=CITEO_2026_SECONDARY))
+
+# Hungary: MOHU EPR fee on textile products, 2026 (HUF 164/kg; textile packaging is HUF 148/kg).
+ROWS.append(_r("HU", "textiles", "pro_fee", "MOHU EPR fee, textile products, per kg", "producer", "per_kg",
+               amount=164, currency="HUF", payee="MOHU", program_year=2026, effective_from="2026-01-01",
+               confidence="web_checked",
+               conditions="Invoiced quarterly by MOHU, the state concession operator, plus 27% VAT.",
+               source_label="EPR Hungary 2026 fee table (Decree 33/2025 annex); PwC tax summary agrees",
+               source_url="https://eprhungary.com/blog/hungary-epr-fees-and-costs"))
+
+# Latvia: natural resources tax on textiles for producers outside a scheme; the scheme fee is an estimate.
+ROWS.append(_r("LV", "textiles", "shortfall_levy", "Natural resources tax on textiles outside a scheme, per kg",
+               "producer", "per_kg", amount=0.50, currency="EUR", payee="State Revenue Service",
+               effective_from="2024-07-01", confidence="web_checked",
+               conditions="Owed only by producers that don't join a licensed textile scheme.",
+               source_label="Gramta on Latvia's natural resources tax", source_url="https://gramta.com/articles/epr-latvia"))
+ROWS.append(_r("LV", "textiles", "pro_fee", "Textile scheme fee (estimated), per kg", "producer", "per_kg",
+               amount=0.13, currency="EUR", payee="Licensed textile scheme", effective_from="2024-07-01",
+               confidence="unverified",
+               conditions="OECD's 2024 estimate of the collective scheme fee; schemes set their own prices.",
+               source_label="OECD, EPR in the garments sector (2024)",
+               source_url="https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/12/extended-producer-responsibility-in-the-garments-sector_3a2dec33/8ee5adb2-en.pdf"))
+
+# Taiwan: container recycling, clearance and disposal fees (NT$/kg), from the Ministry of Environment's
+# 2026 (ROC 115) producer handbook. Other container classes not captured (handbook layout garbled).
+TW_HANDBOOK = ("https://recycle1.moenv.gov.tw/sys/Business/doc/download/%E6%89%8B%E5%86%8A/"
+               "%E5%AE%B9%E5%99%A8%E5%AE%A3%E5%B0%8E%E6%89%8B%E5%86%8A1150601.pdf")
+for label, rate in [("PET bottles (class A)", 8.5), ("aluminium containers", 1.0), ("steel containers", 1.64),
+                    ("sealed paper cartons (not disposable tableware)", 3.32)]:
+    ROWS.append(_r("TW", "packaging", "government_epr_fee", f"Recycling fee, {label}, per kg", "producer", "per_kg",
+                   amount=rate, currency="TWD", payee="Ministry of Environment recycling fund", program_year=2026,
+                   effective_from="2026-01-01", confidence="web_checked",
+                   conditions="Paid by makers and importers on volume sold, by container class.",
+                   source_label="MOENV container producer handbook (ROC 115 / 2026)", source_url=TW_HANDBOOK))
+
+# US mattresses: Mattress Recycling Council per-unit fees, collected at sale and remitted.
+for st, fee, start, url in [
+        ("US-CA", 18.00, "2026-04-01", "https://mattressrecyclingcouncil.org/2026-california-mattress-recycling-fee-adjustment/"),
+        ("US-CT", 19.50, "2026-10-01", "https://mattressrecyclingcouncil.org/new-recycling-fee-set-for-connecticut/"),
+        ("US-RI", 22.50, "2026-01-01", "https://mattressrecyclingcouncil.org/2026-rhode-island-recycling-fee-adjustment/"),
+        ("US-OR", 22.50, None, "https://www.oregon.gov/deq/recycling/Documents/MRC090326slides.pdf")]:
+    ROWS.append(_r(st, "furniture", "collected_charge", "Mattress recycling fee, per mattress or foundation", "consumer",
+                   "per_unit", amount=fee, currency="USD", payee="Mattress Recycling Council", effective_from=start,
+                   confidence="web_checked",
+                   conditions="Added at sale by the retailer and remitted to the Mattress Recycling Council.",
+                   source_label="Mattress Recycling Council", source_url=url))
+
+# US paint: PaintCare fees per container, as listed on PaintCare's fee page (read 2026-12-03). Paint makers
+# pay PaintCare and pass the fee through the price; half pints and smaller are exempt.
+PAINTCARE = "https://www.paintcare.org/fee"
+_PAINT_SIZES = ("over a half pint, under 1 gallon", "1 to 2 gallons", "over 2 up to 5 gallons")
+for st, fees in [("US-CA", (0.30, 0.65, 1.50)), ("US-CO", (0.50, 1.15, 2.25)), ("US-CT", (0.50, 1.15, 2.25)),
+                 ("US-DC", (0.30, 0.70, 1.60)), ("US-IL", (0.45, 0.95, 1.95)), ("US-ME", (0.50, 1.10, 2.00)),
+                 ("US-MD", (0.50, 1.15, 2.25)), ("US-MN", (0.49, 0.99, 1.99)), ("US-NY", (0.45, 0.95, 1.95)),
+                 ("US-OR", (0.45, 0.95, 1.95)), ("US-RI", (0.35, 0.75, 1.60)), ("US-VT", (0.65, 1.35, 2.45)),
+                 ("US-WA", (0.65, 1.45, 2.75))]:
+    for size, fee in zip(_PAINT_SIZES, fees):
+        ROWS.append(_r(st, "chemicals", "collected_charge", f"PaintCare fee, container {size}", "consumer", "per_unit",
+                       amount=fee, currency="USD", payee="PaintCare",
+                       effective_to="2027-04-30" if st in ("US-CA", "US-OR") else None,
+                       conditions="Paint makers pay PaintCare per container sold and pass it through the price.",
+                       source_label="PaintCare fee page", source_url=PAINTCARE))
+for st, fees in [("US-CA", (0.45, 0.95, 1.95)), ("US-OR", (0.65, 1.45, 2.75))]:
+    for size, fee in zip(_PAINT_SIZES, fees):
+        ROWS.append(_r(st, "chemicals", "collected_charge", f"PaintCare fee from May 2027, container {size}", "consumer",
+                       "per_unit", amount=fee, currency="USD", payee="PaintCare", effective_from="2027-05-01",
+                       status="scheduled", conditions="Increase approved by the state agency.",
+                       source_label="PaintCare fee page", source_url=PAINTCARE))
+
+# ── EU and Canada: 2026 household packaging tariffs, via eprrates.com (verified 16 Sep 2026), each
+#    transcribed from the scheme's or authority's own 2026 sheet (cited per scheme below). Secondary,
+#    so web_checked. Scheme prices are market prices where several schemes compete.
+def _tariff(jur, payee, currency, basis, items, sheet, *, line_type="pro_fee", conditions=None, url=None):
+    for label, rate in items:
+        ROWS.append(_r(jur, "packaging", line_type, f"{payee} fee, {label}, per {'kg' if basis == 'per_kg' else 'tonne'}",
+                       "producer", basis, amount=rate, currency=currency, payee=payee, program_year=2026,
+                       effective_from="2026-01-01", effective_to="2026-12-31", confidence="web_checked",
+                       conditions=conditions, source_label=f"{sheet}, via eprrates.com",
+                       source_url=url))
+
+_tariff("AT", "ARA", "EUR", "per_kg", [("paper", 0.208), ("glass", 0.108), ("steel (ferrous)", 0.45),
+        ("aluminium", 0.48), ("plastic, all types", 1.04), ("beverage cartons", 1.02), ("other composites", 1.14)],
+        "ARA tariff rates 2026", url="https://eprrates.com/austria/2026/",
+        conditions="ARA's price; competing systems (Interzero, Reclay, ERP) set their own.")
+_tariff("BE", "Fost Plus", "EUR", "per_kg", [("paper and cardboard", 0.1503), ("glass", 0.1052), ("steel", 0.1864),
+        ("aluminium, rigid", 0.0491), ("aluminium, thin foil", 0.4513), ("beverage cartons", 0.808),
+        ("clear PET bottles", 0.3604), ("light-blue PET bottles", 0.5527), ("coloured PET bottles", 1.2568),
+        ("opaque PET bottles", 0.8776), ("rigid PP", 1.0161), ("rigid PE", 0.8019), ("PE film", 1.0804),
+        ("PP and other films", 2.2095)], "Fost Plus packaging EPR rates 2026", url="https://eprrates.com/belgium/2026/")
+_tariff("FI", "Rinki", "EUR", "per_kg", [("paper fibre packaging, class A", 0.079), ("paper fibre packaging, class B", 0.162),
+        ("paper fibre packaging, class C", 0.241), ("plastic packaging, class A", 0.214),
+        ("plastic packaging, class B", 0.274), ("plastic packaging, class C", 0.36), ("metal packaging, class A", 0.029),
+        ("metal packaging, class B", 0.044), ("metal packaging, class C", 0.063), ("glass, class A", 0.076),
+        ("glass, class B", 0.097)], "Rinki/SPT price list 2026", url="https://eprrates.com/finland/2026/",
+        conditions="Graded by recyclability class: A is easiest to recycle.")
+_tariff("PT", "Sociedade Ponto Verde", "EUR", "per_kg", [("glass", 0.0868), ("paper and cardboard", 0.3104),
+        ("beverage cartons", 0.514), ("steel", 0.5219), ("aluminium", 0.0399), ("plastics, all types", 0.5432),
+        ("wood", 0.0599)], "Valor Ponto Verde 2026", url="https://eprrates.com/portugal/2026/",
+        conditions="Base rate; eco-modulated rates are about 10% lower for qualifying packaging.")
+_tariff("LU", "Valorlux", "EUR", "per_kg", [("glass", 0.0203), ("paper and cardboard", 0.0389), ("beverage cartons", 0.281),
+        ("steel", 0.0396), ("aluminium", 0.0151), ("clear PET bottles", 0.2498), ("coloured PET bottles", 0.3739),
+        ("other-colour PET bottles", 0.4857), ("opaque PET bottles", 0.4871), ("PET trays", 0.7806),
+        ("HDPE rigid", 0.3058), ("PP rigid", 0.4279), ("PS rigid", 0.4372), ("PE film", 0.712)],
+        "Valorlux Point Vert 2026", url="https://eprrates.com/luxembourg/2026/")
+_tariff("EE", "ETO", "EUR", "per_tonne", [("glass", 84), ("paper and cardboard", 86.25), ("composite paper", 97.5),
+        ("plastic, mono-material", 230), ("plastic beverage bottles", 354.2), ("plastic composite", 285),
+        ("ferrous metal", 182), ("aluminium", 145), ("beverage cartons", 86.25)], "ETO service fees 2026",
+        url="https://eprrates.com/estonia/2026/", conditions="ETO's price; other recovery organisations set their own.")
+_tariff("LT", "Gamtos ateitis", "EUR", "per_tonne", [("glass", 190), ("paper", 289), ("plastic", 540), ("PET", 790),
+        ("composite", 952), ("ferrous metal", 375), ("aluminium", 120)], "Gamtos ateitis 2026 rates",
+        url="https://eprrates.com/lithuania/2026/",
+        conditions="Some lines are per tonne placed on the market, others per tonne handled; non-recyclable "
+                   "packaging €992/t.")
+_tariff("BG", "Ecopack", "EUR", "per_kg", [("plastic beverage bottles", 0.151), ("other plastics", 0.125),
+        ("paper and cardboard", 0.118), ("glass", 0.144), ("steel", 0.066), ("aluminium", 0.152), ("composite", 0.174)],
+        "Ecopack Bulgaria 2026 contributions", url="https://eprrates.com/bulgaria/2026/",
+        conditions="Up to 30% off for timely reporting and payment above 10 t a year; €80 minimum a year.")
+_tariff("HR", "Environmental Protection Fund", "EUR", "per_tonne", [("PET", 54.42), ("glass", 19.91),
+        ("aluminium cans", 54.42), ("steel cans", 29.86), ("multi-layer beverage cartons", 54.42),
+        ("paper and cardboard", 49.77), ("other plastics (polymers)", 99.54), ("plastic carrier bags", 199.08)],
+        "Regulation NN 137/2024 (transitional)", line_type="government_epr_fee", url="https://eprrates.com/croatia/2026/",
+        conditions="Statutory fee, multiplied by eco-modulation and recovery coefficients; owed unless an approved "
+                   "organisation covers the packaging.")
+_tariff("LV", "State Revenue Service", "EUR", "per_kg", [("glass", 0.44), ("paper and cardboard", 0.24), ("metal", 1.1),
+        ("plastics", 1.25), ("polystyrene", 2.2), ("expanded polystyrene", 44)],
+        "Natural Resources Tax Law, Annex 7", line_type="shortfall_levy", url="https://eprrates.com/latvia/2026/",
+        conditions="Natural resources tax, owed only on packaging not covered by an approved recovery system.")
+_tariff("SE", "NPA", "SEK", "per_kg", [("paper, recyclable", 6.67), ("paper, partly recyclable", 9.65),
+        ("plastic, recyclable", 13.4), ("plastic, partly recyclable", 18.02), ("plastic, not recyclable", 19.56),
+        ("aluminium", 12.59), ("steel", 21.49), ("glass", 2.8), ("wood", 15.7)],
+        "NPA packaging fees 2026 (v. 2026-06-08)", url="https://eprrates.com/sweden/2026/",
+        conditions="Household packaging, from Apr 1, 2026; NPA is one of two approved organisations.")
+
+# Canada · British Columbia: Recycle BC 2026 fee schedule (cents/kg, stored in CAD/kg), read at the
+# primary page 2026-12-03. Stored as CA-BC: provincial programs, billed under Canada.
+for label, cents in [("corrugated cardboard", 60), ("boxboard", 37), ("kraft paper", 77), ("gable-top cartons", 80),
+                     ("aseptic cartons", 91), ("paper laminates", 77), ("PET bottles", 97), ("PET thermoforms", 134),
+                     ("HDPE bottles", 47), ("other plastics", 101), ("rigid polystyrene", 151),
+                     ("expanded polystyrene", 407), ("plastic film", 184), ("glass", 58), ("aluminium containers", 48),
+                     ("other aluminium", 70), ("steel", 68), ("steel aerosols", 48)]:
+    ROWS.append(_r("CA-BC", "packaging", "pro_fee", f"Recycle BC fee, {label}, per kg", "producer", "per_kg",
+                   amount=cents / 100, currency="CAD", payee="Recycle BC", program_year=2026,
+                   effective_from="2026-01-01", effective_to="2026-12-31",
+                   conditions="Sales into British Columbia only.",
+                   source_label="Recycle BC fee schedule 2026",
+                   source_url="https://recyclebc.ca/producers/reporting-fees/fee-schedule/"))
+
+# Washington: CAA 2027 early fees ($/lb, published Oct 1, 2026), read at CAA's own PDF 2026-12-03.
+# Stored per kg (x 2.20462); the label keeps the published per-pound figure.
+WA_EARLY = "https://circularactionalliance.org/wa-2027-early-fees"
+for label, per_lb in [("printing and writing paper", 0.016), ("glass and ceramics", 0.002), ("metal", 0.009),
+                      ("paper and fiber packaging", 0.005), ("rigid plastic", 0.011), ("flexible plastic", 0.025),
+                      ("wood and other organic materials", 0.030), ("compostable materials", 0.017)]:
+    ROWS.append(_r("US-WA", "packaging", "pro_fee", f"CAA early fee 2027, {label} (${per_lb:.3f}/lb), per kg",
+                   "producer", "per_kg", amount=round(per_lb * 2.20462, 5), currency="USD",
+                   payee="Circular Action Alliance", program_year=2027, effective_from="2027-01-01",
+                   effective_to="2027-12-31", status="scheduled",
+                   conditions="Early fees fund program start-up; first invoices planned for January 2027.",
+                   source_label="CAA 2027 Washington Early Fees Schedule (Oct 1, 2026)", source_url=WA_EARLY))
+
+# Czechia: EKO-KOM 2026 price list (CZK/t, stored per kg), via eprrates.com; EKO-KOM's fees page confirms the
+# list is valid 1 Jan to 31 Dec 2026.
+_tariff("CZ", "EKO-KOM", "CZK", "per_kg", [("paper and board", 7.152), ("glass", 1.852),
+        ("clear PET bottles", 15.42), ("coloured PET bottles", 20.614), ("opaque PET bottles", 22.585),
+        ("rigid plastics (PE, PP, PS, PVC)", 15.839), ("flexible plastics", 15.546), ("XPS and EPS", 17.142),
+        ("plastic composite", 24.066), ("beverage cartons", 10.967), ("aluminium, rigid", 5.22),
+        ("aluminium foil", 18.032), ("steel", 2.611)], "EKO-KOM ceník od 1. 1. 2026",
+        url="https://www.ekokom.cz/cz/klienti/poplatky/",
+        conditions="Primary-resin rates; recycled PET bottles pay less (clear rPET CZK 2.822/kg).")

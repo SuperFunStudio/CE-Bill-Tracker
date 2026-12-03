@@ -41,6 +41,8 @@ export interface SubscribeFormPrefill {
   usStates?: string[];
   /** material_category slugs to preselect (e.g. the materials in a studio spec). */
   materials?: string[];
+  /** Whole regions to preselect ("FR", "UK"), e.g. the market of a fee bill. */
+  regions?: string[];
 }
 
 export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = {}) {
@@ -68,7 +70,11 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
   useEffect(() => {
     if (prefilled) return;
     // Explicit prefill from the host page (e.g. the Packaging Studio spec) wins over the saved scope.
-    if (prefill && ((prefill.usStates?.length ?? 0) > 0 || (prefill.materials?.length ?? 0) > 0)) {
+    if (prefill && ((prefill.usStates?.length ?? 0) > 0 || (prefill.materials?.length ?? 0) > 0
+      || (prefill.regions?.length ?? 0) > 0)) {
+      for (const r of prefill.regions ?? []) {
+        setRegionSel(prev => (prev[r] ? { ...prev, [r]: { included: true, all: true, codes: [] } } : prev));
+      }
       if (prefill.usStates?.length) {
         setRegionSel(prev => ({ ...prev, US: { included: true, all: false, codes: prefill.usStates! } }));
       }

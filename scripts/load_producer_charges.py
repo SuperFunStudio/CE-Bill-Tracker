@@ -264,8 +264,7 @@ async def main():
     for r in file_rows:
         r["fee_class"] = pc.fee_class(r["label"], r["category"], r["basis"], r.get("materials"))
     prog_rows = [validate_program(dict(r)) for r in programs.PROGRAMS]
-    overdue = [r for r in prog_rows
-               if (date.today() - r["checked_on"]).days > r.get("recheck_days", 90)]
+    overdue = [(r, why) for r in prog_rows if (why := pc.program_due(r))]
     conn = await asyncpg.connect(dsn, ssl=False)
     try:
         has_table = await conn.fetchval("select to_regclass('public.producer_charge') is not null")
@@ -280,8 +279,9 @@ async def main():
                 print(f"  {origin}: " + ", ".join(parts))
         print(f"fee programs: {len(prog_rows)} ({Counter(r['stage'] for r in prog_rows).most_common()}); "
               f"overdue for a re-check: {len(overdue)}")
-        for r in overdue:
-            print(f"  OVERDUE {r['jurisdiction']}:{r['category']} checked {r['checked_on']}")
+        for r, why in overdue:
+            print(f"  RE-CHECK {r['jurisdiction']}:{r['category']} ({why}) checked {r['checked_on']}, "
+                  f"next {r.get('next_date') or '-'}: {r.get('source_url') or r.get('source_label')}")
         for spec in [s for s in a.receipts.split(",") if s]:
             m, k = spec.split(":")
             print_receipt(rows, m, k)

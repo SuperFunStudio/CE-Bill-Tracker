@@ -11,6 +11,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    Numeric,
     String,
     Text,
     UniqueConstraint,
@@ -375,6 +376,61 @@ class LawCostReview(Base):
     review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
     reviewed_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
     reviewed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ProducerCharge(Base):
+    """One line on a producer's itemized bill (migration 057; vocabulary in
+    app/synthesis/producer_charges.py): a PRO fee, government EPR fee, product tax, registration fee,
+    city tax, shortfall levy, customer-collected charge, deposit or fine, with who pays it and to whom.
+
+    A Snapshot receipt is the rows for one jurisdiction + category, filtered to the client's payer role
+    and multiplied by volumes. Extracted rows mirror bills.compliance_details.fee_amounts by
+    (bill_id, rate_index); curated rows (PRO tariffs, the reference file, deep dives, encoded schedules)
+    carry their own source. Kept out of compliance_details because re-extraction rewrites that JSON."""
+    __tablename__ = "producer_charge"
+    __table_args__ = (
+        Index("ix_producer_charge_market", "jurisdiction", "category"),
+        Index("ix_producer_charge_bill", "bill_id"),
+        Index("uq_producer_charge_extracted", "bill_id", "rate_index", unique=True,
+              postgresql_where=sa_text("origin = 'law_extraction'")),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    jurisdiction: Mapped[str] = mapped_column(String(32), nullable=False)
+    region: Mapped[str] = mapped_column(String(2), nullable=False)
+    category: Mapped[str] = mapped_column(String(16), nullable=False)
+    materials: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    product_scope: Mapped[str | None] = mapped_column(Text, nullable=True)
+    line_type: Mapped[str] = mapped_column(String(24), nullable=False)
+    label: Mapped[str] = mapped_column(String(120), nullable=False)
+    payer: Mapped[str] = mapped_column(String(24), nullable=False)
+    payee_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    payee_entity_id: Mapped[int | None] = mapped_column(
+        Integer, ForeignKey("compliance_entity.id", ondelete="SET NULL"), nullable=True)
+    basis: Mapped[str] = mapped_column(String(16), nullable=False)
+    amount: Mapped[float | None] = mapped_column(Numeric(18, 6), nullable=True)
+    amount_min: Mapped[float | None] = mapped_column(Numeric(18, 6), nullable=True)
+    amount_max: Mapped[float | None] = mapped_column(Numeric(18, 6), nullable=True)
+    currency: Mapped[str | None] = mapped_column(String(3), nullable=True)
+    conditions: Mapped[str | None] = mapped_column(Text, nullable=True)
+    effective_from: Mapped[date | None] = mapped_column(Date, nullable=True)
+    effective_to: Mapped[date | None] = mapped_column(Date, nullable=True)
+    program_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    confidence: Mapped[str] = mapped_column(String(16), nullable=False)
+    origin: Mapped[str] = mapped_column(String(24), nullable=False)
+    bill_id: Mapped[int | None] = mapped_column(
+        Integer, ForeignKey("bills.id", ondelete="CASCADE"), nullable=True)
+    rate_index: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    source_label: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_excerpt: Mapped[str | None] = mapped_column(Text, nullable=True)
+    classified_by: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    reviewed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sa_text("false"))
+    reviewed_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class BillProductCoverage(Base):

@@ -130,8 +130,13 @@ export function billPairs(scope: Scope, max = 8): { market: string; category: st
 
 export const isEuMember = (code: string) => code in EU_MEMBERS;
 
-/** Where a line's figure came from, as a reader would say it. */
+export const isPriced = (line: ChargeLine) =>
+  line.amount != null || line.amount_min != null || line.amount_max != null;
+
+/** Where a line's figure came from, as a reader would say it. An unpriced line has no figure to
+ *  vouch for, so it says what is known instead. */
 export function sourceTag(line: ChargeLine): string {
+  if (!isPriced(line)) return line.origin === 'law_extraction' ? 'Named in law; rate not stated' : 'Confirmed fee; rate not published';
   if (line.origin === 'law_extraction') return 'Stated in law';
   if (line.origin === 'encoded_schedule') return line.status === 'illustrative' ? 'Illustrative schedule' : 'Published schedule';
   if (line.confidence === 'verified') return 'Verified tariff';
@@ -143,8 +148,11 @@ export function sourceTag(line: ChargeLine): string {
 export function formatCharge(line: ChargeLine): string {
   const cur = line.currency ?? '';
   const sym: Record<string, string> = { EUR: '€', GBP: '£', USD: '$', JPY: '¥', INR: '₹' };
+  // Tariffs are published to three or four decimals (Citeo €2.1001/kg, the EWKFonds €3.801/kg); keep
+  // them. Large amounts (fines, flat fees) read better as whole currency.
   const money = (v: number) => {
-    const s = v.toLocaleString('en-US', { maximumFractionDigits: Math.abs(v) < 1 ? 4 : 2 });
+    const big = Math.abs(v) >= 100;
+    const s = v.toLocaleString('en-US', { minimumFractionDigits: big ? 0 : 2, maximumFractionDigits: big ? 2 : 4 });
     return sym[cur] ? `${v < 0 ? '−' : ''}${sym[cur]}${s.replace('-', '')}` : `${cur} ${s}`.trim();
   };
   const unit: Record<string, string> = {
@@ -158,5 +166,13 @@ export function formatCharge(line: ChargeLine): string {
   if (line.amount != null) return `${money(line.amount)}${u}`;
   if (line.amount_min != null && line.amount_max != null) return `${money(line.amount_min)}–${money(line.amount_max)}${u}`;
   if (line.amount_max != null) return `up to ${money(line.amount_max)}`;
-  return 'Rate not published';
+  return '—';
+}
+
+/** The order a short bill lists lines in: rates per kg, tonne, item or order first (they're what scales
+ *  with volume), then flat fees, then lines with no published rate. Stable otherwise. */
+export function compactOrder(lines: ChargeLine[]): ChargeLine[] {
+  const rank = (l: ChargeLine) =>
+    !isPriced(l) ? 2 : ['per_kg', 'per_tonne', 'per_unit', 'per_order'].includes(l.basis) ? 0 : 1;
+  return lines.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(x => x.l);
 }

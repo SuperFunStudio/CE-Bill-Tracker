@@ -88,7 +88,9 @@ for mat, rate in [("plastic", 221.10), ("paper and board", 40.90), ("steel", 30.
                                 "2026; Citeo Pro invoiced from H2 2026.", source_url=CITEO_PRO))
 ROWS += [
     _ref("FR", "packaging", "pro_fee", "Citeo Pro flat fee under 4 tonnes", "producer", "flat_annual", amount=145,
-         currency="EUR", payee="Citeo Pro", program_year=2026, source_url=CITEO_PRO),
+         currency="EUR", payee="Citeo Pro", program_year=2026, effective_from="2027-01-01", status="scheduled",
+         conditions="Professional-packaging EPR (EPRO) starts 1 Jan 2027; Citeo Pro invoiced from H2 2026.",
+         source_url=CITEO_PRO),
     _ref("FR", "packaging", "penalty", "Fine for missing producer ID or registration", "producer", "per_violation",
          amount_max=30000, currency="EUR", payee="French state",
          conditions="Up to €30,000, plus up to €20,000 a day.", source_url=CITEO),

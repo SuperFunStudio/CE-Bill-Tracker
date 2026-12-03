@@ -9,7 +9,7 @@
 import { useQueries } from '@tanstack/react-query';
 import type { Scope } from '@/lib/scope';
 import {
-  CATEGORY_LABEL, billPairs, fetchReceipt, formatCharge, payerRoles, sourceTag,
+  CATEGORY_LABEL, billPairs, compactOrder, fetchReceipt, formatCharge, payerRoles, sourceTag,
   type ChargeLine, type Receipt, type ReceiptSection,
 } from '@/lib/producerCharges';
 import { marketLabel } from './useProducerResult';
@@ -97,7 +97,7 @@ function Bill({ title, receipt, loading, error, compact }: {
       ) : compact ? (
         <>
           {costs.length > 0 ? (
-            <Lines lines={costs.slice(0, COMPACT_LINES)} />
+            <Lines lines={compactOrder(costs).slice(0, COMPACT_LINES)} />
           ) : (
             <p className="text-sm text-ink-muted mt-1">No published fee you pay directly; see below.</p>
           )}

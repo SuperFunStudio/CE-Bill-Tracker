@@ -307,6 +307,13 @@ FOREIGN_ENTITIES = [
          url="https://cpcb.gov.in/", registration_url=None, jurisdiction_scope="single_state",
          home_state=None, materials=None,
          description="India's national pollution-control regulator; runs the EPR portals and issues waste-rule guidance."),
+    # First Indian state regulator: enforces Tamil Nadu's own plastic ban (G.O.(Ms) No. 84, 2018).
+    # Its site refuses non-Indian traffic, so the link auditor will bucket it as "blocked", not dead.
+    dict(slug="in-tnpcb", region="IN", name="Tamil Nadu Pollution Control Board (TNPCB)", entity_type="agency",
+         url="https://tnpcb.gov.in/plasticWaste.php", registration_url=None, jurisdiction_scope="single_state",
+         home_state=None, materials=None,
+         description="Tamil Nadu's state pollution-control board; enforces the state's ban on use-and-throw "
+                     "plastics and approves alternatives."),
 ]
 ENTITIES += FOREIGN_ENTITIES
 
@@ -800,9 +807,11 @@ FOREIGN_OVERRIDES = {
         action_summary="A product ban, not a registration. Since 1 July 2022 India prohibits making, "
                        "importing, stocking, selling or using single-use plastic plates, cups, glasses, "
                        "cutlery, straws, stirrers, trays, sweet-box wrapping film and polystyrene "
-                       "decoration; compostable-plastic versions of the tableware items are exempt. "
-                       "Plastic carry bags must be at least 120 microns from 31 December 2022. Audit "
-                       "foodservice disposables against the list."),
+                       "decoration; compostable-plastic versions of the tableware items are exempt. The "
+                       "rule doesn't mention plastic-coated paper cups, but the environment ministry's "
+                       "national task force said on 24 June 2022 they get no exemption, and the Rajasthan "
+                       "High Court relied on that in 2023. Plastic carry bags must be at least 120 microns "
+                       "from 31 December 2022. Audit foodservice disposables against the list."),
     ("IN", _norm_bn("gsr-237e-2026")): dict(  # PWM Amendment 2026
         entity_slug="in-cpcb-plastic-epr", action_type="register_with_state",
         action_summary="Keeps the Schedule II recycled-content targets but waives them where FSSAI, CDSCO, "
@@ -837,6 +846,15 @@ FOREIGN_OVERRIDES = {
                        "water or 100 kg of waste a day) must segregate waste into four streams at source "
                        "and process wet waste on site or buy EBWGR certificates; in force 1 April 2026. "
                        "Check each outlet against the thresholds with its urban local body."),
+    ("IN", _norm_bn("tn-go-84-2018")): dict(  # Tamil Nadu G.O.(Ms) No. 84, 2018 — state ban
+        entity_slug="in-tnpcb", action_type="monitor",
+        action_summary="A Tamil Nadu product ban, not a registration. Since 1 January 2019 the state "
+                       "prohibits making, storing, supplying, selling or using 14 use-and-throw plastics "
+                       "regardless of thickness, including plastic-coated paper cups and plates, thermocol "
+                       "plates and cups, plastic tumblers, cling film, carry bags and straws. The Supreme "
+                       "Court upheld the coated-cup ban on 20 October 2023. Since June 2020, alternatives "
+                       "other than compostable plastics need CIPET testing and Tamil Nadu Pollution "
+                       "Control Board approval. Audit every outlet in the state against the list."),
 }
 
 

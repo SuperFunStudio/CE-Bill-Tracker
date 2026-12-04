@@ -4548,6 +4548,18 @@ IN_SEED_LAWS: list[dict] = [
            "waivers where FSSAI or other rules bar recycled plastic, carry-forward of the 2025-26 "
            "food-contact shortfall, reuse provisions, registered environment auditor verification",
      "material": "plastics"},
+    # State law, filed under India the way provincial laws are filed under their country (British
+    # Columbia under CA, Jiangsu under CN); the state is named in the title. The order itself is only on
+    # the Tamil Nadu Pollution Control Board's site (tnpcb.gov.in/publicGOs.php), which refuses traffic
+    # from outside India. The text is the Supreme Court judgment of 20 Oct 2023 that upheld its ban on
+    # plastic-coated paper cups: it sets out the order's items, exemptions and the 2020 amendment.
+    {"id": "tn-go-84-2018", "date": "2018-06-25",
+     "url": "https://api.sci.gov.in/supremecourt/2019/25774/25774_2019_8_1501_47917_Judgement_20-Oct-2023.pdf",
+     "en": "Tamil Nadu G.O.(Ms) No. 84 (Environment and Forests, 25 Jun 2018; in force 1 Jan 2019) — "
+           "state ban on 14 use-and-throw plastics regardless of thickness, including plastic-coated paper "
+           "cups and plates, thermocol plates and cups, plastic tumblers, cling film, carry bags and "
+           "straws (text: Supreme Court judgment of 20 Oct 2023 upholding the coated-cup ban)",
+     "material": "plastics"},
 ]
 # TODO(IN): the Environment (Protection) Act 1986 parent is still not seeded (ind227252/227253 are only
 # its 2023/24 notifications). Not EPR-specific so low priority; add via the seed `url` override or an

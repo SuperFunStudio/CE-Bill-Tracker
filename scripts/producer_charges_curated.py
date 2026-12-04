@@ -258,6 +258,44 @@ ROWS += [
         conditions="From a summary of art. 40b; not checked against the text."),
 ]
 
+# ── Bulgaria ──────────────────────────────────────────────────────────────────────────────────────
+# Ordinance on reducing the impact of certain plastic products (Decree 354/2021), read in the prod text
+# 2026-12-04: art. 5 makes outlets charge the end customer for single-use plastic cups (Annex 1 Part A
+# pt 1, "cups for beverages, their covers and lids") and food containers (pt 2), shown separately on the
+# receipt; §5 sets the minimum per item by year. The law states BGN; Bulgaria adopted the euro on
+# 1 Jan 2026, so the conditions give the euro value at the fixed rate.
+BG_SUP = "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC207012/"
+for label, bgn, start, end, status in [
+        ("Single-use plastic cup charge, minimum per cup", 0.20, "2026-01-01", "2026-12-31", "in_force"),
+        ("Single-use plastic cup charge, minimum per cup", 0.25, "2027-01-01", None, "scheduled"),
+        ("Single-use plastic food container charge, minimum per container", 0.35, "2026-01-01", "2026-12-31", "in_force"),
+        ("Single-use plastic food container charge, minimum per container", 0.40, "2027-01-01", None, "scheduled")]:
+    ROWS.append(_r("BG", "packaging", "collected_charge", label, "consumer", "per_unit", amount=bgn, currency="BGN",
+                   effective_from=start, effective_to=end, status=status,
+                   conditions=f"Statutory minimum (about €{bgn / 1.95583:.2f} at the euro conversion rate): the outlet "
+                              "must charge at least this per item and show it separately on the receipt. The "
+                              "minimum has risen every year since 2023.",
+                   source_label="Ordinance on reducing the impact of certain plastic products (Decree 354/2021), "
+                                "art. 5 and §5",
+                   source_url=BG_SUP))
+
+# Latvia: natural resources tax on single-use plastic-containing cups and lids, from 1 Jan 2024. The seller
+# in catering or retail pays it (art. 3(1)(3)), and the usual exemption for joining a recovery scheme
+# doesn't apply to these cups (art. 8(1¹)), so unlike the packaging rows above it is always owed. Charged
+# per kg of each material in the cup at the Annex 7 point 2 rates (art. 24(1)). Read on likumi.lv,
+# version of 15 Jul 2026.
+LV_NRT = "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums"
+for mat, eur_kg in [("plastic", 1.25), ("composite cardboard", 1.25), ("polystyrene", 2.2),
+                    ("foam polymers", 24.4), ("expanded polystyrene", 44.0), ("bioplastic", 0.24),
+                    ("paper and wood", 0.24)]:
+    ROWS.append(_r("LV", "packaging", "product_tax", f"Natural resources tax on single-use cups and lids, {mat}, per kg",
+                   "retailer_or_outlet", "per_kg", amount=eur_kg, currency="EUR", payee="State Revenue Service",
+                   product_scope=f"single-use plastic-containing cups and lids ({mat})", effective_from="2024-01-01",
+                   conditions="Owed by the outlet that sells the cups, per kg of each material in the cup and lid. "
+                              "Joining a recovery scheme does not exempt these cups, unlike other packaging.",
+                   source_label="Natural Resources Tax Law, arts. 3(1)(3), 8(1¹), 24(1) and Annex 7 point 2",
+                   source_url=LV_NRT))
+
 # ── Japan, Brazil, India ──────────────────────────────────────────────────────────────────────────
 ROWS += [
     _dd(DD_JP, "JP", "packaging", "pro_fee", "JCPRA recycling fee, plastic, per kg", "producer", "per_kg",

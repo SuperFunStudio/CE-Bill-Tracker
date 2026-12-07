@@ -7,7 +7,8 @@ import { useRegion } from './RegionContext';
 import { AuthButton } from '@/components/auth/AuthButton';
 import { useAuth } from '@/components/auth/AuthContext';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
-import { DOORS, DOOR_IDS, DOORS_LAYOUT, isArchivedPath, setDoor, useDoor, type DoorId } from '@/lib/doors';
+import { DOORS, DOOR_IDS, DOORS_LAYOUT, isArchivedPath, type DoorId } from '@/lib/doors';
+import { setDoor, useDoor } from '@/lib/doorChoice';
 import { track } from '@/lib/analytics';
 import {
   HomeIcon, CalendarIcon, FactoryIcon, InfoIcon, TagIcon, CompassIcon, SunIcon, MoonIcon,

@@ -4,7 +4,8 @@ import { Scope, EMPTY_SCOPE, isEmptyScope, loadScope, saveScope, clearScope, nor
 import { useAuth } from '@/components/auth/AuthContext';
 import { fetchSettings, patchSettings } from '@/lib/userSettings';
 import { clearAnonId, postAnonScope } from '@/lib/anonScope';
-import { setDoor, type DoorId } from '@/lib/doors';
+import type { DoorId } from '@/lib/doors';
+import { setDoor } from '@/lib/doorChoice';
 
 interface ScopeContextValue {
   /** True once we've read localStorage — guards against SSR/first-paint flash. */

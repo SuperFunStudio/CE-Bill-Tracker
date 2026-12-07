@@ -80,7 +80,8 @@ function Grid({ open }: { open: (id: DoorId, where: string) => void }) {
               onClick={() => open(id, 'grid')}
               className="group flex flex-col items-start gap-3 bg-raised p-6 text-left transition-colors duration-[160ms] hover:bg-action-tint focus-visible:bg-action-tint"
             >
-              <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">For {d.audience.toLowerCase()}</span>
+              {/* Two lines reserved at md+ so the three headlines start level. */}
+              <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle md:min-h-[2.5rem]">For {d.audience.toLowerCase()}</span>
               <span className="font-serif text-2xl leading-snug text-ink">{d.headline}</span>
               <span className="text-[15px] leading-snug text-ink-muted">{d.subhead}</span>
               <span className="mt-auto pt-2 text-sm font-semibold text-action">

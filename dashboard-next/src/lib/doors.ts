@@ -3,9 +3,8 @@
 // engagement it leads to. One shared hook ("Choose your product and set your scope") opens every door.
 //
 // Behind a build flag while it's tested on the dev site: NEXT_PUBLIC_SITE_LAYOUT=doors. With the flag
-// off (prod today) nothing here changes the site. No 'use client': the sitemap (server) reads the
-// archive list; useDoor is only called from client components.
-import { useSyncExternalStore } from 'react';
+// off (prod today) nothing here changes the site. Plain data, no hooks: the sitemap (server) imports
+// it. The reader's door lives in lib/doorChoice (client only).
 
 export const DOORS_LAYOUT = process.env.NEXT_PUBLIC_SITE_LAYOUT === 'doors';
 
@@ -112,37 +111,4 @@ export const ARCHIVED_PREFIXES = ['/ask', '/studio', '/evaluate', '/label', '/co
 export function isArchivedPath(pathname: string | null | undefined): boolean {
   if (!DOORS_LAYOUT || !pathname) return false;
   return ARCHIVED_PREFIXES.some(p => pathname === p || pathname.startsWith(`${p}/`));
-}
-
-// ── The reader's door ─────────────────────────────────────────────────────────────────────────────
-// Kept on this device only for the dev test. If the doors stick, it becomes a scope column
-// (anon_scope + account settings) like streams and horizon.
-const KEY = 'atlas-door';
-const EVENT = 'atlas-door-change';
-
-function read(): DoorId | null {
-  if (typeof window === 'undefined') return null;
-  const v = window.localStorage.getItem(KEY);
-  return v === 'ops' || v === 'policy' || v === 'design' ? v : null;
-}
-
-export function setDoor(id: DoorId | null) {
-  if (typeof window === 'undefined') return;
-  if (id) window.localStorage.setItem(KEY, id);
-  else window.localStorage.removeItem(KEY);
-  window.dispatchEvent(new Event(EVENT));
-}
-
-function subscribe(cb: () => void) {
-  window.addEventListener(EVENT, cb);
-  window.addEventListener('storage', cb);
-  return () => {
-    window.removeEventListener(EVENT, cb);
-    window.removeEventListener('storage', cb);
-  };
-}
-
-/** The door this reader chose, or null. Server render (and the static HTML) always sees null. */
-export function useDoor(): DoorId | null {
-  return useSyncExternalStore(subscribe, read, () => null);
 }

@@ -11,8 +11,8 @@ export function SubscribeSection({ className = '' }: { className?: string }) {
         Free email updates
       </h2>
       <p className="text-ink-muted text-sm leading-relaxed mb-4 max-w-2xl">
-        Select materials and regions. Updates arrive when matching legislation is introduced, advances
-        or reaches a deadline.
+        Tell us what you make and where you sell. Updates arrive when matching legislation is
+        introduced, advances or reaches a deadline.
       </p>
       <SubscribeForm />
     </section>

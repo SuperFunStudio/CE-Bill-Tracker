@@ -24,12 +24,18 @@ export interface FeeImpact {
   examples: { jurisdiction: string; amount: string }[];
 }
 
+export interface AppliesTo {
+  generalLaws: number;
+  specific: { label: string; laws: number }[];
+}
+
 export interface TeaserLever {
   lever: string;
   name: string;
   headline: string;
   direction: string;
   focus: string[];
+  appliesTo?: AppliesTo | null;
   billCount: number;
   states: string[];
   evidence: { state: string; bill: string; quote: string } | null;
@@ -2975,10 +2981,6 @@ export const TEASER_LEVERS: TeaserLever[] = [
         {
           "jurisdiction": "CH",
           "amount": "0.3 CHF deposit minimum"
-        },
-        {
-          "jurisdiction": "EE",
-          "amount": "40.0 EEK/kg"
         }
       ]
     },

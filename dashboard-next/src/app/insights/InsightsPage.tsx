@@ -162,6 +162,16 @@ export default function InsightsPage() {
           subtitle="Trends and outcomes in circular-economy law"
         />
 
+        {/* The circular-economy profile opens the page for everyone (website revision D): it reads
+            the public bill list and /bills/butterfly, so nothing here bends the /insights/* gate.
+            Picking one country adds its free summary and the Outlook offer. */}
+        <Section kicker="Country profiles" title="Where each country's law sits on the circular economy">
+          <p className="text-ink-muted text-body">
+            Tracked law on the Ellen MacArthur butterfly. Pick a country for its summary, or compare two.
+          </p>
+          <InsightsButterfly />
+        </Section>
+
         <section className="space-y-4">
           <div>
             <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
@@ -171,8 +181,7 @@ export default function InsightsPage() {
               Twenty years of circular-economy law, in one line
             </h2>
             <p className="text-ink-muted text-body leading-relaxed mt-1">
-              Every measure the Atlas tracks, by the year it moved. This is one chart of the briefing
-              room — the rest is below.
+              Every measure the Atlas tracks, by the year it moved.
             </p>
           </div>
 
@@ -274,9 +283,9 @@ export default function InsightsPage() {
       </div>
 
       {tab === 'butterfly' && (
-        <Section kicker="Circularity" title="Law by butterfly category">
+        <Section kicker="Country profiles" title="Where each country's law sits on the circular economy">
           <p className="text-ink-muted text-body">
-            Tracked law on the Ellen MacArthur butterfly. Select a region, or compare two.
+            Tracked law on the Ellen MacArthur butterfly. Pick a country for its summary, or compare two.
           </p>
           <InsightsButterfly />
         </Section>

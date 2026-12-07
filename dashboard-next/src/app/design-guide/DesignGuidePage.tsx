@@ -13,6 +13,7 @@ import { useScope, useScopeActive } from '@/components/scope/ScopeContext';
 import { inScope } from '@/lib/scope';
 import { track } from '@/lib/analytics';
 import { TEASER_LEVERS, GUIDE_COVERAGE, type TeaserBill, type TeaserLever } from '@/data/designGuideTeaser';
+import { US_PACKAGING_FEE_STATUS } from '@/data/designGuideFees';
 
 // Members (design_guide capability) get the live guide: every packaging design obligation, filterable
 // by material, format and market, split into general vs. specific (components/design-guide/
@@ -143,6 +144,9 @@ export default function DesignGuidePage() {
           enacted and proposed
         </p>
         <p className="text-ink-subtle text-sm">Scroll through each principle. Flip a card (&#8635;) to see its source bills.</p>
+        <p className="text-ink-subtle text-sm">
+          <span className="text-ink-muted font-medium">US fees:</span> {US_PACKAGING_FEE_STATUS}
+        </p>
       </div>
 
       {/* ── The deck: each card's header pins at a cascading offset, so scrolling leaves a growing

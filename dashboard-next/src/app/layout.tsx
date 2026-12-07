@@ -7,6 +7,8 @@ import { AppShell } from '@/components/layout/AppShell';
 import { RouteAnalytics } from '@/components/layout/RouteAnalytics';
 import { AnalyticsSignals } from '@/components/layout/AnalyticsSignals';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
+import { SITE_COUNTS } from '@/lib/siteCounts';
+import { formatCount } from '@/lib/format';
 
 // Atlas Circular type (DESIGN.md §4): one superfamily in three styles. Serif for page titles and hero
 // figures, Sans for everything you read or click, Code for IDs, counts and eyebrow labels. tokens.css
@@ -19,8 +21,10 @@ const SITE_URL = 'https://www.atlascircular.com';
 const TITLE = 'Atlas Circular — Circular Economy Legislation Tracker';
 // The brand tagline is metadata + footer copy now (it was set too small to read under the nav
 // wordmark), so it leads the description that search and share cards show.
+// The counts are baked at build time (lib/siteCounts), so search and AI summaries quote current figures.
 const DESCRIPTION =
-  `${SITE_TAGLINE}. Sustainability and circular-economy law worldwide: bills, deadlines and analysis, by region.`;
+  `${SITE_TAGLINE}. ${formatCount(SITE_COUNTS.lawsInForce)} circular-economy laws in force across ` +
+  `${SITE_COUNTS.regions} regions, and the bills behind them: deadlines and analysis, by region.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

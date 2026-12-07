@@ -35,6 +35,7 @@ import { JurisdictionTopList } from '@/components/home/JurisdictionTopList';
 import { RegionSummary } from '@/components/home/RegionSummary';
 import { usePathwaysScoped } from '@/hooks/useCompliancePathways';
 import { fmtCount } from '@/lib/mapScale';
+import { SITE_COUNTS } from '@/lib/siteCounts';
 import type { BillSummary } from '@/lib/types';
 import Link from 'next/link';
 
@@ -92,7 +93,7 @@ export default function HomePage() {
   // The compliance-dimension filter is applied server-side (compliance_details isn't in the list
   // payload), so it rides the fetch params rather than the client-side applyBillFilters below.
   const dimensionsCsv = billFilters.dimensions.length ? billFilters.dimensions.join(',') : undefined;
-  const { data: bills = [], isLoading: billsLoading, error: billsError } = useBills({ ce_relevant: true, limit: 5000, regions: regionsParam ?? 'all', dimensions: dimensionsCsv });
+  const { data: bills = [], isLoading: billsLoading, isPending: billsPending, error: billsError } = useBills({ ce_relevant: true, limit: 5000, regions: regionsParam ?? 'all', dimensions: dimensionsCsv });
   // Enacted laws in force by region — the SAME source the globe shades from, so the "Top Regions"
   // ticker ranks identically to the map (combined national + sub-national enacted).
   const { data: lawsInForce = [] } = useLawsInForce();
@@ -326,6 +327,13 @@ export default function HomePage() {
     return extra.length ? [...base, ...extra] : base;
   }, [tableSource, billFilters, textHits, selectedRegions]);
 
+  // The Explore count before the corpus arrives. The static HTML (all crawlers see) and the first client
+  // render have no bills yet, so an unfiltered view prints the corpus size baked at build time
+  // (lib/siteCounts, the same ce_relevant + every-region count) instead of "0". Any filter, region or
+  // scope means a narrower set the bake can't answer, so those keep counting the loaded rows.
+  const unfilteredView = !regionsParam && !scopeActive && JSON.stringify(billFilters) === JSON.stringify(DEFAULT_FILTERS);
+  const exploreCount = billsPending && unfilteredView ? SITE_COUNTS.relevant : tableBills.length;
+
   // When the typed term names a material / instrument / resin, say so — and how many of the results
   // are here on the tag alone rather than on a string match. That count is exactly the set the old
   // keyword search dropped: mostly non-English law (Chinese titles, English-only tsvector) and
@@ -535,7 +543,7 @@ export default function HomePage() {
             {/* The count IS the definition: "circular economy laws and bills" links to the methodology that says
                 what counts as one (it replaced a separate "See what we track" link). */}
             <p className="mt-1 text-sm text-ink-muted">
-              <span className="font-semibold text-ink tabular-nums">{fmtCount(tableBills.length)}</span>{' '}
+              <span className="font-semibold text-ink tabular-nums">{fmtCount(exploreCount)}</span>{' '}
               <Link
                 href="/methodology"
                 onClick={() => track('cta_click', { entry_source: 'explore_methodology' })}

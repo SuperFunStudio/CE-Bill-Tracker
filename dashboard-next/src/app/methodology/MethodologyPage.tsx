@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { useBills, useLawsInForce } from '@/hooks/useBills';
 import { MATERIAL_CATEGORIES } from '@/components/bills/BillFilters';
-import { FAIR_QUESTIONS, REGION_COUNT_FALLBACK } from '@/lib/tiers';
+import { FAIR_QUESTIONS } from '@/lib/tiers';
+import { SITE_COUNTS } from '@/lib/siteCounts';
 import { MethodologyButterfly } from '@/components/insights/MethodologyButterfly';
 import { formatCount } from '@/lib/format';
 
@@ -13,21 +14,21 @@ import { formatCount } from '@/lib/format';
 // internals that make distillation possible — the exact pre-screen lexicon, its weighting/tiering,
 // the model and prompts, confidence thresholds — are deliberately NOT surfaced. Keep it that way:
 // describe the method, not the recipe.
-// `relevant` and `inForce` are pulled live from the bill engine below; the values here are only a
-// fallback for first paint / offline. `universe` is the OpenStates bulk corpus the engine screens
-// wholesale — verified at 1,490,425 state/D.C./territory bills (1,560,420 incl. federal) in the
-// 2026-06 monthly Postgres dump. `jurisdictions` is the global reach: U.S. states, the EU, and
-// national governments now ingested from official sources — 56 distinct region codes carry relevant
-// law as of 2026-12 (REGION_COUNT_FALLBACK, shared with About and the FAQ).
+// `relevant`, `inForce` and `jurisdictions` are pulled live from the bill engine below. Before that
+// lands (and in the static HTML crawlers read) they show the counts baked at build time
+// (lib/siteCounts: same definitions, hand-set fallback without a bake). `universe` is the OpenStates
+// bulk corpus the engine screens wholesale — verified at 1,490,425 state/D.C./territory bills
+// (1,560,420 incl. federal) in the 2026-06 monthly Postgres dump. `jurisdictions` is the global
+// reach: U.S. states, the EU, and national governments ingested from official sources, counted as
+// distinct regions with law in force. `inForce` counts DISTINCT LAWS: the endpoint stopped counting
+// acts that merely amend another law (migration 050), which moved it from ~1,156 to ~1,064 on
+// 2026-08-14. Not a corpus shrink — the amending acts are all still tracked; they just no longer
+// count twice alongside the law they edit.
 const ENGINE = {
   universe: '1.5 million',   // bills in the U.S. legislative corpus screened wholesale
-  jurisdictions: String(REGION_COUNT_FALLBACK), // fallback only — live count comes from useLawsInForce()
-  relevant: '2,955',         // fallback only — live count comes from useBills() (2,955 in the 2026-12-01 snapshot)
-  // Fallback only — live count comes from useLawsInForce(). DISTINCT LAWS: the endpoint stopped
-  // counting acts that merely amend another law (migration 050), which moved this from ~1,156 to
-  // ~1,064 on 2026-08-14. Not a corpus shrink — the amending acts are all still tracked; they just no
-  // longer count twice alongside the law they edit.
-  inForce: '1,064',
+  jurisdictions: SITE_COUNTS.regions, // first paint only — live count comes from useLawsInForce()
+  relevant: formatCount(SITE_COUNTS.relevant), // first paint only — live count comes from useBills()
+  inForce: formatCount(SITE_COUNTS.lawsInForce), // first paint only — live count comes from useLawsInForce()
 };
 
 const INSTRUMENTS = [
@@ -80,7 +81,7 @@ export default function MethodologyPage() {
   // breadth answer and ENGINE.jurisdictions can't tell two different stories.
   const regionCount = lawsInForce?.length
     ? new Set(lawsInForce.map(p => p.region)).size
-    : Number(ENGINE.jurisdictions);
+    : ENGINE.jurisdictions;
 
   return (
     <div className="p-6 space-y-8 max-w-3xl mx-auto">

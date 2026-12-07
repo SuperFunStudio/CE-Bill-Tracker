@@ -7,6 +7,7 @@ import type { ButterflyCounts, ButterflyStatus } from '@/lib/types';
 import { RegionFilter, REGION_CODES, regionLabel } from './RegionFilter';
 import { BUTTERFLY_NODES, ButterflyDiagram } from './ButterflyDiagram';
 import { ButterflyExplorer } from './ButterflyExplorer';
+import { CountrySummary } from './CountrySummary';
 import { track } from '@/lib/analytics';
 import { formatCount } from '@/lib/format';
 
@@ -119,9 +120,10 @@ export function InsightsButterfly() {
         <div className="space-y-3">
           <p className="text-sm text-ink-muted">
             {oneBills
-              ? <><span className="font-mono text-ink">{formatCount(inScope)}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched categories have no law. Select a category to see its bills.</>
+              ? <><span className="font-mono text-ink">{formatCount(inScope)}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched categories have no law. Select a category to see its bills.{regions.length !== 1 && ' Pick one country for its summary.'}</>
               : 'Loading…'}
           </p>
+          {regions.length === 1 && <CountrySummary code={regions[0]} bills={allBills ?? null} />}
           <ButterflyExplorer
             bills={oneBills}
             groupByCountry={regions.length > 0}

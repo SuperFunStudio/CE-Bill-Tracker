@@ -57,7 +57,11 @@ US_STATES = set(
 )
 # Threshold units that denote a currency amount — the concrete "this costs €X" figures for the fee
 # overlay (eco-modulation). Percentages / microns / years are quantitative but not monetary.
-_MONETARY = ("eur", "euro", "chf", "gbp", "pln", "zl", "usd", "kr", "eek", "deposit")
+_MONETARY = ("eur", "euro", "chf", "gbp", "pln", "zl", "usd", "kr", "deposit")
+# Currencies that no longer exist: an amount in one is a pre-euro statute figure, not a rate anyone pays
+# (Estonia's 40 EEK/kg showed on the Material Restrictions card in Nov 2026; EEK went in 2011).
+_RETIRED_CURRENCIES = frozenset({"eek", "dem", "frf", "itl", "esp", "nlg", "bef", "ats", "pte", "fim", "grd",
+                                 "iep", "luf", "sit", "skk", "lvl", "ltl", "cyp", "mtl", "hrk"})
 # Packaging-material codes collapsed into a single "Packaging" focus chip (EPR treats glass/metal as
 # packaging), so product categories (textiles, electronics, batteries…) aren't crowded out.
 _PACKAGING_MATERIALS = frozenset({"plastic_packaging", "paper_packaging", "glass", "metals"})
@@ -74,6 +78,8 @@ def _money_example(ev: dict) -> str | None:
     if val in (None, "", "None") or "percent" in u or "%" in u:
         return None
     if not any(t in u for t in _MONETARY):
+        return None
+    if _RETIRED_CURRENCIES & set(re.split(r"[^a-z]+", u)):   # units look like "EEK_per_kg"
         return None
     return f"{val} {unit.replace('_per_', '/').replace('_', ' ')}".strip()
 
@@ -106,6 +112,55 @@ def _principles_from_db(dsn: str | None) -> list[dict]:
     return [asdict(p) for p in aggregate_principles(signals)]
 
 
+def _applies_to(dsn: str) -> dict[str, dict]:
+    """Per lever: how many laws state it for ALL the packaging they cover, and the packaging materials and
+    formats it is aimed at, from the reviewed scope tags on the same live signals the members' guide
+    filters (tag_design_signal_scope.py). The lever's own bill materials can't do this: omnibus packaging
+    laws tag every material, so every card listed the same seven streams (website review, Nov 2026).
+    Labels come from app/synthesis/design_scope so the card reads like the members' filter chips."""
+    from app.synthesis.design_scope import PACKAGING_FORMS, PACKAGING_MATERIALS
+    from app.synthesis.design_store import LIVE_SIGNAL_SQL
+
+    with psycopg2.connect(dsn, sslmode="disable") as conn, conn.cursor() as cur:
+        cur.execute(f"""
+            SELECT s.lever, s.bill_id, coalesce(s.scope, 'general'), s.materials, s.forms
+            FROM bill_design_signal s JOIN bills b ON b.id = s.bill_id
+            WHERE {LIVE_SIGNAL_SQL} AND s.domain IN ('packaging', 'both') AND b.ce_relevant
+                  AND b.status <> 'repealed'""")
+        rows = cur.fetchall()
+
+    def _tags(v) -> list:
+        if isinstance(v, str):
+            try:
+                v = json.loads(v)
+            except json.JSONDecodeError:
+                return []
+        return v or []
+
+    general: dict[str, set] = {}
+    tagged: dict[str, dict[str, set]] = {}
+    for lever, bill_id, scope, mats, forms in rows:
+        if scope == "general":
+            general.setdefault(lever, set()).add(bill_id)
+            continue
+        bucket = tagged.setdefault(lever, {})
+        for m in _tags(mats):
+            if m in PACKAGING_MATERIALS:
+                bucket.setdefault(PACKAGING_MATERIALS[m], set()).add(bill_id)
+        for f in _tags(forms):
+            if f in PACKAGING_FORMS:
+                bucket.setdefault(PACKAGING_FORMS[f], set()).add(bill_id)
+
+    out = {}
+    for lever in {*general, *tagged}:
+        ranked = sorted(tagged.get(lever, {}).items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        out[lever] = {
+            "generalLaws": len(general.get(lever, ())),
+            "specific": [{"label": label, "laws": len(ids)} for label, ids in ranked[:6]],
+        }
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dsn", default=None,
@@ -133,6 +188,10 @@ def main() -> None:
             cur.execute("SELECT id, material_categories FROM bills WHERE id = ANY(%s)", (list(bill_ids),))
             for bid, mats in cur.fetchall():
                 mat_by_bill[bid] = mats or []
+
+    # "Applies to" from the signal scope tags. Needs the live signals, so only with --from-db; without it
+    # the card falls back to the material chips below.
+    applies_to = _applies_to(args.dsn) if args.from_db else {}
 
     levers_out = []
     all_bills, all_states = set(), set()
@@ -212,8 +271,9 @@ def main() -> None:
 
         # Fee-impact overlay (eco-modulation): this lever modulates a producer's EPR fee up (malus,
         # from `penalized` signals) or down (bonus, from `rewarded`). Set-fee jurisdictions (mostly
-        # EU/foreign, further along) show concrete amounts; the US is directional — fees are still
-        # being determined (Circular Action Alliance schedule), so it reads "rate TBD (CAA)".
+        # EU/foreign, further along) show concrete amounts. `usPending` is kept in the data but no longer
+        # rendered: CAA fees are in force in OR and CO, so the page states the US position once
+        # (dashboard-next/src/data/designGuideFees.ts) and per-lever sizes live there too.
         mod_ev = [e for p in ps if p.get("obligation_type") in ("penalized", "rewarded") for e in p["evidence"]]
         set_juris = sorted({e["state"] for e in mod_ev} - US_STATES)
         us_in_lever = bool({e["state"] for p in ps for e in p["evidence"]} & US_STATES)
@@ -240,6 +300,7 @@ def main() -> None:
             "headline": headline,
             "direction": direction,
             "focus": focus,
+            "appliesTo": applies_to.get(lever),
             "billCount": len(bills),
             "states": sorted(states),
             "evidence": evidence,
@@ -260,8 +321,9 @@ def main() -> None:
         "export interface FeeImpact {\n  malus: boolean;\n  bonus: boolean;\n"
         "  setJurisdictions: string[];\n  usPending: boolean;\n"
         "  examples: { jurisdiction: string; amount: string }[];\n}\n\n"
+        "export interface AppliesTo {\n  generalLaws: number;\n  specific: { label: string; laws: number }[];\n}\n\n"
         "export interface TeaserLever {\n  lever: string;\n  name: string;\n  headline: string;\n  direction: string;\n"
-        "  focus: string[];\n  billCount: number;\n  states: string[];\n"
+        "  focus: string[];\n  appliesTo?: AppliesTo | null;\n  billCount: number;\n  states: string[];\n"
         "  evidence: { state: string; bill: string; quote: string } | null;\n"
         "  examples: TeaserExample[];\n"
         "  feeImpact: FeeImpact | null;\n  bills: TeaserBill[];\n}\n\n"

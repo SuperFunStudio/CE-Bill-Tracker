@@ -1,8 +1,10 @@
 'use client';
 import { useState } from 'react';
 import type { TeaserBill, TeaserLever } from '@/data/designGuideTeaser';
+import { FEE_MAGNITUDE, isRetiredCurrency } from '@/data/designGuideFees';
 import { PrincipleIcon } from './leverVisuals';
 import { track } from '@/lib/analytics';
+import { jurisdictionLabel } from '@/lib/designGuide';
 
 interface PrincipleCardProps {
   lever: TeaserLever;
@@ -53,6 +55,13 @@ export function PrincipleCard({
   const shownBills = showAll ? ordered : ordered.slice(0, TOP_N);
   const orderNote = inScopeCount > 0 ? 'your regions first' : 'enacted, newest first';
   const title = displayName ?? lever.name;
+  // Fee effect, with a size where a program publishes one (designGuideFees), else where it's set.
+  const fee = lever.feeImpact;
+  const feeFact = FEE_MAGNITUDE[lever.lever];
+  const feeDir = fee ? (fee.malus && fee.bonus ? 'Raises or lowers fees' : fee.malus ? 'Raises fees' : fee.bonus ? 'Lowers fees' : null) : null;
+  const feeWhere = fee?.setJurisdictions ?? [];
+  const feeAmounts = (fee?.examples ?? []).filter(e => !isRetiredCurrency(e.amount));
+  const applies = lever.appliesTo;
   const examples =
     lever.examples.length > 0
       ? lever.examples
@@ -135,37 +144,68 @@ export function PrincipleCard({
             </ol>
 
             <div className="mt-auto space-y-3">
-              {lever.feeImpact && (lever.feeImpact.malus || lever.feeImpact.bonus) && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mr-1">Fees</span>
-                  {lever.feeImpact.malus && (
-                    <span className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted">
-                      ↑ Raises
-                    </span>
-                  )}
-                  {lever.feeImpact.bonus && (
-                    <span className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted">
-                      ↓ Lowers
-                    </span>
+              {(feeFact || feeDir) && (
+                <div>
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mb-1">Fees</p>
+                  {feeFact ? (
+                    <p className="text-sm text-ink-muted leading-snug">
+                      {feeFact.fact}{' '}
+                      <a
+                        href={feeFact.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => track('design_fee_source_open', { lever: lever.lever })}
+                        className="text-action text-xs hover:underline"
+                      >
+                        Source
+                      </a>
+                    </p>
+                  ) : (
+                    <p className="text-sm text-ink-muted leading-snug">
+                      {feeDir}
+                      {feeWhere.length > 0
+                        ? <> in {feeWhere.slice(0, 4).map(jurisdictionLabel).join(', ')}{feeWhere.length > 4 ? ` and ${feeWhere.length - 4} more` : ''}</>
+                        : ' under some packaging programs'}
+                      . The amount varies by program.
+                    </p>
                   )}
                 </div>
               )}
 
               <div>
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mb-1.5">Applies to</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {lever.focus.slice(0, 5).map(f => (
-                    <span
-                      key={f}
-                      className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted"
-                    >
-                      {f}
-                    </span>
-                  ))}
-                  {lever.focus.length > 5 && (
-                    <span className="text-xs text-ink-subtle px-1 py-0.5">+{lever.focus.length - 5}</span>
-                  )}
-                </div>
+                {applies && applies.specific.length > 0 ? (
+                  // From the obligations' own material and format tags: what this lever singles out,
+                  // beyond the packaging every law covers.
+                  <>
+                    {applies.generalLaws > 0 && (
+                      <p className="text-xs text-ink-subtle mb-1.5">
+                        All covered packaging in {applies.generalLaws} law{applies.generalLaws === 1 ? '' : 's'}, and specifically:
+                      </p>
+                    )}
+                    <div className="flex flex-wrap gap-1.5">
+                      {applies.specific.slice(0, 5).map(s => (
+                        <span key={s.label} className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted">
+                          {s.label} <span className="font-mono text-ink-subtle">{s.laws}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex flex-wrap gap-1.5">
+                    {lever.focus.slice(0, 5).map(f => (
+                      <span
+                        key={f}
+                        className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted"
+                      >
+                        {f}
+                      </span>
+                    ))}
+                    {lever.focus.length > 5 && (
+                      <span className="text-xs text-ink-subtle px-1 py-0.5">+{lever.focus.length - 5}</span>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -219,19 +259,21 @@ export function PrincipleCard({
               </blockquote>
             )}
 
-            {lever.feeImpact && (lever.feeImpact.setJurisdictions.length > 0 || lever.feeImpact.usPending) && (
+            {/* The fee effect's markets and any amounts the laws themselves state. The blanket
+                "US: rate TBD (CAA)" is gone: US fees are in force in some states, so the page says
+                where they stand once (US_PACKAGING_FEE_STATUS) instead of the same wrong line per card. */}
+            {(feeWhere.length > 0 || feeAmounts.length > 0) && (
               <p className="text-meta text-ink-subtle mb-3">
-                {lever.feeImpact.examples.length > 0 && (
+                {feeAmounts.length > 0 && (
                   <span className="text-ink-muted">
-                    {lever.feeImpact.examples.map(e => `${e.jurisdiction} ${e.amount}`).join(' · ')}
-                    {' · '}
+                    {feeAmounts.map(e => `${e.jurisdiction} ${e.amount}`).join(' · ')}
+                    {feeWhere.length > 0 ? ' · ' : ''}
                   </span>
                 )}
-                {lever.feeImpact.setJurisdictions.length > 0 && (
-                  <>Set in {lever.feeImpact.setJurisdictions.slice(0, 6).join(', ')}
-                    {lever.feeImpact.setJurisdictions.length > 6 ? ` +${lever.feeImpact.setJurisdictions.length - 6}` : ''}</>
+                {feeWhere.length > 0 && (
+                  <>Fee effect set in {feeWhere.slice(0, 6).join(', ')}
+                    {feeWhere.length > 6 ? ` +${feeWhere.length - 6}` : ''}</>
                 )}
-                {lever.feeImpact.usPending && <> · US: rate TBD (CAA)</>}
               </p>
             )}
 

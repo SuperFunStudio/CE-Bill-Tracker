@@ -2,15 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { SubscribeSection } from '@/components/about/SubscribeSection';
-// The same region count /pricing and /faq show. This page is static prose and can't read the live
-// corpus, so it shares the fallback constant instead of carrying its own number.
-import { CASE_STUDY, REGION_COUNT_FALLBACK } from '@/lib/tiers';
+import { CASE_STUDY } from '@/lib/tiers';
+// The same region count /faq and /methodology show, baked at build time (lib/siteCounts), so this
+// static page states the current figure without reading the live corpus.
+import { SITE_COUNTS } from '@/lib/siteCounts';
 
 export const metadata: Metadata = {
   title: 'About | Atlas Circular',
   description:
     `Atlas Circular is a research platform tracking circular economy legislation across ` +
-    `${REGION_COUNT_FALLBACK} regions, with a focus on what the rules mean for product and packaging ` +
+    `${SITE_COUNTS.regions} regions, with a focus on what the rules mean for product and packaging ` +
     'design. Developed by Kenny Arnold, formerly of the Ellen MacArthur Foundation.',
   alternates: { canonical: '/about/' },
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
-import { REGION_COUNT_FALLBACK } from '@/lib/tiers';
+import { SITE_COUNTS } from '@/lib/siteCounts';
 
 /**
  * Tier names below are READ FROM lib/tiers.ts, never typed in. Since 2026-11 the site quotes no
@@ -15,7 +15,7 @@ import { REGION_COUNT_FALLBACK } from '@/lib/tiers';
 export const metadata: Metadata = {
   title: 'FAQ | Atlas Circular',
   description:
-    `Common questions about Atlas Circular: coverage across ${REGION_COUNT_FALLBACK} regions, data ` +
+    `Common questions about Atlas Circular: coverage across ${SITE_COUNTS.regions} regions, data ` +
     'sources, classification, client engagements, alerts and the API.',
   alternates: { canonical: '/faq/' },
 };
@@ -38,7 +38,7 @@ const GROUPS: Group[] = [
         q: 'What is Atlas Circular?',
         a: (
           <>
-            A tracker for circular-economy law across {REGION_COUNT_FALLBACK} regions: the United States
+            A tracker for circular-economy law across {SITE_COUNTS.regions} regions: the United States
             (all 50 states and federal), the EU and its member states, and national law from Japan to
             Kenya to Chile. It covers extended producer responsibility (EPR), right to repair, deposit
             return, recycled content, labeling, disposal bans and related laws, filtered to the bills,

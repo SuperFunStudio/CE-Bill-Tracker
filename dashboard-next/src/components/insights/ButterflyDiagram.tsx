@@ -56,7 +56,7 @@ export const BUTTERFLY_NODES: NodeSpec[] = [
   { id: 'compost', name: 'Composting / anaerobic digestion', wing: 'bio', x: 295.4, y: 498.1, r: 38, label: 'Composting /\nanaerobic digestion', side: 'below', icon: 'sprout' },
   { id: 'extract', name: 'Biochemical feedstock', wing: 'bio', x: 334.9, y: 369.8, r: 32, label: 'Biochemical\nfeedstock', side: 'right', sub: 'extraction', icon: 'flask-conical' },
   { id: 'cascade', name: 'Cascades', wing: 'bio', x: 478, y: 486, r: 22, label: 'Cascades', side: 'above', icon: 'layers' },
-  { id: 'biogas', name: 'Biogas / energy recovery', wing: 'out', x: 139.4, y: 386.1, r: 26, label: 'Biogas', side: 'left', sub: 'out of scope', icon: 'flame', noSource: true },
+  { id: 'biogas', name: 'Biogas / energy recovery', wing: 'out', x: 139.4, y: 386.1, r: 26, label: 'Biogas', side: 'left', sub: 'not tracked', icon: 'flame', noSource: true },
 ];
 
 const BOXES: Array<{ y: number; title: string; step: ButterflyStepId | null; caption: string; icon: string }> = [
@@ -291,8 +291,8 @@ export function ButterflyDiagram({
         const ly = nd.side === 'below' ? nd.y + r + 18
           : nd.side === 'above' ? nd.y - r - 10 - (lines.length - 1) * 15 - (nd.sub ? 15 : 0)
           : nd.y - (lines.length - 1) * 7.5 + 4 - (nd.sub ? 7 : 0);
-        const tip = nd.wing === 'out' ? `${nd.name}: out of scope by design`
-          : nd.noSource ? `${nd.name}: a gap — no law found` : `${nd.name}: ${fmt(n)} ${unit}`;
+        const tip = nd.wing === 'out' ? `${nd.name}: not tracked (energy recovery is outside the Atlas scope)`
+          : nd.noSource ? `${nd.name}: no tracked law covers this step yet` : `${nd.name}: ${fmt(n)} ${unit}`;
         const clickable = !!onStepClick && !nd.noSource && n > 0;
         return (
           <g key={nd.id} {...(clickable ? stepHandlers(nd.id) : {})}>

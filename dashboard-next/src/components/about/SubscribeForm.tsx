@@ -3,11 +3,15 @@ import { useEffect, useState } from 'react';
 import { subscribe } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { formatInstrumentType } from '@/lib/utils';
-import { CheckIcon } from '@/components/ui/icons';
+import { CheckIcon, ChevronDownIcon } from '@/components/ui/icons';
 import { useScope } from '@/components/scope/ScopeContext';
-import { MATERIAL_CATEGORIES, MultiSelect } from '@/components/bills/BillFilters';
+import { MultiSelect } from '@/components/bills/BillFilters';
 import { jurisdictionsFor } from '@/lib/jurisdictions';
 import { REGION_CODES, regionLabel } from '@/components/insights/RegionFilter';
+import {
+  HORIZONS, ROLES, STREAMS, STREAM_KEYS, isHorizon, isRole, streamMaterials,
+  type Horizon, type Role, type Stream,
+} from '@/lib/producerProfile';
 
 // Policy "topics" a reader can follow — the tracked circular-economy instruments
 // (see app/classification instrument_type enum). Order mirrors the About copy.
@@ -36,6 +40,38 @@ function subJurisdictions(region: string): [string, string][] {
     .sort((a, b) => a[1].localeCompare(b[1]));
 }
 
+/** One optional single-choice question (business shape, horizon), styled like the dropdowns beside it. */
+function SingleSelect({
+  id, label, value, onChange, options, placeholder,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  options: [string, string][];
+  placeholder: string;
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="field-label">{label}</label>
+      <div className="relative">
+        <select
+          id={id}
+          value={value}
+          onChange={e => onChange(e.target.value)}
+          className={`w-full appearance-none cursor-pointer rounded-none border-0 border-b border-ink bg-transparent pl-0 pr-5 py-1 text-sm focus:outline-none focus:border-action ${
+            value ? 'text-ink' : 'text-ink-subtle'
+          }`}
+        >
+          <option value="">{placeholder}</option>
+          {options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}
+        </select>
+        <ChevronDownIcon className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-ink-subtle text-sm" />
+      </div>
+    </div>
+  );
+}
+
 export interface SubscribeFormPrefill {
   /** US state codes to preselect (e.g. the Packaging Studio's chosen markets). */
   usStates?: string[];
@@ -49,7 +85,17 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
   const [email, setEmail] = useState('');
   const [organization, setOrganization] = useState('');
   const [topics, setTopics] = useState<string[]>([]);
-  const [materials, setMaterials] = useState<string[]>([]);
+  // The Producer Check questions (lib/producerProfile), asked here in the same words as the stepper:
+  // what you make (streams), where you sell (Regions, below), and how you're set up and why you're
+  // asking (role, horizon). Streams expand into the material categories the alert matcher filters on.
+  const [streams, setStreams] = useState<Stream[]>([]);
+  const [role, setRole] = useState<Role | null>(null);
+  const [horizon, setHorizon] = useState<Horizon | null>(null);
+  // Material categories that came in from a host page or the saved scope without a matching stream
+  // (the Packaging Studio's spec materials, an Explore material filter). Kept and shown, never dropped.
+  const [extraMaterials, setExtraMaterials] = useState<string[]>([]);
+  const impliedMaterials = streamMaterials(streams);
+  const materials = [...impliedMaterials, ...extraMaterials.filter(m => !impliedMaterials.includes(m))];
   const [regionSel, setRegionSel] = useState<Record<string, RegionSel>>(() =>
     Object.fromEntries(
       // Nothing preselected = every region (empty region_scope). Preselecting the US undersold global
@@ -65,7 +111,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
 
   // Prefill jurisdictions + materials from the reader's saved personalization scope (US states), so
   // "make this mine" → "alert me about exactly this" is one step. Both remain editable below.
-  const { ready, scope } = useScope();
+  const { ready, scope, saveAndClose } = useScope();
   const [prefilled, setPrefilled] = useState(false);
   useEffect(() => {
     if (prefilled) return;
@@ -78,11 +124,12 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
       if (prefill.usStates?.length) {
         setRegionSel(prev => ({ ...prev, US: { included: true, all: false, codes: prefill.usStates! } }));
       }
-      if (prefill.materials?.length) setMaterials(prefill.materials);
+      if (prefill.materials?.length) setExtraMaterials(prefill.materials);
       setPrefilled(true);
       return;
     }
-    if (ready && (scope.regions.length > 0 || scope.states.length > 0 || scope.materials.length > 0)) {
+    if (ready && (scope.regions.length > 0 || scope.states.length > 0 || scope.materials.length > 0
+      || scope.streams.length > 0 || scope.role || scope.horizon)) {
       // Every region the reader follows, not just the US. A scope of "Japan" used to prefill nothing
       // here, so the one reader who had already told us exactly what they cared about got the blank
       // form. US is special only in carrying sub-codes: its states narrow it, every other region is
@@ -103,7 +150,11 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           return next;
         });
       }
-      if (scope.materials.length > 0) setMaterials(scope.materials);
+      setStreams(scope.streams);
+      const implied = streamMaterials(scope.streams);
+      setExtraMaterials(scope.materials.filter(m => !implied.includes(m)));
+      setRole(scope.role);
+      setHorizon(scope.horizon);
       setPrefilled(true);
     }
   }, [ready, prefilled, scope, prefill]);
@@ -160,9 +211,30 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
         instrument_types: topics.length === 0 ? ['ALL'] : topics,
         material_categories: materials.length === 0 ? ['ALL'] : materials,
       });
+      // The Producer Check answers have no column on the subscription row; they live on the reader's
+      // Scope (account prefs, or /anon-scope for a signed-out visitor), the same record the stepper
+      // writes, so the site shows them their own streams and markets first. Only written when one of
+      // the questions was answered, and merged, so a blank question never wipes a saved answer.
+      if (streams.length > 0 || role || horizon) {
+        const formRegions = ALL_REGION_CODES.filter(c => regionSel[c]?.included);
+        const formStates = usSel?.included && !usSel.all ? usSel.codes : [];
+        saveAndClose({
+          ...scope,
+          regions: formRegions.length > 0 ? formRegions : scope.regions,
+          states: formRegions.length > 0 ? formStates : scope.states,
+          streams: streams.length > 0 ? streams : scope.streams,
+          materials: materials.length > 0 ? materials : scope.materials,
+          role: role ?? scope.role,
+          horizon: horizon ?? scope.horizon,
+        });
+      }
       track('subscribe', {
         topics_count: topics.length,
         materials_count: materials.length,
+        streams_count: streams.length,
+        // Closed enums from lib/producerProfile, never free text (lib/analytics PII rule).
+        role: role ?? 'unanswered',
+        horizon: horizon ?? 'unanswered',
         regions_count: Object.keys(region_scope).length,
         has_organization: organization.trim().length > 0,
         // The funnel now has two steps, and only the second one produces a subscriber. Reporting
@@ -229,11 +301,11 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           placeholder="All regions"
         />
         <MultiSelect
-          label="Materials & Products"
-          values={materials}
-          onChange={setMaterials}
-          options={MATERIAL_CATEGORIES.map(m => ({ value: m, label: formatMaterial(m) }))}
-          placeholder="All materials"
+          label="What you make"
+          values={streams}
+          onChange={vals => setStreams(vals as Stream[])}
+          options={STREAM_KEYS.map(s => ({ value: s, label: STREAMS[s].label }))}
+          placeholder="All products"
         />
         <MultiSelect
           label="Topics"
@@ -243,8 +315,41 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           placeholder="All topics"
         />
       </div>
+      {extraMaterials.length > 0 && (
+        <p className="text-ink-muted text-xs">
+          Also following: {extraMaterials.map(formatMaterial).join(', ')}.{' '}
+          <button
+            type="button"
+            onClick={() => setExtraMaterials([])}
+            className="text-action hover:underline"
+          >
+            Clear
+          </button>
+        </p>
+      )}
+
+      {/* The rest of the Producer Check: optional, one choice each. They don't narrow the emails;
+          they tell us which part of a law applies to you and which updates to lead with. */}
+      <div className="grid gap-x-6 gap-y-4 sm:grid-cols-3">
+        <SingleSelect
+          id="subscribe-role"
+          label="Your business"
+          value={role ?? ''}
+          onChange={v => setRole(isRole(v) ? v : null)}
+          options={Object.entries(ROLES)}
+          placeholder="Optional"
+        />
+        <SingleSelect
+          id="subscribe-horizon"
+          label="What you need it for"
+          value={horizon ?? ''}
+          onChange={v => setHorizon(isHorizon(v) ? v : null)}
+          options={Object.entries(HORIZONS)}
+          placeholder="Optional"
+        />
+      </div>
       <p className="text-ink-subtle text-xs">
-        Leave a field empty to follow all of it.
+        Leave a field empty to follow all of it. Your answers also set which laws the site shows you first.
         {regionSel['EU']?.included && ' The EU entry covers EU-wide measures only. Select member states separately.'}
       </p>
 

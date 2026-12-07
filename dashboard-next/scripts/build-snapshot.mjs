@@ -157,6 +157,35 @@ async function bakeBillPages(bills) {
   }
 }
 
+/**
+ * Writes .build-data/site-counts.json: the headline counts the static HTML prints before JavaScript
+ * runs (search engines and AI crawlers read that HTML, and used to see "0 measures" and stale
+ * fallbacks). next.config.mjs inlines the file as NEXT_PUBLIC_SITE_COUNTS; src/lib/siteCounts.ts
+ * reads it. Each count uses the SAME definition as the client-side counter it seeds:
+ *  - relevant: rows in the corpus snapshot (useBills ce_relevant, regions=all; Explore, Methodology).
+ *  - lawsInForce: sum of /bills/laws-in-force (distinct laws, amending acts excluded; the globe).
+ *  - regions: distinct regions in /bills/laws-in-force (Methodology, About, FAQ, pricing).
+ * A count that can't be fetched is left out, and the page keeps its hand-set fallback.
+ */
+async function bakeSiteCounts(corpus) {
+  const counts = {};
+  if (corpus) counts.relevant = corpus.length;
+  try {
+    const points = await fetchJsonRetry('/bills/laws-in-force');
+    if (!Array.isArray(points) || points.length === 0) throw new Error('empty response');
+    counts.lawsInForce = points.reduce((s, p) => s + (p.count ?? 0), 0);
+    counts.regions = new Set(points.map(p => p.region)).size;
+  } catch (err) {
+    console.warn(`[snapshot] ✗ laws-in-force counts: ${err.message}; pages keep their fallbacks`);
+  }
+  await mkdir(resolve(ROOT, '.build-data'), { recursive: true });
+  await writeFile(
+    resolve(ROOT, '.build-data', 'site-counts.json'),
+    JSON.stringify({ generated_at: new Date().toISOString(), api: API, counts }),
+  );
+  console.log(`[snapshot] ✓ site counts: ${JSON.stringify(counts)} -> .build-data/site-counts.json`);
+}
+
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
   console.log(`[snapshot] source API: ${API}`);
@@ -203,6 +232,8 @@ async function main() {
   } else {
     await rm(resolve(BILL_DATA_DIR, '..'), { recursive: true, force: true });
   }
+  // After the bill bake, which clears .build-data/ before it writes.
+  await bakeSiteCounts(corpus);
   if (ok === 0) {
     // Nothing fetched — surface a non-zero exit so the build log flags it, but the
     // cloudbuild step swallows it with `|| true` so the deploy still proceeds.

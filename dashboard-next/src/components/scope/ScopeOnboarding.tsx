@@ -419,7 +419,7 @@ export function ScopeOnboarding() {
                 onClick={door?.id === 'ops' ? saveAndFees : saveAndExplore}
                 className="min-h-[44px] rounded-md bg-action px-5 text-sm font-semibold text-on-action hover:bg-action-hover"
               >
-                {door?.id === 'ops' ? 'See my fees and obligations →' : 'Show my laws →'}
+                {door?.id === 'ops' ? `See ${DOORS.ops.landingLabel} →` : 'Show my laws →'}
               </button>
             </>
           )}

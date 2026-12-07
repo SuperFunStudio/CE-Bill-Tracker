@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { ThemeProvider } from './ThemeContext';
 import { RegionProvider } from './RegionContext';
 import { ScopeProvider } from '@/components/scope/ScopeContext';
+import { ScopeRegionBridge } from '@/components/scope/ScopeRegionBridge';
 import { AuthProvider } from '@/components/auth/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { FarewellModal } from '@/components/auth/FarewellModal';
@@ -44,7 +45,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             <BetaProvider>
               <RegionProvider>
                 <ScopeProvider>
-                  {children}
+                  <ScopeRegionBridge>{children}</ScopeRegionBridge>
                 </ScopeProvider>
               </RegionProvider>
             </BetaProvider>

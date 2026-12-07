@@ -10,6 +10,8 @@ import { ButterflyExplorer } from './ButterflyExplorer';
 import { CountrySummary } from './CountrySummary';
 import { track } from '@/lib/analytics';
 import { formatCount } from '@/lib/format';
+import { useRegion } from '@/components/layout/RegionContext';
+import { DOORS_LAYOUT } from '@/lib/doors';
 
 /**
  * Insights "Butterfly" tab: where a jurisdiction's law sits on the circular-economy butterfly.
@@ -78,7 +80,12 @@ const BOX_ROWS: Array<[string, string]> = [['parts', 'Parts manufacturer · chem
 export function InsightsButterfly() {
   const [mode, setMode] = useState<'one' | 'compare'>('one');
   const [status, setStatus] = useState<ButterflyStatus>('enacted');
-  const [regions, setRegions] = useState<string[]>([]);
+  // In the doors layout the scope bar under the nav picks the regions (ScopeRegionBridge), so the
+  // butterfly follows it rather than keeping a second picker of its own.
+  const [localRegions, setLocalRegions] = useState<string[]>([]);
+  const site = useRegion();
+  const regions = DOORS_LAYOUT ? site.regions : localRegions;
+  const setRegions = DOORS_LAYOUT ? site.setRegions : setLocalRegions;
   const [a, setA] = useState('FR');
   const [b, setB] = useState('DE');
 
@@ -107,7 +114,7 @@ export function InsightsButterfly() {
         <Seg label="View" value={mode} onChange={setModeTracked} options={[['one', 'One region'], ['compare', 'Compare two']]} />
         <Seg label="Status" value={status} onChange={setStatus} options={[['enacted', 'In force'], ['all', 'All bills']]} />
         {mode === 'one' ? (
-          <RegionFilter selected={regions} onChange={setRegions} variant="toolbar" />
+          DOORS_LAYOUT ? null : <RegionFilter selected={regions} onChange={setRegions} variant="toolbar" />
         ) : (
           <>
             <RegionSelect id="bf-a" label="A" value={a} onChange={v => { setA(v); track('insights_butterfly_compare', { a: v, b }); }} />
@@ -120,7 +127,7 @@ export function InsightsButterfly() {
         <div className="space-y-3">
           <p className="text-sm text-ink-muted">
             {oneBills
-              ? <><span className="font-mono text-ink">{formatCount(inScope)}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched categories have no law. Select a category to see its bills.{regions.length !== 1 && ' Pick one country for its summary.'}</>
+              ? <><span className="font-mono text-ink">{formatCount(inScope)}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched categories have no law. Select a category to see its bills.{regions.length !== 1 && (DOORS_LAYOUT ? ' Pick one country in the bar above for its summary.' : ' Pick one country for its summary.')}</>
               : 'Loading…'}
           </p>
           {regions.length === 1 && <CountrySummary code={regions[0]} bills={allBills ?? null} />}

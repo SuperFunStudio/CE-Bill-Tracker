@@ -109,6 +109,12 @@ export function normalizeScope(scope: Scope): Scope {
   return scope;
 }
 
+/** The scope with its regions replaced, as the scope bar's region picker sets them. US states only
+ *  narrow within the US, so they go when the US does (otherwise normalizeScope would put it back). */
+export function withRegions(scope: Scope, regions: string[]): Scope {
+  return { ...scope, regions, states: regions.includes('US') ? scope.states : [] };
+}
+
 export function saveScope(scope: Scope): void {
   if (typeof window === 'undefined') return;
   try {

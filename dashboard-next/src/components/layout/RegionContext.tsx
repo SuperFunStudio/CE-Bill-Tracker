@@ -75,15 +75,27 @@ export function RegionProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('regions', r.join(','));
   };
 
-  const regionsParam = regions.length ? regions.join(',') : undefined;
-  const region = primaryOf(regions);
-  const isUsView = regions.length === 0 || regions.includes('US');
+  return <RegionContext.Provider value={regionValue(regions, setRegions)}>{children}</RegionContext.Provider>;
+}
 
-  return (
-    <RegionContext.Provider value={{ regions, setRegions, regionsParam, region, isUsView, def: regionDef(region) }}>
-      {children}
-    </RegionContext.Provider>
-  );
+function regionValue(regions: string[], setRegions: (r: string[]) => void): RegionCtx {
+  const region = primaryOf(regions);
+  return {
+    regions,
+    setRegions,
+    regionsParam: regions.length ? regions.join(',') : undefined,
+    region,
+    isUsView: regions.length === 0 || regions.includes('US'),
+    def: regionDef(region),
+  };
+}
+
+/** Replaces the region selection for everything below it. The doors layout uses it to make the
+ *  reader's scope the one region filter on every page (components/scope/ScopeRegionBridge). */
+export function RegionOverride({
+  regions, setRegions, children,
+}: { regions: string[]; setRegions: (r: string[]) => void; children: React.ReactNode }) {
+  return <RegionContext.Provider value={regionValue(regions, setRegions)}>{children}</RegionContext.Provider>;
 }
 
 export function useRegion() {

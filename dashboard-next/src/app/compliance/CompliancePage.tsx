@@ -13,6 +13,8 @@ import { DeadlinesTabs } from '@/components/compliance/DeadlinesTabs';
 import { ComplianceChecker } from '@/components/compliance/ComplianceChecker';
 import { ProducerAttributionPanel } from '@/components/compliance/ProducerAttributionPanel';
 import { RegionFilter } from '@/components/insights/RegionFilter';
+import { useRegion } from '@/components/layout/RegionContext';
+import { DOORS_LAYOUT } from '@/lib/doors';
 import { LockIcon } from '@/components/ui/icons';
 import { deadlineInScope, scopeJurisdictionCodes, isEmptyScope } from '@/lib/scope';
 import { formatDate, daysUntil, downloadCsv, STATE_NAMES } from '@/lib/utils';
@@ -60,7 +62,12 @@ export default function CompliancePage() {
   // Region scope for the calendar. Empty = All regions (spans US + EU + every foreign jurisdiction) —
   // the deadline endpoints default to US-only otherwise, which hid the EU/UK/foreign deadlines (e.g.
   // PPWR's 12 Aug 2026). One pick -> single region; 2+ -> the `regions` CSV param.
-  const [selectedRegions, setSelectedRegions] = useState<string[]>([]);
+  // In the doors layout the scope bar under the nav is the region filter (ScopeRegionBridge), so the
+  // calendar reads the site-wide selection instead of keeping its own.
+  const [localRegions, setLocalRegions] = useState<string[]>([]);
+  const siteRegions = useRegion();
+  const selectedRegions = DOORS_LAYOUT ? siteRegions.regions : localRegions;
+  const setSelectedRegions = DOORS_LAYOUT ? siteRegions.setRegions : setLocalRegions;
   const [includePast, setIncludePast] = useState(false);
   const [showAllLater, setShowAllLater] = useState(false);
   const [selected, setSelected] = useState<DeadlineSummary | null>(null);
@@ -234,7 +241,7 @@ export default function CompliancePage() {
           entirely — the "set your scope" button vanished the moment a scope was set, and the note
           below pointed at a scope bar that only ever existed on Explore. Pick a jurisdiction with no
           deadlines and you landed on an empty page with no control left to undo it. */}
-      {hasScope ? (
+      {DOORS_LAYOUT ? null : hasScope ? (
         <div className="-mx-6 -mt-3">
           <ScopeBar />
         </div>
@@ -257,7 +264,7 @@ export default function CompliancePage() {
             ))}
           </select>
         </label>
-        <RegionFilter selected={selectedRegions} onChange={setSelectedRegions} />
+        {!DOORS_LAYOUT && <RegionFilter selected={selectedRegions} onChange={setSelectedRegions} />}
         <label className="flex items-center gap-1.5 text-xs text-ink-subtle uppercase tracking-wider">
           State
           <select value={stateFilter} onChange={e => setStateFilter(e.target.value)} className={controlCls}>

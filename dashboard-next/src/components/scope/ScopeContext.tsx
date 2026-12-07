@@ -24,6 +24,8 @@ interface ScopeContextValue {
   editorDoor: DoorId | null;
   /** Save a scope and close the modal. A non-empty scope turns scoping on. */
   saveAndClose: (s: Scope) => void;
+  /** Change the scope in place (the scope bar's product and region pickers), without the editor. */
+  updateScope: (s: Scope) => void;
   /** First-run "skip — show everything": records configuration without a scope. */
   skip: () => void;
   setScoped: (v: boolean) => void;
@@ -46,6 +48,7 @@ const ScopeContext = createContext<ScopeContextValue>({
   editorReason: 'edit',
   editorDoor: null,
   saveAndClose: () => {},
+  updateScope: () => {},
   skip: () => {},
   setScoped: () => {},
   openEditor: () => {},
@@ -157,6 +160,18 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
     [persist],
   );
 
+  const updateScope = useCallback(
+    (raw: Scope) => {
+      const s = normalizeScope(raw);
+      saveScope(s);
+      setScope(s);
+      setIsConfigured(true);
+      setScoped(!isEmptyScope(s));
+      persist({ scope: s, isConfigured: true, scoped: !isEmptyScope(s) });
+    },
+    [persist],
+  );
+
   const skip = useCallback(() => {
     saveScope(EMPTY_SCOPE);
     setScope(EMPTY_SCOPE);
@@ -222,13 +237,14 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
       editorReason,
       editorDoor,
       saveAndClose,
+      updateScope,
       skip,
       setScoped: setScopedPersist,
       openEditor,
       closeEditor: () => setEditorOpen(false),
       reset,
     }),
-    [ready, scope, isConfigured, scoped, editorOpen, editorReason, editorDoor, saveAndClose, skip, setScopedPersist, openEditor, reset],
+    [ready, scope, isConfigured, scoped, editorOpen, editorReason, editorDoor, saveAndClose, updateScope, skip, setScopedPersist, openEditor, reset],
   );
 
   return <ScopeContext.Provider value={value}>{children}</ScopeContext.Provider>;

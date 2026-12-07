@@ -14,6 +14,7 @@ import { MaterialRegimeMap } from '@/components/insights/MaterialRegimeMap';
 import { InsightsButterfly } from '@/components/insights/InsightsButterfly';
 import { useRegion } from '@/components/layout/RegionContext';
 import { RegionFilter } from '@/components/insights/RegionFilter';
+import { DOORS_LAYOUT } from '@/lib/doors';
 import { useAuth } from '@/components/auth/AuthContext';
 import { LockIcon } from '@/components/ui/icons';
 import { fetchBillTimeline } from '@/lib/api';
@@ -297,10 +298,12 @@ export default function InsightsPage() {
               sat above every tab and changed three charts out of a dozen — so on the tabs it did
               nothing it was noise, and on the tabs it DID something the effect was invisible. */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-rule bg-bg px-4 py-3">
-            <RegionFilter selected={regions} onChange={setRegions} />
+            {!DOORS_LAYOUT && <RegionFilter selected={regions} onChange={setRegions} />}
             <p className="text-xs text-ink-subtle">
               {regions.length === 0
-                ? 'All regions combined. Select regions to compare their trajectories.'
+                ? DOORS_LAYOUT
+                  ? 'All regions combined. Pick regions in the bar above to compare their trajectories.'
+                  : 'All regions combined. Select regions to compare their trajectories.'
                 : 'Filters the chart below only; other tabs use the whole corpus.'}
             </p>
             {regions.length > 0 && (

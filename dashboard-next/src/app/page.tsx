@@ -633,12 +633,12 @@ export default function HomePage() {
             resinOptions={resinOptions}
             trailing={
               <>
-                <button
+                {!DOORS_LAYOUT && <button
                   onClick={() => { track('cta_click', { entry_source: 'explore_scope' }); openScopeEditor(); }}
                   className="h-8 text-sm text-ink-muted transition-colors hover:text-ink hover:underline underline-offset-2"
                 >
                   Set scope
-                </button>
+                </button>}
                 <button
                   onClick={handleExport}
                   disabled={tableBills.length === 0}
@@ -654,8 +654,9 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Active-scope strip (renders only when a personalization scope is set). */}
-      <ScopeBar />
+      {/* Active-scope strip (renders only when a personalization scope is set). The doors layout's
+          scope bar under the nav already is this strip. */}
+      {!DOORS_LAYOUT && <ScopeBar />}
 
       {/* Facet-bridge notice: what the term matched beyond the literal words, and an offer to make
           it a real filter. Only shown when the bridge actually pulled bills in (facetOnlyCount > 0),

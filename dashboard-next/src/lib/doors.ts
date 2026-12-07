@@ -38,6 +38,7 @@ export interface Door {
   offer: { plan: 'snapshot' | 'outlook'; label: string; pitch: string; cta: string };
 }
 
+const DASHBOARD: DoorPage = { href: '/dashboard', label: 'Dashboard' };
 const EXPLORE: DoorPage = { href: '/', label: 'Explore' };
 const DEADLINES: DoorPage = { href: '/compliance', label: 'Upcoming Deadlines', short: 'Deadlines' };
 
@@ -48,9 +49,9 @@ export const DOORS: Record<DoorId, Door> = {
     short: 'Ops & finance',
     headline: 'See which EPR rules affect your products.',
     subhead: 'Stay ahead of advancing deadlines: who pays, how much and by when, market by market.',
-    landing: '/producer-check',
-    landingLabel: 'my fees and obligations',
-    pages: [EXPLORE, { href: '/producer-check', label: 'Fees & obligations', short: 'Fees' }, DEADLINES],
+    landing: '/dashboard',
+    landingLabel: 'my dashboard',
+    pages: [DASHBOARD, EXPLORE, { href: '/producer-check', label: 'Fees & obligations', short: 'Fees' }, DEADLINES],
     productOptional: false,
     offer: {
       plan: 'snapshot',
@@ -65,9 +66,10 @@ export const DOORS: Record<DoorId, Door> = {
     short: 'Policy & compliance',
     headline: 'Understand how regions are enabling a circular economy.',
     subhead: 'Trends, rankings, deadlines and court cases across every region we track, each linked to its source.',
-    landing: '/insights',
-    landingLabel: 'Insights',
+    landing: '/dashboard',
+    landingLabel: 'my dashboard',
     pages: [
+      DASHBOARD,
       EXPLORE,
       { href: '/insights', label: 'Insights' },
       { href: '/states', label: 'Rankings' },
@@ -88,9 +90,9 @@ export const DOORS: Record<DoorId, Door> = {
     short: 'Design & engineering',
     headline: 'Translate policy into design requirements.',
     subhead: 'What the rules ask of your materials and formats, which design changes lower your fees, and where they bite first.',
-    landing: '/design-guide',
-    landingLabel: 'the Design Guide',
-    pages: [EXPLORE, { href: '/design-guide', label: 'Design Guide' }],
+    landing: '/dashboard',
+    landingLabel: 'my dashboard',
+    pages: [DASHBOARD, EXPLORE, { href: '/design-guide', label: 'Design Guide' }],
     productOptional: false,
     offer: {
       plan: 'snapshot',
@@ -102,7 +104,17 @@ export const DOORS: Record<DoorId, Door> = {
 };
 
 /** The line every door shares. */
-export const DOOR_HOOK = 'Choose your product and set your scope to get started.';
+export const DOOR_HOOK = 'Set your scope to get started: what you make and where you sell it.';
+
+/** Pages that read the reader's scope, and so carry the scope bar (product + regions) under the nav.
+ *  Elsewhere (bill pages, profiles, about, legal) the bar would promise a filter the page doesn't apply. */
+const SCOPE_BAR_PATHS = ['/', '/dashboard', '/producer-check', '/compliance', '/insights', '/states', '/design-guide'];
+
+export function hasScopeBar(pathname: string | null | undefined): boolean {
+  if (!DOORS_LAYOUT || !pathname) return false;
+  const p = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+  return SCOPE_BAR_PATHS.includes(p);
+}
 
 /** Pages outside the three doors: admin-only in the doors layout (code kept, so they can come back).
  *  Bill pages, jurisdiction profiles, account, legal and the engagement pages stay public. */

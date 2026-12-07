@@ -1,40 +1,37 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { DOORS, DOOR_HOOK, DOOR_IDS, type DoorId } from '@/lib/doors';
 import { SITE_COUNTS } from '@/lib/siteCounts';
 import { formatCount } from '@/lib/format';
 import { track } from '@/lib/analytics';
+import { isEmptyScope } from '@/lib/scope';
+import { useScope } from '@/components/scope/ScopeContext';
+import { ChevronRightIcon } from '@/components/ui/icons';
 
 /**
  * The home page's first screen in the doors layout (lib/doors): three doors, one per reader, each
- * opening the same hook — choose your product and set your scope — and landing on that door's pages.
+ * opening the same hook (set your scope: what you make, where you sell) and landing on that reader's
+ * dashboard.
  *
- * Two variants, to compare on the dev site (founder, 2026-12-07):
- *  - 'grid'   all three doors visible at once (the default);
- *  - 'slides' one door at a time, rotating, with the three audiences as tabs.
- * Pick with ?home=grid | ?home=slides; the choice sticks on this device so a tester can move around.
+ * Two variants were compared on the dev site; the founder picked the rotating slides (2026-12-07), so
+ * they are the default. The all-visible grid stays reachable with ?home=grid, for that visit only.
  */
 export type DoorsVariant = 'grid' | 'slides';
-const VARIANT_KEY = 'atlas-home-variant';
 const ROTATE_MS = 7000;
 
 function useDoorsVariant(): DoorsVariant {
-  const [v, setV] = useState<DoorsVariant>('grid');
+  const [v, setV] = useState<DoorsVariant>('slides');
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get('home');
-    if (q === 'grid' || q === 'slides') {
-      window.localStorage.setItem(VARIANT_KEY, q);
-      setV(q);
-      return;
-    }
-    const saved = window.localStorage.getItem(VARIANT_KEY);
-    if (saved === 'grid' || saved === 'slides') setV(saved);
+    if (new URLSearchParams(window.location.search).get('home') === 'grid') setV('grid');
   }, []);
   return v;
 }
 
 export function DoorsHome({ onOpen, onBrowse }: { onOpen: (door: DoorId) => void; onBrowse: () => void }) {
   const variant = useDoorsVariant();
+  const { ready, scope } = useScope();
+  const returning = ready && !isEmptyScope(scope);
   useEffect(() => { track('home_doors_view', { variant }); }, [variant]);
 
   const open = (id: DoorId, where: string) => {
@@ -50,6 +47,14 @@ export function DoorsHome({ onOpen, onBrowse }: { onOpen: (door: DoorId) => void
         </p>
         {variant === 'grid' ? <Grid open={open} /> : <Slides open={open} />}
         <p className="mt-8 text-sm text-ink-muted">
+          {returning && (
+            <>
+              <Link href="/dashboard" className="font-semibold text-action hover:underline">
+                Go to your dashboard →
+              </Link>
+              <span className="mx-2 text-rule" aria-hidden>|</span>
+            </>
+          )}
           Not sure yet?{' '}
           <button
             type="button"
@@ -85,7 +90,7 @@ function Grid({ open }: { open: (id: DoorId, where: string) => void }) {
               <span className="font-serif text-2xl leading-snug text-ink">{d.headline}</span>
               <span className="text-[15px] leading-snug text-ink-muted">{d.subhead}</span>
               <span className="mt-auto pt-2 text-sm font-semibold text-action">
-                Choose your product <span aria-hidden>→</span>
+                Set your scope <span aria-hidden>→</span>
               </span>
             </button>
           );
@@ -97,62 +102,82 @@ function Grid({ open }: { open: (id: DoorId, where: string) => void }) {
 
 function Slides({ open }: { open: (id: DoorId, where: string) => void }) {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [hovering, setHovering] = useState(false);
-  const reduced = useRef(false);
+  // Rotation runs until the reader takes over: any tab or arrow press stops it for good (WCAG 2.2.2:
+  // the reader can stop the movement), and hovering or focusing the slide holds it. Reduced motion
+  // never starts it.
+  const [auto, setAuto] = useState(false);
+  const [held, setHeld] = useState(false);
+  const started = useRef(false);
   useEffect(() => {
-    reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced.current) setPaused(true);
+    if (started.current) return;
+    started.current = true;
+    setAuto(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
 
-  const go = useCallback((n: number, how: string) => {
-    setI((n + DOOR_IDS.length) % DOOR_IDS.length);
-    if (how !== 'auto') track('home_doors_slide', { to: DOOR_IDS[(n + DOOR_IDS.length) % DOOR_IDS.length], how });
-  }, []);
-
-  // Auto-advance, held while the reader hovers or focuses the slide, or after they pause it (WCAG 2.2.2).
-  useEffect(() => {
-    if (paused || hovering) return;
-    const t = setTimeout(() => go(i + 1, 'auto'), ROTATE_MS);
-    return () => clearTimeout(t);
-  }, [i, paused, hovering, go]);
+  const n = DOOR_IDS.length;
+  const go = (to: number, how: 'tab' | 'prev' | 'next') => {
+    const k = (to + n) % n;
+    setI(k);
+    setAuto(false);
+    track('home_doors_slide', { to: DOOR_IDS[k], how });
+  };
 
   const d = DOORS[DOOR_IDS[i]];
+  const arrow = 'flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink';
   return (
     <div
       className="mt-6"
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      onFocus={() => setHovering(true)}
-      onBlur={() => setHovering(false)}
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={() => setHeld(false)}
     >
-      <div role="tablist" aria-label="Who it's for" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-rule">
-        {DOOR_IDS.map((id, n) => (
-          <button
-            key={id}
-            role="tab"
-            aria-selected={n === i}
-            aria-controls="door-slide"
-            onClick={() => go(n, 'tab')}
-            className={`-mb-px border-b-2 py-2 text-sm transition-colors ${
-              n === i ? 'border-action text-ink font-semibold' : 'border-transparent text-ink-muted hover:text-ink'
-            }`}
-          >
-            {DOORS[id].short}
+      <div className="flex items-end gap-4 border-b border-rule">
+        <div role="tablist" aria-label="Who it's for" className="flex flex-wrap gap-x-6 gap-y-2">
+          {DOOR_IDS.map((id, k) => (
+            <button
+              key={id}
+              role="tab"
+              aria-selected={k === i}
+              aria-controls="door-slide"
+              onClick={() => go(k, 'tab')}
+              className={`relative -mb-px border-b-2 py-2 text-sm transition-colors ${
+                k !== i
+                  ? 'border-transparent text-ink-muted hover:text-ink'
+                  : `font-semibold text-ink ${auto ? 'border-transparent' : 'border-action'}`
+              }`}
+            >
+              {DOORS[id].short}
+              {/* While rotating, the active tab's underline fills over the slide's time; the slide
+                  advances when it is full. Paused while held, so the line and the timing agree. */}
+              {k === i && auto && (
+                <span
+                  key={i}
+                  aria-hidden
+                  onAnimationEnd={() => setI(x => (x + 1) % n)}
+                  className="absolute inset-x-0 -bottom-[2px] h-[2px] origin-left bg-action"
+                  style={{
+                    animation: `door-progress ${ROTATE_MS}ms linear forwards`,
+                    animationPlayState: held ? 'paused' : 'running',
+                  }}
+                />
+              )}
+            </button>
+          ))}
+        </div>
+        <div className="ml-auto flex shrink-0 gap-2 pb-1.5">
+          <button type="button" onClick={() => go(i - 1, 'prev')} className={arrow} aria-label="Previous">
+            <ChevronRightIcon className="rotate-180 text-base" />
           </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => { setPaused(p => !p); track('home_doors_slide', { how: paused ? 'play' : 'pause' }); }}
-          className="ml-auto py-2 text-xs text-ink-subtle hover:text-ink"
-          aria-label={paused ? 'Play the slides' : 'Pause the slides'}
-        >
-          {paused ? 'Play' : 'Pause'}
-        </button>
+          <button type="button" onClick={() => go(i + 1, 'next')} className={arrow} aria-label="Next">
+            <ChevronRightIcon className="text-base" />
+          </button>
+        </div>
       </div>
 
-      <div id="door-slide" role="tabpanel" aria-live={paused ? 'polite' : 'off'} className="min-h-[300px] py-8">
-        <h1 id="home-headline" key={d.id} className="region-title-in max-w-[22ch] font-serif text-[36px] font-semibold leading-[1.1] tracking-[-0.01em] text-ink sm:text-[48px]">
+      <div id="door-slide" role="tabpanel" aria-live={auto ? 'off' : 'polite'} className="min-h-[300px] py-8">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">For {d.audience.toLowerCase()}</p>
+        <h1 id="home-headline" key={d.id} className="region-title-in mt-3 max-w-[22ch] font-serif text-[36px] font-semibold leading-[1.1] tracking-[-0.01em] text-ink sm:text-[48px]">
           {d.headline}
         </h1>
         <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-muted">{d.subhead}</p>
@@ -162,7 +187,7 @@ function Slides({ open }: { open: (id: DoorId, where: string) => void }) {
           onClick={() => open(d.id, 'slides')}
           className="mt-3 min-h-[44px] rounded-md bg-action px-5 text-sm font-semibold text-on-action hover:bg-action-hover"
         >
-          Choose your product →
+          Set your scope →
         </button>
       </div>
     </div>

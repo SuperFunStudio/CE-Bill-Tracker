@@ -4,6 +4,7 @@ import { STATE_NAMES, formatInstrumentType } from '@/lib/utils';
 import { CheckIcon, CloseIcon, CalendarIcon, ChevronDownIcon } from '@/components/ui/icons';
 import { useRegion } from '@/components/layout/RegionContext';
 import { RegionFilter, regionLabel } from '@/components/insights/RegionFilter';
+import { DOORS_LAYOUT } from '@/lib/doors';
 
 export interface BillFilterState {
   state: string;
@@ -488,7 +489,8 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
     const pill = 'inline-flex h-8 items-center gap-1.5 rounded-md border border-rule bg-raised px-2.5 text-sm text-ink transition-colors hover:border-ink-subtle';
     return (
       <div className="flex min-h-12 flex-wrap items-center gap-2 py-2">
-        <RegionFilter selected={regions} onChange={setRegions} variant="toolbar" />
+        {/* In the doors layout the scope bar under the nav is the region filter. */}
+        {!DOORS_LAYOUT && <RegionFilter selected={regions} onChange={setRegions} variant="toolbar" />}
         {showToolbarState && (
           <div className="relative">
             <select

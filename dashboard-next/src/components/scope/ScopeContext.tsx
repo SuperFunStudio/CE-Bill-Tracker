@@ -4,6 +4,7 @@ import { Scope, EMPTY_SCOPE, isEmptyScope, loadScope, saveScope, clearScope, nor
 import { useAuth } from '@/components/auth/AuthContext';
 import { fetchSettings, patchSettings } from '@/lib/userSettings';
 import { clearAnonId, postAnonScope } from '@/lib/anonScope';
+import { setDoor, type DoorId } from '@/lib/doors';
 
 interface ScopeContextValue {
   /** True once we've read localStorage — guards against SSR/first-paint flash. */
@@ -18,12 +19,14 @@ interface ScopeContextValue {
   editorOpen: boolean;
   /** Why it opened: 'signup' frames it as the last step of creating an account. */
   editorReason: EditorReason;
+  /** The door the editor was opened from (reason 'door'), which decides its questions and landing. */
+  editorDoor: DoorId | null;
   /** Save a scope and close the modal. A non-empty scope turns scoping on. */
   saveAndClose: (s: Scope) => void;
   /** First-run "skip — show everything": records configuration without a scope. */
   skip: () => void;
   setScoped: (v: boolean) => void;
-  openEditor: (reason?: EditorReason) => void;
+  openEditor: (reason?: EditorReason, door?: DoorId) => void;
   closeEditor: () => void;
   reset: () => void;
 }
@@ -31,7 +34,7 @@ interface ScopeContextValue {
 /** Why the editor opened. 'edit' = the scope editor (Explore's "Set scope", the ScopeBar); 'signup' =
  *  the last step of creating an account; 'check' = the Producer Check (home door, nav page, next-step
  *  card). All three ask the same questions; they differ in framing and in where they start. */
-export type EditorReason = 'edit' | 'signup' | 'check';
+export type EditorReason = 'edit' | 'signup' | 'check' | 'door';
 
 const ScopeContext = createContext<ScopeContextValue>({
   ready: false,
@@ -40,6 +43,7 @@ const ScopeContext = createContext<ScopeContextValue>({
   scoped: false,
   editorOpen: false,
   editorReason: 'edit',
+  editorDoor: null,
   saveAndClose: () => {},
   skip: () => {},
   setScoped: () => {},
@@ -56,6 +60,7 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
   const [scoped, setScoped] = useState(true);
   const [editorOpen, setEditorOpen] = useState(false);
   const [editorReason, setEditorReason] = useState<EditorReason>('edit');
+  const [editorDoor, setEditorDoor] = useState<DoorId | null>(null);
   // Set when an account is created; consumed once the auth modal has closed, so the two modals
   // never stack. Cleared without opening if the reader has already told us what they make.
   const [askAfterSignup, setAskAfterSignup] = useState(false);
@@ -186,8 +191,11 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
   // days while 62 returning visitors browsed anonymously, so it converted nobody and cost us the one
   // signal those visitors were willing to give. Anonymous scope persists via /anon-scope; signing in
   // is now an upgrade (cross-device sync), not a toll gate.
-  const openEditor = useCallback((reason: EditorReason = 'edit') => {
+  // A door (home page, doors layout) also records the reader's door, so the nav follows it.
+  const openEditor = useCallback((reason: EditorReason = 'edit', door?: DoorId) => {
     setEditorReason(reason);
+    setEditorDoor(door ?? null);
+    if (door) setDoor(door);
     setEditorOpen(true);
   }, []);
 
@@ -211,6 +219,7 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
       scoped,
       editorOpen,
       editorReason,
+      editorDoor,
       saveAndClose,
       skip,
       setScoped: setScopedPersist,
@@ -218,7 +227,7 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
       closeEditor: () => setEditorOpen(false),
       reset,
     }),
-    [ready, scope, isConfigured, scoped, editorOpen, editorReason, saveAndClose, skip, setScopedPersist, openEditor, reset],
+    [ready, scope, isConfigured, scoped, editorOpen, editorReason, editorDoor, saveAndClose, skip, setScopedPersist, openEditor, reset],
   );
 
   return <ScopeContext.Provider value={value}>{children}</ScopeContext.Provider>;

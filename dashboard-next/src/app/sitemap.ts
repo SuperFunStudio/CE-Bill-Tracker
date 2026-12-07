@@ -1,3 +1,4 @@
+import { isArchivedPath } from '@/lib/doors';
 import type { MetadataRoute } from 'next';
 import { loadBuildCorpus } from '@/lib/buildCorpus';
 import { billHref } from '@/lib/utils';
@@ -57,7 +58,8 @@ function pageLastModified(billDate: string | null | undefined): string {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
-  const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.map(path => ({
+  // Doors layout: archived pages are admin-only, so they leave the sitemap too.
+  const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.filter(path => !isArchivedPath(path)).map(path => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
     changeFrequency: 'weekly',

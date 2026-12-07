@@ -7,6 +7,8 @@ import { useRegion } from './RegionContext';
 import { AuthButton } from '@/components/auth/AuthButton';
 import { useAuth } from '@/components/auth/AuthContext';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
+import { DOORS, DOOR_IDS, DOORS_LAYOUT, isArchivedPath, setDoor, useDoor, type DoorId } from '@/lib/doors';
+import { track } from '@/lib/analytics';
 import {
   HomeIcon, CalendarIcon, FactoryIcon, InfoIcon, TagIcon, CompassIcon, SunIcon, MoonIcon,
   LabelIcon, ScaleIcon, ChartIcon, CapitolIcon, AskIcon,
@@ -68,6 +70,51 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/about', label: 'About', Icon: InfoIcon, secondary: true },
 ];
 
+// The doors layout (lib/doors): the bar carries the chosen door's pages; with no door chosen, every
+// door's pages once. Pages outside the doors are archived: admins still see them, under "More".
+const ICON_BY_HREF: Record<string, typeof HomeIcon> = {
+  '/': HomeIcon, '/producer-check': ScaleIcon, '/compliance': CalendarIcon, '/insights': ChartIcon,
+  '/states': CapitolIcon, '/federal': CapitolIcon, '/design-guide': CompassIcon,
+};
+
+function doorNavItems(door: DoorId | null, isAdmin: boolean): NavItem[] {
+  const pages = door ? DOORS[door].pages : DOOR_IDS.flatMap(id => DOORS[id].pages);
+  const seen = new Set<string>();
+  const primary: NavItem[] = [];
+  for (const p of pages) {
+    if (seen.has(p.href)) continue;
+    seen.add(p.href);
+    primary.push({ ...p, Icon: ICON_BY_HREF[p.href] ?? HomeIcon });
+  }
+  const archived = isAdmin
+    ? NAV_ITEMS.filter(i => !seen.has(i.href) && isArchivedPath(i.href))
+      .map(i => ({ ...i, label: `${i.label} (archived)`, short: undefined, secondary: true, wideOnly: false }))
+    : [];
+  const footer = NAV_ITEMS.filter(i => i.href === '/pricing' || i.href === '/about');
+  return [...primary, ...archived, ...footer];
+}
+
+/** "For: …" — which door's pages the bar shows. Changing it re-scopes the nav, nothing else. */
+function DoorSwitcher({ door }: { door: DoorId | null }) {
+  return (
+    <label className="flex items-center gap-1.5 text-sm text-ink-subtle shrink-0">
+      <span>For</span>
+      <select
+        value={door ?? ''}
+        onChange={e => {
+          const v = (e.target.value || null) as DoorId | null;
+          setDoor(v);
+          track('door_switch', { door: v ?? 'all' });
+        }}
+        className="h-9 rounded-md border border-rule bg-raised px-2 text-sm text-ink"
+        aria-label="Show pages for"
+      >
+        <option value="">Everyone</option>
+        {DOOR_IDS.map(id => <option key={id} value={id}>{DOORS[id].short}</option>)}
+      </select>
+    </label>
+  );
+}
 
 /**
  * Top nav: a single slim bar with the "ATLAS CIRCULAR" wordmark on the left and the inline
@@ -111,9 +158,12 @@ export function TopNav() {
 
   // Hide US-only destinations outside the US and admin-only tools from non-admins. "Work with us"
   // stays for Pro users too (they are the warmest engagement leads); Account is in the AuthButton menu.
-  const navItems = NAV_ITEMS
-    .filter(item => isUsView || !item.usOnly)
-    .filter(item => isAdmin || !item.adminOnly);
+  const door = useDoor();
+  const navItems = DOORS_LAYOUT
+    ? doorNavItems(door, isAdmin)
+    : NAV_ITEMS
+      .filter(item => isUsView || !item.usOnly)
+      .filter(item => isAdmin || !item.adminOnly);
 
   // The inline bar shows the primary set; the rest collapse under "More". The dropdown menu below
   // lg keeps showing everything — a stacked list has the room.
@@ -183,6 +233,7 @@ export function TopNav() {
         {/* Desktop section links — inline only at lg+. Primary destinations only; the rest sit
             under "More" so the bar never wraps to a second row. */}
         <nav className="hidden lg:flex flex-1 items-center justify-end gap-x-1 xl:gap-x-3">
+          {DOORS_LAYOUT && <DoorSwitcher door={door} />}
           {renderLinks('bar', primaryItems)}
 
           {(secondaryItems.length > 0 || wideItems.length > 0) && (
@@ -258,6 +309,7 @@ export function TopNav() {
       {menuOpen && (
         <nav className="lg:hidden absolute left-0 right-0 top-full bg-raised border-b border-rule shadow-pop">
           <div className="max-w-6xl mx-auto p-3 space-y-1">
+            {DOORS_LAYOUT && <div className="px-3 pb-2"><DoorSwitcher door={door} /></div>}
             {renderLinks('menu')}
             <div className="pt-2 border-t border-rule mt-2">
               <AuthButton variant="menu" onNavigate={() => setMenuOpen(false)} />

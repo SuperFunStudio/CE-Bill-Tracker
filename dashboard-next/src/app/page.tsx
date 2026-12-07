@@ -31,6 +31,8 @@ import { BillDotExplorer } from '@/components/explore/BillDotExplorer';
 import { CorpusJsonLd } from '@/components/seo/CorpusJsonLd';
 import { HeadlinesDeadlines } from '@/components/home/HeadlinesDeadlines';
 import { HomeDoors } from '@/components/home/HomeDoors';
+import { DoorsHome } from '@/components/home/DoorsHome';
+import { DOORS, DOORS_LAYOUT, useDoor } from '@/lib/doors';
 import { JurisdictionTopList } from '@/components/home/JurisdictionTopList';
 import { RegionSummary } from '@/components/home/RegionSummary';
 import { usePathwaysScoped } from '@/hooks/useCompliancePathways';
@@ -106,7 +108,10 @@ export default function HomePage() {
 
   // Homepage A/B: variant "b" swaps the bill table for the dot-explorer (client-side bucketing, since
   // the site is a static export). Everything else — ticker, globe, Explore bar — is shared.
-  const { variant, ready } = useHomeVariant();
+  const { variant: abVariant, ready } = useHomeVariant();
+  // The doors layout archives the dot-explorer A/B arm along with the globe and Headlines & Deadlines.
+  const variant = DOORS_LAYOUT ? 'a' : abVariant;
+  const door = useDoor();
 
   // Engagement capture from the home page's next-step card (Snapshot or Outlook, by the reader's
   // horizon). Opens the shared request-access form, tagged source="home_engagement".
@@ -477,7 +482,14 @@ export default function HomePage() {
           component. See components/seo/CorpusJsonLd. */}
       <CorpusJsonLd />
 
-      <HomeDoors onCheck={() => openScopeEditor('check')} onSnapshot={() => setDoorOpen(true)} />
+      {DOORS_LAYOUT ? (
+        <DoorsHome
+          onOpen={id => openScopeEditor('door', id)}
+          onBrowse={() => document.getElementById('atlas')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+        />
+      ) : (
+        <HomeDoors onCheck={() => openScopeEditor('check')} onSnapshot={() => setDoorOpen(true)} />
+      )}
       {doorOpen && (
         <RequestAccessModal
           plan="snapshot"
@@ -494,7 +506,7 @@ export default function HomePage() {
       {/* Value prop + primary CTA — held back until a signed-out visitor has spent their one free
           question and is reaching for a second (useFreeAskUsed reads the marker /ask writes). One slim
           band, not a hero: the title, search and the first laws still land above the fold beneath it. */}
-      {!user && freeAskUsed && (
+      {!DOORS_LAYOUT && !user && freeAskUsed && (
         <section className="mb-4 flex flex-col gap-3 rounded-lg border border-rule bg-raised px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-muted">
             <span className="font-serif text-base text-ink">Laws filtered to your business.</span>{' '}
@@ -560,7 +572,8 @@ export default function HomePage() {
               <form> so Enter is a submit, not a page navigation. */}
           <form onSubmit={submitSearch} className="w-full lg:max-w-xl" style={{ viewTransitionName: 'ask-bar' }}>
             <div className="flex h-11 items-center gap-1.5 rounded-lg border border-control bg-raised pl-1 pr-1 transition-colors focus-within:border-action focus-within:ring-1 focus-within:ring-action sm:gap-2 sm:pl-1.5 sm:pr-1.5">
-              <div role="radiogroup" aria-label="Search mode" className="flex shrink-0 rounded-md bg-surface p-0.5 text-xs font-medium">
+              {/* Ask the Atlas is archived in the doors layout, so the field is a plain filter there. */}
+              {!DOORS_LAYOUT && <div role="radiogroup" aria-label="Search mode" className="flex shrink-0 rounded-md bg-surface p-0.5 text-xs font-medium">
                 {(['filter', 'ask'] as const).map(m => (
                   <button
                     key={m}
@@ -575,7 +588,7 @@ export default function HomePage() {
                     {m === 'filter' ? 'Filter' : 'Ask'}
                   </button>
                 ))}
-              </div>
+              </div>}
               <input
                 value={query}
                 onChange={e => onSearchChange(e.target.value)}
@@ -662,8 +675,8 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Below lg: the table leads; the map is one tap away. */}
-      <div role="tablist" aria-label="View" className="mt-3 inline-flex rounded-md border border-rule p-0.5 text-sm lg:hidden">
+      {/* Below lg: the table leads; the map is one tap away. (No map in the doors layout.) */}
+      {!DOORS_LAYOUT && <div role="tablist" aria-label="View" className="mt-3 inline-flex rounded-md border border-rule p-0.5 text-sm lg:hidden">
         {(['list', 'map'] as const).map(v => (
           <button
             key={v}
@@ -675,20 +688,22 @@ export default function HomePage() {
             {v === 'list' ? 'List' : 'Map'}
           </button>
         ))}
-      </div>
+      </div>}
 
       {/* ── Split view: map column (38%) | table (62%). The table starts at the top of the content
           area; the map column holds the overview, the focus summary and the top-10. DOM order puts the
           table first (it's the subject), grid placement puts the map on the left at lg. ── */}
-      <div className="mt-3 lg:mt-4 lg:grid lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-6">
+      {/* Doors layout: the globe column, the top list and Headlines & Deadlines are archived; the
+          table runs full width and regions are picked in the filter row. */}
+      <div className={DOORS_LAYOUT ? 'mt-3 lg:mt-4' : 'mt-3 lg:mt-4 lg:grid lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-6'}>
         <section
           ref={lawsRef}
           aria-label="Laws"
-          className={`${mobileView === 'list' ? 'block' : 'hidden'} min-w-0 lg:col-start-2 lg:row-start-1 lg:block`}
+          className={DOORS_LAYOUT ? 'min-w-0' : `${mobileView === 'list' ? 'block' : 'hidden'} min-w-0 lg:col-start-2 lg:row-start-1 lg:block`}
         >
           {/* Only fires when live AND snapshot/localStorage all came up empty — otherwise
               last-known data shows with a quiet FreshnessNote instead of a scary banner. */}
-          {regionSummary && <div className="mb-3 lg:hidden">{regionSummary}</div>}
+          {regionSummary && <div className={DOORS_LAYOUT ? 'mb-3' : 'mb-3 lg:hidden'}>{regionSummary}</div>}
           {billsError && <AlertBanner variant="red" message="Bill data failed to load. Refresh to try again." className="mb-3" />}
           {billsLoading ? (
             <SkeletonList rows={8} />
@@ -708,12 +723,14 @@ export default function HomePage() {
           {/* Desktop: Headlines & Deadlines fill the column under the table, beside the globe and the
               top list — the space that used to sit empty — so Explore reads as one screen. Below lg
               the copy at the page foot shows instead. */}
-          <div className="mt-8 hidden lg:block">
-            <HeadlinesDeadlines compact id="hd-title-split" deadlines={<ScopedDeadlineBanner />} />
-          </div>
+          {!DOORS_LAYOUT && (
+            <div className="mt-8 hidden lg:block">
+              <HeadlinesDeadlines compact id="hd-title-split" deadlines={<ScopedDeadlineBanner />} />
+            </div>
+          )}
         </section>
 
-        <aside
+        {!DOORS_LAYOUT && <aside
           aria-label="Map"
           className={`${mobileView === 'map' ? 'block' : 'hidden'} space-y-5 lg:sticky lg:top-4 lg:col-start-1 lg:row-start-1 lg:block`}
         >
@@ -760,32 +777,54 @@ export default function HomePage() {
               onSelect={code => (leaderboard.mode === 'us-states' ? pickState(code) : pickRegion(code))}
             />
           )}
-        </aside>
+        </aside>}
       </div>
 
       <div className="mt-12 space-y-10">
         {/* Headlines & Deadlines — phones only here; at lg they sit in the split view under the table. */}
-        <div className="lg:hidden">
-          <HeadlinesDeadlines deadlines={<ScopedDeadlineBanner />} />
-        </div>
+        {!DOORS_LAYOUT && (
+          <div className="lg:hidden">
+            <HeadlinesDeadlines deadlines={<ScopedDeadlineBanner />} />
+          </div>
+        )}
 
         {/* Next step — the consultancy ladder, pitched from what the reader told us (relevance lens).
             Replaced the tracker walkthrough when Atlas moved from subscription-first to engagements:
             no scope → the free Producer Check; a stated horizon → the engagement that fits it. */}
         <section className="border-t border-rule pt-8">
-          <NextStepCard
-            scope={scope}
-            scopeActive={scopeActive}
-            onEngage={() => { track('cta_click', { entry_source: 'home_engagement' }); setEngageOpen(true); }}
-            onCheck={() => { track('cta_click', { entry_source: 'home_producer_check' }); openScopeEditor('check'); }}
-          />
+          {DOORS_LAYOUT ? (
+            // The offer follows the reader's door: A → Snapshot, B → country deep dive, C → design Snapshot.
+            <DoorOfferCard
+              door={door}
+              onEngage={() => { track('cta_click', { entry_source: `home_engagement_${door ?? 'none'}` }); setEngageOpen(true); }}
+            />
+          ) : (
+            <NextStepCard
+              scope={scope}
+              scopeActive={scopeActive}
+              onEngage={() => { track('cta_click', { entry_source: 'home_engagement' }); setEngageOpen(true); }}
+              onCheck={() => { track('cta_click', { entry_source: 'home_producer_check' }); openScopeEditor('check'); }}
+            />
+          )}
         </section>
 
         {/* Get free updates — the anonymous reader's sign-up. A signed-in reader already has alerts
             (Account → notifications), so asking them for an email again is noise. */}
         {!user && <SubscribeSection className="border-t border-rule pt-8" />}
 
-        {engageOpen && (
+        {engageOpen && DOORS_LAYOUT && (
+          <RequestAccessModal
+            plan={DOORS[door ?? 'ops'].offer.plan}
+            planLabel={DOORS[door ?? 'ops'].offer.label}
+            heading={`Discuss ${DOORS[door ?? 'ops'].offer.label}`}
+            source={`home_engagement_${door ?? 'none'}`}
+            intro="We reply personally to set up a short scoping call. A written scope comes before any commitment."
+            messagePlaceholder="What you make, where you sell, and what decision this is for."
+            submitLabel="Get in touch"
+            onClose={() => setEngageOpen(false)}
+          />
+        )}
+        {engageOpen && !DOORS_LAYOUT && (
           <RequestAccessModal
             plan={scope.horizon === 'strategy' ? 'outlook' : 'snapshot'}
             planLabel={scope.horizon === 'strategy' ? 'a Priority Markets Outlook' : 'an Exposure Snapshot'}
@@ -804,7 +843,7 @@ export default function HomePage() {
       </div>
 
       {/* A/B: ask Homepage-B visitors what they think of the new look (self-dismissing, once per device). */}
-      {ready && variant === 'b' && <HomeVariantVote />}
+      {ready && !DOORS_LAYOUT && variant === 'b' && <HomeVariantVote />}
     </div>
   );
 }
@@ -813,6 +852,23 @@ export default function HomePage() {
  * The home page's one offer, chosen by the reader's answers. Unearned offers are left out: nothing
  * about design work or retainers, and nobody is pitched an Outlook who said they're just exploring.
  */
+/** The engagement for the reader's door (lib/doors). With no door chosen, the Snapshot. */
+function DoorOfferCard({ door, onEngage }: { door: ReturnType<typeof useDoor>; onEngage: () => void }) {
+  const offer = DOORS[door ?? 'ops'].offer;
+  return (
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="max-w-2xl text-body text-ink-muted">{offer.pitch}</p>
+      <button
+        type="button"
+        onClick={onEngage}
+        className="shrink-0 rounded-md border border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg"
+      >
+        {offer.cta} →
+      </button>
+    </div>
+  );
+}
+
 function NextStepCard({
   scope,
   scopeActive,

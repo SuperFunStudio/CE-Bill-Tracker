@@ -6,6 +6,7 @@ import { useAuth } from '@/components/auth/AuthContext';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { track } from '@/lib/analytics';
 import { EMPTY_SCOPE, isEmptyScope } from '@/lib/scope';
+import { DOORS, DOOR_HOOK } from '@/lib/doors';
 import {
   QuestionStep, answerLines, draftEventParams, stepAnswered, stepsFor, useProducerDraft,
   type StepKey,
@@ -21,6 +22,10 @@ import {
 export { formatMaterial } from '@/components/producer/ProducerQuestions';
 
 type Current = StepKey | 'result';
+
+/** The questions a policy or design door asks: what you make and where. The business-shape questions
+ *  only change who owes a fee, which is door A's answer. */
+const DOOR_STEPS = new Set<StepKey>(['streams', 'regions', 'states', 'eu']);
 
 /** Steps that belong together. Editing from the result walks the whole group, so a newly revealed
  *  follow-up (states after picking the US) is asked before returning to the result. */
@@ -40,7 +45,7 @@ const GROUP: Record<StepKey, string> = {
  * with each answer one "Change" away, instead of re-answering everything.
  */
 export function ScopeOnboarding() {
-  const { ready, isConfigured, editorOpen, editorReason, scope, saveAndClose, skip, closeEditor } = useScope();
+  const { ready, isConfigured, editorOpen, editorReason, editorDoor, scope, saveAndClose, skip, closeEditor } = useScope();
   const { user, openAuth } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
@@ -48,7 +53,11 @@ export function ScopeOnboarding() {
   const reason = editorReason;
 
   const d = useProducerDraft(scope, open);
-  const steps = stepsFor(d);
+  // Opened from a door: A (ops) is the full Producer Check, ending on fees; B and C ask only what you
+  // make and where, then land on their door's page.
+  const door = reason === 'door' && editorDoor ? DOORS[editorDoor] : null;
+  const shortFlow = !!door && door.id !== 'ops';
+  const steps = shortFlow ? stepsFor(d).filter(s => DOOR_STEPS.has(s)) : stepsFor(d);
   const [current, setCurrent] = useState<Current>('streams');
   const [returnToResult, setReturnToResult] = useState(false);
   const [advance, setAdvance] = useState(false);
@@ -67,7 +76,8 @@ export function ScopeOnboarding() {
   useEffect(() => {
     if (!open) return;
     const hasAnswers = isConfigured && !isEmptyScope(scope);
-    setCurrent(reason !== 'signup' && hasAnswers ? 'result' : 'streams');
+    const resumeOnResult = reason === 'door' ? editorDoor === 'ops' : reason !== 'signup';
+    setCurrent(resumeOnResult && hasAnswers ? 'result' : 'streams');
     setReturnToResult(false);
     setOffer(null);
     track('producer_check_open', { reason, resumed: String(hasAnswers) });
@@ -93,6 +103,7 @@ export function ScopeOnboarding() {
   function goNext() {
     if (current === 'result') return;
     const next = steps[steps.indexOf(current) + 1];
+    if (!next && shortFlow) { finishDoor(); return; }
     if (!next || (returnToResult && GROUP[next] !== GROUP[current])) go('result');
     else go(next);
   }
@@ -182,12 +193,25 @@ export function ScopeOnboarding() {
     if (pathname !== '/producer-check' && pathname !== '/producer-check/') router.push('/producer-check');
   }
 
+  /** B and C: save, then go to the door's page. */
+  function finishDoor() {
+    if (!door) return;
+    save(`door_${door.id}`);
+    router.push(door.landing);
+  }
+
+  /** A: save, then the fees and obligations page. */
+  function saveAndFees() {
+    save('door_ops');
+    router.push(DOORS.ops.landing);
+  }
+
   function openOffer(o: Offer) {
     track('producer_check_cta', { plan: o.plan, horizon: d.draft.horizon ?? '', reason });
     setOffer(o);
   }
 
-  const eyebrow = reason === 'check' ? 'Producer Check' : reason === 'signup' ? 'Set your scope' : 'Your scope';
+  const eyebrow = door ? door.short : reason === 'check' ? 'Producer Check' : reason === 'signup' ? 'Set your scope' : 'Your scope';
   const total = steps.length;
   const onQuestion = current !== 'result';
   const answered = onQuestion && stepAnswered(current, d);
@@ -241,7 +265,13 @@ export function ScopeOnboarding() {
                   deadlines that apply to you.
                 </p>
               )}
-              {reason === 'check' && current === 'streams' && (
+              {door && current === 'streams' && (
+                <p className="mb-4 text-sm text-ink-muted">
+                  {DOOR_HOOK}
+                  {door.productOptional && ' Following every product? Skip this question.'}
+                </p>
+              )}
+              {(reason === 'check' || door?.id === 'ops') && current === 'streams' && (
                 <p className="mb-4 text-sm text-ink-muted">
                   Packaging EPR laws don&apos;t always name the brand. Depending on the market, the
                   obligated producer is the brand owner, franchisor, first seller or importer.
@@ -353,7 +383,9 @@ export function ScopeOnboarding() {
                     : 'min-h-[44px] px-2 text-sm text-ink-muted hover:text-ink'
                 }
               >
-                {!answered
+                {shortFlow && steps[idx + 1] === undefined
+                  ? `See ${door!.landingLabel} →`
+                  : !answered
                   ? 'Skip →'
                   : returnToResult && (steps[idx + 1] === undefined || GROUP[steps[idx + 1]] !== GROUP[current])
                     ? 'Done'
@@ -372,7 +404,7 @@ export function ScopeOnboarding() {
                     Clear
                   </button>
                 )}
-                {result.packagingInPlay && result.matched.length > 0 && (
+                {result.packagingInPlay && result.matched.length > 0 && door?.id !== 'ops' && (
                   <button
                     type="button"
                     onClick={saveAndCitations}
@@ -384,10 +416,10 @@ export function ScopeOnboarding() {
               </div>
               <button
                 type="button"
-                onClick={saveAndExplore}
+                onClick={door?.id === 'ops' ? saveAndFees : saveAndExplore}
                 className="min-h-[44px] rounded-md bg-action px-5 text-sm font-semibold text-on-action hover:bg-action-hover"
               >
-                Show my laws →
+                {door?.id === 'ops' ? 'See my fees and obligations →' : 'Show my laws →'}
               </button>
             </>
           )}

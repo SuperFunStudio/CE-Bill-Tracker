@@ -4,6 +4,9 @@ import { TopNav } from './TopNav';
 import { GlobalRegionBar } from './GlobalRegionBar';
 import { SiteFooter } from './SiteFooter';
 import { ScopeOnboarding } from '@/components/scope/ScopeOnboarding';
+import { useAuth } from '@/components/auth/AuthContext';
+import { isArchivedPath } from '@/lib/doors';
+import Link from 'next/link';
 
 /**
  * App chrome wrapper. Embed routes (`/embed/*`) render bare — no top nav and no
@@ -28,14 +31,32 @@ import { ScopeOnboarding } from '@/components/scope/ScopeOnboarding';
 const FOCUS_ROUTES = ['/circular-economy', '/estimate'];
 const REGION_BAR_HIDDEN = ['/', '/compliance', '/federal', '/studio', '/ask', '/pricing', '/methodology', '/insights'];
 
+/** What a non-admin sees on an archived page in the doors layout (lib/doors ARCHIVED_PREFIXES). */
+function ArchivedNotice() {
+  return (
+    <div className="mx-auto max-w-xl px-6 py-20 text-center space-y-4">
+      <h1 className="font-serif text-2xl text-ink">This page has been retired</h1>
+      <p className="text-ink-muted">We&apos;ve simplified Atlas Circular around three starting points.</p>
+      <Link href="/" className="inline-block rounded-md bg-action px-5 py-2 text-sm font-semibold text-on-action hover:bg-action-hover">
+        Choose where to start
+      </Link>
+    </div>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { isAdmin, loading: authLoading } = useAuth();
+  // Archived pages stay in the build for admins; everyone else gets the notice (never a flash of the
+  // page while auth resolves).
+  const archived = isArchivedPath(pathname);
+  const content = archived && (authLoading || !isAdmin) ? (authLoading ? null : <ArchivedNotice />) : children;
   const isEmbed = pathname?.startsWith('/embed') ?? false;
 
   // Single-screen experiences (the /circular-economy map) bring their own slim header and fit the
   // viewport, so the nav, footer and onboarding would only push the stage below the fold.
   const isFocus = FOCUS_ROUTES.some(p => pathname === p || pathname?.startsWith(`${p}/`));
-  if (isEmbed || isFocus) return <>{children}</>;
+  if (isEmbed || isFocus) return <>{content}</>;
 
   const showRegionBar = !REGION_BAR_HIDDEN.some(p => pathname === p || pathname?.startsWith(`${p}/`));
 
@@ -44,7 +65,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <TopNav />
       {showRegionBar && <GlobalRegionBar />}
       <main className="flex-1 overflow-auto">
-        {children}
+        {content}
         {/* The referral offer is the standing end-of-funnel CTA on every page — no longer buried in
             the Upcoming Deadlines lock card. Lives inside the scroll area, at the foot of content. */}
         <SiteFooter />

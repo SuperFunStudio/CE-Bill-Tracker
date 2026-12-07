@@ -377,8 +377,9 @@ function DesignView({ mine, active, deadlines, loading, deadlinesLoading }: View
 
 // ── Shared lists ────────────────────────────────────────────────────────────────────────────────
 
+// Latest action, else the status date, else when it takes effect (some foreign rows carry only that).
 function activityDate(b: BillSummary): string {
-  return b.last_action_date ?? b.status_date ?? '';
+  return b.last_action_date ?? b.status_date ?? b.effective_date ?? '';
 }
 
 function recent(bills: BillSummary[]): BillSummary[] {
@@ -402,7 +403,7 @@ function BillList({ bills, loading, empty = 'No laws in your scope yet.' }: { bi
               {b.title ?? b.bill_number}
             </Link>
             <p className="mt-0.5 text-xs text-ink-subtle">
-              {where(b)}{b.bill_number ? ` · ${b.bill_number}` : ''} · {formatStatusLabel(b.status)}
+              {where(b)}{b.region === 'US' && b.bill_number ? ` · ${b.bill_number}` : ''} · {formatStatusLabel(b.status)}
               {date && ` · ${b.date_precision === 'year' ? date.slice(0, 4) : formatDate(date)}`}
             </p>
           </li>
@@ -427,8 +428,9 @@ function DeadlineList({ rows, loading }: { rows: DeadlineSummary[]; loading: boo
               {d.bill_id != null && d.bill_number && (
                 <>
                   {' · '}
+                  {/* The title, not the number: foreign numbers are registry IDs (JORFTEXT000041553759). */}
                   <Link href={billHref({ id: d.bill_id, bill_number: d.bill_number, title: d.bill_title })} className="text-action hover:underline">
-                    {d.bill_number}
+                    {d.bill_title && d.bill_title.length <= 70 ? d.bill_title : d.bill_title ? `${d.bill_title.slice(0, 67)}…` : d.bill_number}
                   </Link>
                 </>
               )}

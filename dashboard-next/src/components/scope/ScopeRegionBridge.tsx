@@ -1,7 +1,8 @@
 'use client';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { RegionOverride } from '@/components/layout/RegionContext';
-import { DOORS_LAYOUT } from '@/lib/doors';
+import { DOORS_LAYOUT, readsScope } from '@/lib/doors';
 import { withRegions } from '@/lib/scope';
 import { useScope } from './ScopeContext';
 
@@ -34,6 +35,13 @@ function Bridge({ children }: { children: React.ReactNode }) {
   }, [ready]);
 
   const setRegions = useCallback((r: string[]) => updateScope(withRegions(scope, r)), [scope, updateScope]);
+  // Pages that don't follow the scope (lib/doors readsScope: Insights, profiles) get a selection of
+  // their own, starting from every region, so a filter the page doesn't show never narrows it.
+  const pathname = usePathname();
+  const [local, setLocal] = useState<string[]>([]);
+  if (!readsScope(pathname)) {
+    return <RegionOverride regions={local} setRegions={setLocal}>{children}</RegionOverride>;
+  }
   return (
     <RegionOverride regions={scoped ? scope.regions : []} setRegions={setRegions}>
       {children}

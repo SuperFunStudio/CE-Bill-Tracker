@@ -10,6 +10,7 @@ import type {
   BillStancePoint,
   CollectionTargetBasisPoint,
   FeeAmountsSummary,
+  FeeAmountsResponse,
   ResearchAnswer,
   ResearchBillPage,
   EvaluateResponse,
@@ -71,6 +72,8 @@ export interface SubscribePayload {
   instrument_types: string[];
   /** Optional material_category slugs to narrow alerts; omit/["ALL"] for every material. */
   material_categories?: string[];
+  /** Which events email. Server default: status_change + new_bill; "deadline" is an opt-in extra. */
+  alert_on?: string[];
 }
 
 export interface SubscribeResult {
@@ -323,6 +326,17 @@ export async function fetchCollectionTargetBasis(params?: { regions?: string }):
  * filter). Feeds the Insights "fees across jurisdictions" chart. See /compliance/fee-amounts/summary. */
 export async function fetchFeeSummary(): Promise<FeeAmountsSummary> {
   return apiFetch<FeeAmountsSummary>(buildUrl('/compliance/fee-amounts/summary'));
+}
+
+/** Stated fee rates, one row per rate, cited. Signed out, the API returns the US rows only (teaser). */
+export async function fetchFeeAmounts(
+  params: { regions?: string; limit?: number },
+  token?: string | null,
+): Promise<FeeAmountsResponse> {
+  return apiFetch<FeeAmountsResponse>(
+    buildUrl('/compliance/fee-amounts', { regions: params.regions, limit: params.limit ?? 2000 }),
+    token,
+  );
 }
 
 /** Per-year, per-region CE laws that came into force — cumulated client-side into the "laws on the

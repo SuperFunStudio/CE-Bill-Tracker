@@ -5,8 +5,7 @@ import { GlobalRegionBar } from './GlobalRegionBar';
 import { SiteFooter } from './SiteFooter';
 import { ScopeOnboarding } from '@/components/scope/ScopeOnboarding';
 import { useAuth } from '@/components/auth/AuthContext';
-import { DOORS_LAYOUT, hasScopeBar, isArchivedPath } from '@/lib/doors';
-import { SiteScopeBar } from '@/components/scope/SiteScopeBar';
+import { DOORS_LAYOUT, isArchivedPath } from '@/lib/doors';
 import Link from 'next/link';
 
 /**
@@ -59,15 +58,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isFocus = FOCUS_ROUTES.some(p => pathname === p || pathname?.startsWith(`${p}/`));
   if (isEmbed || isFocus) return <>{content}</>;
 
-  // The doors layout has one filter, the scope bar (product + regions), on the pages that read it.
+  // The doors layout has no bar under the nav: each page that reads the scope shows it inline.
   const showRegionBar = !DOORS_LAYOUT && !REGION_BAR_HIDDEN.some(p => pathname === p || pathname?.startsWith(`${p}/`));
-  const showScopeBar = hasScopeBar(pathname);
 
   return (
     <div className="flex flex-col h-[100dvh] overflow-hidden">
       <TopNav />
       {showRegionBar && <GlobalRegionBar />}
-      {showScopeBar && <SiteScopeBar />}
       <main className="flex-1 overflow-auto">
         {content}
         {/* The referral offer is the standing end-of-funnel CTA on every page — no longer buried in

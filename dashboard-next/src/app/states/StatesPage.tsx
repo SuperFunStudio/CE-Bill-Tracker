@@ -1,6 +1,8 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { DOORS_LAYOUT } from '@/lib/doors';
 import { useBills } from '@/hooks/useBills';
 import { useFederalSummary } from '@/hooks/useFederal';
 import { useRegion } from '@/components/layout/RegionContext';
@@ -59,6 +61,41 @@ function tallyStage(t: StageTally, status: string | null | undefined): void {
  * one click down, so every profile stays reachable without the ticker.
  */
 export default function StatesPage() {
+  // Doors layout: Rankings is a tab on Insights (founder, 2026-12-07), so this route forwards there.
+  const router = useRouter();
+  useEffect(() => {
+    if (DOORS_LAYOUT) router.replace(`/insights/?tab=rankings${window.location.search.replace(/^\?/, '&')}`);
+  }, [router]);
+  if (DOORS_LAYOUT) return null;
+  return <LegacyStatesPage />;
+}
+
+/** The Rankings tab on Insights (doors layout): the national ranking, then the US or EU board when the
+ *  scope picks one. The outcome headlines and the butterfly are left out: Insights has both as tabs. */
+export function RankingsPanel() {
+  const { regions, setRegions } = useRegion();
+  const usSelected = regions.includes('US');
+  const euSelected = !usSelected && (regions.includes('EU') || regions.some(r => r in EU_MEMBERS));
+  return (
+    <div className="space-y-10">
+      <div className="space-y-3">
+        <RegionFilter
+          selected={regions}
+          onChange={r => { setRegions(r); track('rankings_region', { regions: r.join(',') || 'all' }); }}
+          variant="toolbar"
+        />
+        <WorldStandings />
+      </div>
+      {(usSelected || euSelected) && (
+        <section className="space-y-4">
+          {usSelected ? <UsStandings /> : <RegionStandings />}
+        </section>
+      )}
+    </div>
+  );
+}
+
+function LegacyStatesPage() {
   const { regions, setRegions } = useRegion();
   const usSelected = regions.includes('US');
   const euSelected = !usSelected && (regions.includes('EU') || regions.some(r => r in EU_MEMBERS));

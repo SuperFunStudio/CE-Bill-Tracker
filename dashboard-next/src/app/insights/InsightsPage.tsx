@@ -12,6 +12,7 @@ import { RealWorldImpact } from '@/components/insights/RealWorldImpact';
 import { OutliersPlaylist } from '@/components/insights/OutliersPlaylist';
 import { MaterialRegimeMap } from '@/components/insights/MaterialRegimeMap';
 import { InsightsButterfly } from '@/components/insights/InsightsButterfly';
+import { RankingsPanel } from '@/app/states/StatesPage';
 import { useRegion } from '@/components/layout/RegionContext';
 import { RegionFilter } from '@/components/insights/RegionFilter';
 import { DOORS_LAYOUT } from '@/lib/doors';
@@ -51,13 +52,20 @@ import { formatCount } from '@/lib/format';
 // not behind a hidden flap on a member-facing page. The views themselves live on in
 // components/insights/GeographyPanels — promoting one back is an import.
 // See memory: state-profile-pages / legislative-analytics-dump.
-const TABS = [
+const ALL_TABS = [
   { id: 'butterfly', label: 'Butterfly' },
+  { id: 'rankings', label: 'Rankings' },
   { id: 'momentum', label: 'Momentum' },
   { id: 'coverage', label: 'Coverage' },
   { id: 'impact', label: 'Impact' },
 ] as const;
-type TabId = (typeof TABS)[number]['id'];
+type TabId = (typeof ALL_TABS)[number]['id'];
+// Rankings joined as a tab in the doors layout (founder, 2026-12-07: it was its own nav item, and its
+// outcome headlines repeated the Impact tab). /states forwards to ?tab=rankings there.
+const TABS = DOORS_LAYOUT ? ALL_TABS : ALL_TABS.filter(t => t.id !== 'rankings');
+// Tabs open without an account in the doors layout: Rankings was a public page before it moved here,
+// and the butterfly already opened the signed-out page.
+const OPEN_TABS: TabId[] = ['butterfly', 'rankings'];
 
 /**
  * Insights — a curated, link-shareable briefing room for legislative staffers. A Pro membership
@@ -102,6 +110,20 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 export default function InsightsPage() {
   const [tab, setTab] = useState<TabId>('butterfly');
+  // ?tab= deep links (doors: /states forwards to ?tab=rankings; the dashboard links tabs directly).
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('tab');
+    if (t && TABS.some(x => x.id === t)) setTab(t as TabId);
+  }, []);
+  const pickTab = (id: TabId) => {
+    setTab(id);
+    track('insights_tab', { tab: id });
+    if (DOORS_LAYOUT) {
+      const q = new URLSearchParams(window.location.search);
+      q.set('tab', id);
+      window.history.replaceState(null, '', `${window.location.pathname}?${q}`);
+    }
+  };
   // The region selection now lives IN the Momentum panel rather than in the site-wide bar under the
   // nav (which /insights no longer renders — see REGION_BAR_HIDDEN in AppShell). It's still the same
   // shared RegionContext, so a selection made here survives a nav to Explore and back.
@@ -155,24 +177,9 @@ export default function InsightsPage() {
   // pricing ledger sums), not from a softened version of the gated routes. That distinction is what
   // lets the server gate stay absolute: /insights/* still 403s, and nothing here asks it to bend.
   // Kept after the hooks above so the rules-of-hooks order is stable.
-  if (!isPro && !isAdmin) {
-    return (
-      <div className="mx-auto max-w-4xl px-6 py-10 space-y-6">
-        <GazetteHeader
-          title="Insights"
-          subtitle="Trends and outcomes in circular-economy law"
-        />
-
-        {/* The circular-economy profile opens the page for everyone (website revision D): it reads
-            the public bill list and /bills/butterfly, so nothing here bends the /insights/* gate.
-            Picking one country adds its free summary and the Outlook offer. */}
-        <Section kicker="Country profiles" title="Where each country's law sits on the circular economy">
-          <p className="text-ink-muted text-body">
-            Tracked law on the Ellen MacArthur butterfly. Pick a country for its summary, or compare two.
-          </p>
-          <InsightsButterfly />
-        </Section>
-
+  const signedIn = isPro || isAdmin;
+  const preview = (
+      <>
         <section className="space-y-4">
           <div>
             <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
@@ -245,9 +252,33 @@ export default function InsightsPage() {
             </button>
           </div>
         </section>
+      </>
+  );
+
+  if (!signedIn && !DOORS_LAYOUT) {
+    return (
+      <div className="mx-auto max-w-4xl px-6 py-10 space-y-6">
+        <GazetteHeader
+          title="Insights"
+          subtitle="Trends and outcomes in circular-economy law"
+        />
+
+        {/* The circular-economy profile opens the page for everyone (website revision D): it reads
+            the public bill list and /bills/butterfly, so nothing here bends the /insights/* gate.
+            Picking one country adds its free summary and the Outlook offer. */}
+        <Section kicker="Country profiles" title="Where each country's law sits on the circular economy">
+          <p className="text-ink-muted text-body">
+            Tracked law on the Ellen MacArthur butterfly. Pick a country for its summary, or compare two.
+          </p>
+          <InsightsButterfly />
+        </Section>
+
+        {preview}
       </div>
     );
   }
+  // Doors layout, signed out: every tab shows, the open ones render, the rest show the free preview.
+  const locked = !signedIn && !OPEN_TABS.includes(tab);
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-10 space-y-8">
@@ -258,7 +289,7 @@ export default function InsightsPage() {
 
       {/* Tab bar. The region filter is not here — it belongs to Momentum, the only view it changes. */}
       <div className="border-b border-rule">
-        <div className="-mb-px grid grid-cols-4" role="tablist">
+        <div className={`-mb-px grid ${TABS.length === 5 ? 'grid-cols-5' : 'grid-cols-4'}`} role="tablist">
           {TABS.map((t) => {
             const active = t.id === tab;
             return (
@@ -266,11 +297,8 @@ export default function InsightsPage() {
                 key={t.id}
                 role="tab"
                 aria-selected={active}
-                onClick={() => {
-                  setTab(t.id);
-                  track('insights_tab', { tab: t.id });
-                }}
-                className={`border-b-2 px-2 py-2.5 text-center text-sm transition-colors ${
+                onClick={() => pickTab(t.id)}
+                className={`border-b-2 px-1 py-2.5 text-center text-sm transition-colors ${
                   active
                     ? 'border-[rgb(var(--green-accent))] text-ink font-semibold'
                     : 'border-transparent text-ink-subtle hover:text-ink-muted'
@@ -292,18 +320,28 @@ export default function InsightsPage() {
         </Section>
       )}
 
-      {tab === 'momentum' && (
+      {tab === 'rankings' && (
+        <Section kicker="Rankings" title="Regions ranked by circular-economy law in force">
+          <p className="text-ink-muted text-body">
+            Enacted law is the fair comparison across borders. Pick the US or an EU country for its state or
+            member-state board.
+          </p>
+          <RankingsPanel />
+        </Section>
+      )}
+
+      {locked && preview}
+
+      {!locked && tab === 'momentum' && (
         <>
           {/* The region multi-select, at the top of the one tab that reads it. As the site-wide bar it
               sat above every tab and changed three charts out of a dozen — so on the tabs it did
               nothing it was noise, and on the tabs it DID something the effect was invisible. */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-rule bg-bg px-4 py-3">
-            {!DOORS_LAYOUT && <RegionFilter selected={regions} onChange={setRegions} />}
+            <RegionFilter selected={regions} onChange={setRegions} />
             <p className="text-xs text-ink-subtle">
               {regions.length === 0
-                ? DOORS_LAYOUT
-                  ? 'All regions combined. Pick regions in the bar above to compare their trajectories.'
-                  : 'All regions combined. Select regions to compare their trajectories.'
+                ? 'All regions combined. Select regions to compare their trajectories.'
                 : 'Filters the chart below only; other tabs use the whole corpus.'}
             </p>
             {regions.length > 0 && (
@@ -326,7 +364,7 @@ export default function InsightsPage() {
         </>
       )}
 
-      {tab === 'coverage' && (
+      {!locked && tab === 'coverage' && (
         <>
           <div className="rounded-lg border border-rule bg-bg px-4 py-3 text-sm text-ink-muted">
             <span className="font-semibold text-ink">All regions.</span> These views use the whole
@@ -379,7 +417,7 @@ export default function InsightsPage() {
         </>
       )}
 
-      {tab === 'impact' && (
+      {!locked && tab === 'impact' && (
         <Section kicker="Field notes" title="Real-world impact: what enacted laws actually did">
           <p className="text-ink-muted text-body leading-relaxed">
             What enacted laws have been documented to <em>produce</em>, positive and negative, each cited.

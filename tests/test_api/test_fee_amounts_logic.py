@@ -1,6 +1,7 @@
 """Unit tests for the pure logic behind /compliance/fee-amounts — region resolution, the breadth gate,
 and row building/filtering. No DB (the SQL fetch is thin and exercised by the smoke test instead)."""
 from app.api.compliance import (
+    ANON_MAX_REGIONS,
     FEE_TEASER_REGION,
     _build_fee_rows,
     _gate_regions,
@@ -31,10 +32,18 @@ def test_gate_pro_keeps_scope():
     assert _gate_regions(["EU", "FR"], is_pro=True) == (["EU", "FR"], False)
 
 
-def test_gate_non_pro_forced_to_us_teaser():
-    # Whatever a non-Pro caller asked for, they get the US teaser.
+def test_gate_signed_out_keeps_a_small_scope():
+    # A signed-out caller sees their own markets in full, up to ANON_MAX_REGIONS of them.
+    assert _gate_regions(["EU", "FR"], is_pro=False) == (["EU", "FR"], False)
+    five = ["FR", "DE", "IT", "ES", "NL"][:ANON_MAX_REGIONS]
+    assert _gate_regions(five, is_pro=False) == (five, False)
+
+
+def test_gate_signed_out_wide_or_unscoped_gets_us_teaser():
+    # Breadth stays behind sign-in: unscoped, or more regions than the cap, falls back to the teaser.
     assert _gate_regions(None, is_pro=False) == ([FEE_TEASER_REGION], True)
-    assert _gate_regions(["EU", "FR"], is_pro=False) == ([FEE_TEASER_REGION], True)
+    wide = [f"R{i}" for i in range(ANON_MAX_REGIONS + 1)]
+    assert _gate_regions(wide, is_pro=False) == ([FEE_TEASER_REGION], True)
 
 
 # --- row building / filtering ---

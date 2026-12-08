@@ -71,15 +71,19 @@ logger = logging.getLogger(__name__)
 # these are the published draft ranges.
 RATES_FINAL_EXPECTED = "October 2026"
 
-# Breadth gate for the Layer-A row endpoints. A non-Pro caller sees only US rows, capped — the free
-# teaser. The value of the dataset is the 40+-jurisdiction body behind the gate (docs §7).
+# Breadth gate for the Layer-A row endpoints. Sign-in is the only gate now (no paid tiers; a free
+# account carries the full capability set), and it guards BREADTH, not a reader's own answer: a
+# signed-out caller gets every row for a request naming up to ANON_MAX_REGIONS regions (a real scope,
+# e.g. the dashboard's markets), and the capped US teaser for anything wider or unscoped. So one
+# anonymous call can't pull the whole 40+-jurisdiction body (founder, 2026-12-08).
 FEE_TEASER_REGION = "US"
+ANON_MAX_REGIONS = 5
 # Ceiling on a ?bill_ids= lookup — the callers ask for one bill (modal) or a page's worth, never bulk.
 PATHWAY_BILL_ID_LIMIT = 200
 FEE_TEASER_LIMIT = 25
 _FEE_TEASER_NOTE = (
-    "Showing the US teaser. Full cross-jurisdiction fee data (40+ jurisdictions), uncapped, "
-    "requires an API plan — see /developers."
+    "Showing the US teaser. Signed out, ask for up to 5 regions at a time; a free account sees "
+    "every jurisdiction at once."
 )
 
 
@@ -239,9 +243,12 @@ def _resolve_regions(region: str | None, regions: str | None) -> list[str] | Non
 
 
 def _gate_regions(codes: list[str] | None, is_pro: bool) -> tuple[list[str] | None, bool]:
-    """Apply the breadth gate. A non-Pro caller is forced to the US teaser regardless of what they
-    asked for; Pro/admin keeps the resolved scope. Returns (effective_codes, is_teaser)."""
+    """Apply the breadth gate. A signed-in caller keeps the resolved scope. A signed-out caller keeps
+    it too when it names at most ANON_MAX_REGIONS regions; wider or unscoped requests get the capped
+    US teaser. Returns (effective_codes, is_teaser)."""
     if is_pro:
+        return codes, False
+    if codes and len(codes) <= ANON_MAX_REGIONS:
         return codes, False
     return [FEE_TEASER_REGION], True
 

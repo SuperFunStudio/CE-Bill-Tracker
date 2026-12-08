@@ -1,7 +1,7 @@
 'use client';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useBills, useBillTextSearch, useLawsInForce } from '@/hooks/useBills';
 import { SubscribeSection } from '@/components/about/SubscribeSection';
 import { AlertBanner } from '@/components/ui/AlertBanner';
@@ -16,7 +16,7 @@ import { useRegion } from '@/components/layout/RegionContext';
 import { regionLabel, REGION_CODES } from '@/components/insights/RegionFilter';
 import { highlightIdsFor, enactedCountsByIso } from '@/components/map/RegionInsetMap';
 import { EU_MEMBERS, isCityOf, jurisdictionHref } from '@/lib/jurisdictions';
-import { EMPTY_SCOPE, inScope, type Scope } from '@/lib/scope';
+import { EMPTY_SCOPE, inScope, isEmptyScope, type Scope } from '@/lib/scope';
 import { streamLabel } from '@/lib/producerProfile';
 import { useAuth, useProGate } from '@/components/auth/AuthContext';
 import { LockIcon } from '@/components/ui/icons';
@@ -101,8 +101,22 @@ export default function HomePage() {
   // ticker ranks identically to the map (combined national + sub-national enacted).
   const { data: lawsInForce = [] } = useLawsInForce();
 
-  const { scope, openEditor: openScopeEditor } = useScope();
+  const { ready: scopeReady, scope, openEditor: openScopeEditor } = useScope();
   const scopeActive = useScopeActive();
+
+  // Doors layout: once a reader has a scope, their dashboard is their home page (founder, 2026-12-08).
+  // "/" forwards there; a link carrying a search or filter goes to /explore with it. /explore is this
+  // same page without the landing, so Explore stays one click away in the nav.
+  const pathname = usePathname();
+  const exploreOnly = DOORS_LAYOUT && !!pathname?.startsWith('/explore');
+  const forwarding = DOORS_LAYOUT && !exploreOnly && (!scopeReady || !isEmptyScope(scope));
+  useEffect(() => {
+    if (!DOORS_LAYOUT || exploreOnly || !scopeReady || isEmptyScope(scope)) return;
+    const { search, hash } = window.location;
+    const p = new URLSearchParams(search);
+    const deep = ['q', 'state', 'region', 'session'].some(k => p.has(k)) || hash === '#atlas';
+    router.replace(deep ? `/explore/${search}${hash}` : '/dashboard/');
+  }, [exploreOnly, scopeReady, scope, router]);
 
   const { isPro, user, openAuth } = useAuth();
   const gatePro = useProGate();
@@ -475,6 +489,8 @@ export default function HomePage() {
     />
   ) : null;
 
+  if (forwarding) return <div className="min-h-[60vh]" aria-busy="true" />;
+
   return (
     <div className="mx-auto max-w-[1600px] px-4 pb-8 pt-4 sm:px-6">
       {/* schema.org Dataset for the corpus. The bills on this page are fetched client-side, so a
@@ -483,12 +499,12 @@ export default function HomePage() {
           component. See components/seo/CorpusJsonLd. */}
       <CorpusJsonLd />
 
-      {DOORS_LAYOUT ? (
+      {DOORS_LAYOUT ? (exploreOnly ? null : (
         <DoorsHome
           onOpen={id => openScopeEditor('door', id)}
           onBrowse={() => document.getElementById('atlas')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
         />
-      ) : (
+      )) : (
         <HomeDoors onCheck={() => openScopeEditor('check')} onSnapshot={() => setDoorOpen(true)} />
       )}
       {doorOpen && (

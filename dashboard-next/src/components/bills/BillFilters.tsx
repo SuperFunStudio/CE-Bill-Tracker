@@ -5,6 +5,7 @@ import { CheckIcon, CloseIcon, CalendarIcon, ChevronDownIcon } from '@/component
 import { useRegion } from '@/components/layout/RegionContext';
 import { RegionFilter, regionLabel } from '@/components/insights/RegionFilter';
 import { DOORS_LAYOUT } from '@/lib/doors';
+import { ScopeControls } from '@/components/scope/SiteScopeBar';
 
 export interface BillFilterState {
   state: string;
@@ -489,8 +490,9 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
     const pill = 'inline-flex h-8 items-center gap-1.5 rounded-md border border-rule bg-raised px-2.5 text-sm text-ink transition-colors hover:border-ink-subtle';
     return (
       <div className="flex min-h-12 flex-wrap items-center gap-2 py-2">
-        {/* In the doors layout the scope bar under the nav is the region filter. */}
-        {!DOORS_LAYOUT && <RegionFilter selected={regions} onChange={setRegions} variant="toolbar" />}
+        {/* Doors layout: the reader's scope is the default filter (product + regions), with Show
+            everything in the same row (founder, 2026-12-08). */}
+        {DOORS_LAYOUT ? <ScopeControls /> : <RegionFilter selected={regions} onChange={setRegions} variant="toolbar" />}
         {showToolbarState && (
           <div className="relative">
             <select

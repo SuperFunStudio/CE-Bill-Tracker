@@ -13,13 +13,14 @@ import { useScope } from './ScopeContext';
 import { formatMaterial } from './ScopeOnboarding';
 
 /**
- * The doors layout's one filter, under the nav on every page that reads the scope (lib/doors
- * hasScopeBar): what you make and where you sell it, each editable in place, plus the full editor and
- * the "Show everything" opt-out. It replaces both the global region bar and the old scope strip; the
+ * The doors layout's one filter, shown inline on every page that reads the scope (lib/doors
+ * readsScope): what you make and where you sell it, each editable in place, plus the full editor and
+ * the "Show everything" opt-out. Explore puts the same controls in its filter row (ScopeControls). It replaces both the global region bar and the old scope strip; the
  * region picker here IS the site's region filter (ScopeRegionBridge).
  */
-export function SiteScopeBar() {
+export function SiteScopeBar({ inline = false, onEdit }: { inline?: boolean; onEdit?: () => void } = {}) {
   const { ready, scope, scoped, setScoped, updateScope, openEditor } = useScope();
+  const Strip = inline ? InlineStrip : BarStrip;
   const door = useDoor();
   const pathname = usePathname();
   if (!ready) return null;
@@ -29,8 +30,9 @@ export function SiteScopeBar() {
   if (empty && (pathname === '/' || pathname === '')) return null;
 
   const edit = () => {
-    track('cta_click', { entry_source: 'scope_bar_edit' });
-    openEditor(door ? 'door' : 'edit', door ?? undefined);
+    track('cta_click', { entry_source: inline ? 'scope_inline_edit' : 'scope_bar_edit' });
+    if (onEdit) onEdit();
+    else openEditor(door ? 'door' : 'edit', door ?? undefined);
   };
 
   // Scope set but switched off: say so, with the way back.
@@ -86,16 +88,58 @@ export function SiteScopeBar() {
           </>
         )}
       </span>
-      {sole && (
+      {sole && sole !== 'US' && (
         <Link href={profileHref(sole)} className="text-sm text-action hover:underline sm:ml-auto">
-          {sole === 'US' ? 'State standings' : `${regionLabel(sole)} profile`} →
+          {regionLabel(sole)} profile →
         </Link>
       )}
     </Strip>
   );
 }
 
-function Strip({ children }: { children: React.ReactNode }) {
+/**
+ * The scope as filter controls, for a page's own filter row (Explore): the product and region pickers
+ * set to the scope as the default filters, and Show everything / Show my scope in the same row.
+ * Changing a picker updates the saved scope, as in the inline bar.
+ */
+export function ScopeControls() {
+  const { ready, scope, scoped, setScoped, updateScope } = useScope();
+  if (!ready) return null;
+  const empty = isEmptyScope(scope);
+  const off = !scoped && !empty;
+  return (
+    <>
+      <ProductFilter
+        scope={off ? { ...scope, streams: [], materials: [] } : scope}
+        onChange={streams => {
+          track('scope_bar_change', { field: 'product', count: streams.length, where: 'explore' });
+          updateScope(withStreams(scope, streams));
+        }}
+      />
+      <RegionFilter
+        variant="toolbar"
+        selected={off ? [] : scope.regions}
+        onChange={r => {
+          track('scope_bar_change', { field: 'regions', count: r.length, where: 'explore' });
+          updateScope(withRegions(scope, r));
+        }}
+      />
+      {!empty && (
+        scoped ? (
+          <button type="button" onClick={() => setScoped(false)} className="text-sm text-ink-subtle hover:text-ink-muted">
+            Show everything
+          </button>
+        ) : (
+          <button type="button" onClick={() => setScoped(true)} className="text-sm text-action hover:underline">
+            Show my scope
+          </button>
+        )
+      )}
+    </>
+  );
+}
+
+function BarStrip({ children }: { children: React.ReactNode }) {
   return (
     <div className="border-b border-rule bg-raised">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2 text-sm sm:px-6">
@@ -105,8 +149,17 @@ function Strip({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** The same controls in the page body (Producer Check, Design Guide), where the scope is the page's
+ *  own question rather than a site-wide filter. */
+function InlineStrip({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border border-rule bg-raised px-3 py-2 text-sm">
+      {children}
+    </div>
+  );
+}
+
 function profileHref(code: string): string {
-  if (code === 'US') return '/states/';
   const c = code.toLowerCase();
   return `/jurisdictions/${c}/${c}/`;
 }

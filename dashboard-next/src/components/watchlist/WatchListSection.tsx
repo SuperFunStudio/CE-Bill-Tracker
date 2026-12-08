@@ -22,7 +22,8 @@ import {
 export function WatchListSection() {
   const { user, loading, openAuth } = useAuth();
   const { watched, ready } = useWatchlist();
-  const { data: bills = [] } = useBills({ ce_relevant: true, limit: 5000 });
+  // regions: 'all' — without it /bills answers US-only, and a starred French or EU law never showed.
+  const { data: bills = [] } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
 
   const watchedBills = useMemo(
     () => bills.filter(b => watched.has(b.id)),

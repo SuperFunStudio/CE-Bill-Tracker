@@ -6,7 +6,7 @@ import { useAuth } from '@/components/auth/AuthContext';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { track } from '@/lib/analytics';
 import { EMPTY_SCOPE, isEmptyScope } from '@/lib/scope';
-import { DOORS, DOOR_HOOK } from '@/lib/doors';
+import { DOORS, DOOR_HOOK, DOORS_LAYOUT } from '@/lib/doors';
 import {
   QuestionStep, answerLines, draftEventParams, stepAnswered, stepsFor, useProducerDraft,
   type StepKey,
@@ -180,11 +180,11 @@ export function ScopeOnboarding() {
   /** Save, then land on Explore: in place on the home page, or navigate there from anywhere else. */
   function saveAndExplore() {
     save('explore');
-    if (pathname === '/') {
+    if ((!DOORS_LAYOUT && pathname === '/') || pathname?.startsWith('/explore')) {
       requestAnimationFrame(() =>
         document.getElementById('atlas')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } else {
-      router.push('/#atlas');
+      router.push(DOORS_LAYOUT ? '/explore/' : '/#atlas');
     }
   }
 

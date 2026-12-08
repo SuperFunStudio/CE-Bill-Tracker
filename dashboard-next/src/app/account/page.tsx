@@ -30,7 +30,20 @@ export default function AccountPage() {
 
   return (
     <div className="p-6 space-y-8 max-w-3xl mx-auto">
-      <GazetteHeader title="Account" subtitle="Profile, plan and data" />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <GazetteHeader title="Account" subtitle="Profile, plan and data" />
+        {/* Sign out sits where people look for it. It also lives in the nav's account menu, but on a
+            phone that's the bottom of the hamburger list, and readers missed it (founder, 2026-12-08). */}
+        {user && (
+          <button
+            type="button"
+            onClick={() => { void signOut(); }}
+            className="min-h-[44px] rounded-md border border-rule px-4 text-sm font-medium text-ink hover:border-ink-subtle"
+          >
+            Sign out
+          </button>
+        )}
+      </div>
 
       {loading ? (
         <p className="text-ink-subtle text-sm">Loading…</p>

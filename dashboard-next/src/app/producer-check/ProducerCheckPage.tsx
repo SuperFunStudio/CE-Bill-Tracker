@@ -6,7 +6,7 @@
 // ScopeOnboarding), which saves the answers as the reader's scope. This page shows the answer for the
 // saved scope in full: the obligated producer per market, then each rule card with its citation.
 // Markets we hold no cited rule for are named as unknown, never left out.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { AttributionCard } from '@/components/compliance/ProducerAttributionPanel';
@@ -18,6 +18,12 @@ import { ruleCardId, useProducerResult } from '@/components/producer/useProducer
 import { FeeBills } from '@/components/producer/FeeBills';
 import { WhatsComing } from '@/components/producer/WhatsComing';
 import { useScope } from '@/components/scope/ScopeContext';
+import { SiteScopeBar } from '@/components/scope/SiteScopeBar';
+import { ProducerLawsByMarket, ScopeFees } from '@/components/scope/ScopeLawTables';
+import { useBills } from '@/hooks/useBills';
+import { DOORS_LAYOUT } from '@/lib/doors';
+import { inScope } from '@/lib/scope';
+import { PACKAGING_STREAMS, STREAMS, streamLabel } from '@/lib/producerProfile';
 import { track } from '@/lib/analytics';
 import { REGIME_LABELS, type AttributionRegime } from '@/lib/producerAttribution';
 
@@ -54,32 +60,81 @@ export default function ProducerCheckPage() {
   const primary = offerFor(scope);
   const startLabel = result.hasMarkets ? 'Change your answers' : 'Start the check';
 
+  // Products outside packaging: the cited producer table doesn't cover them, so the page reads their
+  // laws and stated fees from the bill list instead (components/scope/ScopeLawTables).
+  const others = scope.streams.filter(s => !PACKAGING_STREAMS.includes(s));
+  const othersLabel = others.map(streamLabel).join(', ').toLowerCase();
+  const packagingOnly = others.length === 0 && scope.role !== 'recycler';
+  const { data: bills = [], isPending: billsLoading } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
+  const mine = useMemo(() => bills.filter(b => inScope(b, scope)), [bills, scope]);
+  // Alongside packaging, the producer-law table covers only the other products' materials.
+  const otherMine = useMemo(() => {
+    if (!scope.streams.some(s => PACKAGING_STREAMS.includes(s))) return mine;
+    const mats = others.flatMap(s => STREAMS[s].materials as readonly string[]);
+    return mine.filter(b => (b.material_categories ?? []).some(c => mats.includes(c)));
+  }, [mine, scope.streams, others]);
+  const openCheck = () => { track('cta_click', { entry_source: 'producer_check_page' }); openEditor('check'); };
+
   return (
     <div className="p-4 sm:p-6 max-w-3xl mx-auto space-y-6">
       <GazetteHeader title="Producer Check" subtitle="Who's the obligated producer?" />
       <div className="space-y-3 text-body leading-relaxed max-w-[65ch]">
-        <p className="text-ink-muted">
-          Packaging EPR laws don&apos;t always name the brand. Depending on the market, it&apos;s the brand
-          owner, franchisor, first seller or importer. Cited rules cover packaging, in the US states and
-          European countries marked in the questions.
-        </p>
-        <button
-          type="button"
-          onClick={() => { track('cta_click', { entry_source: 'producer_check_page' }); openEditor('check'); }}
-          className="inline-flex min-h-[44px] items-center rounded-md bg-action px-5 text-sm font-semibold text-on-action hover:bg-action-hover"
-        >
-          {startLabel} →
-        </button>
+        {DOORS_LAYOUT ? (
+          <p className="text-ink-muted">
+            Producer responsibility laws don&apos;t always name the brand. Depending on the market and the
+            product, the obligated producer is the brand owner, franchisor, manufacturer, first seller or importer.{' '}
+            {packagingOnly
+              ? 'Cited rules cover packaging, in the US states and European countries marked in the questions.'
+              : scope.streams.some(s => PACKAGING_STREAMS.includes(s))
+                ? `Cited rules cover packaging today. For ${othersLabel}, this page lists the producer responsibility laws and stated fees in your markets.`
+                : `Cited rules cover packaging today. For ${othersLabel || 'your products'}, this page lists the producer responsibility laws and stated fees in your markets, and an Exposure Snapshot confirms who owes.`}
+          </p>
+        ) : (
+          <p className="text-ink-muted">
+            Packaging EPR laws don&apos;t always name the brand. Depending on the market, it&apos;s the brand
+            owner, franchisor, first seller or importer. Cited rules cover packaging, in the US states and
+            European countries marked in the questions.
+          </p>
+        )}
+        {DOORS_LAYOUT ? (
+          <SiteScopeBar inline onEdit={openCheck} />
+        ) : (
+          <button
+            type="button"
+            onClick={openCheck}
+            className="inline-flex min-h-[44px] items-center rounded-md bg-action px-5 text-sm font-semibold text-on-action hover:bg-action-hover"
+          >
+            {startLabel} →
+          </button>
+        )}
       </div>
 
       {ready && result.hasMarkets && (
         <section aria-label="Who owes the obligation" className="space-y-4">
-          <ObligatedByMarket result={result} draft={scope} linkRows />
+          {(!DOORS_LAYOUT || result.packagingInPlay) && <ObligatedByMarket result={result} draft={scope} linkRows />}
 
-          <div className="space-y-2 pt-2">
-            <h2 className="font-serif text-lg text-ink">How your fees add up</h2>
-            <FeeBills scope={scope} />
-          </div>
+          {DOORS_LAYOUT && !packagingOnly && (
+            <div className="space-y-2 pt-2">
+              <h2 className="font-serif text-lg text-ink">
+                Producer responsibility laws{others.length ? ` for ${othersLabel}` : ''}
+              </h2>
+              <ProducerLawsByMarket mine={otherMine} loading={billsLoading} />
+            </div>
+          )}
+
+          {(!DOORS_LAYOUT || result.packagingInPlay) && (
+            <div className="space-y-2 pt-2">
+              <h2 className="font-serif text-lg text-ink">How your fees add up</h2>
+              <FeeBills scope={scope} />
+            </div>
+          )}
+
+          {DOORS_LAYOUT && !packagingOnly && (
+            <div className="space-y-2 pt-2">
+              <h2 className="font-serif text-lg text-ink">Fees the laws state</h2>
+              <ScopeFees mine={mine} loading={billsLoading} />
+            </div>
+          )}
 
           {scope.horizon === 'strategy' && (
             <div className="space-y-2 pt-2">

@@ -1,5 +1,7 @@
 'use client';
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
+import { DOORS_LAYOUT } from '@/lib/doors';
 import Link from 'next/link';
 import { useBills } from '@/hooks/useBills';
 import { useCompanies, useCompany, useCompanyObligations, useExposureRanking, useExposureBrief } from '@/hooks/useCompanies';
@@ -691,6 +693,12 @@ function ObligationsTool() {
 
 export default function MyPortfolioPage() {
   const { isAdmin, loading } = useAuth();
+  // Doors layout: the library lives on the dashboard now; admins keep this page (Ask history and the
+  // admin-only obligations view are still here).
+  const router = useRouter();
+  useEffect(() => {
+    if (DOORS_LAYOUT && !loading && !isAdmin) router.replace('/dashboard/#library');
+  }, [loading, isAdmin, router]);
 
   if (loading) {
     return <div className="p-6 max-w-6xl mx-auto"><div className="h-64 bg-raised rounded-lg animate-pulse" /></div>;

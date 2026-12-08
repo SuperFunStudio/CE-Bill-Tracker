@@ -92,9 +92,13 @@ export function AuthButton({
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={`Account menu for ${label}`}
         className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-bg px-3 py-1 text-xs text-ink-muted hover:text-ink transition-colors"
       >
         <span className="max-w-[12ch] truncate">{label}</span>
+        <span aria-hidden className={`text-[10px] transition-transform ${open ? 'rotate-180' : ''}`}>▼</span>
       </button>
       {open && (
         <div className="absolute right-0 mt-1 w-48 rounded-lg border border-rule bg-raised shadow-pop p-1 z-50">

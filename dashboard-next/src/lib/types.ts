@@ -335,6 +335,37 @@ export interface KeyCount {
   count: number;
 }
 
+/** One stated rate from /compliance/fee-amounts, flattened with its bill (app/schemas FeeAmountRow). */
+export interface FeeAmountRow {
+  bill_id: number;
+  region: string;
+  state: string;
+  bill_number: string | null;
+  bill_title: string | null;
+  status: string | null;
+  source_url: string | null;
+  /** per_ton | per_unit | flat | eco_modulated | percent_revenue | unspecified */
+  basis: string | null;
+  /** Null when the law names the mechanism but leaves the number to rulemaking. */
+  amount: number | null;
+  currency: string | null;
+  /** Free-text descriptor of what the rate applies to. */
+  material: string | null;
+  /** producer_fee | registration | incentive | penalty | threshold | admin_cost | unspecified */
+  fee_kind: string;
+  grounded: boolean;
+  source_excerpt: string | null;
+}
+
+/** /compliance/fee-amounts. `teaser` = the caller was capped to the US rows (signed out). */
+export interface FeeAmountsResponse {
+  rows: FeeAmountRow[];
+  count: number;
+  total_available: number;
+  teaser: boolean;
+  note: string | null;
+}
+
 /** /compliance/fee-amounts/summary — open, full aggregate over the bill-sourced fee entries. */
 export interface FeeAmountsSummary {
   bills_with_fees: number;

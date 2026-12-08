@@ -15,6 +15,7 @@ import { ProducerAttributionPanel } from '@/components/compliance/ProducerAttrib
 import { RegionFilter } from '@/components/insights/RegionFilter';
 import { useRegion } from '@/components/layout/RegionContext';
 import { DOORS_LAYOUT } from '@/lib/doors';
+import { SiteScopeBar, productSummary, regionSummary } from '@/components/scope/SiteScopeBar';
 import { LockIcon } from '@/components/ui/icons';
 import { deadlineInScope, scopeJurisdictionCodes, isEmptyScope } from '@/lib/scope';
 import { formatDate, daysUntil, downloadCsv, STATE_NAMES } from '@/lib/utils';
@@ -226,7 +227,13 @@ export default function CompliancePage() {
   return (
     <div className="p-6 space-y-6 max-w-4xl mx-auto">
       <DeadlinesTabs />
-      <GazetteHeader title="Upcoming Deadlines" subtitle="Producer deadlines by date" />
+      <GazetteHeader
+        title="Upcoming Deadlines"
+        subtitle={DOORS_LAYOUT && scopeActive
+          ? `Producer deadlines for ${productSummary(scope).toLowerCase()} in ${regionSummary(scope)}`
+          : 'Producer deadlines by date'}
+      />
+      {DOORS_LAYOUT && <SiteScopeBar inline />}
 
       {/* One honest summary line — replaces the four metric tiles. */}
       <p className="text-body text-ink-muted">

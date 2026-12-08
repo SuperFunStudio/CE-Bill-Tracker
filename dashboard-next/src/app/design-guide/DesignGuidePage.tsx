@@ -10,6 +10,10 @@ import { GuidesTabs } from '@/components/guides/GuidesTabs';
 import { FilterableGuide } from '@/components/design-guide/FilterableGuide';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { useScope, useScopeActive } from '@/components/scope/ScopeContext';
+import { SiteScopeBar, productSummary } from '@/components/scope/SiteScopeBar';
+import { RulesByInstrument } from '@/components/scope/ScopeLawTables';
+import { DOORS_LAYOUT } from '@/lib/doors';
+import { PACKAGING_STREAMS } from '@/lib/producerProfile';
 import { inScope } from '@/lib/scope';
 import { track } from '@/lib/analytics';
 import { TEASER_LEVERS, GUIDE_COVERAGE, type TeaserBill, type TeaserLever } from '@/data/designGuideTeaser';
@@ -61,7 +65,11 @@ export default function DesignGuidePage() {
   const scopeActive = useScopeActive();
   const [snapshotOpen, setSnapshotOpen] = useState(false);
 
-  const { data: bills = [] } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
+  const { data: bills = [], isPending: billsLoading } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
+  // Doors layout: the guide's principles are drawn from packaging law. A scope with other products
+  // gets what the laws in its scope ask (by instrument) first, and the deck is labelled for what it is.
+  const nonPackaging = DOORS_LAYOUT && scopeActive && scope.streams.some(s => !PACKAGING_STREAMS.includes(s));
+  const mine = useMemo(() => (scopeActive ? bills.filter(b => inScope(b, scope)) : bills), [bills, scope, scopeActive]);
   const billsById = useMemo(() => new Map(bills.map(b => [b.id, b])), [bills]);
   const [selectedBillId, setSelectedBillId] = useState<number | null>(null);
   const selectedBill = selectedBillId != null ? billsById.get(selectedBillId) ?? null : null;
@@ -127,9 +135,26 @@ export default function DesignGuidePage() {
 
   return (
     <div className="p-6 space-y-8 max-w-6xl mx-auto">
-      <GazetteHeader title="Guides" subtitle="Design obligations in packaging law" />
+      <GazetteHeader
+        title="Guides"
+        subtitle={nonPackaging ? 'Design obligations in circular-economy law' : 'Design obligations in packaging law'}
+      />
+      {DOORS_LAYOUT && <SiteScopeBar inline />}
 
       <GuidesTabs />
+
+      {nonPackaging && (
+        <section className="space-y-3">
+          <div>
+            <h2 className="font-serif text-xl text-ink">What the rules ask of {productSummary(scope).toLowerCase()}</h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              Every law in force in your scope, by what it requires. The design principles below are drawn from
+              packaging law; each card counts how many of its source laws fall in your scope.
+            </p>
+          </div>
+          <RulesByInstrument mine={mine} loading={billsLoading} />
+        </section>
+      )}
 
       <p className="text-ink-muted text-body">What&apos;s required, and what non-compliance costs.</p>
 

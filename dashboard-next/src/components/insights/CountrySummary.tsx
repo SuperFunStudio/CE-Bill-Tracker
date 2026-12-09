@@ -121,7 +121,7 @@ export function CountrySummary({ code, bills }: { code: string; bills: BillSumma
           }}
           className="rounded-md bg-action px-4 py-2 text-sm font-medium text-bg hover:opacity-90"
         >
-          Scope an Outlook
+          Plan an Outlook
         </button>
       </div>
 
@@ -129,7 +129,7 @@ export function CountrySummary({ code, bills }: { code: string; bills: BillSumma
         <RequestAccessModal
           plan="outlook"
           planLabel="a Priority Markets Outlook"
-          heading="Scope a Priority Markets Outlook"
+          heading="Plan a Priority Markets Outlook"
           source="insights_country_outlook"
           intro="Obligations, fees and where the rules are heading, for the countries you sell in. We reply personally to set up a short scoping call; a written scope comes before any commitment."
           messagePlaceholder="Your products and materials, and the countries you sell in."

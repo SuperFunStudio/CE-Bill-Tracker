@@ -6,6 +6,7 @@ import { useBillPathway } from '@/hooks/useCompliancePathways';
 import { buildNextStep } from '@/lib/nextSteps';
 import { formatDate, daysUntil } from '@/lib/utils';
 import type { BillSummary, DeadlineSummary } from '@/lib/types';
+import { BindsTag } from '@/components/compliance/DeadlineBinds';
 
 /** Title-cases a deadline type slug, e.g. "registration" → "Registration". */
 function typeLabel(type: string): string {
@@ -29,12 +30,13 @@ function DeadlineOnlyPanel({ deadline, onClose }: { deadline: DeadlineSummary; o
             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border text-deadline border-deadline">
               {typeLabel(deadline.deadline_type)}
             </span>
+            <BindsTag binds={deadline.binds} />
             {days !== null && days >= 0 && days <= 30 && (
               <span className="text-urgency-high text-xs font-bold">{days}d remaining</span>
             )}
           </div>
           <h3 className="text-ink text-lg font-bold leading-snug">
-            {deadline.bill_title || deadline.description || 'Compliance deadline'}
+            {deadline.title || deadline.bill_title || deadline.description || 'Compliance deadline'}
           </h3>
         </div>
         <button onClick={onClose} className="text-ink-subtle hover:text-ink text-lg shrink-0 mt-0.5">

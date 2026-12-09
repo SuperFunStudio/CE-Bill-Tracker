@@ -196,7 +196,7 @@ remanufacturing) with an explicit "status":
   "producer_definition": "<who is a covered producer>",
   "producer_obligations": ["<each obligation as a string>"],
   "deadlines": [
-    {{"type": "<registration|reporting|compliance|fee_payment|other>", "date": "<YYYY-MM-DD or null>", "description": "<what is due>"}}
+    {{"type": "<registration|reporting|compliance|fee_payment|other>", "date": "<YYYY-MM-DD or null>", "description": "<what happens or is due on this date; see Deadline descriptions below>", "binds": "<producers|government>"}}
   ],
   "fees": {{
     "structure": "<per_unit|per_ton|flat|eco_modulated|unknown>",
@@ -290,6 +290,21 @@ remanufacturing) with an explicit "status":
     "source_excerpt": "<verbatim quote, original language>"
   }}
 }}
+
+Deadline descriptions: each is the action half of a calendar headline that reads "{{Place}}: {{description}}",
+so write a short plain phrase, at most 15 words, in English:
+  - Say what happens or is due, in the reader's words, not the statute's: "ban on supplying single-use
+    plastic wet wipes takes effect", "last day to use waste codes GC010 and GC020 for e-waste shipments
+    within the EU", "producers register with the producer responsibility organization", "Commission
+    review of the WEEE Directive due".
+  - Start lowercase unless the first word is a proper noun. Do not start with the place, and never use
+    the law's code or number ("SB 54", "wsi/2025/716", "Regulation (EU) 2024/1781"); if you must name
+    the law, use its common name.
+  - Do not add a separate generic "takes effect" entry for a date that already has a specific entry.
+  - Never use the word "escape" (e.g. "escape fees"); say "avoid the fee" or "fall outside the rule".
+"binds" is who must act by the date: "producers" for any regulated business (producers, importers,
+retailers, PROs, operators); "government" when a public body must act (a Commission review, an agency
+rulemaking, a report to the legislature, member-state transposition).
 """
 
 

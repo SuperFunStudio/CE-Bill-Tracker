@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 import anthropic
 import structlog
 
+from app.classification.summary_style import SUMMARY_RULES, finalize_summary
 from app.config import settings
 from app.utils.retry import retry_with_backoff
 
@@ -161,6 +162,7 @@ Analyze this {region} legislative or regulatory measure and respond with ONLY va
 
 Jurisdiction: {state}
 Bill: {bill_number}
+Status: {status}
 Title: {title}
 Description: {description}
 Text excerpt (first 2000 chars):
@@ -175,8 +177,11 @@ Return this exact JSON structure:
   "stance": <one of: "advances","weakens","neutral">,
   "urgency": <one of: "high","medium","low">,
   "reasoning": "<1 sentence max>",
-  "summary": "<one sentence, max 35 words: what the measure does, starting with a verb (Requires, Establishes, Bans, Amends, Funds). Facts only: no mention of relevance, EPR or circular-economy classification, stance, urgency or legislative status>"
+  "summary": "<what the measure requires, and of whom; follow the Summary rules below>"
 }}
+
+Summary rules (the reader-facing summary; Status above tells you whether the measure is law yet):
+{summary_rules}
 
 Stance = the bill's direction relative to its instrument, NOT whether you favor it:
   - "advances": establishes, strengthens, broadens, or funds the policy (e.g. creates a
@@ -293,9 +298,10 @@ class HaikuResult:
     urgency: str
     reasoning: str
     stance: str = "neutral"
-    # Plain one-sentence description of what the measure does. Shown to readers as the bill summary;
+    # Plain description of what the measure requires, and of whom (summary_style.py), plus the
+    # missing-text note when there was no text excerpt. Shown to readers as the bill summary;
     # `reasoning` is the classification rationale and is not reader copy (Copy Principles, "Bill
-    # modals"). Empty when the model omits it; callers fall back to reasoning then.
+    # modals"). Empty when the model omits it; callers keep the stored summary then.
     summary: str = ""
     instrument_types: list[str] = field(default_factory=list)  # full set, primary first
     raw_response: str = ""
@@ -332,12 +338,15 @@ class HaikuClassifier:
         description: str = "",
         text_excerpt: str = "",
         region: str = "US",
+        status: str = "",
     ) -> HaikuResult:
         label = region_label(region)
         prompt = USER_TEMPLATE.format(
             region=label,
             state=state,
             bill_number=bill_number or "Unknown",
+            status=status or "unknown",
+            summary_rules=SUMMARY_RULES,
             title=title or "",
             description=(description or "")[:500],
             text_excerpt=text_excerpt[:2000],
@@ -382,7 +391,8 @@ class HaikuClassifier:
             instrument_types=instruments,
             urgency=data.get("urgency", "low"),
             reasoning=data.get("reasoning", ""),
-            summary=(data.get("summary") or "").strip(),
+            # Meta-commentary stripped and the missing-text note appended in code (summary_style.py).
+            summary=finalize_summary(data.get("summary"), has_full_text=bool((text_excerpt or "").strip())),
             stance=stance,
             raw_response=raw,
         )
@@ -403,6 +413,7 @@ class HaikuClassifier:
                     description=bill.get("description", ""),
                     text_excerpt=bill.get("text_excerpt", ""),
                     region=bill.get("region", "US"),
+                    status=bill.get("status") or "",
                 )
                 results.append((bill, result))
             except Exception as e:

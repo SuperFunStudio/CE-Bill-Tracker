@@ -28,7 +28,7 @@ export interface Door {
   short: string;
   headline: string;
   subhead: string;
-  /** The landing slide's line under the headline, after "Atlas Circular tracks N … in Y regions." */
+  /** The landing slide's line under the headline. */
   pitch: string;
   /** Where the door lands once the scope is set, and that page's name for the last button. */
   landing: string;
@@ -41,12 +41,12 @@ export interface Door {
 
 /** The site's pages, in nav order. One flat list for every reader (founder, 2026-12-07: a per-door nav
  *  was more confusing than helpful). The door now only picks the reading of the dashboard. Rankings is a
- *  tab on Insights and court cases (Federal Actions) a tab on Upcoming Deadlines, so neither is listed. */
+ *  tab on Insights and court cases (Federal Actions) a tab on Deadlines, so neither is listed. */
 export const SITE_PAGES: DoorPage[] = [
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/explore', label: 'Explore' },
   { href: '/producer-check', label: 'Producer Check' },
-  { href: '/compliance', label: 'Upcoming Deadlines', short: 'Deadlines', altPaths: ['/federal'] },
+  { href: '/compliance', label: 'Deadlines', altPaths: ['/federal'] },
   { href: '/insights', label: 'Insights', altPaths: ['/states'] },
   { href: '/design-guide', label: 'Design Guide' },
 ];
@@ -55,27 +55,27 @@ export const DOORS: Record<DoorId, Door> = {
   ops: {
     id: 'ops',
     audience: 'Operations, supply chain and finance',
-    short: 'Ops & finance',
-    headline: 'See which EPR rules affect your products.',
+    short: 'Ops and finance',
+    headline: 'See the EPR fees and deadlines for your products.',
     subhead: 'Stay ahead of advancing deadlines: who pays, how much and by when, market by market.',
-    pitch: 'For operations and finance teams, see the fees your products have in the markets you sell in.',
+    pitch: 'For operations and finance: fees per product, per market, with the law behind each one.',
     landing: '/dashboard',
     landingLabel: 'my dashboard',
     productOptional: false,
     offer: {
       plan: 'snapshot',
-      label: 'an Exposure Snapshot',
-      pitch: 'Confirm who owes for your products in one market, with fee estimates for your volumes.',
-      cta: 'Get an Exposure Snapshot',
+      label: 'an Exposure Estimate',
+      pitch: "Confirm whether you're the obligated producer in one market, and estimate fees for your volumes.",
+      cta: 'Get an Exposure Estimate',
     },
   },
   policy: {
     id: 'policy',
     audience: 'Sustainability, policy and compliance',
-    short: 'Policy & compliance',
-    headline: 'Understand how regions are enabling a circular economy.',
+    short: 'Policy and compliance',
+    headline: 'Build the business case on the laws behind it.',
     subhead: 'Trends, rankings, deadlines and court cases across every region we track, each linked to its source.',
-    pitch: 'For sustainability and compliance teams, track deadlines and policy shifts tailored to your products and the markets you sell in.',
+    pitch: 'For sustainability and compliance: deadlines, new bills and fee exposure for your products, each one linked to the source law.',
     landing: '/dashboard',
     landingLabel: 'my dashboard',
     productOptional: true,
@@ -83,24 +83,24 @@ export const DOORS: Record<DoorId, Door> = {
       plan: 'outlook',
       label: 'a country deep dive',
       pitch: 'A country deep dive: where the rules stand today, what is pending, and three scenarios for the next 3–5 years.',
-      cta: 'Scope a country deep dive',
+      cta: 'Plan a country deep dive',
     },
   },
   design: {
     id: 'design',
     audience: 'Design and engineering',
-    short: 'Design & engineering',
+    short: 'Design and engineering',
     headline: 'Translate policy into design requirements.',
     subhead: 'What the rules ask of your materials and formats, which design changes lower your fees, and where they bite first.',
-    pitch: 'For design and engineering teams, develop products and packaging that take advantage of eco-modulation in the markets you sell in.',
+    pitch: 'For design and engineering: the material and format choices that lower eco-modulated fees in each market.',
     landing: '/dashboard',
     landingLabel: 'my dashboard',
     productOptional: false,
     offer: {
       plan: 'snapshot',
-      label: 'a design Snapshot',
+      label: 'an Exposure Estimate for design',
       pitch: 'The design levers for your product in one market, and a product deep dive like our cups review: bans, fees and thresholds by material.',
-      cta: 'Get a design Snapshot',
+      cta: 'Get an Exposure Estimate',
     },
   },
 };

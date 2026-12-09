@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
-import { SITE_COUNTS } from '@/lib/siteCounts';
+import { SITE_COUNTS, countriesAndEu } from '@/lib/siteCounts';
 
 /**
  * Tier names below are READ FROM lib/tiers.ts, never typed in. Since 2026-11 the site quotes no
- * prices (engagements and Professional access are a conversation; see /pricing, "Work with Atlas"). They were typed in once,
+ * prices (engagements and Professional access are a conversation; see /work-with-us, "Work with us"). They were typed in once,
  * and the page drifted into describing a product that no longer existed: a free/Pro binary at
  * $400/month with no Student or Researcher tier, Federal Actions listed as free while the pricing
  * page sold it under Professional. The buyer this product courts — the one the methodology page is
@@ -15,7 +15,7 @@ import { SITE_COUNTS } from '@/lib/siteCounts';
 export const metadata: Metadata = {
   title: 'FAQ | Atlas Circular',
   description:
-    `Common questions about Atlas Circular: coverage across ${SITE_COUNTS.regions} regions, data ` +
+    `Common questions about Atlas Circular: coverage across ${countriesAndEu(SITE_COUNTS.regions)}, data ` +
     'sources, classification, client engagements, alerts and the API.',
   alternates: { canonical: '/faq/' },
 };
@@ -38,9 +38,9 @@ const GROUPS: Group[] = [
         q: 'What is Atlas Circular?',
         a: (
           <>
-            A tracker for circular-economy law across {SITE_COUNTS.regions} regions: the United States
-            (all 50 states and federal), the EU and its member states, and national law from Japan to
-            Kenya to Chile. It covers extended producer responsibility (EPR), right to repair, deposit
+            A tracker for circular-economy law across {countriesAndEu(SITE_COUNTS.regions)}: the United
+            States (all 50 states and federal), the EU and its member states, and national law from Japan
+            to Kenya to Chile. It covers extended producer responsibility (EPR), right to repair, deposit
             return, recycled content, labeling, disposal bans and related laws, filtered to the bills,
             deadlines and obligations that apply to your products.
           </>
@@ -50,10 +50,9 @@ const GROUPS: Group[] = [
         q: 'Who is it for?',
         a: (
           <>
-            Brands and the teams that design, source and handle compliance, plus their advisors. Also
-            advocates, policymakers, researchers, journalists and students. Brands typically work with
-            Atlas on an engagement: which rules apply in each region, what they cost and what to design
-            for.
+            Producers: the operations, procurement, finance and design teams who need to know what these
+            laws cost them, plus sustainability and compliance leads and their advisors. Researchers,
+            policymakers, journalists and students use it too.
           </>
         ),
       },
@@ -150,12 +149,12 @@ const GROUPS: Group[] = [
         q: 'How do I work with Atlas?',
         a: (
           <>
-            Most clients start with an <strong>Exposure Snapshot</strong>: one country or product
+            Most clients start with an <strong>Exposure Estimate</strong>: one country or product
             category, applied to your products, in about two weeks. A{' '}
             <strong>Priority Markets Outlook</strong> covers up to five countries with 3–5 year
             scenarios, exposure ranges and design implications. Both start with a short scoping call.{' '}
-            <Link href="/pricing" className="text-action hover:underline">
-              Work with Atlas →
+            <Link href="/work-with-us" className="text-action hover:underline">
+              Work with us →
             </Link>
           </>
         ),
@@ -164,10 +163,10 @@ const GROUPS: Group[] = [
         q: 'What do I get without paying?',
         a: (
           <>
-            Everything on the site. The Bill Explorer and region data need no account: every tracked
-            measure, its status and a link to its source document. A free account adds the deadline
-            calendar, watch lists and alerts, the full Design Guide, the Packaging Studio, Federal Actions
-            and Ask the Atlas.
+            {/* The Packaging Studio is archived (no nav entry), so this answer doesn't name it. */}
+            Everything on the site is free. Explore and region pages need no account, and a free account
+            adds the deadline calendar, watch lists, alerts, the full Design Guide and Ask the Atlas. Sign
+            in with email, Google or Microsoft.
           </>
         ),
       },
@@ -176,9 +175,9 @@ const GROUPS: Group[] = [
         a: (
           <>
             Engagements are scoped to the regions and products involved, with a written scope and fee
-            before any commitment. Data licensing is priced per use. The explorer, region data and email
+            before any commitment. Data licensing is priced per use. Explore, region pages and email
             updates are free.{' '}
-            <Link href="/pricing" className="text-action hover:underline">
+            <Link href="/work-with-us" className="text-action hover:underline">
               Get in touch →
             </Link>
           </>
@@ -215,12 +214,12 @@ const GROUPS: Group[] = [
         q: 'Can you estimate our exposure?',
         a: (
           <>
-            Yes, through an Exposure Snapshot or Priority Markets Outlook: how the rules in each region
+            Yes, through an Exposure Estimate or Priority Markets Outlook: how the rules in each region
             apply to your materials, formats and volumes, today and in 3–5 years. Every figure is labeled
             sourced, estimated from public data or illustrative. Figures are ranges for prioritizing
             decisions, not precise liability.{' '}
-            <Link href="/pricing" className="text-action hover:underline">
-              Work with Atlas →
+            <Link href="/work-with-us" className="text-action hover:underline">
+              Work with us →
             </Link>
           </>
         ),
@@ -235,8 +234,8 @@ const GROUPS: Group[] = [
               developer docs
             </Link>
             , or ask about data licensing on{' '}
-            <Link href="/pricing" className="text-action hover:underline">
-              Work with Atlas
+            <Link href="/work-with-us" className="text-action hover:underline">
+              Work with us
             </Link>
             .
           </>
@@ -248,31 +247,20 @@ const GROUPS: Group[] = [
     title: 'Account and contact',
     items: [
       {
-        q: 'Do I need an account?',
-        a: (
-          <>
-            No account is needed to browse the Bill Explorer and map or to subscribe to free email updates.
-            A free account adds the deadline calendar, watch lists, alerts, CSV export and Ask the Atlas.
-            Sign in with email, Google or Microsoft.
-          </>
-        ),
-      },
-      {
         q: 'Who builds Atlas Circular?',
         a: (
           <>
             <a
-              href="https://www.kennyarnold.com"
+              href="https://kennyarnold.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-action hover:underline"
             >
               Kenny Arnold
             </a>
-            , a circular economy strategist and product designer, previously a Senior Manager at the Ellen
-            MacArthur Foundation. Data comes from Open States and official EU and national sources.{' '}
+            , a circular-economy strategist and product designer.{' '}
             <Link href="/about" className="text-action hover:underline">
-              About Atlas Circular →
+              About →
             </Link>
           </>
         ),
@@ -294,7 +282,7 @@ const GROUPS: Group[] = [
 
 export default function FaqPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10 space-y-10">
+    <div className="page measure py-10 space-y-10">
       <GazetteHeader
         title="FAQ"
         subtitle="Common questions about Atlas Circular"

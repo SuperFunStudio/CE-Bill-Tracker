@@ -12,6 +12,7 @@ import { SkeletonList } from '@/components/ui/SkeletonList';
 import { ScopedDeadlineBanner } from '@/components/scope/ScopedDeadlineBanner';
 import { ScopeBar } from '@/components/scope/ScopeBar';
 import { useScope, useScopeActive } from '@/components/scope/ScopeContext';
+import { productSummary } from '@/components/scope/SiteScopeBar';
 import { useRegion } from '@/components/layout/RegionContext';
 import { regionLabel, REGION_CODES } from '@/components/insights/RegionFilter';
 import { highlightIdsFor, enactedCountsByIso } from '@/components/map/RegionInsetMap';
@@ -33,6 +34,7 @@ import { HeadlinesDeadlines } from '@/components/home/HeadlinesDeadlines';
 import { HomeDoors } from '@/components/home/HomeDoors';
 import { DoorsHome } from '@/components/home/DoorsHome';
 import { DOORS, DOORS_LAYOUT } from '@/lib/doors';
+import { arrivedByBackForward } from '@/lib/navBack';
 import { useDoor } from '@/lib/doorChoice';
 import { JurisdictionTopList } from '@/components/home/JurisdictionTopList';
 import { RegionSummary } from '@/components/home/RegionSummary';
@@ -59,13 +61,10 @@ const CoverageGlobe = dynamic(
   { ssr: false, loading: () => <div className="h-[340px] bg-raised rounded-lg animate-pulse" /> }
 );
 
-// Ghost text for the Explore box, cycled while it's empty. Most visitors don't know what the corpus
-// answers to, so the placeholder shows the range: a law's shorthand, a sector, a place, a material.
-// Every term here returns results (place names match the jurisdiction — see matchesJurisdictionName).
-const SEARCH_EXAMPLES = [
-  'PPWR', 'Deconstruction', 'Cars', 'United States', 'Batteries', 'China', 'Oysters', 'France',
-  'Bottles', 'Packaging', 'Textiles', 'California',
-];
+// Ghost text for the Explore box while it's empty. Most visitors don't know what the corpus answers
+// to, so the placeholder shows the range in one line: a product, a material, a place. (Kept as a list
+// so the cycling below still works if more lines come back.)
+const SEARCH_EXAMPLES = ['mattresses, batteries or Oregon'];
 
 // Rows per page. Five by default — a calm first screen that ends on the pager rather than running on;
 // the footer control (or a filter) takes a reader to 10–100 when they're scanning a set.
@@ -107,16 +106,19 @@ export default function HomePage() {
   // Doors layout: once a reader has a scope, their dashboard is their home page (founder, 2026-12-08).
   // "/" forwards there; a link carrying a search or filter goes to /explore with it. /explore is this
   // same page without the landing, so Explore stays one click away in the nav.
+  // Back/Forward onto "/" shows the landing even with a scope: going back means going back
+  // (lib/navBack); its "Go to your dashboard" link is one tap away.
   const pathname = usePathname();
+  const [cameBack] = useState(() => DOORS_LAYOUT && arrivedByBackForward());
   const exploreOnly = DOORS_LAYOUT && !!pathname?.startsWith('/explore');
-  const forwarding = DOORS_LAYOUT && !exploreOnly && (!scopeReady || !isEmptyScope(scope));
+  const forwarding = DOORS_LAYOUT && !exploreOnly && !cameBack && (!scopeReady || !isEmptyScope(scope));
   useEffect(() => {
-    if (!DOORS_LAYOUT || exploreOnly || !scopeReady || isEmptyScope(scope)) return;
+    if (!DOORS_LAYOUT || exploreOnly || cameBack || !scopeReady || isEmptyScope(scope)) return;
     const { search, hash } = window.location;
     const p = new URLSearchParams(search);
     const deep = ['q', 'state', 'region', 'session'].some(k => p.has(k)) || hash === '#atlas';
     router.replace(deep ? `/explore/${search}${hash}` : '/dashboard/');
-  }, [exploreOnly, scopeReady, scope, router]);
+  }, [exploreOnly, cameBack, scopeReady, scope, router]);
 
   const { isPro, user, openAuth } = useAuth();
   const gatePro = useProGate();
@@ -128,10 +130,10 @@ export default function HomePage() {
   const variant = DOORS_LAYOUT ? 'a' : abVariant;
   const door = useDoor();
 
-  // Engagement capture from the home page's next-step card (Snapshot or Outlook, by the reader's
+  // Engagement capture from the home page's next-step card (Exposure Estimate or Outlook, by the reader's
   // horizon). Opens the shared request-access form, tagged source="home_engagement".
   const [engageOpen, setEngageOpen] = useState(false);
-  // The first screen's primary button opens the Exposure Snapshot inquiry (which carries SKU fee estimates).
+  // The first screen's primary button opens the Exposure Estimate inquiry (which carries SKU fee estimates).
   const [doorOpen, setDoorOpen] = useState(false);
 
   // A visitor who lands with a filter or search in the URL (a shared link, ?state=CA, a session) came
@@ -352,7 +354,12 @@ export default function HomePage() {
   // (lib/siteCounts, the same ce_relevant + every-region count) instead of "0". Any filter, region or
   // scope means a narrower set the bake can't answer, so those keep counting the loaded rows.
   const unfilteredView = !regionsParam && !scopeActive && JSON.stringify(billFilters) === JSON.stringify(DEFAULT_FILTERS);
-  const exploreCount = billsPending && unfilteredView ? SITE_COUNTS.relevant : tableBills.length;
+  // The list defaults to EPR laws only (eprOnly), a subset of the corpus the hero line counts. Say so,
+  // and don't borrow the whole-corpus figure while the EPR list is still loading.
+  const eprView = !!billFilters.eprOnly;
+  const exploreCount: number | null = billsPending
+    ? (unfilteredView && !eprView ? SITE_COUNTS.relevant : null)
+    : tableBills.length;
 
   // When the typed term names a material / instrument / resin, say so — and how many of the results
   // are here on the tag alone rather than on a string match. That count is exactly the set the old
@@ -407,8 +414,8 @@ export default function HomePage() {
   // ── Focus + copy ────────────────────────────────────────────────────────────────────────────────
   // The jurisdiction the page is filtered to, if exactly one: a US state, else the sole region.
   const focusState = soleRegion === 'US' && billFilters.state ? billFilters.state : null;
-  // The page title names where you are — "Explore | All", "Explore | Poland", "Explore | California" —
-  // so the count line under it needs no scope phrase of its own.
+  // The page title names what's shown — "Laws and bills", "Laws and bills · Packaging · California" —
+  // so the count line under it needs no scope phrase of its own. 'All' = no region in focus.
   const focusTitle = focusState
     ? STATE_NAMES[focusState] ?? focusState
     : soleRegion
@@ -416,6 +423,8 @@ export default function HomePage() {
       : selectedRegions.length > 1
         ? `${selectedRegions.length} regions`
         : 'All';
+  // The product filter, when the reader's products and markets are applied: the title's middle part.
+  const focusProduct = scopeActive && (scope.streams.length > 0 || scope.materials.length > 0) ? productSummary(scope) : null;
   // Profile page for the jurisdiction in focus — the title's region name links there, and the stat
   // card's figures deep-link into its tabs.
   const profileHref = soleRegion ? jurisdictionHref(soleRegion, focusState) : undefined;
@@ -492,7 +501,7 @@ export default function HomePage() {
   if (forwarding) return <div className="min-h-[60vh]" aria-busy="true" />;
 
   return (
-    <div className="mx-auto max-w-[1600px] px-4 pb-8 pt-4 sm:px-6">
+    <div className="page pb-8 pt-4">
       {/* schema.org Dataset for the corpus. The bills on this page are fetched client-side, so a
           crawler that doesn't run JS sees an empty frame — this is the machine-readable description
           it gets instead. Pre-rendered into the static HTML at build despite living in a client
@@ -510,8 +519,8 @@ export default function HomePage() {
       {doorOpen && (
         <RequestAccessModal
           plan="snapshot"
-          planLabel="an Exposure Snapshot"
-          heading="Discuss an Exposure Snapshot"
+          planLabel="an Exposure Estimate"
+          heading="Discuss an Exposure Estimate"
           source="home_snapshot"
           intro="Who the obligated producer is in each market you sell in, the obligations and deadlines that apply, and fee estimates for each packaging SKU from your product specs and the published fee schedules. We reply personally to set up a short scoping call; a written scope comes before any commitment."
           messagePlaceholder="Your packaging SKUs (format, material, weight), where you sell, and rough annual volumes."
@@ -541,7 +550,7 @@ export default function HomePage() {
               onClick={openAuth}
               className="rounded-md bg-ink px-4 py-1.5 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
             >
-              Start free
+              Sign up
             </button>
           </div>
         </section>
@@ -554,9 +563,15 @@ export default function HomePage() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="min-w-0">
             <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl leading-tight text-ink sm:text-[1.75rem]">
-              <span>Explore</span>
-              <span aria-hidden className="font-sans font-extralight text-ink-subtle">|</span>
-              {profileHref ? (
+              <span>Laws and bills</span>
+              {focusProduct && (
+                <>
+                  <span aria-hidden className="font-sans font-extralight text-ink-subtle">·</span>
+                  <span className="region-title-in">{focusProduct}</span>
+                </>
+              )}
+              {focusTitle !== 'All' && <span aria-hidden className="font-sans font-extralight text-ink-subtle">·</span>}
+              {focusTitle === 'All' ? null : profileHref ? (
                 <Link
                   key={focusTitle}
                   href={profileHref}
@@ -569,16 +584,16 @@ export default function HomePage() {
                 <span key={focusTitle} className="region-title-in">{focusTitle}</span>
               )}
             </h2>
-            {/* The count IS the definition: "circular economy laws and bills" links to the methodology that says
-                what counts as one (it replaced a separate "See what we track" link). */}
+            {/* The count IS the definition: "laws and bills" links to the methodology that says what counts
+                as one (it replaced a separate "See what we track" link). */}
             <p className="mt-1 text-sm text-ink-muted">
-              <span className="font-semibold text-ink tabular-nums">{fmtCount(exploreCount)}</span>{' '}
+              <span className="font-semibold text-ink tabular-nums">{exploreCount == null ? '…' : fmtCount(exploreCount)}</span>{' '}
               <Link
-                href="/methodology"
+                href="/methodology/#counts"
                 onClick={() => track('cta_click', { entry_source: 'explore_methodology' })}
                 className="link-quiet text-ink-muted"
               >
-                circular-economy measures
+                {eprView ? 'EPR laws and bills' : 'laws and bills'}
               </Link>
               <FreshnessNote className="ml-2" />
             </p>
@@ -653,7 +668,7 @@ export default function HomePage() {
                   onClick={() => { track('cta_click', { entry_source: 'explore_scope' }); openScopeEditor(); }}
                   className="h-8 text-sm text-ink-muted transition-colors hover:text-ink hover:underline underline-offset-2"
                 >
-                  Set scope
+                  Add products and markets
                 </button>}
                 <button
                   onClick={handleExport}
@@ -811,7 +826,7 @@ export default function HomePage() {
             no scope → the free Producer Check; a stated horizon → the engagement that fits it. */}
         <section className="border-t border-rule pt-8">
           {DOORS_LAYOUT ? (
-            // The offer follows the reader's door: A → Snapshot, B → country deep dive, C → design Snapshot.
+            // The offer follows the reader's door: A → Exposure Estimate, B → country deep dive, C → design Estimate.
             <DoorOfferCard
               door={door}
               onEngage={() => { track('cta_click', { entry_source: `home_engagement_${door ?? 'none'}` }); setEngageOpen(true); }}
@@ -845,8 +860,8 @@ export default function HomePage() {
         {engageOpen && !DOORS_LAYOUT && (
           <RequestAccessModal
             plan={scope.horizon === 'strategy' ? 'outlook' : 'snapshot'}
-            planLabel={scope.horizon === 'strategy' ? 'a Priority Markets Outlook' : 'an Exposure Snapshot'}
-            heading={scope.horizon === 'strategy' ? 'Scope a Priority Markets Outlook' : 'Discuss an Exposure Snapshot'}
+            planLabel={scope.horizon === 'strategy' ? 'a Priority Markets Outlook' : 'an Exposure Estimate'}
+            heading={scope.horizon === 'strategy' ? 'Plan a Priority Markets Outlook' : 'Discuss an Exposure Estimate'}
             source="home_engagement"
             intro="We reply personally to set up a short scoping call. A written scope comes before any commitment."
             messagePlaceholder="What you make, where you sell, and what decision this is for."
@@ -855,9 +870,12 @@ export default function HomePage() {
           />
         )}
 
-        <footer className="border-t border-rule pt-6 pb-2 text-center">
-          <Link href="/about" className="link-arrow">About Atlas Circular</Link>
-        </footer>
+        {/* The site footer's About link sits right below, so the doors layout drops this one (founder, 2026-12-08). */}
+        {!DOORS_LAYOUT && (
+          <footer className="border-t border-rule pt-6 pb-2 text-center">
+            <Link href="/about" className="link-arrow">About Atlas Circular</Link>
+          </footer>
+        )}
       </div>
 
       {/* A/B: ask Homepage-B visitors what they think of the new look (self-dismissing, once per device). */}
@@ -870,7 +888,7 @@ export default function HomePage() {
  * The home page's one offer, chosen by the reader's answers. Unearned offers are left out: nothing
  * about design work or retainers, and nobody is pitched an Outlook who said they're just exploring.
  */
-/** The engagement for the reader's door (lib/doors). With no door chosen, the Snapshot. */
+/** The engagement for the reader's door (lib/doors). With no door chosen, the Exposure Estimate. */
 function DoorOfferCard({ door, onEngage }: { door: ReturnType<typeof useDoor>; onEngage: () => void }) {
   const offer = DOORS[door ?? 'ops'].offer;
   return (
@@ -913,16 +931,16 @@ function NextStepCard({
   if (scopeActive && scope.horizon === 'strategy') {
     title = 'Priority Markets Outlook';
     body = `${where || 'Up to five regions'}, 3–5 years ahead${what ? `, for ${what}` : ''}. Three scenarios per country, exposure by who pays, and the design changes that respond.`;
-    action = <button onClick={onEngage} className={button}>Scope an Outlook</button>;
+    action = <button onClick={onEngage} className={button}>Plan an Outlook</button>;
   } else if (scopeActive && scope.horizon === 'compliance') {
-    title = 'Exposure Snapshot';
+    title = 'Exposure Estimate';
     body = `The obligated producer${where ? ` in ${where}` : ''}${what ? ` for ${what}` : ''}, current obligations, the next deadline and packaging fee estimates by SKU. About two weeks.`;
-    action = <button onClick={onEngage} className={button}>Discuss a Snapshot</button>;
+    action = <button onClick={onEngage} className={button}>Discuss an Exposure Estimate</button>;
   } else {
     title = "Who's the obligated producer?";
     body = where
-      ? `Packaging EPR laws don't always name the brand. See who owes in ${where}, with citations.`
-      : "Packaging EPR laws don't always name the brand. A few questions, one at a time, show who owes in each market.";
+      ? `The obligated producer isn't always the brand. See who it is in ${where}, with citations.`
+      : "The obligated producer isn't always the brand. A few questions, one at a time, show who it is in each market.";
     action = (
       <button type="button" onClick={onCheck} className={button}>
         Run the Producer Check

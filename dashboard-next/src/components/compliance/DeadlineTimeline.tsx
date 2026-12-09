@@ -1,6 +1,7 @@
 'use client';
 import { useMemo } from 'react';
 import type { DeadlineSummary } from '@/lib/types';
+import { BindsTag, deadlineHeadline } from '@/components/compliance/DeadlineBinds';
 import { formatDate, daysUntil } from '@/lib/utils';
 import { deadlineAccentText, deadlineAccentDot } from '@/lib/deadlineStyle';
 
@@ -33,9 +34,10 @@ function DeadlineEntry({ d, onSelect }: { d: DeadlineSummary; onSelect: (d: Dead
         <div className={`text-xs font-medium leading-snug group-hover/entry:underline ${deadlineAccentText(days)}`}>
           {d.state} {d.bill_number ?? ''}
         </div>
-        {d.description && (
-          <div className="text-ink-subtle text-meta leading-snug line-clamp-2">{d.description}</div>
+        {(d.title || d.description) && (
+          <div className="text-ink-subtle text-meta leading-snug line-clamp-2">{d.title || d.description}</div>
         )}
+        <BindsTag binds={d.binds} className="mt-0.5" />
         <div className="text-ink-subtle text-meta font-mono mt-0.5">{formatDate(d.deadline_date)}</div>
       </div>
     </button>

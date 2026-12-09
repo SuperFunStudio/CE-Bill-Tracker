@@ -44,3 +44,12 @@ function parseBaked(): Partial<SiteCounts> {
 }
 
 export const SITE_COUNTS: SiteCounts = { ...FALLBACK, ...parseBaked() };
+
+/**
+ * The region count's label, the same on every page that shows it (Methodology, About, FAQ): regions
+ * are Bill.region values, so the United States and the EU count once each and the rest are countries.
+ * The EU always has law in force, so the countries are one fewer than the regions.
+ */
+export function countriesAndEu(regions: number): string {
+  return `${regions - 1} countries and the EU`;
+}

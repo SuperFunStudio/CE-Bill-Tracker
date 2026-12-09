@@ -43,14 +43,14 @@ interface NodeSpec {
 
 // Node layout from the explorer prototype (viewBox 0 0 1300 760).
 export const BUTTERFLY_NODES: NodeSpec[] = [
-  { id: 'recycle', name: 'Recycle', wing: 'tech', x: 1107.1, y: 213.6, r: 38, label: 'Recycle', side: 'right', sub: 'recycling & recovery targets', icon: 'recycle' },
+  { id: 'recycle', name: 'Recycle', wing: 'tech', x: 1107.1, y: 213.6, r: 38, label: 'Recycle', side: 'right', sub: 'recycling and recovery targets', icon: 'recycle' },
   { id: 'content', name: 'Recycled content', wing: 'tech', x: 885.5, y: 75.3, r: 30, label: 'Recycled content', side: 'right', sub: 'minimums in new products', icon: 'package-plus' },
   { id: 'refurb', name: 'Refurbish / remanufacture', wing: 'tech', x: 1047.4, y: 314.7, r: 36, label: 'Refurbish /\nremanufacture', side: 'right', sub: 'repurpose · upcycle', icon: 'hammer' },
   { id: 'reuse', name: 'Reuse / redistribute', wing: 'tech', x: 971.9, y: 410.2, r: 38, label: 'Reuse /\nredistribute', side: 'right', sub: 'deposit-return', icon: 'repeat' },
   { id: 'maintain', name: 'Maintain / prolong', wing: 'tech', x: 817.7, y: 511.0, r: 40, label: 'Maintain /\nprolong', side: 'right', sub: 'right to repair', icon: 'wrench' },
   { id: 'share', name: 'Share', wing: 'tech', x: 860, y: 352, r: 26, label: 'Share', side: 'above', icon: 'share-2', noSource: true },
   { id: 'collect', name: 'Collection · EPR take-back', wing: 'tech', x: 714, y: 630, r: 44, label: 'Collection', side: 'right', sub: 'EPR take-back', icon: 'truck' },
-  { id: 'leak', name: 'Minimise leakage', wing: 'tech', x: 650, y: 712, r: 30, label: 'Minimise leakage', side: 'right', sub: 'disposal bans', icon: 'trash-2' },
+  { id: 'leak', name: 'Minimize leakage', wing: 'tech', x: 650, y: 712, r: 30, label: 'Minimize leakage', side: 'right', sub: 'disposal bans', icon: 'trash-2' },
   { id: 'farm', name: 'Farming / collection', wing: 'bio', x: 343.5, y: 103.1, r: 36, label: 'Farming /\ncollection', side: 'above', icon: 'wheat' },
   { id: 'regen', name: 'Regeneration', wing: 'bio', x: 185.0, y: 350.8, r: 48, label: 'Regeneration', side: 'left', sub: 'biosphere', icon: 'earth' },
   { id: 'compost', name: 'Composting / anaerobic digestion', wing: 'bio', x: 295.4, y: 498.1, r: 38, label: 'Composting /\nanaerobic digestion', side: 'below', icon: 'sprout' },
@@ -173,7 +173,7 @@ export function ButterflyDiagram({
       viewBox={compact ? '90 20 1080 745' : '0 0 1300 760'}
       className={className}
       role="img"
-      aria-label={ariaLabel ?? 'Circular economy butterfly diagram with law counts per category'}
+      aria-label={ariaLabel ?? 'Circular economy butterfly diagram with law counts per stage'}
       style={{ width: '100%', height: fit ? '100%' : 'auto', display: 'block', fontFamily: 'var(--atlas-font-sans)' }}
     >
       <defs>
@@ -292,7 +292,7 @@ export function ButterflyDiagram({
           : nd.side === 'above' ? nd.y - r - 10 - (lines.length - 1) * 15 - (nd.sub ? 15 : 0)
           : nd.y - (lines.length - 1) * 7.5 + 4 - (nd.sub ? 7 : 0);
         const tip = nd.wing === 'out' ? `${nd.name}: not tracked (energy recovery is outside the Atlas scope)`
-          : nd.noSource ? `${nd.name}: no tracked law covers this step yet` : `${nd.name}: ${fmt(n)} ${unit}`;
+          : nd.noSource ? `${nd.name}: no tracked law covers this stage yet` : `${nd.name}: ${fmt(n)} ${unit}`;
         const clickable = !!onStepClick && !nd.noSource && n > 0;
         return (
           <g key={nd.id} {...(clickable ? stepHandlers(nd.id) : {})}>
@@ -355,7 +355,7 @@ export const UNPLACED_LABELS: Record<ButterflyUnplacedId, string> = {
   incentives: 'Incentives',
   waste_shipment: 'Waste shipments',
   other: 'Other, budget and preemption',
-  no_step: 'On no step',
+  no_step: 'Unassigned',
 };
 
 /** The bills the diagram can't place, as an HTML strip (it wraps on a phone, unlike SVG text). With
@@ -372,7 +372,7 @@ export function ButterflyUnplaced({
   const chip = 'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 text-sm';
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">Not on a step</span>
+      <span className="mr-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">Not tied to one stage</span>
       {(Object.keys(UNPLACED_LABELS) as ButterflyUnplacedId[]).map(id => {
         const n = counts.unplaced[id] ?? 0;
         const body = <>{UNPLACED_LABELS[id]} <span className="font-mono text-ink">{fmt(n)}</span></>;

@@ -292,6 +292,12 @@ export function BillTimelineChart({
       </div>
 
       <p className="text-ink-subtle text-xs leading-relaxed">
+        Each bill counts once, in the year of its latest status change.{' '}
+        <span className="text-ink-muted">Select a year to see its bills, each linked to its source.</span>
+      </p>
+      <details className="text-ink-subtle text-xs leading-relaxed">
+        <summary className="cursor-pointer text-ink-muted hover:text-ink">How to read this chart</summary>
+        <p className="mt-1">
         Bills are bucketed by the year of their most recent status change, so each bill counts once,
         under its current status.{' '}
         <span className="text-ink-muted">Read the two halves of this axis separately.</span>{' '}
@@ -311,9 +317,9 @@ export function BillTimelineChart({
         2010&rdquo;), and they are left out rather than counted twice — which matters most for the UK
         and EU, who legislate by amendment far more than jurisdictions that re-enact. Most pre-2020
         dates are year-only: the year is derived from the law&apos;s title or identifier, so a measure
-        sits in the right year but carries no month or day.{' '}
-        <span className="text-ink-muted">Select a year to see its bills, each linked to its source.</span>
-      </p>
+        sits in the right year but carries no month or day.
+        </p>
+      </details>
 
       <BillDrilldownPanel
         open={drillYear != null}

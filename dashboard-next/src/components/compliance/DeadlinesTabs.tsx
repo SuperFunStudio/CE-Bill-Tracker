@@ -11,7 +11,7 @@ import { CalendarIcon, CapitolIcon } from '@/components/ui/icons';
 // Federal Actions is US-only (no EU analog yet — see TopNav's usOnly note), so its tab only appears
 // in the US region view; outside the US, Upcoming Deadlines stands alone.
 const TABS = [
-  { href: '/compliance', label: 'Upcoming Deadlines', Icon: CalendarIcon, usOnly: false },
+  { href: '/compliance', label: 'Deadlines', Icon: CalendarIcon, usOnly: false },
   { href: '/federal', label: 'Federal Actions', Icon: CapitolIcon, usOnly: true },
 ] as const;
 
@@ -28,7 +28,7 @@ export function DeadlinesTabs() {
             key={href}
             href={href}
             aria-current={active ? 'page' : undefined}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-3.5 font-sans text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-3.5 font-sans text-[0.9375rem] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action ${
               active
                 ? 'border-action text-ink'
                 : 'border-transparent text-ink-muted hover:text-ink'

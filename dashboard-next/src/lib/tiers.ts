@@ -3,9 +3,9 @@
 //
 // Direction (2026-11-26, "Atlas Circular 2.0"): Atlas is an intelligence-led consultancy with
 // productised outputs, and the data platform is the engine and shop window rather than the revenue
-// line. So the public site no longer quotes prices: /pricing ("Work with Atlas") lists the engagements
-// and the data-access options, and every paid path is a conversation. Prices come back once the
-// Snapshot/Outlook rates are settled.
+// line. So the public site no longer quotes prices: /work-with-us ("Work with us"; /pricing redirects
+// there) lists the engagements and the data-access options, and every paid path is a conversation.
+// Prices come back once the Exposure Estimate/Outlook rates are settled.
 //
 // What did NOT change: existing subscribers, Stripe checkout and the in-app Pro gates all still work.
 // Only the public price copy is gone.
@@ -26,18 +26,18 @@ export const STUDENT = { label: 'Student' };
 export const RESEARCH = { label: 'Researcher' };
 
 export const WORK_HEADER = {
-  title: 'Work with Atlas',
+  title: 'Work with us',
   tagline: 'Regulatory outlooks and design guidance for brands',
   lede:
-    'Which rules apply in each region, what they cost and which design changes respond. Built on the ' +
-    'same primary-source corpus that is free to explore on this site.',
+    'Which rules apply in each market, what they cost you, and which design changes lower that cost. ' +
+    'Built on the same primary-source corpus that is free to explore on this site.',
 };
 
 /** The engagement ladder shown to prospects. `interest` is the access-request plan slug
  *  (app/api/access.py _VALID_PLANS), so each lead arrives tagged with the engagement that prompted it.
  *
  *  Only the two first-contact rungs are listed. Design work and the refresh retainer are follow-ons,
- *  raised in the conversation after a Snapshot/Outlook scoping, not advertised to cold visitors: we
+ *  raised in the conversation after an Exposure Estimate/Outlook scoping, not advertised to cold visitors: we
  *  don't yet have the trust or pipeline to sell them off a page, and every extra card is noise to a
  *  prospect deciding whether Atlas is relevant to them. (Their plan slugs stay valid in the backend.) */
 export type EngagementInterest = 'snapshot' | 'outlook';
@@ -57,32 +57,32 @@ export interface Engagement {
 export const ENGAGEMENTS: Engagement[] = [
   {
     interest: 'snapshot',
-    label: 'Exposure Snapshot',
+    label: 'Exposure Estimate',
     title: 'One region, applied to your products',
     shape: 'One country or product category · about two weeks · credited toward an Outlook',
     who: 'For teams that need a defensible answer before a wider study.',
     features: [
       { text: 'Whether you are the obligated producer, and why', emphasis: true },
       'Current obligations and the next deadline',
-      'Cost basis, with a range for your volumes',
+      'Fee estimate, as a range for your volumes',
       'Top three risks and one design lever, with sources',
     ],
-    cta: 'Discuss a Snapshot',
+    cta: 'Discuss an Exposure Estimate',
   },
   {
     interest: 'outlook',
     label: 'Priority Markets Outlook',
-    title: 'Rule outlook for the regions you sell in',
+    title: 'Where the rules are heading in the markets you sell in',
     shape: 'Up to five countries · today vs. a 3–5 year view',
     who: 'For strategy, sustainability and packaging leads planning redesigns ahead of the rules.',
     features: [
-      'Everything in the Snapshot, for each region',
-      { text: 'Three scenarios per country, built from named open decisions', emphasis: true },
-      'Exposure ranges today vs. 3–5 years, split by who pays',
+      'Everything in the Exposure Estimate, for each market',
+      { text: 'Three scenarios per country, each tied to a pending decision we name (a bill, rulemaking or fee schedule)', emphasis: true },
+      'Fee exposure today and in 3–5 years, split by who pays',
       'Design implications for your SKUs, ranked by savings',
       'Dated signals to watch, and what triggers a refresh',
     ],
-    cta: 'Scope an Outlook',
+    cta: 'Plan an Outlook',
     lead: true,
   },
 ];
@@ -99,18 +99,8 @@ export const ENGAGEMENT_STEPS = [
 export const ENGAGEMENT_MESSAGE_PROMPT =
   'What you make, where you sell, and whether this is for this year’s compliance or a multi-year strategy.';
 
-/** The one client case study, anonymized (revision plan §12 F). The client is not named anywhere on
- *  the site; the engagement was still running when this was written (2026-12-02), so it describes the
- *  work, not results. Shown on /about and /pricing. */
-export const CASE_STUDY = {
-  client: 'A major quick-service restaurant group',
-  status: 'Engagement in progress',
-  body:
-    'Atlas research supports deep dives on the client’s priority countries: pending and enacted ' +
-    'legislation, party alignment and opposition, and available data on how enacted laws are ' +
-    'implemented. The deep dives inform scenarios that show which packaging SKUs carry the most ' +
-    'exposure to fees and penalties.',
-};
+/** No client case studies on the site (founder, 2026-12-08): one needs the client's approval, which comes
+ *  only after the project is finished. The anonymized quick-service engagement was removed from /about. */
 
 /** Data licensing: the one data offer left on the page (a different buyer, a platform rather than a
  *  brand). Self-serve tiers are not advertised; existing subscribers keep their plans. */
@@ -135,13 +125,6 @@ export const FAIR_QUESTIONS = {
         `to its source document.`,
     },
     {
-      q: 'Who is behind Atlas?',
-      a:
-        'Atlas was developed by Kenny Arnold, a circular economy strategist and product designer. He was ' +
-        'previously a Senior Manager at the Ellen MacArthur Foundation and holds an MA in Design Products ' +
-        'from the Royal College of Art.',
-    },
-    {
       q: 'What does the language model do?',
       a:
         'The database computes; the model only writes. Counts, dates and aggregates are exact database ' +
@@ -159,7 +142,7 @@ export const FAIR_QUESTIONS = {
       q: "What if a region I need isn't covered?",
       a:
         `Use the region request link under Coverage limits. Coverage grew from the US alone to ${regions} ` +
-        `regions in months; client work sets the order.`,
+        `regions in months, and client work sets which regions come next.`,
     },
   ],
 };

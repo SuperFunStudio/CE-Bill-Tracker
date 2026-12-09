@@ -49,7 +49,7 @@ export function PublishedArticle() {
   }
 
   return (
-    <article className="mx-auto max-w-3xl px-6 py-10 space-y-6">
+    <article className="page measure py-10 space-y-6">
       <header className="space-y-2">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
           Atlas Circular

@@ -99,12 +99,15 @@ body {
   font-family: var(--atlas-font-sans);
 }
 
-/* Display face (Source Serif 4) for page titles, the wordmark and hero figures (DESIGN.md §4.2).
+/* Display face (Roboto Serif) for page titles and hero figures (DESIGN.md §4.2). The nav wordmark is
+   an outlined SVG (components/brand/BrandMarks.tsx), not live text.
    Georgia is the fallback, the same serif the emails use. Lining figures: the serif's default
    old-style digits rise and dip unevenly beside each other. */
-/* Serif headings are Source Serif 600 (DESIGN.md §4.3). Tailwind's preflight resets heading weight
-   after tokens.css sets it, so restate it for serif headings here. */
-h1.font-serif, h2.font-serif, h3.font-serif { font-weight: 600; }
+/* Serif heading weights (DESIGN.md §4.3): the page header (h1) is Roboto Serif Medium; the secondary
+   headings that sit over paragraphs (h2, h3) are SemiBold, so they hold their own at smaller sizes.
+   Tailwind's preflight resets heading weight after tokens.css sets it, so restate it here. */
+h1.font-serif { font-weight: 500; }
+h2.font-serif, h3.font-serif { font-weight: 600; }
 
 .font-serif {
   font-family: var(--atlas-font-serif);
@@ -246,6 +249,15 @@ h1.font-serif, h2.font-serif, h3.font-serif { font-weight: 600; }
 /* ── Explore title: the "| Poland" half settles in when the jurisdiction changes ── */
 /* Home doors slides: the active tab's underline fills over one slide's time (DoorsHome). */
 @keyframes door-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* A landing slide's words coming in: from the side they were swiped from (--door-from, +/-28px). */
+@keyframes door-slide-in {
+  from { opacity: 0; transform: translateX(var(--door-from, 28px)); }
+  to   { opacity: 1; transform: none; }
+}
+.door-slide-in { animation: door-slide-in 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .door-slide-in { animation: none; }
+}
 
 @keyframes region-title-in {
   from { opacity: 0; transform: translateY(4px); }
@@ -383,3 +395,14 @@ h1.font-serif, h2.font-serif, h3.font-serif { font-weight: 600; }
   .bf-dw, .bf-dot, .bf-step > circle { transition: none; }
   .bf-dot, .bf-stage { animation: none; }
 }
+
+/* ── Page frame (founder, 2026-12-08) ─────────────────────────────────────────────────────────────
+   Every page runs full width with the same side padding: 20px on a phone, scaling with the window to
+   150px on a wide desktop. The nav and footer use the same gutter, so all edges line up. Use `page` on
+   a page's root wrapper instead of mx-auto + max-w-* + px-*.
+   `measure` keeps running text readable at full width: paragraphs, list items and headings stop at about
+   72 characters, left-aligned to the gutter; tables, charts and grids still use the full width. */
+:root { --page-gutter: clamp(20px, 8.5vw - 13px, 150px); }  /* 20px at 390px wide, 150px at 1920px */
+.page { width: 100%; padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
+.measure :where(p, li, h1, h2, h3, h4, dd, blockquote, figcaption) { max-width: 72ch; }
+.measure :where(table, thead, tbody, tr, th, td) :where(p, li) { max-width: none; }

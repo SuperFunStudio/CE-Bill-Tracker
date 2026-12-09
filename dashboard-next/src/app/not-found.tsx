@@ -29,7 +29,7 @@ const DESTINATIONS = [
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10 space-y-8">
+    <div className="page measure py-10 space-y-8">
       <StaleBillRedirect />
       <GazetteHeader
         title="Page not found"

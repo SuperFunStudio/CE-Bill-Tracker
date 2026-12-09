@@ -660,6 +660,11 @@ class DeadlineSummary(BaseModel):
     # The linked bill's material categories, denormalized so the client can scope-filter deadlines
     # without bulk-loading every bill (the bulk bill list no longer carries compliance_details).
     material_categories: list | None = None
+    # Display headline, "{Place}: {action}" with the law's common name, never its code (the code is
+    # bill_number, for the secondary line). Built at read time by app/deadline_titles.py.
+    title: str | None = None
+    # Who the deadline binds: "Producers" or "Government" (None when unknown). Read time, no column.
+    binds: str | None = None
 
     model_config = {"from_attributes": True}
 

@@ -28,6 +28,20 @@ async function authed<T>(path: string, getToken: GetToken, init: RequestInit = {
   return res.json();
 }
 
+/** The Design Guide's card names, one per lever, shared by the teaser deck and the members' guide.
+ *  Plain names for what each principle covers; the lever keys and the classified data are unchanged. */
+export const LEVER_CARD_NAME: Record<string, string> = {
+  reuse_refill: 'Reuse and refill',
+  repairability_durability: 'Repairability and durability',
+  source_reduction: 'Material reduction',
+  design_for_recycling: 'Recyclability',
+  recycled_content: 'Recycled content',
+  compostability: 'Compostability',
+  material_restriction: 'Restricted materials and formats',
+  toxics_elimination: 'Restricted substances',
+  labeling_marking: 'Labeling',
+};
+
 /** "US-CA" → "California"; "FR" → "France"; "EU" → "EU". */
 export function jurisdictionLabel(code: string): string {
   if (code.startsWith('US-')) return STATE_NAMES[code.slice(3)] ?? code.slice(3);

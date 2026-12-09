@@ -81,10 +81,10 @@ def render_trial_reminder_html(item: TrialReminderItem) -> str:
     end = item.entitlement.current_period_end
     end_str = f"{_MONTHS[end.month - 1]} {end.day}" if end else "soon"
     keep = [
-        "The full Upcoming Deadlines timeline — every EPR compliance date, all 50 states",
-        "Personal &amp; shared watch lists with alerts",
+        "The full Deadlines timeline — every EPR compliance date, all 50 states",
+        "Personal and shared watch lists with alerts",
         "The complete dynamic Design Guide",
-        "CSV export of bills &amp; deadlines",
+        "CSV export of bills and deadlines",
     ]
     bullets = "".join(
         f'<li style="margin:0 0 6px;">{k}</li>' for k in keep

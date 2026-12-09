@@ -20,6 +20,7 @@ import { LockIcon } from '@/components/ui/icons';
 import { deadlineInScope, scopeJurisdictionCodes, isEmptyScope } from '@/lib/scope';
 import { formatDate, daysUntil, downloadCsv, STATE_NAMES } from '@/lib/utils';
 import type { DeadlineSummary } from '@/lib/types';
+import { BindsTag, deadlineHeadline } from '@/components/compliance/DeadlineBinds';
 import { SkeletonList } from '@/components/ui/SkeletonList';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -39,9 +40,7 @@ function relDays(dateStr: string | null): string | null {
 }
 
 /** The action a row is really asking for — the specific requirement, then the bill, then the type. */
-function headlineFor(d: DeadlineSummary): string {
-  return d.description || d.bill_title || `${d.deadline_type} deadline`.replace(/_/g, ' ');
-}
+const headlineFor = deadlineHeadline;
 
 // Urgency lives in the grouping, not a per-row rainbow: one tone per band.
 type Tone = 'over' | 'soon' | 'later';
@@ -225,13 +224,13 @@ export default function CompliancePage() {
   const controlCls = 'bg-bg border border-rule rounded px-2 py-1 text-sm text-ink focus:outline-none focus:border-action';
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl mx-auto">
+    <div className="page py-6 space-y-6">
       <DeadlinesTabs />
       <GazetteHeader
-        title="Upcoming Deadlines"
+        title="Deadlines"
         subtitle={DOORS_LAYOUT && scopeActive
-          ? `Producer deadlines for ${productSummary(scope).toLowerCase()} in ${regionSummary(scope)}`
-          : 'Producer deadlines by date'}
+          ? `Deadlines for ${productSummary(scope).toLowerCase()} in ${regionSummary(scope)}`
+          : 'Deadlines by date'}
       />
       {DOORS_LAYOUT && <SiteScopeBar inline />}
 
@@ -256,7 +255,7 @@ export default function CompliancePage() {
         <p className="text-sm text-ink-subtle -mt-3">
           Showing all regions.{' '}
           <button onClick={() => openEditor()} className="text-action hover:underline">
-            Set your scope to filter by region and material →
+            Add products and markets to filter by region and material →
           </button>
         </p>
       )}
@@ -273,7 +272,7 @@ export default function CompliancePage() {
         </label>
         {!DOORS_LAYOUT && <RegionFilter selected={selectedRegions} onChange={setSelectedRegions} />}
         <label className="flex items-center gap-1.5 text-xs text-ink-subtle uppercase tracking-wider">
-          State
+          US state
           <select value={stateFilter} onChange={e => setStateFilter(e.target.value)} className={controlCls}>
             <option value="">All</option>
             {Object.entries(STATE_NAMES).map(([a, n]) => <option key={a} value={a}>{a} — {n}</option>)}
@@ -358,7 +357,7 @@ export default function CompliancePage() {
           title="No deadlines here yet."
           body={
             scopeActive
-              ? 'No dated obligations in your scope for this window. Extend the horizon or widen your scope.'
+              ? 'No dated obligations for your products and markets in this window. Extend the horizon or add markets.'
               : selectedRegions.length
                 ? 'No dated obligations in the selected regions for this window. Extend the horizon or change regions.'
                 : 'No deadlines in this horizon. Extend it to see more.'
@@ -372,7 +371,7 @@ export default function CompliancePage() {
               )}
               {hasScope && (
                 <button onClick={() => openEditor()} className="text-action hover:underline">
-                  Edit your scope
+                  Edit products and markets
                 </button>
               )}
               {selectedRegions.length > 0 && (
@@ -417,7 +416,10 @@ export default function CompliancePage() {
                           {rel && <span className={`block text-meta font-normal ${tone.tag}`}>{rel}</span>}
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-sm text-ink truncate">{headlineFor(d)}</span>
+                          <span className="flex min-w-0 items-center gap-2">
+                            <span className="block text-sm text-ink truncate">{headlineFor(d)}</span>
+                            <BindsTag binds={d.binds} />
+                          </span>
                           {who && <span className="block text-xs text-ink-subtle truncate">{who}</span>}
                         </span>
                         <span className="font-mono text-xs text-ink-muted border border-rule rounded px-1.5 py-0.5 shrink-0">{d.state}</span>
@@ -441,7 +443,7 @@ export default function CompliancePage() {
       )}
 
       {/* Free visitors: the unlock card sits below the teaser rows. */}
-      {!loading && !proView && <UpcomingDeadlinesLock lockedCount={lockedRemaining} />}
+      {!loading && !proView && <UpcomingDeadlinesLock lockedCount={lockedRemaining} totalCount={totalUpcoming} />}
 
       {/* "Who owes the obligation" — the attribution question that precedes every deadline above.
           Open (not a disclosure) on purpose: it's the answer this product is built around. */}

@@ -186,18 +186,20 @@ export default function InsightsPage() {
               Free preview
             </p>
             <h2 className="font-serif text-xl text-ink">
-              Twenty years of circular-economy law, in one line
+              {stats?.firstYear ? `Circular-economy law since ${stats.firstYear}, in one line` : 'Circular-economy law over time, in one line'}
             </h2>
             <p className="text-ink-muted text-body leading-relaxed mt-1">
-              Every measure the Atlas tracks, by the year it moved.
+              Every law and bill Atlas tracks, by the year it moved.
             </p>
           </div>
 
           {stats && (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {/* /bills/timeline counts distinct laws (is_amending excluded). It runs above "laws in force"
+                  because it includes laws enacted but not yet in force. */}
               <Stat
                 value={formatCount(stats.enacted)}
-                label="Circular-economy laws enacted to date"
+                label="Laws enacted to date, amendments excluded"
               />
               {stats.latestIntro.year > 0 && (
                 <Stat
@@ -229,9 +231,9 @@ export default function InsightsPage() {
             {[
               ['Momentum', 'whether bills are strengthening obligations or rolling them back'],
               ['Region-by-region trajectories', 'the enacted-law line for any set of regions'],
-              ['Regulatory personality', 'the instrument each region uses most'],
+              ['Policy mix', 'the tool each region uses most'],
               ['Instrument × material', 'which policy tools are aimed at which materials'],
-              ['Producer fees', 'what compliance costs, read from the enacting text'],
+              ['Producer fees', 'fee rates as written in each law'],
               ['Real-world impact', 'documented outcomes of enacted laws, with citations'],
             ].map(([title, desc]) => (
               <li key={title} className="flex gap-2">
@@ -248,7 +250,7 @@ export default function InsightsPage() {
               onClick={() => { track('cta_click', { entry_source: 'insights_teaser_signin' }); openAuth(); }}
               className="rounded-md bg-action px-5 py-2 text-sm font-medium text-bg hover:opacity-90"
             >
-              Sign in
+              Sign up free
             </button>
           </div>
         </section>
@@ -257,10 +259,10 @@ export default function InsightsPage() {
 
   if (!signedIn && !DOORS_LAYOUT) {
     return (
-      <div className="mx-auto max-w-4xl px-6 py-10 space-y-6">
+      <div className="page py-10 space-y-6">
         <GazetteHeader
           title="Insights"
-          subtitle="Trends and outcomes in circular-economy law"
+          subtitle="Where circular-economy law is growing, and what it has changed"
         />
 
         {/* The circular-economy profile opens the page for everyone (website revision D): it reads
@@ -268,7 +270,7 @@ export default function InsightsPage() {
             Picking one country adds its free summary and the Outlook offer. */}
         <Section kicker="Country profiles" title="Where each country's law sits on the circular economy">
           <p className="text-ink-muted text-body">
-            Tracked law on the Ellen MacArthur butterfly. Pick a country for its summary, or compare two.
+            Tracked laws mapped to the Ellen MacArthur Foundation&apos;s butterfly diagram. Pick a country for its summary, or compare two.
           </p>
           <InsightsButterfly />
         </Section>
@@ -281,10 +283,10 @@ export default function InsightsPage() {
   const locked = !signedIn && !OPEN_TABS.includes(tab);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10 space-y-8">
+    <div className="page py-10 space-y-8">
       <GazetteHeader
         title="Insights"
-        subtitle="Trends and outcomes in circular-economy law"
+        subtitle="Where circular-economy law is growing, and what it has changed"
       />
 
       {/* Tab bar. The region filter is not here — it belongs to Momentum, the only view it changes. */}
@@ -314,7 +316,7 @@ export default function InsightsPage() {
       {tab === 'butterfly' && (
         <Section kicker="Country profiles" title="Where each country's law sits on the circular economy">
           <p className="text-ink-muted text-body">
-            Tracked law on the Ellen MacArthur butterfly. Pick a country for its summary, or compare two.
+            Tracked laws mapped to the Ellen MacArthur Foundation&apos;s butterfly diagram. Pick a country for its summary, or compare two.
           </p>
           <InsightsButterfly />
         </Section>
@@ -323,8 +325,8 @@ export default function InsightsPage() {
       {tab === 'rankings' && (
         <Section kicker="Rankings" title="Regions ranked by circular-economy law in force">
           <p className="text-ink-muted text-body">
-            Enacted law is the fair comparison across borders. Pick the US or an EU country for its state or
-            member-state board.
+            Ranked by laws in force, because enacted law compares fairly across borders. Pick the US or an EU
+            country to rank its states.
           </p>
           <RankingsPanel />
         </Section>
@@ -371,7 +373,7 @@ export default function InsightsPage() {
             corpus as a reference for what has been tried anywhere. The region filter is on the Momentum tab.
           </div>
 
-          <Section kicker="Regulatory personality" title="Instruments by region">
+          <Section kicker="Policy mix" title="Instruments by region">
             <p className="text-ink-muted text-body">
               Read across a row to see each region's leading instrument.
             </p>

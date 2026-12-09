@@ -1,6 +1,26 @@
 import { differenceInDays, parseISO, isValid } from 'date-fns';
 
 /** Fix mojibake from UTF-8 encoded as latin-1 */
+// Acronyms an all-caps title keeps when it's shown in sentence case (displayTitle).
+const TITLE_ACRONYMS = new Set([
+  'EPR', 'PFAS', 'PPWR', 'US', 'USA', 'EU', 'EC', 'EEC', 'UK', 'PET', 'HDPE', 'LDPE', 'PVC', 'PCB', 'PCBS',
+  'WEEE', 'DRS', 'PRO', 'PROS', 'SUP', 'CO2', 'ESG', 'EPA', 'DC', 'II', 'III', 'IV',
+]);
+
+/**
+ * A bill title for display. Source titles that arrive in ALL CAPS ("AN ACT CONCERNING THE STATE'S
+ * BOTTLE BILL.") read as shouting, so they show in sentence case ("An act concerning the state's bottle
+ * bill"), keeping common acronyms. Display only: stored titles are unchanged, and any title with
+ * lowercase letters is returned as is (after fixEncoding).
+ */
+export function displayTitle(text: string | null | undefined): string {
+  const t = fixEncoding(text);
+  const letters = t.replace(/[^A-Za-z]/g, '');
+  if (letters.length < 8 || letters !== letters.toUpperCase()) return t;
+  const lower = t.toLowerCase().replace(/[A-Za-z0-9]+/g, w => (TITLE_ACRONYMS.has(w.toUpperCase()) ? w.toUpperCase() : w));
+  return lower.replace(/^(\W*)(\w)/, (_, pre: string, c: string) => pre + c.toUpperCase()).replace(/\.\s*$/, '');
+}
+
 export function fixEncoding(text: string | null | undefined): string {
   if (!text) return '';
   return text

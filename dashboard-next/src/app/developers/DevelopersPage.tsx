@@ -57,7 +57,7 @@ const GROUPS: { title: string; blurb: string; endpoints: Endpoint[] }[] = [
     ],
   },
   {
-    title: 'Compliance & regulatory',
+    title: 'Compliance and regulatory',
     blurb: 'The obligations behind the laws — fees, pathways, federal action, and litigation. Fee data comes in two layers: the amounts a law itself STATES (fee-amounts, cited to the enacting text) and curated per-material rate tables set by agency/PRO rulemaking (fee-schedule).',
     endpoints: [
       { method: 'GET', path: '/compliance/fee-amounts', desc: 'Producer fees a law states — per-tonne / per-unit / flat / %-revenue, each cited to a verbatim excerpt. US-only free; the full 40+ jurisdictions need an API plan.' },
@@ -144,7 +144,7 @@ export default function DevelopersPage() {
   }
 
   return (
-    <div className="p-6 space-y-8 max-w-3xl mx-auto">
+    <div className="page measure py-6 space-y-8">
       <GazetteHeader
         title="Developers"
         subtitle="Circular-economy legislation as structured data"
@@ -155,7 +155,7 @@ export default function DevelopersPage() {
         over a plain REST/JSON API. <strong className="text-ink">Read endpoints are open and
         rate-limited</strong> — no key needed to start. For production volume, commercial terms, bulk
         exports, or webhooks, <button onClick={requestAccess} className="text-action hover:underline">request
-        API access</button> — see <Link href="/pricing" className="text-action hover:underline">pricing</Link>.
+        API access</button> — see <Link href="/work-with-us" className="text-action hover:underline">Work with us</Link>.
       </p>
 
       <CorpusStats />
@@ -278,7 +278,7 @@ export default function DevelopersPage() {
           <h3 className="font-serif text-lg text-ink mb-1">Production access</h3>
           <p className="text-ink-muted text-sm leading-relaxed">
             Tell us your use case and volume — we’ll set you up with an API plan, higher limits, and
-            commercial terms. See <Link href="/pricing" className="text-action hover:underline">pricing</Link>.
+            commercial terms. See <Link href="/work-with-us" className="text-action hover:underline">Work with us</Link>.
           </p>
         </div>
         <button

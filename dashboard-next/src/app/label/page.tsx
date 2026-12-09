@@ -214,7 +214,7 @@ export default function LabelPage() {
   // to surface as a product yet.
   if (authLoading || !isAdmin) {
     return (
-      <div className="p-6 max-w-6xl mx-auto">
+      <div className="page py-6">
         <div className="mt-20 text-center text-ink-subtle text-sm italic">
           {authLoading ? 'Checking access…' : 'This page is not available.'}
         </div>
@@ -223,7 +223,7 @@ export default function LabelPage() {
   }
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto">
+    <div className="page py-6 space-y-6">
       <GazetteHeader
         title="Regulation Facts"
         subtitle="The nutrition label for compliance — pick a product or a company, get the shareable scorecard."

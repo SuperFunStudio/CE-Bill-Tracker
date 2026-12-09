@@ -101,8 +101,8 @@ export function EstimatePage() {
       `}</style>
 
       <header className="border-b-2 border-ink">
-        <div className="mx-auto flex max-w-[1000px] items-center justify-between gap-4 px-6 py-4">
-          <Link href="/" className="font-serif text-[18px] font-semibold uppercase tracking-[0.04em] text-ink no-underline">
+        <div className="page flex items-center justify-between gap-4 py-4">
+          <Link href="/" className="font-serif text-[1.125rem] font-semibold uppercase tracking-[0.04em] text-ink no-underline">
             Atlas Circular
           </Link>
           {est && (
@@ -110,14 +110,14 @@ export function EstimatePage() {
               <button
                 type="button"
                 onClick={onShare}
-                className="inline-flex min-h-[44px] items-center rounded-md border border-action px-[18px] text-[15px] font-semibold text-action transition-colors hover:border-action-hover hover:text-action-hover"
+                className="inline-flex min-h-[44px] items-center rounded-md border border-action px-[18px] text-[0.9375rem] font-semibold text-action transition-colors hover:border-action-hover hover:text-action-hover"
               >
                 {copied ? 'Link copied' : 'Share this estimate'}
               </button>
               <button
                 type="button"
                 onClick={onPrint}
-                className="inline-flex min-h-[44px] items-center rounded-md bg-action px-[18px] text-[15px] font-semibold text-on-action transition-colors hover:bg-action-hover"
+                className="inline-flex min-h-[44px] items-center rounded-md bg-action px-[18px] text-[0.9375rem] font-semibold text-on-action transition-colors hover:bg-action-hover"
               >
                 Download PDF
               </button>
@@ -126,12 +126,12 @@ export function EstimatePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1000px] px-6 py-10">
+      <main className="page py-10">
         {est === undefined && !error && <p className="text-ink-muted">Loading the estimate…</p>}
         {error && <p className="text-deadline">This estimate couldn&apos;t load. Try again in a moment.</p>}
         {est === null && (
           <div className="max-w-[680px] space-y-3">
-            <h1 className="font-serif text-[36px] font-semibold leading-tight">This estimate isn&apos;t available</h1>
+            <h1 className="font-serif text-[2.25rem] font-medium leading-tight">This estimate isn&apos;t available</h1>
             <p className="text-ink-muted">
               The link may be incomplete, or the estimate may have been withdrawn. Ask the person who sent it for a new link.
             </p>
@@ -145,13 +145,13 @@ export function EstimatePage() {
               <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
                 Exposure Estimate · as of {longDate(est.as_of)}
               </p>
-              <h1 className="font-serif text-[30px] font-semibold leading-[1.15] tracking-[-0.01em] sm:text-[36px]">
+              <h1 className="font-serif text-[1.875rem] font-medium leading-[1.15] tracking-[-0.01em] sm:text-[2.25rem]">
                 {est.company_name}
               </h1>
               {est.regions.length > 0 && (
                 <p className="text-ink-muted">Regions covered: {est.regions.join(', ')}</p>
               )}
-              {est.summary && <p className="text-[18px] leading-relaxed text-ink">{est.summary}</p>}
+              {est.summary && <p className="text-[1.125rem] leading-relaxed text-ink">{est.summary}</p>}
               {shareUrl && (
                 <p className="no-print break-all font-mono text-xs text-ink-muted">Share link: {shareUrl}</p>
               )}
@@ -160,7 +160,7 @@ export function EstimatePage() {
             <EstimateTable est={est} totals={totals} />
 
             <section className="max-w-[680px] space-y-3">
-              <h2 className="font-serif text-[28px] font-semibold leading-tight">Method</h2>
+              <h2 className="font-serif text-[1.75rem] font-semibold leading-tight">Method</h2>
               {est.method_note && est.method_note.split(/\n{2,}/).map((para, i) => (
                 <p key={i} className="leading-relaxed text-ink">{para}</p>
               ))}
@@ -172,7 +172,7 @@ export function EstimatePage() {
 
             {sources.length > 0 && (
               <section className="max-w-[680px] space-y-3">
-                <h2 className="font-serif text-[28px] font-semibold leading-tight">Sources</h2>
+                <h2 className="font-serif text-[1.75rem] font-semibold leading-tight">Sources</h2>
                 <ol className="list-decimal space-y-1 pl-5 text-sm">
                   {sources.map(([url, label]) => (
                     <li key={url}>

@@ -100,6 +100,8 @@ Rules:
   represent every distinct sector present in the evidence at least once.
 - "targets" only where a real number appears in the evidence; otherwise return [].
 - Do not mention fee dollar amounts unless they appear verbatim in the evidence.
+- US English. Never use the word "escape": write "avoid the fee" (not "escape fees") or "fall outside
+  the rule" (not "escape bag fee requirements").
 """
 
 

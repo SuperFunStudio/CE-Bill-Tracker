@@ -11,7 +11,7 @@ import {
 import { AlertBanner } from '@/components/ui/AlertBanner';
 
 /**
- * Chrome-free Bill Explorer for embedding in a host site (e.g. a Squarespace Code
+ * Chrome-free Explore table for embedding in a host site (e.g. a Squarespace Code
  * Block) via an <iframe>. The view is configured entirely through URL query params
  * so the same static build can power many differently-scoped embeds:
  *
@@ -98,7 +98,7 @@ export default function EmbedPage() {
       {config.showHeading && (
         <div className="flex items-baseline justify-between gap-3">
           <div className="flex items-baseline gap-2">
-            <h2 className="font-serif text-lg text-ink">Bill Explorer</h2>
+            <h2 className="font-serif text-lg text-ink">Explore</h2>
             <span className="text-ink-subtle text-sm tabular-nums">{tableBills.length} bills</span>
           </div>
           <a

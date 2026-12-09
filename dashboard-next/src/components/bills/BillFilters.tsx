@@ -53,7 +53,7 @@ export const COMPLIANCE_DIMENSIONS: { value: string; label: string }[] = [
   { value: 'eco_modulation', label: 'Eco-modulation' },
   { value: 'fee_amounts', label: 'Producer fees' },
   { value: 'penalties', label: 'Penalties' },
-  { value: 'bans_restrictions', label: 'Bans & restrictions' },
+  { value: 'bans_restrictions', label: 'Bans and restrictions' },
   { value: 'pro_structure', label: 'PRO structure' },
   { value: 'labeling', label: 'Labeling' },
 ];
@@ -449,7 +449,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
         placeholder="All types"
       />
       <MultiSelect
-        label="Materials & products"
+        label="Materials and products"
         values={filters.materialCategories}
         onChange={v => set({ materialCategories: v })}
         options={MATERIAL_CATEGORIES.map(m => ({

@@ -566,7 +566,7 @@ def _alert_preheader(items: list[AlertItem]) -> str:
     status = (bill.status or "").replace("_", " ") or "updated"
     if len(items) == 1:
         return f"{lead} is now {status} — the change, the materials it covers, and what's next."
-    return f"{lead} is now {status}, plus {len(items) - 1} more in your scope."
+    return f"{lead} is now {status}, plus {len(items) - 1} more for your products and markets."
 
 
 def _build_consolidated_html(

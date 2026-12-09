@@ -2,16 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { SubscribeSection } from '@/components/about/SubscribeSection';
-import { CASE_STUDY } from '@/lib/tiers';
 // The same region count /faq and /methodology show, baked at build time (lib/siteCounts), so this
 // static page states the current figure without reading the live corpus.
-import { SITE_COUNTS } from '@/lib/siteCounts';
+import { SITE_COUNTS, countriesAndEu } from '@/lib/siteCounts';
 
 export const metadata: Metadata = {
   title: 'About | Atlas Circular',
   description:
     `Atlas Circular is a research platform tracking circular economy legislation across ` +
-    `${SITE_COUNTS.regions} regions, with a focus on what the rules mean for product and packaging ` +
+    `${countriesAndEu(SITE_COUNTS.regions)}, with a focus on what the rules mean for product and packaging ` +
     'design. Developed by Kenny Arnold, formerly of the Ellen MacArthur Foundation.',
   alternates: { canonical: '/about/' },
 };
@@ -24,18 +23,18 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10 space-y-10">
+    <div className="page measure py-10 space-y-10">
       <GazetteHeader
         title="About"
-        subtitle="The project, its data and its makers"
+        subtitle="Who builds Atlas, and how"
       />
 
       {/* Mission. The founder's own wording (2026-12-02); keep it as written. */}
       <section>
         <SectionTitle>What Atlas Circular does</SectionTitle>
         <p className="text-ink-muted leading-relaxed">
-          Atlas Circular is a research platform tracking circular economy legislation across more than
-          50 regions, with a focus on what the rules mean for product and packaging design. As extended
+          Atlas Circular is a research platform tracking circular economy legislation across{' '}
+          <Link href="/methodology/#counts" className="hover:text-ink">{countriesAndEu(SITE_COUNTS.regions)}</Link>, with a focus on what the rules mean for product and packaging design. As extended
           producer responsibility expands, producer fees increasingly reflect design choices.
         </p>
         <p className="text-ink-muted leading-relaxed mt-3">
@@ -51,7 +50,7 @@ export default function AboutPage() {
         <p className="text-ink-muted leading-relaxed">
           Atlas was developed by{' '}
           <a
-            href="https://www.kennyarnold.com"
+            href="https://kennyarnold.com"
             target="_blank"
             rel="noopener noreferrer"
             className="text-action hover:underline"
@@ -65,39 +64,15 @@ export default function AboutPage() {
         </p>
       </section>
 
-      {/* Client work — the one anonymized case study (shared with /pricing via CASE_STUDY). */}
-      <section>
-        <SectionTitle>Client work</SectionTitle>
-        <p className="text-ink font-medium">
-          {CASE_STUDY.client}
-          <span className="ml-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
-            {CASE_STUDY.status}
-          </span>
-        </p>
-        <p className="text-ink-muted leading-relaxed mt-1">{CASE_STUDY.body}</p>
-      </section>
+      {/* No client work or case studies on the site until the client approves, after the project ends
+          (founder, 2026-12-08). */}
 
       {/* Transparency */}
       <section>
         <SectionTitle>How it works</SectionTitle>
         <p className="text-ink-muted leading-relaxed">
-          Each bill is screened against fixed circularity criteria, then auto-classified for relevance,
-          instrument and material streams, with a confidence score. Compliance details (deadlines,
-          covered products, producer obligations) are extracted from the bill text, and a growing subset
-          is reviewed by a person. Each measure shows whether it is auto-classified or reviewed.
-        </p>
-        <p className="text-ink-muted leading-relaxed mt-3">
-          US state bills come from{' '}
-          <a
-            href="https://openstates.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-action hover:underline"
-          >
-            Open States
-          </a>{' '}
-          (Plural Policy); EU and national law comes from each region&apos;s official source.
-          Classifications can contain errors; verify against the primary source before acting.{' '}
+          Each law is screened, classified and checked against its source. The database computes; the
+          model only writes.{' '}
           <Link href="/methodology" className="text-action hover:underline">
             Methodology →
           </Link>
@@ -111,14 +86,14 @@ export default function AboutPage() {
       <section className="border-t border-rule pt-8">
         <SectionTitle>Free data and engagements</SectionTitle>
         <p className="text-ink-muted leading-relaxed mb-4">
-          The bill explorer and region data are free, with no account required: every measure, its
-          status and a link to its source document. Students with a verified .edu address get the
-          research tools free. Engagements apply the research to specific products: an Exposure
-          Snapshot covers one country or product category, and a Priority Markets Outlook covers up to
+          Explore and region pages are free, with no account required: every law and bill, its status
+          and a link to its source document. Students with a verified .edu address get the research
+          tools free. Engagements apply the research to specific products: an Exposure Estimate covers
+          one country or product category, and a Priority Markets Outlook covers up to
           five countries.
         </p>
         <Link
-          href="/pricing"
+          href="/work-with-us"
           className="inline-flex items-center gap-2 rounded-lg border border-action bg-action-tint px-5 py-2.5 text-action font-medium hover:opacity-90 transition-opacity"
         >
           Work with us →

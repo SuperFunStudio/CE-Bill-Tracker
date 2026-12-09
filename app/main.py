@@ -57,7 +57,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    # PUT is needed: /me/watchlist/prefs and /me/settings save with it. Without it the browser's
+    # preflight 400s and the save never leaves the page (the alert checkboxes "flashed" and reverted).
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 

@@ -6,6 +6,7 @@ import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { LockIcon, StarIcon } from '@/components/ui/icons';
 import { useAuth } from '@/components/auth/AuthContext';
 import { useBeta } from '@/components/settings/BetaContext';
+import { useTheme, type ThemePreference } from '@/components/layout/ThemeContext';
 import { openBillingPortal, portalErrorMessage, deleteAccount } from '@/lib/billing';
 import { PRO } from '@/lib/tiers';
 import { track } from '@/lib/analytics';
@@ -29,7 +30,7 @@ export default function AccountPage() {
   const { user, loading, entitlement, openAuth, signOut, getToken } = useAuth();
 
   return (
-    <div className="p-6 space-y-8 max-w-3xl mx-auto">
+    <div className="page py-6 space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <GazetteHeader title="Account" subtitle="Profile, plan and data" />
         {/* Sign out sits where people look for it. It also lives in the nav's account menu, but on a
@@ -78,6 +79,7 @@ export default function AccountPage() {
             getToken={getToken}
           />}
           <DataCard />
+          <AppearanceCard />
           <BetaCard />
           <DangerZone
             email={user.email ?? ''}
@@ -209,6 +211,49 @@ function DataCard() {
         <StarIcon className="text-ink-muted" />
         My watch list &amp; alert preferences
       </Link>
+    </Section>
+  );
+}
+
+const APPEARANCE: { id: ThemePreference; label: string }[] = [
+  { id: 'system', label: 'Match device' },
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+];
+
+/** Light or dark. The site follows the device's setting unless the reader picks one here; the sun/moon
+ *  button left the nav in the doors layout (founder, 2026-12-08). Stored per browser. */
+function AppearanceCard() {
+  const { preference, setPreference } = useTheme();
+  return (
+    <Section title="Appearance">
+      <div role="radiogroup" aria-label="Appearance" className="inline-flex rounded-md border border-rule p-0.5">
+        {APPEARANCE.map(o => {
+          const on = preference === o.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => {
+                setPreference(o.id);
+                track('theme_preference', { preference: o.id });
+              }}
+              className={`min-h-[40px] rounded px-4 text-sm font-medium transition-colors ${
+                on ? 'bg-action text-on-action' : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+      <p className="text-ink-subtle text-xs">
+        {preference === 'system'
+          ? 'Light or dark follows your device’s setting.'
+          : `Always ${preference} in this browser.`}
+      </p>
     </Section>
   );
 }

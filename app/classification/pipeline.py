@@ -151,6 +151,7 @@ class ClassificationPipeline:
                 "state": b.state,
                 "region": b.region,
                 "bill_number": b.bill_number or "",
+                "status": b.status or "",
                 "title": b.title or "",
                 "description": b.description or "",
                 "text_excerpt": text_by_id.get(b.id, ""),
@@ -200,8 +201,10 @@ class ClassificationPipeline:
             bill_obj.urgency = hr.urgency
             # The reader-facing summary. Before 2026-11-27 this stored `reasoning` (the relevance call),
             # which put classifier commentary on every bill page; scripts/regenerate_summaries.py
-            # rewrote those rows.
-            bill_obj.ai_summary = hr.summary or hr.reasoning
+            # rewrote those rows. When the model gives no usable summary, keep the stored one rather
+            # than fall back to `reasoning`, which is classifier commentary (and "parse_error" on a
+            # failed parse), not reader copy.
+            bill_obj.ai_summary = hr.summary or bill_obj.ai_summary
             bill_obj.policy_stance = hr.stance
             bill_obj.stance_source = "ai"
 

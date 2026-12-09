@@ -472,6 +472,11 @@ export interface DeadlineSummary {
   bill_title: string | null;
   /** Linked bill's material categories — lets the client scope-filter without bulk-loading bills. */
   material_categories?: string[] | null;
+  /** Display headline, "{Place}: {action}" with the law's common name (app/api/bills.py
+   *  _merge_deadlines). Absent on an API that predates it, so read it as `title ?? description`. */
+  title?: string | null;
+  /** Who the date binds, when known: a producer obligation or a government task (a review, a report). */
+  binds?: 'Producers' | 'Government' | null;
 }
 
 /** Ungated aggregate counts for the Upcoming Deadlines surfaces (metric cards + scoped banner). */

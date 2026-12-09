@@ -10,7 +10,7 @@
  *
  * The quote + guard engine (lib/studio.ts + lib/guard.ts) is untouched — it was never
  * the problem. All spec state is kept in sync with the URL hash so any package is a
- * shareable link; law rows open the Bill Explorer's detail modal.
+ * shareable link; law rows open Explore's detail modal.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -132,7 +132,7 @@ export default function PackagingStudioPage() {
   const [pathwaysLoading, setPathwaysLoading] = useState(false);
   const [copied, setCopied] = useState<'snippet' | 'link' | null>(null);
 
-  // ---- bill detail modal (the Bill Explorer's, reused) ----
+  // ---- bill detail modal (Explore's, reused) ----
   const [detailBill, setDetailBill] = useState<BillSummary | null>(null);
   const [openingBillId, setOpeningBillId] = useState<number | null>(null);
 
@@ -392,7 +392,7 @@ export default function PackagingStudioPage() {
   // Packaging Studio needs a free account (admins see it too). All hooks above already ran.
   if (!isPro && !isAdmin) {
     return (
-      <div className="p-6 max-w-3xl mx-auto">
+      <div className="page py-6">
         <GazetteHeader
           title="Guides"
           subtitle="Packaging fees and obligations, one decision at a time"
@@ -422,7 +422,7 @@ export default function PackagingStudioPage() {
 
   return (
     <FmtCtx.Provider value={fmt}>
-      <div className="p-6 space-y-5 max-w-6xl mx-auto">
+      <div className="page py-6 space-y-5">
         <GazetteHeader
           title="Guides"
           subtitle="EPR fees and obligations for a package"

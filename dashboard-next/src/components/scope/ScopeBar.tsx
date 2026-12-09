@@ -31,7 +31,7 @@ export function ScopeBar() {
     if (pathname === '/') return null;
     return (
       <div className="border-b border-rule bg-raised">
-        <div className="max-w-6xl mx-auto px-4 py-1.5 text-center text-xs text-ink-subtle">
+        <div className="w-full py-1.5 text-center text-xs text-ink-subtle">
           Showing every region, material &amp; product.{' '}
           <button onClick={() => openEditor()} className="text-action hover:underline">
             Personalize your feed →
@@ -48,7 +48,7 @@ export function ScopeBar() {
   const materials = summarize(
     [...scope.streams.map(streamLabel), ...extras.map(formatMaterial)],
     v => v,
-    'all materials & products',
+    'all materials and products',
   );
   // The state line only earns its place when states are actually selected: with regions in the strip,
   // "United States · all states" is the same fact twice.
@@ -58,9 +58,9 @@ export function ScopeBar() {
 
   return (
     <div className="border-b border-rule bg-raised">
-      <div className="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-center gap-x-3 gap-y-1 flex-wrap text-xs">
+      <div className="w-full py-1.5 flex items-center justify-center gap-x-3 gap-y-1 flex-wrap text-xs">
         <span className="text-ink-subtle">
-          {scoped ? 'Showing your scope:' : 'Your scope:'}{' '}
+          {scoped ? 'Showing your products and markets:' : 'Your products and markets:'}{' '}
           <span className="text-ink font-medium">{materials}</span>
           <span className="text-ink-subtle"> · </span>
           <span className="text-ink font-medium">{regions}</span>

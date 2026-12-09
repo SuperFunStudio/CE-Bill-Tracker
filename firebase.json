@@ -8,6 +8,18 @@
         "**/.*",
         "**/node_modules/**"
       ],
+      "redirects": [
+        {
+          "source": "/pricing",
+          "destination": "/work-with-us/",
+          "type": 301
+        },
+        {
+          "source": "/pricing/",
+          "destination": "/work-with-us/",
+          "type": 301
+        }
+      ],
       "headers": [
         {
           "source": "**",
@@ -79,6 +91,18 @@
         "firebase.json",
         "**/.*",
         "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pricing",
+          "destination": "/work-with-us/",
+          "type": 301
+        },
+        {
+          "source": "/pricing/",
+          "destination": "/work-with-us/",
+          "type": 301
+        }
       ],
       "headers": [
         {

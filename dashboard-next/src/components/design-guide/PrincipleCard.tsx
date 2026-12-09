@@ -26,6 +26,10 @@ interface PrincipleCardProps {
   rankedBills?: TeaserBill[];
   /** How many of rankedBills fall inside the visitor's saved scope (0 when no scope is set). */
   inScopeCount?: number;
+  /** How many of the lever's bills are enacted (from the live list), for the back's list label. */
+  enactedCount?: number;
+  /** "{Country}: {short title}" for a source whose number is a raw corpus ID; null keeps the code chip. */
+  sourceTitle?: (billId: number, state: string, billNumber: string) => string | null;
 }
 
 /** Source bills shown on the card back before "See all". */
@@ -47,6 +51,8 @@ export function PrincipleCard({
   headerHeight = 52,
   rankedBills,
   inScopeCount = 0,
+  enactedCount,
+  sourceTitle,
 }: PrincipleCardProps) {
   const [flipped, setFlipped] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -54,6 +60,18 @@ export function PrincipleCard({
   const ordered = rankedBills ?? lever.bills;
   const shownBills = showAll ? ordered : ordered.slice(0, TOP_N);
   const orderNote = inScopeCount > 0 ? 'your regions first' : 'enacted, newest first';
+  // The back's list label. With no scope the top TOP_N are the newest enacted laws, so it says that.
+  const plural = (n: number) => (n === 1 ? 'law or bill' : 'laws and bills');
+  const listLabel =
+    showAll || billCount <= TOP_N
+      ? `${billCount} ${plural(billCount)} · ${orderNote}`
+      : inScopeCount === 0 && enactedCount != null && enactedCount >= TOP_N
+        ? `${TOP_N} newest of ${enactedCount} enacted laws`
+        : `${TOP_N} of ${billCount} laws and bills · ${orderNote}`;
+  const sourceText = (billId: number, state: string, billNumber: string) => {
+    const t = sourceTitle?.(billId, state, billNumber);
+    return t ? <span>{t}</span> : <><span className="font-mono">{state}</span> {billNumber}</>;
+  };
   const title = displayName ?? lever.name;
   // Fee effect, with a size where a program publishes one (designGuideFees), else where it's set.
   const fee = lever.feeImpact;
@@ -135,7 +153,7 @@ export function PrincipleCard({
                         className="inline-flex items-center gap-1 align-baseline text-xs rounded border border-rule bg-surface px-1.5 py-0.5 text-ink-subtle hover:border-action hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 transition-colors"
                         aria-label={`Open ${ex.state} ${ex.billNumber}`}
                       >
-                        <span className="font-mono">{ex.state}</span> {ex.billNumber}
+                        {sourceText(ex.billId, ex.state, ex.billNumber)}
                       </button>
                     )}
                   </div>
@@ -216,9 +234,9 @@ export function PrincipleCard({
                 setFlipped(true);
               }}
               className="mt-4 pt-3 border-t border-rule flex items-center justify-between gap-2 text-left text-action text-xs font-medium hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm transition-opacity"
-              aria-label={`Show the ${billCount} bills behind ${title}`}
+              aria-label={`Show the ${billCount} laws and bills behind ${title}`}
             >
-              <span>Sourced from {billCount} bill{billCount === 1 ? '' : 's'}</span>
+              <span>Sourced from {billCount} {plural(billCount)}</span>
               <span aria-hidden className="text-sm">↻</span>
             </button>
           </div>
@@ -238,9 +256,9 @@ export function PrincipleCard({
               type="button"
               onClick={onFocusCard}
               className="flex-1 min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm"
-              aria-label={`Scroll to ${lever.name}`}
+              aria-label={`Scroll to ${title}`}
             >
-              <h3 className="font-serif text-base text-ink leading-tight truncate">Sources: {lever.name}</h3>
+              <h3 className="font-serif text-base text-ink leading-tight truncate">Sources: {title}</h3>
             </button>
             <button
               type="button"
@@ -271,16 +289,14 @@ export function PrincipleCard({
                   </span>
                 )}
                 {feeWhere.length > 0 && (
-                  <>Fee effect set in {feeWhere.slice(0, 6).join(', ')}
-                    {feeWhere.length > 6 ? ` +${feeWhere.length - 6}` : ''}</>
+                  <>Fees adjusted in: {feeWhere.slice(0, 6).map(jurisdictionLabel).join(', ')}
+                    {feeWhere.length > 6 ? ` and ${feeWhere.length - 6} more` : ''}</>
                 )}
               </p>
             )}
 
             <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle mb-1.5">
-              {showAll || billCount <= TOP_N
-                ? `${billCount} bill${billCount === 1 ? '' : 's'} · ${orderNote}`
-                : `Top ${TOP_N} of ${billCount} bills · ${orderNote}`}
+              {listLabel}
             </p>
             {/* Top TOP_N by default; "See all" expands into a capped, scrollable list so a lever with
                 200+ cited bills doesn't stretch the shared card cell (which would push the front's flip
@@ -296,7 +312,9 @@ export function PrincipleCard({
                   }}
                   className="text-xs rounded border border-rule bg-surface px-2 py-0.5 text-ink-muted hover:border-action hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 transition-colors"
                 >
-                  <span className="font-mono text-meta text-ink-subtle">{b.state}</span> {b.billNumber}
+                  {sourceTitle?.(b.billId, b.state, b.billNumber) ?? (
+                    <><span className="font-mono text-meta text-ink-subtle">{b.state}</span> {b.billNumber}</>
+                  )}
                 </button>
               ))}
             </div>
@@ -309,7 +327,7 @@ export function PrincipleCard({
                 }}
                 className="mt-2 self-start text-action text-xs font-medium hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-accent/50 rounded-sm"
               >
-                {showAll ? `Show top ${TOP_N}` : `See all ${billCount} →`}
+                {showAll ? `Show ${TOP_N}` : `See all ${billCount} →`}
               </button>
             )}
           </div>

@@ -153,9 +153,9 @@ export const CATEGORY_MATERIALS: Record<string, string[]> = {
 };
 
 export const CATEGORY_LABEL: Record<string, string> = {
-  packaging: 'Packaging', textiles: 'Textiles & footwear', electronics: 'Electronics', batteries: 'Batteries',
-  vehicles: 'Vehicles & tyres', furniture: 'Furniture & mattresses', chemicals: 'Paint & chemicals',
-  pharma: 'Pharma & medical', solar: 'Solar panels', construction: 'Construction', other: 'Other',
+  packaging: 'Packaging', textiles: 'Textiles and footwear', electronics: 'Electronics', batteries: 'Batteries',
+  vehicles: 'Vehicles and tires', furniture: 'Furniture and mattresses', chemicals: 'Paint and chemicals',
+  pharma: 'Pharma and medical', solar: 'Solar panels', construction: 'Construction', other: 'Other',
 };
 
 /** The payer roles a business plays, from its answers. Null means "show every business line". A
@@ -242,7 +242,7 @@ export function compactOrder(lines: ChargeLine[]): ChargeLine[] {
 // ── A rough yearly estimate for one item ───────────────────────────────────────────────────────────
 
 /** A typical item: what it's made of and roughly what it weighs. Weights are typical figures for the
- *  format, to be replaced with the reader's own; a Snapshot uses their actual specs. */
+ *  format, to be replaced with the reader's own; an Exposure Estimate uses their actual specs. */
 export interface EstimateItem {
   id: string;
   label: string;
@@ -256,7 +256,7 @@ export interface EstimateItem {
 export const ESTIMATE_ITEMS: Record<string, EstimateItem[]> = {
   packaging: [
     { id: 'paper_cup', label: 'Paper cup, 12 oz', grams: 12, material: 'paper_board', item: 'sup_cup' },
-    { id: 'plastic_container', label: 'Plastic takeaway container', grams: 25, material: 'rigid_pe_pp', item: 'sup_food_container' },
+    { id: 'plastic_container', label: 'Plastic takeout container', grams: 25, material: 'rigid_pe_pp', item: 'sup_food_container' },
     { id: 'paper_box', label: 'Paperboard food box', grams: 30, material: 'paper_board', item: 'sup_food_container' },
     { id: 'pet_bottle', label: 'PET bottle, 500 ml', grams: 20, material: 'rigid_pet', item: 'sup_bev_container' },
     { id: 'can', label: 'Aluminum can', grams: 13, material: 'aluminium', item: 'sup_bev_container' },

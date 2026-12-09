@@ -11,10 +11,10 @@ import {
 import { track } from '@/lib/analytics';
 import type { PlanInterest } from '@/lib/api';
 
-// "Work with Atlas" (still served at /pricing so every existing link and the nav keep working).
+// "Work with us" (/work-with-us; the old /pricing address redirects here: firebase.json + app/pricing).
 // Since the 2026-11-26 move away from subscription-first, this page sells engagements, not seats, and
 // quotes no prices. Relevance lens: it shows a cold prospect only what they can act on today, i.e.
-// the two first-contact engagements (Snapshot, Outlook) plus data licensing for platform buyers.
+// the two first-contact engagements (Exposure Estimate, Outlook) plus data licensing for platform buyers.
 // Design work and retainers come up in the scoping conversation; self-serve tiers are not advertised
 // (existing subscribers keep their plans and reach them from /account).
 interface ModalState {
@@ -25,7 +25,7 @@ interface ModalState {
   engagement: boolean;
 }
 
-export default function PricingPage() {
+export default function WorkWithUsPage() {
   const [modal, setModal] = useState<ModalState | null>(null);
 
   function open(m: ModalState) {
@@ -34,8 +34,8 @@ export default function PricingPage() {
   }
 
   const chip = 'font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5';
-  const primaryBtn = 'w-full rounded-md bg-action text-on-action px-[18px] py-3 font-semibold text-[15px] transition-colors hover:bg-action-hover active:bg-action-press';
-  const secondaryBtn = 'block w-full text-center rounded-md border border-action bg-transparent px-[18px] py-3 font-semibold text-[15px] text-action no-underline transition-colors hover:border-action-hover hover:text-action-hover';
+  const primaryBtn = 'w-full rounded-md bg-action text-on-action px-[18px] py-3 font-semibold text-[0.9375rem] transition-colors hover:bg-action-hover active:bg-action-press';
+  const secondaryBtn = 'block w-full text-center rounded-md border border-action bg-transparent px-[18px] py-3 font-semibold text-[0.9375rem] text-action no-underline transition-colors hover:border-action-hover hover:text-action-hover';
   const feat = (f: Feature) => {
     const text = featureText(f);
     return (
@@ -51,7 +51,7 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="p-6 space-y-8 max-w-5xl mx-auto">
+    <div className="page py-6 space-y-8">
       <GazetteHeader title={WORK_HEADER.title} subtitle={WORK_HEADER.tagline} />
 
       <section aria-label="What Atlas does" className="space-y-4">
@@ -66,11 +66,11 @@ export default function PricingPage() {
           Book a scoping call →
         </button>
         <p className="text-sm text-ink-subtle">
-          Or{' '}
+          Not ready for a call?{' '}
           <Link href="/producer-check" className="text-action hover:underline">
-            run the free Producer Check
+            Run the free Producer Check
           </Link>{' '}
-          to see the obligated producer in each region.
+          to see who the obligated producer is in each market.
         </p>
       </section>
 
@@ -117,7 +117,7 @@ export default function PricingPage() {
         </ol>
       </section>
 
-      {/* Client work (CASE_STUDY in lib/tiers) is off the page while that engagement is in progress
+      {/* No client work or case studies until the client approves, after the project ends
           (founder, 2026-12-08); a new framing for the kinds of projects comes later. */}
 
       {/* ── Data licensing — a different buyer (a platform, not a brand), so a quiet strip at the foot ── */}

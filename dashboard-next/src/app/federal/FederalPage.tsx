@@ -244,7 +244,7 @@ export default function FederalPage() {
   // swapped it out once auth landed — the case appeared for a flash and vanished.
   if (authLoading) {
     return (
-      <div className="p-6 max-w-5xl mx-auto space-y-6">
+      <div className="page py-6 space-y-6">
         <DeadlinesTabs />
         <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption and EPR litigation" />
         <SkeletonList rows={4} height="h-28" />
@@ -257,7 +257,7 @@ export default function FederalPage() {
   // page must not do is answer that link with a bare wall. One case is public; the tracker is not.
   if (!isPro && !isAdmin && deepLinkedCaseId !== null) {
     return (
-      <div className="p-6 max-w-3xl mx-auto space-y-6">
+      <div className="page py-6 space-y-6">
         <DeadlinesTabs />
         <GazetteHeader title="EPR Litigation" subtitle="Judicial challenges to state EPR laws, tracked via CourtListener" />
         <LitigationCaseSpotlight caseId={deepLinkedCaseId} />
@@ -269,7 +269,7 @@ export default function FederalPage() {
   // a sign-in card.
   if (!isPro && !isAdmin) {
     return (
-      <div className="p-6 max-w-3xl mx-auto space-y-6">
+      <div className="page py-6 space-y-6">
         <DeadlinesTabs />
         <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption and EPR litigation" />
         <div className="surface-card p-6 mt-6 space-y-3 text-center">
@@ -292,7 +292,7 @@ export default function FederalPage() {
   }
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl mx-auto">
+    <div className="page py-6 space-y-6">
       <DeadlinesTabs />
       <GazetteHeader title="Federal Actions" subtitle="Federal Register actions, preemption and EPR litigation" />
 

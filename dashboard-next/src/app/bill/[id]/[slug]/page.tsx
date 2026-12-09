@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { OG_IMAGE } from '@/lib/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
@@ -133,9 +134,9 @@ export async function generateMetadata({
       // A page that sets its own openGraph does NOT inherit the root layout's image, so a bill share
       // would be imageless — fall back to the branded site card. (A per-bill generated card is a
       // future enhancement.) metadataBase in layout.tsx resolves this to an absolute URL.
-      images: ['/og-image.png?v=3'],
+      images: [OG_IMAGE],
     },
-    twitter: { card: 'summary_large_image', title: `${num}${cleanTitle}`, description, images: ['/og-image.png?v=3'] },
+    twitter: { card: 'summary_large_image', title: `${num}${cleanTitle}`, description, images: [OG_IMAGE.url] },
   };
 }
 
@@ -181,9 +182,13 @@ export default async function BillPage({ params }: { params: { id: string; slug:
   const fullText = await getBillText(bill.id);
   const pathway = (await getPathwayIndex()).get(bill.id) ?? null;
   const outcomes = (await getOutcomeIndex())[String(bill.id)] ?? [];
+  // Explore filtered to this bill's region (and US state), the same link a region profile uses.
+  const exploreRegionHref = bill.region === 'US' && bill.state && bill.state !== 'US'
+    ? `/explore/?regions=US&state=${encodeURIComponent(bill.state)}`
+    : `/explore/?regions=${encodeURIComponent(bill.region || 'US')}`;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <main className="page measure py-8">
       {/* JSON-LD so a crawler reads the page AS the legislation it describes */}
       <script
         type="application/ld+json"
@@ -192,11 +197,11 @@ export default async function BillPage({ params }: { params: { id: string; slug:
 
       {/* Breadcrumb / back into the app */}
       <nav className="mb-6 text-sm text-ink-subtle" aria-label="Breadcrumb">
-        <Link href="/compliance" className="text-action hover:underline">
-          Legislation
+        <Link href="/explore/" className="text-action hover:underline">
+          Explore
         </Link>
         <span className="mx-1.5">/</span>
-        <span>{jur}</span>
+        <Link href={exploreRegionHref} className="text-action hover:underline">{jur}</Link>
       </nav>
 
       <article className="bg-raised border border-rule rounded-lg p-5 sm:p-6 space-y-4">
@@ -215,7 +220,7 @@ export default async function BillPage({ params }: { params: { id: string; slug:
               <WatchStar billId={bill.id} className="text-lg" />
             </div>
           </div>
-          <h1 lang="en" className="text-ink text-xl sm:text-2xl font-bold leading-snug">
+          <h1 lang="en" className="font-serif text-ink text-xl sm:text-2xl font-medium leading-snug">
             {cleanTitle}
           </h1>
           {/* Original-language title alongside the English one, with the correct lang/dir so screen
@@ -288,7 +293,7 @@ export default async function BillPage({ params }: { params: { id: string; slug:
           <p className="border-t border-rule pt-3 text-xs text-ink-subtle leading-relaxed">
             Deadlines across all regions:{' '}
             <Link href="/compliance" className="text-action hover:underline">
-              Upcoming Deadlines →
+              Deadlines →
             </Link>
           </p>
         )}
@@ -333,8 +338,8 @@ export default async function BillPage({ params }: { params: { id: string; slug:
       </article>
 
       <p className="mt-6 text-sm text-ink-subtle">
-        <Link href="/" className="text-action hover:underline">
-          Explore circular-economy law →
+        <Link href={exploreRegionHref} className="text-action hover:underline">
+          See all {jur} laws and bills →
         </Link>
       </p>
     </main>

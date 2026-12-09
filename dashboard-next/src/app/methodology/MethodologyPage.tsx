@@ -5,7 +5,7 @@ import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { useBills, useLawsInForce } from '@/hooks/useBills';
 import { MATERIAL_CATEGORIES } from '@/components/bills/BillFilters';
 import { FAIR_QUESTIONS } from '@/lib/tiers';
-import { SITE_COUNTS } from '@/lib/siteCounts';
+import { SITE_COUNTS, countriesAndEu } from '@/lib/siteCounts';
 import { MethodologyButterfly } from '@/components/insights/MethodologyButterfly';
 import { formatCount } from '@/lib/format';
 
@@ -40,7 +40,7 @@ const INSTRUMENTS = [
   'Disposal and landfill bans',
   'Organics diversion and composting',
   'Labeling and disclosure',
-  'Preemption (tracked as a countervailing signal)',
+  'Preemption (laws that block state or local action, tracked as a signal against)',
 ];
 
 const CONTACT = 'kenny@atlascircular.com';
@@ -84,7 +84,7 @@ export default function MethodologyPage() {
     : ENGINE.jurisdictions;
 
   return (
-    <div className="p-6 space-y-8 max-w-3xl mx-auto">
+    <div className="page measure py-6 space-y-8">
       <GazetteHeader title="Methodology" subtitle="How we find, classify and verify circular-economy laws" />
 
       {/* The lede states the method, not the product: what is screened, against what, and what comes
@@ -96,6 +96,7 @@ export default function MethodologyPage() {
         classifies each relevant measure and extracts what it requires. Coverage runs from{' '}
         <J href="/jurisdictions/au/au/">Australia</J> to <J href="/jurisdictions/at/at/">Austria</J>,{' '}
         <J href="/jurisdictions/cn/cn/">China</J> to <J href="/jurisdictions/cl/cl/">Chile</J>, and{' '}
+        {/* Kenya has enacted, in-scope law on prod (checked 2026-12-08). */}
         <J href="/jurisdictions/us/ky/">Kentucky</J> to <J href="/jurisdictions/ke/ke/">Kenya</J>.
       </p>
 
@@ -103,19 +104,19 @@ export default function MethodologyPage() {
           pricing page uses; it counts Bill.region, so the United States and the EU are one region each.
           The Design Guide counts jurisdiction codes instead (each US state separately), which is why its
           region figure differs — the footnote says so rather than leaving two numbers to disagree. */}
-      <section aria-label="Scope" className="space-y-2">
+      <section id="counts" aria-label="Scope" className="scroll-mt-20 space-y-2">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-rule bg-rule">
           <div className="bg-bg-card p-4 text-center">
             <div className="font-serif text-2xl text-ink">{ENGINE.universe}</div>
             <div className="mt-1 text-xs text-ink-subtle leading-snug">US bills screened</div>
           </div>
           <div className="bg-bg-card p-4 text-center">
-            <div className="font-serif text-2xl text-ink">{regionCount}</div>
-            <div className="mt-1 text-xs text-ink-subtle leading-snug">regions with laws in force</div>
+            <div className="font-serif text-2xl text-ink">{regionCount - 1}</div>
+            <div className="mt-1 text-xs text-ink-subtle leading-snug">countries and the EU with laws in force</div>
           </div>
           <div className="bg-bg-card p-4 text-center">
             <div className="font-serif text-2xl text-ink">{relevant}</div>
-            <div className="mt-1 text-xs text-ink-subtle leading-snug">measures tracked</div>
+            <div className="mt-1 text-xs text-ink-subtle leading-snug">laws and bills tracked</div>
           </div>
           <div className="bg-bg-card p-4 text-center">
             <div className="font-serif text-2xl text-ink">{inForce}</div>
@@ -124,10 +125,10 @@ export default function MethodologyPage() {
         </div>
         <ul className="space-y-0.5 text-xs text-ink-subtle leading-relaxed">
           <li>US bills: all 50 states, D.C. and federal. Figures update as bills move.</li>
-          <li>Regions: countries and the EU. The United States counts once; the Design Guide counts each US state.</li>
+          <li>Regions: {countriesAndEu(regionCount)}. The United States counts once; the Design Guide counts each US state, so it shows more regions.</li>
           <li>
-            Measures: every tracked item, including pending, failed and superseded bills. Laws in force count
-            each enacted law once, the figure the <Link href="/" className="text-action hover:underline">homepage globe</Link> shades by.
+            Laws and bills tracked (measures): every tracked item, including pending, failed and superseded
+            bills. Laws in force count each enacted law once.
           </li>
         </ul>
       </section>
@@ -138,7 +139,7 @@ export default function MethodologyPage() {
         <h2 className="font-serif text-xl text-ink">What we screen for</h2>
         <p className="text-ink-muted text-body">
           <span className="text-ink font-medium">{INSTRUMENTS.length} legal instruments × {MATERIALS.length} material streams</span>,
-          mapped to the technical and biological cycles. Select a category to see its bills.
+          mapped to the technical and biological cycles. Select a stage to see its laws and bills.
         </p>
         <MethodologyButterfly />
         <div className="grid sm:grid-cols-2 gap-4">
@@ -284,7 +285,8 @@ export default function MethodologyPage() {
           ))}
         </div>
         <p className="text-meta text-ink-subtle">
-          Plans, alerts and the API: see the <Link href="/faq" className="text-action hover:underline">full FAQ</Link>.
+          Who builds Atlas: see <Link href="/about" className="text-action hover:underline">About</Link>. Plans, alerts
+          and the API: see the <Link href="/faq" className="text-action hover:underline">full FAQ</Link>.
         </p>
       </section>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { OG_IMAGE } from '@/lib/og';
 import MethodologyPage from './MethodologyPage';
 
 /**
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     'How Atlas Circular finds, classifies and verifies circular-economy laws: sources, the ' +
     'classification pipeline, confidence scores, human review and coverage limits.',
   alternates: { canonical: '/methodology/' },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Methodology | Atlas Circular',
     description: 'How we find, classify and verify circular-economy laws.',
     url: '/methodology/',

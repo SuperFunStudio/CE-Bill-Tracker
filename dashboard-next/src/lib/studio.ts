@@ -635,7 +635,7 @@ export interface StudioSpec {
 
 export interface ObligationSummary {
   market: string;
-  /** Numeric bill id — links the row to the Bill Explorer detail + watchlist star. */
+  /** Numeric bill id — links the row to the Explore detail + watchlist star. */
   bill_id: number;
   bill_number: string;
   bill_title: string;

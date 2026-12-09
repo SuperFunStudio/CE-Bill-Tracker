@@ -16,7 +16,7 @@ import { formatCount } from '@/lib/format';
 type FlowId = 'mat-instr' | 'reg-mat';
 const FLOWS: { id: FlowId; src: 'material' | 'region'; tgt: 'instrument' | 'material'; colL: string; colR: string; label: string }[] = [
   { id: 'mat-instr', src: 'material', tgt: 'instrument', colL: 'Material', colR: 'Instrument', label: 'Material → Instrument' },
-  { id: 'reg-mat', src: 'region', tgt: 'material', colL: 'Jurisdiction', colR: 'Material', label: 'Region → Material' },
+  { id: 'reg-mat', src: 'region', tgt: 'material', colL: 'Region', colR: 'Material', label: 'Region → Material' },
 ];
 
 const SEP = '';

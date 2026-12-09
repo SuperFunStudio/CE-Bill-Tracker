@@ -44,7 +44,7 @@ export interface TeaserLever {
   bills: TeaserBill[];
 }
 
-export const GUIDE_COVERAGE = {"bills": 305, "states": 39, "levers": 9};
+export const GUIDE_COVERAGE = {"bills": 304, "states": 39, "levers": 9};
 
 export const TEASER_LEVERS: TeaserLever[] = [
   {
@@ -61,6 +61,35 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Hazardous materials",
       "Biobased"
     ],
+    "appliesTo": {
+      "generalLaws": 139,
+      "specific": [
+        {
+          "label": "Plastic (rigid or unspecified)",
+          "laws": 27
+        },
+        {
+          "label": "Glass",
+          "laws": 10
+        },
+        {
+          "label": "Beverage containers",
+          "laws": 9
+        },
+        {
+          "label": "Paper and fiber",
+          "laws": 8
+        },
+        {
+          "label": "Metal (aluminium, steel)",
+          "laws": 7
+        },
+        {
+          "label": "Bottles",
+          "laws": 6
+        }
+      ]
+    },
     "billCount": 170,
     "states": [
       "AT",
@@ -1011,6 +1040,35 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Organics",
       "Biobased"
     ],
+    "appliesTo": {
+      "generalLaws": 25,
+      "specific": [
+        {
+          "label": "Plastic (rigid or unspecified)",
+          "laws": 24
+        },
+        {
+          "label": "Bottles",
+          "laws": 7
+        },
+        {
+          "label": "Beverage containers",
+          "laws": 4
+        },
+        {
+          "label": "Glass",
+          "laws": 3
+        },
+        {
+          "label": "Bags",
+          "laws": 1
+        },
+        {
+          "label": "Boxes",
+          "laws": 1
+        }
+      ]
+    },
     "billCount": 50,
     "states": [
       "AT",
@@ -1334,7 +1392,7 @@ export const TEASER_LEVERS: TeaserLever[] = [
     "lever": "source_reduction",
     "name": "Source Reduction",
     "headline": "Reduce packaging material per unit (lightweight, right-size)",
-    "direction": "Design paper carryout bags with basis weight ≤30 pounds to escape bag fee requirements.",
+    "direction": "Design paper carryout bags with basis weight ≤30 pounds to fall outside the bag-fee rule.",
     "focus": [
       "Packaging",
       "Electronics",
@@ -1344,7 +1402,36 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Hazardous materials",
       "Biobased"
     ],
-    "billCount": 133,
+    "appliesTo": {
+      "generalLaws": 95,
+      "specific": [
+        {
+          "label": "Plastic (rigid or unspecified)",
+          "laws": 23
+        },
+        {
+          "label": "Bags",
+          "laws": 11
+        },
+        {
+          "label": "Transport and secondary packaging",
+          "laws": 6
+        },
+        {
+          "label": "Paper and fiber",
+          "laws": 4
+        },
+        {
+          "label": "Beverage containers",
+          "laws": 3
+        },
+        {
+          "label": "Bottles",
+          "laws": 3
+        }
+      ]
+    },
+    "billCount": 132,
     "states": [
       "AT",
       "AU",
@@ -1386,7 +1473,7 @@ export const TEASER_LEVERS: TeaserLever[] = [
     },
     "examples": [
       {
-        "action": "Design paper carryout bags with basis weight ≤30 pounds to escape bag fee requirements.",
+        "action": "Design paper carryout bags with basis weight ≤30 pounds to fall outside the bag-fee rule.",
         "state": "CO",
         "billNumber": "HB-21-1162",
         "billId": 72433,
@@ -1852,11 +1939,6 @@ export const TEASER_LEVERS: TeaserLever[] = [
         "billId": 107874
       },
       {
-        "state": "SE",
-        "billNumber": "sfs-2016-1041",
-        "billId": 108296
-      },
-      {
         "state": "CH",
         "billNumber": "cc/2001/359",
         "billId": 108341
@@ -2112,6 +2194,35 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Batteries",
       "Biobased"
     ],
+    "appliesTo": {
+      "generalLaws": 50,
+      "specific": [
+        {
+          "label": "Plastic (rigid or unspecified)",
+          "laws": 9
+        },
+        {
+          "label": "Beverage containers",
+          "laws": 8
+        },
+        {
+          "label": "Bottles",
+          "laws": 8
+        },
+        {
+          "label": "Glass",
+          "laws": 6
+        },
+        {
+          "label": "Bags",
+          "laws": 5
+        },
+        {
+          "label": "Metal (aluminium, steel)",
+          "laws": 4
+        }
+      ]
+    },
     "billCount": 71,
     "states": [
       "AT",
@@ -2157,7 +2268,7 @@ export const TEASER_LEVERS: TeaserLever[] = [
         "quote": "Supermarkets, self-service stores, warehouses, and general commercial establishments must progressively replace non-reusable polymeric bags with reusable bags or alternatives within 36 months of the law's entry into force."
       },
       {
-        "action": "Design reusable carryout bags meeting durability and capacity specs to escape fees.",
+        "action": "Design reusable carryout bags that meet the durability and capacity specs to avoid the fee.",
         "state": "CO",
         "billNumber": "HB-21-1162",
         "billId": 72433,
@@ -2557,6 +2668,31 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Textiles",
       "Biobased"
     ],
+    "appliesTo": {
+      "generalLaws": 45,
+      "specific": [
+        {
+          "label": "Glass",
+          "laws": 7
+        },
+        {
+          "label": "Plastic (rigid or unspecified)",
+          "laws": 7
+        },
+        {
+          "label": "Bags",
+          "laws": 1
+        },
+        {
+          "label": "Metal (aluminium, steel)",
+          "laws": 1
+        },
+        {
+          "label": "Transport and secondary packaging",
+          "laws": 1
+        }
+      ]
+    },
     "billCount": 53,
     "states": [
       "AT",
@@ -2901,7 +3037,36 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Batteries",
       "Biobased"
     ],
-    "billCount": 95,
+    "appliesTo": {
+      "generalLaws": 21,
+      "specific": [
+        {
+          "label": "Plastic (rigid or unspecified)",
+          "laws": 70
+        },
+        {
+          "label": "Bags",
+          "laws": 29
+        },
+        {
+          "label": "Beverage containers",
+          "laws": 13
+        },
+        {
+          "label": "Caps and closures",
+          "laws": 11
+        },
+        {
+          "label": "Bottles",
+          "laws": 8
+        },
+        {
+          "label": "Cutlery and stirrers",
+          "laws": 6
+        }
+      ]
+    },
+    "billCount": 94,
     "states": [
       "AT",
       "AU",
@@ -3421,11 +3586,6 @@ export const TEASER_LEVERS: TeaserLever[] = [
         "billId": 107391
       },
       {
-        "state": "SE",
-        "billNumber": "sfs-2016-1041",
-        "billId": 108296
-      },
-      {
         "state": "CN",
         "billNumber": "ff8081818a1cb709018a24ff766d20df",
         "billId": 108469
@@ -3476,6 +3636,35 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Textiles",
       "Construction"
     ],
+    "appliesTo": {
+      "generalLaws": 52,
+      "specific": [
+        {
+          "label": "Labels",
+          "laws": 46
+        },
+        {
+          "label": "Plastic (rigid or unspecified)",
+          "laws": 14
+        },
+        {
+          "label": "Beverage containers",
+          "laws": 13
+        },
+        {
+          "label": "Bottles",
+          "laws": 5
+        },
+        {
+          "label": "Glass",
+          "laws": 3
+        },
+        {
+          "label": "Bags",
+          "laws": 2
+        }
+      ]
+    },
     "billCount": 115,
     "states": [
       "AT",
@@ -4143,6 +4332,27 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Furniture",
       "Batteries"
     ],
+    "appliesTo": {
+      "generalLaws": 4,
+      "specific": [
+        {
+          "label": "Compostable / bio-based",
+          "laws": 14
+        },
+        {
+          "label": "Bags",
+          "laws": 3
+        },
+        {
+          "label": "Plastic (rigid or unspecified)",
+          "laws": 2
+        },
+        {
+          "label": "Labels",
+          "laws": 1
+        }
+      ]
+    },
     "billCount": 20,
     "states": [
       "CA",
@@ -4172,7 +4382,7 @@ export const TEASER_LEVERS: TeaserLever[] = [
         "quote": "Compostable plastic packaging must bear label 'compostable only under industrial composting' and conform to IS/ISO 17088:2021"
       },
       {
-        "action": "Use certified-compostable materials to escape collection and management obligations.",
+        "action": "Use certified compostable materials to fall outside collection and management obligations.",
         "state": "CA",
         "billNumber": "regulation/210391",
         "billId": 108593,
@@ -4309,6 +4519,23 @@ export const TEASER_LEVERS: TeaserLever[] = [
       "Biobased",
       "Batteries"
     ],
+    "appliesTo": {
+      "generalLaws": 4,
+      "specific": [
+        {
+          "label": "Wood",
+          "laws": 3
+        },
+        {
+          "label": "Beverage containers",
+          "laws": 1
+        },
+        {
+          "label": "Glass",
+          "laws": 1
+        }
+      ]
+    },
     "billCount": 8,
     "states": [
       "CA",

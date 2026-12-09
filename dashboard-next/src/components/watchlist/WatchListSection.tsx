@@ -54,7 +54,7 @@ export function WatchListSection() {
           <StarIcon className="text-2xl text-ink-subtle mx-auto" />
           <p className="text-ink font-medium">No bills yet</p>
           <p className="text-ink-muted text-sm">
-            Open the <Link href="/" className="text-action hover:underline">Bill Explorer</Link> and tap the ☆ on any
+            Open <Link href="/explore" className="text-action hover:underline">Explore</Link> and tap the ☆ on any
             bill to start following it.
           </p>
         </div>
@@ -70,17 +70,20 @@ export function WatchListSection() {
 
 // The last two are opt-in extras: off unless the user checks them, and the backend never defaults
 // them on — so unchecked here really means "no extra email".
+// When each one sends, from app/scheduler/jobs.py and settings.deadline_reminder_days: bill changes are
+// checked every 30 minutes (08:00–18:00 UTC), deadline reminders once a day (one email per deadline,
+// when it's 30 days out), the weekly digest Mondays instead of the monthly one on the 1st.
 const ALERT_OPTIONS: { event: WatchlistAlertEvent; label: string; hint: string }[] = [
-  { event: 'status_change', label: 'Status changes', hint: 'introduced, passed, signed, vetoed…' },
+  { event: 'status_change', label: 'Status changes', hint: 'When a bill you follow is introduced, passes, is signed or vetoed. Checked every 30 minutes.' },
   {
     event: 'deadline',
     label: 'Deadline reminders',
-    hint: 'an extra email when a compliance deadline you follow is approaching',
+    hint: 'One email when a deadline on a bill you follow is 30 days away.',
   },
   {
     event: 'weekly_digest',
     label: 'Weekly digest',
-    hint: 'get the roundup weekly instead of monthly',
+    hint: 'A Monday roundup of what moved, instead of the monthly one on the 1st.',
   },
 ];
 
@@ -100,14 +103,17 @@ function NotifyPrefs() {
     };
   }, [getToken]);
 
+  const [saveError, setSaveError] = useState(false);
   const persist = useCallback(
     async (next: WatchlistPrefs) => {
       const prev = prefs;
       setPrefs(next); // optimistic
+      setSaveError(false);
       try {
         await saveWatchlistPrefs(await getToken(), next);
       } catch {
-        setPrefs(prev); // reconcile on failure
+        setPrefs(prev); // reconcile on failure, and say so: a silent revert reads as a dead checkbox
+        setSaveError(true);
       }
     },
     [prefs, getToken],
@@ -124,27 +130,28 @@ function NotifyPrefs() {
   };
 
   return (
-    <div className="rounded-lg border border-rule bg-raised p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="rounded-lg border border-rule bg-raised p-4 space-y-3">
       <div>
         <p className="text-ink text-sm font-medium">Email me about these bills</p>
-        <p className="text-ink-subtle text-xs">
-          An email when a bill you follow moves. Deadline reminders and the weekly digest are optional;
-          turn them on here.
-        </p>
+        <p className="text-ink-subtle text-xs">Choose what we send and when.</p>
       </div>
-      <div className="flex flex-wrap gap-4">
+      <div className="grid gap-3 sm:grid-cols-3">
         {ALERT_OPTIONS.map(({ event, label, hint }) => (
-          <label key={event} className="flex items-center gap-2 cursor-pointer" title={hint}>
+          <label key={event} className="flex min-h-[44px] cursor-pointer items-start gap-2.5">
             <input
               type="checkbox"
               checked={prefs.alert_on.includes(event)}
               onChange={() => toggle(event)}
-              className="accent-green-accent h-4 w-4"
+              className="accent-green-accent mt-0.5 h-5 w-5 shrink-0"
             />
-            <span className="text-ink-muted text-sm">{label}</span>
+            <span>
+              <span className="block text-sm font-medium text-ink">{label}</span>
+              <span className="block text-xs leading-snug text-ink-subtle">{hint}</span>
+            </span>
           </label>
         ))}
       </div>
+      {saveError && <p className="text-xs text-urgency-high">That didn&apos;t save. Try again in a moment.</p>}
     </div>
   );
 }

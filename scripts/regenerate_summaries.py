@@ -7,7 +7,9 @@ summary (app/classification/haiku_classifier.py `summary`); this script repairs 
 
 Every ce_relevant row is reviewed by the model: a summary that already describes the measure plainly is
 kept byte-for-byte (verdict "keep"); anything else is rewritten from the title, the old summary and the
-start of the stored bill text. Rules follow docs/copy-principles.md.
+start of the stored bill text. Rules follow docs/copy-principles.md and the shared SUMMARY_RULES in
+app/classification/summary_style.py (Dec 2026: open with what the measure requires and of whom; rows
+with no stored text end with the fixed missing-text note, appended in code).
 
     # 1. propose (one Message Batch; writes nothing to the DB)
     venv/Scripts/python.exe scripts/regenerate_summaries.py --dsn "postgresql://...:5462/signalscout"
@@ -27,32 +29,29 @@ from pathlib import Path
 
 import asyncpg
 
+REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(REPO))
 from _llm_batch import MODEL, run_batch  # noqa: E402
 
-REPO = Path(__file__).resolve().parent.parent
+from app.classification.summary_style import SUMMARY_RULES, finalize_summary  # noqa: E402
+
 DEFAULT_OUT = REPO / "tmp" / "summary_proposals.json"
 TEXT_CHARS = 3000
 
 SYSTEM = """\
-You write the one-sentence summary shown under each measure on Atlas Circular, a reference site that \
+You write the summary shown under each measure on Atlas Circular, a reference site that \
 tracks circular-economy law (extended producer responsibility, deposit return, right to repair, recycled \
 content, bans, labeling, organics, incentives). Readers are compliance and policy professionals.
 
 Rules for the summary:
-- One sentence, at most 35 words, US English, neutral and factual.
-- Say what the measure does: start with a verb such as Requires, Establishes, Bans, Amends, Sets, \
-Funds, Extends, Repeals, Creates. Name who it applies to and the main mechanism; add a date or number \
-only when it is central.
-- Describe the measure only. Never comment on its relevance or classification: do not say it is or is \
-not EPR, product stewardship or circular-economy policy; do not say it "supports", "advances" or \
-"directly addresses" the circular economy; no stance, urgency or legislative status.
-- Do not open with the bill number or the jurisdiction name; both are shown separately.
-- Use only facts present in the input. If the input is thin, stay general rather than invent detail.
-- Write in English even when the input is in another language.
+""" + SUMMARY_RULES + """
+- Use only facts present in the input. The status line tells you whether the measure is law yet.
+- Do not mention whether Atlas has the measure's full text. A fixed note about that is added \
+separately, so leave it out of your summary.
 
 You are given the current summary. If it already follows every rule, return verdict "keep" and repeat \
-it exactly. Otherwise return verdict "rewrite" with a new summary."""
+it exactly (without any note about missing text). Otherwise return verdict "rewrite" with a new summary."""
 
 SCHEMA = {
     "type": "object",
@@ -106,8 +105,12 @@ async def propose(conn, args) -> None:
         if res is None:
             failed.append(r["id"])
             continue
-        new = res["summary"].strip()
-        verdict = res["verdict"] if new != (r["ai_summary"] or "").strip() else "keep"
+        # Meta-commentary stripped and the missing-text note appended in code, so every row ends the
+        # same way (app/classification/summary_style.py). Falls back to the old text if nothing is left.
+        new = finalize_summary(res["summary"], has_full_text=bool((r["text"] or "").strip())) \
+            or (r["ai_summary"] or "").strip()
+        # Any change is a rewrite, including a "keep" that only gained the missing-text note.
+        verdict = "rewrite" if new != (r["ai_summary"] or "").strip() else "keep"
         proposals.append({"id": r["id"], "region": r["region"], "bill_number": r["bill_number"],
                           "title": r["title"], "verdict": verdict, "old": r["ai_summary"], "new": new})
     out = Path(args.out)

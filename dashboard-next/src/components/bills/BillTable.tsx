@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { BillSummary } from '@/lib/types';
-import { fixEncoding, formatDate, formatInstrumentType, isWeakening, billHref } from '@/lib/utils';
+import { displayTitle, fixEncoding, formatDate, formatInstrumentType, isWeakening, billHref } from '@/lib/utils';
 import { BillModal } from '@/components/ui/BillModal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { WatchStar } from '@/components/watchlist/WatchStar';
@@ -138,7 +138,7 @@ export function BillTable({
           </colgroup>
           <thead>
             <tr className="bg-raised border-b border-rule h-10">
-              <th scope="col" className="field-label px-3 text-left whitespace-nowrap">Jurisdiction</th>
+              <th scope="col" className="field-label px-3 text-left whitespace-nowrap">Region</th>
               <th scope="col" className="field-label px-3 text-left">Title</th>
               <th scope="col" className="field-label px-3 text-left">Status</th>
               <th scope="col" className="px-2"><span className="sr-only">Watch</span></th>
@@ -199,7 +199,7 @@ export function BillTable({
                       bill.material_categories?.length ? bill.material_categories.map(c => c.replace(/_/g, ' ')).join(', ') : '',
                     ].filter(Boolean).join(' — ')}
                   >
-                    {fixEncoding(bill.title) || 'Untitled'}
+                    {displayTitle(bill.title) || 'Untitled'}
                   </a>
                 </td>
                 <td className="px-3 py-2">
@@ -267,7 +267,7 @@ export function BillTable({
               }}
               className="text-ink text-sm line-clamp-2 hover:underline"
             >
-              {fixEncoding(bill.title) || 'Untitled'}
+              {displayTitle(bill.title) || 'Untitled'}
             </a>
             {/* Row 3: materials */}
             {bill.material_categories && bill.material_categories.length > 0 && (

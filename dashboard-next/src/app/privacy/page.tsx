@@ -31,7 +31,7 @@ function Section({ n, title, children }: { n: number; title: string; children: R
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10 space-y-8">
+    <div className="page measure py-10 space-y-8">
       <GazetteHeader
         title="Privacy Policy"
         subtitle="What we collect, why, and the choices you have."

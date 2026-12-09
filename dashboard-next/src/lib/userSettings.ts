@@ -94,9 +94,11 @@ export async function saveWatchlistPrefs(
   token: string | null,
   prefs: WatchlistPrefs,
 ): Promise<void> {
-  await authedFetch('/me/watchlist/prefs', token, {
+  const res = await authedFetch('/me/watchlist/prefs', token, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(prefs),
   });
+  // Throw on a refusal so the caller rolls back and says so, rather than looking saved.
+  if (!res.ok) throw new Error(`Saving alert preferences failed (${res.status})`);
 }

@@ -21,7 +21,7 @@ import Link from 'next/link';
 // fee schedules (UK pEPR, JP JCPRA) that a US-state selector would contradict. Ask the Bills scopes
 // geography from the QUESTION TEXT (resolve_facets), so the bar never reached the request. The home
 // page ('/') hosts the Regions selector inside its own explorer filter box (BillFilters showRegion).
-// '/pricing' has nothing a jurisdiction filter could scope — the coverage figures there are deliberately
+// '/work-with-us' (formerly '/pricing') has nothing a jurisdiction filter could scope — the coverage figures there are deliberately
 // whole-corpus, and a filter above them invites the reader to shrink the thing being priced. '/methodology'
 // is the same case: it describes how the whole engine works, and its counts are the whole-corpus totals.
 // '/insights' hosts the Regions selector inside its Momentum panel — the only tab whose charts read it.
@@ -29,7 +29,7 @@ import Link from 'next/link';
 // '/estimate' is a client deliverable: a standalone document with its own wordmark header that prints
 // cleanly, so it gets none of the site chrome either.
 const FOCUS_ROUTES = ['/circular-economy', '/estimate'];
-const REGION_BAR_HIDDEN = ['/', '/compliance', '/federal', '/studio', '/ask', '/pricing', '/methodology', '/insights'];
+const REGION_BAR_HIDDEN = ['/', '/compliance', '/federal', '/studio', '/ask', '/work-with-us', '/pricing', '/methodology', '/insights'];
 
 /** What a non-admin sees on an archived page in the doors layout (lib/doors ARCHIVED_PREFIXES). */
 function ArchivedNotice() {

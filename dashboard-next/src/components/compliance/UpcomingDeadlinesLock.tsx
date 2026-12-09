@@ -13,7 +13,7 @@ const FEATURE = 'upcoming_deadlines';
  * the full calendar is served to any signed-in account, server-side). Only anonymous visitors reach
  * it: no paid tier gates the calendar any more, so the one way through is a free account.
  */
-export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number }) {
+export function UpcomingDeadlinesLock({ lockedCount, totalCount }: { lockedCount?: number; totalCount?: number }) {
   const { openAuth } = useAuth();
   const [mounted, setMounted] = useState(false);
 
@@ -45,7 +45,7 @@ export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number })
               : 'Every upcoming deadline'}
           </h2>
           <p className="text-ink-muted text-sm leading-relaxed">
-            Every compliance deadline on one timeline, filtered to your scope. Free with an account.
+            See every deadline for your products and regions on one timeline. Free with an account.
           </p>
         </div>
 
@@ -53,14 +53,14 @@ export function UpcomingDeadlinesLock({ lockedCount }: { lockedCount?: number })
           onClick={signIn}
           className="w-full rounded-lg bg-action text-bg px-4 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity"
         >
-          Sign in to see all
+          {totalCount && totalCount > 0 ? `Sign up free to see all ${totalCount}` : 'Sign up free to see all'}
         </button>
 
         <Link
-          href="/"
+          href="/explore"
           className="block text-xs text-ink-subtle hover:text-ink transition-colors pt-1"
         >
-          ← Back to the Bill Explorer
+          ← Back to Explore
         </Link>
     </div>
   );

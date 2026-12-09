@@ -2,6 +2,7 @@
 import { useEffect, useMemo } from 'react';
 import { formatDate, daysUntil } from '@/lib/utils';
 import type { DeadlineSummary } from '@/lib/types';
+import { BindsTag, deadlineHeadline } from '@/components/compliance/DeadlineBinds';
 
 /** Plain-language relative time for a deadline date. */
 function relDays(dateStr: string | null): string | null {
@@ -13,9 +14,7 @@ function relDays(dateStr: string | null): string | null {
 }
 
 /** The action a row is really asking for — the requirement, then the bill, then the type. */
-function headlineFor(d: DeadlineSummary): string {
-  return d.description || d.bill_title || `${d.deadline_type} deadline`.replace(/_/g, ' ');
-}
+const headlineFor = deadlineHeadline;
 
 /**
  * The list of deadlines that fall inside one quarter, opened from the density
@@ -98,7 +97,10 @@ export function QuarterDeadlinesModal({
                   {rel && <span className="block text-meta font-normal text-ink-subtle">{rel}</span>}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm text-ink truncate">{headlineFor(d)}</span>
+                  <span className="flex min-w-0 items-center gap-2">
+                            <span className="block text-sm text-ink truncate">{headlineFor(d)}</span>
+                            <BindsTag binds={d.binds} />
+                          </span>
                   {who && <span className="block text-xs text-ink-subtle truncate">{who}</span>}
                 </span>
                 <span className="font-mono text-xs text-ink-muted border border-rule rounded px-1.5 py-0.5 shrink-0">

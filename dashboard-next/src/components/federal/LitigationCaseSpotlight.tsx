@@ -87,8 +87,8 @@ export function LitigationCaseSpotlight({ caseId, entitled = false }: { caseId: 
           {entitled && ' Every case we currently track is listed below.'}
         </p>
         {!entitled && (
-          <Link href="/" className="text-action text-sm hover:underline">
-            ← Back to the Bill Explorer
+          <Link href="/explore" className="text-action text-sm hover:underline">
+            ← Back to Explore
           </Link>
         )}
       </div>

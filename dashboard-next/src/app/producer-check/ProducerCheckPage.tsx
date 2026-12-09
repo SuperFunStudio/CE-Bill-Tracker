@@ -1,6 +1,6 @@
 'use client';
 // /producer-check — the free front door of the consultancy ladder (Producer Check → Exposure
-// Snapshot → Priority Markets Outlook), and the citations view for it.
+// Exposure Estimate → Priority Markets Outlook), and the citations view for it.
 //
 // The questions are asked one at a time in the Producer Check modal (components/scope/
 // ScopeOnboarding), which saves the answers as the reader's scope. This page shows the answer for the
@@ -19,7 +19,10 @@ import { FeeBills } from '@/components/producer/FeeBills';
 import { WhatsComing } from '@/components/producer/WhatsComing';
 import { useScope } from '@/components/scope/ScopeContext';
 import { SiteScopeBar } from '@/components/scope/SiteScopeBar';
-import { ProducerLawsByMarket, ScopeFees } from '@/components/scope/ScopeLawTables';
+import { BillOpenerContext, ProducerLawsByMarket, ScopeFees } from '@/components/scope/ScopeLawTables';
+import { InlineCheck } from '@/components/producer/InlineCheck';
+import { BillModal } from '@/components/ui/BillModal';
+import type { BillSummary } from '@/lib/types';
 import { useBills } from '@/hooks/useBills';
 import { DOORS_LAYOUT } from '@/lib/doors';
 import { inScope } from '@/lib/scope';
@@ -31,11 +34,17 @@ export default function ProducerCheckPage() {
   const { ready, scope, openEditor } = useScope();
   const result = useProducerResult(scope);
   const [offer, setOffer] = useState<Offer | null>(null);
+  const [modalBill, setModalBill] = useState<BillSummary | null>(null);
+  // Doors layout: the questions are part of the page (InlineCheck), shown while there are no markets
+  // to answer for, or when the reader edits their answers; never a modal popping up on arrival.
+  const [editing, setEditing] = useState(false);
+  const [editKey, setEditKey] = useState(0);
+  const showQuestions = DOORS_LAYOUT && ready && (editing || !result.hasMarkets);
 
-  // A first visit with no answers goes straight into the questions.
+  // A first visit with no answers goes straight into the questions (the modal, outside the doors layout).
   const autoOpened = useRef(false);
   useEffect(() => {
-    if (!ready || autoOpened.current) return;
+    if (DOORS_LAYOUT || !ready || autoOpened.current) return;
     autoOpened.current = true;
     if (!result.hasMarkets) openEditor('check');
   }, [ready, result.hasMarkets, openEditor]);
@@ -73,31 +82,37 @@ export default function ProducerCheckPage() {
     const mats = others.flatMap(s => STREAMS[s].materials as readonly string[]);
     return mine.filter(b => (b.material_categories ?? []).some(c => mats.includes(c)));
   }, [mine, scope.streams, others]);
-  const openCheck = () => { track('cta_click', { entry_source: 'producer_check_page' }); openEditor('check'); };
+  const openCheck = () => {
+    track('cta_click', { entry_source: 'producer_check_page' });
+    if (DOORS_LAYOUT) { setEditKey(k => k + 1); setEditing(true); } else openEditor('check');
+  };
 
   return (
-    <div className="p-4 sm:p-6 max-w-3xl mx-auto space-y-6">
+    <BillOpenerContext.Provider value={DOORS_LAYOUT ? setModalBill : null}>
+    <div className="page py-4 sm:py-6 space-y-6">
       <GazetteHeader title="Producer Check" subtitle="Who's the obligated producer?" />
       <div className="space-y-3 text-body leading-relaxed max-w-[65ch]">
         {DOORS_LAYOUT ? (
           <p className="text-ink-muted">
-            Producer responsibility laws don&apos;t always name the brand. Depending on the market and the
-            product, the obligated producer is the brand owner, franchisor, manufacturer, first seller or importer.{' '}
+            The obligated producer isn&apos;t always the brand. Depending on the market and product, it can
+            be the brand owner, franchisor, manufacturer, first seller or importer.{' '}
+            {/* The question count varies with the answers (3 to 8 steps), so the line doesn't name one. */}
             {packagingOnly
-              ? 'Cited rules cover packaging, in the US states and European countries marked in the questions.'
+              ? 'Answer a few questions to see who it is in each market, with the rule cited. Rules are cited for packaging in the US states and European countries marked below.'
               : scope.streams.some(s => PACKAGING_STREAMS.includes(s))
-                ? `Cited rules cover packaging today. For ${othersLabel}, this page lists the producer responsibility laws and stated fees in your markets.`
-                : `Cited rules cover packaging today. For ${othersLabel || 'your products'}, this page lists the producer responsibility laws and stated fees in your markets, and an Exposure Snapshot confirms who owes.`}
+                ? `Rules are cited for packaging only so far. For ${othersLabel}, this page lists the producer responsibility laws and stated fees in your markets.`
+                : `Rules are cited for packaging only so far. For ${othersLabel || 'your products'}, this page lists the producer responsibility laws and stated fees in your markets, and an Exposure Estimate confirms who the obligated producer is.`}
           </p>
         ) : (
           <p className="text-ink-muted">
-            Packaging EPR laws don&apos;t always name the brand. Depending on the market, it&apos;s the brand
-            owner, franchisor, first seller or importer. Cited rules cover packaging, in the US states and
-            European countries marked in the questions.
+            The obligated producer isn&apos;t always the brand. Depending on the market and product, it can
+            be the brand owner, franchisor, manufacturer, first seller or importer. Answer a few questions to
+            see who it is in each market, with the rule cited. Rules are cited for packaging in the US states
+            and European countries marked below.
           </p>
         )}
         {DOORS_LAYOUT ? (
-          <SiteScopeBar inline onEdit={openCheck} />
+          !showQuestions && <SiteScopeBar inline onEdit={openCheck} />
         ) : (
           <button
             type="button"
@@ -109,8 +124,16 @@ export default function ProducerCheckPage() {
         )}
       </div>
 
-      {ready && result.hasMarkets && (
-        <section aria-label="Who owes the obligation" className="space-y-4">
+      {showQuestions && (
+        <InlineCheck
+          key={editKey}
+          onDone={() => setEditing(false)}
+          onCancel={editing && result.hasMarkets ? () => setEditing(false) : undefined}
+        />
+      )}
+
+      {ready && result.hasMarkets && !showQuestions && (
+        <section aria-label="The obligated producer" className="space-y-4">
           {(!DOORS_LAYOUT || result.packagingInPlay) && <ObligatedByMarket result={result} draft={scope} linkRows />}
 
           {DOORS_LAYOUT && !packagingOnly && (
@@ -163,7 +186,7 @@ export default function ProducerCheckPage() {
               <p className="text-sm text-ink-muted">
                 Confirm this for your products, with packaging fee estimates by SKU, in an{' '}
                 <button type="button" onClick={() => openOffer(SNAPSHOT_OFFER)} className="text-action hover:underline">
-                  Exposure Snapshot
+                  Exposure Estimate
                 </button>
                 .
               </p>
@@ -200,6 +223,8 @@ export default function ProducerCheckPage() {
           onClose={() => setOffer(null)}
         />
       )}
+      <BillModal bill={modalBill} onClose={() => setModalBill(null)} />
     </div>
+    </BillOpenerContext.Provider>
   );
 }

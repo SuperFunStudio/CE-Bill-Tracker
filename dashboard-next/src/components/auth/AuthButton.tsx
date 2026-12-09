@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { DOORS_LAYOUT } from '@/lib/doors';
 import { useAuth } from './AuthContext';
 import { openBillingPortal } from '@/lib/billing';
 
@@ -13,6 +14,10 @@ import { openBillingPortal } from '@/lib/billing';
  *    before it opens), so we inline every action as its own row instead. `onNavigate` lets the
  *    parent close the mobile menu after a row is tapped.
  */
+// Doors layout: the library (starred bills, saved packages) lives on the dashboard.
+const LIBRARY_HREF = DOORS_LAYOUT ? '/dashboard/#library' : '/watchlist';
+const LIBRARY_LABEL = DOORS_LAYOUT ? 'My library' : 'My watchlist';
+
 export function AuthButton({
   variant = 'bar',
   onNavigate,
@@ -56,7 +61,7 @@ export function AuthButton({
           <span className="text-xs text-ink-subtle truncate">{user.email ?? 'Account'}</span>
         </div>
         <Link href="/account" onClick={onNavigate} className={rowCls}>Account settings</Link>
-        <Link href="/watchlist" onClick={onNavigate} className={rowCls}>My watchlist</Link>
+        <Link href={LIBRARY_HREF} onClick={onNavigate} className={rowCls}>{LIBRARY_LABEL}</Link>
         {hasBilling && (
           <button
             onClick={async () => { onNavigate?.(); try { await openBillingPortal(getToken); } catch {} }}
@@ -98,7 +103,7 @@ export function AuthButton({
         className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-bg px-3 py-1 text-xs text-ink-muted hover:text-ink transition-colors"
       >
         <span className="max-w-[12ch] truncate">{label}</span>
-        <span aria-hidden className={`text-[10px] transition-transform ${open ? 'rotate-180' : ''}`}>▼</span>
+        <span aria-hidden className={`text-[0.625rem] transition-transform ${open ? 'rotate-180' : ''}`}>▼</span>
       </button>
       {open && (
         <div className="absolute right-0 mt-1 w-48 rounded-lg border border-rule bg-raised shadow-pop p-1 z-50">
@@ -110,11 +115,11 @@ export function AuthButton({
             Account settings
           </Link>
           <Link
-            href="/watchlist"
+            href={LIBRARY_HREF}
             onClick={() => setOpen(false)}
             className="block w-full text-left px-3 py-2 text-sm text-ink-muted hover:bg-bg rounded"
           >
-            My watchlist
+            {LIBRARY_LABEL}
           </Link>
           {hasBilling && (
             <button

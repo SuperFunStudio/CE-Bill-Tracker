@@ -173,8 +173,8 @@ PROGRAMS = [
     _p("DE", "packaging", "fees_in_force",
        "Producers license packaging with a dual system at privately negotiated rates, pay the single-use "
        "plastics fund levy, and four cities tax takeaway packaging.", checked_on="2026-11-18",
-       source_label="Germany country profile (Claude Docs, 18 Nov 2026)",
-       source_url="https://claude.ai/artifact/UfSDGF8fitp6nRKc8ZJYjB",
+       source_label="Packaging Law Implementation Act (VerpackDG)",
+       source_url="https://www.gesetze-im-internet.de/verpackdg/",
        notes="Potsdam €0.50 confirmed on the city's page (live Oct 1, 2026)."),
     _p("ES", "packaging", "fees_in_force",
        "Producers pay Ecoembes per kg; its 2027 rates were published Jul 2, 2026, and Spain also taxes "
@@ -198,8 +198,8 @@ PROGRAMS = [
     _p("PL", "packaging", "fees_in_force",
        "Producers pay a product fee on missed recycling targets and the outlet collects a till charge on "
        "takeaway cups and containers; a full packaging EPR reform is still pending.",
-       checked_on="2026-11-18", source_label="Poland country profile (Claude Docs, 18 Nov 2026)",
-       source_url="https://claude.ai/artifact/F4frTCPVGZHQjHjCyNvN11"),
+       checked_on="2026-11-18", source_label="Act on packaging and packaging waste, consolidated text (Dz.U. 2026 poz. 619)",
+       source_url="https://api.sejm.gov.pl/eli/acts/DU/2026/619/text.pdf"),
     _p("HU", "packaging", "fees_in_force",
        "Producers pay MOHU, the state concession operator, an EPR fee per kg by material code, invoiced "
        "quarterly.", pro_name="MOHU",
@@ -306,19 +306,19 @@ PROGRAMS = [
     _p("BR", "packaging", "fees_in_force",
        "Producers buy recycling certificates at market prices to meet reverse-logistics targets (Decree "
        "12.688).", checked_on="2026-11-18",
-       source_label="Brazil country profile (Claude Docs, 18 Nov 2026)",
-       source_url="https://claude.ai/artifact/CYzNACVGwxnZ2m6TyXt1h2"),
+       source_label="Decree 11.413/2023 (recycling certificates)",
+       source_url="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11413.htm"),
 
     # ── Asia-Pacific ─────────────────────────────────────────────────────────────────────────────
     _p("JP", "packaging", "fees_in_force",
        "Producers pay JCPRA recycling fees per kg; the plastic rate rises to ¥74/kg in FY2027.",
        pro_name="JCPRA", checked_on="2026-11-16",
-       source_label="Japan country profile (Claude Docs, 16 Nov 2026)",
-       source_url="https://claude.ai/artifact/C5Mv3yTRtjJtVyXN6AmmMj"),
+       source_label="JCPRA recycling fee schedule, FY2027 (approved 27 Oct 2026)",
+       source_url="https://www.jcpra.or.jp/Portals/0/tokuji/tanka/r09/r09itakutanka.pdf"),
     _p("IN", "packaging", "fees_in_force",
        "Producers buy EPR certificates for plastic packaging, trading near the floor price.", checked_on="2026-11-11",
-       source_label="India country profile (Claude Docs, 11 Nov 2026)",
-       source_url="https://claude.ai/artifact/SqCATvu3pjcBKXhHFC3RiJ"),
+       source_label="Down To Earth, 'Plastic regime needs transparency' (Sep 2026)",
+       source_url="https://www.downtoearth.org.in/waste/plastic-regime-needs-transparency"),
     _p("KR", "packaging", "fees_in_force",
        "Producers pay recycling contributions per kg through recycling cooperatives, at rates set yearly; "
        "national rate tables aren't captured yet.",

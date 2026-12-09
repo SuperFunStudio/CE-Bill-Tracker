@@ -176,6 +176,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/bill': 'Bill Detail',
   '/privacy': 'Privacy Policy',
   '/pricing': 'Pricing',
+  '/work-with-us': 'Work with us',
   '/account': 'Account',
   '/about': 'About',
   '/methodology': 'Methodology',

@@ -22,8 +22,8 @@ PLAN_LABELS = {
     "research": "Researcher",
     "student": "Students",
     "bespoke": "Bespoke",
-    # Engagements (the /pricing "Work with Atlas" ladder, 2026-11).
-    "snapshot": "Exposure Snapshot",
+    # Engagements (the "Work with us" ladder, /work-with-us, formerly /pricing, 2026-11).
+    "snapshot": "Exposure Estimate",
     "outlook": "Priority Markets Outlook",
     "design": "Design work",
     "retainer": "Refresh retainer",
@@ -71,7 +71,7 @@ def render_confirmation_html(name: str | None, plan: str | None) -> str:
     body = f"""
     <p style="margin:0 0 14px;">{greeting}</p>{lead}
     <p style="margin:0 0 14px;color:{_INK_SOFT};">
-      In the meantime, the full bill explorer, map, deadline dashboard, and free email alerts are
+      In the meantime, Explore, the deadline calendar and free email alerts are
       open to you at <a href="https://www.atlascircular.com" style="color:{_ACCENT};">the dashboard</a>.</p>
     <p style="margin:0;color:{_MUTED};">— The Atlas Circular team</p>"""
     return _shell("Request received", body)

@@ -7,14 +7,14 @@
 import type { AttributionSourcing } from './producerAttribution';
 
 /**
- * Product streams, in business terms. A reader thinks "we sell takeaway food", not "plastic_packaging +
+ * Product streams, in business terms. A reader thinks "we sell takeout food", not "plastic_packaging +
  * paper_packaging", so the question is asked in streams and each stream expands to the material
  * categories the bill filters understand. Filtering still runs on `Scope.materials`; streams are how
  * those materials got chosen, kept so we can ask the next question in the reader's own terms.
  */
 export const STREAMS = {
   food_service_packaging: {
-    label: 'Food-service & takeaway packaging',
+    label: 'Food-service and takeout packaging',
     materials: ['plastic_packaging', 'paper_packaging'],
   },
   consumer_packaging: {
@@ -26,7 +26,7 @@ export const STREAMS = {
     materials: ['plastic_packaging', 'glass', 'metals'],
   },
   electronics: {
-    label: 'Electronics & electrical equipment',
+    label: 'Electronics and electrical equipment',
     materials: ['electronics', 'batteries', 'lighting'],
   },
   batteries: {
@@ -38,27 +38,27 @@ export const STREAMS = {
     materials: ['solar_panels'],
   },
   textiles_footwear: {
-    label: 'Clothing, textiles & footwear',
+    label: 'Clothing, textiles and footwear',
     materials: ['textiles'],
   },
   furniture_mattresses: {
-    label: 'Furniture, mattresses & carpet',
+    label: 'Furniture, mattresses and carpet',
     materials: ['furniture', 'mattresses', 'carpet'],
   },
   vehicles_tyres: {
-    label: 'Vehicles & tyres',
+    label: 'Vehicles and tires',
     materials: ['vehicles', 'tires', 'used_oil', 'auto_switches'],
   },
   construction: {
-    label: 'Building & construction products',
+    label: 'Building and construction products',
     materials: ['construction', 'paint'],
   },
   chemicals: {
-    label: 'Paint, chemicals & household hazardous',
+    label: 'Paint, chemicals and household hazardous products',
     materials: ['paint', 'hazardous_materials', 'mercury', 'pesticides'],
   },
   pharma_medical: {
-    label: 'Pharmaceuticals & medical',
+    label: 'Pharmaceuticals and medical',
     materials: ['pharmaceuticals', 'medical_sharps'],
   },
 } as const satisfies Record<string, { label: string; materials: readonly string[] }>;
@@ -73,9 +73,9 @@ export const PACKAGING_STREAMS: readonly Stream[] = [
 
 /** What kind of business this is. Decides which follow-up questions are worth asking. */
 export const ROLES = {
-  brand: 'We sell under our own brand',
+  brand: 'Brand owner',
   retailer: 'Retailer or marketplace',
-  manufacturer: 'We make products or packaging for others',
+  manufacturer: 'Contract manufacturer or packaging supplier',
   importer: 'Importer or distributor',
   recycler: 'Recycler or waste operator',
 } as const;
@@ -93,13 +93,13 @@ export const SOURCING: Record<Sourcing, string> = {
 };
 
 /**
- * What the answer is for. This is the routing question: this year's compliance is a Snapshot-sized
+ * What the answer is for. This is the routing question: this year's compliance is an Exposure Estimate-sized
  * need, a multi-year market strategy is an Outlook. 'exploring' is a real answer, not a skip.
  */
 export const HORIZONS = {
-  compliance: "This year's compliance",
-  strategy: 'Strategy for the next 2–5 years',
-  exploring: 'Just exploring',
+  compliance: "Meeting this year's obligations",
+  strategy: 'Planning for the next 2–5 years',
+  exploring: 'Research or learning',
 } as const;
 export type Horizon = keyof typeof HORIZONS;
 

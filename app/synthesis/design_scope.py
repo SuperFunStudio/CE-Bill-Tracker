@@ -34,14 +34,14 @@ DOMAINS = ("packaging", "product", "both")
 
 PACKAGING_MATERIALS: dict[str, str] = {
     "plastic": "Plastic (rigid or unspecified)",
-    "plastic_film": "Plastic film & flexibles",
+    "plastic_film": "Plastic film and flexibles",
     "polystyrene_foam": "Expanded polystyrene (foam)",
-    "paper": "Paper & fiber",
+    "paper": "Paper and fiber",
     "glass": "Glass",
     "metal": "Metal (aluminium, steel)",
     "compostable": "Compostable / bio-based",
     "wood": "Wood",
-    "multi_material": "Multi-material & composites",
+    "multi_material": "Multi-material and composites",
 }
 
 PACKAGING_FORMS: dict[str, str] = {
@@ -52,19 +52,19 @@ PACKAGING_FORMS: dict[str, str] = {
     "carton": "Cartons",
     "can": "Cans",
     "tub": "Tubs",
-    "film": "Wraps & film",
-    "cap": "Caps & closures",
+    "film": "Wraps and film",
+    "cap": "Caps and closures",
     "box": "Boxes",
     # Items laws name often
-    "cup": "Cups & lids",
+    "cup": "Cups and lids",
     "food_container": "Food containers",
     "beverage_container": "Beverage containers",
     "bag": "Bags",
-    "cutlery": "Cutlery & stirrers",
+    "cutlery": "Cutlery and stirrers",
     "straw": "Straws",
     "tray": "Trays",
     "label": "Labels",
-    "transport_packaging": "Transport & secondary packaging",
+    "transport_packaging": "Transport and secondary packaging",
 }
 
 # lib/studio.ts category -> guide material, for the Studio's join (Phase 3).
@@ -90,7 +90,7 @@ For EACH signal below decide:
    - "packaging": the obligation is about packaging (containers, wrappers, bags, single-use
      serviceware, labels on packaging, deposit containers).
    - "product": it is about a non-packaging product (electronics, batteries, textiles, vehicles,
-     tyres, furniture, paint, appliances...) or the product itself rather than its packaging.
+     tires, furniture, paint, appliances...) or the product itself rather than its packaging.
    - "both": it explicitly applies to products AND their packaging.
 2. materials: packaging materials the obligation is LIMITED to, from: {materials}.
    Only tag a material if the obligation applies to that material specifically. If it applies to all

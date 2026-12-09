@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { OG_IMAGE } from '@/lib/og';
 import AskPage from './AskPage';
 
 // Server wrapper — see the note in methodology/page.tsx.
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
     'Questions about EPR, right-to-repair, deposit-return or recycled-content law, answered from the ' +
     'tracked measures. Every claim links to its source filing.',
   alternates: { canonical: '/ask/' },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Ask the Atlas',
     description:
       'Research circular-economy legislation by question, with every answer linked back to the ' +

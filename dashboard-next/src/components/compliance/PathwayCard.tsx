@@ -18,8 +18,11 @@ export const ACTION_LABEL: Record<string, string> = {
 /** One enacted law's "how do I comply" card: the action, the law, a plain-language next step, the
  *  registration link, soonest deadline and fee flag. Region-generic (used by the self-serve checker
  *  and state profiles). */
-export function PathwayCard({ p }: { p: CompliancePathway }) {
-  const actionLabel = ACTION_LABEL[p.action_type ?? ''] ?? 'Action';
+export function PathwayCard({ p, spellOutPro = false }: { p: CompliancePathway; spellOutPro?: boolean }) {
+  // The first "Join a PRO" card on a page spells the acronym out once (spellOutPro); the rest keep it short.
+  const actionLabel = spellOutPro && p.action_type === 'join_pro'
+    ? 'Join a producer responsibility organization (PRO)'
+    : ACTION_LABEL[p.action_type ?? ''] ?? 'Action';
   return (
     <li className="rounded-lg border border-rule bg-raised p-4">
       <div className="flex items-baseline gap-2 flex-wrap">

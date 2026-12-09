@@ -191,7 +191,7 @@ export default function CircularEconomyPage() {
   const onlyA = useMemo(() => covered(aCounts).filter(id => !(bCounts?.steps[id] ?? 0)), [aCounts, bCounts]);
   const onlyB = useMemo(() => covered(bCounts).filter(id => !(aCounts?.steps[id] ?? 0)), [aCounts, bCounts]);
 
-  const noun = status === 'enacted' ? 'laws in force' : 'measures';
+  const noun = status === 'enacted' ? 'laws in force' : 'laws and bills';
   const on = material ? ` on ${materialLabel(material).toLowerCase()}` : '';
   const title = mode === 'compare'
     ? `${regionLabel(a)} vs ${regionLabel(b)}${material ? ` · ${materialLabel(material)}` : ''}`

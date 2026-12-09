@@ -30,9 +30,9 @@ export function GlobalRegionBar() {
     <div className="border-b border-rule bg-raised">
       {/* flex-wrap so that on a narrow phone the "View … page" link drops to its own line instead of
           pushing past the viewport edge (it's whitespace-nowrap, so it can't break mid-label). */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="page py-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         <RegionFilter selected={regions} onChange={setRegions} />
-        {/* This bar sets the site-wide filter (e.g. it drives the Bill Explorer), so give it an
+        {/* This bar sets the site-wide filter (e.g. it drives Explore), so give it an
             explicit reset back to "All regions" whenever a selection is active. */}
         {regions.length > 0 && (
           <button

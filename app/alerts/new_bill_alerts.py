@@ -171,7 +171,7 @@ def render_new_bill_alert_html(sub: AlertSubscription, content: NewBillAlertCont
     {blocks}
         """,
         kicker=f"New Legislation",
-        tagline=f"Something moved on the topics &amp; states you follow",
+        tagline=f"Something moved on the topics and states you follow",
         colophon=f"""
 {following}. Reply to change your alerts, or
     <a href="{unsubscribe_url(sub.id)}" style="color:{_MUTED};text-decoration:underline;">unsubscribe</a>.

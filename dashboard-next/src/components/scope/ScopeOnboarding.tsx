@@ -211,7 +211,7 @@ export function ScopeOnboarding() {
     setOffer(o);
   }
 
-  const eyebrow = door ? door.short : reason === 'check' ? 'Producer Check' : reason === 'signup' ? 'Set your scope' : 'Your scope';
+  const eyebrow = door ? door.short : reason === 'check' ? 'Producer Check' : reason === 'signup' ? 'Add products and markets' : 'Your products and markets';
   const total = steps.length;
   const onQuestion = current !== 'result';
   const answered = onQuestion && stepAnswered(current, d);
@@ -236,8 +236,9 @@ export function ScopeOnboarding() {
               id="producer-check-eyebrow"
               className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle"
             >
-              {eyebrow}
-              {onQuestion && <span className="ml-2 normal-case tracking-normal">{idx + 1} of {total}</span>}
+              {onQuestion ? (
+                <><span className="sr-only">{eyebrow}: </span><span className="normal-case tracking-normal">Question {idx + 1} of {total}</span></>
+              ) : eyebrow}
             </p>
             <button
               type="button"
@@ -273,8 +274,8 @@ export function ScopeOnboarding() {
               )}
               {(reason === 'check' || door?.id === 'ops') && current === 'streams' && (
                 <p className="mb-4 text-sm text-ink-muted">
-                  Packaging EPR laws don&apos;t always name the brand. Depending on the market, the
-                  obligated producer is the brand owner, franchisor, first seller or importer.
+                  The obligated producer isn&apos;t always the brand. Depending on the market and product,
+                  it can be the brand owner, franchisor, manufacturer, first seller or importer.
                 </p>
               )}
               <QuestionStep step={current} d={d} coverage={coverage} onPicked={scheduleAdvance} />
@@ -282,7 +283,7 @@ export function ScopeOnboarding() {
           ) : (
             <div className="space-y-5">
               <h2 className="font-serif text-xl sm:text-2xl leading-snug text-ink">
-                {result.packagingInPlay ? 'Who owes, market by market' : 'Your answers'}
+                {result.packagingInPlay ? 'The obligated producer, market by market' : 'Your answers'}
               </h2>
 
               <ObligatedByMarket result={result} draft={d.draft} />
@@ -337,7 +338,7 @@ export function ScopeOnboarding() {
                   <p className="text-sm text-ink-muted">
                     Confirm this for your products, with packaging fee estimates by SKU, in an{' '}
                     <button type="button" onClick={() => openOffer(SNAPSHOT_OFFER)} className="text-action hover:underline">
-                      Exposure Snapshot
+                      Exposure Estimate
                     </button>
                     .
                   </p>
@@ -352,7 +353,7 @@ export function ScopeOnboarding() {
                     onClick={() => { track('scope_sync_cta', { feature: 'producer_check' }); openAuth(); }}
                     className="text-action hover:underline font-medium"
                   >
-                    Create a free account
+                    Sign up free
                   </button>{' '}
                   to keep them on your other devices and get alerts.
                 </p>

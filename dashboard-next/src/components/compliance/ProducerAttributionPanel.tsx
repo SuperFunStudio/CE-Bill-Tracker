@@ -84,7 +84,7 @@ export function ProducerAttributionPanel() {
   if (scopeActive && !packagingInScope(scope)) {
     return (
       <p className="text-sm text-ink-subtle">
-        Producer rules cover packaging only. Your scope:{' '}
+        Producer rules cover packaging only. Your products:{' '}
         {scope.role === 'recycler' ? 'recycling' : scope.streams.map(streamLabel).join(', ').toLowerCase()}.{' '}
         <Link href="/producer-check" className="text-action hover:underline">
           What the Producer Check covers →
@@ -105,13 +105,13 @@ export function ProducerAttributionPanel() {
     <section className="rounded-lg border border-rule bg-surface p-5">
       <h2 className="font-serif text-2xl text-ink">Obligated producer</h2>
       <p className="text-ink-muted text-sm mt-1">
-        The obligated producer differs by region and regime. Select your situation to see the rule and
-        its citation.
+        Who the obligated producer is depends on the market and the program. Choose yours to see the rule
+        and its citation.
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <label className="flex items-center gap-1.5 text-xs text-ink-subtle uppercase tracking-wider">
-          Regime
+          Program
           <select
             value={regime}
             onChange={e => { setRegime(e.target.value as AttributionRegime); setJurisdiction(''); }}
@@ -125,7 +125,7 @@ export function ProducerAttributionPanel() {
         <label className="flex items-center gap-1.5 text-xs text-ink-subtle uppercase tracking-wider">
           Where you sell
           <select value={jurisdiction} onChange={e => pick(e.target.value)} className={controlCls}>
-            <option value="">Choose…</option>
+            <option value="">Choose a market</option>
             {mine.length > 0 ? (
               <>
                 <optgroup label="Your markets">
@@ -175,9 +175,9 @@ export function ProducerAttributionPanel() {
         {!jurisdiction ? (
           data && (
             <p className="text-xs text-ink-subtle">
-              Cited rules for {rows.length} region{rows.length === 1 ? '' : 's'} under{' '}
-              {REGIME_LABELS[regime]} · researched {data.coverage.researched}. Unlisted regions are
-              unknown, not exempt.
+              Rules cited for {rows.length} region{rows.length === 1 ? '' : 's'} under{' '}
+              {sentenceCase(REGIME_LABELS[regime])}, last checked {longDate(data.coverage.researched)}. A
+              region not listed here hasn&apos;t been researched yet, and it may still apply.
             </p>
           )
         ) : isLoading ? (
@@ -328,13 +328,26 @@ export function AttributionCard({ row, sourcing }: { row: ProducerAttributionRow
   );
 }
 
+/** A program label mid-sentence: "Packaging EPR" → "packaging EPR" (acronyms keep their capitals). */
+function sentenceCase(label: string): string {
+  return label.charAt(0).toLowerCase() + label.slice(1);
+}
+
+/** "2026-08-11" → "August 11, 2026" (read as a calendar date, so no time-zone shift). */
+function longDate(iso: string): string {
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
 /** The absent-row answer. Amber and explicit: unknown must not look safe. */
 export function UnknownCard({ regime }: { regime: AttributionRegime }) {
   return (
     <div className="rounded-lg border border-urgency-medium bg-bg p-4 space-y-2">
       <h3 className="text-urgency-medium font-semibold">Unknown: no cited rule</h3>
       <p className="text-sm text-ink-muted">
-        The obligated producer for {REGIME_LABELS[regime].toLowerCase()} in this region is not yet
+        The obligated producer for {sentenceCase(REGIME_LABELS[regime])} in this region is not yet
         researched. Unknown is <em>not</em> exempt; verify with the regulator or counsel.
       </p>
     </div>

@@ -47,7 +47,7 @@ export default function BetaPage() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="p-6 space-y-8 max-w-5xl mx-auto">
+    <div className="page py-6 space-y-8">
       <GazetteHeader title="Beta" subtitle="Features in development — internal preview, not on the live site." />
       {children}
     </div>

@@ -255,9 +255,9 @@ export function ButterflyExplorer({
         {level === 0 ? (
           <div key="bf" className="bf-stage" style={{ transformOrigin: origin }}>
             {/* Phones get the compact fingerprint: at that width the full diagram's labels can't be read. */}
-            <ButterflyDiagram counts={counts} compact={width < 640} unit="measures" haloColor={haloColor} onStepClick={openStep} />
+            <ButterflyDiagram counts={counts} compact={width < 640} unit="laws and bills" haloColor={haloColor} onStepClick={openStep} />
             <p className="mt-2 text-xs text-ink-subtle">
-              {width < 640 ? 'Tap a category to see its bills. Rotate your phone for category names.' : 'Select a category to see its bills.'}
+              {width < 640 ? 'Tap a stage to see its laws and bills. Rotate your phone for stage names.' : 'Select a stage to see its laws and bills.'}
             </p>
           </div>
         ) : (

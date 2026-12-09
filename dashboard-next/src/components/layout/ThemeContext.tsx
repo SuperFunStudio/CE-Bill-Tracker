@@ -2,10 +2,19 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';
+/** What the reader chose: a fixed theme, or 'system' to follow the device (the default). */
+export type ThemePreference = Theme | 'system';
 
-const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
+const ThemeContext = createContext<{
+  theme: Theme;
+  toggle: () => void;
+  preference: ThemePreference;
+  setPreference: (p: ThemePreference) => void;
+}>({
   theme: 'light',
   toggle: () => {},
+  preference: 'system',
+  setPreference: () => {},
 });
 
 /** localStorage key for an explicit choice (DESIGN.md §8.2). Absent = follow the OS. */
@@ -29,13 +38,19 @@ function storedTheme(): Theme | null {
   }
 }
 
+function systemTheme(): Theme {
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light');
+  const [preference, setPref] = useState<ThemePreference>('system');
 
   // The pre-paint script already resolved + applied the theme (saved choice, else OS preference)
   // before hydration. Read what it applied so React state matches the DOM.
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    setPref(storedTheme() ?? 'system');
 
     // Until the visitor picks a theme, keep following the OS if it changes mid-visit.
     const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
@@ -55,12 +70,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const next = prev === 'light' ? 'dark' : 'light';
       try { localStorage.setItem(THEME_KEY, next); } catch { /* private mode */ }
       applyTheme(next);
+      setPref(next);
       return next;
     });
   };
 
+  // The account page's Appearance setting. 'system' forgets the saved choice, so the device decides
+  // again (and the media-query listener above resumes following it).
+  const setPreference = (p: ThemePreference) => {
+    try {
+      if (p === 'system') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, p);
+    } catch { /* private mode */ }
+    const next = p === 'system' ? systemTheme() : p;
+    applyTheme(next);
+    setTheme(next);
+    setPref(p);
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, toggle }}>
+    <ThemeContext.Provider value={{ theme, toggle, preference, setPreference }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -34,7 +34,7 @@ const CHIP_OFF = 'border-rule text-ink-muted hover:border-action/40 hover:text-i
 /** A small mark for an option we hold a cited producer rule for. */
 function CitedMark() {
   return (
-    <span aria-hidden className="text-action text-[10px] leading-none" title="Cited producer rule">
+    <span aria-hidden className="text-action text-[0.625rem] leading-none" title="Cited producer rule">
       ●
     </span>
   );
@@ -239,7 +239,7 @@ export function QuestionStep({
       return (
         <Question
           title="What do you make or sell?"
-          hint="Pick all that apply. Producer rules are cited for packaging today; other products still filter Atlas to the laws that apply."
+          hint="Pick all that apply. Producer rules are cited for packaging only so far, but other products still filter Atlas to the laws that apply."
         >
           <div className="flex flex-wrap gap-2">
             {STREAM_KEYS.map(k => (
@@ -300,7 +300,7 @@ export function QuestionStep({
 
     case 'role':
       return (
-        <Question title="What best describes your business?" hint="Optional. In some regions, this decides who owes the obligation.">
+        <Question title="What best describes your business?" hint="Optional. In some regions, this decides who the obligated producer is.">
           <div className="flex flex-col gap-2">
             {(Object.keys(ROLES) as Role[]).map(r => (
               <Chip key={r} wide on={draft.role === r} onClick={() => pick(d.pickRole, draft.role, r)}>

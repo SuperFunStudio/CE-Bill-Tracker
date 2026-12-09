@@ -102,7 +102,7 @@ Return ONLY valid JSON, no prose:
     {{
       "lever": <one of: {levers}>,
       "obligation_type": <one of: required|rewarded|penalized|banned|exempted|named>,
-      "design_action": "<imperative guidance to a producer, <=12 words>",
+      "design_action": "<imperative guidance to a producer, <=12 words, US English>",
       "source_excerpt": "<VERBATIM substring copied from the compliance details above>",
       "threshold_value": <number or null>,
       "threshold_unit": "<e.g. percent_pcr, year, pounds, or null>",
@@ -131,8 +131,10 @@ Rules:
 - source_excerpt MUST be copied exactly from the compliance details text above (it will be
   verified as a substring; fabricated quotes are discarded).
 - obligation_type: "required"=mandated design; "banned"=prohibited material/format;
-  "rewarded"/"penalized"=eco-modulated fee bonus/malus; "exempted"=this DESIGN choice escapes the
-  obligation; "named"=design topic referenced but no clear directive.
+  "rewarded"/"penalized"=eco-modulated fee bonus/malus; "exempted"=this DESIGN choice falls outside
+  the obligation; "named"=design topic referenced but no clear directive.
+- design_action never uses the word "escape". Write "avoid the fee" (not "escape fees") or "fall
+  outside the bag-fee rule" / "fall outside the rule" (not "escape bag fee requirements").
 - DO NOT emit a signal for: coverage/scope thresholds (a product's weight, watt-hour rating, or size
   that only define whether it is covered); deposit/refund-value mechanics; fee-payment amounts;
   registration, reporting, or PRO-governance administrivia. Omit rather than force a weak match.

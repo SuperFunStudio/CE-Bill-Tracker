@@ -54,9 +54,9 @@
   --atlas-nodata:        #E1E4E9;  /* use with hatch pattern for "no law" */
 
   /* ---- Type families ------------------------------------------------------ */
-  /* next/font (app/layout.tsx) sets --font-source-* on <html> to its hashed family names. */
-  --atlas-font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --atlas-font-sans:  var(--font-source-sans), -apple-system, "Segoe UI", Arial, sans-serif;
+  /* next/font (app/layout.tsx) sets --font-* on <html> to its hashed family names. */
+  --atlas-font-serif: var(--font-roboto-serif), Georgia, "Times New Roman", serif;
+  --atlas-font-sans:  var(--font-roboto-flex), -apple-system, "Segoe UI", Arial, sans-serif;
   --atlas-font-mono:  var(--font-source-code), ui-monospace, Menlo, Consolas, monospace;
 
   /* ---- Type scale (rem at 16px root) ------------------------------------- */
@@ -148,7 +148,10 @@ html {
   background: var(--atlas-bg);
   color: var(--atlas-ink);
   font-family: var(--atlas-font-sans);
-  font-size: 100%;
+  /* Fluid root (founder, 2026-12-08): 15px on a phone, 16px on a laptop, up to 18px on a large screen.
+     Every size in the system is rem, so one root value scales all text together. rem, not em: em
+     compounds through nested elements, so the same class would render at different sizes. */
+  font-size: clamp(0.9375rem, 0.875rem + 0.25vw, 1.125rem);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -163,6 +166,7 @@ h1, h2, .atlas-display {
   letter-spacing: -0.01em;
   font-variant-numeric: lining-nums;
 }
+h1, .atlas-display { font-weight: 500; } /* page header: Roboto Serif Medium; h2 stays SemiBold */
 
 /* All numbers in data contexts: lining, tabular figures */
 .atlas-num, table, .atlas-mono, [data-numeric] {

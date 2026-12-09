@@ -40,10 +40,10 @@ export function SiteScopeBar({ inline = false, onEdit }: { inline?: boolean; onE
     return (
       <Strip>
         <span className="text-ink-subtle">
-          Showing everything. Your scope: <span className="font-medium text-ink">{scopeSummary(scope)}</span>
+          Showing everything. Your products and markets: <span className="font-medium text-ink">{scopeSummary(scope)}</span>
         </span>
         <button onClick={() => setScoped(true)} className="text-action hover:underline">
-          Show my scope
+          Show my products and markets
         </button>
       </Strip>
     );
@@ -58,7 +58,7 @@ export function SiteScopeBar({ inline = false, onEdit }: { inline?: boolean; onE
 
   return (
     <Strip>
-      <span className="text-xs text-ink-subtle">{empty ? 'Filter by' : 'Your scope'}</span>
+      <span className="text-xs text-ink-subtle">{empty ? 'Filter by' : 'Your products and markets'}</span>
       <ProductFilter
         scope={scope}
         onChange={streams => {
@@ -77,7 +77,7 @@ export function SiteScopeBar({ inline = false, onEdit }: { inline?: boolean; onE
       {states && <span className="text-xs text-ink-muted">{states}</span>}
       <span className="flex items-center gap-2 text-xs">
         <button onClick={edit} className="text-action hover:underline">
-          {empty ? 'Set your scope' : 'Edit'}
+          {empty ? 'Add products and markets' : 'Edit'}
         </button>
         {!empty && (
           <>
@@ -131,7 +131,7 @@ export function ScopeControls() {
           </button>
         ) : (
           <button type="button" onClick={() => setScoped(true)} className="text-sm text-action hover:underline">
-            Show my scope
+            Show my products and markets
           </button>
         )
       )}
@@ -142,7 +142,7 @@ export function ScopeControls() {
 function BarStrip({ children }: { children: React.ReactNode }) {
   return (
     <div className="border-b border-rule bg-raised">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2 text-sm sm:px-6">
+      <div className="w-full flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2 text-sm">
         {children}
       </div>
     </div>

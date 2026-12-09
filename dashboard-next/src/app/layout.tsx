@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Source_Serif_4, Source_Sans_3, Source_Code_Pro } from 'next/font/google';
+import { OG_IMAGE } from '@/lib/og';
+import { Roboto_Serif, Roboto_Flex, Source_Code_Pro } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { Providers } from '@/components/layout/Providers';
@@ -10,21 +11,24 @@ import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
 import { SITE_COUNTS } from '@/lib/siteCounts';
 import { formatCount } from '@/lib/format';
 
-// Atlas Circular type (DESIGN.md §4): one superfamily in three styles. Serif for page titles and hero
-// figures, Sans for everything you read or click, Code for IDs, counts and eyebrow labels. tokens.css
-// points --atlas-font-* at these variables; emails use the Georgia / system-sans fallbacks instead.
-const serif = Source_Serif_4({ subsets: ['latin'], axes: ['opsz'], variable: '--font-source-serif', display: 'swap' });
-const sans = Source_Sans_3({ subsets: ['latin'], variable: '--font-source-sans', display: 'swap' });
+// Atlas Circular type (DESIGN.md §4): Roboto Serif for headings and hero figures, Roboto Flex for
+// everything you read or click, Source Code Pro for IDs, counts and eyebrow labels. Both Robotos are
+// variable with an optical-size axis, so big headings get the display cut and small text the sturdy
+// one. The logo is Roboto Serif outlines with a custom crossbar-less A (scripts/brand/build_logo.py),
+// never live text. tokens.css points --atlas-font-* at these variables; emails use the Georgia /
+// system-sans fallbacks instead.
+const serif = Roboto_Serif({ subsets: ['latin'], axes: ['opsz'], variable: '--font-roboto-serif', display: 'swap' });
+const sans = Roboto_Flex({ subsets: ['latin'], axes: ['opsz'], variable: '--font-roboto-flex', display: 'swap' });
 const mono = Source_Code_Pro({ subsets: ['latin'], variable: '--font-source-code', display: 'swap' });
 
 const SITE_URL = 'https://www.atlascircular.com';
-const TITLE = 'Atlas Circular — Circular Economy Legislation Tracker';
+const TITLE = 'Atlas Circular — EPR and circular-economy laws by region';
 // The brand tagline is metadata + footer copy now (it was set too small to read under the nav
 // wordmark), so it leads the description that search and share cards show.
 // The counts are baked at build time (lib/siteCounts), so search and AI summaries quote current figures.
 const DESCRIPTION =
-  `${SITE_TAGLINE}. ${formatCount(SITE_COUNTS.lawsInForce)} circular-economy laws in force across ` +
-  `${SITE_COUNTS.regions} regions, and the bills behind them: deadlines and analysis, by region.`;
+  `${SITE_TAGLINE}. ${formatCount(SITE_COUNTS.relevant)} laws and bills across ${SITE_COUNTS.regions} regions, ` +
+  `${formatCount(SITE_COUNTS.lawsInForce)} in force: deadlines, producer rules and analysis by region.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,20 +43,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     // Share card: dark globe (US + Western Europe lit) + wordmark + coverage legend. Regenerate with
     // scripts/gen-og-globe.mjs then scripts/render-og-preview.mjs. ?v cache-busts social scrapers.
-    images: [
-      {
-        url: '/og-image.png?v=3',
-        width: 1200,
-        height: 630,
-        alt: 'Atlas Circular — a circular economy legislation tracker',
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-image.png?v=3'],
+    images: [OG_IMAGE.url],
   },
 };
 

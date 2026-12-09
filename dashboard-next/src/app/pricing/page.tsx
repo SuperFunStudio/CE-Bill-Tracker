@@ -1,22 +1,16 @@
-import type { Metadata } from 'next';
-import PricingPage from './PricingPage';
+'use client';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
-// Server wrapper — see the note in methodology/page.tsx.
-export const metadata: Metadata = {
-  title: 'Work with Atlas | Atlas Circular',
-  description:
-    'Know where circular-economy and EPR rules are heading, and what to design for. Exposure ' +
-    'Snapshots and Priority Markets Outlooks with 3–5 year scenarios, built on a primary-source ' +
-    'corpus you can explore free.',
-  alternates: { canonical: '/pricing/' },
-  openGraph: {
-    title: 'Work with Atlas | Atlas Circular',
-    description:
-      'Which rules will bite where, what they will cost, and which design changes respond to them.',
-    url: '/pricing/',
-  },
-};
+/** "Work with us" moved from /pricing to /work-with-us (2026-12-08). Firebase Hosting answers /pricing
+ *  with a 301 (firebase.json "redirects"), so this stub only runs where those rules don't: `next dev`
+ *  and any other static host. It keeps old links, bookmarks and emails landing on the page, query and
+ *  hash included. Mirrors the /company and /watchlist stubs. */
+export default function PricingRedirect() {
+  const router = useRouter();
+  useEffect(() => {
+    router.replace(`/work-with-us/${window.location.search}${window.location.hash}`);
+  }, [router]);
 
-export default function Page() {
-  return <PricingPage />;
+  return <p className="p-6 text-ink-subtle text-sm">Redirecting to Work with us…</p>;
 }

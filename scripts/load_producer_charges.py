@@ -17,7 +17,8 @@ Sources:
 Without --commit nothing is written: it prints row counts and the receipts for --receipts.
 With --commit, in one transaction: curated, encoded and deep-dive rows are replaced wholesale (their
 source of truth is the files), extracted rows are upserted on (bill_id, rate_index) keeping any review,
-and extracted rows whose fee entry no longer exists are deleted unless reviewed.
+and extracted rows whose fee entry no longer exists are deleted unless reviewed. Reviewed extracted
+rows are never overwritten either: mark a hand-corrected row reviewed and the next load keeps it.
 """
 import argparse, asyncio, json, os, subprocess, sys
 from collections import Counter
@@ -314,7 +315,10 @@ async def main():
             await conn.executemany(f"insert into producer_charge ({cols}) values ({ph})", [vals(r) for r in file_rows])
             await conn.executemany(
                 f"insert into producer_charge ({cols}) values ({ph}) "
-                f"on conflict (bill_id, rate_index) where origin = 'law_extraction' do update set {upd}, updated_at = now()",
+                # A reviewed row was corrected by hand (e.g. a deep dive's fixes): reload never overwrites it,
+                # just as the delete below never removes it.
+                f"on conflict (bill_id, rate_index) where origin = 'law_extraction' do update set {upd}, updated_at = now() "
+                f"where not producer_charge.reviewed",
                 [vals(r) for r in ext_rows])
             keep = [(r["bill_id"], r["rate_index"]) for r in ext_rows]
             gone = await conn.execute("""

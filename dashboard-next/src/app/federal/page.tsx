@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { OG_IMAGE } from '@/lib/og';
 import FederalPage from './FederalPage';
 
 // Server wrapper — see the note in methodology/page.tsx.
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     'proceedings touching EPR, recycled content and labeling — including the measures that would ' +
     'preempt state programs, flagged by preemption risk.',
   alternates: { canonical: '/federal/' },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Federal Actions: US agency activity and preemption',
     description:
       'Federal Register activity on the circular economy, including what would preempt state EPR law.',

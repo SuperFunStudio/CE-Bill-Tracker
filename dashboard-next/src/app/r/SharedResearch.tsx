@@ -58,7 +58,7 @@ export function SharedResearch() {
 
   const multi = session.turns.length > 1;
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10 space-y-6">
+    <div className="page measure py-10 space-y-6">
       <div>
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
           Shared research · Atlas Circular

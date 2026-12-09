@@ -13,9 +13,9 @@ import { FEE_MARKETS_FALLBACK, fetchChargeCoverage } from '@/lib/producerCharges
  *     Explore). N is the markets with a current, priced fee line (GET /compliance/producer-charges/coverage).
  *  2. Explore the atlas → the Explore view below.
  *
- * The primary button is the Exposure Snapshot, which is also where SKU fee estimates live: Atlas has
+ * The primary button is the Exposure Estimate, which is also where SKU fee estimates live: Atlas has
  * no public fee calculator (2026-12-02: cited rate tables exist for packaging only, in a handful of
- * markets), so "estimate fees by SKU" is a Snapshot deliverable, said as such, not a separate door
+ * markets), so "estimate fees by SKU" is an Exposure Estimate deliverable, said as such, not a separate door
  * that implied a calculator and opened the same form.
  */
 export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnapshot: () => void }) {
@@ -28,8 +28,8 @@ export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnap
   const row =
     'group flex w-full min-h-[44px] items-center justify-between gap-4 px-3 py-4 text-left no-underline ' +
     'transition-colors duration-[160ms] hover:bg-action-tint focus-visible:bg-action-tint';
-  const label = 'block font-sans text-[17px] font-semibold leading-snug text-ink';
-  const desc = 'mt-0.5 block text-[15px] leading-snug text-ink-muted';
+  const label = 'block font-sans text-[1.0625rem] font-semibold leading-snug text-ink';
+  const desc = 'mt-0.5 block text-[0.9375rem] leading-snug text-ink-muted';
   const arrow = <span aria-hidden className="shrink-0 text-xl text-action">→</span>;
 
   return (
@@ -40,9 +40,9 @@ export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnap
       <div className="mx-auto w-full max-w-[680px]">
         <h1
           id="home-headline"
-          className="font-serif text-[36px] font-semibold leading-[1.1] tracking-[-0.01em] text-ink sm:text-[48px]"
+          className="font-serif text-[2.25rem] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[3rem]"
         >
-          See which EPR rules affect your products.
+          See the EPR fees and deadlines for your products.
         </h1>
         <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-muted">
           Packaging and product rules in every region we track: who pays, how much and by when.
@@ -78,11 +78,11 @@ export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnap
           <button
             type="button"
             onClick={() => { track('cta_click', { entry_source: 'home_primary_snapshot' }); onSnapshot(); }}
-            className="inline-flex min-h-[44px] shrink-0 items-center self-start rounded-md bg-action px-[18px] py-3 font-sans text-[15px] font-semibold text-on-action transition-colors duration-[160ms] hover:bg-action-hover active:bg-action-press"
+            className="inline-flex min-h-[44px] shrink-0 items-center self-start rounded-md bg-action px-[18px] py-3 font-sans text-[0.9375rem] font-semibold text-on-action transition-colors duration-[160ms] hover:bg-action-hover active:bg-action-press"
           >
-            Get an Exposure Snapshot
+            Get an Exposure Estimate →
           </button>
-          <p className="text-[15px] leading-snug text-ink-muted">
+          <p className="text-[0.9375rem] leading-snug text-ink-muted">
             Packaging fee estimates by SKU, from your product specs.
           </p>
         </div>

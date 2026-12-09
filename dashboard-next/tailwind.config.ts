@@ -11,7 +11,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        // DESIGN.md §4 — Source Serif 4 / Source Sans 3 / Source Code Pro via the tokens in tokens.css.
+        // DESIGN.md §4 — Roboto Serif / Roboto Flex / Source Code Pro via the tokens in tokens.css.
         sans: ['var(--atlas-font-sans)'],
         serif: ['var(--atlas-font-serif)'],
         mono: ['var(--atlas-font-mono)'],

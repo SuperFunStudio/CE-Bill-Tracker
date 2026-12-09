@@ -12,6 +12,13 @@ from app.api.auth import (
 )
 from app.config import settings
 from app.classification.sonnet_extractor import EXTRACTION_VERSION
+from app.deadline_titles import (
+    deadline_action,
+    deadline_binds,
+    dedupe_same_instrument,
+    is_generic_description,
+    place_name,
+)
 from app.database import get_db
 from app.models import (
     Bill,
@@ -900,8 +907,11 @@ async def _merge_deadlines(
     """The full deadline set the Upcoming Deadlines page needs, merged server-side: explicit
     ComplianceDeadline rows plus the implementation/enforcement dates the classifier pulled into each
     bill's compliance_details (effective_date, compliance_date, and the deadlines[] array). Deduped by
-    (state, date, type) with the explicit rows winning. This used to be done client-side by pulling
-    every bill's compliance_details to the browser — the leak C-1 closed."""
+    (state, date, type) with the explicit rows winning, then by law and date: a generic "<code> takes
+    effect" entry gives way to a specific entry for the same law on the same day (read time only;
+    no rows are deleted). Each entry gets a "{Place}: {action}" title and a Producers/Government
+    tag (app/deadline_titles.py). This used to be done client-side by pulling every bill's
+    compliance_details to the browser — the leak C-1 closed."""
     today = date.today()
     horizon = today + timedelta(days=days_ahead)
     floor = today - timedelta(days=DEADLINE_PAST_CAP_DAYS) if include_past else today
@@ -918,8 +928,11 @@ async def _merge_deadlines(
 
     seen: set[tuple] = set()
     out: list[DeadlineSummary] = []
+    generic: dict[int, bool] = {}  # id(entry) -> description only restates the law ("<code> takes effect")
+    declared: dict[tuple, str] = {}  # (bill_id, date, description) -> extractor's "binds"
 
-    def push(*, id_, rg, st, dtype, ddate, desc, who, bill_id, bill_number, bill_title, materials):
+    def push(*, id_, rg, st, dtype, ddate, desc, who, bill_id, bill_number, bill_title, materials,
+             declared_binds=None):
         if ddate is None or ddate < floor or ddate > horizon:
             return
         if state_u and (st or "").upper() != state_u:
@@ -928,13 +941,20 @@ async def _merge_deadlines(
         if key in seen:
             return
         seen.add(key)
-        out.append(
-            DeadlineSummary(
-                id=id_, region=rg or "US", state=st, deadline_type=dtype, deadline_date=ddate,
-                description=desc, who_affected=who, bill_id=bill_id, bill_number=bill_number,
-                bill_title=bill_title, material_categories=materials,
-            )
+        is_generic = is_generic_description(desc, bill_number, bill_title)
+        place = place_name(rg, st, bill_title)
+        action = deadline_action(desc, dtype, bill_number, bill_title, place)
+        entry = DeadlineSummary(
+            id=id_, region=rg or "US", state=st, deadline_type=dtype, deadline_date=ddate,
+            # A generic description names the law by its code; show its common name instead.
+            description=action if is_generic else desc, who_affected=who, bill_id=bill_id,
+            bill_number=bill_number, bill_title=bill_title, material_categories=materials,
+            title=f"{place}: {action}" if place else action,
+            binds=deadline_binds(description=desc, deadline_type=dtype, who_affected=who,
+                                 declared=declared_binds),
         )
+        generic[id(entry)] = is_generic
+        out.append(entry)
 
     # 1. Explicit ComplianceDeadline rows (these win on dedup — they're the curated ones).
     q = select(ComplianceDeadline, Bill.bill_number, Bill.title, Bill.material_categories).outerjoin(
@@ -963,11 +983,13 @@ async def _merge_deadlines(
         for cd in details.get("deadlines") or []:
             if not isinstance(cd, dict):
                 continue
+            if cd.get("binds"):
+                declared[(bill.id, _parse_iso_date(cd.get("date")), (cd.get("description") or "").strip().lower())] = cd["binds"]
             push(
                 id_=-1, rg=bill.region, st=bill.state, dtype=cd.get("type") or "compliance",
                 ddate=_parse_iso_date(cd.get("date")), desc=cd.get("description"), who=None,
                 bill_id=bill.id, bill_number=bill.bill_number, bill_title=bill.title,
-                materials=bill.material_categories,
+                materials=bill.material_categories, declared_binds=cd.get("binds"),
             )
         push(
             id_=-1, rg=bill.region, st=bill.state, dtype="effective", ddate=_parse_iso_date(details.get("effective_date")),
@@ -980,6 +1002,13 @@ async def _merge_deadlines(
             bill_number=bill.bill_number, bill_title=bill.title, materials=bill.material_categories,
         )
 
+    # Explicit rows materialized from compliance_details carry no binds column; reuse the
+    # extractor's declared value for the same law, date and description.
+    for e in out:
+        v = declared.get((e.bill_id, e.deadline_date, (e.description or "").strip().lower()))
+        if v:
+            e.binds = deadline_binds(description=e.description, declared=v)
+    out = dedupe_same_instrument(out, generic=generic)
     out.sort(key=lambda d: d.deadline_date)
     return out
 

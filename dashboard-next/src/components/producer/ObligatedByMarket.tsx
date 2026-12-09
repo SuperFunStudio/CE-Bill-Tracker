@@ -34,7 +34,7 @@ export function ObligatedByMarket({
           {draft.role === 'recycler'
             ? 'recyclers and waste operators'
             : draft.streams.map(streamLabel).join(', ').toLowerCase()}
-          , an Exposure Snapshot determines the obligated producer market by market. Your answers still
+          , an Exposure Estimate determines the obligated producer market by market. Your answers still
           filter Atlas to the laws that apply.
         </p>
       </div>
@@ -126,25 +126,25 @@ export interface Offer {
 
 export const SNAPSHOT_OFFER: Offer = {
   plan: 'snapshot',
-  label: 'an Exposure Snapshot',
-  heading: 'Discuss an Exposure Snapshot',
+  label: 'an Exposure Estimate',
+  heading: 'Discuss an Exposure Estimate',
   pitch:
-    'Exposure Snapshot: the obligated producer in one market, current obligations, the next deadline ' +
+    'Exposure Estimate: the obligated producer in one market, current obligations, the next deadline ' +
     'and packaging fee estimates by SKU. About two weeks; credited toward an Outlook.',
-  cta: 'Discuss a Snapshot',
+  cta: 'Discuss an Exposure Estimate',
 };
 
 export const OUTLOOK_OFFER: Offer = {
   plan: 'outlook',
   label: 'a Priority Markets Outlook',
-  heading: 'Scope a Priority Markets Outlook',
+  heading: 'Plan a Priority Markets Outlook',
   pitch:
     'Priority Markets Outlook: up to five markets, 3–5 years ahead. Three scenarios per country, ' +
     'exposure ranges by who pays, and the design changes that respond.',
-  cta: 'Scope an Outlook',
+  cta: 'Plan an Outlook',
 };
 
-/** The horizon routes the offer: this year's compliance is Snapshot-sized, a multi-year view is an
+/** The horizon routes the offer: this year's compliance fits an Exposure Estimate, a multi-year view is an
  *  Outlook. Exploring (or no answer) gets no hard sell. */
 export function offerFor(draft: Scope): Offer | null {
   return draft.horizon === 'strategy' ? OUTLOOK_OFFER : draft.horizon === 'compliance' ? SNAPSHOT_OFFER : null;

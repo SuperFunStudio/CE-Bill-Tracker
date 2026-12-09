@@ -16,6 +16,7 @@ import { track } from '@/lib/analytics';
 import {
   fetchGuide,
   jurisdictionLabel,
+  LEVER_CARD_NAME,
   GuideAccessError,
   type GuideFilters,
   type GuideLever,
@@ -31,17 +32,7 @@ const LEVER_ORDER = [
   'reuse_refill', 'source_reduction', 'design_for_recycling', 'recycled_content', 'compostability',
   'material_restriction', 'toxics_elimination', 'labeling_marking', 'repairability_durability',
 ];
-const LEVER_NAME: Record<string, string> = {
-  reuse_refill: 'Design for Reuse & Refill',
-  repairability_durability: 'Design for Repairability & Durability',
-  source_reduction: 'Design for Reduction',
-  design_for_recycling: 'Design for Recycling',
-  recycled_content: 'Recycled Content',
-  compostability: 'Design for Regeneration',
-  material_restriction: 'Material Restrictions',
-  toxics_elimination: 'Toxics Elimination',
-  labeling_marking: 'Labeling & Marking',
-};
+const LEVER_NAME = LEVER_CARD_NAME;
 const OBLIGATION: Record<string, { label: string; cls: string }> = {
   banned: { label: 'Prohibited', cls: 'text-urgency-high border-urgency-high' },
   required: { label: 'Required', cls: 'text-ink border-rule' },
@@ -182,7 +173,7 @@ export function FilterableGuide({ getToken, onOpenBill }: { getToken: GetToken; 
             <span className="text-ink font-semibold">{formatCount(data.coverage.laws)}</span>{' '}
             {filters.lawStatus === 'enacted'
               ? (data.coverage.laws === 1 ? 'law' : 'laws')
-              : (data.coverage.laws === 1 ? 'measure' : 'measures')} ·{' '}
+              : (data.coverage.laws === 1 ? 'law or bill' : 'laws and bills')} ·{' '}
             <span className="text-ink font-semibold">{data.coverage.jurisdictions}</span>{' '}
             {data.coverage.jurisdictions === 1 ? 'region' : 'regions'}
             {loading && <span className="text-ink-subtle"> · Updating…</span>}

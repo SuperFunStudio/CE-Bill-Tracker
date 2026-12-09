@@ -27,13 +27,56 @@ VERPACT = "https://www.verpact.nl/nl/tarieven"
 EWKFONDS = "https://www.gesetze-im-internet.de/ewkfondsv/__2.html"
 LUCID = "https://www.verpackungsregister.org/ppwr/serviceverpackungen"
 
-# Deep dives (internal Claude Docs; cite them by name).
-DD_DE = ("Germany country profile (Claude Docs, 18 Nov 2026)", "https://claude.ai/artifact/UfSDGF8fitp6nRKc8ZJYjB")
-DD_PL = ("Poland country profile (Claude Docs, 18 Nov 2026)", "https://claude.ai/artifact/F4frTCPVGZHQjHjCyNvN11")
-DD_JP = ("Japan country profile (Claude Docs, 16 Nov 2026)", "https://claude.ai/artifact/C5Mv3yTRtjJtVyXN6AmmMj")
-DD_BR = ("Brazil country profile (Claude Docs, 18 Nov 2026)", "https://claude.ai/artifact/CYzNACVGwxnZ2m6TyXt1h2")
-DD_IN = ("India country profile (Claude Docs, 11 Nov 2026)", "https://claude.ai/artifact/SqCATvu3pjcBKXhHFC3RiJ")
-DD_TEX = ("EU Textile EPR Briefing deck (16 Nov 2026)", "https://claude.ai/artifact/TZgPVpWpgQ6BxDrTESU6Ms")
+# Deep dives: the internal research docs these rows came from. Their links open only for the owner, so a
+# row never cites the doc itself: PUBLIC_SOURCES gives each row the public source the doc used for that
+# figure (2026-12-08; scripts/fix_private_charge_sources.py applied the same to prod). A row missing from
+# PUBLIC_SOURCES fails loudly instead of falling back to a private link.
+DD_DE = "Germany country profile (18 Nov 2026)"
+DD_PL = "Poland country profile (18 Nov 2026)"
+DD_JP = "Japan country profile (16 Nov 2026)"
+DD_BR = "Brazil country profile (18 Nov 2026)"
+DD_IN = "India country profile (11 Nov 2026)"
+DD_TEX = "EU textile EPR briefing (16 Nov 2026)"
+
+_JCPRA = ("JCPRA recycling fee schedule, FY2027 (approved 27 Oct 2026), with FY2024–FY2026 rates",
+          "https://www.jcpra.or.jp/Portals/0/tokuji/tanka/r09/r09itakutanka.pdf")
+_EURECICLO = ("eureciclo indicative certificate prices, ABRAGER deck (Oct 2025)",
+              "https://www.abrager.com.br/wp-content/uploads/2025/10/21.10.19-Solucao_Eureciclo.pdf")
+_PL_SUP = ("Regulation of 7 Dec 2023 on single-use plastic fee rates (Dz.U. 2023 poz. 2679)",
+           "https://api.sejm.gov.pl/eli/acts/DU/2023/2679/text.html")
+_PL_DRS = ("Kaucja.pl guide for producers: deposit-system product fee (May 2025)",
+           "https://cdn.kaucja.pl/gcdeposits/media/pdf/2025/05/Kaucja.pl-broszura-dla-wprowadzajacych.pdf")
+_IN_CERT = ("Down To Earth, 'Plastic regime needs transparency' (Sep 2026): market prices at the G.S.R. 201(E) floor",
+            "https://www.downtoearth.org.in/waste/plastic-regime-needs-transparency")
+PUBLIC_SOURCES = {
+    "Refashion durability bonus, per item (credit)": (
+        "Refashion eco-modulation guide 2026 (version of 3 Jun 2026)",
+        "https://media-pro.refashion.fr/2026/06/ecomodulations-guide-refashion-en.pdf"),
+    "Ultra-fast-fashion malus, per item": (
+        "Arrêté of 20 Oct 2026 amending the textiles EPR specifications (NOR TECP2627746A), under L541-10-27",
+        "https://www.legifrance.gouv.fr/eli/arrete/2026/10/20/TECP2627746A/jo/texte"),
+    "STUPV textile fee, per kg": ("Stichting UPV Textiel, 2026 member fee", "https://www.stichtingupvtextiel.nl/"),
+    "Tübingen packaging tax, per cup or dish": ("City of Tübingen, packaging tax", "https://www.tuebingen.de/verpackungssteuer"),
+    "Freiburg packaging tax, per cup or dish": ("City of Freiburg, packaging tax", "https://www.freiburg.de/pb/,Lde/2658072.html"),
+    "Fine for no registration or no system participation": (
+        "VerpackDG §66 (fines)", "https://www.gesetze-im-internet.de/verpackdg/__66.html"),
+    "Single-use plastic cup charge, per cup": _PL_SUP,
+    "Single-use plastic food container charge, per container": _PL_SUP,
+    "Single-use plastics clean-up fee, per kg": (
+        "Regulation of 9 Dec 2023 on clean-up cost rates (Dz.U. 2023 poz. 2686)",
+        "https://api.sejm.gov.pl/eli/acts/DU/2023/2686/text.html"),
+    "Product fee on missed recycling target, plastic, per kg": (
+        "Regulation on packaging product-fee rates, consolidated text (Dz.U. 2025 poz. 988)",
+        "https://api.sejm.gov.pl/eli/acts/DU/2025/988/text.pdf"),
+    "Deposit-system shortfall fee, per kg": _PL_DRS,
+    "Fine for breaching single-use plastic rules": (
+        "Act amending the packaging act, art. 40a–40b (Dz.U. 2023 poz. 877)",
+        "https://api.sejm.gov.pl/eli/acts/DU/2023/877/text.html"),
+    "JCPRA recycling fee, plastic, per kg": _JCPRA,
+    "JCPRA recycling fee, paper, per kg": _JCPRA,
+    **{f"Recycling certificate, {m}, per tonne": _EURECICLO for m in ("plastic", "glass", "metal", "paper")},
+    **{f"EPR certificate, {s}, per tonne": _IN_CERT for s in ("rigid plastic", "flexible plastic")},
+}
 
 
 def _r(jurisdiction, category, line_type, label, payer, basis, *, amount=None, amount_min=None,
@@ -56,8 +99,12 @@ def _ref(*a, **k):
 
 
 def _dd(dd, *a, **k):
-    k.setdefault("source_label", dd[0])
-    k.setdefault("source_url", dd[1])
+    label = a[3]
+    if "source_url" not in k and label not in PUBLIC_SOURCES:
+        raise KeyError(f"{label!r} (from {dd}) needs a public source in PUBLIC_SOURCES")
+    src_label, src_url = PUBLIC_SOURCES.get(label, (None, None))
+    k.setdefault("source_label", src_label)
+    k.setdefault("source_url", src_url)
     k.setdefault("origin", "deep_dive")
     return _r(*a, **k)
 
@@ -210,10 +257,14 @@ for scope, rate in [("single-use beverage cups", 1.236), ("light carrier bags", 
 ROWS += [
     _dd(DD_DE, "DE-TUEBINGEN", "packaging", "municipal_tax", "Tübingen packaging tax, per cup or dish",
         "retailer_or_outlet", "per_unit", amount=0.50, currency="EUR", payee="City of Tübingen",
+        effective_from="2022-01-01",
         conditions="Takeaway outlets in the city; €0.20 per cutlery set or straw."),
     _dd(DD_DE, "DE-FREIBURG", "packaging", "municipal_tax", "Freiburg packaging tax, per cup or dish",
         "retailer_or_outlet", "per_unit", amount=0.50, currency="EUR", payee="City of Freiburg",
-        conditions="Charged per component, uncapped; cups only from 1 Jan 2027."),
+        effective_from="2026-01-01",
+        conditions="Charged per component, uncapped. In force since 1 Jan 2026 for cups, food containers (€0.50) "
+                   "and cutlery (€0.20). The council voted on 20 Oct 2026 to limit it to single-use drink and "
+                   "ice-cream cups from 2027."),
     _r("DE-KONSTANZ", "packaging", "municipal_tax", "Konstanz packaging tax, per cup or dish", "retailer_or_outlet",
        "per_unit", amount=0.50, currency="EUR", payee="City of Konstanz", effective_from="2025-01-01",
        conditions="Net, per single-use cup, plate, bowl or box sold for immediate consumption; €0.20 per "
@@ -347,12 +398,107 @@ for label, basis, rate in [("plastic packaging (not bags), per kg", "per_kg", 7.
                            ("glass packaging, per kg", "per_kg", 3.30),
                            ("plastic carrier bag, per item", "per_unit", 1.07)]:
     ROWS.append(_r("TR", "packaging", "government_epr_fee", f"Recovery contribution fee (GEKAP), {label}",
-                   "producer", basis, amount=rate, currency="TRY", payee="Ministry of Environment (GEKAP)",
+                   # The bag fee is collected at the point of sale, not from the producer (bags deep dive).
+                   "retailer_or_outlet" if basis == "per_unit" else "producer", basis, amount=rate, currency="TRY",
+                   payee="Ministry of Environment (GEKAP)",
                    program_year=2026, effective_from="2026-01-01", effective_to="2026-12-31",
                    confidence="web_checked",
                    conditions="Owed by those placing packaging on the market unless they meet recovery "
                               "obligations through an authorized scheme; carrier bags are charged at the till.",
                    source_label="GEKAP Tebliğ 2026/1, Resmî Gazete 33123 (30 Dec 2025)", source_url=GEKAP))
+
+# Carryout bag charges from the bags deep dive (8 Dec 2026), each with the law or regulator page it cites.
+# Collected from the customer at the till; who keeps the money is in `payee`.
+_BAG = "carryout bags"
+ROWS += [
+    _r("PL", "packaging", "collected_charge", "Plastic carrier bag recycling fee, per bag", "consumer", "per_unit",
+       amount=0.20, currency="PLN", payee="State budget (remitted by the retailer)", effective_from="2018-01-01",
+       product_scope=_BAG, origin="deep_dive",
+       conditions="Plastic bags of any thickness except very light bags under 15 µm needed for hygiene or loose food. "
+                  "The act caps the fee at PLN 1.",
+       source_label="Regulation on the recycling fee rate (Dz.U. 2019 poz. 1639)",
+       source_url="https://api.sejm.gov.pl/eli/acts/DU/2019/1639"),
+    _r("UK-ENGLAND", "packaging", "collected_charge", "Single-use carrier bag charge (England), minimum per bag",
+       "consumer", "per_unit", amount=0.10, currency="GBP", payee="Seller (keeps it and reports the proceeds)",
+       effective_from="2021-05-21", product_scope=_BAG, origin="deep_dive",
+       conditions="Plastic bags with handles, 70 µm or thinner, from any seller. Bags holding only unwrapped food "
+                  "are exempt.",
+       source_label="Single Use Carrier Bags Charges (England) Order 2015 (SI 2015/776), as amended",
+       source_url="https://www.legislation.gov.uk/uksi/2015/776"),
+    _r("UK-SCOTLAND", "packaging", "collected_charge", "Single-use carrier bag charge (Scotland), minimum per bag",
+       "consumer", "per_unit", amount=0.10, currency="GBP", payee="Seller", effective_from="2021-04-01",
+       product_scope=_BAG, origin="deep_dive",
+       conditions="Plastic, paper and plant-based single-use bags. Bags for unpackaged food are exempt.",
+       source_label="Single Use Carrier Bags Charge (Scotland) Regulations 2014 (SSI 2014/161), as amended",
+       source_url="https://www.legislation.gov.uk/ssi/2014/161"),
+    _r("UK-WALES", "packaging", "collected_charge", "Single-use carrier bag charge (Wales), minimum per bag",
+       "consumer", "per_unit", amount=0.05, currency="GBP", payee="Seller", effective_from="2011-10-01",
+       product_scope=_BAG, origin="deep_dive",
+       conditions="Plastic, paper and plant-based single-use bags. Bags for unpackaged food are exempt.",
+       source_label="Single Use Carrier Bags Charge (Wales) Regulations 2010 (WSI 2010/2880)",
+       source_url="https://www.legislation.gov.uk/wsi/2010/2880"),
+    _r("UK-NI", "packaging", "collected_charge", "Carrier bag levy (Northern Ireland), per bag", "consumer",
+       "per_unit", amount=0.25, currency="GBP", payee="DAERA (levy paid to the state)", effective_from="2022-04-01",
+       product_scope=_BAG, origin="deep_dive",
+       conditions="Bags of any material priced £5 or less. Bags for hot food eaten off the premises are exempt.",
+       source_label="Carrier Bags (Amendment) Regulations (Northern Ireland) 2022 (NISR 2022/33)",
+       source_url="https://www.legislation.gov.uk/nisr/2022/33"),
+    _r("IE", "packaging", "collected_charge", "Plastic bag environmental levy, per bag", "consumer", "per_unit",
+       amount=0.22, currency="EUR", payee="Revenue (levy paid to the state)", effective_from="2007-07-01",
+       product_scope=_BAG, origin="deep_dive",
+       conditions="Plastic carrier bags supplied at the point of sale; the retailer collects and remits it.",
+       source_label="Revenue: plastic bag environmental levy",
+       source_url="https://revenue.ie/en/companies-and-charities/plastic-bag-environmental-levy/index.aspx"),
+    _r("PT", "packaging", "collected_charge", "Light plastic bag contribution, per bag", "consumer", "per_unit",
+       amount=0.08, currency="EUR", payee="State (passed on and itemised)", effective_from="2015-02-15",
+       product_scope=_BAG, origin="deep_dive",
+       conditions="Light plastic bags of 50 µm or less. Bags in contact with food are exempt.",
+       source_label="Lei 82-D/2014 (green tax reform)",
+       source_url="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf"),
+    _r("PT", "packaging", "collected_charge", "Very light plastic bag contribution, per bag", "consumer", "per_unit",
+       amount=0.04, currency="EUR", payee="State (passed on and itemised)", product_scope=_BAG, origin="deep_dive",
+       confidence="web_checked",
+       conditions="Very light bags under 15 µm. Start date not confirmed in the law text.",
+       source_label="Lei 82-D/2014 (green tax reform), as amended",
+       source_url="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf"),
+    _r("GR", "packaging", "collected_charge", "Plastic carrier bag environmental levy, per bag", "consumer",
+       "per_unit", amount=0.07, currency="EUR", payee="Tax authority (levy paid to the state)",
+       effective_from="2019-01-01", product_scope=_BAG, origin="deep_dive",
+       conditions="Plus VAT. All plastic bags except certified compostable ones.",
+       source_label="Law 4496/2017, art. 6",
+       source_url="https://www.lawspot.gr/nomothesia/n-4496-2017/arthro-6-nomos-4496-2017/"),
+    _r("US-DC", "packaging", "collected_charge", "Disposable carryout bag fee, per bag", "consumer", "per_unit",
+       amount=0.05, currency="USD", payee="Business keeps 1¢; the rest goes to the Anacostia River fund",
+       effective_from="2010-01-01", product_scope=_BAG, origin="deep_dive",
+       conditions="Paper and plastic carryout bags from businesses selling food or alcohol. Restaurant paper "
+                  "takeout bags are excluded.",
+       source_label="D.C. Code § 8-102.02 (Anacostia River Clean Up and Protection Act of 2009)",
+       source_url="https://code.dccouncil.gov/us/dc/council/code/sections/8-102.02"),
+]
+
+# Circular Action Alliance 2027 schedules (published 1 Oct 2026) for bag materials, checked against the PDFs on
+# 2026-12-08 (bags deep dive). Cents per pound, stored per tonne (x 22.0462). Oregon's are net of its reserve
+# drawdown; the 2026 rates sit behind the CAA producer portal.
+_CAA_OR27 = ("Circular Action Alliance, Oregon 2027 fee schedule",
+             "https://static1.squarespace.com/static/64260ed078c36925b1cf3385/t/6af2364b347c165b292ce9cb/1794258507506/OR-2027FeeSchedule_1126.pdf")
+_CAA_CO27 = ("Circular Action Alliance, Colorado 2027 producer dues schedule",
+             "https://static1.squarespace.com/static/64260ed078c36925b1cf3385/t/6af2362fa2d26372d9f732e8/1794258479328/CO-2027DuesSchedule_1126.pdf")
+for _jur, _src, _items in [
+        ("US-OR", _CAA_OR27, [("kraft paper", 2, "base 7¢ less a 5¢ reserve drawdown"),
+                              ("HDPE/LDPE flexible and film", 12, "base 29¢ less a 17¢ reserve drawdown"),
+                              ("PP flexible and film", 56, "base 97¢ less a 41¢ reserve drawdown"),
+                              ("PLA/PHA/PHB flexible and film", 56, "base 97¢ less a 41¢ reserve drawdown"),
+                              ("plastic laminates and other flexible plastic", 56, "base 97¢ less a 41¢ reserve drawdown")]),
+        ("US-CO", _CAA_CO27, [("kraft paper", 9, None), ("HDPE/LDPE flexible and film", 62, None),
+                              ("PP flexible and film", 69, "includes a 4¢ adjustment"),
+                              ("compostable flexible plastic (ASTM D6400)", 27, "includes a 17¢ adjustment"),
+                              ("plastic laminates and other flexible plastic", 78, "includes a 4¢ adjustment")])]:
+    for _mat, _cents, _cond in _items:
+        ROWS.append(_r(_jur, "packaging", "pro_fee", f"Circular Action Alliance 2027 fee, {_mat}, per tonne", "producer",
+                       "per_tonne", amount=round(_cents * 22.0462, 2), currency="USD", payee="Circular Action Alliance",
+                       program_year=2027, effective_from="2027-01-01", effective_to="2027-12-31", status="scheduled",
+                       conditions=f"{_cents}¢ per lb" + (f"; {_cond}." if _cond else "."),
+                       source_label=_src[0], source_url=_src[1]))
 
 # California SB 707 (textiles): Landbell USA's first-cycle flat fee.
 ROWS.append(_r("US-CA", "textiles", "pro_fee", "Landbell USA first-cycle fee", "producer", "flat_annual",
@@ -548,6 +694,11 @@ _tariff("HR", "Environmental Protection Fund", "EUR", "per_tonne", [("PET", 54.4
         "Regulation NN 137/2024 (transitional)", line_type="government_epr_fee", url="https://eprrates.com/croatia/2026/",
         conditions="Statutory fee, multiplied by eco-modulation and recovery coefficients; owed unless an approved "
                    "organisation covers the packaging.")
+# The carrier-bag line equals HRK 1,500/t at the conversion rate: an old kuna rate, not a confirmed 2026 one.
+for _row in ROWS:
+    if _row["jurisdiction"] == "HR" and _row["label"].endswith("plastic carrier bags, per tonne"):
+        _row.update(confidence="unverified",
+                    conditions="Equals HRK 1,500/t at the euro conversion rate: an old kuna rate, not a confirmed 2026 rate.")
 _tariff("LV", "State Revenue Service", "EUR", "per_kg", [("glass", 0.44), ("paper and cardboard", 0.24), ("metal", 1.1),
         ("plastics", 1.25), ("polystyrene", 2.2), ("expanded polystyrene", 44)],
         "Natural Resources Tax Law, Annex 7", line_type="shortfall_levy", url="https://eprrates.com/latvia/2026/",

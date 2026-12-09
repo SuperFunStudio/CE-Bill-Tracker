@@ -23,12 +23,12 @@ export function MethodologyButterfly() {
     <figure className="space-y-3 rounded-lg border border-rule bg-raised p-4 sm:p-5 lg:-mx-24 xl:-mx-40">
       <ButterflyExplorer bills={bills ?? null} haloColor="var(--bg-secondary)" />
       <figcaption className="text-xs text-ink-subtle leading-relaxed">
-        {bills?.length ? `All ${formatCount(bills.length)} tracked measures` : 'Every tracked measure'} on the{' '}
+        {bills?.length ? `All ${formatCount(bills.length)} tracked laws and bills` : 'Every tracked law and bill'}, mapped to the{' '}
         <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer"
-          className="text-action hover:underline">Ellen MacArthur Foundation butterfly</a>: technical cycle on the
-        right, biological cycle on the left. Each category counts the measures whose instrument, materials or
-        provisions place them there; one measure can appear in several. The number on each step is its count; hatched means none
-        found. Compare countries in{' '}
+          className="text-action hover:underline">Ellen MacArthur Foundation&apos;s butterfly diagram</a>: technical cycle on the
+        right, biological cycle on the left. Each stage counts the measures placed there by instrument, materials or
+        provisions. One measure can appear in several stages, so stage totals add up to more than the measure count.
+        The number on each stage is its count; hatched means none found. Compare countries in{' '}
         <Link href="/insights/" className="text-action hover:underline">Insights</Link>.
       </figcaption>
     </figure>

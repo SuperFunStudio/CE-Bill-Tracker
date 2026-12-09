@@ -13,6 +13,7 @@ import { formatInstrumentType, formatDate, daysUntil } from '@/lib/utils';
 import { US_CITY_NAMES, isCityOf, jurisdictionDisplayName, unitNoun } from '@/lib/jurisdictions';
 import { programsForState, PROGRAM_KIND_LABEL } from '@/lib/stateProfiles';
 import type { BillSummary } from '@/lib/types';
+import { BindsTag, deadlineHeadline } from '@/components/compliance/DeadlineBinds';
 
 /**
  * Pipeline stages, earliest → latest. Mirrors the State Standings leaderboard so a bill's
@@ -82,6 +83,8 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
     () => actionable.some(p => p.action_type === 'join_pro' || p.entity?.entity_type === 'pro'),
     [actionable],
   );
+  // The first "Join a PRO" card spells the acronym out; the rest keep it short.
+  const firstJoinPro = actionable.find(p => p.action_type === 'join_pro')?.bill_id;
   // Bill-explorer filters, scoped to this jurisdiction (the State select is hidden).
   const [filters, setFilters] = useState<BillFilterState>({ ...DEFAULT_FILTERS, state: isUS ? code : '' });
   const [showAllPathways, setShowAllPathways] = useState(false);
@@ -177,11 +180,12 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
 
   // Tabs that have something to show. Comply leads when there's enacted law to comply with.
   const tabs: Tab[] = ['comply', 'activity', 'bills', ...(cityBills.length > 0 ? ['cities' as Tab] : [])];
-  const tab: Tab = tabChoice && tabs.includes(tabChoice) ? tabChoice : stats.stages.enacted > 0 ? 'comply' : 'bills';
+  // Opens on How to comply; with no enacted law that panel says so and points to the Bills tab.
+  const tab: Tab = tabChoice && tabs.includes(tabChoice) ? tabChoice : 'comply';
 
   if (!name || name === code) {
     return (
-      <div className="p-6 max-w-3xl mx-auto space-y-4">
+      <div className="page py-6 space-y-4">
         <GazetteHeader title="Unknown region" />
         <p className="text-ink-muted text-body">
           We don&rsquo;t recognize &ldquo;{code}&rdquo;.{' '}
@@ -192,8 +196,8 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
   }
 
   return (
-    <div className="p-6 max-w-3xl mx-auto space-y-6">
-      <GazetteHeader title={name} subtitle="Circular-economy law and incentives" />
+    <div className="page py-6 space-y-6">
+      <GazetteHeader title={name} subtitle="EPR and circular-economy laws, bills and producer obligations" />
 
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <Link href="/states/" className="link-quiet text-sm text-ink-muted">All rankings</Link>
@@ -211,13 +215,13 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
         bills={bills}
       />
 
-      {/* At-a-glance counters. Tracked + Enacted filter the table below and scroll to it;
-          Advancing + In motion are momentum read-outs that match the Momentum bar. */}
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Stat label="Tracked bills" value={stats.total} onClick={() => focusBills({})} />
+      {/* At-a-glance counters. Tracked + Enacted filter the table below and scroll to it; Advancing is
+          a momentum read-out that matches the Momentum bar. ("In motion" left: it repeated the tracked
+          count.) */}
+      <section className="grid grid-cols-3 gap-3">
+        <Stat label="Bills tracked" value={stats.total} onClick={() => focusBills({})} />
         <Stat label="Enacted" value={stats.stages.enacted} onClick={() => focusBills({ status: 'enacted' })} />
         <Stat label="Advancing" value={stats.stages.advancing} hint="cleared at least one chamber" />
-        <Stat label="In motion" value={stats.inMotion} hint="active bills, introduced through enacted" />
       </section>
 
       {/* Tab bar — one section on screen at a time instead of a page-long scroll. */}
@@ -252,7 +256,12 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
 
           {stats.stages.enacted === 0 ? (
             <p className="rounded-lg border border-rule bg-raised px-4 py-3 text-body text-ink-muted">
-              No enacted EPR law in {name} yet.
+              No enacted EPR law in {name} yet.{' '}
+              {stats.total > 0 && (
+                <button type="button" onClick={() => focusBills({})} className="text-action hover:underline">
+                  See its bills
+                </button>
+              )}
             </p>
           ) : pathwaysLoading && pathways.length === 0 ? (
             <div className="space-y-2">{[...Array(2)].map((_, i) => <div key={i} className="h-20 bg-raised rounded animate-pulse" />)}</div>
@@ -279,7 +288,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
               )}
               <ul className="space-y-3">
                 {(showAllPathways ? actionable : actionable.slice(0, PATHWAY_PAGE)).map(p => (
-                  <PathwayCard key={p.bill_id} p={p} />
+                  <PathwayCard key={p.bill_id} p={p} spellOutPro={p.bill_id === firstJoinPro} />
                 ))}
               </ul>
               {actionable.length > PATHWAY_PAGE && (
@@ -294,8 +303,12 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
               )}
               {pathways.length - actionable.length > 0 && (
                 <p className="text-ink-subtle text-xs">
-                  + {pathways.length - actionable.length} other enacted law
-                  {pathways.length - actionable.length === 1 ? '' : 's'} with no producer-compliance obligation.
+                  {pathways.length - actionable.length === 1
+                    ? '1 more enacted law doesn’t place obligations on producers.'
+                    : `${pathways.length - actionable.length} more enacted laws don’t place obligations on producers.`}{' '}
+                  <button type="button" onClick={() => focusBills({ status: 'enacted' })} className="text-action hover:underline">
+                    See them in Bills
+                  </button>
                 </p>
               )}
             </>
@@ -308,8 +321,9 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
                 {upcomingDeadlines.map(d => (
                   <li key={d.id} className="px-4 py-2.5 flex items-baseline justify-between gap-3 bg-raised">
                     <span className="text-sm text-ink min-w-0">
-                      {d.description || d.deadline_type}
+                      {deadlineHeadline(d)}
                       {d.bill_number && <span className="text-ink-subtle"> · {d.bill_number}</span>}
+                      <BindsTag binds={d.binds} className="ml-2 align-middle" />
                     </span>
                     <span className="text-xs text-ink-subtle whitespace-nowrap tabular-nums">{formatDate(d.deadline_date)}</span>
                   </li>

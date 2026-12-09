@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { OG_IMAGE } from '@/lib/og';
 import InsightsPage from './InsightsPage';
 
 // Server wrapper — see the note in methodology/page.tsx. The page itself is membership-gated, but the
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     'instrument-by-material coverage, the gaps between states, and the documented real-world ' +
     'outcomes of enacted circular-economy law.',
   alternates: { canonical: '/insights/' },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: 'Insights: trends in circular-economy law',
     description:
       'Momentum, coverage and outcomes across the circular-economy legislation corpus.',

@@ -10,8 +10,11 @@ const SITE_URL = 'https://www.atlascircular.com';
 const STATIC_PATHS = [
   '/',
   '/about/',
-  '/pricing/',
+  '/work-with-us/',
   '/producer-check/',
+  '/deep-dives/',
+  '/deep-dives/cups/',
+  '/deep-dives/bags/',
   '/faq/',
   '/methodology/',
   '/compliance/',

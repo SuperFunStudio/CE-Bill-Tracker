@@ -38,7 +38,7 @@ export function jurisdiction(code: string | null | undefined): string {
 // What a law's figure is ABOUT, for the kicker ("Vermont's impact on e-waste"). Instrument first where
 // it names the stream better than the material tags do (a deposit law is about bottles & cans whatever
 // its containers are made of), then the first material we have a plain word for.
-const TOPIC_BY_INSTRUMENT: Record<string, string> = { deposit_return: 'bottles & cans', right_to_repair: 'repair' };
+const TOPIC_BY_INSTRUMENT: Record<string, string> = { deposit_return: 'bottles and cans', right_to_repair: 'repair' };
 const TOPIC_BY_MATERIAL: Record<string, string> = {
   electronics: 'e-waste', batteries: 'batteries', mattresses: 'mattresses', paint: 'paint', carpet: 'carpet',
   tires: 'tires', textiles: 'textiles', plastic_packaging: 'packaging', paper_packaging: 'packaging',

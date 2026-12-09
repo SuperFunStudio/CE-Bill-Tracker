@@ -80,7 +80,7 @@ export default function AskPage() {
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl mx-auto">
+    <div className="page py-6 space-y-6">
       <div className="flex items-baseline justify-between gap-3 flex-wrap">
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl text-ink">Ask the Atlas</h1>

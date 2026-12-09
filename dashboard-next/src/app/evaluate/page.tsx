@@ -296,14 +296,14 @@ export default function EvaluatePage() {
   // what it is and the way in (require_pro, which now means "signed in", guards the endpoint).
   if (authLoading) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-10">
+      <div className="page py-10">
         <p className="mt-20 text-center text-ink-subtle text-sm italic">Checking access…</p>
       </div>
     );
   }
   if (!canEvaluate) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-10">
+      <div className="page py-10">
         <div className="mt-16 text-center space-y-3">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Evaluate a Bill</p>
           <h1 className="font-serif text-2xl text-ink">Bill strength evaluation</h1>
@@ -323,7 +323,7 @@ export default function EvaluatePage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10 space-y-6">
+    <div className="page py-10 space-y-6">
       <div>
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Evaluate a Bill</p>
         <h1 className="font-serif text-2xl text-ink mt-1">Bill strength evaluation</h1>

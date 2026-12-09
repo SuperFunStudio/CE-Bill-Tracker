@@ -301,7 +301,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           placeholder="All regions"
         />
         <MultiSelect
-          label="What you make"
+          label="Products"
           values={streams}
           onChange={vals => setStreams(vals as Stream[])}
           options={STREAM_KEYS.map(s => ({ value: s, label: STREAMS[s].label }))}
@@ -349,7 +349,7 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
         />
       </div>
       <p className="text-ink-subtle text-xs">
-        Leave a field empty to follow all of it. Your answers also set which laws the site shows you first.
+        Leave a field blank to get updates for everything. Your answers also set which laws appear first.
         {regionSel['EU']?.included && ' The EU entry covers EU-wide measures only. Select member states separately.'}
       </p>
 
@@ -442,9 +442,9 @@ export function SubscribeForm({ prefill }: { prefill?: SubscribeFormPrefill } = 
           the privacy policy is. Keeping it at the point of submission — rather than only in the
           emails — is what makes this a documented opt-in rather than an address capture. */}
       <p className="text-ink-subtle text-xs leading-relaxed">
-        We&apos;ll email you a link to confirm the address — updates only start once you click it.
-        By confirming you agree to receive email updates about legislation matching your selections.
-        Every email includes an unsubscribe link and you can leave at any time. See our{' '}
+        We&apos;ll email you a confirmation link, and updates start only after you click it. By
+        confirming, you agree to receive updates that match your selections. Every email has an
+        unsubscribe link. See our{' '}
         <a href="/privacy" className="underline hover:text-ink-muted">
           Privacy Policy
         </a>

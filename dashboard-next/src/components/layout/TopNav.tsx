@@ -7,6 +7,7 @@ import { useRegion } from './RegionContext';
 import { AuthButton } from '@/components/auth/AuthButton';
 import { useAuth } from '@/components/auth/AuthContext';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
+import { BrandWordmark } from '@/components/brand/BrandMarks';
 import { DOORS_LAYOUT, SITE_PAGES, isArchivedPath } from '@/lib/doors';
 import {
   HomeIcon, CalendarIcon, FactoryIcon, InfoIcon, TagIcon, CompassIcon, SunIcon, MoonIcon,
@@ -43,9 +44,9 @@ const NAV_ITEMS: NavItem[] = [
   // Rankings: the national ticker, outcome headlines and butterfly (+ the US state board when the US is
   // selected) — global, so no usOnly gate.
   { href: '/states', label: 'Rankings', Icon: CapitolIcon, wideOnly: true },
-  // Upcoming Deadlines is a tabbed surface — Federal Actions is folded in as a subpage tab (see
+  // Deadlines is a tabbed surface — Federal Actions is folded in as a subpage tab (see
   // DeadlinesTabs), so /federal lights this item up too. Federal has no top-level nav entry anymore.
-  { href: '/compliance', label: 'Upcoming Deadlines', short: 'Deadlines', Icon: CalendarIcon, altPaths: ['/federal'] },
+  { href: '/compliance', label: 'Deadlines', Icon: CalendarIcon, altPaths: ['/federal'] },
   { href: '/library', label: 'My Library', Icon: FactoryIcon, usOnly: true, secondary: true },
   // Insights is the analytics briefing room — shown to everyone; the page itself carries the same
   // Pro membership gate as Federal Actions / Packaging Studio, so it does the selling on click.
@@ -54,7 +55,7 @@ const NAV_ITEMS: NavItem[] = [
   // walkthrough) each get their own top-level entry — they used to share one "Guides" item, which hid
   // both names from a desktop reader. The in-page GuidesTabs still links the two pages.
   { href: '/design-guide', label: 'Design Guide', Icon: CompassIcon },
-  // The free front door of the consultancy ladder (Producer Check → Snapshot → Outlook). wideOnly so
+  // The free front door of the consultancy ladder (Producer Check → Exposure Estimate → Outlook). wideOnly so
   // the inline bar still fits at laptop widths; below xl it sits under "More".
   { href: '/producer-check', label: 'Producer Check', Icon: ScaleIcon, wideOnly: true },
   // Admin-only until it's ready for release (the route itself stays reachable by URL).
@@ -65,7 +66,7 @@ const NAV_ITEMS: NavItem[] = [
   // Regulation Facts is admin-only for now — still being validated, so it's kept off the public nav
   // (and its route guarded) until it graduates. See the /label page guard.
   { href: '/label', label: 'Regulation Facts', Icon: LabelIcon, adminOnly: true, secondary: true },
-  { href: '/pricing', label: 'Work with us', Icon: TagIcon, secondary: true },
+  { href: '/work-with-us', label: 'Work with us', Icon: TagIcon, secondary: true },
   { href: '/about', label: 'About', Icon: InfoIcon, secondary: true },
 ];
 
@@ -84,7 +85,7 @@ function doorNavItems(isAdmin: boolean): NavItem[] {
     ? NAV_ITEMS.filter(i => !seen.has(i.href) && isArchivedPath(i.href))
       .map(i => ({ ...i, label: `${i.label} (archived)`, short: undefined, secondary: true, wideOnly: false }))
     : [];
-  const footer = NAV_ITEMS.filter(i => i.href === '/pricing' || i.href === '/about');
+  const footer = NAV_ITEMS.filter(i => i.href === '/work-with-us' || i.href === '/about');
   return [...primary, ...archived, ...footer];
 }
 
@@ -156,12 +157,12 @@ export function TopNav() {
     items.map(({ href, label, short, Icon, altPaths, wideOnly }) => {
       const active = isActive(href, altPaths);
       const cls = variant === 'bar'
-        ? `${wideOnly ? 'hidden xl:inline-flex' : 'inline-flex'} items-center gap-1.5 px-1.5 py-1 font-sans text-[15px] whitespace-nowrap border-b-2 transition-colors ${
+        ? `${wideOnly ? 'hidden xl:inline-flex' : 'inline-flex'} items-center gap-1.5 px-1.5 py-1 font-sans text-[0.9375rem] whitespace-nowrap border-b-2 transition-colors ${
             active
               ? 'border-action text-ink'
               : 'border-transparent text-ink-muted hover:text-ink'
           }`
-        : `flex items-center gap-3 px-3 min-h-[44px] rounded-md font-sans text-[15px] transition-colors ${extraCls} ${
+        : `flex items-center gap-3 px-3 min-h-[44px] rounded-md font-sans text-[0.9375rem] transition-colors ${extraCls} ${
             active
               ? 'bg-action-tint text-ink'
               : 'text-ink-muted hover:bg-surface hover:text-ink'
@@ -191,14 +192,13 @@ export function TopNav() {
     // Single slim sticky bar — brand left, inline section links right (frog-style). Fixed
     // height, nothing resizes on scroll, so no reflow/"zoom" jump and the brand shows once.
     <header className="sticky top-0 z-40 bg-bg border-b border-rule">
-      <div className="flex items-center gap-3 px-4 sm:px-6 min-h-[3.25rem] py-2">
+      <div className="page flex items-center gap-3 min-h-[3.25rem] py-2">
         {/* Brand — left, wordmark only. The slogan used to be stacked beneath it, but at the size the
             bar's fixed height allowed it set thin and grey enough to be hard to read; it lives in the
-            page metadata and on the footer brand rail now (see lib/brand.ts). */}
-        <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center shrink-0 leading-none">
-          <span className="font-serif font-semibold uppercase text-ink tracking-[0.04em] text-[18px] leading-none">
-            {SITE_NAME}
-          </span>
+            page metadata and on the footer brand rail now (see lib/brand.ts). The wordmark is the
+            outlined logo (Roboto Serif with the crossbar-less A), not live text. */}
+        <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center shrink-0 leading-none text-ink">
+          <BrandWordmark className="h-5 w-auto" title={SITE_NAME} />
         </Link>
 
         {/* Desktop section links — inline only at lg+. Primary destinations only; the rest sit
@@ -212,7 +212,7 @@ export function TopNav() {
                 onClick={() => setMoreOpen(o => !o)}
                 aria-expanded={moreOpen}
                 aria-haspopup="menu"
-                className={`inline-flex items-center gap-1 px-1.5 py-1 font-sans text-[15px] border-b-2 transition-colors ${
+                className={`inline-flex items-center gap-1 px-1.5 py-1 font-sans text-[0.9375rem] border-b-2 transition-colors ${
                   secondaryItems.some(i => isActive(i.href, i.altPaths))
                     ? 'border-action text-ink'
                     : 'border-transparent text-ink-muted hover:text-ink'
@@ -234,28 +234,33 @@ export function TopNav() {
           )}
         </nav>
 
-        {/* Desktop right controls — theme + account. */}
+        {/* Desktop right controls — theme + account. In the doors layout the theme follows the device,
+            and the override lives on the account page (Appearance), not in the nav (founder, 2026-12-08). */}
         <div className="hidden lg:flex items-center gap-1 shrink-0">
-          <button
-            onClick={toggle}
-            className="atlas-theme-toggle inline-flex items-center justify-center w-11 h-11 rounded-md text-lg text-ink-muted hover:text-ink"
-            aria-label={theme === 'dark' ? 'Turn off dark mode' : 'Turn on dark mode'}
-          >
-            {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-          </button>
+          {!DOORS_LAYOUT && (
+            <button
+              onClick={toggle}
+              className="atlas-theme-toggle inline-flex items-center justify-center w-11 h-11 rounded-md text-lg text-ink-muted hover:text-ink"
+              aria-label={theme === 'dark' ? 'Turn off dark mode' : 'Turn on dark mode'}
+            >
+              {theme === 'light' ? <MoonIcon /> : <SunIcon />}
+            </button>
+          )}
           <AuthButton />
         </div>
 
         {/* Compact right controls — theme + hamburger (links live in the dropdown). Shown up
             through the tablet range; the inline bar only takes over at lg+. */}
         <div className="flex items-center gap-1 ml-auto lg:hidden">
-          <button
-            onClick={toggle}
-            className="atlas-theme-toggle inline-flex items-center justify-center w-11 h-11 rounded-md text-lg text-ink-muted hover:text-ink"
-            aria-label={theme === 'dark' ? 'Turn off dark mode' : 'Turn on dark mode'}
-          >
-            {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-          </button>
+          {!DOORS_LAYOUT && (
+            <button
+              onClick={toggle}
+              className="atlas-theme-toggle inline-flex items-center justify-center w-11 h-11 rounded-md text-lg text-ink-muted hover:text-ink"
+              aria-label={theme === 'dark' ? 'Turn off dark mode' : 'Turn on dark mode'}
+            >
+              {theme === 'light' ? <MoonIcon /> : <SunIcon />}
+            </button>
+          )}
           <button
             onClick={() => setMenuOpen(o => !o)}
             className="inline-flex items-center justify-center w-11 h-11 rounded-md text-ink-muted hover:text-ink"
@@ -278,7 +283,7 @@ export function TopNav() {
       {/* Dropdown menu (opened by the hamburger) — anchored below the bar; used below lg */}
       {menuOpen && (
         <nav className="lg:hidden absolute left-0 right-0 top-full bg-raised border-b border-rule shadow-pop">
-          <div className="max-w-6xl mx-auto p-3 space-y-1">
+          <div className="page py-3 space-y-1">
             {/* Account first: Sign out used to sit under every link (and an admin's archived pages),
                 below the fold on a phone. */}
             <div className="pb-2 border-b border-rule mb-2">

@@ -105,7 +105,7 @@ export async function subscribe(payload: SubscribePayload): Promise<SubscribeRes
 /** Which paid tier a visitor expressed interest in — the willingness-to-pay experiment. */
 export type PlanInterest =
   | 'pro' | 'team' | 'enterprise' | 'api' | 'company_impact' | 'bespoke' | 'research'
-  // Engagements on /pricing ("Work with Atlas"), 2026-11 — see lib/tiers ENGAGEMENTS.
+  // Engagements on /work-with-us ("Work with us"; formerly /pricing), 2026-11 — see lib/tiers ENGAGEMENTS.
   | 'snapshot' | 'outlook' | 'design' | 'retainer';
 
 export interface AccessRequestPayload {

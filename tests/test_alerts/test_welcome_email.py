@@ -76,7 +76,7 @@ WINDOW = (date(2026, 2, 1), date(2026, 8, 1))
 class TestSubject:
     def test_leads_with_the_enacted_count(self):
         s = render_welcome_subject(_sop(), WINDOW[0])
-        assert s == "12 laws enacted in your scope since 1 February 2026"
+        assert s == "12 laws enacted for your products and markets since 1 February 2026"
 
     def test_singular(self):
         assert render_welcome_subject(_sop(enacted_recent=1), WINDOW[0]).startswith("1 law enacted")

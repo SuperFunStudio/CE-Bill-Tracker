@@ -30,7 +30,7 @@ export function GuidesTabs() {
             key={href}
             href={href}
             aria-current={active ? 'page' : undefined}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-3.5 font-sans text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-3.5 font-sans text-[0.9375rem] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action ${
               active
                 ? 'border-action text-ink'
                 : 'border-transparent text-ink-muted hover:text-ink'

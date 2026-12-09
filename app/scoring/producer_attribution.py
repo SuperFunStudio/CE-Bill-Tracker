@@ -546,7 +546,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         },
         "covers_food_service_ware": True,
         "food_service_ware_note": (
-            "Packaging handed to a consumer for takeaway or delivery is HOUSEHOLD packaging "
+            "Packaging handed to a consumer for takeout or delivery is HOUSEHOLD packaging "
             "(emballages ménagers), not the professional stream — and the household stream bills per "
             "consumer sales unit (UVC) and per delivered ORDER, not per tonne."
         ),
@@ -595,7 +595,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
                 "liable_party": "brand_owner",
                 "because": (
                     "Packaging carrying your name, logo or brand makes you both Erzeuger and Hersteller "
-                    "since 12 Aug 2026: you organise system participation and register and report in LUCID. "
+                    "since 12 Aug 2026: you organize system participation and register and report in LUCID. "
                     "Existing supplier pre-licences still cover you to 31 Dec 2026, then lapse."
                 ),
             },
@@ -610,7 +610,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             "self_import": {
                 "liable_party": "importer",
                 "because": (
-                    "Importing the packaging makes you the Hersteller: you register in LUCID and organise "
+                    "Importing the packaging makes you the Hersteller: you register in LUCID and organize "
                     "system participation yourself."
                 ),
             },
@@ -621,7 +621,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             "a restaurant require its SUPPLIER to take over system participation for Serviceverpackungen "
             "(packaging first filled at the outlet) — though the restaurant still registered in LUCID "
             "itself. From 12 Aug 2026, if the packaging carries the company name, logo or brand, the chain "
-            "is BOTH Erzeuger and Hersteller: it must organise system participation itself, register and "
+            "is BOTH Erzeuger and Hersteller: it must organize system participation itself, register and "
             "report volumes in LUCID, obtain material/weight data from suppliers, and hold the conformity "
             "documentation; non-compliance is a distribution ban. There IS a transition: existing system "
             "participations, including supplier pre-licences, run to 31 Dec 2026 (§68(1) VerpackDG), and "
@@ -683,7 +683,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             "self_import": {
                 "liable_party": "packer_filler",
                 "because": (
-                    "You fill the takeaway packaging, so you are the envasador, and importing it yourself "
+                    "You fill the takeout packaging, so you are the envasador, and importing it yourself "
                     "leaves no Spanish supplier to discharge it for you. Register in the Registro de "
                     "Productores and report through a scheme."
                 ),
@@ -698,7 +698,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
         },
         "covers_food_service_ware": True,
         "food_service_ware_note": (
-            "Takeaway clamshells, cups, bags and trays are 'envases de servicio' (art. 2.j expressly names "
+            "Takeout clamshells, cups, bags and trays are 'envases de servicio' (art. 2.j expressly names "
             "bandejas, platos, vasos); the restaurant is the envasador and they sit in the doméstico stream. "
             "Packaging the restaurant consumes internally is 'envase comercial'."
         ),
@@ -801,7 +801,7 @@ ATTRIBUTION: dict[tuple[str, str], dict[str, Any]] = {
             ],
             "note": "Both limbs cumulative, both measured on activities within the State. CRITICALLY, for "
                     "hospitality ALL products consumed on-site count toward the 10t test — it is not "
-                    "limited to takeaway.",
+                    "limited to takeout.",
         },
         "membership_trap": (
             "Repak 'Scheduled Membership' (flat fee) is only for a pub/restaurant/hotel that is NEITHER "
@@ -882,7 +882,7 @@ EXEMPTION_LABELS: dict[str, str] = {
 _RULE_BECAUSE: dict[str, str] = {
     "brand_owner": "{label} makes the brand owner the producer: whoever's name or brand is on the "
                    "packaging owes the obligation.",
-    "packer_filler": "{label} makes whoever fills the packaging the producer. For takeaway packaging "
+    "packer_filler": "{label} makes whoever fills the packaging the producer. For takeout packaging "
                      "that is usually the outlet itself.",
     "importer": "{label} attaches to whoever manufactures the item in the country or imports it.",
 }

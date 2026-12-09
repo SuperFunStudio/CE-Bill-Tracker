@@ -667,7 +667,7 @@ function ObligationsTool() {
           stays disabled; the component + endpoints are intact for re-enable. */}
       <div className="flex flex-wrap gap-1 bg-raised border border-rule rounded-lg p-1 w-fit">
         {[
-          { id: 'obligations' as const, label: 'Obligations & Deadlines' },
+          { id: 'obligations' as const, label: 'Obligations and deadlines' },
           { id: 'company' as const, label: 'Company Profile' },
         ].map(({ id, label }) => (
           <button
@@ -701,11 +701,11 @@ export default function MyPortfolioPage() {
   }, [loading, isAdmin, router]);
 
   if (loading) {
-    return <div className="p-6 max-w-6xl mx-auto"><div className="h-64 bg-raised rounded-lg animate-pulse" /></div>;
+    return <div className="page py-6"><div className="h-64 bg-raised rounded-lg animate-pulse" /></div>;
   }
 
   return (
-    <div className="p-6 space-y-8 max-w-6xl mx-auto">
+    <div className="page py-6 space-y-8">
       <GazetteHeader title="My Library" subtitle="Your research, alerts and saved packaging" />
 
       {/* ── Ask the Atlas history — private to the member; self-gates for anon/free ── */}

@@ -409,12 +409,12 @@ def render_welcome_subject(sop: StateOfPlay, window_start: date) -> str:
     if sop.enacted_recent:
         law = "law" if sop.enacted_recent == 1 else "laws"
         return (
-            f"{sop.enacted_recent} {law} enacted in your scope since {_window_label(window_start)}"
+            f"{sop.enacted_recent} {law} enacted for your products and markets since {_window_label(window_start)}"
         )
     if sop.active_recent:
         bill = "bill" if sop.active_recent == 1 else "bills"
-        return f"{sop.active_recent} {bill} moving in your scope — your Atlas Circular catch-up"
-    return "Your Atlas Circular alerts are live — here's the state of your scope"
+        return f"{sop.active_recent} {bill} moving for your products and markets — your Atlas Circular catch-up"
+    return "Your Atlas Circular alerts are live — here's where your products and markets stand"
 
 
 def render_welcome_preheader(sub: AlertSubscription, sop: StateOfPlay) -> str:
@@ -422,7 +422,7 @@ def render_welcome_preheader(sub: AlertSubscription, sop: StateOfPlay) -> str:
     scope = _topics_summary(sub)
     if sop.has_recent:
         return f"Your catch-up on {scope} — then only what moves."
-    return f"Your scope is set on {scope}. Here's what's on the books today."
+    return f"You're following {scope}. Here's what's on the books today."
 
 
 def _bill_line(b: Bill, badge: str = "") -> str:
@@ -622,7 +622,7 @@ def render_welcome_html(
                 + _showing_line(len(sop.recent_movement), sop.active_recent, "advancing bills")
                 + f'<p style="font:14px {_SERIF};margin:10px 0 0;">'
                 f'<a href="{_DASHBOARD_URL}" style="color:{_ACCENT};">'
-                f"See all {sop.active_recent} advancing bills in your scope →</a></p>",
+                f"See all {sop.active_recent} advancing bills for your products and markets →</a></p>",
             )
         )
 
@@ -632,7 +632,7 @@ def render_welcome_html(
     if sop.by_topic and len(sop.by_topic) > 1:
         sections.append(
             _section(
-                f"Where the Activity Is — all {sop.topic_count} topics in scope",
+                f"Where the Activity Is — all {sop.topic_count} topics you follow",
                 _standings_table(sop.by_topic),
             )
         )
@@ -640,9 +640,9 @@ def render_welcome_html(
         # The tail is rolled into one "N others" row so the column still totals the headline number.
         rows = sop.by_state + ([sop.other_jurisdictions] if sop.other_jurisdictions else [])
         heading = (
-            f"By Jurisdiction — top {len(sop.by_state)} of {sop.jurisdiction_count}"
+            f"By Region — top {len(sop.by_state)} of {sop.jurisdiction_count}"
             if sop.other_jurisdictions
-            else f"By Jurisdiction — all {sop.jurisdiction_count}"
+            else f"By Region — all {sop.jurisdiction_count}"
         )
         sections.append(_section(heading, _standings_table(rows)))
 
@@ -651,9 +651,9 @@ def render_welcome_html(
     if sop.established:
         rows = "".join(_bill_line(b) for b in sop.established)
         sections.append(
-            _section("Established in Your Scope",
+            _section("Already in Force for You",
                      f'<p style="font:14px {_SERIF};color:{_MUTED};margin:2px 0 6px;">Nothing new has '
-                     f'moved in your scope in the last few months. The laws already on the books:</p>'
+                     f'moved for your products and markets in the last few months. The laws already on the books:</p>'
                      f'<table style="width:100%;border-collapse:collapse;">{rows}\n  </table>')
         )
 
@@ -664,14 +664,14 @@ def render_welcome_html(
     if sop.on_the_books_total:
         sections.append(f"""
   <p style="font:14px {_SERIF};color:{_MUTED};line-height:1.6;margin:22px 0 0;">
-    Also in scope: <strong>{sop.on_the_books_total}</strong> filings with no dated action yet —
+    Also tracked for you: <strong>{sop.on_the_books_total}</strong> filings with no dated action yet —
     mostly pre-session filings that may never move.
     <a href="{_DASHBOARD_URL}" style="color:{_ACCENT};">Browse them →</a></p>""")
 
     if not sop.has_content:
         sections.append(f"""
   <p style="font:16px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:18px 0;">
-    Nothing has matched your scope yet — but that's exactly why you're here. The moment a bill on your
+    Nothing has matched your products and markets yet — but that's exactly why you're here. The moment a bill on your
     topics moves in your jurisdictions, you'll be the first to know.</p>""")
 
     body = "\n".join(sections)
@@ -710,8 +710,8 @@ def render_welcome_html(
       year and mark it ⓘ in the tables.</p>"""
     colophon = (
         "You're receiving this because you just subscribed to Atlas Circular updates.<br>"
-        f'<a href="{_DASHBOARD_URL}" style="color:{_MUTED};text-decoration:underline;">Adjust your '
-        "scope</a> · or just reply to this email."
+        f'<a href="{_DASHBOARD_URL}" style="color:{_MUTED};text-decoration:underline;">Change '
+        "your products and markets</a> · or just reply to this email."
     )
     window_part = ""
     if window:
@@ -928,13 +928,13 @@ def render_account_welcome_html() -> str:
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 14px;">
       Your free account is ready. It includes:</p>
     <ul style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 16px;padding-left:20px;">
-      <li>The <strong>Bill Explorer</strong>: every tracked measure, its status and its source</li>
+      <li><strong>Explore</strong>: every tracked law and bill, its status and its source</li>
       <li>The <strong>Producer Check</strong>: the obligated producer in each region, with citations</li>
       <li>Free <strong>email updates</strong> when matching legislation moves</li>
     </ul>
     {cta_button(f"{_DASHBOARD_URL}/producer-check", "Run the Producer Check →")}
     <p style="font:14px {_SERIF};color:{_MUTED};line-height:1.6;margin:18px 0 0;">
-      For an answer specific to your products, an <strong>Exposure Snapshot</strong> covers one region in
+      For an answer specific to your products, an <strong>Exposure Estimate</strong> covers one market in
       about two weeks; a <strong>Priority Markets Outlook</strong> reads up to five regions 3–5 years ahead.
       <a href="{_DASHBOARD_URL}/pricing" style="color:{_ACCENT};">Work with us →</a></p>"""
     return render_shell(
@@ -1065,10 +1065,10 @@ def render_pro_welcome_html(is_trial: bool = False, founding: bool = False) -> s
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 10px;">
       You now have the full toolkit:</p>
     <ul style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 16px;padding-left:20px;">
-      <li>The full <strong>Upcoming Deadlines</strong> timeline — every EPR compliance date, all 50 states</li>
-      <li>Personal &amp; shared <strong>watch lists</strong> with alerts</li>
+      <li>The full <strong>Deadlines</strong> timeline — every EPR compliance date, all 50 states</li>
+      <li>Personal and shared <strong>watch lists</strong> with alerts</li>
       <li>The complete dynamic <strong>Design Guide</strong></li>
-      <li><strong>CSV export</strong> of bills &amp; deadlines</li>
+      <li><strong>CSV export</strong> of bills and deadlines</li>
     </ul>
     {cta_button(f"{_DASHBOARD_URL}/compliance", "Open your dashboard →")}
     <p style="font:14px {_SERIF};color:{_MUTED};line-height:1.6;margin:18px 0 0;">
@@ -1200,7 +1200,7 @@ def render_subscription_canceled_html() -> str:
       Your Pro subscription has ended.</p>
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.65;margin:0 0 14px;">
       We've canceled your <strong>Atlas Circular Pro</strong> subscription and your account is back on the
-      free plan. You won't be billed again. You'll keep free access to the bill explorer and public
+      free plan. You won't be billed again. You'll keep free access to Explore and the public
       pages — the Pro tools (full deadlines timeline, watch-list alerts, the Design Guide and CSV
       export) are paused.</p>
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.65;margin:0 0 16px;">

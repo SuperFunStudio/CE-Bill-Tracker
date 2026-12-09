@@ -120,8 +120,9 @@ export function InsightsButterfly() {
       {mode === 'one' ? (
         <div className="space-y-3">
           <p className="text-sm text-ink-muted">
+            {/* The total counts distinct laws (oneBills), not placements across stages. */}
             {oneBills
-              ? <><span className="font-mono text-ink">{formatCount(inScope)}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched categories have no law. Select a category to see its bills.{regions.length !== 1 && ' Pick one country for its summary.'}</>
+              ? <><span className="font-mono text-ink">{formatCount(inScope)}</span> {noun} in {regions.length ? regions.map(regionLabel).join(', ') : 'every region'}. Hatched stages have no tracked law. Select a stage to see its laws and bills.{regions.length !== 1 && ' Pick one country for its summary.'}</>
               : 'Loading…'}
           </p>
           {regions.length === 1 && <CountrySummary code={regions[0]} bills={allBills ?? null} />}
@@ -172,7 +173,7 @@ function CompareTable({ aName, bName, a, b }: { aName: string; bName: string; a:
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle border-b border-rule">
-              <th className="px-3 py-2 font-medium">Step</th>
+              <th className="px-3 py-2 font-medium">Stage</th>
               <th className="px-3 py-2 font-medium text-right">{aName}</th>
               <th className="px-3 py-2 font-medium text-right">{bName}</th>
             </tr>

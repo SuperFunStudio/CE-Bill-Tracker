@@ -38,7 +38,7 @@ const input =
 const quietBtn =
   'inline-flex min-h-[44px] items-center rounded-md border border-control px-3 text-sm text-ink transition-colors hover:bg-surface';
 const primaryBtn =
-  'inline-flex min-h-[44px] items-center rounded-md bg-action px-[18px] text-[15px] font-semibold text-on-action ' +
+  'inline-flex min-h-[44px] items-center rounded-md bg-action px-[18px] text-[0.9375rem] font-semibold text-on-action ' +
   'transition-colors hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-40';
 
 function fmtWhen(iso: string | null): string {
@@ -67,7 +67,7 @@ export default function AdminEstimatesPage() {
       <CreateForm onCreated={id => { reload(); setOpenId(id); }} />
 
       <section className="space-y-3">
-        <h2 className="font-serif text-[28px] font-semibold leading-tight">Sent estimates</h2>
+        <h2 className="font-serif text-[1.75rem] font-semibold leading-tight">Sent estimates</h2>
         {error && <p className="text-deadline">{error}</p>}
         {list === null && !error && <p className="text-ink-muted">Loading…</p>}
         {list && list.length === 0 && <p className="text-ink-muted">No estimates yet.</p>}
@@ -113,10 +113,10 @@ export default function AdminEstimatesPage() {
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto max-w-[1200px] space-y-10 px-6 py-10">
+    <div className="page space-y-10 py-10">
       <header className="max-w-[680px] space-y-2">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Admin</p>
-        <h1 className="font-serif text-[36px] font-semibold leading-tight">Exposure Estimates</h1>
+        <h1 className="font-serif text-[2.25rem] font-medium leading-tight">Exposure Estimates</h1>
         <p className="text-ink-muted">
           Create a private estimate page for a client and see who opens, forwards and shares it. Our own devices
           and previews are never counted.
@@ -167,7 +167,7 @@ function CreateForm({ onCreated }: { onCreated: (id: string) => void }) {
 
   return (
     <section className="space-y-5 rounded-lg border border-rule bg-surface p-6">
-      <h2 className="font-serif text-[28px] font-semibold leading-tight">New estimate</h2>
+      <h2 className="font-serif text-[1.75rem] font-semibold leading-tight">New estimate</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={label}>Company name
           <input className={input} value={company} onChange={e => setCompany(e.target.value)} placeholder="Bitchin’ Sauce" />
@@ -259,7 +259,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
               <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
                 As of {longDate(d.as_of)} · {formatCount(d.row_count)} rows
               </p>
-              <h2 className="font-serif text-[28px] font-semibold leading-tight">{d.company_name}</h2>
+              <h2 className="font-serif text-[1.75rem] font-semibold leading-tight">{d.company_name}</h2>
               {d.recipient_label && <p className="text-ink-muted">Sent to {d.recipient_label}</p>}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -279,13 +279,13 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
             ] as const).map(([k, v]) => (
               <div key={k} className="rounded-lg border border-rule p-3">
                 <dt className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">{k}</dt>
-                <dd className="mt-1 font-serif text-[28px] font-semibold leading-none">{formatCount(v)}</dd>
+                <dd className="mt-1 font-serif text-[1.75rem] font-semibold leading-none">{formatCount(v)}</dd>
               </div>
             ))}
           </dl>
 
           <div className="space-y-2">
-            <h3 className="text-[20px] font-semibold">Activity</h3>
+            <h3 className="text-[1.25rem] font-semibold">Activity</h3>
             {d.timeline.length === 0 ? (
               <p className="text-ink-muted">Not opened yet.</p>
             ) : (

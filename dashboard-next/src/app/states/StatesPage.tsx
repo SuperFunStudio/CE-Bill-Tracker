@@ -102,7 +102,7 @@ function LegacyStatesPage() {
   const scopeName = regions.length === 0 ? 'every region' : regions.map(regionLabel).join(', ');
 
   return (
-    <div className="mx-auto max-w-5xl space-y-12 p-4 sm:p-6">
+    <div className="page space-y-12 py-4 sm:py-6">
       <div className="space-y-5">
         <GazetteHeader title="Rankings" subtitle="Regions ranked by circular-economy law" />
         <WorldStandings />
@@ -139,7 +139,7 @@ function RankingsButterfly({ regions, setRegions, scopeName }: {
         <div>
           <h2 id="rank-butterfly-title" className="font-serif text-2xl text-ink">What the laws cover</h2>
           <p className="mt-1 text-sm text-ink-subtle">
-            Laws in force in {scopeName}, by butterfly category. Select a category to see its laws.
+            Laws in force in {scopeName}, by butterfly stage. Select a stage to see its laws.
           </p>
         </div>
         <RegionFilter
@@ -356,7 +356,7 @@ function RegionStandings() {
           <li className="flex items-center gap-3 bg-raised px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
             <span className="w-6 text-right">#</span>
             <span className="w-8">Jx</span>
-            <span className="flex-1">Jurisdiction</span>
+            <span className="flex-1">Region</span>
             <span className="w-16 text-right">Enacted</span>
             <span className="w-12 text-right">Laws</span>
           </li>
@@ -581,7 +581,7 @@ function WorldStandings() {
           })}
         </ol>
         <p className="mt-2 text-meta text-ink-subtle">
-          Laws in force per region. The smaller figure counts pending measures.{' '}
+          Laws in force per region. The smaller figure counts pending bills.{' '}
           <span className="tabular-nums">{usRollup.federalActions}</span>{' '}
           <Link href="/federal" className="text-action hover:underline">US federal regulatory actions</Link> are tracked separately.
         </p>

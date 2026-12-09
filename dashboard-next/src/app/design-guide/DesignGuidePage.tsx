@@ -14,6 +14,9 @@ import { SiteScopeBar, productSummary } from '@/components/scope/SiteScopeBar';
 import { RulesByInstrument } from '@/components/scope/ScopeLawTables';
 import { DOORS_LAYOUT } from '@/lib/doors';
 import { PACKAGING_STREAMS } from '@/lib/producerProfile';
+import { LEVER_CARD_NAME, jurisdictionLabel } from '@/lib/designGuide';
+import Link from 'next/link';
+import { lawName } from '@/components/design-guide/lawName';
 import { inScope } from '@/lib/scope';
 import { track } from '@/lib/analytics';
 import { TEASER_LEVERS, GUIDE_COVERAGE, type TeaserBill, type TeaserLever } from '@/data/designGuideTeaser';
@@ -22,7 +25,7 @@ import { US_PACKAGING_FEE_STATUS } from '@/data/designGuideFees';
 // Members (design_guide capability) get the live guide: every packaging design obligation, filterable
 // by material, format and market, split into general vs. specific (components/design-guide/
 // FilterableGuide). Everyone else gets the free teaser deck: the headline imperative per lever with
-// three grounded examples and the source bills. The SKU-scoped version is an Exposure Snapshot.
+// three grounded examples and the source bills. The SKU-scoped version is an Exposure Estimate.
 
 // Deck geometry: cards pin at DECK_TOP + i·HEADER_H so each header stacks below the previous one.
 // HEADER_H must equal PrincipleCard's header-bar height for the collapsed strip to be exactly the header.
@@ -30,7 +33,7 @@ const DECK_TOP = 8;
 const HEADER_H = 52;
 
 // The deck is read as one sequence — the Re-X principles first (highest-value: reuse/repair down
-// through recycling and composting), then the material & disclosure rules. Each card carries its
+// through recycling and composting), then the material and disclosure rules. Each card carries its
 // reading group as an eyebrow so the grouping survives the flat scroll.
 const DECK: { lever: string; group: string }[] = [
   { lever: 'reuse_refill', group: 'Keep it in the loop' },
@@ -39,21 +42,17 @@ const DECK: { lever: string; group: string }[] = [
   { lever: 'design_for_recycling', group: 'Keep it in the loop' },
   { lever: 'recycled_content', group: 'Keep it in the loop' },
   { lever: 'compostability', group: 'Keep it in the loop' },
-  { lever: 'material_restriction', group: 'Material & disclosure' },
-  { lever: 'toxics_elimination', group: 'Material & disclosure' },
-  { lever: 'labeling_marking', group: 'Material & disclosure' },
+  { lever: 'material_restriction', group: 'Materials and disclosure' },
+  { lever: 'toxics_elimination', group: 'Materials and disclosure' },
+  { lever: 'labeling_marking', group: 'Materials and disclosure' },
 ];
 
-// Front-of-card "Design for …" framing for the Re-X principles. The card back keeps the canonical
-// lever name so the source bills stay tied to the classified data; levers without an override fall
-// back to lever.name on both faces.
-const LEVER_DISPLAY_NAME: Record<string, string> = {
-  reuse_refill: 'Design for Reuse & Refill',
-  repairability_durability: 'Design for Repairability & Durability',
-  source_reduction: 'Design for Reduction',
-  design_for_recycling: 'Design for Recycling',
-  compostability: 'Design for Regeneration',
-};
+// Card names (lib/designGuide LEVER_CARD_NAME), shared with the members' guide. Levers without one
+// fall back to lever.name.
+const LEVER_DISPLAY_NAME = LEVER_CARD_NAME;
+
+// The card count in words, for the line above the deck ("Nine design principles.").
+const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 
 const LEVER_BY_KEY = new Map<string, TeaserLever>(TEASER_LEVERS.map(l => [l.lever, l]));
 
@@ -88,7 +87,7 @@ export default function DesignGuidePage() {
   // of several hundred IDs). Order: in the visitor's saved regions/materials, then enacted, then the
   // newest status date. Bills missing from the live list keep their place at the end.
   const rankedBills = useMemo(() => {
-    const out = new Map<string, { bills: TeaserBill[]; inScopeCount: number }>();
+    const out = new Map<string, { bills: TeaserBill[]; inScopeCount: number; enactedCount: number }>();
     for (const d of deck) {
       const scored = d.lever.bills.map(tb => {
         const b = billsById.get(tb.billId);
@@ -106,10 +105,21 @@ export default function DesignGuidePage() {
       out.set(d.lever.lever, {
         bills: scored.map(s => s.tb),
         inScopeCount: scored.filter(s => s.inS).length,
+        enactedCount: scored.filter(s => s.enacted).length,
       });
     }
     return out;
   }, [deck, billsById, scope, scopeActive]);
+
+  // Source labels: foreign corpus IDs (e.g. CN 4028abcc6127…) read as noise, so a source whose number is
+  // a raw ID shows "{Country}: {short title}" instead. Null keeps the "{code} {number}" chip (US bill
+  // numbers, short IDs, or no title to show).
+  const sourceTitle = (billId: number, state: string, billNumber: string): string | null => {
+    const rawId = billNumber.length > 12 || /^\d{5}[A-Z]\d{4}$/.test(billNumber);
+    const title = rawId ? billsById.get(billId)?.title : null;
+    if (!title) return null;
+    return `${jurisdictionLabel(state)}: ${lawName({ bill_number: null, bill_title: title, jurisdiction: state })}`;
+  };
 
   // Each card's header bar pins at a cascading offset (DECK_TOP + i·HEADER_H) so every previous
   // header stays stacked as you scroll — the accumulated stack is the table of contents, and each
@@ -134,10 +144,10 @@ export default function DesignGuidePage() {
   }
 
   return (
-    <div className="p-6 space-y-8 max-w-6xl mx-auto">
+    <div className="page py-6 space-y-8">
       <GazetteHeader
         title="Guides"
-        subtitle={nonPackaging ? 'Design obligations in circular-economy law' : 'Design obligations in packaging law'}
+        subtitle={nonPackaging ? 'Design Guide: what circular-economy law requires of design' : 'Design Guide: what packaging law requires of design'}
       />
       {DOORS_LAYOUT && <SiteScopeBar inline />}
 
@@ -148,27 +158,28 @@ export default function DesignGuidePage() {
           <div>
             <h2 className="font-serif text-xl text-ink">What the rules ask of {productSummary(scope).toLowerCase()}</h2>
             <p className="mt-1 text-sm text-ink-muted">
-              Every law in force in your scope, by what it requires. The design principles below are drawn from
-              packaging law; each card counts how many of its source laws fall in your scope.
+              Every law in force for your products and markets, by what it requires. The design principles below
+              are drawn from packaging law; each card counts how many of its source laws apply to you.
             </p>
           </div>
           <RulesByInstrument mine={mine} loading={billsLoading} />
         </section>
       )}
 
-      <p className="text-ink-muted text-body">What&apos;s required, and what non-compliance costs.</p>
+      <p className="text-ink-muted text-body">What each law requires, and how design choices change your fees.</p>
 
-      {canGuide ? (
-        <FilterableGuide getToken={getToken} onOpenBill={setSelectedBillId} />
-      ) : (
-      <>
+      {/* The principle deck is for everyone (founder, 2026-12-08: the landing's tablet shows it, so the
+          page must too); signed-in readers get the filterable guide under it, the rest a sign-in card. */}
       <div className="space-y-1 text-body text-ink-muted">
         <p>
-          <span className="text-ink font-medium">{GUIDE_COVERAGE.bills}</span> measures ·{' '}
-          <span className="text-ink font-medium">{GUIDE_COVERAGE.states}</span> regions ·{' '}
-          enacted and proposed
+          <Link href="/methodology/#counts" className="hover:text-ink">
+            <span className="text-ink font-medium">{GUIDE_COVERAGE.bills}</span> laws and bills ·{' '}
+            <span className="text-ink font-medium">{GUIDE_COVERAGE.states}</span> regions, counting US states
+          </Link>
         </p>
-        <p className="text-ink-subtle text-sm">Scroll through each principle. Flip a card (&#8635;) to see its source bills.</p>
+        <p className="text-ink-subtle text-sm">
+          {COUNT_WORDS[deck.length] ?? deck.length} design principles. Flip a card (&#8635;) to see the laws behind each one.
+        </p>
         <p className="text-ink-subtle text-sm">
           <span className="text-ink-muted font-medium">US fees:</span> {US_PACKAGING_FEE_STATUS}
         </p>
@@ -203,13 +214,24 @@ export default function DesignGuidePage() {
                 onOpenBill={setSelectedBillId}
                 rankedBills={rankedBills.get(d.lever.lever)?.bills}
                 inScopeCount={rankedBills.get(d.lever.lever)?.inScopeCount ?? 0}
+                enactedCount={rankedBills.get(d.lever.lever)?.enactedCount}
+                sourceTitle={sourceTitle}
               />
             </div>
           );
         })}
       </div>
 
-      {/* Sign-in gate — the filterable guide is free with an account */}
+      {canGuide ? (
+        <section className="space-y-3 pt-4">
+          <div>
+            <h2 className="font-serif text-xl text-ink">Every obligation behind these principles</h2>
+            <p className="mt-1 text-sm text-ink-muted">Filter by material, format and region, with numeric targets and source text.</p>
+          </div>
+          <FilterableGuide getToken={getToken} onOpenBill={setSelectedBillId} />
+        </section>
+      ) : (
+      /* Sign-in gate — the filterable guide is free with an account */
       <section className="rounded-lg border border-rule bg-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-1">
@@ -228,16 +250,15 @@ export default function DesignGuidePage() {
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-action text-bg px-5 py-2.5 font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
           >
             <LockIcon className="text-sm" />
-            Sign in to unlock →
+            Sign up free →
           </button>
         </div>
       </section>
-      </>
       )}
 
       <BillModal bill={selectedBill} onClose={() => setSelectedBillId(null)} />
 
-      {/* Engagement line: the SKU-level version of this guide is an Exposure Snapshot. Opens the same
+      {/* Engagement line: the SKU-level version of this guide is an Exposure Estimate. Opens the same
           inquiry as the home page's SKU door instead of a bare calendar link. */}
       <section className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-ink-muted text-body leading-relaxed max-w-2xl">
@@ -252,14 +273,14 @@ export default function DesignGuidePage() {
           }}
           className="shrink-0 font-serif text-action font-medium hover:opacity-90 transition-opacity"
         >
-          Get an Exposure Snapshot →
+          Get an Exposure Estimate →
         </button>
       </section>
       {snapshotOpen && (
         <RequestAccessModal
           plan="snapshot"
-          planLabel="an Exposure Snapshot"
-          heading="Discuss an Exposure Snapshot"
+          planLabel="an Exposure Estimate"
+          heading="Discuss an Exposure Estimate"
           source="design_guide_snapshot"
           intro="Obligations, fees and design levers for your products in one region, with sources. We reply personally to set up a short scoping call; a written scope comes before any commitment."
           messagePlaceholder="Your products and materials, where you sell, and rough annual volumes."

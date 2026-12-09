@@ -13,7 +13,7 @@ export const DIMENSION_LABELS: Record<string, string> = {
   eco_modulation: 'Eco-Modulation',
   fee_amounts: 'Fees',
   penalties: 'Penalties',
-  bans_restrictions: 'Bans & Restrictions',
+  bans_restrictions: 'Bans and Restrictions',
   pro_structure: 'PRO Structure',
   labeling: 'Labeling',
 };

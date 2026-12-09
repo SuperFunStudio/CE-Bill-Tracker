@@ -49,7 +49,7 @@ body { width: 1200px; height: 630px; overflow: hidden; }
   <div class="col">
     <div class="word">Atlas<br/>Circular</div>
     <div class="subtitle">Tracking circularity globally</div>
-    <div class="tag">Stay on top of the latest circular economy legislation with bills, calendars and analysis.</div>
+    <div class="tag">EPR fees, deadlines and producer rules for your products, in the markets you sell in.</div>
     <div class="legend"><span class="lo">Fewer</span><div class="grad"></div><span class="hi">More laws</span></div>
   </div>
 </div>

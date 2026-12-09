@@ -190,6 +190,12 @@ export function regionSummary(scope: Scope): string {
   return `${names.slice(0, 2).join(', ')} +${names.length - 2}`;
 }
 
+/** regionSummary for use after "in": "in the United States", "in the EU", "in France". */
+export function inRegions(scope: Scope): string {
+  const r = regionSummary(scope);
+  return /^(United States|European Union|United Kingdom|Netherlands|Philippines)\b/.test(r) ? `the ${r}` : r;
+}
+
 function scopeSummary(scope: Scope): string {
   return `${productSummary(scope)} · ${regionSummary(scope)}`;
 }

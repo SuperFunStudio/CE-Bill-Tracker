@@ -6,10 +6,8 @@ window (~1h) so a burst of stars collapses into a single email, then send ONE me
   - lists every bill currently on their watch list (linked into the app),
   - bundles in any topics / jurisdictions they follow (their "filter" subscriptions), so the separate
     subscription-welcome email isn't a second confusing "Welcome to…" in their inbox,
-  - explains the cadence: future emails only come when a bill they follow actually moves, and
-  - sets the Pro expectation: the dashboard features lock when the trial ends, but the alert emails
-    they subscribed to keep arriving for a full year (the retention promise enforced in
-    alerts/retention.py).
+  - explains the cadence: future emails only come when a bill they follow actually moves.
+    (The old "these are Pro features, keep Pro" box was removed 2026-12-09 with the subscription tiers.)
 
 build_watchlist_onboarding() returns one (subscription, content) pair per eligible account; the
 scheduler job (run_watchlist_onboarding_cycle) renders + sends them and stamps
@@ -31,7 +29,6 @@ from app.alerts.digest import (
     _INK,
     _INK_SOFT,
     _MUTED,
-    _PAPER,
     _RULE,
     _SERIF,
     topic_label,
@@ -218,10 +215,6 @@ def render_onboarding_text(content: OnboardingContent) -> str:
         lines += ["", f"You also follow: {topic_str} in {state_str}."]
     lines += [
         "",
-        "These are Pro features. If your Pro access ends, the dashboard tools lock, but the alert",
-        "emails you subscribed to keep arriving for a full year. Keep Pro to retain full access:",
-        f"  {DASHBOARD_URL}/pricing",
-        "",
         f"Open your watch list: {DASHBOARD_URL}/company",
     ]
     return "\n".join(lines)
@@ -261,14 +254,8 @@ def render_onboarding_html(content: OnboardingContent) -> str:
     <table style="width:100%;border-collapse:collapse;">{bill_rows}
     </table>{overflow}
     {follows}
-    <div style="background:{_PAPER};border:1px solid {_RULE};border-radius:6px;padding:14px 16px;margin:24px 0 18px;">
-      <p style="font:14px {_SERIF};color:{_INK};line-height:1.6;margin:0;">
-        <strong>Watch lists and alerts are Pro features.</strong> If your Pro access ends, the
-        dashboard tools lock, but the alerts you set up keep arriving for a <strong>full year</strong>.
-        Keep Pro to retain the full dashboard.</p>
-    </div>
     <a href="{DASHBOARD_URL}/company" style="display:inline-block;background:{_ACCENT};color:#fff;
-       text-decoration:none;font:bold 14px {_SERIF};padding:11px 24px;border-radius:4px;">
+       text-decoration:none;font:bold 14px {_SERIF};padding:11px 24px;border-radius:4px;margin-top:24px;">
       Open your watch list →</a>
         """,
         kicker=f"EPR Legislative Intelligence",

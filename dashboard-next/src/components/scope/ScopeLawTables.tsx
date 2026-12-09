@@ -3,18 +3,39 @@
 // rates. The cited producer table and the Design Guide cover packaging; these cover the rest, so
 // electronics, batteries, textiles and the others get a scope-specific view too. Used by /dashboard
 // and /producer-check.
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/components/auth/AuthContext';
 import { useScope } from '@/components/scope/ScopeContext';
 import { regionLabel } from '@/components/insights/RegionFilter';
 import { fetchFeeAmounts } from '@/lib/api';
+import { useBills } from '@/hooks/useBills';
+import { inScope, type Scope } from '@/lib/scope';
+import { FeeBills } from '@/components/producer/FeeBills';
 import { billHref, formatInstrumentType, formatStatusLabel, STATE_NAMES } from '@/lib/utils';
 import { formatCount } from '@/lib/format';
 import type { BillSummary, FeeAmountRow } from '@/lib/types';
 
 export const IN_FORCE = new Set(['enacted', 'active']);
+
+/**
+ * The scope's laws, from the one bill list every scoped page reads (same query key as Explore, so it is
+ * fetched once). The dashboard, Producer Check and the onboarding result all take their laws and fees
+ * from here, so they can't disagree about the same scope (review, 2026-12-09: the onboarding said "no
+ * fee program" for electronics while the dashboard listed four states' rates).
+ */
+export function useScopeBills(scope: Scope, apply = true) {
+  const { data: bills = [], isPending } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
+  const mine = useMemo(() => (apply ? bills.filter(b => inScope(b, scope)) : bills), [bills, apply, scope]);
+  return { bills, mine, loading: isPending };
+}
+
+/** Producer responsibility laws in force: EPR and deposit-return, the laws that make someone the
+ *  obligated producer. One definition for the landing card, the dashboard card and the market table. */
+export function producerLaws(bills: BillSummary[]): BillSummary[] {
+  return bills.filter(b => IN_FORCE.has(b.status ?? '') && instrumentsOf(b).some(i => TAKE_BACK.has(i)));
+}
 
 // ── Opening a law in place ──────────────────────────────────────────────────────────────────────
 // A page that provides an opener (the dashboard, Producer Check) shows a law in the bill modal over
@@ -58,15 +79,23 @@ export function where(b: BillSummary): string {
 const TAKE_BACK = new Set(['epr', 'deposit_return']);
 const instrumentsOf = (b: BillSummary) => (b.instrument_types?.length ? b.instrument_types : b.instrument_type ? [b.instrument_type] : []);
 
-export function ProducerLawsByMarket({ mine, loading }: { mine: BillSummary[]; loading: boolean }) {
+export function ProducerLawsByMarket({ mine, loading, title }: { mine: BillSummary[]; loading: boolean; title?: React.ReactNode }) {
   const { scope } = useScope();
   const rows = useMemo(() => {
-    const laws = mine.filter(b => IN_FORCE.has(b.status ?? '') && instrumentsOf(b).some(i => TAKE_BACK.has(i)));
+    const laws = producerLaws(mine);
     type Market = { key: string; label: string; match: (b: BillSummary) => boolean };
     let markets: Market[] = [];
     for (const r of scope.regions) {
       if (r === 'US' && scope.states.length) {
         for (const st of scope.states) markets.push({ key: `US-${st}`, label: STATE_NAMES[st] ?? st, match: b => b.region === 'US' && b.state === st });
+      } else if (r === 'US') {
+        // The whole US: one row per state that has such a law (and federal law, if any), most first,
+        // rather than a single "United States: 80" row.
+        const by = new Map<string, number>();
+        for (const b of laws) if (b.region === 'US') by.set(b.state, (by.get(b.state) ?? 0) + 1);
+        for (const [st] of [...by.entries()].sort((a, b) => b[1] - a[1])) {
+          markets.push({ key: `US-${st}`, label: STATE_NAMES[st] ?? (st === 'US' ? 'United States (federal)' : st), match: b => b.region === 'US' && b.state === st });
+        }
       } else {
         markets.push({ key: r, label: regionLabel(r), match: b => b.region === r });
       }
@@ -86,9 +115,49 @@ export function ProducerLawsByMarket({ mine, loading }: { mine: BillSummary[]; l
   const [openRow, setOpenRow] = useState<string | null>(null);
 
   if (loading) return <div className="h-40 animate-pulse rounded-lg bg-surface" />;
+  // Nothing in force in any market: no table of zeros under a bare heading.
+  if (!rows.some(r => r.n > 0)) return null;
   return (
     <div className="space-y-2">
-      <div className="overflow-x-auto rounded-lg border border-rule">
+      {title}
+      {/* Phones: one card per market (a three-column table ran off a 375px screen). */}
+      <ul className="divide-y divide-rule rounded-lg border border-rule sm:hidden">
+        {rows.map(r => {
+          const isOpen = openRow === r.key;
+          return (
+            <li key={r.key} className="px-3 py-2.5">
+              <button
+                type="button"
+                disabled={!r.n}
+                aria-expanded={r.n ? isOpen : undefined}
+                onClick={() => setOpenRow(isOpen ? null : r.key)}
+                className="flex w-full items-baseline justify-between gap-3 text-left"
+              >
+                <span className="inline-flex items-center gap-2 text-sm text-ink">
+                  {r.n ? <Chevron open={isOpen} /> : <span className="w-3" />}
+                  {r.label}
+                </span>
+                <span className="shrink-0 text-sm tabular-nums text-ink">
+                  {formatCount(r.n)} <span className="text-xs text-ink-subtle">in force</span>
+                </span>
+              </button>
+              {isOpen && (
+                <ul className="mt-2 space-y-2 pl-5">
+                  {r.list.map(b => (
+                    <li key={b.id} className="text-sm">
+                      <BillLink bill={b} className="line-clamp-2">{b.title ?? b.bill_number ?? 'A law'}</BillLink>
+                      <p className="mt-0.5 text-xs text-ink-subtle">
+                        {formatStatusLabel(b.status)}{activityDate(b) ? ` · ${activityDate(b).slice(0, 4)}` : ''}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-lg border border-rule sm:block">
         <table className="w-full text-sm">
           <thead className="bg-surface text-left text-xs text-ink-subtle">
             <tr>
@@ -193,7 +262,20 @@ export function RulesByInstrument({ mine, loading }: { mine: BillSummary[]; load
   if (loading) return <div className="h-40 animate-pulse rounded-lg bg-surface" />;
   if (!rows.length) return <p className="text-sm text-ink-muted">No laws in force for your products and markets yet.</p>;
   return (
-    <div className="overflow-x-auto rounded-lg border border-rule">
+    <>
+    <ul className="divide-y divide-rule rounded-lg border border-rule sm:hidden">
+      {rows.map(r => (
+        <li key={r.i} className="space-y-0.5 px-3 py-2.5">
+          <p className="flex items-baseline justify-between gap-3">
+            <span className="text-sm font-medium text-ink">{formatInstrumentType(r.i)}</span>
+            <span className="shrink-0 text-xs tabular-nums text-ink-subtle">{formatCount(r.n)} in force · {formatCount(r.regions)} {r.regions === 1 ? 'region' : 'regions'}</span>
+          </p>
+          <p className="text-sm text-ink-muted">{INSTRUMENT_ASK[r.i] ?? ''}</p>
+          <p className="text-xs"><BillLink bill={r.latest}>{shortTitle(r.latest)}</BillLink></p>
+        </li>
+      ))}
+    </ul>
+    <div className="hidden overflow-x-auto rounded-lg border border-rule sm:block">
       <table className="w-full text-sm">
         <thead className="bg-surface text-left text-xs text-ink-subtle">
           <tr>
@@ -219,6 +301,7 @@ export function RulesByInstrument({ mine, loading }: { mine: BillSummary[]; load
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 
@@ -294,8 +377,18 @@ function rateRange(rows: { r: FeeAmountRow }[]): string | null {
   return `${low}–${rate(hi)}`;
 }
 
-export function ScopeFees({ mine, loading }: { mine: BillSummary[]; loading: boolean }) {
-  const { scope } = useScope();
+export function ScopeFees({ mine, loading, title, onResult, scope: scopeProp }: {
+  mine: BillSummary[];
+  loading: boolean;
+  /** The scope to read; defaults to the saved one (the onboarding passes its unsaved answers). */
+  scope?: Scope;
+  /** Shown above the list only when there is something to list. */
+  title?: React.ReactNode;
+  /** Told whether anything was listed once the rates have loaded, so a wrapper can hide its section. */
+  onResult?: (shown: boolean) => void;
+}) {
+  const saved = useScope().scope;
+  const scope = scopeProp ?? saved;
   const { user, getToken, openAuth } = useAuth();
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const regions = scope.regions.join(',');
@@ -327,11 +420,16 @@ export function ScopeFees({ mine, loading }: { mine: BillSummary[]; loading: boo
       .sort((a, b) => b.rows.length - a.rows.length);
   }, [data, mine]);
   const total = groups.reduce((n, g) => n + g.rows.length, 0);
+  const settled = !(loading || isPending);
+  useEffect(() => { if (settled) onResult?.(!isError && total > 0); }, [settled, isError, total, onResult]);
 
-  if (loading || isPending) return <div className="h-32 animate-pulse rounded-lg bg-surface" />;
+  if (!settled) return <div className="h-32 animate-pulse rounded-lg bg-surface" />;
   if (isError) return <p className="text-sm text-ink-muted">Fees failed to load. Try again shortly.</p>;
+  // Inside a wrapper (FeesForScope) an empty list is left out; the wrapper says so once.
+  if (total === 0 && onResult && !data?.teaser) return null;
   return (
     <div className="space-y-3">
+      {title}
       {data?.teaser && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-surface p-3 text-sm text-ink-muted">
           <span>Signed out, fees show for up to 5 markets at a time, so this shows the US only. A free account shows every market you sell in.</span>
@@ -422,5 +520,55 @@ function FeeRow({ bill, children }: { bill: BillSummary; children: React.ReactNo
         <Link href={billHref(bill)} className={cls}>{children}</Link>
       )}
     </li>
+  );
+}
+
+// ── Fees for a scope, one block for every page ──────────────────────────────────────────────────
+// The onboarding result, Producer Check and the dashboard all show this, so the same scope shows the
+// same fees everywhere: the published program tariffs where Atlas holds them (FeeBills, with the
+// estimator), then every rate the scope's laws state (ScopeFees). Either part is left out when it has
+// nothing; when both are empty the block says so in one line, or shows nothing at all (`quiet`).
+
+export function FeesForScope({
+  scope, mine, loading, compact = false, enabled = true, quiet = false, heading = 'h2',
+}: {
+  scope: Scope;
+  mine: BillSummary[];
+  loading: boolean;
+  compact?: boolean;
+  enabled?: boolean;
+  /** Render nothing at all when neither source has a fee (no heading, no line). */
+  quiet?: boolean;
+  heading?: 'h2' | 'h3';
+}) {
+  const [tariffs, setTariffs] = useState<boolean | null>(null);
+  const [stated, setStated] = useState<boolean | null>(null);
+  const H = heading;
+  const h = heading === 'h2' ? 'font-serif text-lg text-ink' : 'font-serif text-base text-ink';
+  const none = tariffs === false && stated === false;
+  if (none && quiet) return null;
+  return (
+    <div className="space-y-5">
+      <FeeBills
+        scope={scope}
+        compact={compact}
+        enabled={enabled}
+        onResult={setTariffs}
+        title={<H className={h}>How your fees add up</H>}
+      />
+      <ScopeFees
+        scope={scope}
+        mine={mine}
+        loading={loading}
+        onResult={setStated}
+        title={<H className={h}>Fees the laws state</H>}
+      />
+      {none && (
+        <p className="text-sm text-ink-muted">
+          No fee is published or stated in law for your products and markets yet. In most programs the
+          producer responsibility organization sets its fees in its plan; an Exposure Estimate reads those for you.
+        </p>
+      )}
+    </div>
   );
 }

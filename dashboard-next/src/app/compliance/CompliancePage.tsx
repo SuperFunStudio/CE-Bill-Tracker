@@ -15,7 +15,8 @@ import { ProducerAttributionPanel } from '@/components/compliance/ProducerAttrib
 import { RegionFilter } from '@/components/insights/RegionFilter';
 import { useRegion } from '@/components/layout/RegionContext';
 import { DOORS_LAYOUT } from '@/lib/doors';
-import { SiteScopeBar, productSummary, regionSummary } from '@/components/scope/SiteScopeBar';
+import { SiteScopeBar, inRegions, productSummary, regionSummary } from '@/components/scope/SiteScopeBar';
+import { formatCount } from '@/lib/format';
 import { LockIcon } from '@/components/ui/icons';
 import { deadlineInScope, scopeJurisdictionCodes, isEmptyScope } from '@/lib/scope';
 import { formatDate, daysUntil, downloadCsv, STATE_NAMES } from '@/lib/utils';
@@ -23,6 +24,9 @@ import type { DeadlineSummary } from '@/lib/types';
 import { BindsTag, deadlineHeadline } from '@/components/compliance/DeadlineBinds';
 import { SkeletonList } from '@/components/ui/SkeletonList';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { usePathwaysScoped } from '@/hooks/useCompliancePathways';
+
+const HORIZON_LABEL: Record<number, string> = { 90: '90 days', 180: '6 months', 365: '12 months', 730: '2 years', 1095: '3 years' };
 
 // Past deadlines are capped to the last 5 years — the historical EPR backfill carries laws back to the
 // 1990s, whose compliance dates aren't actionable.
@@ -114,6 +118,16 @@ export default function CompliancePage() {
     materials: scopeMaterials,
     states: scopeStates,
   });
+
+  // The laws behind the "which laws apply" list, filtered to the scope's products: their count heads
+  // the collapsed list, so an empty calendar still says what applies.
+  const lawMaterials = DOORS_LAYOUT && scopeActive ? scope.materials : [];
+  const { data: pathways = [] } = usePathwaysScoped(regionParams);
+  const lawCount = useMemo(
+    () => (lawMaterials.length ? pathways.filter(p => (p.material_categories ?? []).some(m => lawMaterials.includes(m))) : pathways).length,
+    [pathways, lawMaterials],
+  );
+  const horizonLabel = HORIZON_LABEL[daysAhead] ?? `${daysAhead} days`;
 
   // The bill behind the selected deadline powers the modal's full detail (fetched on demand).
   const { data: selectedBill } = useBill(selected?.bill_id ?? null);
@@ -349,6 +363,17 @@ export default function CompliancePage() {
       {/* The agenda — grouped by urgency, time-ordered. */}
       {(isLoading || loading) ? (
         <SkeletonList rows={6} />
+      ) : windowed.length === 0 && DOORS_LAYOUT && scopeActive ? (
+        // One line (review, 2026-12-09); the laws that apply sit collapsed under their count below.
+        <p className="text-body text-ink-muted">
+          No deadlines in the next {horizonLabel} for your products and markets.
+          {daysAhead < 1095 && (
+            <>
+              {' '}
+              <button onClick={() => setDaysAhead(1095)} className="text-action hover:underline">Look 3 years ahead</button>
+            </>
+          )}
+        </p>
       ) : windowed.length === 0 ? (
         // An empty calendar has to name which control emptied it and offer to undo that one — a bare
         // "no deadlines found" next to four filters is a dead end. Scope is checked first because it
@@ -453,10 +478,15 @@ export default function CompliancePage() {
           tucked into a disclosure rather than competing with the deadline agenda above. */}
       <details className="rounded-lg border border-rule bg-raised">
         <summary className="cursor-pointer px-4 py-3 text-sm text-ink-muted">
-          Check which laws apply to your products →
+          {DOORS_LAYOUT && scopeActive ? (
+            <>
+              <span className="font-semibold tabular-nums text-ink">{formatCount(lawCount)}</span>{' '}
+              {lawCount === 1 ? 'law applies' : 'laws apply'} to {productSummary(scope).toLowerCase()} in {inRegions(scope)}
+            </>
+          ) : 'Check which laws apply to your products →'}
         </summary>
         <div className="px-4 pb-4">
-          <ComplianceChecker regionParams={regionParams} />
+          <ComplianceChecker regionParams={regionParams} initialMaterials={lawMaterials} />
         </div>
       </details>
 

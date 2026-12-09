@@ -153,13 +153,15 @@ export default function DesignGuidePage() {
 
       <GuidesTabs />
 
-      {nonPackaging && (
-        <section className="space-y-3">
+      {/* The one home of this table: the dashboard links here (#what-the-rules-ask) rather than
+          repeating it (review, 2026-12-09). Shown for any scoped reader. */}
+      {DOORS_LAYOUT && scopeActive && (
+        <section id="what-the-rules-ask" className="scroll-mt-20 space-y-3">
           <div>
             <h2 className="font-serif text-xl text-ink">What the rules ask of {productSummary(scope).toLowerCase()}</h2>
             <p className="mt-1 text-sm text-ink-muted">
-              Every law in force for your products and markets, by what it requires. The design principles below
-              are drawn from packaging law; each card counts how many of its source laws apply to you.
+              Every law in force for your products and markets, by what it requires.
+              {nonPackaging && ' The design principles below are drawn from packaging law; each card counts how many of its source laws apply to you.'}
             </p>
           </div>
           <RulesByInstrument mine={mine} loading={billsLoading} />

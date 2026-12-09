@@ -406,3 +406,27 @@ h2.font-serif, h3.font-serif { font-weight: 600; }
 .page { width: 100%; padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
 .measure :where(p, li, h1, h2, h3, h4, dd, blockquote, figcaption) { max-width: 72ch; }
 .measure :where(table, thead, tbody, tr, th, td) :where(p, li) { max-width: none; }
+
+/* Nav wordmark that closes into ΛC (components/brand/BrandMarks.tsx BrandWordmarkMorph).
+   Closing: the tails ("tlas", "ircular") draw back at once and the C follows them left.
+   Opening: the C slides back first, then the tails draw out, so "tlas" never reappears under the C.
+   A transition takes its delay from the state it's moving TO, hence the two delays per part. */
+.brand-morph [data-part='tail'] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 380ms var(--atlas-ease) 240ms;
+}
+.brand-morph[data-collapsed='true'] [data-part='tail'] {
+  clip-path: inset(0 100% 0 0);
+  transition-delay: 0ms;
+}
+.brand-morph [data-part='slide'] {
+  transform: translateX(0);
+  transition: transform 560ms var(--atlas-ease) 0ms;
+}
+.brand-morph[data-collapsed='true'] [data-part='slide'] {
+  transform: translateX(var(--brand-morph-dx));
+  transition-delay: 90ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-morph [data-part] { transition: none !important; }
+}

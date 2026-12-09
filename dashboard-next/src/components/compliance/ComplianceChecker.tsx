@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { usePathwaysScoped } from '@/hooks/useCompliancePathways';
 import { MATERIAL_CATEGORIES } from '@/components/bills/BillFilters';
 import { PathwayCard } from './PathwayCard';
@@ -20,8 +20,15 @@ const ACTION_ORDER: Record<string, number> = {
  * RegionContext, which is hidden on /compliance and collapses to a US/EU primary that can't reach the
  * foreign-country pathways. Default (empty selection) is region="all", spanning every jurisdiction.
  */
-export function ComplianceChecker({ regionParams }: { regionParams: { region?: string; regions?: string } }) {
-  const [materials, setMaterials] = useState<string[]>([]);
+export function ComplianceChecker({ regionParams, initialMaterials = [] }: {
+  regionParams: { region?: string; regions?: string };
+  /** The reader's scope materials: the list starts filtered to their products (review, 2026-12-09:
+   *  electronics in the US listed paint, carpet and mattress laws, ~245 cards). */
+  initialMaterials?: string[];
+}) {
+  const [materials, setMaterials] = useState<string[]>(initialMaterials);
+  const seed = initialMaterials.join(',');
+  useEffect(() => { setMaterials(seed ? seed.split(',') : []); }, [seed]);
   const { data: pathways = [], isLoading } = usePathwaysScoped(regionParams);
 
   const toggle = (m: string) =>

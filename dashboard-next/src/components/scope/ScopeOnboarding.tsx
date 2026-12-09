@@ -8,9 +8,15 @@ import { track } from '@/lib/analytics';
 import { EMPTY_SCOPE, isEmptyScope } from '@/lib/scope';
 import { DOORS, DOOR_HOOK, DOORS_LAYOUT } from '@/lib/doors';
 import {
-  QuestionStep, answerLines, draftEventParams, stepAnswered, stepsFor, useProducerDraft,
+  QUESTION_COUNT, QuestionStep, answerLines, draftEventParams, questionNumber, stepAnswered, stepsFor, useProducerDraft,
   type StepKey,
 } from '@/components/producer/ProducerQuestions';
+import { FeesForScope, IN_FORCE, producerLaws, useScopeBills } from '@/components/scope/ScopeLawTables';
+import { deadlinePlace, useScopeDeadlines } from '@/components/scope/QuestionCards';
+import { inRegions, productSummary } from '@/components/scope/SiteScopeBar';
+import { formatDate } from '@/lib/utils';
+import { formatCount } from '@/lib/format';
+import type { Scope } from '@/lib/scope';
 import { coverageOf, useProducerResult } from '@/components/producer/useProducerResult';
 import { FeeBills } from '@/components/producer/FeeBills';
 import { WhatsComing } from '@/components/producer/WhatsComing';
@@ -56,7 +62,8 @@ export function ScopeOnboarding() {
   // Opened from a door: A (ops) is the full Producer Check, ending on fees; B and C ask only what you
   // make and where, then land on their door's page.
   const door = reason === 'door' && editorDoor ? DOORS[editorDoor] : null;
-  const shortFlow = !!door && door.id !== 'ops';
+  // Doors layout: every way in asks the same two questions and ends on the result (review, 2026-12-09).
+  const shortFlow = !DOORS_LAYOUT && !!door && door.id !== 'ops';
   const steps = shortFlow ? stepsFor(d).filter(s => DOOR_STEPS.has(s)) : stepsFor(d);
   const [current, setCurrent] = useState<Current>('streams');
   const [returnToResult, setReturnToResult] = useState(false);
@@ -76,7 +83,7 @@ export function ScopeOnboarding() {
   useEffect(() => {
     if (!open) return;
     const hasAnswers = isConfigured && !isEmptyScope(scope);
-    const resumeOnResult = reason === 'door' ? editorDoor === 'ops' : reason !== 'signup';
+    const resumeOnResult = DOORS_LAYOUT ? reason !== 'signup' : reason === 'door' ? editorDoor === 'ops' : reason !== 'signup';
     setCurrent(resumeOnResult && hasAnswers ? 'result' : 'streams');
     setReturnToResult(false);
     setOffer(null);
@@ -211,7 +218,7 @@ export function ScopeOnboarding() {
     setOffer(o);
   }
 
-  const eyebrow = door ? door.short : reason === 'check' ? 'Producer Check' : reason === 'signup' ? 'Add products and markets' : 'Your products and markets';
+  const eyebrow = DOORS_LAYOUT ? 'Check your products' : door ? door.short : reason === 'check' ? 'Producer Check' : reason === 'signup' ? 'Add products and markets' : 'Your products and markets';
   const total = steps.length;
   const onQuestion = current !== 'result';
   const answered = onQuestion && stepAnswered(current, d);
@@ -237,8 +244,10 @@ export function ScopeOnboarding() {
               className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle"
             >
               {onQuestion ? (
-                <><span className="sr-only">{eyebrow}: </span><span className="normal-case tracking-normal">Question {idx + 1} of {total}</span></>
-              ) : eyebrow}
+                <><span className="sr-only">{eyebrow}: </span><span className="normal-case tracking-normal">
+                  {DOORS_LAYOUT ? `Question ${questionNumber(current)} of ${QUESTION_COUNT}` : `Question ${idx + 1} of ${total}`}
+                </span></>
+              ) : DOORS_LAYOUT ? 'What applies to you' : eyebrow}
             </p>
             <button
               type="button"
@@ -252,7 +261,9 @@ export function ScopeOnboarding() {
           <div className="mt-2 h-0.5 w-full overflow-hidden rounded bg-rule" aria-hidden>
             <div
               className="h-full bg-action transition-[width] duration-200"
-              style={{ width: `${Math.round((Math.min(idx, total) / total) * 100)}%` }}
+              style={{ width: `${DOORS_LAYOUT
+                ? (onQuestion ? Math.round(((questionNumber(current) - 1) / QUESTION_COUNT) * 100) : 100)
+                : Math.round((Math.min(idx, total) / total) * 100)}%` }}
             />
           </div>
         </div>
@@ -260,19 +271,24 @@ export function ScopeOnboarding() {
         <div className="overflow-y-auto px-4 sm:px-6 py-5">
           {onQuestion ? (
             <>
-              {reason === 'signup' && current === 'streams' && (
+              {DOORS_LAYOUT && current === 'streams' && (
+                <p className="mb-4 text-sm text-ink-muted">
+                  {reason === 'signup' && 'Account created. '}Pick your products and markets to see what applies.
+                </p>
+              )}
+              {!DOORS_LAYOUT && reason === 'signup' && current === 'streams' && (
                 <p className="mb-4 text-sm text-ink-muted">
                   Account created. A few questions, one at a time; Atlas then shows only the laws and
                   deadlines that apply to you.
                 </p>
               )}
-              {door && current === 'streams' && (
+              {!DOORS_LAYOUT && door && current === 'streams' && (
                 <p className="mb-4 text-sm text-ink-muted">
                   {DOOR_HOOK}
                   {door.productOptional && ' Following every product? Skip this question.'}
                 </p>
               )}
-              {(reason === 'check' || door?.id === 'ops') && current === 'streams' && (
+              {!DOORS_LAYOUT && (reason === 'check' || door?.id === 'ops') && current === 'streams' && (
                 <p className="mb-4 text-sm text-ink-muted">
                   The obligated producer isn&apos;t always the brand. Depending on the market and product,
                   it can be the brand owner, franchisor, manufacturer, first seller or importer.
@@ -280,6 +296,14 @@ export function ScopeOnboarding() {
               )}
               <QuestionStep step={current} d={d} coverage={coverage} onPicked={scheduleAdvance} />
             </>
+          ) : DOORS_LAYOUT ? (
+            <DoorsResult
+              draft={d.draft}
+              result={result}
+              open={open}
+              onChange={step => { setReturnToResult(true); go(step); }}
+              onOffer={() => openOffer(SNAPSHOT_OFFER)}
+            />
           ) : (
             <div className="space-y-5">
               <h2 className="font-serif text-xl sm:text-2xl leading-snug text-ink">
@@ -405,7 +429,7 @@ export function ScopeOnboarding() {
                     Clear
                   </button>
                 )}
-                {result.packagingInPlay && result.matched.length > 0 && door?.id !== 'ops' && (
+                {result.packagingInPlay && result.matched.length > 0 && (DOORS_LAYOUT || door?.id !== 'ops') && (
                   <button
                     type="button"
                     onClick={saveAndCitations}
@@ -417,15 +441,113 @@ export function ScopeOnboarding() {
               </div>
               <button
                 type="button"
-                onClick={door?.id === 'ops' ? saveAndFees : saveAndExplore}
+                onClick={DOORS_LAYOUT || door?.id === 'ops' ? saveAndFees : saveAndExplore}
                 className="min-h-[44px] rounded-md bg-action px-5 text-sm font-semibold text-on-action hover:bg-action-hover"
               >
-                {door?.id === 'ops' ? `See ${DOORS.ops.landingLabel} →` : 'Show my laws →'}
+                {DOORS_LAYOUT || door?.id === 'ops' ? `See ${DOORS.ops.landingLabel} →` : 'Show my laws →'}
               </button>
             </>
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The onboarding's result in the doors layout. It leads with what Atlas knows for these answers, from
+ * the same sources the dashboard and Producer Check read (so the three agree): the producer
+ * responsibility laws in force, the next deadline, and the fees, published or stated in law. Then who
+ * the obligated producer is where Atlas holds a cited rule (packaging), and the Exposure Estimate that
+ * confirms it. Sections with nothing to show are left out.
+ */
+function DoorsResult({
+  draft, result, open, onChange, onOffer,
+}: {
+  draft: Scope;
+  result: ReturnType<typeof useProducerResult>;
+  open: boolean;
+  onChange: (step: StepKey) => void;
+  onOffer: () => void;
+}) {
+  const { bills, mine, loading } = useScopeBills(draft);
+  const byId = useMemo(() => new Map(bills.map(b => [b.id, b])), [bills]);
+  const dl = useScopeDeadlines(draft);
+  const producer = producerLaws(mine);
+  const inForce = mine.filter(b => IN_FORCE.has(b.status ?? '')).length;
+  const what = productSummary(draft).toLowerCase();
+  const where = inRegions(draft);
+  const next = dl.next;
+
+  return (
+    <div className="space-y-5">
+      <h2 className="font-serif text-xl leading-snug text-ink sm:text-2xl">
+        {productSummary(draft)} in {where}
+      </h2>
+
+      <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-2">
+        <div className="bg-raised p-3">
+          <dt className="text-xs text-ink-subtle">Producer responsibility laws in force</dt>
+          <dd className="mt-0.5 text-sm text-ink">
+            {loading ? '…' : (
+              <>
+                <span className="font-serif text-2xl font-extralight tabular-nums">{formatCount(producer.length)}</span>
+                <span className="ml-2 text-ink-muted">of {formatCount(inForce)} laws in force for {what}</span>
+              </>
+            )}
+          </dd>
+        </div>
+        <div className="bg-raised p-3">
+          <dt className="text-xs text-ink-subtle">Next deadline</dt>
+          <dd className="mt-0.5 text-sm text-ink">
+            {dl.loading ? '…' : next ? (
+              <>
+                <span className="font-serif text-2xl font-extralight tabular-nums">{formatDate(next.deadline_date)}</span>
+                <span className="mt-0.5 block line-clamp-2 text-ink-muted">
+                  {deadlinePlace(next, byId)} · {next.bill_title ?? next.title ?? next.description}
+                </span>
+              </>
+            ) : (
+              <span className="text-ink-muted">None in the next 12 months</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+
+      <FeesForScope scope={draft} mine={mine} loading={loading} compact enabled={open} heading="h3" />
+
+      {result.packagingInPlay && result.hasMarkets && (
+        <ObligatedByMarket result={result} draft={draft} />
+      )}
+
+      {result.hasMarkets && (
+        <div className="space-y-3 rounded-lg border border-rule bg-surface p-4">
+          <p className="text-sm leading-relaxed text-ink-muted">
+            {result.packagingInPlay
+              ? 'An Exposure Estimate confirms the obligated producer in each market and estimates your fees by SKU.'
+              : `Atlas cites producer rules for packaging so far. For ${what}, an Exposure Estimate confirms who the obligated producer is in each market and what it owes.`}
+          </p>
+          <button
+            type="button"
+            onClick={onOffer}
+            className="rounded-md border border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg"
+          >
+            Discuss an Exposure Estimate →
+          </button>
+        </div>
+      )}
+
+      <dl className="divide-y divide-rule border-y border-rule text-sm">
+        {answerLines(draft).map(line => (
+          <div key={line.step} className="flex items-baseline gap-3 py-2">
+            <dt className="w-24 shrink-0 text-ink-subtle">{line.label}</dt>
+            <dd className="min-w-0 flex-1 text-ink">{line.value}</dd>
+            <button type="button" onClick={() => onChange(line.step)} className="shrink-0 text-action hover:underline">
+              Change
+            </button>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

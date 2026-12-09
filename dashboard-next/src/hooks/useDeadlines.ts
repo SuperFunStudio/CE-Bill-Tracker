@@ -24,12 +24,28 @@ export function useDeadlines(params?: DeadlineParams) {
   });
 }
 
-/** Ungated aggregate counts — safe to snapshot for instant first paint / offline. */
+/** Whether these parameters ask for exactly what the baked snapshot holds: the API's default region
+ *  (no region sent), no product or state filter, three years ahead (scripts/build-snapshot.mjs,
+ *  deadlines-summary?days_ahead=1095). */
+function isSnapshotQuery(params?: DeadlineParams): boolean {
+  if (!params) return false;
+  const p = params as Record<string, unknown>;
+  const filtered = ['region', 'regions', 'materials', 'states', 'state'].some(k => p[k] != null && p[k] !== '');
+  return !filtered && p.days_ahead === 1095;
+}
+
+/**
+ * Ungated aggregate counts. The snapshot (one stored summary, keyed by name only) is used for first
+ * paint and offline ONLY when the parameters match it. A scoped query used to read and overwrite that
+ * same entry, so a reload first painted the previous scope's figures ("8 deadlines, next Dec 31") and
+ * then swapped in this scope's ("0, none scheduled").
+ */
 export function useDeadlineStats(params?: DeadlineParams) {
+  const snap = isSnapshotQuery(params);
   return useQuery({
     queryKey: ['deadlineStats', params],
-    queryFn: () => resilient('deadlines-summary', () => fetchDeadlineStats(params)),
-    placeholderData: () => getSnapshot<DeadlineStats>('deadlines-summary') ?? undefined,
+    queryFn: () => (snap ? resilient('deadlines-summary', () => fetchDeadlineStats(params)) : fetchDeadlineStats(params)),
+    placeholderData: snap ? () => getSnapshot<DeadlineStats>('deadlines-summary') ?? undefined : undefined,
     staleTime: STALE,
   });
 }

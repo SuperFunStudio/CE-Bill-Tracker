@@ -193,15 +193,63 @@ def monogram_ring(face: Face) -> Drawing:
     return dr
 
 
+# How far the C's back crosses the Λ's right leg, as a share of the leg's thickness at that height:
+# 0 = the C just touches the leg's outside edge, 1 = it reaches the leg's inside edge (the founder's
+# mockup: the C sits on the leg, it doesn't push into the Λ).
+PAIR_LEG_OVERLAP = 1.0
+
+
+def _points(face: Face, glyph: str, skip: int | None = None):
+    """Outline points per contour (on- and off-curve; the Λ's legs are straight, so this is exact there)."""
+    out = []
+    for i, c in enumerate(face._contours(glyph)):
+        if i == skip:
+            continue
+        out.append([p for _, a in c for p in a if p is not None])
+    return out
+
+
+def _right_leg_edges(face: Face, y: float):
+    """Inner and outer x of the Λ's right leg on the horizontal line at height y (font units)."""
+    xs = []
+    for pts in _points(face, "A", skip=face.bar):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+            if (y0 - y) * (y1 - y) < 0:
+                xs.append(x0 + (y - y0) * (x1 - x0) / (y1 - y0))
+    xs.sort()
+    return xs[-2], xs[-1]
+
+
+def pair_c_x(face: Face) -> float:
+    """Pen x for the C in the ΛC pair (the Λ drawn at x=0): slide the C left until its back reaches
+    PAIR_LEG_OVERLAP of the way across the Λ's right leg, measured at the C's widest point."""
+    c_pts = [p for pts in _points(face, "C") for p in pts]
+    cx_min, cy_at = min(c_pts, key=lambda p: p[0])
+    inner, outer = _right_leg_edges(face, cy_at)
+    return outer - PAIR_LEG_OVERLAP * (outer - inner) - cx_min
+
+
 def pair(face: Face) -> Drawing:
-    """ΛC, set tight: the C tucks under the Λ's right leg."""
+    """ΛC, set tight: the C slides under the Λ's right leg."""
     dr = Drawing()
     dr.glyph(face, "A", Transform(1, 0, 0, -1, 0, 0), cut_bar=True)
-    ax0, _, ax1, _ = face.bounds("A")
-    c_left = face.bounds("C")[0]
-    # The C's back sits about three-quarters of the way across the Λ, crossing its right leg.
-    dr.glyph(face, "C", Transform(1, 0, 0, -1, ax0 + 0.72 * (ax1 - ax0) - c_left, 0))
+    dr.glyph(face, "C", Transform(1, 0, 0, -1, pair_c_x(face), 0))
     return dr
+
+
+def morph_parts(face: Face):
+    """'Atlas Circular' split into the four pieces the nav animates: Λ, 'tlas', C, 'ircular'.
+    Returns (drawings by part, dx), where dx slides the C (and its tail) from its place in the
+    word to its place in the ΛC pair."""
+    glyphs, _ = face.shape(TEXT)
+    parts = {k: Drawing() for k in ("a", "tlas", "c", "ircular")}
+    i_c = [n for n, _ in glyphs].index("C")
+    for i, (name, x) in enumerate(glyphs):
+        if name == "space":
+            continue
+        key = "a" if i == 0 else "tlas" if i < i_c else "c" if i == i_c else "ircular"
+        parts[key].glyph(face, name, Transform(1, 0, 0, -1, x, 0), cut_bar=True)
+    return parts, pair_c_x(face) - glyphs[i_c][1]
 
 
 # ---- Writers ---------------------------------------------------------------------------------------
@@ -236,6 +284,42 @@ export function {name}({{ className, title = 'Atlas Circular' }}: {{ className?:
 '''
 
 
+def morph_component(face: Face) -> str:
+    parts, dx = morph_parts(face)
+    whole = Drawing()
+    for dr in parts.values():
+        whole._grow(*dr.box)
+    vb = whole.viewbox(0.0)
+    d = {k: dr.path_data() for k, dr in parts.items()}
+    return f'''/**
+ * The nav wordmark that closes into ΛC. With collapsed set, "tlas" draws back into the Λ, "ircular"
+ * draws back into the C, and the C slides left under the Λ's right leg. The motion lives in
+ * globals.css (.brand-morph); with reduced motion it swaps without moving. The accessible name stays
+ * the full name either way.
+ */
+export function BrandWordmarkMorph({{ collapsed = false, className, title = 'Atlas Circular' }}: {{ collapsed?: boolean; className?: string; title?: string }}) {{
+  return (
+    <svg
+      viewBox="{vb[0]} {vb[1]} {vb[2]} {vb[3]}"
+      className={{`brand-morph ${{className ?? ''}}`}}
+      data-collapsed={{collapsed ? 'true' : 'false'}}
+      style={{{{ '--brand-morph-dx': '{dx:.1f}px' }} as React.CSSProperties}}
+      role="img"
+      aria-label={{title}}
+      fill="currentColor"
+    >
+      <path d="{d['a']}" />
+      <g data-part="tail"><path d="{d['tlas']}" /></g>
+      <g data-part="slide">
+        <path d="{d['c']}" />
+        <g data-part="tail"><path d="{d['ircular']}" /></g>
+      </g>
+    </svg>
+  );
+}}
+'''
+
+
 def main():
     faces = {k: Face(fetch_font(**v)) for k, v in CUTS.items()}
     out = ROOT / "public" / "brand"
@@ -258,18 +342,20 @@ def main():
         (out / f"{stem}.svg").write_text(svg_file(dr, "Atlas Circular", INK), encoding="utf-8")
         (out / f"{stem}-reverse.svg").write_text(svg_file(dr, "Atlas Circular", "#FFFFFF"), encoding="utf-8")
 
-    (ROOT / "src" / "app" / "icon.svg").write_text(icon_file(monogram(faces["semibold"])), encoding="utf-8")
+    (ROOT / "src" / "app" / "icon.svg").write_text(icon_file(pair(faces["semibold"])), encoding="utf-8")
 
     comp = ROOT / "src" / "components" / "brand"
     comp.mkdir(parents=True, exist_ok=True)
     header = ("// GENERATED by scripts/brand/build_logo.py — do not edit by hand; rerun the script.\n"
-              "// Roboto Serif outlines with the custom crossbar-less A. Size with a height class (h-5 w-auto).\n\n")
+              "// Roboto Serif outlines with the custom crossbar-less A. Size with a height class (h-5 w-auto).\n"
+              "import type React from 'react';\n\n")
     body = (tsx_component("BrandWordmark", wordmark_line(faces["extralight"]),
                           "One-line wordmark, ExtraLight at a small optical size: the top nav.")
             + "\n" + tsx_component("BrandWordmarkStacked", wordmark_stacked(faces["light"]),
                                    "Two-line wordmark, Light at the display optical size: large brand moments.")
             + "\n" + tsx_component("BrandMonogram", monogram(faces["semibold"]),
-                                   "The Λ + rotated C monogram, SemiBold: small square spots (avatars, icons)."))
+                                   "The Λ + rotated C monogram, SemiBold: small square spots (avatars, icons).")
+            + "\n" + morph_component(faces["extralight"]))
     (comp / "BrandMarks.tsx").write_text(header + body, encoding="utf-8")
     print("wrote", len(files) * 2, "SVGs to public/brand, src/app/icon.svg, src/components/brand/BrandMarks.tsx")
 

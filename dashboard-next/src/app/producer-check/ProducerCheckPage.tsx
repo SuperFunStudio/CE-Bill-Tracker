@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { AttributionCard } from '@/components/compliance/ProducerAttributionPanel';
-import { draftEventParams } from '@/components/producer/ProducerQuestions';
+import { FollowUp, draftEventParams } from '@/components/producer/ProducerQuestions';
 import {
   ObligatedByMarket, SNAPSHOT_OFFER, answersSummary, offerFor, type Offer,
 } from '@/components/producer/ObligatedByMarket';
@@ -19,19 +19,23 @@ import { FeeBills } from '@/components/producer/FeeBills';
 import { WhatsComing } from '@/components/producer/WhatsComing';
 import { useScope } from '@/components/scope/ScopeContext';
 import { SiteScopeBar } from '@/components/scope/SiteScopeBar';
-import { BillOpenerContext, ProducerLawsByMarket, ScopeFees } from '@/components/scope/ScopeLawTables';
+import { BillOpenerContext, FeesForScope, ProducerLawsByMarket, useScopeBills } from '@/components/scope/ScopeLawTables';
+import type { Scope } from '@/lib/scope';
 import { InlineCheck } from '@/components/producer/InlineCheck';
 import { BillModal } from '@/components/ui/BillModal';
 import type { BillSummary } from '@/lib/types';
-import { useBills } from '@/hooks/useBills';
 import { DOORS_LAYOUT } from '@/lib/doors';
-import { inScope } from '@/lib/scope';
 import { PACKAGING_STREAMS, STREAMS, streamLabel } from '@/lib/producerProfile';
 import { track } from '@/lib/analytics';
 import { REGIME_LABELS, type AttributionRegime } from '@/lib/producerAttribution';
 
 export default function ProducerCheckPage() {
-  const { ready, scope, openEditor } = useScope();
+  const { ready, scope, openEditor, updateScope } = useScope();
+  // A follow-up answered inline (franchisees, packaging source, purpose) goes straight into the scope.
+  const answer = (patch: Partial<Scope>) => {
+    track('producer_check_follow_up', { field: Object.keys(patch)[0] ?? '' });
+    updateScope({ ...scope, ...patch });
+  };
   const result = useProducerResult(scope);
   const [offer, setOffer] = useState<Offer | null>(null);
   const [modalBill, setModalBill] = useState<BillSummary | null>(null);
@@ -74,8 +78,8 @@ export default function ProducerCheckPage() {
   const others = scope.streams.filter(s => !PACKAGING_STREAMS.includes(s));
   const othersLabel = others.map(streamLabel).join(', ').toLowerCase();
   const packagingOnly = others.length === 0 && scope.role !== 'recycler';
-  const { data: bills = [], isPending: billsLoading } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
-  const mine = useMemo(() => bills.filter(b => inScope(b, scope)), [bills, scope]);
+  // The same laws the dashboard and the onboarding result read (useScopeBills), so all three agree.
+  const { mine, loading: billsLoading } = useScopeBills(scope);
   // Alongside packaging, the producer-law table covers only the other products' materials.
   const otherMine = useMemo(() => {
     if (!scope.streams.some(s => PACKAGING_STREAMS.includes(s))) return mine;
@@ -94,14 +98,11 @@ export default function ProducerCheckPage() {
       <div className="space-y-3 text-body leading-relaxed max-w-[65ch]">
         {DOORS_LAYOUT ? (
           <p className="text-ink-muted">
-            The obligated producer isn&apos;t always the brand. Depending on the market and product, it can
-            be the brand owner, franchisor, manufacturer, first seller or importer.{' '}
-            {/* The question count varies with the answers (3 to 8 steps), so the line doesn't name one. */}
+            The obligated producer isn&apos;t always the brand: it can be the brand owner, franchisor,
+            manufacturer, first seller or importer.{' '}
             {packagingOnly
-              ? 'Answer a few questions to see who it is in each market, with the rule cited. Rules are cited for packaging in the US states and European countries marked below.'
-              : scope.streams.some(s => PACKAGING_STREAMS.includes(s))
-                ? `Rules are cited for packaging only so far. For ${othersLabel}, this page lists the producer responsibility laws and stated fees in your markets.`
-                : `Rules are cited for packaging only so far. For ${othersLabel || 'your products'}, this page lists the producer responsibility laws and stated fees in your markets, and an Exposure Estimate confirms who the obligated producer is.`}
+              ? 'Pick your products and markets to see who it is in each market, with the rule cited.'
+              : `Atlas cites producer rules for packaging so far. For ${othersLabel || 'your products'}, this page lists the producer responsibility laws and fees in your markets.`}
           </p>
         ) : (
           <p className="text-ink-muted">
@@ -134,28 +135,30 @@ export default function ProducerCheckPage() {
 
       {ready && result.hasMarkets && !showQuestions && (
         <section aria-label="The obligated producer" className="space-y-4">
-          {(!DOORS_LAYOUT || result.packagingInPlay) && <ObligatedByMarket result={result} draft={scope} linkRows />}
+          {/* Non-packaging products lead with what Atlas knows (laws in force, fees); packaging leads
+              with the cited answer. Sections with nothing to show are left out (review, 2026-12-09). */}
+          {(!DOORS_LAYOUT || result.packagingInPlay) && (
+            <ObligatedByMarket result={result} draft={scope} linkRows onAnswer={DOORS_LAYOUT ? answer : undefined} />
+          )}
 
           {DOORS_LAYOUT && !packagingOnly && (
-            <div className="space-y-2 pt-2">
-              <h2 className="font-serif text-lg text-ink">
-                Producer responsibility laws{others.length ? ` for ${othersLabel}` : ''}
-              </h2>
-              <ProducerLawsByMarket mine={otherMine} loading={billsLoading} />
+            <div className="pt-2">
+              <ProducerLawsByMarket
+                mine={otherMine}
+                loading={billsLoading}
+                title={<h2 className="font-serif text-lg text-ink">Producer responsibility laws{others.length ? ` for ${othersLabel}` : ''}</h2>}
+              />
             </div>
           )}
 
-          {(!DOORS_LAYOUT || result.packagingInPlay) && (
+          {DOORS_LAYOUT ? (
+            <div className="pt-2">
+              <FeesForScope scope={scope} mine={mine} loading={billsLoading} />
+            </div>
+          ) : (
             <div className="space-y-2 pt-2">
               <h2 className="font-serif text-lg text-ink">How your fees add up</h2>
               <FeeBills scope={scope} />
-            </div>
-          )}
-
-          {DOORS_LAYOUT && !packagingOnly && (
-            <div className="space-y-2 pt-2">
-              <h2 className="font-serif text-lg text-ink">Fees the laws state</h2>
-              <ScopeFees mine={mine} loading={billsLoading} />
             </div>
           )}
 
@@ -166,8 +169,10 @@ export default function ProducerCheckPage() {
             </div>
           )}
 
-          {/* The engagement that fits the horizon; without one, the option, not a pitch. */}
+          {/* The engagement that fits the horizon; without one, the option, not a pitch. The purpose
+              question sits here, where its answer changes the next step. */}
           <div className="rounded-lg border border-rule bg-surface p-4 space-y-3">
+            {DOORS_LAYOUT && <FollowUp k="horizon" value={scope.horizon} onAnswer={answer} />}
             {primary ? (
               <>
                 {scope.horizon === 'strategy' && (

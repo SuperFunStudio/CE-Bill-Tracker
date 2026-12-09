@@ -7,7 +7,7 @@ import { useRegion } from './RegionContext';
 import { AuthButton } from '@/components/auth/AuthButton';
 import { useAuth } from '@/components/auth/AuthContext';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
-import { BrandWordmark } from '@/components/brand/BrandMarks';
+import { BrandWordmarkMorph } from '@/components/brand/BrandMarks';
 import { DOORS_LAYOUT, SITE_PAGES, isArchivedPath } from '@/lib/doors';
 import {
   HomeIcon, CalendarIcon, FactoryIcon, InfoIcon, TagIcon, CompassIcon, SunIcon, MoonIcon,
@@ -129,6 +129,25 @@ export function TopNav() {
 
   useEffect(() => { setMoreOpen(false); }, [pathname]);
 
+  // The wordmark closes into ΛC once the page scrolls, and opens again at the top or while the
+  // pointer or keyboard focus is on it. The page scrolls inside AppShell's <main>, not the window,
+  // so listen in the capture phase and only count <main> (or the document) scrolling, not inner
+  // scroll boxes such as wide tables.
+  const [scrolled, setScrolled] = useState(false);
+  const [brandActive, setBrandActive] = useState(false);
+  useEffect(() => {
+    const onScroll = (e: Event) => {
+      const t = e.target;
+      const top = t === document || t === document.documentElement
+        ? window.scrollY
+        : t instanceof HTMLElement && t.tagName === 'MAIN' ? t.scrollTop : null;
+      if (top !== null) setScrolled(top > 24);
+    };
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener('scroll', onScroll, { capture: true });
+  }, []);
+  useEffect(() => { setScrolled(false); }, [pathname]);
+
   // Hide US-only destinations outside the US and admin-only tools from non-admins. "Work with us"
   // stays for Pro users too (they are the warmest engagement leads); Account is in the AuthButton menu.
   const navItems = DOORS_LAYOUT
@@ -196,9 +215,18 @@ export function TopNav() {
         {/* Brand — left, wordmark only. The slogan used to be stacked beneath it, but at the size the
             bar's fixed height allowed it set thin and grey enough to be hard to read; it lives in the
             page metadata and on the footer brand rail now (see lib/brand.ts). The wordmark is the
-            outlined logo (Roboto Serif with the crossbar-less A), not live text. */}
-        <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center shrink-0 leading-none text-ink">
-          <BrandWordmark className="h-5 w-auto" title={SITE_NAME} />
+            outlined logo (Roboto Serif with the crossbar-less A), not live text; it closes into ΛC on
+            scroll (BrandWordmarkMorph). */}
+        <Link
+          href="/"
+          onClick={() => setMenuOpen(false)}
+          onMouseEnter={() => setBrandActive(true)}
+          onMouseLeave={() => setBrandActive(false)}
+          onFocus={() => setBrandActive(true)}
+          onBlur={() => setBrandActive(false)}
+          className="flex items-center shrink-0 leading-none text-ink"
+        >
+          <BrandWordmarkMorph collapsed={scrolled && !brandActive} className="h-5 w-auto" title={SITE_NAME} />
         </Link>
 
         {/* Desktop section links — inline only at lg+. Primary destinations only; the rest sit

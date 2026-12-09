@@ -12,6 +12,7 @@ import { STATE_NAMES } from '@/lib/utils';
 import { EU_MEMBERS } from '@/lib/jurisdictions';
 import { CheckIcon } from '@/components/ui/icons';
 import { normalizeScope, type Scope } from '@/lib/scope';
+import { DOORS_LAYOUT } from '@/lib/doors';
 import { REGION_CODES, regionLabel } from '@/components/insights/RegionFilter';
 import {
   FRANCHISE_ROLES, HORIZONS, PACKAGING_STREAMS, ROLES, SOURCING, STREAMS, STREAM_KEYS, streamMaterials,
@@ -175,15 +176,26 @@ export type StepKey = 'streams' | 'regions' | 'states' | 'eu' | 'role' | 'franch
 
 /** The questions this reader is asked, in order. Recomputed on every answer, so a follow-up appears
  *  (or drops out) as soon as the answer that makes it relevant changes. */
-export function stepsFor(d: ProducerDraft): StepKey[] {
+export function stepsFor(d: ProducerDraft, full = !DOORS_LAYOUT): StepKey[] {
   const s: StepKey[] = ['streams', 'regions'];
   if (d.usOn) s.push('states');
   if (d.euOn) s.push('eu');
+  // Doors layout: two questions, what you make and where you sell, then the result (review,
+  // 2026-12-09). The setup and purpose questions are asked later, inline, where an answer changes a
+  // result (FollowUp below).
+  if (!full) return s;
   s.push('role');
   if (d.askFranchise) s.push('franchise');
   if (d.askSourcing) s.push('sourcing');
   s.push('horizon');
   return s;
+}
+
+/** The two-question flow's counter: the EU-country and US-state sub-steps belong to question 2, so
+ *  the label never changes its total or goes backwards as follow-ups appear. */
+export const QUESTION_COUNT = 2;
+export function questionNumber(step: StepKey): number {
+  return step === 'streams' ? 1 : 2;
 }
 
 /** Whether a step has an answer, for the Next/Skip label. */
@@ -419,6 +431,52 @@ function Question({ title, hint, children }: { title: string; hint?: string; chi
   );
 }
 
+// ── Follow-ups, asked where they change a result ───────────────────────────────────────────────
+
+export type FollowUpKey = 'franchise' | 'sourcing' | 'horizon';
+
+const FOLLOW_UP: Record<FollowUpKey, { title: string; hint: string; options: { label: string; patch: Partial<Scope> }[] }> = {
+  franchise: {
+    title: 'Do you have franchisees?',
+    hint: 'In some regions the franchisor owes for every outlet.',
+    options: [{ label: 'Yes', patch: { franchised: true } }, { label: 'No', patch: { franchised: false } }],
+  },
+  sourcing: {
+    title: 'Where does your packaging come from?',
+    hint: 'In some countries the supplier or importer owes instead of the brand.',
+    options: (Object.keys(SOURCING) as Sourcing[]).map(v => ({ label: SOURCING[v], patch: { sourcing: v } })),
+  },
+  horizon: {
+    title: 'What is this for?',
+    hint: "This year's obligations, or planning the next few years: the next step differs.",
+    options: (Object.keys(HORIZONS) as Horizon[]).map(h => ({ label: HORIZONS[h], patch: { horizon: h } })),
+  },
+};
+
+/**
+ * One setup question, inline in a result, asked only where its answer changes that result (the
+ * franchise question beside a rule that turns on it, the purpose question beside the offer). The
+ * answer is saved straight into the scope by `onAnswer`; the current one shows ticked.
+ */
+export function FollowUp({ k, value, onAnswer }: { k: FollowUpKey; value: unknown; onAnswer: (patch: Partial<Scope>) => void }) {
+  const q = FOLLOW_UP[k];
+  return (
+    <div className="rounded-md border border-dashed border-rule p-3">
+      <p className="text-sm text-ink">
+        <span className="font-semibold">{q.title}</span> <span className="text-ink-muted">{q.hint}</span>
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {q.options.map(o => {
+          const on = Object.values(o.patch)[0] === value;
+          return (
+            <Chip key={o.label} on={on} onClick={() => onAnswer(o.patch)}>{o.label}</Chip>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /** The answers as short display lines, for the result step's "Your answers" summary. */
 export function answerLines(draft: Scope): { step: StepKey; label: string; value: string }[] {
   const euMembers = draft.regions.filter(isEuMember).map(regionLabel);
@@ -442,9 +500,14 @@ export function answerLines(draft: Scope): { step: StepKey; label: string; value
     draft.franchised === true ? 'franchisees' : draft.franchised === false ? 'no franchisees' : null,
     draft.sourcing ? SOURCING[draft.sourcing].toLowerCase() : null,
   ].filter(Boolean) as string[];
-  return [
+  const lines: { step: StepKey; label: string; value: string }[] = [
     { step: 'streams', label: 'Make or sell', value: draft.streams.map(s => STREAMS[s].label).join(', ') || 'Any product' },
     { step: 'regions', label: 'Sell in', value: markets.join(', ') || 'Not answered' },
+  ];
+  // The doors layout asks only the two; the rest are asked inline where they matter.
+  if (DOORS_LAYOUT) return lines;
+  return [
+    ...lines,
     { step: 'role', label: 'Setup', value: setup.join('; ') || 'Not answered' },
     { step: 'horizon', label: 'For', value: draft.horizon ? HORIZONS[draft.horizon] : 'Not answered' },
   ];

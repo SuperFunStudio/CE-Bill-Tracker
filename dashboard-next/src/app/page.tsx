@@ -33,6 +33,9 @@ import { CorpusJsonLd } from '@/components/seo/CorpusJsonLd';
 import { HeadlinesDeadlines } from '@/components/home/HeadlinesDeadlines';
 import { HomeDoors } from '@/components/home/HomeDoors';
 import { DoorsHome } from '@/components/home/DoorsHome';
+import { QuestionCards } from '@/components/scope/QuestionCards';
+import { ShortSignup } from '@/components/about/ShortSignup';
+import { SAMPLE_DEEP_DIVE, deepDiveHref } from '@/content/deepDives/meta';
 import { DOORS, DOORS_LAYOUT } from '@/lib/doors';
 import { arrivedByBackForward } from '@/lib/navBack';
 import { useDoor } from '@/lib/doorChoice';
@@ -110,10 +113,14 @@ export default function HomePage() {
   // (lib/navBack); its "Go to your dashboard" link is one tap away.
   const pathname = usePathname();
   const [cameBack] = useState(() => DOORS_LAYOUT && arrivedByBackForward());
+  // A link to the landing's email signup (/#updates, from About) shows the landing, scope or not.
+  // Read after mount (hydration-safe), before the scope is ready, so the forward below never fires first.
+  const [toUpdates, setToUpdates] = useState(false);
+  useEffect(() => { if (DOORS_LAYOUT && window.location.hash === '#updates') setToUpdates(true); }, []);
   const exploreOnly = DOORS_LAYOUT && !!pathname?.startsWith('/explore');
-  const forwarding = DOORS_LAYOUT && !exploreOnly && !cameBack && (!scopeReady || !isEmptyScope(scope));
+  const forwarding = DOORS_LAYOUT && !exploreOnly && !cameBack && !toUpdates && (!scopeReady || !isEmptyScope(scope));
   useEffect(() => {
-    if (!DOORS_LAYOUT || exploreOnly || cameBack || !scopeReady || isEmptyScope(scope)) return;
+    if (!DOORS_LAYOUT || exploreOnly || cameBack || toUpdates || !scopeReady || isEmptyScope(scope)) return;
     const { search, hash } = window.location;
     const p = new URLSearchParams(search);
     const deep = ['q', 'state', 'region', 'session'].some(k => p.has(k)) || hash === '#atlas';
@@ -143,6 +150,9 @@ export default function HomePage() {
     const deep = ['q', 'state', 'region', 'regions', 'session'].some(k => p.has(k)) || window.location.hash === '#atlas';
     if (deep) document.getElementById('atlas')?.scrollIntoView();
   }, []);
+  useEffect(() => {
+    if (toUpdates) requestAnimationFrame(() => document.getElementById('updates')?.scrollIntoView({ block: 'start' }));
+  }, [toUpdates, billsPending]);
 
   // The Explore bar carries both modes INSIDE the field: a Filter | Ask segmented toggle at its left
   // edge. Filter (the default) narrows the table live on every keystroke; Ask sends the question to
@@ -500,6 +510,47 @@ export default function HomePage() {
 
   if (forwarding) return <div className="min-h-[60vh]" aria-busy="true" />;
 
+  // Doors layout: the landing is the hero, three questions, one sample and a short signup (review,
+  // 2026-12-09). The laws table, its filters and the five-field form live on /explore and /about.
+  if (DOORS_LAYOUT && !exploreOnly) {
+    return (
+      <div className="page pb-12 pt-4">
+        <CorpusJsonLd />
+        <DoorsHome
+          onCheck={() => openScopeEditor('door', 'ops')}
+          onBrowse={() => router.push('/explore/')}
+        />
+        <section aria-label="What Atlas answers" className="border-t border-rule pt-8">
+          <QuestionCards
+            scope={null}
+            bills={bills}
+            billsLoading={billsPending}
+            onPick={q => { track('cta_click', { entry_source: `home_question_${q}` }); openScopeEditor('door', 'ops'); }}
+            action={() => 'Check your products'}
+          />
+        </section>
+        <section aria-labelledby="sample-title" className="mt-10">
+          <h2 id="sample-title" className="font-serif text-2xl text-ink">A sample result</h2>
+          <Link
+            href={`${deepDiveHref(SAMPLE_DEEP_DIVE)}?from=home`}
+            onClick={() => track('cta_click', { entry_source: 'home_sample_deep_dive', slug: SAMPLE_DEEP_DIVE.slug })}
+            className="group mt-3 flex flex-col gap-2 rounded-lg border border-rule bg-raised p-5 transition-colors hover:bg-action-tint sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+          >
+            <span>
+              <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">Product deep dive</span>
+              <span className="mt-1 block font-serif text-xl leading-snug text-ink">{SAMPLE_DEEP_DIVE.title}</span>
+              <span className="mt-1 block max-w-[70ch] text-sm leading-relaxed text-ink-muted">{SAMPLE_DEEP_DIVE.description}</span>
+            </span>
+            <span className="shrink-0 text-sm font-semibold text-action">
+              Read the deep dive <span className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+            </span>
+          </Link>
+        </section>
+        <ShortSignup id="updates" className="mt-10 border-t border-rule pt-8" />
+      </div>
+    );
+  }
+
   return (
     <div className="page pb-8 pt-4">
       {/* schema.org Dataset for the corpus. The bills on this page are fetched client-side, so a
@@ -508,12 +559,7 @@ export default function HomePage() {
           component. See components/seo/CorpusJsonLd. */}
       <CorpusJsonLd />
 
-      {DOORS_LAYOUT ? (exploreOnly ? null : (
-        <DoorsHome
-          onOpen={id => openScopeEditor('door', id)}
-          onBrowse={() => document.getElementById('atlas')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-        />
-      )) : (
+      {!DOORS_LAYOUT && (
         <HomeDoors onCheck={() => openScopeEditor('check')} onSnapshot={() => setDoorOpen(true)} />
       )}
       {doorOpen && (

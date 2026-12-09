@@ -10,13 +10,18 @@ import {
 } from '@/lib/tiers';
 import { track } from '@/lib/analytics';
 import type { PlanInterest } from '@/lib/api';
+import { SAMPLE_DEEP_DIVE, deepDiveHref } from '@/content/deepDives/meta';
 
-// "Work with us" (/work-with-us; the old /pricing address redirects here: firebase.json + app/pricing).
-// Since the 2026-11-26 move away from subscription-first, this page sells engagements, not seats, and
-// quotes no prices. Relevance lens: it shows a cold prospect only what they can act on today, i.e.
-// the two first-contact engagements (Exposure Estimate, Outlook) plus data licensing for platform buyers.
-// Design work and retainers come up in the scoping conversation; self-serve tiers are not advertised
-// (existing subscribers keep their plans and reach them from /account).
+// Who you'd be talking to, named beside the call button (review, 2026-12-09). No photo (founder).
+function FounderNote() {
+  return (
+    <span className="text-sm leading-tight">
+      with <Link href="/about" className="font-semibold text-ink hover:underline">Kenny Arnold</Link>
+      <span className="block text-xs text-ink-subtle">Founder. Formerly Senior Manager, Ellen MacArthur Foundation</span>
+    </span>
+  );
+}
+
 interface ModalState {
   plan: PlanInterest;
   label: string;
@@ -56,15 +61,18 @@ export default function WorkWithUsPage() {
 
       <section aria-label="What Atlas does" className="space-y-4">
         <p className="text-xl leading-snug text-ink max-w-[58ch]">{WORK_HEADER.lede}</p>
-        <button
-          onClick={() => open({
-            plan: 'bespoke', label: 'a scoping call', heading: 'Book a scoping call',
-            source: 'pricing_scoping_call', engagement: true,
-          })}
-          className="rounded-lg bg-action text-bg font-semibold px-6 py-2.5 text-sm hover:opacity-90 transition-opacity"
-        >
-          Book a scoping call →
-        </button>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <button
+            onClick={() => open({
+              plan: 'bespoke', label: 'a scoping call', heading: 'Book a scoping call',
+              source: 'pricing_scoping_call', engagement: true,
+            })}
+            className="rounded-lg bg-action text-bg font-semibold px-6 py-2.5 text-sm hover:opacity-90 transition-opacity"
+          >
+            Book a scoping call →
+          </button>
+          <FounderNote />
+        </div>
         <p className="text-sm text-ink-subtle">
           Not ready for a call?{' '}
           <Link href="/producer-check" className="text-action hover:underline">
@@ -87,7 +95,15 @@ export default function WorkWithUsPage() {
             <h2 className="font-serif text-lg leading-snug text-ink">{e.title}</h2>
             <p className="text-meta text-ink-subtle mt-1 mb-3">{e.shape}</p>
             <p className="text-sm text-ink-muted mb-4">{e.who}</p>
-            <ul className="space-y-2 mb-5 flex-1">{e.features.map(feat)}</ul>
+            <ul className="space-y-2 mb-4 flex-1">{e.features.map(feat)}</ul>
+            {/* A sample deliverable beside each offer: the published cups deep dive. */}
+            <Link
+              href={`${deepDiveHref(SAMPLE_DEEP_DIVE)}?from=work_with_us`}
+              onClick={() => track('cta_click', { entry_source: `work_sample_${e.interest}`, slug: SAMPLE_DEEP_DIVE.slug })}
+              className="mb-4 text-sm text-action hover:underline"
+            >
+              See a sample deliverable: the {SAMPLE_DEEP_DIVE.short.toLowerCase()} deep dive →
+            </Link>
             <button
               onClick={() => open({
                 plan: e.interest, label: e.label, heading: e.cta,

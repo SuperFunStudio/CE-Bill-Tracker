@@ -936,7 +936,7 @@ def render_account_welcome_html() -> str:
     <p style="font:14px {_SERIF};color:{_MUTED};line-height:1.6;margin:18px 0 0;">
       For an answer specific to your products, an <strong>Exposure Estimate</strong> covers one market in
       about two weeks; a <strong>Priority Markets Outlook</strong> reads up to five regions 3–5 years ahead.
-      <a href="{_DASHBOARD_URL}/pricing" style="color:{_ACCENT};">Work with us →</a></p>"""
+      <a href="{_DASHBOARD_URL}/work-with-us" style="color:{_ACCENT};">Work with us →</a></p>"""
     return render_shell(
         inner,
         colophon="You're receiving this because you just created an Atlas Circular account.",

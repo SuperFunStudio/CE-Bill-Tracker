@@ -1151,9 +1151,8 @@ class Entitlement(Base):
     signup_trial_used: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default="false"
     )
-    # The comp-grant expiry we last sent a "trial ending" reminder for. Equals current_period_end once
-    # reminded, so the daily cycle sends once per trial; a re-granted/extended trial (new period_end)
-    # re-qualifies. See app/alerts/trial_reminders.py.
+    # Unused: the trial-ending reminder this tracked was removed with the old tiers (2026-12-09). The
+    # column stays until a migration drops it.
     trial_reminder_sent_for: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )

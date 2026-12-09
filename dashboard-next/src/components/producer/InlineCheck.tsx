@@ -6,8 +6,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useScope } from '@/components/scope/ScopeContext';
 import {
-  QuestionStep, draftEventParams, stepAnswered, stepsFor, useProducerDraft, type StepKey,
+  QUESTION_COUNT, QuestionStep, draftEventParams, questionNumber, stepAnswered, stepsFor, useProducerDraft, type StepKey,
 } from '@/components/producer/ProducerQuestions';
+import { DOORS_LAYOUT } from '@/lib/doors';
 import { coverageOf, useProducerResult } from '@/components/producer/useProducerResult';
 import { track } from '@/lib/analytics';
 
@@ -72,14 +73,18 @@ export function InlineCheck({ onDone, onCancel }: { onDone: () => void; onCancel
       <div className="px-4 pt-4 sm:px-5">
         <div className="flex items-center justify-between gap-3">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
-            <span className="normal-case tracking-normal">Question {idx + 1} of {steps.length}</span>
+            {/* Doors layout: the counter is by question (the state and EU-country picks are part of
+                question 2), so it never changes its total or goes backwards. */}
+            <span className="normal-case tracking-normal">
+              {DOORS_LAYOUT ? `Question ${questionNumber(current)} of ${QUESTION_COUNT}` : `Question ${idx + 1} of ${steps.length}`}
+            </span>
           </p>
           {onCancel && (
             <button type="button" onClick={onCancel} className="text-sm text-ink-muted hover:text-ink">Cancel</button>
           )}
         </div>
         <div className="mt-2 h-0.5 w-full overflow-hidden rounded bg-rule" aria-hidden>
-          <div className="h-full bg-action transition-[width] duration-200" style={{ width: `${Math.round((idx / steps.length) * 100)}%` }} />
+          <div className="h-full bg-action transition-[width] duration-200" style={{ width: `${DOORS_LAYOUT ? Math.round(((questionNumber(current) - 1) / QUESTION_COUNT) * 100) : Math.round((idx / steps.length) * 100)}%` }} />
         </div>
       </div>
       <div className="px-4 py-5 sm:px-5">
@@ -103,7 +108,7 @@ export function InlineCheck({ onDone, onCancel }: { onDone: () => void; onCancel
               : 'min-h-[44px] px-2 text-sm text-ink-muted hover:text-ink'
           }
         >
-          {last ? 'See the obligated producer →' : answered ? 'Next →' : 'Skip →'}
+          {last ? (DOORS_LAYOUT ? 'See what applies →' : 'See the obligated producer →') : answered ? 'Next →' : 'Skip →'}
         </button>
       </div>
     </section>

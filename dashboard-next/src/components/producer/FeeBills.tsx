@@ -10,7 +10,7 @@
 //
 // With units and an item weight, each bill also shows a rough year of fees, and the bills add up to a
 // total per currency (no FX). Typical weights are a starting point; an Exposure Estimate uses the client's specs.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SubscribeForm } from '@/components/about/SubscribeForm';
 import { useQueries } from '@tanstack/react-query';
 import type { Scope } from '@/lib/scope';
@@ -72,9 +72,22 @@ export function useFeeBills(scope: Scope, enabled = true) {
   return { pairs, results, categories, usWithoutStates, usCounts };
 }
 
-export function FeeBills({ scope, compact = false, enabled = true }: { scope: Scope; compact?: boolean; enabled?: boolean }) {
+export function FeeBills({ scope, compact = false, enabled = true, title, onResult }: {
+  scope: Scope;
+  compact?: boolean;
+  enabled?: boolean;
+  /** Shown above the bills only when there are some. */
+  title?: React.ReactNode;
+  /** With this set, an empty result renders nothing and is reported instead (components/scope/
+   *  ScopeLawTables FeesForScope), so a page never shows "no fee program" beside stated rates. */
+  onResult?: (shown: boolean) => void;
+}) {
   const showPending = !compact || scope.horizon === 'strategy';
   const { pairs, results, categories, usWithoutStates, usCounts } = useFeeBills(scope, enabled);
+  const finding = usWithoutStates && usCounts.some(u => u.loading);
+  useEffect(() => {
+    if (!finding) onResult?.(pairs.length > 0);
+  }, [finding, pairs.length, onResult]);
 
   // The estimate inputs, one item per category that has typical items.
   const estCats = categories.filter(c => ESTIMATE_ITEMS[c]);
@@ -101,6 +114,7 @@ export function FeeBills({ scope, compact = false, enabled = true }: { scope: Sc
   }
 
   if (pairs.length === 0) {
+    if (onResult) return finding ? <div className="h-16 animate-pulse rounded-lg bg-surface" /> : null;
     if (usWithoutStates && usCounts.some(u => u.loading)) return <p className="text-sm text-ink-subtle">Finding the states with fee programs…</p>;
     if (usWithoutStates) {
       return <p className="text-sm text-ink-muted">No US state has a fee program on record for these products yet.</p>;
@@ -110,6 +124,7 @@ export function FeeBills({ scope, compact = false, enabled = true }: { scope: Sc
 
   return (
     <div className="space-y-3">
+      {title}
       {estCats.length > 0 && (
         <div className="rounded-lg border border-rule bg-surface p-3 sm:p-4 space-y-2">
           <p className="text-sm text-ink">Estimate a year of fees</p>

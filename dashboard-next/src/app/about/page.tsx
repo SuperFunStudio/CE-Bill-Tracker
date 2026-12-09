@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
-import { SubscribeSection } from '@/components/about/SubscribeSection';
 // The same region count /faq and /methodology show, baked at build time (lib/siteCounts), so this
 // static page states the current figure without reading the live corpus.
 import { SITE_COUNTS, countriesAndEu } from '@/lib/siteCounts';
@@ -79,16 +78,22 @@ export default function AboutPage() {
         </p>
       </section>
 
-      {/* Free updates sign-up */}
-      <SubscribeSection className="border-t border-rule pt-8" />
+      {/* Free updates: one link to the short signup on the landing (review, 2026-12-09), not a
+          second copy of the full form. */}
+      <section className="border-t border-rule pt-8">
+        <SectionTitle>Email updates</SectionTitle>
+        <p className="text-ink-muted leading-relaxed">
+          New laws, status changes and deadlines for your products, by email.{' '}
+          <a href="/#updates" className="text-action hover:underline">Sign up for email updates →</a>
+        </p>
+      </section>
 
       {/* Access and engagements. Engagement-led per the 2.0 plan; self-serve tiers are not advertised. */}
       <section className="border-t border-rule pt-8">
         <SectionTitle>Free data and engagements</SectionTitle>
         <p className="text-ink-muted leading-relaxed mb-4">
           Explore and region pages are free, with no account required: every law and bill, its status
-          and a link to its source document. Students with a verified .edu address get the research
-          tools free. Engagements apply the research to specific products: an Exposure Estimate covers
+          and a link to its source document. Engagements apply the research to specific products: an Exposure Estimate covers
           one country or product category, and a Priority Markets Outlook covers up to
           five countries.
         </p>

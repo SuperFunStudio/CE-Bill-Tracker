@@ -369,14 +369,6 @@ class Settings(BaseSettings):
     enable_new_bill_alerts: bool = False
     new_bill_alert_window_days: int = 7
 
-    # Trial-ending reminder — the conversion nudge for no-card comp trials (7-day signup + 30-day
-    # referral) that would otherwise lapse silently. When on, run_trial_reminder_cycle emails each
-    # account whose comp grant expires within trial_reminder_lead_days, once per trial expiry
-    # (trial_reminder_sent_for guards re-send; a re-granted/extended trial re-qualifies). Stripe's own
-    # 90-day trial is card-on-file + auto-converts, so it's excluded. Dormant by default; preview via
-    # scripts/send_trial_reminders.py before enabling.
-    enable_trial_reminders: bool = False
-    trial_reminder_lead_days: int = 2
 
     # One-time welcome email on signup. When on, create_subscription fires a best-effort background
     # send confirming the subscriber's scope + a cumulative "state of play" snapshot (enacted vs.

@@ -9,16 +9,20 @@ import { REGIME_LABELS, type AttributionRegime } from '@/lib/producerAttribution
 import type { PlanInterest } from '@/lib/api';
 import type { Scope } from '@/lib/scope';
 import { marketLabel, ruleCardId, type useProducerResult } from './useProducerResult';
+import { FollowUp } from './ProducerQuestions';
 
 type Result = ReturnType<typeof useProducerResult>;
 
 export function ObligatedByMarket({
-  result, draft, linkRows = false,
+  result, draft, linkRows = false, onAnswer,
 }: {
   result: Result;
   draft: Scope;
   /** Link each line to its rule card further down the page (/producer-check only). */
   linkRows?: boolean;
+  /** With this, the setup questions a matched rule turns on (franchisees, packaging source) are asked
+   *  right here, inline, and the answer reshapes the list (review, 2026-12-09). */
+  onAnswer?: (patch: Partial<Scope>) => void;
 }) {
   const { matched, uncovered, isLoading, isError, packagingInPlay, hasMarkets } = result;
 
@@ -97,7 +101,17 @@ export function ObligatedByMarket({
           EU countries for an answer.
         </p>
       )}
-      {draft.franchised === null && matched.some(r => r.applied?.franchised != null) && (
+      {onAnswer ? (
+        <div className="mt-3 space-y-2">
+          {/* Asked once a rule turns on the answer; still shown once answered, so it can be changed. */}
+          {matched.some(r => r.applied?.franchised != null) && (
+            <FollowUp k="franchise" value={draft.franchised} onAnswer={onAnswer} />
+          )}
+          {matched.some(r => (r.sourcing_options ?? []).length > 0) && (
+            <FollowUp k="sourcing" value={draft.sourcing} onAnswer={onAnswer} />
+          )}
+        </div>
+      ) : draft.franchised === null && matched.some(r => r.applied?.franchised != null) && (
         <p className="text-xs text-urgency-medium mt-2">
           Assumes no franchisees. If you have them, answer the franchise question; the result changes.
         </p>

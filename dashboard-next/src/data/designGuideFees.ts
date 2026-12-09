@@ -1,4 +1,5 @@
-// Hand-curated, sourced fee magnitudes for the Design Guide cards (the free teaser deck).
+// Hand-curated, sourced fee magnitudes for the Design Guide cards (the free teaser deck). Each links to
+// the producer organization's own fee schedule or to the law, never a third-party summary.
 //
 // Why this exists: the cards said "Fees ↑ Raises / ↓ Lowers" with no size, and every card ended in
 // "US: rate TBD (CAA)" (website review, Nov 2026). The extracted signals rarely carry an amount, so each
@@ -14,11 +15,18 @@ export interface FeeMagnitude {
   sourceUrl: string;
 }
 
+// Citeo's own rates page, where its 2027 rate guide is downloaded (weight-based contribution table,
+// p. 27; figures read from the guide 2026-12-09). The earlier citeo.com "ce qui change en 2026" article
+// carried no rates.
+const CITEO_RATES = 'https://www.citeo.com/en/citeo-rates-for-household-packaging-and-paper/';
+
 export const FEE_MAGNITUDE: Record<string, FeeMagnitude> = {
   design_for_recycling: {
-    fact: 'Finland, 2026: plastic packaging costs €0.21/kg in the easiest-to-recycle class and €0.36/kg in the hardest.',
-    sourceLabel: 'Rinki price list 2026, via eprrates.com',
-    sourceUrl: 'https://eprrates.com/finland/2026/',
+    fact: 'Finland, 2026: consumer plastic packaging costs €0.21/kg in the easiest-to-recycle class and €0.36/kg in the hardest.',
+    // The producer organization's own price list (Suomen Pakkaustuottajat, invoiced by Rinki), not a
+    // third-party summary (founder, 2026-12-09). Checked against the PDF's plastic table, 2026-12-09.
+    sourceLabel: 'Suomen Pakkaustuottajat 2026 price list',
+    sourceUrl: 'https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf',
   },
   recycled_content: {
     fact: 'Spain taxes non-recycled plastic in packaging at €0.45/kg; recycled plastic is not taxed.',
@@ -26,14 +34,14 @@ export const FEE_MAGNITUDE: Record<string, FeeMagnitude> = {
     sourceUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690',
   },
   source_reduction: {
-    fact: 'Fees are charged by weight. In France, every kilogram of rigid PET cut saves €0.84 (Citeo, 2026).',
-    sourceLabel: 'Citeo 2026 rates',
-    sourceUrl: 'https://www.citeo.com/le-mag/economie-circulaire-et-rep-ce-qui-change-en-2026/',
+    fact: 'Fees are charged by weight. In France, from 2027, every kilogram of rigid PET cut saves €0.82 in Citeo weight fees.',
+    sourceLabel: 'Citeo 2027 rate guide for household packaging, p. 27',
+    sourceUrl: CITEO_RATES,
   },
   material_restriction: {
-    fact: 'France, 2026: PVC packaging costs €2.10/kg, almost three times rigid PE or PP at €0.77/kg.',
-    sourceLabel: 'Citeo 2026 rates',
-    sourceUrl: 'https://www.citeo.com/le-mag/economie-circulaire-et-rep-ce-qui-change-en-2026/',
+    fact: 'France, 2027: PVC packaging pays Citeo €2.48/kg in weight fees, more than three times rigid PE or PP at €0.78/kg.',
+    sourceLabel: 'Citeo 2027 rate guide for household packaging, p. 27',
+    sourceUrl: CITEO_RATES,
   },
 };
 

@@ -6,6 +6,7 @@
 // Match semantics mirror the backend digest's _matches_list (app/alerts/digest.py): an empty dimension
 // means "match all", a populated dimension is an OR-match against the candidate.
 import type { BillSummary, DeadlineSummary } from './types';
+import { STATE_NAMES } from './utils';
 import {
   PACKAGING_STREAMS, isHorizon, isRole, isSourcing, isStream,
   type Horizon, type Role, type Sourcing, type Stream,
@@ -161,7 +162,13 @@ export function inScope(bill: BillSummary, scope: Scope): boolean {
  * codes. 'US' rides along so federal deadlines survive a US-state scope. Empty ⇒ no filtering.
  */
 export function scopeJurisdictionCodes(scope: Scope): string[] {
-  return Array.from(new Set([...scope.regions, ...scope.states]));
+  // The United States with no states picked means every state. Sent as just 'US', it matched only
+  // federal rows, so "electronics in the United States" showed 0 deadlines (review, 2026-12-09).
+  // Safe despite the shared namespace ("DE" is Delaware or Germany): every caller also sends the
+  // scope's regions, and the server restricts to those first, so a German row never reaches this
+  // match unless Germany is in the scope anyway.
+  const usAll = scope.regions.includes('US') && scope.states.length === 0 ? Object.keys(STATE_NAMES) : [];
+  return Array.from(new Set([...scope.regions, ...scope.states, ...usAll]));
 }
 
 /**

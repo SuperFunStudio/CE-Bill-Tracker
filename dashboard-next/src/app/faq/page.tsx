@@ -164,7 +164,7 @@ const GROUPS: Group[] = [
         a: (
           <>
             {/* The Packaging Studio is archived (no nav entry), so this answer doesn't name it. */}
-            Everything on the site is free. Explore and region pages need no account, and a free account
+            All the data on the site is free. Explore and region pages need no account, and a free account
             adds the deadline calendar, watch lists, alerts, the full Design Guide and Ask the Atlas. Sign
             in with email, Google or Microsoft.
           </>

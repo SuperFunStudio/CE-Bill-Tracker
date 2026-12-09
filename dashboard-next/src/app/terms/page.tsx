@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Terms of Service | Atlas Circular',
   description:
     'The terms governing use of Atlas Circular — the circularity-legislation intelligence ' +
-    'service: accounts, subscriptions, acceptable use, data, disclaimers, and liability.',
+    'service: accounts, fees and engagements, acceptable use, data, disclaimers, and liability.',
 };
 
 // NOTE FOR REVIEW (Kenny): have counsel review before treating this as final, but the entity,
@@ -79,23 +79,16 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={4} title="Subscriptions & billing">
+      <Section n={4} title="Fees & engagements">
         <p>
-          The Service offers a free tier and paid subscriptions (&quot;Pro&quot;), as described on
-          our{' '}
-          <Link href="/pricing" className="text-action hover:underline">
-            pricing page
-          </Link>
-          . Paid plans are billed in advance on a monthly or annual basis through our third-party
-          payment processor. Pricing, including any founding-member or promotional offer, is governed
-          by the terms presented at the time of purchase.
+          The data on the Service is free to use. Paid engagements, such as an Exposure Estimate or a
+          Priority Markets Outlook, are agreed in writing before work begins, and that written
+          agreement governs their scope, fees and payment.
         </p>
-        <p>Subscriptions renew automatically until cancelled.</p>
         <p>
-          You may cancel at any time from your account&apos;s billing portal. Cancellation stops
-          future renewals; you retain access through the end of the period already paid for. Except
-          where required by law, payments are non-refundable and partial periods are not prorated. We
-          may change prices on renewal with reasonable notice.
+          A subscription bought before these terms changed continues under the terms presented at
+          purchase until it is cancelled. You may cancel it at any time from your account; you keep
+          access through the end of the period already paid for.
         </p>
       </Section>
 

@@ -32,7 +32,7 @@ from app.alerts import access_emails, auth_emails, deadline_alerts, digest as di
 from app.alerts import litigation_alerts
 from app.alerts.applinks import litigation_case_url, subscribe_url
 from app.alerts.unsubscribe import unsubscribe_url
-from app.alerts import new_bill_alerts, trial_reminders, watchlist_onboarding, watchlist_recap
+from app.alerts import new_bill_alerts, watchlist_onboarding, watchlist_recap
 from app.alerts import welcome_email
 from app.alerts.email_sender import EmailSender, _build_email_html, build_text_alert_html
 from app.alerts.welcome_email import StandingRow, StateOfPlay
@@ -389,19 +389,7 @@ def build_registry():
 
     reg.append(("new_bill_alert", "html", _new_bill))
 
-    # 15. Trial-ending reminder.
-    def _trial_reminder():
-        ent = types.SimpleNamespace(
-            email=RECIPIENT,
-            current_period_end=datetime.now(timezone.utc) + timedelta(days=3),
-        )
-        item = trial_reminders.TrialReminderItem(entitlement=ent, days_until=3)
-        html = trial_reminders.render_trial_reminder_html(item)
-        return trial_reminders.render_trial_reminder_subject(item), html
-
-    reg.append(("trial_reminder", "html", _trial_reminder))
-
-    # 16. Watch-list onboarding.
+    # 15. Watch-list onboarding. (The trial-ending reminder was removed with the old tiers, 2026-12-09.)
     def _onboarding():
         sub = make_sub(scope="watchlist", firebase_uid="synthetic-uid")
         content = watchlist_onboarding.OnboardingContent(

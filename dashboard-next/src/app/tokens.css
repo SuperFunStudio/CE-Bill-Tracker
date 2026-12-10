@@ -25,12 +25,12 @@
   --atlas-ink-subtle:    #646C78;  /* tertiary text, metadata (min 12px) */
 
   /* ---- Action (interactive only — never decorative) ---------------------- */
-  --atlas-action:        #1D4ED8;
-  --atlas-action-hover:  #1E40AF;
-  --atlas-action-press:  #1E3A8A;
+  --atlas-action:        #1E6AE9;
+  --atlas-action-hover:  #1D4ED8;
+  --atlas-action-press:  #1E40AF;
   --atlas-on-action:     #FFFFFF;
   --atlas-action-tint:   #EEF3FE;  /* selected row / active filter background */
-  --atlas-focus:         #1D4ED8;  /* 2px outline, 2px offset */
+  --atlas-focus:         #1E6AE9;  /* 2px outline, 2px offset */
 
   /* ---- Status (always paired with a text label) -------------------------- */
   --atlas-status-enacted:  #1E6B4A;  /* in force / enacted */

@@ -44,7 +44,7 @@ const LIGHT = {
   stroke: '#E1E4E9',    // --atlas-rule
   hatch: '#848D9A',     // --atlas-border-control
   outline: '#141A23',   // --atlas-ink
-  hover: '#1D4ED8',     // --atlas-action
+  hover: '#1E6AE9',     // --atlas-action
   bins: ['#FBE7EB', '#F6CDD5', '#F0B3BE', '#D9738A', '#A3304E'],
 };
 const DARK = {

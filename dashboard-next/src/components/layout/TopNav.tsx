@@ -224,7 +224,7 @@ export function TopNav() {
           onMouseLeave={() => setBrandActive(false)}
           onFocus={() => setBrandActive(true)}
           onBlur={() => setBrandActive(false)}
-          className="flex items-center shrink-0 leading-none text-ink"
+          className="flex items-center shrink-0 leading-none text-action"
         >
           <BrandWordmarkMorph collapsed={scrolled && !brandActive} className="h-5 w-auto" title={SITE_NAME} />
         </Link>

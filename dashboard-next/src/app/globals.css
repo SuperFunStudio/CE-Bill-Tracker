@@ -22,8 +22,8 @@
   --text-primary:   var(--atlas-ink);
   --text-secondary: var(--atlas-ink-muted);
   --text-muted:     var(--atlas-ink-subtle);
-  --green-accent:   29 78 216;    /* = --atlas-action #1D4ED8 */
-  --green-light:    30 64 175;    /* = --atlas-action-hover #1E40AF */
+  --green-accent:   30 106 233;   /* = --atlas-action #1E6AE9 */
+  --green-light:    29 78 216;    /* = --atlas-action-hover #1D4ED8 */
   --green-dark:     238 243 254;  /* = --atlas-action-tint #EEF3FE */
   --green-hero:     238 243 254;  /* = --atlas-action-tint */
   --scrollbar-track: var(--atlas-surface);

@@ -40,7 +40,7 @@ export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnap
       <div className="mx-auto w-full max-w-[680px]">
         <h1
           id="home-headline"
-          className="font-serif text-[2.25rem] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[3rem]"
+          className="atlas-title text-[2.25rem] leading-[1.1] text-ink sm:text-[3rem]"
         >
           See the EPR fees and deadlines for your products.
         </h1>

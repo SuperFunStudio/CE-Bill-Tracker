@@ -32,7 +32,7 @@ def _notice_page(message: str, title: str = "Unsubscribe") -> str:
     <div style="font:11px Georgia;letter-spacing:0.18em;text-transform:uppercase;color:#6b6b6b;">
       Atlas Circular</div>
     <p style="font-size:17px;line-height:1.6;margin:22px 0 0;">{message}</p>
-    <a href="https://www.atlascircular.com" style="display:inline-block;margin-top:24px;color:#1e6ae9;
+    <a href="https://www.atlascircular.com" style="display:inline-block;margin-top:24px;color:#3d5afe;
        text-decoration:none;font-weight:bold;">Back to the dashboard →</a>
   </div>
 </body></html>"""

@@ -306,7 +306,7 @@ export default function EvaluatePage() {
       <div className="page py-10">
         <div className="mt-16 text-center space-y-3">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Evaluate a Bill</p>
-          <h1 className="font-serif text-2xl text-ink">Bill strength evaluation</h1>
+          <h1 className="atlas-title text-2xl text-ink">Bill strength evaluation</h1>
           <p className="text-ink-muted text-body max-w-xl mx-auto">
             Paste a draft or enacted measure to score it against the intervention regime its target
             material needs, on the same dimensions as every tracked bill. Free with an account.
@@ -326,7 +326,7 @@ export default function EvaluatePage() {
     <div className="page py-10 space-y-6">
       <div>
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Evaluate a Bill</p>
-        <h1 className="font-serif text-2xl text-ink mt-1">Bill strength evaluation</h1>
+        <h1 className="atlas-title text-2xl text-ink mt-1">Bill strength evaluation</h1>
         <p className="text-ink-muted text-body mt-2 leading-relaxed">
           Paste a draft or enacted measure. It is read into the same compliance dimensions as every tracked
           bill, matched to the <span className="text-ink">intervention regime</span> its target

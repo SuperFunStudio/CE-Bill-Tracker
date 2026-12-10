@@ -116,7 +116,7 @@ function Frame({ children }: { children: React.ReactNode }) {
     <div className="page space-y-10 py-10">
       <header className="max-w-[680px] space-y-2">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">Admin</p>
-        <h1 className="font-serif text-[2.25rem] font-medium leading-tight">Exposure Estimates</h1>
+        <h1 className="atlas-title text-[2.25rem] leading-tight">Exposure Estimates</h1>
         <p className="text-ink-muted">
           Create a private estimate page for a client and see who opens, forwards and shares it. Our own devices
           and previews are never counted.

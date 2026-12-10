@@ -139,7 +139,7 @@ export default function DashboardPage() {
         {/* The scope shows in the scope line, so the title stays plain (founder, 2026-12-08: "Cups +2"
             made a poor headline). */}
         <header className="space-y-3">
-          <h1 className="font-serif text-[1.875rem] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[2.25rem]">
+          <h1 className="atlas-title text-[1.875rem] leading-[1.15] text-ink sm:text-[2.25rem]">
             Dashboard
           </h1>
           <SiteScopeBar inline />
@@ -296,7 +296,7 @@ function TabBar({ current, onPick }: { current: TabId; onPick: (t: TabId) => voi
 function NoScope() {
   return (
     <div className="mx-auto max-w-xl space-y-3 px-6 py-20 text-center">
-      <h1 className="font-serif text-[1.875rem] font-medium leading-[1.15] tracking-[-0.01em] text-ink">Dashboard</h1>
+      <h1 className="atlas-title text-[1.875rem] leading-[1.15] text-ink">Dashboard</h1>
       <p className="text-base text-ink-muted">Add your products and markets to build your dashboard.</p>
       <p className="text-sm text-ink-subtle">
         Your dashboard shows the laws, deadlines and producer rules for what you make and where you sell it.

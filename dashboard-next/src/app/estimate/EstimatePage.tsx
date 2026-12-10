@@ -131,7 +131,7 @@ export function EstimatePage() {
         {error && <p className="text-deadline">This estimate couldn&apos;t load. Try again in a moment.</p>}
         {est === null && (
           <div className="max-w-[680px] space-y-3">
-            <h1 className="font-serif text-[2.25rem] font-medium leading-tight">This estimate isn&apos;t available</h1>
+            <h1 className="atlas-title text-[2.25rem] leading-tight">This estimate isn&apos;t available</h1>
             <p className="text-ink-muted">
               The link may be incomplete, or the estimate may have been withdrawn. Ask the person who sent it for a new link.
             </p>
@@ -145,7 +145,7 @@ export function EstimatePage() {
               <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
                 Exposure Estimate · as of {longDate(est.as_of)}
               </p>
-              <h1 className="font-serif text-[1.875rem] font-medium leading-[1.15] tracking-[-0.01em] sm:text-[2.25rem]">
+              <h1 className="atlas-title text-[1.875rem] leading-[1.15] sm:text-[2.25rem]">
                 {est.company_name}
               </h1>
               {est.regions.length > 0 && (

@@ -48,7 +48,7 @@ export function DoorsHome({ onCheck, onBrowse }: { onCheck: () => void; onBrowse
     <section aria-labelledby="home-headline" className="pb-10 pt-8 sm:pt-12">
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
         <div>
-          <h1 id="home-headline" className="max-w-[22ch] font-serif text-[2.25rem] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[3rem]">
+          <h1 id="home-headline" className="max-w-[22ch] atlas-title text-[2.25rem] leading-[1.1] text-ink sm:text-[3rem]">
             {HERO_HEADLINE}
           </h1>
           <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-muted">{HERO_LINE}</p>

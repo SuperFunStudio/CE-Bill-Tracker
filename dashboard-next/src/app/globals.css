@@ -22,17 +22,17 @@
   --text-primary:   var(--atlas-ink);
   --text-secondary: var(--atlas-ink-muted);
   --text-muted:     var(--atlas-ink-subtle);
-  --green-accent:   30 106 233;   /* = --atlas-action #1E6AE9 */
-  --green-light:    29 78 216;    /* = --atlas-action-hover #1D4ED8 */
-  --green-dark:     238 243 254;  /* = --atlas-action-tint #EEF3FE */
-  --green-hero:     238 243 254;  /* = --atlas-action-tint */
+  --green-accent:   61 90 254;    /* = --atlas-action #3D5AFE */
+  --green-light:    47 73 224;    /* = --atlas-action-hover #2F49E0 */
+  --green-dark:     238 240 255;  /* = --atlas-action-tint #EEF0FF */
+  --green-hero:     238 240 255;  /* = --atlas-action-tint */
   --scrollbar-track: var(--atlas-surface);
   --scrollbar-thumb: var(--atlas-border-control);
   /* Old map-inspired categorical accents. Retired by the guide's "one accent per view" rule; kept only
      until their last call sites move to rose, the cycle colors or the chart palette. */
   --atlas-green:  135 200 92;   /* #87c85c */
   --atlas-teal:   15 102 108;   /* #0f666c */
-  --atlas-blue:   30 106 233;   /* #1e6ae9 */
+  --atlas-blue:   61 90 254;    /* #3d5afe */
   --atlas-pink:   251 104 171;  /* #fb68ab */
   --atlas-yellow: 252 190 14;   /* #fcbe0e */
   --atlas-orange: 230 93 16;    /* #e65d10 */
@@ -41,10 +41,10 @@
 
 @media screen {
 :root[data-theme="dark"] {
-  --green-accent:   122 162 255;  /* = --atlas-action #7AA2FF */
-  --green-light:    157 187 255;  /* = --atlas-action-hover #9DBBFF */
-  --green-dark:     27 42 71;     /* = --atlas-action-tint #1B2A47 */
-  --green-hero:     27 42 71;     /* = --atlas-action-tint */
+  --green-accent:   140 158 255;  /* = --atlas-action #8C9EFF */
+  --green-light:    173 187 255;  /* = --atlas-action-hover #ADBBFF */
+  --green-dark:     29 37 80;     /* = --atlas-action-tint #1D2550 */
+  --green-hero:     29 37 80;     /* = --atlas-action-tint */
 }
 }
 
@@ -114,6 +114,30 @@ h2.font-serif, h3.font-serif { font-weight: 600; }
   font-feature-settings: 'liga' 1;
   font-variant-numeric: lining-nums;
   letter-spacing: -0.01em;
+}
+
+/* Page titles (founder, 2026-12-10; Figma: Roboto Serif ExtraLight, small caps, 1.86px tracking at 37px).
+   Every page h1 takes this one class instead of font-serif + weight + tracking: ExtraLight small caps,
+   tracked out 0.05em (the Figma 1.86px, kept proportional), and a hairline rule ending in a dot beneath.
+   Lowercase letters set as small capitals, so acronyms typed in capitals (EPR) stand a little taller.
+   Unlayered and h1-qualified so it beats both Tailwind's font-* utilities and the h1 weight above. */
+:root { --atlas-title-rule: var(--atlas-action); }
+h1.atlas-title, .atlas-title {
+  font-family: var(--atlas-font-serif);
+  font-weight: 200;
+  font-variant-caps: small-caps;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.05em;
+}
+.atlas-title::after {
+  content: '';
+  display: block;
+  width: min(8.5em, 100%);   /* em = the title's size, so the rule scales with it */
+  height: 7px;
+  margin-top: 0.75rem;
+  background:
+    radial-gradient(circle at calc(100% - 3.5px) 50%, var(--atlas-title-rule) 3px, transparent 3.5px),
+    linear-gradient(var(--atlas-title-rule), var(--atlas-title-rule)) left center / calc(100% - 3.5px) 1.5px no-repeat;
 }
 
 /* Visible keyboard focus for every interactive element. Mouse clicks don't trigger

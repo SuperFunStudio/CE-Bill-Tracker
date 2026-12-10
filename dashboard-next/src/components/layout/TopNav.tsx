@@ -226,7 +226,7 @@ export function TopNav() {
           onBlur={() => setBrandActive(false)}
           className="flex items-center shrink-0 leading-none text-action"
         >
-          <BrandWordmarkMorph collapsed={scrolled && !brandActive} className="h-5 w-auto" title={SITE_NAME} />
+          <BrandWordmarkMorph collapsed={scrolled && !brandActive} className="h-[1.375rem] w-auto" title={SITE_NAME} />
         </Link>
 
         {/* Desktop section links — inline only at lg+. Primary destinations only; the rest sit

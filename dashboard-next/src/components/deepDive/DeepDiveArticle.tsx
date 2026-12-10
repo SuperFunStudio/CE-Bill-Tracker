@@ -145,7 +145,7 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
           <Link href="/deep-dives/" className="hover:text-ink">Product deep dive</Link> · {date}
         </p>
-        <h1 className="font-serif text-[1.875rem] font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-[2.25rem]">{dive.title}</h1>
+        <h1 className="atlas-title text-[1.875rem] leading-[1.15] text-ink sm:text-[2.25rem]">{dive.title}</h1>
         <p className="max-w-[72ch] text-base leading-relaxed text-ink-muted">{dive.description}</p>
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <ShareDeepDive slug={dive.slug} title={dive.title} />

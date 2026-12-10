@@ -25,12 +25,12 @@
   --atlas-ink-subtle:    #646C78;  /* tertiary text, metadata (min 12px) */
 
   /* ---- Action (interactive only — never decorative) ---------------------- */
-  --atlas-action:        #1E6AE9;
-  --atlas-action-hover:  #1D4ED8;
-  --atlas-action-press:  #1E40AF;
+  --atlas-action:        #3D5AFE;  /* founder, 2026-12-10 (was #1E6AE9); 5.1:1 on white */
+  --atlas-action-hover:  #2F49E0;
+  --atlas-action-press:  #2639B8;
   --atlas-on-action:     #FFFFFF;
-  --atlas-action-tint:   #EEF3FE;  /* selected row / active filter background */
-  --atlas-focus:         #1E6AE9;  /* 2px outline, 2px offset */
+  --atlas-action-tint:   #EEF0FF;  /* selected row / active filter background */
+  --atlas-focus:         #3D5AFE;  /* 2px outline, 2px offset */
 
   /* ---- Status (always paired with a text label) -------------------------- */
   --atlas-status-enacted:  #1E6B4A;  /* in force / enacted */
@@ -112,12 +112,12 @@
   --atlas-ink-muted:     #A3AEBF;
   --atlas-ink-subtle:    #8D99AC;
 
-  --atlas-action:        #7AA2FF;
-  --atlas-action-hover:  #9DBBFF;
-  --atlas-action-press:  #5B8CFF;
+  --atlas-action:        #8C9EFF;  /* #3D5AFE's indigo, lifted to 7.3:1 on the night bg (#3D5AFE itself is 3.5:1) */
+  --atlas-action-hover:  #ADBBFF;
+  --atlas-action-press:  #7086FF;
   --atlas-on-action:     #0F1622;
-  --atlas-action-tint:   #1B2A47;
-  --atlas-focus:         #9DBBFF;
+  --atlas-action-tint:   #1D2550;
+  --atlas-focus:         #ADBBFF;
 
   --atlas-status-enacted:  #5FC596;
   --atlas-status-moving:   #F0B65A;

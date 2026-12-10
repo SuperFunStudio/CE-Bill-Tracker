@@ -83,7 +83,7 @@ export default function AskPage() {
     <div className="page py-6 space-y-6">
       <div className="flex items-baseline justify-between gap-3 flex-wrap">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl text-ink">Ask the Atlas</h1>
+          <h1 className="atlas-title text-2xl sm:text-3xl text-ink">Ask the Atlas</h1>
           <p className="mt-1 text-sm text-ink-subtle">
             Answers are grounded in extracted bill text and cited to primary sources.
           </p>

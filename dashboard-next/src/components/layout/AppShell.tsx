@@ -35,7 +35,7 @@ const REGION_BAR_HIDDEN = ['/', '/compliance', '/federal', '/studio', '/ask', '/
 function ArchivedNotice() {
   return (
     <div className="mx-auto max-w-xl px-6 py-20 text-center space-y-4">
-      <h1 className="font-serif text-2xl text-ink">This page has been retired</h1>
+      <h1 className="atlas-title text-2xl text-ink">This page has been retired</h1>
       <p className="text-ink-muted">We&apos;ve simplified Atlas Circular around three starting points.</p>
       <Link href="/" className="inline-block rounded-md bg-action px-5 py-2 text-sm font-semibold text-on-action hover:bg-action-hover">
         Choose where to start

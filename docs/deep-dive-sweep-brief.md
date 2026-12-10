@@ -26,7 +26,12 @@ Rules that count:
 Not in scope: ISPM-15 phytosanitary treatment, dangerous-goods transport rules, and the general
 waste-management law, unless it puts a specific duty on this packaging.
 
-**cups**: single-use beverage cups: PET, PP, foamed polystyrene (EPS) and PE- or PLA-coated paper.
+**cups**: since 2026-12-10 (v2) this dive covers single-use AND reusable cups. Its scope, reuse rule kinds
+(`reuse_offer`, `reuse_target`, cup deposits) and the v2 output fields (`side`, `single_use_verdict`,
+`reuse_verdict`) are in `docs/deep-dive-sweep-brief-cups.md`; a cups re-sweep uses that brief. Bags has its own brief too: `docs/deep-dive-sweep-brief-bags.md`. The
+single-use list below is kept for reference.
+
+Single-use beverage cups: PET, PP, foamed polystyrene (EPS) and PE- or PLA-coated paper.
 
 Rules that count:
 - bans (foam, plastic cups, all single-use cups);

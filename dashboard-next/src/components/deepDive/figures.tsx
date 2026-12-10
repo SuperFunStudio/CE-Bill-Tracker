@@ -139,10 +139,10 @@ export function CupFeesChart() {
   );
 }
 
-// ── Carryout bags ──────────────────────────────────────────────────────────────────────────────────
+// ── Carryout bags (global rerun, Dec 10, 2026) ────────────────────────────────────────────────────────
 
 const BAG_COLS = [
-  { x: 88, label: 'United States' },
+  { x: 88, label: 'North America' },
   { x: 252, label: 'Europe and UK' },
   { x: 416, label: 'Asia-Pacific' },
   { x: 580, label: 'Rest of world' },
@@ -150,50 +150,49 @@ const BAG_COLS = [
 const BL = (top: number, i: number) => top + 22 + 15 * i;
 type BLine = { t: string; bold?: boolean };
 
-/** Year rows: top y, label, then per column (US, Europe, Asia-Pacific, rest) the lines. */
+/** Year rows: top y, label, then per column (North America, Europe, Asia-Pacific, rest) the lines. */
 const BAG_YEARS: { y: number; year: string; cols: BLine[][] }[] = [
   {
     y: 92, year: '2026', cols: [
       [{ t: 'Jan 1: California ends' }, { t: 'film bags at checkout' }, { t: 'Jan 1: Washington film' }, { t: 'charge rises to 12¢' }],
-      [{ t: 'Aug 12: EU PPWR applies' }, { t: 'Aug 12: Germany narrows' }, { t: 'its thin-bag exemption' }],
-      [{ t: 'Jan 1: Vietnam stops' }, { t: 'making thin bags' }, { t: 'Mar 1: Perak bans bags' }],
-      [{ t: 'Jan 1: UAE bans bags of' }, { t: 'any material, paper too' }, { t: "Jan 30: Canada's ban" }, { t: 'upheld on appeal' }],
+      [{ t: 'Aug 12: EU PPWR applies' }, { t: 'Aug 12: Germany narrows' }, { t: 'its thin-bag exemption' }, { t: 'Dec 5: Türkiye plastics' }, { t: 'regulation in force' }],
+      [{ t: 'Jan 1: Vietnam stops' }, { t: 'making thin bags' }, { t: 'Apr 1: Nepal 40 µm ban' }, { t: 'Sep 1: Perak enforces' }, { t: 'its bag ban' }],
+      [{ t: 'Jan 1: UAE bans bags of', bold: true }, { t: 'any material, paper too', bold: true }, { t: "Jan 31: Ethiopia's bag" }, { t: 'ban takes full effect' }, { t: 'Aug 20: Bahrain 57 µm' }, { t: 'Dec 16: Dominican Rep.' }, { t: 'ends free bags' }],
     ],
   },
   {
-    y: 172, year: '2027', cols: [
+    y: 232, year: '2027', cols: [
       [{ t: 'Jan 1: Oregon ends all', bold: true }, { t: 'film checkout bags,', bold: true }, { t: 'restaurants included', bold: true }],
       [{ t: 'Jan 1: Italy plastic tax' }, { t: 'Feb 12: takeaway must' }, { t: 'accept own containers' }],
       [],
-      [{ t: 'Jan 1: South Africa bags' }, { t: 'need 100% recycled' }],
+      [{ t: 'Jan 1: South Africa bags' }, { t: 'need 100% recycled' }, { t: "Jul 1: Oman's ban", bold: true }, { t: 'reaches restaurants', bold: true }],
     ],
   },
   {
-    y: 252, year: '2028', cols: [
+    y: 324, year: '2028', cols: [
       [{ t: 'Jan 1: Washington film' }, { t: 'bags must be 4 mil' }, { t: 'Jan 1: California paper' }, { t: 'needs 50% recycled' }],
-      [{ t: 'Feb 12: takeaway must' }, { t: 'offer a reusable option' }, { t: 'Aug 12: sorting labels' }],
+      [{ t: 'Feb 12: takeaway must' }, { t: 'offer a reusable option' }, { t: 'Jul 1: Türkiye oxo ban' }, { t: 'Aug 12: sorting labels' }],
       [{ t: 'NSW: all plastic bags' }, { t: 'with handles (planned)' }, { t: 'Dec 31: Korea ends' }, { t: 'compostable allowance' }],
       [],
     ],
   },
   {
-    y: 332, year: '2030', cols: [
+    y: 416, year: '2030', cols: [
       [],
       [{ t: 'Jan 1: very thin bags' }, { t: 'banned, except hygiene' }, { t: 'Jan 1: dine-in plastic' }, { t: 'bags banned' }, { t: 'Jan 1: 35% recycled' }, { t: 'content in plastic' }],
-      [{ t: 'Jan 1: Indonesia bans' }, { t: 'single-use plastic bags' }, { t: 'End 2030: Vietnam ends' }, { t: 'non-biodegradable bags' }],
+      [{ t: 'Jan 1: Indonesia bans' }, { t: 'bags in food service' }, { t: 'End 2030: Vietnam ends' }, { t: 'non-biodegradable bags' }],
       [{ t: 'Jul: Colombia bans bags' }, { t: 'for takeout liquids' }],
     ],
   },
-  { y: 442, year: '2032', cols: [[], [{ t: 'Feb 12: EU reviews' }, { t: 'paper bag substitution' }], [], []] },
 ];
 
 export function BagTimeline() {
   return (
-    <svg viewBox="0 0 760 512" role="img" aria-label="Bag rules tighten each year to 2028, then again in 2030; Oregon's film exit is next" fontSize="11.5" className="w-full min-w-[640px]">
-      <text x="24" y="30" fontSize="15" fontWeight="600" className="fill-ink">Bag rules tighten each year to 2028, then again in 2030; Oregon&apos;s film exit is next</text>
-      <text x="24" y="50" className="fill-ink-subtle">Dated steps that reach carryout bags, by year and region; equal bands, not to scale</text>
-      <rect x="24" y="172" width="712" height="80" className="fill-atlas-teal/10" />
-      {[92, 172, 252, 332, 442, 492].map(v => <line key={v} x1="24" x2="736" y1={v} y2={v} className="stroke-rule" />)}
+    <svg viewBox="0 0 760 556" role="img" aria-label="Bag rules tighten every year to 2028, then again in 2030" fontSize="11.5" className="w-full min-w-[640px]">
+      <text x="24" y="30" fontSize="15" fontWeight="600" className="fill-ink">Bag rules tighten every year to 2028, then again in 2030</text>
+      <text x="24" y="50" className="fill-ink-subtle">Dated steps that reach carryout bags, by year and region; equal bands, not to scale; 2027 shaded as next</text>
+      <rect x="24" y="232" width="712" height="92" className="fill-atlas-teal/10" />
+      {[92, 232, 324, 416, 536].map(v => <line key={v} x1="24" x2="736" y1={v} y2={v} className="stroke-rule" />)}
       {BAG_COLS.map(c => <text key={c.label} x={c.x} y="80" fontSize="13" fontWeight="600" className="fill-ink">{c.label}</text>)}
       {BAG_YEARS.map(row => (
         <g key={row.year}>
@@ -209,52 +208,110 @@ export function BagTimeline() {
   );
 }
 
-/** Circular Action Alliance 2027 Oregon fee and Colorado dues schedules, US cents per pound. */
-const BAG_FEES: { material: string; key: string; oregon: number; colorado: number }[] = [
-  { material: 'Kraft paper', key: 'kraft', oregon: 2, colorado: 9 },
-  { material: 'HDPE and LDPE film', key: 'film', oregon: 12, colorado: 62 },
-  { material: 'Compostable film', key: 'compost', oregon: 56, colorado: 27 },
-  { material: 'PP film', key: 'pp', oregon: 56, colorado: 69 },
-  { material: 'Plastic laminates', key: 'laminate', oregon: 56, colorado: 78 },
+/** Verdicts from the Dec 10, 2026 coverage sweep, by continent. */
+const BAG_COVERAGE: { continent: string; applies: number; partial: number; noRule: number; unknown: number }[] = [
+  { continent: 'Europe', applies: 39, partial: 8, noRule: 0, unknown: 0 },
+  { continent: 'North America', applies: 16, partial: 15, noRule: 33, unknown: 0 },
+  { continent: 'Africa', applies: 14, partial: 9, noRule: 0, unknown: 0 },
+  { continent: 'Latin America', applies: 12, partial: 3, noRule: 6, unknown: 1 },
+  { continent: 'Asia', applies: 8, partial: 11, noRule: 2, unknown: 0 },
+  { continent: 'Oceania', applies: 12, partial: 1, noRule: 1, unknown: 0 },
+  { continent: 'Middle East', applies: 7, partial: 0, noRule: 1, unknown: 1 },
 ];
 
-export function BagFeesChart() {
-  const x0 = 200, span = 470, max = 80;
+export function BagCoverageChart() {
+  const x0 = 176, span = 480, max = 64;
   const W = (v: number) => (v / max) * span;
-  const gy = (i: number) => 108 + i * 56;
-  const states = [
-    { name: 'Oregon', key: 'oregon' as const, op: 1 },
-    { name: 'Colorado', key: 'colorado' as const, op: 0.45 },
+  const gy = (i: number) => 112 + i * 40;
+  const total = BAG_COVERAGE.reduce((s, r) => s + r.applies + r.partial + r.noRule + r.unknown, 0);
+  const ruled = BAG_COVERAGE.reduce((s, r) => s + r.applies + r.partial, 0);
+  const legend = [
+    { label: 'Applies', cls: 'fill-atlas-teal', op: 1 },
+    { label: 'Partly applies', cls: 'fill-atlas-teal', op: 0.4 },
+    { label: 'No rule', cls: 'fill-ink-subtle', op: 0.6 },
+    { label: "Couldn't confirm", cls: 'fill-ink-subtle', op: 0.25 },
   ];
   return (
-    <svg viewBox="0 0 760 428" role="img" aria-label="Kraft paper pays 2 to 9 cents a pound in producer fees; film pays 12 to 62 cents" fontSize="13" className="w-full min-w-[640px]">
-      <text x="24" y="30" fontSize="15" fontWeight="600" className="fill-ink">Kraft paper pays 2¢ to 9¢ a pound in producer fees; film pays 12¢ to 62¢</text>
-      <text x="24" y="50" fontSize="11.5" className="fill-ink-subtle">2027 packaging EPR fees for bag materials, cents per pound</text>
-      {states.map((s, j) => (
-        <g key={s.name}>
-          <rect x={x0 + j * 100} y="68" width="14" height="10" className="fill-ink-subtle" fillOpacity={s.op} />
-          <text x={x0 + 20 + j * 100} y="77" fontSize="11.5" className="fill-ink-subtle">{s.name}</text>
+    <svg viewBox="0 0 760 432" role="img" aria-label="A bag rule applies in most places checked; the gaps are US states" fontSize="12" className="w-full min-w-[640px]">
+      <text x="24" y="30" fontSize="15" fontWeight="600" className="fill-ink">A bag rule applies in most places checked; the gaps are US states</text>
+      <text x="24" y="50" fontSize="11.5" className="fill-ink-subtle">{`Verdicts for ${total} jurisdictions, by continent: a rule applies fully or partly in ${ruled}`}</text>
+      {legend.map((l, j) => (
+        <g key={l.label}>
+          <rect x={x0 + [0, 90, 220, 310][j]} y="68" width="12" height="12" className={l.cls} fillOpacity={l.op} />
+          <text x={x0 + [0, 90, 220, 310][j] + 18} y="78" fontSize="11.5" className="fill-ink-subtle">{l.label}</text>
         </g>
       ))}
-      <line x1={x0} x2={x0} y1="100" y2="388" className="stroke-ink-subtle" />
-      {BAG_FEES.map((m, i) => (
-        <g key={m.key}>
-          <text x="24" y={gy(i) + 22} fontWeight={m.key === 'kraft' ? 600 : 400} className="fill-ink">{m.material}</text>
-          {states.map((s, j) => {
-            const cents = m[s.key];
-            const y = gy(i) + j * 20;
-            return (
-              <g key={s.name}>
-                <rect x={x0} y={y} width={W(cents)} height="16" className={m.key === 'kraft' ? 'fill-atlas-teal' : 'fill-ink-subtle'} fillOpacity={s.op}>
-                  <title>{`${m.material}, ${s.name} 2027: ${cents}¢ per lb`}</title>
+      {BAG_COVERAGE.map((r, i) => {
+        const y = gy(i);
+        const segs = [
+          { v: r.applies, cls: 'fill-atlas-teal', op: 1, what: 'applies' },
+          { v: r.partial, cls: 'fill-atlas-teal', op: 0.4, what: 'partly applies' },
+          { v: r.noRule, cls: 'fill-ink-subtle', op: 0.6, what: 'no rule' },
+          { v: r.unknown, cls: 'fill-ink-subtle', op: 0.25, what: "couldn't confirm" },
+        ];
+        let x = x0;
+        const n = r.applies + r.partial + r.noRule + r.unknown;
+        return (
+          <g key={r.continent}>
+            <text x="24" y={y + 14} className="fill-ink">{r.continent}</text>
+            {segs.map(s => {
+              const rect = (
+                <rect key={s.what} x={x} y={y} width={W(s.v)} height="20" className={s.cls} fillOpacity={s.op}>
+                  <title>{`${r.continent}: ${s.what} in ${s.v}`}</title>
                 </rect>
-                <text x={x0 + W(cents) + 6} y={y + 12} fontSize="11.5" className="fill-ink">{`${cents}¢`}</text>
-              </g>
-            );
-          })}
-        </g>
-      ))}
-      <text x="24" y="412" fontSize="11.5" className="fill-ink-subtle">Oregon&apos;s film rate is after a 17¢ reserve drawdown; its base rate is 29¢. Colorado&apos;s compostable line is ASTM D6400 film.</text>
+              );
+              x += W(s.v);
+              return rect;
+            })}
+            <text x={x + 8} y={y + 14} fontSize="11.5" className="fill-ink-subtle">{`${r.applies + r.partial} of ${n}`}</text>
+          </g>
+        );
+      })}
+      <line x1={x0} x2={x0} y1="104" y2="392" className="stroke-ink-subtle" />
+      <text x="24" y="416" fontSize="11.5" className="fill-ink-subtle">North America&apos;s 33 &quot;no rule&quot; verdicts are US states; 21 of them bar cities from regulating bags.</text>
+    </svg>
+  );
+}
+
+/** Thickness below which a plastic carry bag is banned (charged, for England), by market. */
+const BAG_THICKNESS: { um: number; markets: string }[] = [
+  { um: 20, markets: 'Israel, Sri Lanka' },
+  { um: 24, markets: 'South Africa' },
+  { um: 25, markets: 'China, Bulgaria' },
+  { um: 30, markets: 'Denmark, Uganda, Mozambique, Zimbabwe, Cambodia' },
+  { um: 35, markets: 'NSW, Victoria, Tasmania, NT, Mongolia, Vanuatu' },
+  { um: 40, markets: 'Tunisia, Qatar, Nepal, Lagos' },
+  { um: 50, markets: 'EU lightweight bags, Oman, Peru, Fiji, Ukraine, Vietnam' },
+  { um: 57, markets: 'Dubai, Bahrain' },
+  { um: 60, markets: 'Cameroon, Malawi, Jamaica' },
+  { um: 70, markets: 'New Zealand, Albania; England charges up to here' },
+  { um: 75, markets: 'Punjab (Pakistan)' },
+  { um: 102, markets: 'Connecticut, Maine, Rhode Island; Washington from 2028' },
+  { um: 120, markets: 'India' },
+];
+
+export function BagThicknessChart() {
+  const x0 = 92, span = 300, max = 120;
+  const W = (v: number) => (v / max) * span;
+  const gy = (i: number) => 84 + i * 28;
+  return (
+    <svg viewBox="0 0 760 492" role="img" aria-label="Where film is allowed, the thickness line runs from 20 to 120 microns; 50 is the most common" fontSize="12" className="w-full min-w-[640px]">
+      <text x="24" y="30" fontSize="15" fontWeight="600" className="fill-ink">Where film is allowed, the line runs from 20 µm to 120 µm; 50 µm is most common</text>
+      <text x="24" y="50" fontSize="11.5" className="fill-ink-subtle">Thickness below which a plastic carry bag is banned (or charged, England), by market</text>
+      {BAG_THICKNESS.map((r, i) => {
+        const y = gy(i), hi = r.um === 50;
+        return (
+          <g key={r.um}>
+            <text x={x0 - 12} y={y + 13} textAnchor="end" fontWeight={hi ? 600 : 400} className="fill-ink">{`${r.um} µm`}</text>
+            <rect x={x0} y={y} width={W(r.um)} height="18" className={hi ? 'fill-atlas-teal' : 'fill-ink-subtle'} fillOpacity={hi ? 1 : 0.5}>
+              <title>{`${r.um} µm: ${r.markets}`}</title>
+            </rect>
+            <text x={x0 + W(r.um) + 8} y={y + 13} fontSize="11.5" className={hi ? 'fill-ink' : 'fill-ink-subtle'}>{r.markets}</text>
+          </g>
+        );
+      })}
+      <line x1={x0} x2={x0} y1="78" y2="452" className="stroke-ink-subtle" />
+      <text x="24" y="476" fontSize="11.5" className="fill-ink-subtle">About 40 other countries, states and cities ban plastic carry bags at any thickness. 4 mil = 102 µm.</text>
     </svg>
   );
 }

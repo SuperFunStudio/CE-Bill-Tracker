@@ -2,9 +2,9 @@
 // sharing and the request form (DeepDiveClient).
 import Link from 'next/link';
 import type { Block, DeepDive, Para } from '@/content/deepDives/types';
-import { BagFeesChart, BagTimeline, CupFeesChart, CupTimeline, TransitTimeline } from './figures';
+import { BagCoverageChart, BagThicknessChart, BagTimeline, CupFeesChart, CupTimeline, TransitTimeline } from './figures';
 
-const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': BagTimeline, 'bag-fees': BagFeesChart, 'transit-timeline': TransitTimeline } as const;
+const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': BagTimeline, 'bag-coverage': BagCoverageChart, 'bag-thickness': BagThicknessChart, 'transit-timeline': TransitTimeline } as const;
 import { DeepDiveTracker, RequestDeepDive, ShareDeepDive } from './DeepDiveClient';
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

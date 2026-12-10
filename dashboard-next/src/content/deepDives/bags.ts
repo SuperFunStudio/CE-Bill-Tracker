@@ -1,6510 +1,9303 @@
-// The carryout bags deep dive (Dec 8, 2026), moved from its research doc onto the site. Generated from
-// the doc's structure like cups.ts. The doc's "errors in our data" and "missing from our data" lists
-// are left out: they describe prod gaps, not bag rules, and come back as "corrections made" once fixed.
+// The carryout bags deep dive, rerun on Dec 10, 2026 under docs/deep-dive-process.md: 200 jurisdictions checked,
+// researched by region in the local language. Generated from the research doc's markdown export by
+// scripts/deep_dive_doc_to_page.py; figures are drawn by components/deepDive/figures. The doc's list of errors in
+// our data is left out: those were fixed on prod the same day (fix batch 2026-12-10-bags2).
+// Inline runs: t = text, b = bold, href = link.
 import type { DeepDive } from './types';
 import { BAGS_META } from './meta';
 
 export const BAGS: DeepDive = {
  ...BAGS_META,
  "blocks": [
- {
-  "k": "h",
-  "level": 2,
-  "text": "Summary"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "A kraft paper bag is legal for takeout in almost every market reviewed. It pays the lowest producer fees of any bag material. Thin plastic bags are banned or charged nearly everywhere, and the bans have moved on to thick film."
-   }
-  ]
- },
- {
-  "k": "list",
-  "ordered": false,
-  "items": [
-   [
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Summary"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "A rule governs carryout bags in 155 of the 200 jurisdictions we checked. Outside North America, banning plastic bags is the norm. Recycled kraft paper is the one material legal for takeout almost everywhere, and the Gulf is the exception."
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
     [
-     {
-      "t": "Thick \"reusable\" film is the next format to go.",
-      "b": 1
-     },
-     {
-      "t": " California ended it at the point of sale on Jan 1, 2026, and Oregon follows on Jan 1, 2027. New South Wales plans to phase out plastic bags with handles of any thickness from 2028. The UAE went further on Jan 1, 2026 and banned single-use bags of any material, paper included."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Bans are global, not Western.",
+       "b": 1
+      },
+      {
+       "t": " All 23 African markets checked have a bag rule, and Kenya, Rwanda, Tanzania, Ethiopia and Morocco ban plastic bags at any thickness. Most of the Gulf, the Pacific and three Australian states do too."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Till charges cost far more than producer fees.",
-      "b": 1
-     },
-     {
-      "t": " Producer fees on paper run 2¢ to 9¢ a pound in Oregon and Colorado for 2027, well under a cent a sack. Customer charges run from 5¢ in US states to 25p in Northern Ireland and DKK 4 in Denmark."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "The UAE banned paper too.",
+       "b": 1
+      },
+      {
+       "t": " Single-use bags of any material have been banned since Jan 1, 2026, and Dubai's rule names restaurants and delivery. Oman reaches restaurants on Jul 1, 2027."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Restaurant coverage is uneven, and it decides the exposure.",
-      "b": 1
-     },
-     {
-      "t": " New York, California, Colorado and Delaware leave most restaurant takeout bags out. New Jersey, Vermont, Oregon, Washington, Connecticut, Maine and Rhode Island cover them. Denmark makes even a paper takeaway bag carry its own DKK 4 price."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Thick \"reusable\" film is on its way out.",
+       "b": 1
+      },
+      {
+       "t": " California ended it at checkout on Jan 1, 2026, and Oregon follows on Jan 1, 2027, restaurants included. Canada, Western Australia, South Australia and the ACT already ban it."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Compostable bags help in Southern Europe and hurt elsewhere.",
-      "b": 1
-     },
-     {
-      "t": " Italy and Spain require compostable lightweight bags. New South Wales, Victoria, Western Australia, New Zealand, the UAE and Honolulu ban them as plastic."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Who keeps the money is the operational issue.",
+       "b": 1
+      },
+      {
+       "t": " Ireland, Northern Ireland, Greece, Poland, Portugal, Peru, Colombia, Ecuador and Türkiye make the outlet collect a per-bag levy for the state. Elsewhere the store keeps the charge as a price floor."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Who keeps the money varies.",
-      "b": 1
-     },
-     {
-      "t": " In most US states and much of Europe the store keeps the charge. Ireland, Northern Ireland, Greece, Poland, Peru and Colombia make the outlet collect and remit it to the state."
-     }
+     [
+      {
+       "t": "Restaurant coverage varies, and it decides the exposure.",
+       "b": 1
+      },
+      {
+       "t": " New York, California, Colorado, Delaware, Israel and Singapore leave restaurant takeout out. Oregon, Washington, Vermont, Canada's provinces, China, Dubai and Peru name it."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Compostable bags help only where required.",
+       "b": 1
+      },
+      {
+       "t": " Italy, Spain, Uruguay and Mexico City require them. New South Wales, Victoria, Western Australia, New Zealand, British Columbia and the UAE ban them as plastic."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "The verification of our errors is in the last section."
+      }
+     ]
     ]
    ]
-  ]
- },
- {
-  "k": "h",
-  "level": 2,
-  "text": "What counts as a bag"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Laws sort bags by thickness, handles and material, not by what they carry. The same 2.25 mil (57 µm) film bag counts as reusable in Washington until 2028. It is banned outright in New Jersey, and the EU calls it a \"thick\" bag."
-   }
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Two definitions decide most of a restaurant's exposure:"
-   }
-  ]
- },
- {
-  "k": "list",
-  "ordered": false,
-  "items": [
-   [
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Coverage"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "We checked 200 jurisdictions. A rule on carryout bags applies in 108 and partly applies in 47. We found no rule in 43, and couldn't confirm 2 (Bolivia and Lebanon)."
+    }
+   ]
+  },
+  {
+   "k": "figure",
+   "figure": "bag-coverage",
+   "caption": "Atlas Circular coverage sweep, Dec 10, 2026 · 200 jurisdictions, 484 rules"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Research went to the blind spots first and was done in the local language at the gazette, ministry and tax authority."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "What counts as a bag"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Laws sort bags by thickness, handles, material and reuse, not by what they carry. No single film gauge is legal everywhere. And in about 40 countries, states and cities, plastic carry bags are banned at any thickness, so the gauge doesn't matter there."
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Three definitions decide most of a restaurant's exposure:"
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
     [
-     {
-      "t": "The prepared-food carve-out.",
-      "b": 1
-     },
-     {
-      "t": " Many laws exempt a bag that holds only food prepared to order or unwrapped food. Examples are New Jersey, Rhode Island, New York, the UK nations and Northern Ireland's hot-food rule. A bag holding boxed or wrapped meals usually does not qualify."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "The prepared-food carve-out.",
+       "b": 1
+      },
+      {
+       "t": " New York, New Jersey, Rhode Island and the UK nations exempt a bag that holds only unwrapped or made-to-order food; Northern Ireland exempts hot food. A bag holding boxed or wrapped meals usually doesn't qualify."
+      }
+     ]
+    ],
     [
-     {
-      "t": "The small paper sack.",
-      "b": 1
-     },
-     {
-      "t": " Vermont and Colorado leave paper bags of 30 lb basis weight or less outside the law. Washington needs no charge on paper bags under 882 cubic inches. Most quick-service sacks fall under one or both."
-     }
+     [
+      {
+       "t": "The small paper sack.",
+       "b": 1
+      },
+      {
+       "t": " Vermont and Colorado leave paper of 30 lb basis weight or less outside the law. Washington needs no charge on paper bags under 882 cubic inches, and British Columbia exempts drive-through paper bags from its fee."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "What \"reusable\" means.",
+       "b": 1
+      },
+      {
+       "t": " It is 125 uses carrying 22 lb in New York, Colorado and Colombia; 100 uses or washes in Canada, British Columbia and the Atlantic provinces; 75 in Maine; 20 in Wallonia; 15 in Peru. Non-woven PP bags need 60 g/m² in India and Uruguay and 90 g/m² with sewn seams in three Australian states."
+      }
+     ]
     ]
    ]
-  ]
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "Format"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Typical material"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "How laws treat it"
-       }
+  },
+  {
+   "k": "figure",
+   "figure": "bag-thickness",
+   "caption": "Atlas Circular coverage sweep, Dec 10, 2026 · thresholds from each market's bag law"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "A 60 µm bag clears every line up to Jamaica's, but fails in New Zealand, Albania, Punjab, the New England states and India."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Format"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Typical material"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How laws treat it"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Thin checkout (\"T-shirt\") bag"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "HDPE film under 50 µm"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Thin checkout bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "HDPE film under 50 µm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The EU's \"lightweight\" bag and the target of nearly every ban and charge worldwide"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "The EU's \"lightweight\" bag, and the target of nearly every ban and charge. Banned in 11 US states and every Hawaii county, and in Austria, France, Germany, Croatia, Cyprus, Malta, Hungary and others. Charged elsewhere in Europe and the UK."
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Thick film bag sold as reusable"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "LDPE, 2.25 to 4 mil (57 to 102 µm)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Allowed as reusable at 4 mil or more in Maine, Rhode Island and Connecticut, and exempt from Virginia's local tax. Washington allows 2.25 mil until 2028, then 4 mil. Banned at any thickness in California (from 2026), New York, New Jersey, Delaware, Vermont and Oregon (from 2027). In the EU, 50 to 99 µm is \"thick\" and over 99 µm \"very thick\"."
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Thick film bag sold as reusable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "LDPE, 50 to 102 µm (2 to 4 mil)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Allowed as reusable in Connecticut, Maine, Rhode Island and Queensland (with 80% recycled content). Banned at any thickness in California, New York, New Jersey, Delaware, Vermont, Oregon from 2027, Western Australia, South Australia, the ACT, Canada and much of Africa"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Very lightweight bag"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Very lightweight bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Film under 15 µm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Allowed for hygiene or loose food in the EU; banned for other uses from Jan 1, 2030"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Film under 15 µm"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Exempt from EU charges when needed for hygiene or loose food. Banned for other uses from Jan 1, 2030 under the EU packaging regulation. Germany's new packaging law already catches a thin takeaway bag."
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Paper carryout bag"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Kraft paper"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Regulated by recycled content and price in the US. The content floors are 40% in Washington, Oregon, Rhode Island and DC, 100% in Colorado, and 50% in California from 2028. Charged in Scotland, Wales, Northern Ireland, Denmark (DKK 4) and Luxembourg."
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Fabric or non-woven bag"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Non-woven PP, cotton, PET"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "The reusable standard in New Jersey, Delaware, Vermont and New York: stitched handles, 125 uses carrying 22 lb over 175 ft. India sets a 60 GSM floor for non-woven bags."
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Compostable film bag"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "PBAT or PLA blends"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Required for lightweight bags in Italy and Spain. France requires home-compostable, bio-based bags at 60% bio-based content from 2025. Greece exempts certified compostable bags from its levy. Still \"plastic\" under the Netherlands' and the UK's charges, and banned in Honolulu."
-       }
-      ]
-     ]
-    ]
-   }
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "A mil is a thousandth of an inch (25.4 µm). US laws use mils; most others use microns."
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 2,
-  "text": "Bans and restrictions"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Thin plastic checkout bags are banned or charged in almost every market reviewed. The live questions are thick film and paper. California ended film \"reusable\" bags on Jan 1, 2026, and Oregon follows on Jan 1, 2027. In the EU, very lightweight bags are banned from Jan 1, 2030, except for hygiene or loose food."
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "United States"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Eleven states ban plastic carryout bags statewide, and every Hawaii county does too. Restaurants are covered in seven of the eleven. California, New York, Delaware and Colorado leave most restaurant takeout bags out."
-   }
-  ]
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "State"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Law"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "What's banned"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurants covered?"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "California"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "SB 1053 (2024)",
-        "href": "https://calrecycle.ca.gov/plastics/bagrequirements/"
-       },
-       {
-        "t": ", PRC 42280; replaces SB 270 (2014)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "All plastic film bags at the point of sale, delivery and curbside included; recycled paper only, at least 50% recycled content from 2028"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Generally no: covers large grocery stores, pharmacies and licensed convenience stores"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2026"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Colorado"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "HB21-1162",
-        "href": "https://leg.colorado.gov/bills/hb21-1162"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastic bags in stores"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Mostly no: exempt if it serves individual portions to eat now"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2024"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Connecticut"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "CGS 22a-246a",
-        "href": "https://codes.findlaw.com/ct/title-22a-environmental-protection/ct-gen-st-sect-22a-246a/"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic checkout bags under 4 mil"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jul 1, 2021"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Delaware"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "7 Del. C. 6099A",
-        "href": "https://delcode.delaware.gov/title7/c060/sc09/index.html"
-       },
-       {
-        "t": ", as amended by HB 212 (2021)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "All plastic film carryout bags, any thickness"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "No: \"store\" excludes restaurants"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jul 1, 2022"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Maine"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "38 MRSA 1611",
-        "href": "https://legislature.maine.gov/statutes/38/title38sec1611.html"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use bags other than recycled paper or reusable (plastic at least 4 mil)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes for the ban; restaurants are exempt from the fee"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "2021"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "New Jersey"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "P.L. 2020, c. 117",
-        "href": "https://pub.njleg.state.nj.us/Bills/2020/PL20/117_.PDF"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic film bags at any thickness; paper too in grocery stores of 2,500 sq ft or more"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, food service businesses are named; bags only for food prepared to order are exempt"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "May 4, 2022"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "New York"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "ECL 27-2801",
-        "href": "https://dec.ny.gov/environmental-protection/recycling-composting/bag-waste-reduction-law"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic carryout bags at any thickness"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "No: restaurant takeout and delivery bags are expressly exempt"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Mar 1, 2020"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Oregon"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "SB 551 (2025)",
-        "href": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB551"
-       },
-       {
-        "t": ", ORS 459A"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use bags now; from 2027, all plastic film checkout bags, 4 mil included"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes; restaurants may give recycled paper bags free"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2027 step"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Rhode Island"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "RIGL 23-19.18",
-        "href": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-19.18/23-19.18-2.htm"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Bags other than reusable (plastic at least 4 mil) or recyclable paper"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes; restaurant paper bags skip the paper spec"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "2024"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Vermont"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "10 VSA 6691",
-        "href": "https://legislature.vermont.gov/statutes/section/10/159/06691"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastic carryout bags"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, food service establishments are named"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jul 1, 2020"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Washington"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "RCW 70A.530",
-        "href": "https://ecology.wa.gov/bag-ban"
-       },
-       {
-        "t": ", as amended by ESHB 1293 (2025)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastic bags; film reusables must be 2.25 mil with 40% recycled content, 4 mil from 2028"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, takeout and delivery included"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Oct 1, 2021; 4 mil Jan 1, 2028"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Hawaii"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "County ordinances, e.g. "
-       },
-       {
-        "t": "Honolulu",
-        "href": "https://www.honolulu.gov/env/ref/plastic-bag-ban/"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags, compostable plastic included; film under 10 mil isn't \"reusable\""
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Unclear"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Honolulu 2015, tightened 2020"
-       }
-      ]
-     ]
-    ]
-   }
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Montgomery County, Maryland, banned plastic carryout bags from Jan 1, 2026. Paper takeout and delivery bags there are exempt from its 10¢ tax. Maryland has no statewide bag law."
-   }
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "At least ten states bar cities from banning bags: Arizona, Florida, Idaho, Michigan, Minnesota (bans only, not fees), Mississippi, Missouri, North Dakota, Oklahoma and Tennessee."
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Europe and the UK"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Most of Europe charges for bags rather than banning them, so the charges are in the next section. These are the outright bans and material rules:"
-   }
-  ]
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "Market"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Rule"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "What's banned or required"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Takeaway covered?"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "EU"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "PPWR",
-        "href": "http://publications.europa.eu/resource/celex/32025R0040"
-       },
-       {
-        "t": " art. 25 and Annex V point 6"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Very lightweight bags (under 15 µm), except for hygiene or loose food"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2030"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "EU"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "PPWR art. 25 and Annex V point 3"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastic packaging, bags included, for food eaten on site"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Dine-in only"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2030"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "EU"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "PPWR art. 34"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Each country must hold lightweight bag use to 40 a person a year"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Through national measures"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Dec 31, 2025, then yearly"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Austria"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "AWG 2002 art. 13j",
-        "href": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002086&Paragraf=13j"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "All plastic carrier bags, except home-compostable bags under 15 µm and woven reusables"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2020"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Belgium"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Wallonia "
-       },
-       {
-        "t": "AGW 6 Jul 2017",
-        "href": "https://wallex.wallonie.be/eli/arrete/2017/07/06/2017204145/2017/08/21"
-       },
-       {
-        "t": "; Brussels, Brudalex"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastic bags; reusable means at least 60 µm in Wallonia"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "2016 to 2018"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Bulgaria"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Decree 354/2021",
-        "href": "https://faolex.fao.org/docs/pdf/bul207012.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Bags under 25 µm"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2022"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Croatia"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "ZGO NN 84/21",
-        "href": "https://narodne-novine.nn.hr/clanci/sluzbeni/2021_07_84_1554.html"
-       },
-       {
-        "t": " art. 17"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Lightweight bags, compostable included; very lightweight bags only for unpackaged food"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, fast-food outlets are named"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2022"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Cyprus"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "KDP 68/2022",
-        "href": "https://www.mof.gov.cy/mof/gpo/gazette.nsf/6261D3004C850749C22587ED0026E41A/$file/5669%2018%202%202022%20PARARTIMA%203o%20MEROS%20I.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Thin bags under 50 µm, replacing the old €0.05 charge"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Likely"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Feb 18, 2023"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Denmark"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Environmental Protection Act 51a",
-        "href": "https://www.retsinformation.dk/eli/lta/2024/1093/pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags under 30 µm, except handle-less bags under 15 µm"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2021"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "France"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Environment Code L.541-15-10 ("
-       },
-       {
-        "t": "summary",
-        "href": "https://www.justice.fr/fiche/produits-plastique-interdits"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastic checkout bags; other bags only if home-compostable and 60% bio-based"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "2016; 60% step Jan 1, 2025"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Germany"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "VerpackDG art. 12",
-        "href": "https://www.gesetze-im-internet.de/verpackdg/__12.html"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Lightweight bags under 50 µm; thin bags only for hygiene or loose food"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "2022; narrowed Aug 12, 2026"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Hungary"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Decree 301/2021",
-        "href": "https://njt.jog.gov.hu/jogszabaly/2021-301-20-22"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Lightweight bags (15 to 50 µm) unless biodegradable"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jul 1, 2021"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Italy"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Legislative decree 152/2006 art. 226-bis",
-        "href": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-03;152~art226bis"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Lightweight bags must be compostable (EN 13432); very lightweight bags also at least 60% renewable"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "2017; 60% since 2021"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Latvia"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Packaging Law art. 12¹",
-        "href": "https://likumi.lv/ta/id/57207-iepakojuma-likums"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Conventional lightweight plastic bags, replaced by paper, natural fiber or bioplastic"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2025"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Malta"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "S.L. 117.40",
-        "href": "https://legislation.mt/eli/sl/117.40/20210120/eng/pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Any supply of bags under 50 µm unless compostable or reusable"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, phone and web orders included"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2022"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Spain"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "RD 293/2018",
-        "href": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-6651"
-       },
-       {
-        "t": " art. 4"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Lightweight bags unless compostable; bags of 50 µm or more need 50% recycled content"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, home delivery included"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2021"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Wales"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use Plastic Products Act 2023",
-        "href": "https://www.legislation.gov.uk/asc/2023/2/data.xml"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags of 49 µm or less"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, unpackaged-food bags exempt"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Enacted, not yet in force"
-       }
-      ]
-     ]
-    ]
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Rest of the world"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Outside the US and Europe, bans are blunter: many cover plastic bags of any thickness. Markets split sharply on compostable bags. India, Mexico City, Tasmania and the ACT exempt them. New South Wales, Victoria, Western Australia, New Zealand, Tanzania and the UAE ban them as plastic."
-   }
-  ]
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "Market"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Rule"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "What's banned"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Takeout covered?"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Compostable bags"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "India"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "PWM Rules, G.S.R. 571(E)",
-        "href": "https://faolex.fao.org/docs/pdf/IND225108.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Carry bags under 120 µm; non-woven bags under 60 GSM. Any new national ban needs 10 years' notice"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "75 µm Sep 30, 2021; 120 µm Dec 31, 2022"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Exempt if certified; biodegradable too since "
-       },
-       {
-        "t": "G.S.R. 201(E) of 2024",
-        "href": "https://moef.gov.in/storage/tender/GSR201(E)-[14032024]-Plastic-Waste-Mangement-Rules-2024.pdf"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "India: Tamil Nadu"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "G.O. (Ms) 84 of 2018",
-        "href": "https://api.sci.gov.in/supremecourt/2019/25774/25774_2019_8_1501_47917_Judgement_20-Oct-2023.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic carry bags of any thickness"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2019"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Exempt"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "India: Maharashtra"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic and Thermocol Notification 2018",
-        "href": "https://www.mpcb.gov.in/sites/default/files/plastic-waste/rules/plasticwasteenglish119102020.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags of any thickness; non-woven under 60 GSM"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, hotels and caterers named"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "2018"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Not allowed for retail or takeout"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "China"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "NDRC 2020 No. 80",
-        "href": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
-       },
-       {
-        "t": " and the "
-       },
-       {
-        "t": "2020 No. 1146 annex",
-        "href": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202007/P020200717330031358767.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Non-degradable bags in malls, supermarkets, pharmacies and restaurant takeout, by city tier; bags under 25 µm nationwide"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, takeout is named"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Cities 2020, prefecture cities 2022, wet markets end of 2025"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Degradable bags are the promoted alternative"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "China: Hainan"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Special zone regulation ("
-       },
-       {
-        "t": "MEE",
-        "href": "https://www.mee.gov.cn/ywgz/zcghtjdd/sthjzc/202212/t20221216_1008092.shtml"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "All non-biodegradable bags and food-service ware"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Dec 1, 2020"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Only certified biodegradable, with logo and trace code"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "South Korea"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Resource Recycling Act rule, Annex 2",
-        "href": "https://www.law.go.kr/LSW/flDownload.do?flSeq=150548343&bylClsCd=110201"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Bags banned at convenience stores, bakeries and large stores; restaurants may not give them free"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurants must charge"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Nov 24, 2022; not enforced since Nov 2023"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Allowed to Dec 31, 2028"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Indonesia"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "KLHK Reg. P.75/2019",
-        "href": "https://jdih.kemenkoinfra.go.id/dokumen/file/permen-lhk/p_75_2019_peta_jalan_sampah_menlhk.pdf"
-       },
-       {
-        "t": "; Jakarta "
-       },
-       {
-        "t": "Pergub 142/2019",
-        "href": "https://jdih.jakarta.go.id/link/download-fulltext/3851"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "National roadmap: single-use plastic bags, restaurants and cafes named. Jakarta: single-use bags in malls, stores and markets"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "National: yes. Jakarta: mall tenants only"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jakarta Jul 1, 2020; national Jan 1, 2030"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jakarta: reusable bags only"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Malaysia"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "State rules, e.g. "
-       },
-       {
-        "t": "Penang",
-        "href": "https://www.pgc.com.my/?p=2967"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags, fast-food restaurants named"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Penang Sep 1, 2025; Perak Mar 1, 2026"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Kuala Lumpur, Putrajaya and Labuan require certified compostable bags"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Philippines: Quezon City"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Ordinance SP-2868",
-        "href": "https://quezoncity.gov.ph/qc-to-resume-ban-on-plastic-bags-single-use-plastics/"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags; paper bags too from 2022"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, fast-food chains named"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Mar 1, 2021"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Not addressed"
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Vietnam"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Decree 08/2022 art. 64",
-        "href": "https://faolex.fao.org/docs/pdf/vie212268.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Making or importing non-biodegradable bags under 50 µm and 50 × 50 cm; all non-biodegradable packaging after 2030"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Not named"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2026"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Outside the ban"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Paper carryout bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Kraft paper"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Legal almost everywhere, but charged in a growing list (Denmark, Portugal, Luxembourg, Iceland, Scotland, Wales, Northern Ireland, US states). Banned as single-use in the UAE since 2026, in Dubai since 2024 and in Quezon City"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Pakistan: Punjab"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Fabric or non-woven bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Non-woven PP, cotton, PET"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The reusable default under most bans; some laws set a minimum weight or a wash test"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "SUP Regulations 2023",
-        "href": "https://epd.punjab.gov.pk/system/files/Plastic%20Regulations-2023.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Carry bags under 75 µm or under 20% recycled content; to-go food boxes banned"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jun 7, 2023"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Not addressed"
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Australia: NSW, Victoria, Tasmania, NT"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "e.g. "
-       },
-       {
-        "t": "NSW EPA",
-        "href": "https://www.epa.nsw.gov.au/Your-environment/Plastics/About-the-bans"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Compostable film bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PBAT, PLA, starch blends"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Required in Italy, Spain (lightweight bags), Uruguay, Mexico City and Brasília. Banned as plastic in NSW, Victoria, Western Australia, New Zealand, British Columbia, Nova Scotia, Honolulu, Jamaica, Samoa and the UAE"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags with handles of 35 µm or less"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "NSW Jun 1, 2022; others 2011 to 2019"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Banned in NSW and Victoria; exempt if certified in Tasmania and NT"
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Australia: WA, SA, ACT"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "e.g. "
-       },
-       {
-        "t": "SA guideline",
-        "href": "https://www.replacethewaste.sa.gov.au/guideline-bags-and-tags"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "All plastic carry bags with handles, thick ones and plastic-laminated paper included; sewn non-woven PP of 90 g/m² or more allowed"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oxo-degradable bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Film with additives"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Banned in the EU, Ecuador, Tunisia, Albania, Georgia, Ukraine, New Zealand and Türkiye (from 2028); required in Saudi Arabia"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "WA Jul 1, 2022; ACT Jan 1, 2024; SA Sep 1, 2024"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Banned in WA; exempt if certified in SA and the ACT"
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Australia: Queensland"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Waste Reduction and Recycling Act s 99B",
-        "href": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-06-16/act-2011-031"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Film bags must be at least 35 µm, 80% recycled and good for 125 uses"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "2018; current rule date unconfirmed"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Allowed if certified and durable"
-       }
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "A mil is a thousandth of an inch (25.4 µm). US laws use mils; most others use microns."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Bans and restrictions by region"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Outside North America, a bag ban is the norm, not the exception. Most of Africa, the Gulf and the Pacific ban plastic carrier bags at any thickness. Europe and the rich Asian markets mostly charge for them instead. The US is split: 11 states ban bags, 21 stop their cities from doing so."
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Each table lists the rule that hits a carryout bag today and any dated change. \"Takeout\" says whether it reaches restaurants, takeout and delivery. Charges and taxes are in the next section."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "North America"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Canada bans plastic checkout bags nationally; the US leaves bags to states and cities, and 21 states stop their cities from acting. Restaurant takeout is the dividing line. Canadian provinces and most US states with a law cover it; California, New York, Colorado and Delaware leave it out."
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "US states with a statewide bag law",
+     "b": 1
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "State"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "New Zealand"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "California"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SB 1053 (2024)",
+         "href": "https://calrecycle.ca.gov/plastics/bagrequirements/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Covered stores may give only recycled paper bags, curbside and delivery included; 50% recycled content from 2028"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No: grocery, pharmacy and large convenience stores only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic and Related Products Regulations 2022",
-        "href": "https://faolex.fao.org/docs/pdf/nze208678.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastic shopping bags; produce bags from 2023"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jul 1, 2019; produce bags Jul 1, 2023"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Banned as plastic"
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Canada"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "SOR/2022-138",
-        "href": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-138/FullText.html"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic checkout bags, defined by a durability test, not thickness"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colorado"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "HB21-1162",
+         "href": "https://content.leg.colorado.gov/sites/default/files/documents/2021A/bills/2021a_1162_enr.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic bags in stores"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No: restaurants serving individual portions are exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2024"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, takeout bags named in guidance"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Sale Dec 20, 2023; upheld on appeal Jan 30, 2026 ("
-       },
-       {
-        "t": "ECCC",
-        "href": "https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/reduce-plastic-waste/single-use-plastic-overview.html"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Treated as plastic"
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Mexico City"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Solid Waste Law art. 25 XI BIS",
-        "href": "https://paot.org.mx/centro/leyes/df/pdf/2025/LEY%20DE%20RESIDUOS%20SOLIDOS%20DE%20LA%20CIUDAD%20DE%20MEXICO%2024102025.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Non-compostable bags at any point of sale"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2020"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Allowed"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Connecticut"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CGS 22a-246a",
+         "href": "https://codes.findlaw.com/ct/title-22a-environmental-protection/ct-gen-st-sect-22a-246a/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic checkout bags under 4 mil"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2021"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Chile"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Ley 21.100",
-        "href": "https://faolex.fao.org/docs/pdf/chi183269.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic commerce bags, free or sold, e-commerce delivery included"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Large firms Feb 3, 2019; all Aug 3, 2020"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Bio-based bags appear to fall outside"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Delaware"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "7 Del. C. 6099A",
+         "href": "https://delcode.delaware.gov/title7/c060/sc09/index.html"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "All film carryout bags; reusables must be washable fabric"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No: \"store\" excludes restaurants"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2022"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Colombia"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Ley 2232 of 2022",
-        "href": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/ley_2232_2022.htm"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Maine"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "38 MRSA 1611",
+         "href": "https://legislature.maine.gov/statutes/38/title38sec1611.html"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags other than recycled paper or reusable (plastic at least 4 mil)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes; restaurants exempt from the 5¢ fee"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Apr 22, 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Checkout bags except reusable; bags and containers for takeout liquids from 2030"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Jul 7, 2024; takeout 2030"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Allowed if certified"
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Peru"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Ley 30884",
-        "href": "https://faolex.fao.org/docs/pdf/per185435.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Bags under 50 µm or 900 cm² (2019); all non-reusable bags (2021)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, online sales included"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Dec 2019; Dec 2021"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Certified biodegradable bags are tax-exempt"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Jersey"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "P.L. 2020, c. 117",
+         "href": "https://pub.njleg.state.nj.us/Bills/2020/PL20/117_.PDF"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags at any thickness; paper too in grocery stores of 2,500 sq ft or more"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly: bags only for food prepared to order are exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "May 4, 2022"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Ecuador"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastics law 2020",
-        "href": "https://faolex.fao.org/docs/pdf/ecu200078.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Carry bags need 60% recycled content; free bags banned, delivery included"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "60% from Dec 21, 2024"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Taxed at half rate"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New York"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ECL 27-2801",
+         "href": "https://dec.ny.gov/environmental-protection/recycling-composting/bag-waste-reduction-law"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carryout bags at any thickness"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No: restaurant takeout and delivery bags are exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mar 1, 2020"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Brazil"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oregon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SB 551 (2025)",
+         "href": "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB551/Enrolled"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Today single-use bags; from 2027 only recycled paper (40% recycled), reusable bags included in the ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes; restaurants may give paper free"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2027 step"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Rio de Janeiro "
-       },
-       {
-        "t": "Lei 5.502",
-        "href": "https://faolex.fao.org/docs/pdf/bra179221.pdf"
-       },
-       {
-        "t": "; "
-       },
-       {
-        "t": "São Paulo city Lei 15.374",
-        "href": "https://legislacao.prefeitura.sp.gov.br/leis/lei-15374-de-18-de-maio-de-2011"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Rio: replacement bags over 51% renewable. São Paulo: plastic bags"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "São Paulo 2011; Rio 2019 to 2020"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Required in Rio; São Paulo bans \"biodegradable\" labels"
-       }
-      ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Kenya"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Gazette Notice 2356/2017",
-        "href": "https://faolex.fao.org/docs/pdf/ken165294.pdf"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "All plastic carrier and flat bags; non-woven bags need NEMA approval"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Aug 28, 2017"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Rhode Island"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "RIGL 23-19.18",
+         "href": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-19.18/23-19.18-2.htm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Only reusable (plastic at least 4 mil) or recyclable paper bags; no plastic bags for delivery"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes; restaurant paper bags skip the paper spec"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2024"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Unclear under 2024 rules"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vermont"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10 VSA 6692",
+         "href": "https://legislature.vermont.gov/statutes/section/10/159/06692"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic carryout bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, food service named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2020"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Rwanda, Tanzania"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Washington"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "RCW 70A.530",
+         "href": "https://ecology.wa.gov/bag-ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic bags; film reusables 2.25 mil and 40% recycled, rising to 4 mil"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, takeout and delivery included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2021; 4 mil Jan 1, 2028"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Rwanda Law 17/2019",
-        "href": "https://rwandalii.org/akn/rw/act/law/2019/17/eng@2019-09-23"
-       },
-       {
-        "t": "; "
-       },
-       {
-        "t": "Tanzania GN 291/2022",
-        "href": "https://faolex.fao.org/docs/pdf/tan215725.pdf"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Cities and counties that matter to a chain",
+     "b": 1
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Place"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "All plastic carry bags; Rwanda bans takeaway containers too"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Chicago"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "15¢ tax on every paper or plastic checkout bag, store keeps 1¢ ("
+        },
+        {
+         "t": "secondary",
+         "href": "https://taxnews.ey.com/news/2026-0384-chicago-fy26-budget-bill-increases-various-taxes-creates-new-social-media-amusement-tax"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "San Francisco"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "25¢ minimum on every compliant checkout bag",
+         "href": "https://www.sfenvironment.org/zero-waste-restaurants-and-cafes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "2019"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Honolulu"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags banned, compostable included",
+         "href": "https://www.honolulu.gov/env/ref/plastic-bag-ban/"
+        },
+        {
+         "t": "; 15¢ on other bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Rwanda by permit only; banned in Tanzania"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Philadelphia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags of any thickness",
+         "href": "https://www.phila.gov/programs/plastic-bag-ban/frequently-asked-questions/"
+        },
+        {
+         "t": "; paper needs 40% recycled"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, restaurants and delivery named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Oct 1, 2021"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Uganda"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Boston"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags banned",
+         "href": "https://boston.gov/departments/environment/understanding-plastic-bag-ordinance"
+        },
+        {
+         "t": "; 5¢ on others"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, restaurants named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Dec 14, 2018"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "National Environment Act s 76",
-        "href": "https://faolex.fao.org/docs/pdf/uga192395.pdf"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Montgomery County, MD"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags banned",
+         "href": "https://montgomerycountymd.gov/bag/retailers.html"
+        },
+        {
+         "t": "; 10¢ tax on paper"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No: restaurant paper bags exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "PE and PP bags of 30 µm or less"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Baltimore"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "5¢ surcharge on every bag",
+         "href": "https://codes.baltimorecity.gov/us/md/cities/baltimore/code/28/32-3"
+        },
+        {
+         "t": ", plastic banned"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Likely yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Oct 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Massachusetts' statewide ban and 10¢ paper fee passed the Senate on Apr 15, 2026 and awaits the House. The 21 states that bar local bag rules are Arizona, Arkansas, Florida, Idaho, Indiana, Iowa, Michigan, Minnesota (bans only), Mississippi, Missouri, Montana, Nebraska, North Carolina, North Dakota, Ohio (fees only), Oklahoma, South Dakota, Tennessee, Texas (by court ruling), West Virginia and Wisconsin."
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Canada and Mexico",
+     "b": 1
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Jun 27, 2019"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Canada"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SOR/2022-138",
+         "href": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-138/FullText.html"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic checkout bags unless they pass a 100-use durability test"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Sale Dec 20, 2023; export Dec 20, 2025"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Outside the ban"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "British Columbia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-Use and Plastic Waste Prevention Regulation",
+         "href": "https://www2.gov.bc.ca/assets/gov/environment/waste-management/recycling/recycle/shopping_bags_regulation_factsheet.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags, compostable included; paper must be 40% recycled and cost at least $0.25, reusables $2"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes; drive-through paper bags exempt from the fee"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 15, 2024"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "South Africa"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nova Scotia, PEI, Newfoundland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "NS Plastic Bags Reduction Act",
+         "href": "https://nslegislature.ca/sites/default/files/legc/statutes/plastic%20bags%20reduction.pdf"
+        },
+        {
+         "t": " and equivalents"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic checkout bags, compostable included; NS and PEI name takeout bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2019 to 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "GN 317/2021",
-        "href": "https://www.gov.za/sites/default/files/gcis_document/202104/44421gon317.pdf"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Montréal, Edmonton, Regina, Toronto"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "City by-laws"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Montréal bans all plastic bags; Edmonton charges $0.25 paper and $2 reusable; Toronto must accept customers' bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2022 to 2024"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags under 24 µm; recycled content 75% now, 100% from Jan 1, 2027"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Mexico City"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Solid Waste Law art. 25 XI BIS",
+         "href": "https://paot.org.mx/centro/leyes/df/pdf/2025/LEY%20DE%20RESIDUOS%20SOLIDOS%20DE%20LA%20CIUDAD%20DE%20MEXICO%2024102025.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags at any point of sale unless compostable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Mexican states"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Chiapas, Colima, Nuevo León, Puebla, Quintana Roo, Yucatán and others"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State bans, several naming restaurants"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mostly yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Various"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "100% step Jan 1, 2027"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Mexico has no federal bag rule. A Senate-passed reform from Nov 18, 2021 still sits in the lower house."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Latin America and the Caribbean"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Latin America bans and taxes at the same time. Chile bans plastic commerce bags outright, Uruguay allows only certified compostable bags, and Peru, Colombia and Ecuador tax every bag handed out. Central America north of Costa Rica, Trinidad and Venezuela have no bag rule."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Levied like plastic"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Chile"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ley 21.100",
+         "href": "https://www.bcn.cl/leychile/navegar?idNorma=1121380"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Petroleum-based plastic bags at any shop, free or sold, online delivery included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Large firms Feb 3, 2019; all Aug 3, 2020"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "UAE"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uruguay"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ley 19.655 and Decreto 3/019",
+         "href": "https://www.impo.com.uy/bases/decretos/3-2019"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Only certified compostable or biodegradable bags, never free; shops must also sell reusable bags (non-woven at least 60 g/m²)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jun 30, 2019"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Federal resolution 380/2022; Dubai "
-       },
-       {
-        "t": "Resolution 124/2023",
-        "href": "https://dlp.dubai.gov.ae/Legislation%20Reference/2023/Executive%20Council%20Resolution%20No.%20%28124%29%20of%202023%20Regulating%20the%20Use%20of%20Single-use%20Products.html"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Peru"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ley 30884",
+         "href": "https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/1122664-30884"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 50 µm or 900 cm² (2019); all non-reusable polymer bags (2021); bags charged at least market price"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, service businesses included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Dec 19, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastic bags from 2024; single-use bags of any material, paper included, from 2026. Dubai: bags under 57 µm"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colombia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ley 2232 of 2022",
+         "href": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic bags at the till unless reusable; bags for takeout liquids from 2030"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 8, 2024"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Yes, Dubai names restaurants and delivery"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ecuador"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastics law 2020",
+         "href": "https://faolex.fao.org/docs/pdf/ecu200078.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Carry bags need 60% recycled content; no free bags in shops or home delivery; oxo bags banned"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, franchisees named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "60% from Dec 21, 2024"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Jan 1, 2024; Jan 1, 2026"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Costa Rica"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ley 9786",
+         "href": "https://www.binasss.sa.cr/opac-ms/media/digitales/Ley%20para%20combatir%20la%20contaminaci%c3%b3n%20por%20pl%c3%a1stico%20y%20proteger%20el%20ambiente.pdf"
+        },
+        {
+         "t": " art. 4"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags at shops unless certified low-impact reusable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Aug 20, 2024 (secondary)"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Banned"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Panama"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ley 1 of 2018",
+         "href": "https://faolex.fao.org/docs/pdf/pan189936.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Polyethylene bags in supermarkets and shops; reusable bags instead"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 20, 2020"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Saudi Arabia"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Paraguay"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ley 5414/2015",
+         "href": "https://faolex.fao.org/docs/pdf/par159671.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use polyethylene bags replaced by certified reusable, recycled or biodegradable bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Nov 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "SASO technical regulation"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Argentina: Buenos Aires"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Province Ley 13.868",
+         "href": "https://normas.gba.gob.ar/ar-b/ley/2008/13868/2999"
+        },
+        {
+         "t": "; "
+        },
+        {
+         "t": "City Res. 29/APRA/2018",
+         "href": "https://boletinoficial.buenosaires.gob.ar/normativaba/norma/398943"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Province: polyethylene bags in shops. City: plastic bags at supermarkets only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly in the province; no in the city"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2010; 2018"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Disposable PE and PP up to 250 µm must be oxo-biodegradable"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Brazil"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rio de Janeiro state Lei 5.502",
+         "href": "https://faolex.fao.org/docs/pdf/bra179221.pdf"
+        },
+        {
+         "t": "; "
+        },
+        {
+         "t": "São Paulo city Lei 15.374",
+         "href": "https://legislacao.prefeitura.sp.gov.br/leis/lei-15374-de-18-de-maio-de-2011"
+        },
+        {
+         "t": "; Brasília Lei 6.864/2021"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rio: PE and PP bags, replaced by bags over 51% renewable. São Paulo: plastic bags. Brasília: only biodegradable or compostable bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rio 2019; São Paulo 2015; Brasília 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Yes"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Dominican Republic"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ley 98-25",
+         "href": "https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/98-25.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No free plastic bags; bag makers must join a take-back scheme"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Dec 16, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "2017"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahamas"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Control of Plastic Pollution Act 2019",
+         "href": "https://elaw.org/wp-content/uploads/archive/attachments/publicresource/BS_20Dec2019.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Non-compostable checkout bags; compostable bags sold for $0.25 to $1.00"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Oxo is required; compostable not addressed"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Barbados"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Control of Disposable Plastics Act 2019",
+         "href": "https://faolex.fao.org/docs/pdf/bar218853.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Petroleum-based single-use plastic bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Apr 1, 2020"
+        }
+       ]
       ]
      ]
-    ]
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 2,
-  "text": "Fees and charges"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "For a bag, the till charge is the cost that counts. Producer fees on a paper sack come to well under a cent in the US. Customer charges run from 5¢ in US states to 25p in Northern Ireland and DKK 4 in Denmark."
-   }
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Who keeps the money matters as much as the amount. Where the retailer keeps it, the charge is a price floor the brand can pass through. Where it's a state levy, the outlet collects, records and remits it, and in a franchise system that outlet is the franchisee."
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Charges per bag: United States"
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "Market"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Belize"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Pollution from Plastics Regulations",
+         "href": "https://faolex.fao.org/docs/pdf/BLZ223187.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic carrier bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Sale banned Feb 28, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags charged"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jamaica"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic Packaging Prohibition Order",
+         "href": "https://www.nepa.gov.jm/sites/default/files/2019-11/Proc_2_Plastic_Packaging.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PE and PP bags up to 60 µm, compostable included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Rate"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Bolivia couldn't be confirmed; La Paz runs campaigns only."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "European Union"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "EU law caps lightweight bags at 40 per person a year and leaves the method to each country. Half of the 27 ban thin plastic bags outright; the rest make customers pay for them. The next EU-wide step is Jan 1, 2030, when very lightweight bags go except for hygiene and loose food."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Who keeps it"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "EU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PPWR",
+         "href": "http://publications.europa.eu/resource/celex/32025R0040"
+        },
+        {
+         "t": " art. 34"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Countries must hold lightweight bags (under 50 µm) to 40 a person a year, by bans, charges or both"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Through national rules"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Dec 31, 2025, then yearly"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurants"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "EU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PPWR art. 25, Annex V point 6"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Very lightweight bags (under 15 µm), except for hygiene or loose food"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2030"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Washington"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "EU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PPWR art. 25, Annex V point 3"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic packaging, bags included, for food eaten on site"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Dine-in only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2030"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Paper bags of 882 cu in or more; film reusables"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Austria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "AWG 2002 § 13j",
+         "href": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002086&Paragraf=13j"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier bags of any thickness, except home-compostable very light bags and sewn reusables"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "8¢ paper, 12¢ film from Jan 1, 2026; plus a 4¢ penalty on film of 4 mil or more to Dec 31, 2027"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Belgium"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Wallonia AGW 2017",
+         "href": "https://wallex.wallonie.be/eli/arrete/2017/07/06/2017204145/2017/08/21"
+        },
+        {
+         "t": "; "
+        },
+        {
+         "t": "Brussels",
+         "href": "https://document.environnement.brussels/opac_css/elecfile/FOLD_20180525_Plastic_zakjes_pro_FR"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Wallonia: single-use plastic bags; reusable means 60 µm and 20 uses. Brussels: all bags under 50 µm. Flanders only bans free bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2016 to 2018"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer; the penalty goes to the state"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bulgaria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Decree 354/2021",
+         "href": "https://faolex.fao.org/docs/pdf/bul207012.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 25 µm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Nov 2, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Covered; small paper sacks need no charge"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Croatia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ZGO NN 84/21",
+         "href": "https://narodne-novine.nn.hr/clanci/sluzbeni/2021_07_84_1554.html"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Lightweight bags under 50 µm, compostable included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2022"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Colorado"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cyprus"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "KDP 68/2022",
+         "href": "https://www.cylaw.org/KDP/data/2022_1_68.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Supplying bags under 50 µm, \"biodegradable\" included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Feb 18, 2023"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Paper bags over 30 lb basis weight"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Denmark"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environmental Protection Act",
+         "href": "https://www.retsinformation.dk/eli/lta/2024/1093/pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags under 30 µm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "10¢ minimum; cities may set more"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "France"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Decree 2016-379",
+         "href": "https://www.legifrance.gouv.fr/eli/decret/2016/3/30/DEVP1521486D/jo/texte"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic checkout bags; other bags only if home-compostable and 60% bio-based"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2016; 60% step Jan 1, 2025"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Store keeps 40%, 60% goes to the city or county"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Germany"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "VerpackDG § 12",
+         "href": "https://www.gesetze-im-internet.de/verpackdg/__12.html"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Lightweight bags under 50 µm; very light bags only for hygiene or loose food"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2022; narrowed Aug 12, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Most are exempt"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Greece"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Law 4819/2021",
+         "href": "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC211896/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier bags need 30% recycled content"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2025"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "California"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Hungary"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Decree 301/2021",
+         "href": "https://net.jogtar.hu/jogszabaly?docid=A2100301.KOR"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Lightweight bags of 15 to 50 µm unless biodegradable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Recycled paper bags"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Italy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environmental Code art. 226-bis",
+         "href": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-03;152~art226bis"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Lightweight bags only if compostable (EN 13432); reusable plastic bags 100 to 200 µm with 10% to 30% recycled content"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2017"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "10¢ minimum"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Latvia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Packaging Law art. 12¹",
+         "href": "https://likumi.lv/ta/id/57207-iepakojuma-likums"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Lightweight plastic bags replaced by paper, natural fiber or bioplastic"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2025"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Store"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Malta"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "S.L. 117.40",
+         "href": "https://legislation.mt/eli/sl/117.40/20210120/eng/pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Supplying bags under 50 µm, unless compostable or reusable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Only covered stores"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Romania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Law 249/2015 art. 5 ("
+        },
+        {
+         "t": "consolidation",
+         "href": "https://www.rubinian.com/legea-249-2015-gestionarea-ambalajelor-si-a-deseurilor-de-ambalaje"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thin bags with handles under 50 µm; only reusable bags may be sold"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2019"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Vermont"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Spain"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "RD 293/2018",
+         "href": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-6651"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Lightweight bags unless compostable; bags of 50 µm or more need 50% recycled content"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Paper bags over 30 lb basis weight"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "The other twelve member states regulate by price, not by ban: Czechia, Estonia, Finland, Ireland, Lithuania, Luxembourg, the Netherlands, Poland, Portugal, Slovakia, Slovenia and Sweden. Belgium's federal ban was annulled in Jan 2024; its replacement is still a draft."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "UK, Türkiye and wider Europe"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "The UK charges rather than bans: Wales enacted a ban in 2023 but hasn't brought it into force. Outside the EU, the Balkans and the Caucasus have moved furthest. Albania, Georgia, Iceland and North Macedonia ban plastic carrier bags; Montenegro, Ukraine and Moldova ban thin ones."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "10¢ minimum"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "UK nations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "England",
+         "href": "https://www.legislation.gov.uk/uksi/2015/776/schedule/2"
+        },
+        {
+         "t": ", "
+        },
+        {
+         "t": "Scotland",
+         "href": "https://www.legislation.gov.uk/ssi/2014/161/data.xml"
+        },
+        {
+         "t": ", "
+        },
+        {
+         "t": "Wales",
+         "href": "https://www.legislation.gov.uk/wsi/2010/2880/regulation/6"
+        },
+        {
+         "t": ", "
+        },
+        {
+         "t": "Northern Ireland",
+         "href": "https://www.legislation.gov.uk/nisr/2022/33/made"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Charges only (next section). Wales lists plastic bags of 49 µm or less as banned, but that entry isn't in force"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly: bags holding only unwrapped food are exempt; NI exempts hot-food bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Charges 2011 to 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Store or food service establishment"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Türkiye"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-Use Plastics Regulation",
+         "href": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No free bags at a fixed state price; producers of bags under 50 µm must run awareness campaigns; oxo bags banned"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, restaurants and cafes named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Dec 5, 2026; oxo Jul 1, 2028"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Covered"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Albania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Waste law amendment",
+         "href": "https://faolex.fao.org/docs/pdf/alb210156.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier bags under 70 µm per side, and oxo bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jun 1, 2022"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Oregon"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Georgia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Technical Regulation on bags",
+         "href": "https://matsne.gov.ge/ka/document/view/4622676"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier bags except certified compostable or 50 µm and larger"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Apr 1, 2019"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Recycled paper (retail); 4 mil film until 2027"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Iceland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Government notice",
+         "href": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2019-05-07-Althingi-samthykkir-log-sem-banna-plastburdarpoka-"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier bags of any thickness; no free bags of any material since 2019"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "5¢ minimum"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "North Macedonia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Packaging Law",
+         "href": "https://faolex.fao.org/docs/pdf/mac209456.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier bags; only certified biodegradable bags, sold for MKD 15"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Montenegro"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Waste Management Law",
+         "href": "https://faolex.fao.org/docs/pdf/mne230606.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags of 15 to 50 µm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Apr 20, 2024"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurants may give paper free"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ukraine"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Law 1489-IX"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 50 µm and oxo bags; thicker bags may not be free"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, catering named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2021 to 2023"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Maine"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Moldova"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Law on internal trade"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 50 µm; no free bags since 2017"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Recycled paper and plastic reusables"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Switzerland: Geneva"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Cantonal law",
+         "href": "https://silgeneve.ch/legis/data/rsg_l1_20.htm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No free plastic bags at checkout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "5¢ minimum"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Norway, Russia, Belarus, Serbia and Bosnia cover bags through producer fees or reporting rather than bans or customer charges."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Middle East"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "The Gulf moved fastest in the last two years. The UAE has banned single-use bags of any material, paper included, since Jan 1, 2026. Oman reaches restaurants on Jul 1, 2027."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "UAE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ministerial Resolution 380/2022",
+         "href": "https://faolex.fao.org/docs/pdf/uae221657.pdf"
+        },
+        {
+         "t": " art. 4"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic bags, biodegradable included (2024); single-use bags of any material, paper included (2026). Shops must keep reusable bags on sale"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2024; Jan 1, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurants exempt from the fee"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "UAE: Dubai"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Executive Council Resolution 124/2023",
+         "href": "https://mediaoffice.ae/en/news/2023/december/31-12/hamdan-bin-mohammed-issues-resolution"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use bags of any material, paper included; ended the 25-fils charge. Fines AED 200 to 2,000"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, restaurants and delivery named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic Jan 1, 2024; all Jun 1, 2024"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "DC"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "UAE: Abu Dhabi"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environment Agency ban",
+         "href": "https://www.mediaoffice.abudhabi/en/environment/the-environment-agency-abu-dhabi-announces-ban-on-single-use-plastic-bags-from-june-2022/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jun 1, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Paper and plastic carryout bags"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oman"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environment Authority Decision 8/2024",
+         "href": "https://qanoon.om/p/2024/ea20240008/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 50 µm now; all plastic bags phased out by sector, restaurants and cafes last. Fines OMR 50 to 1,000"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, from Jul 1, 2027"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Feb 12, 2024; restaurants Jul 1, 2027"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "5¢"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahrain"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Resolution 7/2026",
+         "href": "https://www.gdnonline.com/Details/1399084/Bahrain-to-ban-single-use-plastic-bags-with-thickness-of-less-than-57-microns-from-August-20"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic bags under 57 µm, produce bags included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Aug 20, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Business keeps 1¢, the rest goes to the Anacostia River fund"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Qatar"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ministerial Decision 143/2022",
+         "href": "https://www.qna.org.qa/en/News-Area/News/2022-06/23/0037-ministry-of-municipality-announces-controls-for-single-use-plastic-bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic bags under 40 µm in all shops; permitted bags carry a reuse, recycle or biodegradable symbol"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Nov 15, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurant paper takeout bags are excluded"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Israel"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposable Carrier Bags Law 2016",
+         "href": "https://www.gov.il/BlobFolder/guide/plastic_bags_use/ar/waste_plastic_bag_law_2016.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 20 µm; large food chains must charge for 20 to 50 µm bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No: restaurant bags fall outside the definition"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2017"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "New York localities"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saudi Arabia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SASO degradable plastics regulation",
+         "href": "https://saso.gov.sa/ar/mediacenter/news/Pages/saso_news_1064.aspx"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastic bags must contain an oxo-biodegradable additive and carry the SASO logo"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Apr 14, 2017"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Paper bags in NYC, Suffolk, Tompkins, Albany County and others"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jordan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Regulation 45/2017",
+         "href": "https://leap.unep.org/en/countries/jo/national-legislation/regulations-biodegradable-plastic-shopping-bags-and-its"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Non-biodegradable and black plastic bags; multi-use bags of 50 µm or more exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2017"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "5¢"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Kuwait has no bag rule; Lebanon couldn't be confirmed. Saudi Arabia is the one market that requires oxo-degradable bags, which most others ban."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Africa"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "All 23 African markets checked have a bag rule, and 9 of them ban plastic carrier bags at any thickness. Every rule found reaches takeout, except where the law is silent. Ethiopia's grace period ended on Jan 31, 2026, and South Africa requires 100% recycled content from Jan 1, 2027."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "40% to the locality, the rest to the state"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Botswana"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Waste Management Regulations 2018",
+         "href": "https://leap.unep.org/sites/default/files/legislation/Waste%20Management%20Regulations%202018.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier and flat bags, except bread, bin and thin barrier bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Nov 1, 2018"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurant prepared-food bags are exempt"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cameroon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Joint order on non-biodegradable packaging",
+         "href": "https://faolex.fao.org/docs/pdf/cmr205197.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Non-biodegradable bags of 60 µm or less; thicker bags need a permit and labels"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Apr 24, 2014"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Montgomery County, MD"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Côte d'Ivoire"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Decree and order of 2014",
+         "href": "https://faolex.fao.org/docs/pdf/ivc132141.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ordinary plastic bags under 30 µm or unlabelled; biodegradable only with approval"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2014"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Paper and other carryout bags"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ethiopia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Proclamation 1383/2025",
+         "href": "https://faolex.fao.org/docs/pdf/eth240593.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastics, bags included, with no exemption for bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 31, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "10¢ from Jan 1, 2026"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kenya"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Gazette Notice 2356/2017",
+         "href": "https://faolex.fao.org/docs/pdf/ken165294.pdf"
+        },
+        {
+         "t": "; LN 181/2024"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "All plastic carrier and flat bags; since Nov 4, 2024 any plastic bag, non-woven PP included, needs NEMA approval and 30% recycled content"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Aug 28, 2017"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer keeps 5¢"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Malawi"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastics Regulations 2015",
+         "href": "https://faolex.fao.org/docs/pdf/mlw247545.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier and flat bags thinner than 60 µm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mar 20, 2015"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Takeout and delivery paper bags are exempt"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Mauritius"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Banning of Plastic Bags Regulations",
+         "href": "<https://environment.govmu.org/Documents/Legislations/2025/Environment%20Protection%20(Banning%20of%20Plastic%20Bags"
+        },
+        {
+         "t": "%20(Amendment)%20Regulations%202025.pdf>)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags of any type for carrying goods, non-woven PP included; compostable bags only if listed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mar 1, 2021; tightened Oct 1, 2025"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Virginia localities"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Morocco"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Law 77-15",
+         "href": "https://faolex.fao.org/docs/pdf/mor178274.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags at any thickness, given free or sold"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2016"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags under 4 mil, where adopted (Richmond from Jan 1, 2026)"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Mozambique"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Decree 16/2015",
+         "href": "https://faolex.fao.org/docs/pdf/moz148141.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 30 µm; bags may not be free and must be priced separately"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2015 to 2016"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "5¢"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nigeria: Lagos"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State single-use plastics ban",
+         "href": "https://www.channelstv.com/2025/07/01/lagos-enforces-single-use-plastic-ban/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Carrier bags under 40 µm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2025"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer keeps 1¢, the locality the rest"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Rwanda"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Law 17/2019",
+         "href": "https://faolex.fao.org/docs/pdf/rwa201553.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carry bags of any kind; home-compostable or woven PP only with a permit"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Sep 23, 2019"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Only grocery, convenience and drug stores"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Senegal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Law 2020-04",
+         "href": "https://faolex.fao.org/docs/pdf/sen200382.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Checkout plastic bags at any thickness, biodegradable included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Apr 20, 2020"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Chicago"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Seychelles"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restriction regulations 2017",
+         "href": "https://faolex.fao.org/docs/pdf/sey177684.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Every plastic bag except listed exempt uses"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2017"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Paper and plastic checkout bags"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Africa"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "GN 317/2021",
+         "href": "https://www.gov.za/sites/default/files/gcis_document/202104/44421gon317.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags below the VC 8087 spec (24 µm); 100% recycled content"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Spec 2003; 100% from Jan 1, 2027"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "7¢"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Tanzania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "GN 291/2022",
+         "href": "https://faolex.fao.org/docs/pdf/tan215725.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "All plastic carrier bags, any thickness"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2019; current rules May 6, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Store keeps 2¢"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Tunisia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Decree 2020-32",
+         "href": "https://faolex.fao.org/docs/pdf/tun195579.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 40 µm or 30 L, oxo bags; every permitted bag needs an Arabic marking"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurant takeout bags are excluded"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uganda"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "National Environment Act s 76",
+         "href": "https://faolex.fao.org/docs/pdf/uga192395.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PE and PP carrier bags of 30 µm or less; makers must run a buy-back"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2019"
+        }
+       ]
       ]
      ]
-    ]
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Charges per bag: Europe and the UK"
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "Market"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Zambia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SI 65/2018",
+         "href": "https://faolex.fao.org/docs/pdf/zam228997.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Carrier and flat bags below the Zambian standard; makers and retailers must register"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Feb 13, 2019"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags charged"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Zimbabwe"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SI 98/2010",
+         "href": "https://faolex.fao.org/docs/pdf/zim171720.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic packaging under 30 µm unless biodegradable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2010"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Rate"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Algeria, Egypt, Ghana and Namibia tax or charge for bags rather than banning them; see the next section."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Asia"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Asia splits in two. South Asia bans by thickness or outright: India's floor is 120 µm, and Maharashtra and Tamil Nadu ban plastic bags at any thickness. East Asia's richer markets make bags cost money instead. China is the one large market whose ban names restaurant takeout outright."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Who keeps it"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "China"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "NDRC and MEE 2020 No. 80",
+         "href": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 25 µm nationwide; non-degradable bags in malls, supermarkets, pharmacies and restaurant takeout, city tier by tier"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, takeout named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Last tier (wet markets) Dec 31, 2025"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Takeaway"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "China: Hainan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Special-zone ban",
+         "href": "https://www.mee.gov.cn/ywgz/zcghtjdd/sthjzc/202212/t20221216_1008092.shtml"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "All non-degradable bags; biodegradable bags need a logo and trace code"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Dec 1, 2020"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Northern Ireland"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Japan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ministerial ordinance",
+         "href": "https://laws.e-gov.go.jp/law/418M60000740001"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags with handles must be charged, at least ¥1; bags of 50 µm or more, marine-biodegradable or 25% biomass are exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags of any material priced £5 or less"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Korea"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Resource Recycling Act rules",
+         "href": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287435&efYd=20260622"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags banned at large stores, supermarkets and convenience stores; restaurants may not give them free; paper and wet-food bags exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly: the Act appears to exempt takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Nov 24, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "25p minimum ("
-       },
-       {
-        "t": "NISR 2022/33",
-        "href": "https://www.legislation.gov.uk/nisr/2022/33/data.xml"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Taiwan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPA notice on plastic shopping bags",
+         "href": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032187/ch07/type3/gov60/num28/Eg.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "14 business types, chain fast food included, may not give plastic bags free; fines NT$1,200 to 6,000"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2018"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Levy paid to DAERA, the state"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vietnam"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Decree 08/2022 art. 64",
+         "href": "https://faolex.fao.org/docs/pdf/vie212268.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Making or importing non-biodegradable bags under 50 µm and 50 × 50 cm; all non-biodegradable bags after 2030"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2026; Dec 31, 2030"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags for hot food to eat off the premises are exempt"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Indonesia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "KLHK Reg. P.75/2019",
+         "href": "https://jdih.kemenkoinfra.go.id/dokumen/file/permen-lhk/p_75_2019_peta_jalan_sampah_menlhk.pdf"
+        },
+        {
+         "t": "; Jakarta "
+        },
+        {
+         "t": "Pergub 142/2019",
+         "href": "https://jdih.jakarta.go.id/link/download-fulltext/3851"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "National: single-use plastic bags for retail and food service from 2030. Jakarta: malls, stores and markets must sell reusable bags instead"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes nationally; Jakarta partly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jakarta 2020; national Jan 1, 2030"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "England"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Malaysia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State rules: "
+        },
+        {
+         "t": "Penang",
+         "href": "https://www.pgc.com.my/?p=2967"
+        },
+        {
+         "t": ", "
+        },
+        {
+         "t": "Perak",
+         "href": "https://www.thestar.com.my/news/nation/2026/02/21/perak-urges-use-of-reusable-bags-ahead-of-ban-on-single-use-plastics"
+        },
+        {
+         "t": ", federal territories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Penang and Perak ban single-use plastic bags, fast-food restaurants named in Penang; Kuala Lumpur, Putrajaya and Labuan ban petroleum-based bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes in Penang"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Penang Sep 1, 2025; Perak Sep 1, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags with handles, 70 µm or thinner"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Philippines: Quezon City"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ordinance SP-2868",
+         "href": "https://quezoncity.gov.ph/qc-to-resume-ban-on-plastic-bags-single-use-plastics/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags at checkout, paper bags too from 2022"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, fast-food chains named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mar 1, 2021"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "10p minimum ("
-       },
-       {
-        "t": "SI 2015/776",
-        "href": "https://www.legislation.gov.uk/uksi/2015/776/data.xml"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cambodia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Sub-Decree 168",
+         "href": "https://data.opendevelopmentmekong.net/dataset/ecf7d0e0-86b9-4982-af37-b206e6251e99/resource/ea9eeff5-78db-4ba9-b9c3-ad5135ba1d47/download/sub_decree_no_168__10.10.2017.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 30 µm or under 25 cm wide; supermarkets may not give bags free"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Oct 10, 2017"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Seller, who must report the proceeds"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "India"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PWM Rules, G.S.R. 571(E)",
+         "href": "https://faolex.fao.org/docs/pdf/IND225108.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Carry bags under 120 µm; non-woven bags under 60 GSM; bags printed with maker and thickness"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "120 µm since Dec 31, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Charged unless the bag holds only unwrapped food"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "India: Maharashtra, Tamil Nadu"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Maharashtra notification",
+         "href": "https://www.mpcb.gov.in/sites/default/files/plastic-waste/rules/plasticwasteenglish119102020.pdf"
+        },
+        {
+         "t": "; "
+        },
+        {
+         "t": "Tamil Nadu G.O. 84",
+         "href": "https://api.sci.gov.in/supremecourt/2019/25774/25774_2019_8_1501_47917_Judgement_20-Oct-2023.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags at any thickness; Maharashtra includes non-woven PP, Tamil Nadu exempts compostable bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2018; Jan 1, 2019"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Scotland"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Pakistan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Punjab regulations 2023",
+         "href": "https://epd.punjab.gov.pk/system/files/Plastic%20Regulations-2023.pdf"
+        },
+        {
+         "t": "; Sindh, Islamabad"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Punjab: bags under 75 µm or 20% recycled content. Sindh and Islamabad: all plastic shopping bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes in Punjab"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Punjab Jun 7, 2023; Sindh Jun 15, 2025"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic, paper and plant-based bags"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bangladesh"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environment Conservation Act s 6A",
+         "href": "http://bdlaws.minlaw.gov.bd/act-print-791.html"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Polythene shopping bags of any kind; enforced at superstores since Oct 1, 2024"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2002"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "10p minimum ("
-       },
-       {
-        "t": "SSI 2014/161",
-        "href": "https://www.legislation.gov.uk/ssi/2014/161/data.xml"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Sri Lanka"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "National Environmental Act orders",
+         "href": "https://www.documents.gov.lk/view/extra-gazettes/2017/9/2034-33_E.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Polythene of 20 µm or less; since Nov 1, 2025 no trader may give handled film bags free"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2017; Nov 1, 2025"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Supplier"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nepal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic Bag Directive 2082"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 40 µm; makers must collect 10% of what they sell"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Apr 1, 2026"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Charged; unpackaged-food bags exempt"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Mongolia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Government Resolution 189",
+         "href": "https://faolex.fao.org/docs/pdf/mon214991.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use film bags of 35 µm or less in trade and services"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mar 1, 2019"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Wales"
-       }
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Singapore charges at large supermarkets only. Thailand has no binding bag law outside national parks. Kazakhstan covers bags under its producer-responsibility scheme. Laos and Uzbekistan have no bag rule, and Myanmar's are city bans that are widely ignored."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Oceania"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Australia has no national bag rule; every state and territory has its own. Western Australia, South Australia and the ACT ban plastic carry bags with handles at any thickness, so a thick \"reusable\" film bag is illegal there too. Compostable bags are banned in New South Wales, Victoria, Western Australia, New Zealand and Samoa, but allowed if certified elsewhere."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "What's banned or required"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic, paper and plant-based bags"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Western Australia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Prohibited Plastics Regulations",
+         "href": "https://faolex.fao.org/docs/pdf/wa212677.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Carry bags with handles made wholly or partly of plastic, any thickness, compostable and plastic-laminated paper included; fine up to A$5,000"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "5p minimum ("
-       },
-       {
-        "t": "WSI 2010/2880",
-        "href": "https://www.legislation.gov.uk/wsi/2010/2880/data.xml"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Australia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use Plastic Products Regulations",
+         "href": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags with handles of any thickness; certified compostable bags allowed if labelled"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Sep 1, 2024"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Seller"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "ACT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Circular Economy Regulation 2023",
+         "href": "https://legislation.act.gov.au/DownloadFile/sl/2023-27/current/PDF/2023-27.PDF"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags with handles of any thickness, plastic-laminated paper included; certified compostable bags allowed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2024"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Charged; unpackaged-food bags exempt"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Queensland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Waste Reduction and Recycling Regulation 2023 s 28",
+         "href": "https://www.legislation.qld.gov.au/view/whole/xml/inforce/current/sl-2023-0127"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags under 35 µm; thicker film bags only if good for 125 uses at 10 kg and 80% recycled"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2018; thick-bag rule Sep 1, 2023"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Ireland"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New South Wales"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic Reduction and Circular Economy Act 2021",
+         "href": "https://www.epa.nsw.gov.au/Your-environment/Plastics/About-the-bans"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags with handles of 35 µm or less, compostable included; all plastic bags with handles planned from 2028"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jun 1, 2022"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic carrier bags"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Victoria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPA plastic bag ban",
+         "href": "https://www.epa.vic.gov.au/plastic-bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags with handles of 35 µm or less, compostable included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, restaurants named"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Nov 1, 2019"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "€0.22 ("
-       },
-       {
-        "t": "Revenue",
-        "href": "https://revenue.ie/en/companies-and-charities/plastic-bag-environmental-levy/index.aspx"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Tasmania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic Shopping Bags Ban Act 2013",
+         "href": "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2013-014"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Polyethylene bags with handles under 35 µm; certified compostable exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Nov 1, 2013"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Levy to Revenue, the state"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Northern Territory"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Beverage Containers and Plastic Bags Act",
+         "href": "https://legislation.nt.gov.au/en/Legislation/ENVIRONMENT-PROTECTION-BEVERAGE-CONTAINERS-AND-PLASTIC-BAGS-ACT-2011"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Lightweight bags under 35 µm; certified compostable exempt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Sep 1, 2011"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Charged"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Zealand"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic Shopping Bags Regulations 2018",
+         "href": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2018/270/en/latest/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "New plastic bags with handles under 70 µm, compostable included; produce bags from Jul 1, 2023"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2019"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Denmark"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Fiji"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environment Management (Budget Amendment) Act 2019",
+         "href": "https://parliament.gov.fj/wp-content/uploads/2019/06/Bill-19%E2%80%94Environment-Management-Budget-Amendment.pdf"
+        },
+        {
+         "t": " s 45A"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Polyethylene carry bags under 50 µm; fines up to F$150,000"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 1, 2020"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags with handles of any material"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Samoa"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Waste (Plastic Bag) Management Regulation 2018",
+         "href": "https://leap.unep.org/sites/default/files/2024-10/15%20Samoa%20PUBLIC%20NOTICE%20PLASTIC%20PROHIBITION%20%28BAN%29%202019.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thin plastic shopping and packing bags, starch-based biodegradable included"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jan 30, 2019"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "DKK 4 minimum, VAT included ("
-       },
-       {
-        "t": "plastikviden.dk",
-        "href": "https://plastikviden.dk/guides-til-forbrugere/regler/regler-om-baereposer"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vanuatu"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Waste Management Regulations Order 15 of 2018",
+         "href": "https://environment.gov.vu/images/Environmental.Protection/Official-Gazette-No.-10-of-2018-dated-2-February-2018.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Polyethylene bags under 35 µm in trade, except for meat and fish"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Jul 1, 2018"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Papua New Guinea"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Import and manufacture ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Non-biodegradable plastic shopping bags; status of the 2018 full ban unconfirmed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2016"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "A paper takeaway bag must be priced on its own, not bundled into the meal"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Western Australia, South Australia and the ACT accept non-woven PP bags only with sewn seams and fabric of at least 90 g/m²."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Charges, levies and taxes"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Who keeps the money matters more than the rate. Where the seller keeps a charge, it is a price floor the brand can pass through. Where it's a state levy, the outlet must collect, record and remit it, and in a franchise system that outlet is the franchisee. Rates are in local currency; check them before you budget."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "State levies the outlet collects and remits"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags charged"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rate"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paid to"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Greece"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ireland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carrier bags ("
+        },
+        {
+         "t": "S.I. 698/2023",
+         "href": "https://www.irishstatutebook.ie/eli/2023/si/698/made/en/html"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€0.22"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Revenue"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes, except very light bags holding unpackaged cooked food"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "All plastic bags except certified compostable"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Northern Ireland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags of any material priced £5 or less"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "25p minimum"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "DAERA"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Hot food to eat off the premises is exempt"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "€0.07 plus VAT ("
-       },
-       {
-        "t": "Law 4496/2017 art. 6",
-        "href": "https://www.lawspot.gr/nomothesia/n-4496-2017/arthro-6-nomos-4496-2017/"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Greece"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags of any thickness, except certified compostable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€0.07 plus VAT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Tax authority, then the recycling agency"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Levy to the tax authority"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Portugal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Light plastic bags (50 µm or less) ("
+        },
+        {
+         "t": "Lei 82-D/2014",
+         "href": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€0.08 plus VAT, itemised"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The state"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly: bags in contact with food are exempt"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Not named"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Poland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags of any thickness ("
+        },
+        {
+         "t": "Dz.U. 2025 poz. 870",
+         "href": "https://api.sejm.gov.pl/eli/acts/DU/2025/870/text.pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PLN 0.20"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The voivodeship marshal, quarterly"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Portugal"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Türkiye"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic shopping bags ("
+        },
+        {
+         "t": "GEKAP 2026",
+         "href": "https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TRY 1.07, on top of the TRY 1.00 till price"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The state"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Light bags (50 µm or less); very light bags"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Israel"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "20 to 50 µm bags at large food chains"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ILS 0.10"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Cleanliness fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "€0.08 light, €0.04 very light ("
-       },
-       {
-        "t": "Lei 82-D/2014",
-        "href": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Peru"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Every plastic bag handed out ("
+        },
+        {
+         "t": "SUNAT",
+         "href": "https://orientacion.sunat.gob.pe/7282-03-monto"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PEN 0.50"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SUNAT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Producer contribution, passed on and itemised"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colombia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Every plastic bag handed out, unless certified reusable ("
+        },
+        {
+         "t": "DIAN",
+         "href": "https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_6073_2026.htm"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "COP 73 in 2026, indexed each Jan 1"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "DIAN"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags in contact with food are exempt"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ecuador"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic carry bags ("
+        },
+        {
+         "t": "SRI",
+         "href": "https://ccq.ec/wp-content/uploads/2023/12/NAC-DGERCGC23-00000038.pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "USD 0.08; half for compostable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SRI; franchisees named as collectors"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Poland"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "North Macedonia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Biodegradable bags, the only ones allowed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "MKD 15"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The state"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags of any thickness, except under 15 µm for hygiene"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Chicago"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paper and plastic checkout bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "15¢; store keeps 1¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The city"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "PLN 0.20 ("
-       },
-       {
-        "t": "Dz.U. 2019 poz. 1639",
-        "href": "https://api.sejm.gov.pl/eli/acts/DU/2019/1639"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposable bags ("
+        },
+        {
+         "t": "DC Code 8-102.03",
+         "href": "https://code.dccouncil.gov/us/dc/council/code/sections/8-102.03"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "5¢; store keeps 1¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Anacostia River fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic yes since Oct 1, 2025; paper no"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer remits it to the state budget"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Montgomery County, MD"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paper bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10¢; store keeps 5¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The county"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Unclear"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colorado"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paper bags over 30 lb basis weight"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10¢ minimum; store keeps 40%"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "City or county"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Türkiye"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New York localities"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paper bags where a city or county opts in"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "5¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "40% locality, 60% state"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No: prepared-food bags exempt"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags at any point of sale"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Virginia localities"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags under 4 mil at grocery, convenience and drug stores"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "5¢; store keeps 1¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "The locality"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "TRY 1.00 fixed price for 2026"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Price floors the seller keeps"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags charged"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Minimum"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Takeout"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Denmark"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags with handles of any material, plastic over 30 µm ("
+        },
+        {
+         "t": "BEK 851/2026",
+         "href": "https://www.retsinformation.dk/eli/lta/2026/851/pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "DKK 4"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes: a paper takeaway bag must be priced on its own"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurants and cafes are named, phone and online orders too"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "England"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags with handles up to 70 µm"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10p"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Charged unless the bag holds only unwrapped food"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Netherlands, Czechia, Slovakia, Slovenia, Belgium (Flanders), Lithuania, Estonia"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Scotland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic, paper and plant-based bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10p"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Same exemption as England"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic bags may not be given free"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Wales"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic, paper and plant-based bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "5p"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Same exemption as England"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer sets it; Dutch guide price €0.25"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "British Columbia, Edmonton"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paper bags; new reusable bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.25 paper; CAD 2 reusable"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes; drive-through paper bags exempt in BC"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Prince Edward Island"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reusable bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Covered"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Washington"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paper bags of 882 cu in or more; film reusables"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "8¢ paper; 12¢ film, plus a 4¢ state penalty on film of 4 mil or more to 2027"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Luxembourg"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "California"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recycled paper bags in covered stores"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Bags of any material, plus single-use cups and food containers, may not be free"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vermont"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paper bags over 30 lb basis weight"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer sets it"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "San Francisco"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Every compliant checkout bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "25¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Honolulu"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Paper, compostable and reusable bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "15¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Unclear"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Covered from Jan 1, 2025"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oregon, Maine"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recycled paper (and Oregon's 4 mil film until 2027)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "5¢"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No: restaurants exempt"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Italy, Spain"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Japan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bags with handles"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "¥1"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Lightweight bags must be charged and shown on the receipt"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Singapore"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bags at supermarkets with turnover over S$100m"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "S$0.05"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer sets it; Spain's guide is €0.05 to €0.15"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uruguay"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified compostable bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "0.82 UI plus VAT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Yes"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahamas"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Compostable checkout bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BSD 0.25 to 1.00"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Partly"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Covered"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Many more markets require a charge without fixing it: no free bags of any material in Portugal, Luxembourg and Iceland; no free plastic bags in the Netherlands (guide price €0.25), Spain (guide €0.05 to €0.15), Italy, Czechia, Slovakia, Slovenia, Lithuania, Estonia, Latvia, Ukraine, Moldova, Taiwan, South Korea's restaurants, Sri Lanka and Mozambique."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Taxes on makers and importers"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "These fall on whoever places the bag on the market: the supplier, unless the brand imports."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Tax"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rate"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Status"
+        }
+       ]
       ]
      ]
-    ]
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Taxes and levies by weight"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "These fall on whoever places the bag on the market: usually the supplier, unless the brand imports."
-   }
-  ]
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "Market"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Denmark"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Packaging excise on bags of 5 L or more ("
+        },
+        {
+         "t": "Act 361/2025",
+         "href": "https://www.retsinformation.dk/eli/lta/2025/361/pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "DKK 73.46/kg plastic; DKK 33.39/kg paper"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Charge"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Latvia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Natural resources tax",
+         "href": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums"
+        },
+        {
+         "t": ", paid by the trader"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€4.80/kg lightweight; €1.50/kg for 50 µm or more"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Rate"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Germany"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Single-use plastics fund levy",
+         "href": "https://www.gesetze-im-internet.de/ewkfondsv/__2.html"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€3.801/kg lightweight carrier bags; €0.876/kg takeaway bags and wrappers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Status"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Estonia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Packaging excise",
+         "href": "https://emta.ee/ariklient/maksud-ja-tasumine/aktsiisid/pakend"
+        },
+        {
+         "t": ", unless recovery targets are met"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€2.50/kg plastic; €1.20/kg paper"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Denmark"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Hungary"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Product fee",
+         "href": "https://net.jogtar.hu/jogszabaly?docid=A1100085.TV"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "HUF 1,900/kg less the EPR fee"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Packaging excise"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Spain"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic packaging tax",
+         "href": "https://sede.agenciatributaria.gob.es/Sede/impuestos-especiales-medioambientales/impuesto-especial-sobre-envases-plastico-reutilizables/base-imponible-tipo-impositivo-cuota-tributaria.html"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€0.45/kg of non-recycled plastic"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "DKK 73.46/kg plastic, DKK 33.39/kg paper"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Italy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic tax",
+         "href": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160"
+        },
+        {
+         "t": "; compostable bags excluded"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€0.45/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Starts Jan 1, 2027"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "UK"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic Packaging Tax",
+         "href": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"
+        },
+        {
+         "t": ", on bags under 30% recycled"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "£228.82/tonne"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Latvia"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Africa"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plastic bag levy",
+         "href": "https://www.sars.gov.za/legal-lprim-ce-sch1p3a-schedule-no-1-part-3a"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ZAR 0.32 a bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Natural resources tax"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Namibia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environmental levy",
+         "href": "https://www.lac.org.na/laws/2019/6967.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "NAD 0.50 a bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "€4.80/kg lightweight bags, €1.50/kg for 50 µm or more"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Botswana"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bag levy",
+         "href": "https://leap.unep.org/sites/default/files/legislation/BWA/control-of-goods-prices-and-other-charges-plastic-carrier-bags-and-flat-bags-levy-regulations-2021-s-i-no-51-of-2021.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BWP 0.15 a bag"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vietnam"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environmental protection tax"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "VND 50,000/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Germany"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Algeria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Bag tax, shown on every invoice"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "DZD 200/kg (rate from a secondary source)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Single-use plastics fund levy ("
-       },
-       {
-        "t": "EWKFondsV",
-        "href": "https://www.gesetze-im-internet.de/ewkfondsv/__2.html"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ghana"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Environmental excise on plastic products"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10% of value; may have been cut"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In force"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "€3.801/kg lightweight carrier bags"
-       }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Producer (EPR) fees on bag materials"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Every scheme that prices bags charges film more per kilogram than paper: between 1.6 and 7 times as much. Canada and Japan price carryout bags on their own fee lines. Per bag, these fees stay small next to till charges, because a paper sack is heavier than a film bag."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Scheme"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Film bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Kraft paper bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Compostable bags"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Film ÷ paper"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colorado, CAA 2027 ("
+        },
+        {
+         "t": "schedule",
+         "href": "https://circularactionalliance.org/wp-content/uploads/2026/11/CO-2027DuesSchedule_1126.pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "$0.62/lb"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "$0.09/lb"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "$0.27/lb"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "6.9"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Hungary"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oregon, CAA 2027 ("
+        },
+        {
+         "t": "schedule",
+         "href": "https://static1.squarespace.com/static/64260ed078c36925b1cf3385/t/6af2364b347c165b292ce9cb/1794258507506/OR-2027FeeSchedule_1126.pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "$0.12/lb, after a reserve drawdown"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "$0.02/lb"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "$0.56/lb"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "6.0"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Product fee"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Belarus, EPR operator"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BYN 360/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BYN 90/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BYN 90/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "4.0"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "HUF 1,900/kg less the EPR fee"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Quebec, ÉEQ 2027 ("
+        },
+        {
+         "t": "rates",
+         "href": "https://www.eeq.ca/entreprises-tout-sur-votre-role/grilles-de-taux-utiles-pour-votre-declaration"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1,882/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 611/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "3.1"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nova Scotia, Circular Materials 2027 ("
+        },
+        {
+         "t": "rates",
+         "href": "https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 2.17/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.75/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2.9"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "UK"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Brunswick, Circular Materials 2027"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1.95/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.68/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1.95/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2.9"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic Packaging Tax",
-        "href": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"
-       },
-       {
-        "t": ", on bags under 30% recycled plastic"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Japan, JCPRA FY2027 ("
+        },
+        {
+         "t": "unit prices",
+         "href": "https://www.jcpra.or.jp/Portals/0/tokuji/tanka/r09/r09itakutanka.pdf"
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "¥74/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "¥27/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2.7"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "£228.82/tonne from Apr 1, 2026"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Manitoba, Recycle Manitoba 2027"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.79/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.31/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.51/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2.6"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "UK, PackUK 2026/27 base fee"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "£505/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "£215/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2.3"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Spain"
-       }
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "British Columbia, Recycle BC 2027"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1.69/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.79/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1.02/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2.1"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic packaging tax ("
-       },
-       {
-        "t": "Ley 7/2022",
-        "href": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809"
-       },
-       {
-        "t": ")"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saskatchewan, SK Recycles 2027"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1.13/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.55/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 0.74/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2.1"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "€0.45/kg of non-recycled plastic"
-       }
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Alberta, Circular Materials 2027"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1.76/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CAD 1.09/kg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "1.6"
+        }
+       ]
       ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Italy"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Plastic tax ("
-       },
-       {
-        "t": "L. 160/2019",
-        "href": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160"
-       },
-       {
-        "t": "); compostable items excluded"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "€0.45/kg"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Starts Jan 1, 2027; the 2027 budget bill may move it to Jul 1"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Türkiye"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "GEKAP recovery fee ("
-       },
-       {
-        "t": "Tebliğ 2026/1",
-        "href": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251230-6-1.pdf"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "TRY 1.07 per bag"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "In force"
-       }
-      ]
-     ]
-    ]
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Producer (EPR) fees"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Packaging EPR fees price film and paper by weight; the material section compares them. Who the producer is differs by state:"
-   }
-  ]
- },
- {
-  "k": "list",
-  "ordered": false,
-  "items": [
-   [
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "In Japan the retailer that hands out the bag pays, as the user of \"specified packaging\". In the US, who pays depends on the state:"
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
     [
-     {
-      "t": "Oregon",
-      "b": 1
-     },
-     {
-      "t": " treats a restaurant's takeout bag as food serviceware. The producer is the first seller into the state, usually the bag supplier."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Oregon",
+       "b": 1
+      },
+      {
+       "t": " treats a takeout bag as food serviceware, so the bag supplier pays."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Washington, Minnesota and Maine",
-      "b": 1
-     },
-     {
-      "t": " make the franchisor the producer of unbranded packaging used by its in-state franchisees."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Washington, Minnesota and Maine",
+       "b": 1
+      },
+      {
+       "t": " put unbranded packaging on the franchisor when its franchisees sell in the state."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Colorado",
-      "b": 1
-     },
-     {
-      "t": " puts unbranded packaging on the maker of the product it carries, but exempts an individual retail food business at a physical location."
-     }
+     [
+      {
+       "t": "Colorado",
+       "b": 1
+      },
+      {
+       "t": " puts it on the maker of the product carried, but exempts an individual restaurant at a physical location."
+      }
+     ]
     ]
    ]
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Charges per bag: rest of the world"
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Other schemes price bags inside a general film line: Spain's Ecoembes has a \"Bolsas UNE\" line at €0.53/kg for 2027, against €1.27/kg for other flexible film. Russia's eco-fee on polyethylene packaging, bags included, is RUB 4,774/t for 2026. The Netherlands, Sweden and Poland add single-use-plastics litter fees on lightweight bags."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Timeline"
+  },
+  {
+   "k": "figure",
+   "figure": "bag-timeline",
+   "caption": "Bag rules by year and region, 2026 to 2030 · from the law texts cited in this doc"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Bold marks the three steps that change most for a restaurant chain. The UAE's any-material ban already applies; Oregon and Oman follow in 2027."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Material by material"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Recycled kraft paper is the only bag material that is legal for takeout in nearly every market checked. Its exposure is price, not legality: recycled-content floors and a growing list of mandatory charges. The UAE, Dubai and Quezon City are the exceptions, where single-use paper bags are banned too."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
       [
-       {
-        "t": "Market"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Material"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Charge"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Where it's restricted"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Rate"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "What it pays"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Who keeps it"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Takeout"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Japan"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Mandatory charge on plastic bags with handles ("
-       },
-       {
-        "t": "ordinance",
-        "href": "https://laws.e-gov.go.jp/api/1/lawdata/418M60000740001"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "At least ¥1; retailer sets it"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Covered, per a METI interview; bags of 50 µm or more, marine-biodegradable or 25% biomass are exempt"
-       }
+       [
+        {
+         "t": "Exposure"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
+    },
+    {
+     "header": false,
+     "cells": [
       [
-       {
-        "t": "South Korea"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Thin HDPE film"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Restaurants may not give bags free"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Banned in most of Africa, the Gulf, Australia, Canada, 11 US states and half the EU; charged nearly everywhere else"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Business sets it"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "State levies of €0.07 to €0.22 a bag in Europe and PEN 0.50 in Peru; Germany's fund levy €3.80/kg; Latvia €4.80/kg"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Business"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Covered"
-       }
+       [
+        {
+         "t": "Highest: no market checked is loosening rules on it"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
+    },
+    {
+     "header": false,
+     "cells": [
       [
-       {
-        "t": "China"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Thick LDPE film (2 to 4 mil)"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Retail charge in malls, supermarkets and markets ("
-       },
-       {
-        "t": "2008 Order No. 8",
-        "href": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/200805/t20080528_960713.html"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Banned at any thickness in California, New York, New Jersey, Oregon (2027), three Australian states and Canada; Washington needs 4 mil and 40% recycled from 2028"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Not below cost"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "The highest producer fees per kg (6 to 7 times paper in Oregon and Colorado); UK plastic tax unless 30% recycled; EU 35% recycled content from 2030"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Retailer"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Restaurants are outside the charge"
-       }
+       [
+        {
+         "t": "High in North America and Oceania; medium in Europe, where thick bags are only charged"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
+    },
+    {
+     "header": false,
+     "cells": [
       [
-       {
-        "t": "Peru"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Kraft paper"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Bag consumption tax, ICBPER ("
-       },
-       {
-        "t": "SUNAT",
-        "href": "https://orientacion.sunat.gob.pe/7282-03-monto"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Recycled-content floors: 40% in Washington, Oregon, Rhode Island, DC and British Columbia; 50% in California from 2028. Banned as single-use in the UAE and Dubai"
+        }
+       ]
+      ],
       [
-       {
-        "t": "PEN 0.50 since 2023"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "The lowest producer fees; Denmark's excise DKK 33.39/kg; charged at DKK 4 in Denmark and 5p to 25p in the UK nations"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Collected for the treasury"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Covered, service businesses included"
-       }
+       [
+        {
+         "t": "Low, except in the Gulf; the EU reviews paper substitution by Feb 12, 2032"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
+    },
+    {
+     "header": false,
+     "cells": [
       [
-       {
-        "t": "Colombia"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Non-woven PP"
+        }
+       ]
+      ],
       [
-       {
-        "t": "National bag consumption tax ("
-       },
-       {
-        "t": "DIAN",
-        "href": "https://www.dian.gov.co/Prensa/Paginas/Impuesto%20Nacional%20al%20Consumo%20de%20Bolsas%20Pl%C3%A1sticas.aspx"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Banned in Kenya without approval and in Maharashtra and Mauritius; India requires 60 g/m², three Australian states 90 g/m² with sewn seams"
+        }
+       ]
+      ],
       [
-       {
-        "t": "COP 73 in 2026 (unconfirmed)"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Priced as reusable, not packaging, in most schemes; Quebec charges CAD 3,391/t for synthetic reusable bags"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Remitted to DIAN"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Covered, delivery included"
-       }
+       [
+        {
+         "t": "Low to medium: check the weight and seam rules"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
+    },
+    {
+     "header": false,
+     "cells": [
       [
-       {
-        "t": "Ecuador"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Compostable film"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Excise tax, ICE ("
-       },
-       {
-        "t": "SRI resolution",
-        "href": "https://ccq.ec/wp-content/uploads/2023/12/NAC-DGERCGC23-00000038.pdf"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Required in Italy, Spain, Uruguay, Mexico City and Brasília; banned as plastic in NSW, Victoria, Western Australia, New Zealand, British Columbia, the UAE and Honolulu"
+        }
+       ]
+      ],
       [
-       {
-        "t": "USD 0.08; half rate for compostable bags"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Exempt from Greece's levy and Italy's plastic tax; half-rate excise in Ecuador; pays more than paper in every EPR scheme that prices it"
+        }
+       ]
+      ],
       [
-       {
-        "t": "State; franchisees collect it"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Covered"
-       }
+       [
+        {
+         "t": "Medium: right in Southern Europe and Latin America, wrong in Oceania and Canada"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
+    },
+    {
+     "header": false,
+     "cells": [
       [
-       {
-        "t": "South Africa"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Oxo-degradable film"
+        }
+       ]
+      ],
       [
-       {
-        "t": "Plastic bag levy ("
-       },
-       {
-        "t": "SARS",
-        "href": "https://www.sars.gov.za/legal-lprim-ce-sch1p3a-schedule-no-1-part-3a"
-       },
-       {
-        "t": ")"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "Banned in the EU, Ecuador, Tunisia, Albania, Georgia, Ukraine, New Zealand and Türkiye (from Jul 1, 2028)"
+        }
+       ]
+      ],
       [
-       {
-        "t": "32c a bag, paid by the maker or importer; retailers set their own till price"
-       }
-      ]
-     ],
-     [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
       [
-       {
-        "t": "State (levy); retailer (till price)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Covered"
-       }
+       [
+        {
+         "t": "Avoid everywhere except Saudi Arabia, which requires it"
+        }
+       ]
       ]
      ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Malaysia"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "State minimum charge where bags are still allowed"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "20 sen (unconfirmed)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Retailer"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Varies by state"
-       }
-      ]
-     ]
-    ]
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 2,
-  "text": "Timeline"
- },
- {
-  "k": "figure",
-  "caption": "Bag rules by year and region, 2026 to 2032 · from the law texts cited on this page",
-  "figure": "bag-timeline"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "The US steps are about film; Europe's are about reuse and very thin bags. Each year from 2026 to 2028 has at least one step that reaches restaurant takeout."
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 2,
-  "text": "Material by material"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Kraft paper is the one bag material that is legal almost everywhere and cheapest in producer fees. Its costs are recycled-content rules and till charges. Thick film is the material on its way out, and compostable film works only where the law asks for it."
-   }
-  ]
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "Material"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Where it's restricted"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "What it pays"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Exposure"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Thin HDPE film"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Banned in 11 US states and most of the EU; charged in the UK, Ireland and much of Europe"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Germany's fund levy is €3.801/kg; Latvia taxes it at €4.80/kg"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "High: no market reviewed is loosening rules on it"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Thick LDPE film (2.25 to 4 mil)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Ends in California (2026) and Oregon (2027). Washington needs 4 mil and 40% recycled content from 2028. Banned at any thickness in New York, New Jersey, Delaware and Vermont"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Producer fees of 12¢ (Oregon) to 62¢ (Colorado) a pound in 2027. UK plastic tax unless 30% recycled. The EU requires 35% recycled content from 2030"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "High in the US; medium in Europe, where thick bags are only charged"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Kraft paper"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Recycled-content floors: 40% in Washington, Oregon, Rhode Island and DC, 50% in California from 2028, 100% in Colorado. Grocery stores in New Jersey may not hand it out"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "The lowest producer fees: 2¢ (Oregon) to 9¢ (Colorado) a pound. Denmark's excise is DKK 33.39/kg. Charged in Scotland, Wales, Northern Ireland, Denmark and Luxembourg"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Low; the EU will report on paper substitution by Feb 12, 2032"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Non-woven PP"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Treated as reusable in most US laws if it has stitched handles; India sets a 60 GSM floor"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Not priced as packaging when sold as a reusable bag"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Low"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Compostable film (PBAT, PLA)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Required for lightweight bags in Italy and Spain, and must be home-compostable in France. Banned in Honolulu and in Croatia's lightweight-bag ban"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Exempt from the EU's recycled-content rule, Italy's plastic tax and Greece's levy. Pays 56¢ (Oregon) and 27¢ (Colorado) a pound in 2027"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Medium: right in Southern Europe, costly or banned elsewhere"
-       }
-      ]
-     ]
-    ]
-   }
-  ]
- },
- {
-  "k": "figure",
-  "caption": "Circular Action Alliance 2027 Oregon fee and Colorado dues schedules, published Oct 1, 2026",
-  "figure": "bag-fees"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "In both states, film pays 6 or 7 times paper's rate. Compostable film saves money only in Colorado."
-   }
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Per bag, producer fees stay small. At Colorado's 2027 rates, a 25 g paper sack pays about 0.5¢ and a 50 g thick film bag about 6.8¢. Both weights are assumptions, not measurements."
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 2,
-  "text": "What this means for a quick-service brand"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "A brand can run one recycled kraft paper bag across most of the world. It needs a different answer in the Gulf and in parts of India, and a charge at the till in a growing list of markets. The decisions, most urgent first:"
-   }
-  ]
- },
- {
-  "k": "list",
-  "ordered": true,
-  "items": [
-   [
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "What this means for a quick-service brand"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "A brand can run one recycled kraft paper bag in most of the world. It needs a reusable or no-bag answer in the Gulf, a compostable bag in Southern Europe and parts of Latin America, and a till charge in a growing list of markets. The decisions, most urgent first:"
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": true,
+   "items": [
     [
-     {
-      "t": "Make recycled kraft paper the default takeout bag, and set the spec to the highest floor.",
-      "b": 1
-     },
-     {
-      "t": " That is 50% recycled content (California from 2028), printed with the recycled share as Washington and California require. Colorado's 100% rule binds only stores, not restaurants."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Give the UAE and Oman their own answer now.",
+       "b": 1
+      },
+      {
+       "t": " The UAE has banned single-use bags of any material, paper included, since Jan 1, 2026, and Dubai names restaurants and delivery. Oman's phase-out reaches restaurants on Jul 1, 2027."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Take thick film out of the US by Jan 1, 2027.",
-      "b": 1
-     },
-     {
-      "t": " Oregon ends it for restaurants then, and California has already ended it for covered stores. Washington allows film only at 4 mil with 40% recycled content from 2028, which isn't worth keeping."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Make recycled kraft paper the default, specced to the highest floor.",
+       "b": 1
+      },
+      {
+       "t": " That means 50% recycled content (California from 2028), with the recycled share printed on the bag as Washington, California and British Columbia require."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Give the UAE its own bag now.",
-      "b": 1
-     },
-     {
-      "t": " Single-use bags of any material, paper included, have been banned since Jan 1, 2026. Dubai's rule names restaurants and delivery and defines single-use as under 57 µm."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Take film out of North America and Australia.",
+       "b": 1
+      },
+      {
+       "t": " Oregon ends film bags for restaurants on Jan 1, 2027. Canada, Western Australia, South Australia and the ACT ban plastic carry bags at any thickness. Washington's 4 mil, 40%-recycled rule from 2028 isn't worth keeping film for."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Build per-bag charges into tills, delivery apps and franchise agreements.",
-      "b": 1
-     },
-     {
-      "t": " Denmark needs a separate DKK 4 price even on a paper takeaway bag, and Northern Ireland a 25p levy on cold-food bags. Ireland, Greece, Poland, Peru, Colombia and Ecuador add state levies that the outlet collects and remits; in a franchise system, that is the franchisee."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Wire state levies into tills, delivery apps and franchise agreements.",
+       "b": 1
+      },
+      {
+       "t": " Ireland, Northern Ireland, Greece, Poland, Portugal, Peru, Colombia and Ecuador make the outlet collect and remit a per-bag levy; Ecuador names franchisees as collectors. Türkiye adds a fixed TRY 1.00 till price plus TRY 1.07 GEKAP. Denmark needs a separate DKK 4 price even on a paper takeaway bag."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Use compostable bags only where the law asks for them.",
-      "b": 1
-     },
-     {
-      "t": " That means Italy, Spain's lightweight bags, France's non-checkout bags, and Malaysia's federal territories. Don't roll them out in New South Wales, Victoria, Western Australia, New Zealand or the UAE, where they're banned as plastic."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Use compostable bags only where the law asks for them.",
+       "b": 1
+      },
+      {
+       "t": " That covers Italy, Spain, Uruguay, Mexico City and Brasília. Don't roll them out in NSW, Victoria, Western Australia, New Zealand, British Columbia or the UAE, where they're banned as plastic. Saudi Arabia alone requires oxo-degradable bags."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Keep India on certified compostable or 120 µm bags, and on paper in Tamil Nadu and Maharashtra.",
-      "b": 1
-     },
-     {
-      "t": " Both states ban plastic bags of any thickness."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Keep India on 120 µm or certified compostable bags, and on paper in Maharashtra and Tamil Nadu.",
+       "b": 1
+      },
+      {
+       "t": " In China, use degradable bags for takeout in every city tier; the last tier phased in at the end of 2025."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Plan Europe's reuse duties for takeaway.",
-      "b": 1
-     },
-     {
-      "t": " Outlets must accept customers' own containers from Feb 12, 2027 and offer a reusable option from Feb 12, 2028. From Jan 1, 2030, single-use plastic bags go for food eaten on site."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Plan Europe's reuse duties for takeaway.",
+       "b": 1
+      },
+      {
+       "t": " Outlets must accept customers' own containers from Feb 12, 2027 and offer a reusable option from Feb 12, 2028. From Jan 1, 2030, single-use plastic bags go for food eaten on site."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Check who the producer is in each EPR state.",
-      "b": 1
-     },
-     {
-      "t": " Oregon treats takeout bags as food serviceware, so the bag supplier pays. Washington, Minnesota and Maine put unbranded packaging on the franchisor."
-     }
+     [
+      {
+       "t": "Check who the producer is in each EPR market.",
+       "b": 1
+      },
+      {
+       "t": " Oregon makes the bag supplier pay; Washington, Minnesota and Maine put it on the franchisor. Japan and the Canadian schemes charge the business that hands the bag out."
+      }
+     ]
     ]
    ]
-  ]
- },
- {
-  "k": "h",
-  "level": 2,
-  "text": "Gaps and confidence"
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Not yet confirmed"
- },
- {
-  "k": "list",
-  "ordered": false,
-  "items": [
-   [
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Confidence and open items"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Every jurisdiction has a verdict, and the 50 findings that block publishing were each re-checked against the primary text. 33 were confirmed as found and 17 partly; none were rejected."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Not yet confirmed"
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
     [
-     {
-      "t": "Per-bag fee figures",
-      "b": 1
-     },
-     {
-      "t": " use assumed weights: 25 g for a paper sack and 50 g for a thick film bag."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Bolivia and Lebanon",
+       "b": 1
+      },
+      {
+       "t": " have no verdict: no bag rule could be confirmed either way."
+      }
+     ]
+    ],
     [
-     {
-      "t": "Oregon and Colorado's 2026 fee rates",
-      "b": 1
-     },
-     {
-      "t": " sit behind the Circular Action Alliance producer portal, so this review uses the public 2027 schedules."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Rates from secondary sources:",
+       "b": 1
+      },
+      {
+       "t": " Chicago's 15¢ tax, Türkiye's TRY 1.00 till price, Algeria's DZD 200/kg, Egypt's EGP 37.50/kg EPR fee, Costa Rica's ban date, Ghana's excise rate."
+      }
+     ]
+    ],
     [
-     {
-      "t": "California:",
-      "b": 1
-     },
-     {
-      "t": " whether SB 1053 sets a recycled-content floor for paper in 2026 and 2027, before the 50% step in 2028. Also who keeps the 10¢ under the new text."
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Blocked or scanned texts",
+       "b": 1
+      },
+      {
+       "t": " a person needs to download: Hanoi's no-free-bag date (2026 or 2027), Croatia's NN 137/2024 fee table, Portugal's Lei 77/2019, Brussels' Brudalex, the Circular Action Alliance's 2026 Oregon and Colorado schedules, Santa Fe's bag code and most Mexican state laws."
+      }
+     ]
+    ],
     [
-     {
-      "t": "New York:",
-      "b": 1
-     },
-     {
-      "t": " whether restaurant paper takeout bags always escape the 5¢ local fee. The law names only plastic restaurant bags; New York City's guidance exempts all prepared-food bags."
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Washington:",
-      "b": 1
-     },
-     {
-      "t": " the Department of Ecology says small paper bags need no charge, but the 2026 statute text drops the 882 cu in qualifier. HB 2284 (2026) would cancel the 2028 4 mil step; its outcome is unknown."
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Dates seen only in secondary sources or not read in full:",
-      "b": 1
-     },
-     {
-      "t": " Rhode Island 2024, Maine's 2021 enforcement, Queensland's current rule, New Zealand's 2019 ban, and Chicago's rate (7¢, or 10¢ from 2025)."
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Rates from secondary sources:",
-      "b": 1
-     },
-     {
-      "t": " Colombia COP 73, Ecuador USD 0.08, Türkiye's TRY 1.00 till price, Malaysia's 20 sen and the UAE's 2026 any-material ban."
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Ireland:",
-      "b": 1
-     },
-     {
-      "t": " the narrowed exemptions under S.I. 698/2023 come from a search snippet. Wales has announced no date for its bag ban."
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Restaurant coverage",
-      "b": 1
-     },
-     {
-      "t": " is not stated in the law for France, Greece, Poland, Cyprus and Japan."
-     }
+     [
+      {
+       "t": "Restaurant coverage",
+       "b": 1
+      },
+      {
+       "t": " is unstated in the law for France, Poland, Cyprus, Costa Rica, Panama, Paraguay, Brazil and most of the Gulf."
+      }
+     ]
     ]
    ]
-  ]
- },
- {
-  "k": "h",
-  "level": 3,
-  "text": "Corrections made to the Atlas Circular database"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "All were made on Dec 8, 2026, from the law text, while preparing this review."
-   }
-  ]
- },
- {
-  "k": "table",
-  "rows": [
-   {
-    "header": true,
-    "cells": [
-     [
-      [
-       {
-        "t": "Record"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "What changed"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "US statewide bag laws"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Added California SB 1053, Oregon HB 2509, Maine LD 1532, Rhode Island H 7065, and the bag laws in New York's and Connecticut's 2019 budgets, each with its law text"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Per-bag charges"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Added England, Scotland, Wales, Northern Ireland, Ireland, Portugal, Greece, Poland's PLN 0.20 rate and DC's 5¢ fee, each citing the law"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Oregon and Colorado"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Added the 2027 fee schedules for bag materials"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Maryland SB 313 (2020)"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Status corrected from passed to failed"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Germany VerpackG; Sweden 2016:1041"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Marked repealed"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "EU decisions 2015/801 and 2020/519; Vietnam Decision 1746; Greece's strategy"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "No longer stored as bans: they are guidance or plans"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Netherlands; EU Directive 2015/720"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "The no-free-bags rule is a pricing rule, not a sales ban; the 90 and 40 bag caps are stated"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Delaware HB 212"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Summary corrected: no plastic film bag counts as reusable"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "New Jersey, Delaware, Austria, New South Wales"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Ban dates added"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Wales Act 2023"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Bag ban marked not yet in force"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Canada SOR/2022-138"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Manufacture and import ban dated; export ban (Dec 20, 2025) added"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Cyprus, Denmark, Washington"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Charge dates corrected; Cyprus's charge ended when its ban began in 2023"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "Croatia, Türkiye, Zambia"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Old kuna rate flagged; GEKAP bag fee collected at the till; Zambia's fee is ZMW 400"
-       }
-      ]
-     ]
-    ]
-   },
-   {
-    "header": false,
-    "cells": [
-     [
-      [
-       {
-        "t": "India, Peru, Ecuador"
-       }
-      ]
-     ],
-     [
-      [
-       {
-        "t": "Bag limits moved to the 2021 rules; Peru's 2021 bag ban recorded; Ecuador's recycled-content steps added from article 11"
-       }
-      ]
-     ]
-    ]
-   }
-  ]
- },
- {
-  "k": "h",
-  "level": 2,
-  "text": "Sources"
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Links in the tables above point to the law or regulator page for each row. The main texts:"
-   }
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "United States",
-    "b": 1
-   }
-  ]
- },
- {
-  "k": "list",
-  "ordered": false,
-  "items": [
-   [
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Sources"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Every row above links to the law, regulator or scheme document it came from; those are the sources. Figures were read from the primary text except where a row says \"secondary\"."
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "The documents most of the doc rests on:"
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
     [
-     {
-      "t": "California: CalRecycle bag requirements",
-      "href": "https://calrecycle.ca.gov/plastics/bagrequirements/"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "PRC 42280",
-      "href": "https://codes.findlaw.com/ca/public-resources-code/prc-sect-42280/"
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Regulation (EU) 2025/40 (PPWR)",
+       "href": "http://publications.europa.eu/resource/celex/32025R0040"
+      }
+     ]
+    ],
     [
-     {
-      "t": "New York: DEC Bag Waste Reduction Law",
-      "href": "https://dec.ny.gov/environmental-protection/recycling-composting/bag-waste-reduction-law"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "Publication 718-B on local paper fees",
-      "href": "https://www.tax.ny.gov/pdf/publications/sales/pub718b.pdf"
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "FAOLEX",
+       "href": "https://www.fao.org/faolex/en/"
+      },
+      {
+       "t": ", for the national texts of most African, Asian, Pacific and Latin American bag laws"
+      }
+     ]
+    ],
     [
-     {
-      "t": "New Jersey: P.L. 2020, c. 117",
-      "href": "https://pub.njleg.state.nj.us/Bills/2020/PL20/117_.PDF"
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "UK charging orders: "
+      },
+      {
+       "t": "England",
+       "href": "https://www.legislation.gov.uk/uksi/2015/776/schedule/2"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "Scotland",
+       "href": "https://www.legislation.gov.uk/ssi/2014/161/data.xml"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "Wales",
+       "href": "https://www.legislation.gov.uk/wsi/2010/2880/regulation/6"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "Northern Ireland",
+       "href": "https://www.legislation.gov.uk/nisr/2022/33/made"
+      }
+     ]
+    ],
     [
-     {
-      "t": "Oregon: SB 551 (2025), enrolled",
-      "href": "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB551/Enrolled"
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "US state codes, linked per state above, and "
+      },
+      {
+       "t": "CalRecycle",
+       "href": "https://calrecycle.ca.gov/plastics/bagrequirements/"
+      },
+      {
+       "t": " and "
+      },
+      {
+       "t": "Washington Ecology",
+       "href": "https://ecology.wa.gov/bag-ban"
+      },
+      {
+       "t": " guidance"
+      }
+     ]
+    ],
     [
-     {
-      "t": "Washington: RCW 70A.530.020",
-      "href": "https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2070A%20TITLE/RCW%20%2070A.530%20%20CHAPTER/RCW%20%2070A.530%20.020.htm"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "ESHB 1293 session law",
-      "href": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1293-S.SL.pdf"
-     }
-    ]
-   ],
-   [
+     [
+      {
+       "t": "Fee schedules: "
+      },
+      {
+       "t": "Circular Action Alliance (Oregon, Colorado)",
+       "href": "https://static1.squarespace.com/static/64260ed078c36925b1cf3385/t/6af2364b347c165b292ce9cb/1794258507506/OR-2027FeeSchedule_1126.pdf"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "Circular Materials (Canada)",
+       "href": "https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "ÉEQ (Quebec)",
+       "href": "https://www.eeq.ca/entreprises-tout-sur-votre-role/grilles-de-taux-utiles-pour-votre-declaration"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "JCPRA (Japan)",
+       "href": "https://www.jcpra.or.jp/Portals/0/tokuji/tanka/r09/r09itakutanka.pdf"
+      }
+     ]
+    ],
     [
-     {
-      "t": "Colorado: HB21-1162, enrolled",
-      "href": "https://content.leg.colorado.gov/sites/default/files/documents/2021A/bills/2021a_1162_enr.pdf"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Delaware: 2022 enhanced bag ban notice",
-      "href": "https://news.delaware.gov/2022/06/02/enhanced-plastic-carryout-bag-ban-in-effect-july-1-2022"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Maryland: SB 313 (2020) history",
-      "href": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0313?ys=2020RS"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "Montgomery County bag law",
-      "href": "https://montgomerycountymd.gov/bag/retailers.html"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "DC Code 8-102.02",
-      "href": "https://code.dccouncil.gov/us/dc/council/code/sections/8-102.02"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "Virginia disposable plastic bag tax",
-      "href": "https://www.tax.virginia.gov/disposable-plastic-bag-tax"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Producer rules: "
-     },
-     {
-      "t": "ORS 459A.866",
-      "href": "https://oregon.public.law/statutes/ors_459A.866"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Colorado HB22-1355",
-      "href": "https://content.leg.colorado.gov/sites/default/files/documents/2022A/bills/2022a_1355_enr.pdf"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Washington E2SSB 5284",
-      "href": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5284-S2.SL.pdf"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Maine 38 MRSA 2146",
-      "href": "https://legislature.maine.gov/statutes/38/title38sec2146.html"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Fee schedules: "
-     },
-     {
-      "t": "Oregon 2027",
-      "href": "https://static1.squarespace.com/static/64260ed078c36925b1cf3385/t/6af2364b347c165b292ce9cb/1794258507506/OR-2027FeeSchedule_1126.pdf"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Colorado 2027",
-      "href": "https://static1.squarespace.com/static/64260ed078c36925b1cf3385/t/6af2362fa2d26372d9f732e8/1794258479328/CO-2027DuesSchedule_1126.pdf"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Washington 2027 early fees",
-      "href": "https://static1.squarespace.com/static/64260ed078c36925b1cf3385/t/6af2365ea3b5922eeeb5f74f/1794258526314/WA-2027EarlyFeeSchedule_1126.pdf"
-     }
+     [
+      {
+       "t": "Tax authorities: "
+      },
+      {
+       "t": "Revenue (Ireland)",
+       "href": "https://www.irishstatutebook.ie/eli/2023/si/698/made/en/html"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "SUNAT (Peru)",
+       "href": "https://orientacion.sunat.gob.pe/7282-03-monto"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "DIAN (Colombia)",
+       "href": "https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_6073_2026.htm"
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "SARS (South Africa)",
+       "href": "https://www.sars.gov.za/legal-lprim-ce-sch1p3a-schedule-no-1-part-3a"
+      }
+     ]
     ]
    ]
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "EU, UK and Europe",
-    "b": 1
-   }
-  ]
- },
- {
-  "k": "list",
-  "ordered": false,
-  "items": [
-   [
-    [
-     {
-      "t": "Regulation (EU) 2025/40 (PPWR)",
-      "href": "http://publications.europa.eu/resource/celex/32025R0040"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "Directive (EU) 2015/720",
-      "href": "http://publications.europa.eu/resource/celex/32015L0720"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "UK charges: "
-     },
-     {
-      "t": "England",
-      "href": "https://www.legislation.gov.uk/uksi/2015/776/data.xml"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Scotland",
-      "href": "https://www.legislation.gov.uk/ssi/2014/161/data.xml"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Wales",
-      "href": "https://www.legislation.gov.uk/wsi/2010/2880/data.xml"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Northern Ireland",
-      "href": "https://www.legislation.gov.uk/nisr/2013/4/data.xml"
-     },
-     {
-      "t": "; "
-     },
-     {
-      "t": "Wales Act 2023",
-      "href": "https://www.legislation.gov.uk/asc/2023/2/data.xml"
-     },
-     {
-      "t": " and its "
-     },
-     {
-      "t": "commencement order",
-      "href": "https://www.legislation.gov.uk/wsi/2023/1149/data.xml"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "UK Plastic Packaging Tax",
-      "href": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Ireland: plastic bag levy",
-      "href": "https://revenue.ie/en/companies-and-charities/plastic-bag-environmental-levy/index.aspx"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Germany: VerpackDG art. 12",
-      "href": "https://www.gesetze-im-internet.de/verpackdg/__12.html"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "single-use plastics fund levies",
-      "href": "https://www.gesetze-im-internet.de/ewkfondsv/__2.html"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Italy: art. 226-bis",
-      "href": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-03;152~art226bis"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "plastic tax, L. 160/2019",
-      "href": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Spain: RD 293/2018",
-      "href": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-6651"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "Ley 7/2022",
-      "href": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Denmark: bag rules for businesses",
-      "href": "https://plastikviden.dk/guides-til-forbrugere/regler/regler-om-baereposer"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "BEK 1146/2025",
-      "href": "https://www.retsinformation.dk/eli/lta/2025/1146/pdf"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Portugal: Lei 82-D/2014",
-      "href": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Greece: Law 4496/2017 art. 6",
-      "href": "https://www.lawspot.gr/nomothesia/n-4496-2017/arthro-6-nomos-4496-2017/"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Poland: fee rate",
-      "href": "https://api.sejm.gov.pl/eli/acts/DU/2019/1639"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Latvia: Natural Resources Tax Law",
-      "href": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Austria: AWG 2002 art. 13j",
-      "href": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002086&Paragraf=13j"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Malta: S.L. 117.40",
-      "href": "https://legislation.mt/eli/sl/117.40/20210120/eng/pdf"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Croatia: ZGO",
-      "href": "https://narodne-novine.nn.hr/clanci/sluzbeni/2021_07_84_1554.html"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Sweden: SFS 2021:1002",
-      "href": "https://data.riksdagen.se/dokument/sfs-2021-1002.text"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Türkiye: GEKAP Tebliğ 2026/1",
-      "href": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251230-6-1.pdf"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "Single-Use Plastics Regulation, Dec 5, 2026",
-      "href": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
-     }
-    ]
-   ]
-  ]
- },
- {
-  "k": "p",
-  "runs": [
-   {
-    "t": "Rest of the world",
-    "b": 1
-   }
-  ]
- },
- {
-  "k": "list",
-  "ordered": false,
-  "items": [
-   [
-    [
-     {
-      "t": "India: "
-     },
-     {
-      "t": "G.S.R. 571(E) of 2021",
-      "href": "https://faolex.fao.org/docs/pdf/IND225108.pdf"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "G.S.R. 201(E) of 2024",
-      "href": "https://moef.gov.in/storage/tender/GSR201(E)-[14032024]-Plastic-Waste-Mangement-Rules-2024.pdf"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "China: "
-     },
-     {
-      "t": "NDRC 2020 No. 80",
-      "href": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "2021 No. 1298",
-      "href": "https://www.gov.cn/zhengce/zhengceku/2021-09/16/content_5637606.htm"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Japan: "
-     },
-     {
-      "t": "ministerial ordinance",
-      "href": "https://laws.e-gov.go.jp/api/1/lawdata/418M60000740001"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "METI and MOE guideline",
-      "href": "https://www.env.go.jp/content/900537320.pdf"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Canada: "
-     },
-     {
-      "t": "SOR/2022-138",
-      "href": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-138/FullText.html"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "ECCC status page",
-      "href": "https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/reduce-plastic-waste/single-use-plastic-overview.html"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Australia: "
-     },
-     {
-      "t": "NSW EPA bans",
-      "href": "https://www.epa.nsw.gov.au/Your-environment/Plastics/About-the-bans"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "NSW Plastics Plan 2.0",
-      "href": "https://www.epa.nsw.gov.au/Your-environment/Plastics/plastics-plan-20"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Victoria EPA",
-      "href": "https://www.epa.vic.gov.au/plastic-bags"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Western Australia regulations",
-      "href": "https://faolex.fao.org/docs/pdf/wa212677.pdf"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "ACT regulation",
-      "href": "https://www.legislation.act.gov.au/DownloadFile/sl/2023-27/current/PDF/2023-27.PDF"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Business Queensland",
-      "href": "https://www.business.qld.gov.au/industries/manufacturing-retail/retail-wholesale/plastic-bag-ban"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "New Zealand: 2022 regulations",
-      "href": "https://faolex.fao.org/docs/pdf/nze208678.pdf"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Peru: SUNAT bag tax",
-      "href": "https://orientacion.sunat.gob.pe/7282-03-monto"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Chile: Ley 21.100",
-      "href": "https://faolex.fao.org/docs/pdf/chi183269.pdf"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "Ecuador: plastics law",
-      "href": "https://faolex.fao.org/docs/pdf/ecu200078.pdf"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Kenya: NEMA bag ban",
-      "href": "https://nema.go.ke/ban-on-plastic-carrier-bags/"
-     },
-     {
-      "t": ", "
-     },
-     {
-      "t": "South Africa: GN 317/2021",
-      "href": "https://www.gov.za/sites/default/files/gcis_document/202104/44421gon317.pdf"
-     }
-    ]
-   ],
-   [
-    [
-     {
-      "t": "Dubai: Resolution 52/2022",
-      "href": "https://dlp.dubai.gov.ae/Legislation%20Reference/2022/Executive%20Council%20Resolution%20No.%20%2852%29%20of%202022%20Concerning%20Reduction%20Use%20Bags.html"
-     },
-     {
-      "t": " and "
-     },
-     {
-      "t": "Abu Dhabi announcement",
-      "href": "https://www.mediaoffice.abudhabi/en/environment/the-environment-agency-abu-dhabi-announces-ban-on-single-use-plastic-bags-from-june-2022/"
-     }
-    ]
-   ]
-  ]
- }
-]
+  }
+ ]
 };

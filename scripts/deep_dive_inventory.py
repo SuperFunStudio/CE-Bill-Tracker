@@ -44,11 +44,32 @@ DIVES = {
         ),
     },
     "cups": {
-        "name": "Cups (PET, PP, foamed PS, coated paper)",
+        # v2 (2026-12-10): single-use AND reusable cups. The reuse terms are qualified (reusable cup /
+        # tableware / takeaway, Mehrweg..., vaisselle) so a general packaging reuse target doesn't count.
+        "name": "Cups: single-use and reusable (PET, PP, foamed PS, coated paper, reusable systems)",
         "pattern": (
             r"\mcups?\M|gobelets?|\mBecher|\mvasos?\M|\mcopos?\M|\mbicchier|\mkubk|food ?service|"
             r"polystyrene|polistireno|polystyr[eè]ne|styrofoam|\mfoam|\mEPS\M|take-?away|takeout|to-go|"
-            r"single[- ]use plastic|\mSUP\M|disposable|Einweg|usage unique|un solo uso|desechable|descart[aá]ve"
+            r"single[- ]use plastic|\mSUP\M|disposable|Einweg|usage unique|un solo uso|desechable|descart[aá]ve|"
+            r"reusable (cup|tableware|food|takeaway|take-away|container)|Mehrweg(becher|angebot|alternative|pflicht)|"
+            r"tableware|vaisselle|Geschirr|vajilla|bring[- ]your[- ]own|\mBYO\M|"
+            r"일회용|다회용|컵|使い捨て|カップ|一次性|纸杯|塑料杯|ly nhựa|cốc nhựa"
+        ),
+    },
+    "bags": {
+        # 2026-12-10 rerun under the deep-dive process: carryout bags, single-use AND reusable, every
+        # material (HDPE/LDPE film, paper, non-woven PP, compostable film), plus very lightweight produce
+        # bags. Trash bags match too; research marks them out of scope.
+        "name": "Carryout bags: single-use and reusable (plastic film, paper, non-woven, compostable)",
+        "pattern": (
+            r"\mbags?\M|carry-?out bag|checkout bag|carry ?bag|shopping bag|t-shirt bag|"
+            r"\mbolsas?\M|\msacolas?\M|sacos? pl[aá]stic|\msacs?\M|sac (plastique|de caisse|cabas|[aà] usage unique)|"
+            r"Tragetasche|Plastikt[uü]te|Einkaufst[uü]te|\msacchett|\mborse? di plastica|\mshopper|\mtorb[aey]|\mtorebk|"
+            r"\mta[sš]k[ay]|igelitov|\mszatyor|zacsk[oó]|σακούλ|\mpung[ai]\M|vre[cćč]ic|vre[cč]k|\mmai[sš]el|mai[sš]i[nņ]|"
+            r"kilekot|b[æae]repose|plastpose|plastp[aå]s|b[aä]rkass|muovikass|draagtas|plastic tas|"
+            r"po[sş]et|kantong (plastik|belanja)|beg plastik|t[uú]i (ni ?l[oô]ng|nilon|nh[uự]a)|"
+            r"塑料袋|购物袋|塑膠袋|購物袋|レジ袋|ビニール袋|비닐봉투|봉투|쇼핑백|ถุงพลาสติก|أكياس|كيس|שקי[תו]|"
+            r"полиэтиленов\w* пакет|пакет\w* (полиэтилен|пластик)"
         ),
     },
 }

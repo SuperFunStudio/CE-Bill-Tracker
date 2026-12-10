@@ -1,8 +1,8 @@
 {
  "AE": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -12,7 +12,7 @@
  },
  "AL": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -22,8 +22,8 @@
   }
  },
  "AR": {
-  "verdict": "applies",
-  "as_of": "2026-12-09",
+  "verdict": "partial",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -34,13 +34,15 @@
  },
  "AT": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
     108327,
-    108328
+    108328,
+    128202,
+    128203
    ],
    "specific_charge_labels": [
     "ARA commercial packaging fee, EPS, per kg"
@@ -50,7 +52,7 @@
  },
  "AU": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -64,7 +66,7 @@
  },
  "AU-ACT": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -75,8 +77,8 @@
  },
  "AU-NSW": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -86,7 +88,7 @@
  },
  "AU-NT": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -97,7 +99,7 @@
  },
  "AU-QLD": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -108,7 +110,7 @@
  },
  "AU-SA": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -119,8 +121,8 @@
  },
  "AU-TAS": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -130,8 +132,8 @@
  },
  "AU-VIC": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -141,7 +143,7 @@
  },
  "AU-WA": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -152,7 +154,7 @@
  },
  "BA": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -163,7 +165,7 @@
  },
  "BB": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -174,7 +176,7 @@
  },
  "BD": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -185,7 +187,7 @@
  },
  "BE": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -196,7 +198,9 @@
     117397,
     117407,
     118090,
-    118093
+    118093,
+    128195,
+    128196
    ],
    "specific_charge_labels": [
     "Fost Plus 2027 household packaging rate, 011-01 rigid PP (incl. cups), per kg",
@@ -210,7 +214,7 @@
  },
  "BG": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -232,7 +236,7 @@
  },
  "BH": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -243,7 +247,7 @@
  },
  "BO": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -254,7 +258,7 @@
  },
  "BR": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -268,13 +272,18 @@
     117664,
     128163
    ],
-   "specific_charge_labels": [],
+   "specific_charge_labels": [
+    "São Paulo Lei 17.261/2020 fine, 2nd violation, disposable plastic cups/plates/cutlery",
+    "São Paulo Lei 17.261/2020 fine, 3rd violation, disposable plastic cups/plates/cutlery",
+    "São Paulo Lei 17.261/2020 fine, 4th and 5th violation, disposable plastic cups/plates/cutlery",
+    "São Paulo Lei 17.261/2020 fine, 6th violation, disposable plastic cups/plates/cutlery"
+   ],
    "general_law_count": 4
   }
  },
  "BS": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -285,7 +294,7 @@
  },
  "BW": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -295,8 +304,8 @@
   }
  },
  "BY": {
-  "verdict": "partial",
-  "as_of": "2026-12-09",
+  "verdict": "applies",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -307,7 +316,7 @@
  },
  "BZ": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -318,12 +327,13 @@
  },
  "CA": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
-    108504
+    108504,
+    128193
    ],
    "specific_charge_labels": [],
    "general_law_count": 1
@@ -331,7 +341,7 @@
  },
  "CA-AB": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -342,8 +352,8 @@
  },
  "CA-BC": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -364,7 +374,7 @@
  },
  "CA-MB": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -375,7 +385,7 @@
  },
  "CA-NB": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -386,8 +396,8 @@
  },
  "CA-NL": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -397,7 +407,7 @@
  },
  "CA-NS": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -408,8 +418,8 @@
  },
  "CA-ON": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -421,8 +431,8 @@
  },
  "CA-PE": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -432,7 +442,7 @@
  },
  "CA-QC": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -443,7 +453,7 @@
  },
  "CA-SK": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -453,21 +463,27 @@
   }
  },
  "CH": {
-  "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "verdict": "partial",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
-    108340
+    108340,
+    128198,
+    128199,
+    128200,
+    128201
    ],
-   "specific_charge_labels": [],
+   "specific_charge_labels": [
+    "Reusable container deposit min, per unit"
+   ],
    "general_law_count": 1
   }
  },
  "CI": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -478,8 +494,8 @@
  },
  "CL": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -493,7 +509,7 @@
  },
  "CM": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -504,27 +520,34 @@
  },
  "CN": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
     108440,
+    108441,
+    108448,
+    108450,
     108461,
+    108462,
     108464,
     108465,
     108469,
+    108498,
+    108499,
+    116119,
     118177,
     118178,
     121625
    ],
    "specific_charge_labels": [],
-   "general_law_count": 24
+   "general_law_count": 22
   }
  },
  "CO": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -532,13 +555,16 @@
     111338,
     128160
    ],
-   "specific_charge_labels": [],
+   "specific_charge_labels": [
+    "Ley 2277/2022 single-use plastic packaging tax (IPUSUI), 2026, per kg",
+    "Ley 2277/2022 single-use plastic packaging tax (IPUSUI), 2027, per kg (draft UVT)"
+   ],
    "general_law_count": 2
   }
  },
  "CR": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -549,7 +575,7 @@
  },
  "CY": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -572,7 +598,7 @@
  },
  "CZ": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -580,6 +606,7 @@
     117381
    ],
    "specific_charge_labels": [
+    "EKO-KOM 2027 fee, XPS and EPS, per kg",
     "EKO-KOM fee, XPS and EPS, per kg"
    ],
    "general_law_count": 2
@@ -587,7 +614,7 @@
  },
  "DE": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -621,13 +648,13 @@
     "Single-use plastics fund levy, single-use food containers, per kg",
     "Tübingen packaging tax, per cup or dish"
    ],
-   "general_law_count": 2
+   "general_law_count": 3
   }
  },
  "DK": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -640,6 +667,7 @@
     128178
    ],
    "specific_charge_labels": [
+    "Danish SUP clean-up fee 2026 (oprydningsansvar), drinking cups incl. lids, per kg",
     "Dansk Producentansvar 2026 admin fee, single-use plastic products, per kg",
     "Dansk Producentansvar 2027 admin fee, single-use plastic products, per kg",
     "Emballageafgiftsloven 2025 tax on disposable tableware (engangsservice), incl. cups, per kg",
@@ -650,7 +678,7 @@
  },
  "DO": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -661,7 +689,7 @@
  },
  "DZ": {
   "verdict": "unknown",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -672,7 +700,7 @@
  },
  "EC": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -686,7 +714,7 @@
  },
  "EE": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -700,7 +728,7 @@
  },
  "EG": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -711,7 +739,7 @@
  },
  "ES": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -735,8 +763,11 @@
     "Ecoembes household fee 2026, paper and board, per kg",
     "Ecoembes household fee 2026, steel, per kg",
     "Ecoembes household fee 2026, wood and cork, per kg",
+    "Ecoembes household fee 2027, PET other bottles, per kg",
+    "Ecoembes household fee 2027, PET single-use beverage bottles ≤3 L (SUP), per kg",
+    "Ecoembes household fee 2027, PET trays and other rigid, per kg",
+    "Ecoembes household fee 2027, paper and board with plastic (SUP), per kg",
     "Ecoembes household fee, HDPE, per kg",
-    "Ecoembes household fee, PET, per kg",
     "Ecoembes household fee, aluminium, per kg",
     "Ecoembes household fee, beverage cartons, per kg",
     "Ecoembes household fee, compostables, per kg",
@@ -751,7 +782,7 @@
  },
  "ET": {
   "verdict": "unknown",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -762,7 +793,7 @@
  },
  "EU": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -785,15 +816,16 @@
     107719,
     107728,
     107738,
-    111604
+    111604,
+    121967
    ],
    "specific_charge_labels": [],
-   "general_law_count": 63
+   "general_law_count": 62
   }
  },
  "FI": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -820,7 +852,7 @@
  },
  "FJ": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -831,14 +863,16 @@
  },
  "FR": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
+    107782,
     107783,
     107784,
     107791,
+    107792,
     107815,
     107816,
     107830,
@@ -851,13 +885,15 @@
     117596,
     128169
    ],
-   "specific_charge_labels": [],
+   "specific_charge_labels": [
+    "Fine for no reusable dine-in tableware"
+   ],
    "general_law_count": 44
   }
  },
  "GE": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -868,7 +904,7 @@
  },
  "GH": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -879,7 +915,7 @@
  },
  "GR": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -891,14 +927,14 @@
    ],
    "specific_charge_labels": [
     "EEAA (HERRCo) 2026 packaging fee, plastics (incl. PET, multilayer, EPS, film), per tonne",
-    "Law 4736/2020 single-use plastic cup and food container levy, EUR 0.04 + VAT per item (lids separate)"
+    "Law 4736/2020 levy on single-use plastic and plastic-coated paper cups and food containers, EUR 0.04 + VAT per item"
    ],
    "general_law_count": 0
   }
  },
  "GT": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -908,9 +944,9 @@
   }
  },
  "HN": {
-  "verdict": "partial",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "verdict": "no_rule",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -920,8 +956,8 @@
  },
  "HR": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -935,22 +971,23 @@
  },
  "HU": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
-    114718
+    114718,
+    128170
    ],
    "specific_charge_labels": [
     "Hungary 2026 EPR fee (KGF), SUP01 single-use and other plastic products (incl. beverage cups), per kg"
    ],
-   "general_law_count": 2
+   "general_law_count": 1
   }
  },
  "ID": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "specific",
@@ -963,7 +1000,7 @@
  },
  "IE": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -977,7 +1014,7 @@
  },
  "IL": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -988,8 +1025,8 @@
  },
  "IN": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1004,7 +1041,7 @@
  },
  "IS": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -1015,22 +1052,25 @@
  },
  "IT": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
     111436,
     117336,
-    117594
+    117594,
+    128181
    ],
-   "specific_charge_labels": [],
+   "specific_charge_labels": [
+    "L. 160/2019 plastic tax (MACSI), per kg of plastic"
+   ],
    "general_law_count": 3
   }
  },
  "JM": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -1041,8 +1081,8 @@
  },
  "JO": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -1052,8 +1092,8 @@
  },
  "JP": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1071,11 +1111,13 @@
  },
  "KE": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
-   "specific_law_ids": [],
+   "specific_law_ids": [
+    128207
+   ],
    "specific_charge_labels": [
     "Kenya EPR Regulations 2024 (L.N. 176): import EPR fee, non-packaging plastic/paper items"
    ],
@@ -1084,7 +1126,7 @@
  },
  "KH": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1095,13 +1137,14 @@
  },
  "KR": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
     115774,
     115775,
+    115780,
     115789,
     115792
    ],
@@ -1113,7 +1156,7 @@
  },
  "KW": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1124,7 +1167,7 @@
  },
  "KZ": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1135,7 +1178,7 @@
  },
  "LA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -1146,7 +1189,7 @@
  },
  "LB": {
   "verdict": "unknown",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -1157,7 +1200,7 @@
  },
  "LK": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1168,8 +1211,8 @@
  },
  "LT": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1181,35 +1224,40 @@
  },
  "LU": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
     108414,
     117320,
     117339,
-    117372
+    117372,
+    128197
    ],
    "specific_charge_labels": [
     "Single-use plastics administrative fine, maximum",
-    "Single-use plastics administrative fine, minimum"
+    "Single-use plastics administrative fine, minimum",
+    "Valorlux 2027 Green Dot fee, PV13 PS rigid (excl. EPS), per kg",
+    "Valorlux fee, PS rigid, per kg"
    ],
    "general_law_count": 3
   }
  },
  "LV": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
     108420,
     108422,
-    108423
+    108423,
+    128204
    ],
    "specific_charge_labels": [
+    "Natural Resources Tax Law 2017: polystyrene packaging and single-use tableware, per tonne",
     "Natural resources tax on single-use cups and lids, bioplastic, per kg",
     "Natural resources tax on single-use cups and lids, composite cardboard, per kg",
     "Natural resources tax on single-use cups and lids, expanded polystyrene, per kg",
@@ -1219,18 +1267,15 @@
     "Natural resources tax on single-use cups and lids, polystyrene, per kg",
     "Natural resources tax, EPS packaging, per tonne",
     "Natural resources tax, foam polymer pack, per tonne",
-    "Natural resources tax, polystyrene pack, per tonne",
     "Natural resources tax, tobacco filters, per tonne",
-    "Natural resources tax, wet wipes/balloons, per tonne",
-    "State Revenue Service fee, expanded polystyrene, per kg",
-    "State Revenue Service fee, polystyrene, per kg"
+    "Natural resources tax, wet wipes/balloons, per tonne"
    ],
    "general_law_count": 1
   }
  },
  "MA": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1241,7 +1286,7 @@
  },
  "MD": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1252,7 +1297,7 @@
  },
  "ME": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -1263,8 +1308,8 @@
  },
  "MK": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -1274,7 +1319,7 @@
  },
  "MM": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -1284,8 +1329,8 @@
   }
  },
  "MN": {
-  "verdict": "unknown",
-  "as_of": "2026-12-09",
+  "verdict": "no_rule",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -1296,8 +1341,8 @@
  },
  "MT": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "low",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1309,8 +1354,8 @@
  },
  "MU": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -1320,7 +1365,7 @@
  },
  "MW": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1330,13 +1375,15 @@
   }
  },
  "MX": {
-  "verdict": "applies",
-  "as_of": "2026-12-09",
+  "verdict": "partial",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
-    111332
+    111332,
+    128188,
+    128189
    ],
    "specific_charge_labels": [],
    "general_law_count": 2
@@ -1344,7 +1391,7 @@
  },
  "MY": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "general",
@@ -1355,7 +1402,7 @@
  },
  "MZ": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -1366,8 +1413,8 @@
  },
  "NA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -1377,8 +1424,8 @@
  },
  "NG": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -1388,7 +1435,7 @@
  },
  "NI": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -1399,7 +1446,7 @@
  },
  "NL": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -1430,8 +1477,8 @@
  },
  "NO": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1445,8 +1492,8 @@
   }
  },
  "NP": {
-  "verdict": "partial",
-  "as_of": "2026-12-09",
+  "verdict": "no_rule",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -1457,7 +1504,7 @@
  },
  "NZ": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1468,7 +1515,7 @@
  },
  "OM": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1479,7 +1526,7 @@
  },
  "PA": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1490,7 +1537,7 @@
  },
  "PE": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -1503,7 +1550,7 @@
  },
  "PG": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1514,8 +1561,8 @@
  },
  "PH": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "high",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1526,8 +1573,8 @@
   }
  },
  "PK": {
-  "verdict": "applies",
-  "as_of": "2026-12-09",
+  "verdict": "partial",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1538,7 +1585,7 @@
  },
  "PL": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -1553,13 +1600,15 @@
     117408,
     117409,
     117413,
-    118097
+    118097,
+    128205
    ],
    "specific_charge_labels": [
     "Fine for breaching single-use plastic rules",
     "Municipal waste fee, per 120L container",
     "Municipal waste fee, per household",
     "Municipal waste fee, recreational property",
+    "Product-fee act 2023 art. 40b: fine for not charging the cup fee or not offering alternatives, maximum",
     "Single-use plastic cup charge, per cup",
     "Single-use plastic food container charge, per container",
     "Single-use plastics clean-up fee, per kg"
@@ -1569,18 +1618,23 @@
  },
  "PT": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
-   "tier": "general",
-   "specific_law_ids": [],
-   "specific_charge_labels": [],
-   "general_law_count": 2
+   "tier": "specific",
+   "specific_law_ids": [
+    114715,
+    128194
+   ],
+   "specific_charge_labels": [
+    "Sociedade Ponto Verde fee, plastics, all types, per kg"
+   ],
+   "general_law_count": 1
   }
  },
  "PY": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1591,7 +1645,7 @@
  },
  "QA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1602,20 +1656,23 @@
  },
  "RO": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
-    114714
+    114714,
+    128206
    ],
-   "specific_charge_labels": [],
+   "specific_charge_labels": [
+    "OG 6/2021: fine for missing SUP cup reduction, declaration, pricing or alternatives duties, maximum"
+   ],
    "general_law_count": 3
   }
  },
  "RS": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1626,7 +1683,7 @@
  },
  "RU": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -1640,7 +1697,9 @@
     "Eco fee, polystyrene packaging 2026, per tonne",
     "Eco fee, polystyrene packaging 2027, per tonne",
     "Eco-fee 2025, other plastic products incl. plastic tableware (group 7), per tonne",
+    "Eco-fee 2026 (Res. 1041/2024), cardboard products incl. paper/board cups (group 3), per tonne",
     "Eco-fee 2026, other plastic products incl. plastic tableware (group 7), per tonne",
+    "Eco-fee 2027 (Res. 1041/2024), cardboard products incl. paper/board cups (group 3), per tonne",
     "Eco-fee 2027, other plastic products incl. plastic tableware (group 7), per tonne"
    ],
    "general_law_count": 13
@@ -1648,7 +1707,7 @@
  },
  "RW": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -1668,7 +1727,7 @@
  },
  "SA": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1679,7 +1738,7 @@
  },
  "SC": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -1690,8 +1749,8 @@
  },
  "SE": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1721,9 +1780,9 @@
   }
  },
  "SG": {
-  "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "verdict": "partial",
+  "as_of": "2026-12-10",
+  "confidence": "low",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -1733,8 +1792,8 @@
  },
  "SI": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1746,8 +1805,8 @@
  },
  "SK": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1760,7 +1819,7 @@
  },
  "SN": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -1771,7 +1830,7 @@
  },
  "SV": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1782,7 +1841,7 @@
  },
  "TH": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1793,8 +1852,8 @@
  },
  "TN": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -1804,7 +1863,7 @@
  },
  "TR": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -1817,7 +1876,7 @@
  },
  "TT": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1828,8 +1887,8 @@
  },
  "TW": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -1843,7 +1902,7 @@
  },
  "TZ": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1854,7 +1913,7 @@
  },
  "UA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1865,7 +1924,7 @@
  },
  "UG": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1876,7 +1935,7 @@
  },
  "UK": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -1891,12 +1950,12 @@
     "Single-use plastics fixed penalty, per offence",
     "Single-use plastics penalty, early payment"
    ],
-   "general_law_count": 35
+   "general_law_count": 20
   }
  },
  "UK-ENGLAND": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -1911,7 +1970,7 @@
  },
  "UK-NI": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "general",
@@ -1922,7 +1981,7 @@
  },
  "UK-SCOTLAND": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "general",
@@ -1933,7 +1992,7 @@
  },
  "UK-WALES": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "general",
@@ -1944,7 +2003,7 @@
  },
  "US": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -1962,7 +2021,7 @@
  },
  "US-AK": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -1975,7 +2034,7 @@
  },
  "US-AL": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1986,7 +2045,7 @@
  },
  "US-AR": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -1997,7 +2056,7 @@
  },
  "US-AZ": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -2008,7 +2067,7 @@
  },
  "US-CA": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -2035,7 +2094,8 @@
     83365,
     113090,
     113091,
-    113093
+    113093,
+    128187
    ],
    "specific_charge_labels": [
     "CAA California 2027 fee, PET (#1) rigid containers, cups, lids, plates, trays, tubs (25_P38P), per tonne",
@@ -2051,7 +2111,7 @@
  },
  "US-CO": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -2067,6 +2127,8 @@
     "Circular Action Alliance 2027 fee, PET containers, cups, lids, trays, tubs (pigmented), per tonne",
     "Circular Action Alliance 2027 fee, PP containers, cups, lids, plates, trays, tubs, per tonne",
     "Circular Action Alliance 2027 fee, PS expanded/foamed containers, cups, trays, per tonne",
+    "Circular Action Alliance 2027 fee, compostable plastic/polymer-coated substrates (ASTM D6868-21), per tonne",
+    "Circular Action Alliance 2027 fee, compostable rigid plastic (ASTM D6400-23), per tonne",
     "Circular Action Alliance 2027 fee, molded pulp food serviceware, per tonne",
     "Circular Action Alliance 2027 fee, polycoated paperboard (hot/cold paper cups), per tonne",
     "Colorado PRO (Circular Action Alliance): Molded pulp food serviceware",
@@ -2081,7 +2143,7 @@
  },
  "US-CT": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2095,7 +2157,7 @@
  },
  "US-DC": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2112,7 +2174,7 @@
  },
  "US-DE": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2126,7 +2188,7 @@
  },
  "US-FL": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -2154,7 +2216,7 @@
  },
  "US-GA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "general",
@@ -2164,8 +2226,8 @@
   }
  },
  "US-HI": {
-  "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "verdict": "partial",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2185,7 +2247,7 @@
  },
  "US-IA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -2202,7 +2264,7 @@
  },
  "US-ID": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -2213,7 +2275,7 @@
  },
  "US-IL": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2230,7 +2292,7 @@
  },
  "US-IN": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2243,7 +2305,7 @@
  },
  "US-KS": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2254,7 +2316,7 @@
  },
  "US-KY": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2269,7 +2331,7 @@
  },
  "US-LA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2280,7 +2342,7 @@
  },
  "US-MA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2306,21 +2368,22 @@
  },
  "US-MD": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
+    79747,
     83205,
     125677
    ],
    "specific_charge_labels": [],
-   "general_law_count": 2
+   "general_law_count": 1
   }
  },
  "US-ME": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2330,16 +2393,17 @@
     81732,
     82136,
     82977,
+    104261,
     125676,
     127660
    ],
    "specific_charge_labels": [],
-   "general_law_count": 8
+   "general_law_count": 7
   }
  },
  "US-MI": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -2352,7 +2416,7 @@
  },
  "US-MN": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "general",
@@ -2363,7 +2427,7 @@
  },
  "US-MO": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "general",
@@ -2374,7 +2438,7 @@
  },
  "US-MS": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2385,8 +2449,8 @@
  },
  "US-MT": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -2396,7 +2460,7 @@
  },
  "US-NC": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2407,8 +2471,8 @@
  },
  "US-ND": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -2418,8 +2482,8 @@
  },
  "US-NE": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -2429,7 +2493,7 @@
  },
  "US-NH": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2442,7 +2506,7 @@
  },
  "US-NJ": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2470,7 +2534,7 @@
  },
  "US-NM": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2483,7 +2547,7 @@
  },
  "US-NV": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2494,7 +2558,7 @@
  },
  "US-NY": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2521,8 +2585,8 @@
  },
  "US-OH": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -2532,8 +2596,8 @@
  },
  "US-OK": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "low",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],
@@ -2543,7 +2607,7 @@
  },
  "US-OR": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -2557,7 +2621,8 @@
     82231,
     82236,
     82814,
-    83275
+    83275,
+    128186
    ],
    "specific_charge_labels": [
     "Circular Action Alliance 2027 fee, PET thermoformed containers, cups, plates, trays, per tonne",
@@ -2575,7 +2640,7 @@
  },
  "US-PA": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2590,7 +2655,7 @@
  },
  "US-RI": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2604,7 +2669,7 @@
  },
  "US-SC": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "general",
@@ -2615,7 +2680,7 @@
  },
  "US-SD": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2626,7 +2691,7 @@
  },
  "US-TN": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2637,7 +2702,7 @@
  },
  "US-TX": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2650,7 +2715,7 @@
  },
  "US-UT": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2661,7 +2726,7 @@
  },
  "US-VA": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "specific",
@@ -2675,7 +2740,7 @@
  },
  "US-VT": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -2689,8 +2754,8 @@
  },
  "US-WA": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
-  "confidence": "medium",
+  "as_of": "2026-12-10",
+  "confidence": "high",
   "prod": {
    "tier": "specific",
    "specific_law_ids": [
@@ -2706,7 +2771,7 @@
  },
  "US-WI": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2717,7 +2782,7 @@
  },
  "US-WV": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2728,7 +2793,7 @@
  },
  "US-WY": {
   "verdict": "no_rule",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2738,19 +2803,21 @@
   }
  },
  "UY": {
-  "verdict": "no_rule",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "verdict": "applies",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
-   "tier": "general",
-   "specific_law_ids": [],
+   "tier": "specific",
+   "specific_law_ids": [
+    128192
+   ],
    "specific_charge_labels": [],
-   "general_law_count": 3
+   "general_law_count": 5
   }
  },
  "UZ": {
-  "verdict": "unknown",
-  "as_of": "2026-12-09",
+  "verdict": "no_rule",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -2761,7 +2828,7 @@
  },
  "VE": {
   "verdict": "unknown",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "low",
   "prod": {
    "tier": "none",
@@ -2772,7 +2839,7 @@
  },
  "VN": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "specific",
@@ -2786,7 +2853,7 @@
  },
  "VU": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2797,7 +2864,7 @@
  },
  "WS": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "medium",
   "prod": {
    "tier": "none",
@@ -2808,7 +2875,7 @@
  },
  "ZA": {
   "verdict": "applies",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "none",
@@ -2819,7 +2886,7 @@
  },
  "ZM": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "confidence": "high",
   "prod": {
    "tier": "general",
@@ -2830,8 +2897,8 @@
  },
  "ZW": {
   "verdict": "partial",
-  "as_of": "2026-12-09",
-  "confidence": "low",
+  "as_of": "2026-12-10",
+  "confidence": "medium",
   "prod": {
    "tier": "none",
    "specific_law_ids": [],

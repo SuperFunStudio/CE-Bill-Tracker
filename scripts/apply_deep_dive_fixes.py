@@ -38,11 +38,12 @@ LINE_TYPES = {"pro_fee", "government_epr_fee", "product_tax", "shortfall_levy", 
 PAYERS = {"producer", "importer", "retailer_or_outlet", "consumer", "pro_or_scheme", "public_body", "waste_operator", "unclear"}
 BASES = {"per_tonne", "per_kg", "per_unit", "flat_annual", "percent_value", "percent_revenue", "per_order", "per_violation", "other"}
 STATUSES = {"in_force", "scheduled", "proposed", "expired", "deferred"}
-BILL_FIELDS = {"status", "status_date", "effective_date", "title", "state", "instrument_type"}
+BILL_FIELDS = {"status", "status_date", "effective_date", "title", "state", "instrument_type", "source_url", "bill_number"}
 CHARGE_FIELDS = {"label", "line_type", "payer", "payee_name", "basis", "amount", "currency", "effective_from", "effective_to",
                  "status", "conditions", "product_scope", "source_label", "source_url", "materials"}
 DATE_FIELDS = {"status_date", "effective_date", "effective_from", "effective_to", "deadline_date"}
 MATERIALS_BY_DIVE = {"cups": ["plastic_packaging", "paper_packaging"],
+                     "bags": ["plastic_packaging", "paper_packaging"],
                      "transit": ["plastic_packaging", "paper_packaging", "metals"]}
 TODAY = datetime.date.today()
 
@@ -51,9 +52,10 @@ def d(v):
     return datetime.date.fromisoformat(v) if isinstance(v, str) and v else v
 
 
-def collect(batch):
+def collect(batch, groups="*"):
+    """groups: glob prefix for the verify result files, e.g. "b2_*" so one dive's batch doesn't sweep up another's."""
     items = []
-    for f in sorted(glob.glob(str(ROOT / "tmp" / "deep_dive" / "verify" / "*_result.json"))):
+    for f in sorted(glob.glob(str(ROOT / "tmp" / "deep_dive" / "verify" / f"{groups}_result.json"))):
         for it in json.loads(Path(f).read_text(encoding="utf-8")):
             it["_group"] = Path(f).stem.replace("_result", "")
             items.append(it)
@@ -84,6 +86,58 @@ def problems_new_charge(c):
     return p
 
 
+def merge_details(cd, spec):
+    """Merge a `details` fix into a bill's compliance_details (added 2026-12-10 for the cups v2 dive, where most
+    errors were laws in prod whose extraction left out a reuse duty or misdated a ban).
+
+    spec: {"reuse_refill": {"targets": [{"scope", "by_year", "percent"}], "source_excerpt": "..."},
+           "bans_restrictions": {"items": [{"type", "target", "effective_date"}]},
+           "ban_edits": [{"match": "<substring of an existing ban target>", "set": {...}} | {"match": ..., "remove": true}]}
+    Appends only items not already present (same scope / target text), so a rerun changes nothing. Returns
+    (new_cd, list of human-readable changes)."""
+    cd = json.loads(json.dumps(cd or {}))
+    changes = []
+    rr = spec.get("reuse_refill")
+    if rr:
+        env = cd.get("reuse_refill") if isinstance(cd.get("reuse_refill"), dict) else {}
+        env.setdefault("targets", [])
+        have = {(t.get("scope") or "").strip().lower() for t in env["targets"] if isinstance(t, dict)}
+        for t in rr.get("targets") or []:
+            if (t.get("scope") or "").strip().lower() not in have:
+                env["targets"].append(t); changes.append(f"reuse + {t.get('scope', '')[:70]}")
+        if rr.get("source_excerpt") and rr["source_excerpt"] not in (env.get("source_excerpt") or ""):
+            env["source_excerpt"] = ((env.get("source_excerpt") or "") + "\n\n" + rr["source_excerpt"]).strip()[:4000]
+        if env.get("status") != "present" and env["targets"]:
+            env["status"] = "present"; changes.append("reuse status -> present")
+        env["_corrected"] = str(TODAY)
+        cd["reuse_refill"] = env
+    br = spec.get("bans_restrictions")
+    edits = spec.get("ban_edits") or []
+    if br or edits:
+        env = cd.get("bans_restrictions") if isinstance(cd.get("bans_restrictions"), dict) else {}
+        env.setdefault("items", [])
+        for e in edits:
+            hit = [i for i in env["items"] if isinstance(i, dict) and e["match"].lower() in (i.get("target") or "").lower()]
+            if not hit:
+                changes.append(f"!! ban edit matched nothing: {e['match'][:60]}"); continue
+            for i in hit:
+                if e.get("remove"):
+                    env["items"].remove(i); changes.append(f"ban - {i.get('target', '')[:70]}")
+                else:
+                    diff = {k: v for k, v in (e.get("set") or {}).items() if i.get(k) != v}
+                    if diff:
+                        i.update(diff); changes.append(f"ban ~ {i.get('target', '')[:50]}: {diff}")
+        have = {(i.get("target") or "").strip().lower() for i in env["items"] if isinstance(i, dict)}
+        for i in (br or {}).get("items") or []:
+            if (i.get("target") or "").strip().lower() not in have:
+                env["items"].append(i); changes.append(f"ban + {i.get('target', '')[:70]}")
+        if env["items"] and env.get("status") != "present":
+            env["status"] = "present"
+        env["_corrected"] = str(TODAY)
+        cd["bans_restrictions"] = env
+    return cd, changes
+
+
 def deadline_target(dl, item_adds):
     """A deadline names its bill by id, or points at a bill added in the same item."""
     b = dl.get("bill_id")
@@ -103,8 +157,10 @@ async def run(batch, dsn, do_apply):
     items = json.loads((FIXES / f"{batch}.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn, ssl=False)
     plan = {"bill_updates": [], "bill_adds": [], "deadlines": [], "charge_sql": [], "charge_source_edits": [],
-            "charge_adds": [], "charge_add_dupes": [], "rejected": [], "skipped_items": [], "deadline_deletes": {}, "held": []}
+            "charge_adds": [], "charge_add_dupes": [], "rejected": [], "skipped_items": [], "deadline_deletes": {}, "held": [], "details": []}
     seen_updates, seen_adds = set(), set()
+    own_file = CHARGES / f"{batch}.json"
+    own_labels = {r["label"] for r in json.loads(own_file.read_text(encoding="utf-8"))} if own_file.exists() else set()
 
     for it in items:
         fx = it.get("fix") or {}
@@ -115,14 +171,14 @@ async def run(batch, dsn, do_apply):
             plan["skipped_items"].append(f"{it['dive']} {it['key']}: rejected")
             continue
         if it["verdict"] in ("already_in_prod", "unverified"):
-            n = sum(len(fx.get(k) or []) for k in ("bills", "deadlines", "charges"))
+            n = sum(len(fx.get(k) or []) for k in ("bills", "deadlines", "charges", "details"))
             plan["skipped_items"].append(f"{it['dive']} {it['key']}: {it['verdict']}"
                                          + (f", but carries {n} confirmed fix(es) that apply" if n else ", nothing to apply"))
         tag = f"deep dive {it['dive']} {it['key']} ({batch})"
         adds = []
         for b in fx.get("bills") or []:
             if b.get("action") == "update":
-                row = await conn.fetchrow("select id, region, state, title, status, status_date, effective_date, instrument_type "
+                row = await conn.fetchrow("select id, region, state, title, status, status_date, effective_date, instrument_type, source_url, bill_number "
                                           "from bills where id=$1", b["bill_id"])
                 if not row:
                     plan["rejected"].append(f"bill {b['bill_id']} not found ({tag})"); continue
@@ -148,6 +204,31 @@ async def run(batch, dsn, do_apply):
                 seen_adds.add(fid)
                 exists = await conn.fetchval("select id from bills where foreign_id=$1", fid)
                 plan["bill_adds"].append({**b, "dive": it["dive"], "exists": exists, "tag": tag})
+        for spec in fx.get("details") or []:
+            tgt = deadline_target(spec, adds)
+            prev = None
+            if tgt is None:
+                plan["rejected"].append(f"details for {spec.get('bill_id')}: no bill ({tag})"); continue
+            if isinstance(tgt, tuple):   # a bill added in this batch: if a rerun finds it inserted, merge onto that row
+                tgt = await conn.fetchval("select id from bills where foreign_id=$1", tgt[1]) or tgt
+            if isinstance(tgt, tuple):   # not inserted yet: it starts with empty details
+                cd_before = {}
+            else:
+                raw = await conn.fetchval("select compliance_details::text from bills where id=$1", tgt)
+                if raw is None and not await conn.fetchval("select 1 from bills where id=$1", tgt):
+                    plan["rejected"].append(f"details: bill {tgt} not found ({tag})"); continue
+                cd_before = json.loads(raw) if raw else {}
+                # merge onto a previous spec for the same bill in this batch, so two items don't overwrite each other
+                prev = next((x for x in plan["details"] if x["target"] == tgt), None)
+                if prev:
+                    cd_before = prev["after"]
+            after, changes = merge_details(cd_before, spec)
+            if changes:
+                if not isinstance(tgt, tuple) and prev:
+                    prev["after"] = after; prev["changes"] += changes; prev["note"] += " | " + spec.get("note", "")
+                else:
+                    plan["details"].append({"target": tgt, "after": after, "changes": changes,
+                                            "note": spec.get("note", ""), "tag": tag})
         for dl in fx.get("deadlines") or []:
             tgt = deadline_target(dl, adds)
             if tgt is None:
@@ -178,10 +259,15 @@ async def run(batch, dsn, do_apply):
                 p = problems_new_charge(c)
                 if p:
                     plan["rejected"].append(f"new charge {c.get('jurisdiction')} '{(c.get('label') or '')[:50]}': {'; '.join(p)}"); continue
-                dup = await conn.fetchrow(
+                # Rows this batch already wrote to its charges file stay in it: a re-apply rewrites the file, and
+                # dropping them as "already in prod" would delete them at the next load_producer_charges run.
+                # `not_duplicate` (set by the reviewer, with a reason) skips the same-rate match: PRO schedules often
+                # give several material lines one rate (CAA Colorado 2027 compostables are all USD 595.25/t).
+                dup = None if c["label"] in own_labels else await conn.fetchrow(
                     "select id, label, amount from producer_charge where jurisdiction=$1 and status not in ('expired','illustrative') and "
-                    "(label=$2 or (amount=$3 and currency=$4 and basis=$5 and effective_from is not distinct from $6)) limit 1",
-                    c["jurisdiction"], c["label"], c["amount"], c["currency"], c["basis"], d(c.get("effective_from")))
+                    "(label=$2 or (not $7 and amount=$3 and currency=$4 and basis=$5 and effective_from is not distinct from $6)) limit 1",
+                    c["jurisdiction"], c["label"], c["amount"], c["currency"], c["basis"], d(c.get("effective_from")),
+                    bool(c.get("not_duplicate")))
                 row = {k: c.get(k) for k in ("jurisdiction", "line_type", "label", "payer", "basis", "amount", "currency",
                                              "effective_from", "effective_to", "conditions", "product_scope", "source_label", "source_url")}
                 row.update(region=c.get("region") or c["jurisdiction"].split("-")[0][:2], category=c.get("category") or "packaging",
@@ -216,6 +302,9 @@ def print_plan(p):
         print(f"  ~ {u['id']}: " + "; ".join(f"{k} {u['before'][k]!r} -> {v!r}" for k, v in u["changes"].items()))
     for a in p["bill_adds"]:
         print(f"  + {a['region']}/{a['state']} {a['bill_number']} [{a['status']}] {a['title'][:80]}{'  (exists)' if a['exists'] else ''}")
+    print(f"Details: {len(p['details'])} bills get compliance_details fixes")
+    for x in p["details"]:
+        print(f"  * {x['target']}: " + "; ".join(x["changes"])[:400])
     print(f"Deadlines: {len(p['deadlines'])} to add (existing ones are skipped at apply); "
           f"{sum(p['deadline_deletes'].values())} to delete on bills {sorted(p['deadline_deletes'])}")
     print(f"Charges: {len(p['charge_sql'])} law-text rows updated in place; {len(p['charge_adds'])} new rows "
@@ -262,6 +351,17 @@ async def apply(conn, p, batch):
                         f"coalesce(compliance_details->'_corrections','[]'::jsonb) || ${len(vals)}::jsonb)")
             vals.append(u["id"])
             await conn.execute(f"update bills set {', '.join(sets)}, updated_at=now() where id=${len(vals)}", *vals)
+        for x in p["details"]:
+            bid = new_ids.get(x["target"][1]) if isinstance(x["target"], (list, tuple)) else x["target"]
+            raw = await conn.fetchval("select compliance_details::text from bills where id=$1", bid)
+            cd = json.loads(raw) if raw else {}
+            # re-merge onto the row as it is now (an add above may have written _corrections), keeping the planned envelopes
+            for k in ("reuse_refill", "bans_restrictions"):
+                if k in x["after"]:
+                    cd[k] = x["after"][k]
+            cd["_corrections"] = (cd.get("_corrections") or []) + [
+                {"on": str(TODAY), "note": f"{x['tag']}: details: {'; '.join(x['changes'])} {x['note']}"[:500]}]
+            await conn.execute("update bills set compliance_details=$1::jsonb, updated_at=now() where id=$2", json.dumps(cd), bid)
         n_dl = 0
         for bid in p["deadline_deletes"]:
             await conn.execute("delete from compliance_deadlines where bill_id=$1", int(bid))
@@ -289,7 +389,7 @@ async def apply(conn, p, batch):
             await conn.execute(f"update producer_charge set {', '.join(sets)}, reviewed=true, reviewed_by=${len(vals)-1}, "
                                f"reviewed_at=now(), updated_at=now() where id=${len(vals)}", *vals)
     print(f"\nAPPLIED: {sum(1 for a in p['bill_adds'] if not a['exists'])} bills added, {len(p['bill_updates'])} updated, "
-          f"{n_dl} deadlines, {len(p['charge_sql'])} law-text charge rows. Now run load_producer_charges.py --commit for the "
+          f"{n_dl} deadlines, {len(p['details'])} details fixes, {len(p['charge_sql'])} law-text charge rows. Now run load_producer_charges.py --commit for the "
           f"{len(p['charge_adds'])} new rows in data/deep_dives/charges/{batch}.json.")
 
 
@@ -298,8 +398,9 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["collect", "plan", "apply"])
     ap.add_argument("--batch", required=True)
     ap.add_argument("--dsn")
+    ap.add_argument("--groups", default="*", help="collect only verify files matching <groups>_result.json")
     a = ap.parse_args()
     if a.cmd == "collect":
-        collect(a.batch)
+        collect(a.batch, a.groups)
     else:
         asyncio.run(run(a.batch, a.dsn, a.cmd == "apply"))

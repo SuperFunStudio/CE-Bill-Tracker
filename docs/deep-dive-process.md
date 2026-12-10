@@ -1,6 +1,6 @@
 # How we run a product and material deep dive
 
-Adopted 2026-12-09. Transit packaging and cups are the first two dives run this way. Bags predates it.
+Adopted 2026-12-09. Transit packaging and cups are the first two dives run this way. Bags, first done on 2026-12-08, was rerun under it on 2026-12-10 (brief: `docs/deep-dive-sweep-brief-bags.md`).
 
 A deep dive answers one question for one product: which rules hit it, where, from when, and at what
 cost. Each step below has a script or a file, and a dive is done only when every step's check passes.

@@ -1,0 +1,402 @@
+[
+ {
+  "id": 22639,
+  "origin": "deep_dive",
+  "label": "Disposable carryout bag fee, per bag",
+  "jurisdiction": "US-DC",
+  "action": "update",
+  "fields": {
+   "line_type": "collected_charge",
+   "label": "DC Anacostia River Clean Up and Protection Act (2009) disposable carryout bag fee, per bag",
+   "materials": [
+    "plastic",
+    "paper"
+   ],
+   "product_scope": "disposable carryout bags of any material at retail establishments (food, alcohol off-premises, and from 2025-10-01 food-service licensees); restaurant takeout paper bags excluded",
+   "payer": "consumer",
+   "payee_name": "Anacostia River Cleanup and Protection Fund via Office of Tax and Revenue; retailer keeps 1c (2c with credit program)",
+   "basis": "per_unit",
+   "amount": 0.05,
+   "currency": "USD",
+   "effective_from": "2010-01-01",
+   "status": "in_force",
+   "source_label": "D.C. Code § 8-102.03",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/8-102.03",
+   "conditions": "Retailer retains $.01 of each $.05 ($.02 if it offers a carryout bag credit for reusable bags); remainder remitted to OTR for the Fund. From 2025-10-01 food-service licensees are covered; restaurants' paper takeout bags excluded (§ 8-102.01(1)(D)).",
+   "locator": "D.C. Code § 8-102.03(a)-(b); § 8-102.01(1)(D), (3)(C)"
+  },
+  "tag": "deep dive bags US-DC (2026-12-10-bags2)"
+ },
+ {
+  "id": 22578,
+  "origin": "curated_reference",
+  "label": "Single-use plastics fund levy, light carrier bags, per kg",
+  "jurisdiction": "DE",
+  "action": "update",
+  "fields": {
+   "line_type": "government_epr_fee",
+   "label": "EWKFondsV 2024 single-use plastics fund levy, lightweight plastic carrier bags (<50 µm), per kg",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Lightweight plastic carrier bags, wall thickness under 50 µm (EWKFondsG Anlage 1 Nr. 5)",
+   "payer": "producer",
+   "payee_name": "Einwegkunststofffonds (Umweltbundesamt)",
+   "basis": "per_kg",
+   "amount": 3.801,
+   "currency": "EUR",
+   "effective_from": "2024-01-01",
+   "status": "in_force",
+   "source_label": "EWKFondsV § 2 Nr. 6",
+   "source_url": "https://www.gesetze-im-internet.de/ewkfondsv/__2.html",
+   "conditions": "Applies to the producer placing the bags on the German market; retailers handing out such bags are already barred by VerpackDG § 12(1), so in practice it bites on remaining permitted uses.",
+   "locator": "EWKFondsV § 2 Nr. 6"
+  },
+  "tag": "deep dive bags DE (2026-12-10-bags2)"
+ },
+ {
+  "id": 22580,
+  "origin": "curated_reference",
+  "label": "Single-use plastics fund levy, bags and film packaging, per kg",
+  "jurisdiction": "DE",
+  "action": "update",
+  "fields": {
+   "line_type": "government_epr_fee",
+   "label": "EWKFondsV 2024 single-use plastics fund levy, takeaway food bags and film wrappers (not carrier bags), per kg",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Flexible single-use plastic bags and film packaging (e.g. wrappers) containing food for immediate consumption without further preparation (EWKFondsG Anlage 1 Nr. 2); distinct from carrier bags (Nr. 5)",
+   "payer": "producer",
+   "payee_name": "Einwegkunststofffonds (Umweltbundesamt)",
+   "basis": "per_kg",
+   "amount": 0.876,
+   "currency": "EUR",
+   "effective_from": "2024-01-01",
+   "status": "in_force",
+   "source_label": "EWKFondsV § 2 Nr. 2",
+   "source_url": "https://www.gesetze-im-internet.de/ewkfondsv/__2.html",
+   "conditions": "Takeaway food-wrapper line; not the carrier-bag rate.",
+   "locator": "EWKFondsV § 2 Nr. 2; EWKFondsG Anlage 1 Nr. 2"
+  },
+  "tag": "deep dive bags DE (2026-12-10-bags2)"
+ },
+ {
+  "id": 22630,
+  "origin": "deep_dive",
+  "label": "Plastic carrier bag recycling fee, per bag",
+  "jurisdiction": "PL",
+  "action": "update",
+  "fields": {
+   "line_type": "collected_charge",
+   "label": "Ustawa o gospodarce opakowaniami 2019 recycling fee (opłata recyklingowa), plastic carrier bags, per bag",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Plastic carrier bags of any thickness offered in retail/wholesale units, except very lightweight bags (<15 µm, hygiene or loose food)",
+   "payer": "consumer",
+   "payee_name": "voivodeship marshal (separate account), via the outlet",
+   "basis": "per_unit",
+   "amount": 0.2,
+   "currency": "PLN",
+   "effective_from": "2019-09-01",
+   "status": "in_force",
+   "source_label": "Dz.U. 2019 poz. 1639; Dz.U. 2025 poz. 870 art. 40a-40c",
+   "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2019/1639",
+   "conditions": "Outlet collects from the buyer and remits quarterly by the 15th of the following month (art. 40c); statutory cap PLN 1 (art. 40b). Rate before 2019-09-01 not re-verified here.",
+   "locator": "Rozporządzenie 27.08.2019 § 1; ustawa art. 40a-40c"
+  },
+  "tag": "deep dive bags PL (2026-12-10-bags2)"
+ },
+ {
+  "id": 22590,
+  "origin": "deep_dive",
+  "label": "Single-use plastics clean-up fee, per kg",
+  "jurisdiction": "PL",
+  "action": "update",
+  "fields": {
+   "line_type": "government_epr_fee",
+   "label": "Dz.U. 2023 poz. 2686 SUP waste-cost fee, lightweight plastic carrier bags, per kg",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Lightweight plastic carrier bags (<50 µm)",
+   "payer": "producer",
+   "basis": "per_kg",
+   "amount": 0.1,
+   "currency": "PLN",
+   "effective_from": "2024-01-01",
+   "status": "in_force",
+   "source_label": "Rozporządzenie MKiŚ z 9.12.2023, § 1 ust. 1 pkt 1 lit. e",
+   "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2686/text.html",
+   "conditions": "Link to bill 117409. If 22590 covers other SUP products, keep it and add a bag-specific row instead.",
+   "locator": "§ 1 ust. 1 pkt 1 lit. e"
+  },
+  "tag": "deep dive bags PL (2026-12-10-bags2)"
+ },
+ {
+  "id": 22638,
+  "origin": "deep_dive",
+  "label": "Plastic carrier bag environmental levy, per bag",
+  "jurisdiction": "GR",
+  "action": "update",
+  "fields": {
+   "line_type": "collected_charge",
+   "label": "Law 4819/2021 art. 79 plastic carrier bag environmental levy, EUR 0.07 per bag (any thickness)",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Plastic carrier bags of any wall thickness supplied at sale of goods, except biodegradable/compostable bags (art. 77(15))",
+   "payer": "consumer",
+   "payee_name": "AADE (public revenue, passed to EOAN)",
+   "basis": "per_unit",
+   "amount": 0.07,
+   "currency": "EUR",
+   "effective_from": "2019-01-01",
+   "status": "in_force",
+   "source_label": "Law 4819/2021 (FEK A' 129/23.07.2021) art. 79(2)",
+   "source_url": "https://www.e-nomothesia.gr/kat-periballon/nomos-4819-2021-phek-129a-23-7-2021.html",
+   "conditions": "Shown separately on the receipt before VAT. Trader files a quarterly levy return with AADE by the last day of the month after the quarter. Rate EUR 0.07 since 2019 under Law 4496/2017 art. 6, re-enacted by Law 4819/2021 art. 79 from 2021-07-23. Link to bill 114720.",
+   "locator": "art. 79 para 2"
+  },
+  "tag": "deep dive bags GR (2026-12-10-bags2)"
+ },
+ {
+  "id": 22635,
+  "origin": "deep_dive",
+  "label": "Plastic bag environmental levy, per bag",
+  "jurisdiction": "IE",
+  "action": "update",
+  "fields": {
+   "line_type": "collected_charge",
+   "label": "S.I. 698/2023 plastic bag environmental levy, EUR 0.22 per plastic carrier bag",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Plastic carrier bags supplied at supermarkets, service stations or other retail premises, incl. takeaway bags; excepted: sold bags >= 50 microns, very lightweight (<15 micron) bags holding only unpackaged cooked food, fresh meat/fish, fruit/veg, confectionery, dairy, ice",
+   "payer": "consumer",
+   "payee_name": "Revenue Commissioners",
+   "basis": "per_unit",
+   "amount": 0.22,
+   "currency": "EUR",
+   "effective_from": "2024-01-01",
+   "status": "in_force",
+   "source_label": "S.I. No. 698 of 2023, regs. 3-7, 9-10",
+   "source_url": "https://www.irishstatutebook.ie/eli/2023/si/698/made/en/html",
+   "conditions": "Retailer (accountable person) charges and itemises the levy and remits it to Revenue quarterly by the 19th. Rate unchanged at EUR 0.22 since 2007-07-01 under S.I. 605/2001 as amended; the old EUR 0.70 reusable-bag exemption is replaced by the >= 50 micron sold-bag exception. Link to bill 117415.",
+   "locator": "reg. 4 (amount), reg. 5 (exceptions)"
+  },
+  "tag": "deep dive bags IE (2026-12-10-bags2)"
+ },
+ {
+  "id": 22843,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, plastic carrier bags, per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "line_type": "government_epr_fee",
+   "label": "Uredba NN 137/2024 transitional waste management fee, plastic carrier bags, per tonne",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Plastic carrier bags placed on the Croatian market",
+   "payer": "producer",
+   "payee_name": "Fond za zastitu okolisa i energetsku ucinkovitost (FZOEU)",
+   "basis": "per_tonne",
+   "amount": 199.08,
+   "currency": "EUR",
+   "effective_from": "2024-12-07",
+   "status": "in_force",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi, NN 137/2024, cl. 10 st. 1 t. 7(l)",
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "conditions": "Transitional rate applying until the Fund adopts its unit-fee decision under cl. 3(5); ecomodulation and register coefficients = 1 meanwhile. Figure confirmed as current euro text, not a stale kuna conversion.",
+   "locator": "cl. 10 st. 1 t. 7 podt. l)"
+  },
+  "tag": "deep dive bags HR (2026-12-10-bags2)"
+ },
+ {
+  "id": 22636,
+  "origin": "deep_dive",
+  "label": "Light plastic bag contribution, per bag",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "line_type": "product_tax",
+   "label": "Lei 82-D/2014 contribution on light plastic bags (<=50 micron), EUR 0.08 per bag + VAT",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Light plastic bags <=50 micron incl. compostable; exempt: food-contact bags (art. 37(d)), exports, social/humanitarian use",
+   "payer": "producer",
+   "payee_name": "Autoridade Tributaria (State 75%, nature fund 13.5%, APA 8.5%, AT 2%, IGAMAOT 1%)",
+   "basis": "per_unit",
+   "amount": 0.08,
+   "currency": "EUR",
+   "effective_from": "2015-02-15",
+   "status": "in_force",
+   "source_label": "Lei 82-D/2014 arts. 31, 37, 38(1), 39, as amended by Lei 82/2023",
+   "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf",
+   "conditions": "State levy on producer/importer/intra-EU acquirer, passed through the chain to the final buyer and itemised on the invoice (art. 39); paying it also satisfies UNILEX art. 25(4) no-free rule (APA FAQ C12). Paid by 15th of second month after quarter.",
+   "locator": "art. 38(1), p. 32"
+  },
+  "tag": "deep dive bags PT (2026-12-10-bags2)"
+ },
+ {
+  "id": 22637,
+  "origin": "deep_dive",
+  "label": "Very light plastic bag contribution, per bag",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "line_type": "product_tax",
+   "label": "Lei 82-D/2014 contribution on very light plastic bags at bulk bread/fruit/veg counters, EUR 0.04 per bag + VAT",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Very light plastic bags acquired at bulk sale of bakery, fruit and fresh vegetables (art. 31(3))",
+   "payer": "producer",
+   "payee_name": "Autoridade Tributaria (State 50%, Fundo Ambiental 20%, commerce fund 20%, rest agencies)",
+   "basis": "per_unit",
+   "amount": 0.04,
+   "currency": "EUR",
+   "effective_from": "2024-01-01",
+   "status": "in_force",
+   "source_label": "Lei 82-D/2014 arts. 31(3), 38(2), 44(2), added by Lei 82/2023",
+   "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf",
+   "conditions": "Added by Lei 82/2023 (State Budget 2024); start date taken as the budget law's 1 Jan 2024 entry into force, not re-read from Lei 82/2023 itself. Passed through and itemised on the invoice.",
+   "locator": "art. 38(2), p. 32"
+  },
+  "tag": "deep dive bags PT (2026-12-10-bags2)"
+ },
+ {
+  "id": 22631,
+  "origin": "deep_dive",
+  "label": "Single-use carrier bag charge (England), minimum per bag",
+  "jurisdiction": "UK-ENGLAND",
+  "action": "update",
+  "fields": {
+   "line_type": "collected_charge",
+   "label": "SI 2015/776 single-use carrier bag charge (England), minimum per bag",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "New plastic carrier bags with handles, of material 70 microns thick or less, supplied at the place of sale in England for taking goods away, or for delivery to persons in England",
+   "payer": "consumer",
+   "payee_name": "Seller (no statutory duty to remit the proceeds)",
+   "basis": "per_unit",
+   "amount": 0.1,
+   "currency": "GBP",
+   "effective_from": "2021-05-21",
+   "status": "in_force",
+   "source_label": "Single Use Carrier Bags Charges (England) Order 2015 (SI 2015/776) art. 3, as amended by SI 2021/598",
+   "source_url": "https://www.legislation.gov.uk/uksi/2015/776/article/3",
+   "conditions": "Minimum 10p incl. VAT. Since 21 May 2021 this applies to every seller, including restaurants, takeaways and delivery (SI 2021/598 art. 4). Takeout: a bag used solely for wholly or partly unwrapped food is exempt (Sch. 2 para 2(1)(a)), but a bag carrying wrapped or boxed takeaway food is charged. Also exempt: uncooked meat or fish, prescription medicines, live aquatic creatures, seeds and bulbs, blades, woven plastic bags, sealed airside bags, and returnable 50-70 micron bags-for-life replaced free (para 2(1)(g)). Paper bags are not covered. Was 5p for sellers with 250+ employees from 5 Oct 2015.",
+   "locator": "Art. 3; Art. 2 'lightweight plastic material'; Sch. 2 para 2(1)"
+  },
+  "tag": "deep dive bags UK-ENGLAND (2026-12-10-bags2)"
+ },
+ {
+  "id": 22632,
+  "origin": "deep_dive",
+  "label": "Single-use carrier bag charge (Scotland), minimum per bag",
+  "jurisdiction": "UK-SCOTLAND",
+  "action": "update",
+  "fields": {
+   "line_type": "collected_charge",
+   "label": "SSI 2014/161 single-use carrier bag charge (Scotland), minimum per bag",
+   "materials": [
+    "plastic",
+    "paper",
+    "bio-based"
+   ],
+   "product_scope": "New single-use carrier bags: plastic bags of 49 micrometres or less, or plastic bags below the size limits or not intended for multiple reuse; and paper (not small paper bags), natural-starch or plant-based bags (not cotton, flax, hemp, jute or sisal) not intended for multiple reuse",
+   "payer": "consumer",
+   "payee_name": "Supplier",
+   "basis": "per_unit",
+   "amount": 0.1,
+   "currency": "GBP",
+   "effective_from": "2021-04-01",
+   "status": "in_force",
+   "source_label": "Single Use Carrier Bags Charge (Scotland) Regulations 2014 (SSI 2014/161) regs 3 and 6, as amended by SSI 2021/134",
+   "source_url": "https://www.legislation.gov.uk/ssi/2014/161/regulation/6",
+   "conditions": "Applies to any supplier selling goods in the course of business (reg. 4), including takeaways and delivery. Takeout: a bag used solely for unpackaged (wholly or partly unwrapped) food is exempt (Sch. para 1(a)). The takeaway, grocery delivery and collection exemption (para 1A, SSI 2020/118) lapsed at 0001 on 3 Oct 2020. Also exempt: medicines, small bags for packaged raw meat or fish, live aquatic creatures, and transport or airside purchases. Was 5p from 20 Oct 2014.",
+   "locator": "Reg. 3(2)-(5); reg. 6(2); Schedule paras 1, 1A"
+  },
+  "tag": "deep dive bags UK-SCOTLAND (2026-12-10-bags2)"
+ },
+ {
+  "id": 22633,
+  "origin": "deep_dive",
+  "label": "Single-use carrier bag charge (Wales), minimum per bag",
+  "jurisdiction": "UK-WALES",
+  "action": "update",
+  "fields": {
+   "line_type": "collected_charge",
+   "label": "WSI 2010/2880 single-use carrier bag charge (Wales), minimum per bag",
+   "materials": [
+    "plastic",
+    "paper",
+    "bio-based"
+   ],
+   "product_scope": "New single-use carrier bags: paper, plant-based or natural-starch bags not made for repeated use, and plastic bags outside the size and 49-micron reusable specification or not intended for multiple reuse",
+   "payer": "consumer",
+   "payee_name": "Seller",
+   "basis": "per_unit",
+   "amount": 0.05,
+   "currency": "GBP",
+   "effective_from": "2011-10-01",
+   "status": "in_force",
+   "source_label": "Single Use Carrier Bags Charge (Wales) Regulations 2010 (WSI 2010/2880) regs 3 and 6",
+   "source_url": "https://www.legislation.gov.uk/wsi/2010/2880/regulation/6",
+   "conditions": "Takeout: a bag used solely for unpackaged (wholly or partly unwrapped) food is exempt (Sch. 1 para 1(1)(za)). There is no hot-food or takeaway exemption, so takeaway bags are charged. Also exempt: small bags for packaged raw meat or fish, and others in Sch. 1. The grocery delivery and collection exemption expired at midnight on 31 Dec 2020 (para 1(1A)).",
+   "locator": "Reg. 3; reg. 6(2); Sch. 1 para 1(1)(za), (1A)"
+  },
+  "tag": "deep dive bags UK-WALES (2026-12-10-bags2)"
+ },
+ {
+  "id": 22634,
+  "origin": "deep_dive",
+  "label": "Carrier bag levy (Northern Ireland), per bag",
+  "jurisdiction": "UK-NI",
+  "action": "update",
+  "fields": {
+   "line_type": "collected_charge",
+   "label": "NISR 2013/4 carrier bag levy (Northern Ireland), per bag",
+   "materials": [
+    "plastic",
+    "paper",
+    "textile",
+    "bio-based"
+   ],
+   "product_scope": "New carrier bags of any material, single-use or reusable, supplied at a place where goods are sold, unless priced over £5",
+   "payer": "consumer",
+   "payee_name": "Department of Agriculture, Environment and Rural Affairs (NI), via the seller",
+   "basis": "per_unit",
+   "amount": 0.25,
+   "currency": "GBP",
+   "effective_from": "2022-04-01",
+   "status": "in_force",
+   "source_label": "Single Use Carrier Bags Charge Regulations (NI) 2013 (NISR 2013/4) reg. 6, as amended by the Carrier Bags Act (NI) 2014 and SR 2022/33",
+   "source_url": "https://www.legislation.gov.uk/nisr/2013/4/regulation/6",
+   "conditions": "The seller charges at least 25p and pays the net proceeds to the Department within 28 days of each period (reg. 8(1)). Takeout: bags for hot food or hot drinks eaten off the premises are exempt (Sch. 1 para 1(1)(c)), as are bags used solely for unpackaged food (1(1)(a)(i)). Bags for cold takeaway food are levied. Bags priced over £5 are exempt (1(1)(l)). Was 5p on single-use bags from 8 Apr 2013, and 5p on all carrier bags under 20p from 19 Jan 2015.",
+   "locator": "Reg. 6; reg. 8(1); Sch. 1 para 1(1)(a),(c),(l)"
+  },
+  "tag": "deep dive bags UK-NI (2026-12-10-bags2)"
+ },
+ {
+  "id": 22629,
+  "origin": "curated_reference",
+  "label": "Recovery contribution fee (GEKAP), plastic carrier bag, per item",
+  "jurisdiction": "TR",
+  "action": "update",
+  "fields": {
+   "payer": "retailer_or_outlet",
+   "payee_name": "State (GEKAP under Law 2872 additional Art. 11)",
+   "label": "GEKAP Tebliğ 2026/1, plastic shopping bag recovery participation share, per bag",
+   "conditions": "Collected from points of sale (satış noktaları), not from producers or importers, for each plastic shopping bag (Tebliğ 2026/1 preamble; Usul ve Esaslar Art. 4(ç)). TRY 1.07 per bag for 1/1/2026-31/12/2026. Revalued each 1 January by the VUK revaluation rate.",
+   "locator": "Tebliğ 2026/1 (RG 33123) p. 1 preamble; p. 2 'Plastik poşet (Plastik alışveriş torbaları) 107 kr/adet'"
+  },
+  "tag": "deep dive bags TR (2026-12-10-bags2)"
+ }
+]

@@ -90,12 +90,17 @@ for bid, what, rx in [(107285, "EU Decision 2015/801 not a ban", "best-practice"
     add(Gap("bags", "error", "", what, corrected(bid, rx)))
 # Matched on label, not id: curated rows are deleted and reinserted on every load_producer_charges.py run.
 for jur, label, what, cond in [("CY", "Thin plastic carrier bag charge%", "Cyprus €0.05 charge expired", "status='expired'"),
-                               ("DK", "Carrier bag minimum charge%", "DK DKK 4 from 2021", "effective_from='2021-01-01'"),
-                               ("HR", "%plastic carrier bags, per tonne", "HR old kuna rate unverified", "confidence='unverified'"),
-                               ("TR", "%GEKAP), plastic carrier bag%", "TR GEKAP bag fee paid at the till", "payer='retailer_or_outlet'"),
+                               ("DK", "%arrier%bag%", "DK DKK 4 from 2021", "effective_from='2021-01-01' and amount=4 and basis='per_unit'"),
+                               # Closed either way: flagged unverified, or re-cited to NN 137/2024 Art. 10 (fees batch 2026-12-09b).
+                               ("HR", "%plastic carrier bags, per tonne", "HR old kuna rate unverified or re-cited to NN 137/2024",
+                                "(confidence='unverified' or source_url like '%narodne-novine.nn.hr%2024_11_137%')"),
+                               ("TR", "%GEKAP%bag%", "TR GEKAP bag fee paid at the till", "payer='retailer_or_outlet' and label not ilike '%not bags%'"),
                                ("US-WA", "Paper carryout bag charge, per bag", "WA charges dated", "status='expired' and reviewed")]:
     add(Gap("bags", "error", jur, what, f"select 1 from producer_charge where jurisdiction='{jur}' and label like '{label}' and {cond}"))
-add(Gap("bags", "error", "PL", "PL bag fee PLN 0.20 alongside the PLN 1 cap", charge("PL", "Plastic carrier bag recycling fee, per bag")))
+# Matched on substance, not label: the 2026-12-10-bags2 batch re-labelled these rows with their law citations.
+add(Gap("bags", "error", "PL", "PL bag fee PLN 0.20 alongside the PLN 1 cap",
+        "select 1 from producer_charge where jurisdiction='PL' and label ilike '%carrier bag%' and amount=0.20 "
+        "and basis='per_unit' and status='in_force'"))
 add(Gap("bags", "error", "US-DE", "Delaware: no film bag is reusable (summary said 10 mils)", corrected(82469, "10 mils")))
 add(Gap("bags", "error", "EC", "Ecuador bag recycled-content steps (50/55/60%) from art. 11", corrected(113987, "art. 11 table")))
 add(Gap("bags", "error", "US-OR/CO", "OR and CO kraft rates (identical $0.08/lb, homepage source): load the 2027 schedules",
@@ -113,9 +118,12 @@ for jur, what in [("UK%", "UK nations' bag charges (England, Scotland, Wales, NI
     add(Gap("bags", "missing", jur.rstrip('%'), what, charge(jur, BAG)))
 for reg, what, pats in [("IT", "Italy art. 226-bis compostable bag rule", ["%226%", "%152/2006%"]), ("ES", "Spain RD 293/2018", ["%293/2018%", "%bolsas%"]),
                         ("MT", "Malta S.L. 117.40", ["%117.40%", "%carrier bag%"]), ("NZ", "New Zealand bag regulations", [BAG]),
-                        ("CL", "Chile Ley 21.100", ["%21.100%", "%21100%", "%bolsas plásticas%"]), ("CN", "China NDRC 2020 No. 80", ["%塑料袋%", "%plastic bag%"]),
+                        ("CL", "Chile Ley 21.100", ["%21.100%", "%21100%", "%bolsas plásticas%"]), ("CN", "China NDRC 2020 No. 80", ["%塑料袋%", "%plastic bag%", "%plastic shopping bag%", "%2020〕80%"]),
                         ("ZA", "South Africa GN 317/2021", [BAG]), ("KE", "Kenya bag ban", ["%2356%", "%carrier bag%"]), ("AE", "UAE single-use bag ban", [BAG])]:
-    add(Gap("bags", "missing", reg, what, law(reg, *pats), blocking=False))
+    chk = law(reg, *pats)
+    if reg == "IT":   # the 2026-12-10-bags2 batch put arts. 226-bis/ter on the Environmental Code record (111431)
+        chk = f"({chk}) union all ({corrected(111431, 'bags IT')})"
+    add(Gap("bags", "missing", reg, what, chk, blocking=False))
 
 # ── Transit packaging: pallets, drums, stretch film (Dec 9, 2026; doc only, no page yet) ──────────────
 # Fixes: scripts/correct_transit_deep_dive.py (law records) + producer_charges_curated.py (fee lines).
@@ -198,6 +206,11 @@ def _sweep_items():
             # Either dive's tag counts: a bill fix shared by two dives is applied once, under the first item.
             tag = f"deep dive [a-z]+ {it['key']} ({batch})".replace("(", "\\\\(").replace(")", "\\\\)")
             fx = it.get("fix") or {}
+            # A verified item with no fix: the claim was false, only planned (NL 2027 changes), or its fix is
+            # carried by another item (UK-WALES under UK). Nothing can be checked in prod, so it is closed.
+            if it["verdict"] == "rejected" or not any(fx.get(k) for k in ("bills", "deadlines", "charges", "details")):
+                add(Gap(it["dive"], it["kind"], reg, what + " (verified: no prod change needed)", "select 1"))
+                continue
             labels = [c["label"][:120].replace("'", "''") for c in fx.get("charges") or []
                       if c.get("action") == "add" and not c.get("hold") and c.get("label")]
             jur = it["key"].replace("'", "''")
@@ -206,6 +219,12 @@ def _sweep_items():
                       f"select 1 from producer_charge where jurisdiction='{jur}' and reviewed_by='deep_dive_fix_{batch}'"]
             if labels:
                 checks.append("select 1 from producer_charge where label in (" + ",".join(f"'{l}'" for l in labels[:40]) + ")")
+            # Charge updates: a later batch re-verifying the same row overwrites reviewed_by (GR 242: fixed by
+            # 2026-12-09, re-checked by 2026-12-10-cups2), so any deep-dive review of the row closes the item.
+            upd_ids = [int(c["id"]) for c in fx.get("charges") or [] if c.get("action") in ("update", "expire") and c.get("id")]
+            if upd_ids:
+                checks.append(f"select 1 from producer_charge where id in ({','.join(map(str, upd_ids))}) "
+                              f"and reviewed_by like 'deep\\_dive\\_fix\\_%'")
             # Source-citation items (dive "fees"): closed once the region's fee program cites a primary source.
             if it.get("fee_program"):
                 checks.append(f"select 1 from fee_program where jurisdiction='{jur}' and category='packaging' "
@@ -231,7 +250,6 @@ for reg, what, pats in [
         ("JP", "Food Loss Reduction Act", ["501AC1000000019", "%Food Loss%"]), ("JP", "Plastic Act item ordinance", ["504M60000F00001"]),
         ("JP", "Green Purchasing Act", ["%Green Purchasing%"]),
         ("FR", "Code de l'environnement L541-15-10", ["cenv/L541-15-10"]), ("FR", "Loi 2026-602 (fast fashion)", ["%2026-602%"]),
-        ("FR", "3R decree 2026-30", ["%2026-30 %", "%2026-30)%"]),
         ("PL", "2023 single-use plastics act (Dz.U. 2023/877)", ["DU/2023/877"]), ("PL", "SUP fee rates (Dz.U. 2023/2679)", ["DU/2023/2679"]),
         ("PL", "Clean-up fee rates (Dz.U. 2023/2686)", ["DU/2023/2686"]),
         ("UK", "DRS England and NI (SI 2025/67)", ["uksi/2025/67"]), ("UK", "DRS Scotland (SSI 2025/188)", ["ssi/2025/188"]),
@@ -248,6 +266,85 @@ add(Gap("mexico", "error", "MX", "Pathway 3473 has no French éco-organisme text
 add(Gap("japan", "error", "JP", "Solar Panel Act 107852 text not truncated", "select 1 from bill_texts where bill_id=107852 and char_len>5000"))
 add(Gap("ram", "error", "US", "Eco-modulation extracted for WA 104217",
         "select 1 from bills where id=104217 and compliance_details->'eco_modulation'->>'status'='present'"))
+
+# ── Country profiles: defects still open on prod (audit Dec 10, 2026) ─────────────────────────────
+# Each profile's "prod corpus" defects, re-checked against prod. Missing-law items above stay non-blocking.
+add(Gap("france", "recheck", "FR", "3R decree 2026-30: none exists yet (2021-517 lapsed Dec 31, 2025; successor promised early 2027). Add it once published",
+        law("FR", "%2026-30 %", "%2026-30)%", "%2027-%réduction%emballages%plastique%", status=None), due="2027-03-01"))
+for bid, what in [(111388, "E-Waste Rules 2016 superseded by the 2022 rules, still enacted"),
+                  (111390, "SWM Rules 2016 superseded by SWM 2026, still enacted")]:
+    add(Gap("india", "error", "IN", what, f"select 1 from bills where id={bid} and status='repealed'"))
+add(Gap("india", "error", "IN", "PWM 2024: certificate price band stored as percent_revenue",
+        "select 1 from bills where id=111387 and compliance_details::text not ilike '%percent_revenue%'"))
+add(Gap("india", "missing", "IN", "Effective dates on SWM 2026, 571(E), 133(E)",
+        "select 1 where not exists (select 1 from bills where id in (117593,118187,118188) and effective_date is null)", blocking=False))
+add(Gap("india", "missing", "IN", "EP Act 1986 penalties as amended by the Jan Vishwas Act 2023",
+        law("IN", "%Environment (Protection)%", "%Jan Vishwas%", status=None), blocking=False))
+add(Gap("mexico", "error", "MX", "LGPGIR max fine is 50,000 days of minimum wage/UMA, stored as MXN 50,000",
+        "select 1 from bills where id=111332 and not (compliance_details->'penalties'->>'currency'='MXN' "
+        "and (compliance_details->'penalties'->>'max_amount')::numeric=50000)"))
+add(Gap("mexico", "error", "MX", "LGEC regulation deadline (Jul 19, 2026) sits on the LGPGIR row",
+        "select 1 where not exists (select 1 from compliance_deadlines where bill_id=111332 and deadline_date='2026-07-19')"))
+add(Gap("mexico", "error", "MX", "LGAAS 117591 has no jurisdiction (Ask the Atlas undercounts MX)",
+        "select 1 from bills where id=117591 and jurisdiction_id is not null"))
+add(Gap("mexico", "missing", "MX", "Effective dates on LGEC (Jan 20, 2026), REG_LGPGIR, LGAAS",
+        "select 1 where not exists (select 1 from bills where id in (114002,114003,117591) and effective_date is null)", blocking=False))
+add(Gap("brazil", "error", "BR", "Planalto seeds carry Jan 1 status dates (PNRS, D10936, D11413, L14260)",
+        "select 1 where not exists (select 1 from bills where region='BR' and foreign_id like 'BR:planalto:%' "
+        "and extract(doy from status_date)=1)"))
+for num, what in [("12.082", "Decree 12.082 (national circular economy strategy)"), ("11.043", "Decree 11.043 (Planares)"),
+                  ("10.240", "Decree 10.240 (electronics reverse logistics)"), ("10.388", "Decree 10.388 (medicines reverse logistics)"),
+                  ("12.644", "Decree 12.644")]:
+    add(Gap("brazil", "missing", "BR", what, law("BR", f"%{num}%", f"%{num.replace('.', '')}%", status=None), blocking=False))
+add(Gap("japan", "error", "JP", "Ship Recycling Act 107856 max fine 10x too high (JPY 10,000,000)",
+        "select 1 from bills where id=107856 and (compliance_details->'penalties'->>'max_amount')::numeric <> 10000000"))
+add(Gap("japan", "error", "JP", "107853 status_date is a year fallback (2024-01-01), effective_date NULL",
+        "select 1 from bills where id=107853 and status_date<>'2024-01-01' and effective_date is not null"))
+for bid in (107876, 107920):
+    add(Gap("japan", "error", "JP", f"Deadlines on {bid} contradict the law's description", corrected(bid, "deadline")))
+add(Gap("japan", "missing", "JP", "Waste Management Act cabinet order and enforcement rules",
+        law("JP", "%Waste Management and Public Cleansing%Order%", "%Waste Management and Public Cleansing%Regulation%",
+            "%Waste Management and Public Cleansing%Rules%", status=None), blocking=False))
+add(Gap("japan", "missing", "JP", "JCPRA pathways show a fee (FY2027 plastic JPY 74/kg); all 113 are has_fee=false",
+        "select 1 from compliance_pathway where region='JP' and entity_id=206 and has_fee", blocking=False))
+add(Gap("germany", "error", "DE", "VerpackDG fines (§66(3): EUR 100k / 200k) not extracted",
+        "select 1 from bills where id=113142 and (compliance_details->'penalties'->>'max_amount')::numeric=200000"))
+add(Gap("germany", "error", "DE", "EWKFondsG/EWKFondsV pathways route to LUCID, not the DIVID fund portal",
+        "select 1 where not exists (select 1 from compliance_pathway where bill_id in (108223,108231) and registration_url ilike '%lucid%')"))
+for what, pats in [("Animal By-Products Disposal Act (TierNebG)", ["%TierNebG%", "%Tierische Nebenprodukte%", "%animal by-product%"]),
+                   ("Bavaria packaging-tax ban (BayKAG Art. 3(3))", ["%BayKAG%", "%Kommunalabgabengesetz%"])]:
+    add(Gap("germany", "missing", "DE", what, law("DE", *pats, status=None), blocking=False))
+add(Gap("france", "error", "FR", "202 of 208 Légifrance rows carry a Jan 1 status date",
+        "select 1 where (select count(*) from bills where region='FR' and foreign_id like 'FR:legifrance:%' "
+        "and extract(doy from status_date)=1) < 20"))
+add(Gap("france", "missing", "FR", "EPRO arrêté of Nov 3, 2026 (JORFTEXT000055098438)",
+        "select 1 from bills where region='FR' and (foreign_id ilike '%055098438%' or source_url ilike '%055098438%')", blocking=False))
+# One consolidated text per act is the act's current text; older ones must not count as separate laws.
+add(Gap("poland", "error", "PL", "Older consolidated texts (obwieszczenia) counted as distinct laws beside the current one",
+        "select 1 where not exists (select 1 from bills where region='PL' and ce_relevant and not coalesce(is_amending,false) "
+        "and title ilike 'Announcement of the Marshal%consolidated text of the %' group by case "
+        "when title ilike '%electrical%' then 'weee' when title ilike '%batteries%' then 'batt' "
+        "when title ilike '%packaging%' then 'pack' when title ilike '%food waste%' then 'food' else 'waste' end "
+        "having count(*) > 1)"))
+add(Gap("poland", "error", "PL", "Batteries Act dated 2009-06-11; ELI gives 2009-06-12",
+        "select 1 where not exists (select 1 from bills where region='PL' and effective_date='2009-06-11')"))
+add(Gap("poland", "error", "PL", "SUP fee-rate draft 117413 tagged 'incentives'",
+        "select 1 from bills where id=117413 and instrument_type<>'incentives'"))
+for what, pats in [("Packaging product-fee rates (Dz.U. 2023/2683)", ["DU/2023/2683"]),
+                   ("Product-fee act (Act of 11 May 2001)", ["%obowiązkach przedsiębiorców%", "%obligations of entrepreneurs%", "DU/2001/%"])]:
+    add(Gap("poland", "missing", "PL", what, law("PL", *pats, status=None), blocking=False))
+add(Gap("uk", "error", "UK", "Amendments to the revoked 1997/2007 packaging regs still shown enacted (~16 rows)",
+        "select 1 where (select count(*) from bills where region='UK' and status='enacted' "
+        "and title ilike 'The Producer Responsibility Obligations (Packaging Waste)%Amendment%') < 3"))
+add(Gap("uk", "error", "UK", "Four repealed UK SIs still carry the French éco-organisme pathway text",
+        "select 1 where not exists (select 1 from compliance_pathway where region='UK' and action_summary ilike '%éco-organisme%')"))
+for what, pats in [("England straws, stirrers and cotton buds ban (SI 2020/971)", ["uksi/2020/971"]),
+                   ("England single-use vapes ban (2025)", ["%Single-use Vapes%"]),
+                   ("Wales workplace recycling regulations (2023)", ["%Waste Separation Requirements (Wales)%", "%Separate Collection of Waste%(Wales)%"])]:
+    add(Gap("uk", "missing", "UK", what, law("UK", *pats, status=None), blocking=False))
+add(Gap("uk", "missing", "UK", "pEPR pathway shows a fee (PackUK 2026/27 confirmed); all 93 UK pathways are has_fee=false",
+        "select 1 from compliance_pathway where region='UK' and bill_id=108115 and has_fee", blocking=False))
+
 add(Gap("all", "error", "", "No prod row cites a private Claude Doc",
         "select 1 where (select count(*) from producer_charge where source_url ilike '%claude.ai%') + "
         "(select count(*) from fee_program where source_url ilike '%claude.ai%') = 0"))

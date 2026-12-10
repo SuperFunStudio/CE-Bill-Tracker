@@ -396,8 +396,10 @@ ROWS += [
         "consumer", "per_unit", amount=0.25, currency="PLN", payee="Voivodeship marshal",
         effective_from="2024-01-01", conditions="Plus VAT. Remitted by the seller by 15 March."),
     _dd(DD_PL, "PL", "packaging", "government_epr_fee", "Single-use plastics clean-up fee, per kg", "producer",
-        "per_kg", amount=0.10, currency="PLN", conditions="Dz.U. 2023/2686; paid by the first business to place "
-                                                           "it on the market, not the restaurant."),
+        "per_kg", amount=0.10, currency="PLN", payee="Voivodeship marshal", effective_from="2024-01-01",
+        product_scope="single-use plastic drink cups incl. lids, food containers, wrappers, beverage containers, light bags",
+        conditions="Dz.U. 2023/2686 § 1 ust. 1 pkt 1 lit. d (cups); paid by the first business to place "
+                   "it on the market, not the restaurant."),
     _dd(DD_PL, "PL", "packaging", "shortfall_levy", "Product fee on missed recycling target, plastic, per kg",
         "producer", "per_kg", amount=2.70, currency="PLN", conditions="Dz.U. 2023/2683; owed only on the shortfall."),
     *[_r("PL", "packaging", "shortfall_levy", f"Product fee on missed recycling target, {mat}, per kg", "producer",
@@ -457,13 +459,32 @@ for mat, eur_kg in [("plastic", 1.25), ("composite cardboard", 1.25), ("polystyr
 
 # ── Japan, Brazil, India ──────────────────────────────────────────────────────────────────────────
 ROWS += [
-    _dd(DD_JP, "JP", "packaging", "pro_fee", "JCPRA recycling fee, plastic, per kg", "producer", "per_kg",
-        amount=71, currency="JPY", payee="JCPRA", program_year=2026, conditions="FY2026."),
-    _dd(DD_JP, "JP", "packaging", "pro_fee", "JCPRA recycling fee, plastic, per kg", "producer", "per_kg",
-        amount=74, currency="JPY", payee="JCPRA", program_year=2027, status="scheduled", conditions="FY2027."),
-    _dd(DD_JP, "JP", "packaging", "pro_fee", "JCPRA recycling fee, paper, per kg", "producer", "per_kg",
-        amount=27, currency="JPY", payee="JCPRA", program_year=2027, status="scheduled",
-        conditions="FY2027, up 59%."),
+    # Labels made distinct per fiscal year by the bags deep dive (fix batch 2026-12-10-bags2): the two plastic rows
+    # used to share one label, so a label-matched source fix could not tell them apart.
+    _dd(DD_JP, "JP", "packaging", "pro_fee",
+        "JCPRA FY2026 recycling commission fee, plastic containers and packaging (incl. retailer carry bags)",
+        "producer", "per_kg", amount=71, currency="JPY", payee="Japan Containers and Packaging Recycling Association (JCPRA)",
+        program_year=2026, effective_from="2026-04-01", effective_to="2027-03-31",
+        product_scope="plastic specified containers and packaging, including plastic carry bags handed out by retailers",
+        conditions="Excl. tax. Paid by specified container/packaging users and makers, including retailers that use bags "
+                   "for goods they sell; small businesses below the sales threshold exempt (Act Art. 2(11), 2(13)); "
+                   "fee = volume x coefficient x unit price. Source locator: table 1, プラスチック製容器包装, 令和8年度 column.",
+        source_label="JCPRA 令和9年度再商品化実施委託単価 (FY2026 reference column)", source_url=_JCPRA[1]),
+    _dd(DD_JP, "JP", "packaging", "pro_fee",
+        "JCPRA FY2027 recycling commission fee, plastic containers and packaging (incl. retailer carry bags)",
+        "producer", "per_kg", amount=74, currency="JPY", payee="Japan Containers and Packaging Recycling Association (JCPRA)",
+        program_year=2027, status="scheduled", effective_from="2027-04-01", effective_to="2028-03-31",
+        product_scope="plastic specified containers and packaging, including plastic carry bags handed out by retailers",
+        conditions="Excl. tax; retailers using bags for goods they sell are obligated users unless below the small-business "
+                   "threshold (Act Art. 2(11), 2(13)). Source locator: table 1, プラスチック製容器包装, 令和9年度 column.",
+        source_label="JCPRA 令和9年度再商品化実施委託単価", source_url=_JCPRA[1]),
+    _dd(DD_JP, "JP", "packaging", "pro_fee",
+        "JCPRA FY2027 recycling commission fee, paper containers and packaging (incl. retailer paper bags)",
+        "producer", "per_kg", amount=27, currency="JPY", payee="Japan Containers and Packaging Recycling Association (JCPRA)",
+        program_year=2027, status="scheduled", effective_from="2027-04-01", effective_to="2028-03-31",
+        product_scope="paper specified containers and packaging, including paper carry bags handed out by retailers",
+        conditions="Excl. tax. Source locator: table 1, 紙製容器包装, 令和9年度 column.",
+        source_label="JCPRA 令和9年度再商品化実施委託単価", source_url=_JCPRA[1]),
 ]
 for mat, rate in [("plastic", 88.59), ("glass", 92.01), ("metal", 64.90), ("paper", 8.87)]:
     ROWS.append(_dd(DD_BR, "BR", "packaging", "pro_fee", f"Recycling certificate, {mat}, per tonne", "producer",

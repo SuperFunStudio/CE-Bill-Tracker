@@ -91,6 +91,28 @@ Write a JSON list to `c:/Users/kenny/SignalScout/tmp/deep_dive/verify/<group>_re
 }
 ```
 
+**`fix.details`** (added 2026-12-10): use it when the law IS in prod, but its extracted
+`compliance_details` leave out a duty or misdate a ban. Your input shows the current envelopes under
+`prod.details_for_named_bills`.
+
+```json
+"details": [
+  {"bill_id": 107838,
+   "reuse_refill": {"targets": [{"scope": "Reusable cups for on-site dining, outlets with 20+ covers (L541-15-10, D.541-342)", "by_year": "2023", "percent": null}],
+                    "source_excerpt": "verbatim sentence(s) from the official text"},
+   "bans_restrictions": {"items": [{"type": "sales_ban | material_restriction | use_restriction", "target": "what is banned, for cups", "effective_date": "YYYY-MM-DD"}]},
+   "ban_edits": [{"match": "substring of an existing ban target", "set": {"effective_date": null}}],
+   "note": "why, with the locator"}
+]
+```
+
+- `reuse_refill.targets` holds reuse duties as well as numeric targets. Put the duty in `scope`, and
+  leave `percent` null when there's no figure.
+- Items are appended only when no item with the same scope or target text exists, so a rerun changes
+  nothing.
+- Use `ban_edits` to fix or remove a wrong item: `{"match": ..., "remove": true}` deletes it.
+- For a bill you add in the same item, set `bill_id` to its `bill_number` string.
+
 Field notes:
 - Leave out fix sections you don't need.
 - For a charge, `update` or `expire` needs the prod `id` from `prod.charges`.

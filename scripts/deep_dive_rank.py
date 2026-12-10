@@ -23,8 +23,8 @@ from deep_dive_universe import continent  # noqa: E402
 
 BLOCK_AT = 8
 ADDITIONS_BLOCK = False   # founder 2026-12-09: only jurisdictions prod already holds can block; additions go to the ingestion backlog
-BINDING_KINDS = {"ban", "epr", "tax", "charge", "deposit", "reuse_target", "recycled_content", "labeling",
-                 "take_back", "disposal_ban"}
+BINDING_KINDS = {"ban", "epr", "tax", "charge", "deposit", "reuse_target", "reuse_offer", "recycled_content",
+                 "labeling", "take_back", "disposal_ban"}
 
 
 def urgency(rule, today):

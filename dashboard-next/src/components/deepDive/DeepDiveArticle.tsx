@@ -1,11 +1,12 @@
 // A product deep dive as a page: server-rendered blocks with small client islands for measurement,
-// sharing and the request form (DeepDiveClient).
+// sharing, CSV downloads and the follow-up form (DeepDiveClient). Every table and chart offers its data
+// as CSV; the file is built here, on the server, from the same blocks the page renders.
 import Link from 'next/link';
 import type { Block, DeepDive, Para } from '@/content/deepDives/types';
-import { BagCoverageChart, BagThicknessChart, BagTimeline, CupFeesChart, CupTimeline, TransitTimeline } from './figures';
+import { BagCoverageChart, BagThicknessChart, BagTimeline, CupFeesChart, CupTimeline, TransitTimeline, figureCsv, type CsvTable } from './figures';
 
 const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': BagTimeline, 'bag-coverage': BagCoverageChart, 'bag-thickness': BagThicknessChart, 'transit-timeline': TransitTimeline } as const;
-import { DeepDiveTracker, RequestDeepDive, ShareDeepDive } from './DeepDiveClient';
+import { AskAboutDeepDive, DeepDiveTracker, DownloadCsv, ShareDeepDive } from './DeepDiveClient';
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -26,11 +27,30 @@ function Inline({ runs }: { runs: Para }) {
   );
 }
 
+const plain = (paras: Para[]) => paras.map(p => p.map(r => r.t).join('')).join(' ').replace(/\s+/g, ' ').trim();
+
+function toCsv({ header, rows }: CsvTable) {
+  const q = (v: string | number) => { const t = String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  return [header, ...rows].map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
+}
+
+/** A table block as CSV: cell text, plus a last column with the row's source links, if any. */
+function tableCsv(block: Extract<Block, { k: 'table' }>): string {
+  const head = block.rows.find(r => r.header);
+  const body = block.rows.filter(r => !r.header);
+  const links = body.map(r => [...new Set(r.cells.flat(2).filter(run => run.href).map(run => run.href as string))].join(' '));
+  const withLinks = links.some(Boolean);
+  return toCsv({
+    header: [...(head ? head.cells.map(plain) : []), ...(withLinks ? ['Source links'] : [])],
+    rows: body.map((r, i) => [...r.cells.map(plain), ...(withLinks ? [links[i]] : [])]),
+  });
+}
+
 function Cell({ paras }: { paras: Para[] }) {
   return <>{paras.map((p, i) => <p key={i}><Inline runs={p} /></p>)}</>;
 }
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, slug, csvName }: { block: Block; slug: string; csvName?: string }) {
   switch (block.k) {
     case 'h':
       return block.level === 2 ? (
@@ -54,6 +74,7 @@ function BlockView({ block }: { block: Block }) {
       const head = block.rows.filter(r => r.header);
       const body = block.rows.filter(r => !r.header);
       return (
+        <div className="space-y-1.5">
         <div className="overflow-x-auto rounded-lg border border-rule">
           <table className="w-full min-w-[560px] border-collapse text-left text-sm">
             {head.length > 0 && (
@@ -82,6 +103,8 @@ function BlockView({ block }: { block: Block }) {
             </tbody>
           </table>
         </div>
+        {csvName && <p className="text-right"><DownloadCsv slug={slug} name={csvName} csv={tableCsv(block)} /></p>}
+        </div>
       );
     }
     case 'figure':
@@ -90,7 +113,10 @@ function BlockView({ block }: { block: Block }) {
           <div className="overflow-x-auto rounded-lg border border-rule bg-raised p-2">
             {(() => { const F = FIGURES[block.figure]; return <F />; })()}
           </div>
-          <figcaption className="text-xs text-ink-subtle">{block.caption}</figcaption>
+          <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-ink-subtle">
+            <span>{block.caption}</span>
+            {csvName && <DownloadCsv slug={slug} name={csvName} csv={toCsv(figureCsv(block.figure))} />}
+          </figcaption>
         </figure>
       );
   }
@@ -98,6 +124,19 @@ function BlockView({ block }: { block: Block }) {
 
 export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
   const sections = dive.blocks.filter((b): b is Extract<Block, { k: 'h' }> => b.k === 'h' && b.level === 2);
+  // CSV file names: the section a table or chart sits under, numbered when a section has several.
+  const csvNames: (string | undefined)[] = [];
+  const used = new Map<string, number>();
+  let section = 'summary';
+  for (const b of dive.blocks) {
+    if (b.k === 'h') section = slugify(b.text);
+    if (b.k === 'table' || b.k === 'figure') {
+      const base = b.k === 'figure' ? `${section}-chart` : section;
+      const n = (used.get(base) ?? 0) + 1;
+      used.set(base, n);
+      csvNames.push(n === 1 ? base : `${base}-${n}`);
+    } else csvNames.push(undefined);
+  }
   const date = new Date(`${dive.published}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return (
     <article className="page measure space-y-8 py-10">
@@ -110,12 +149,7 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
         <p className="max-w-[72ch] text-base leading-relaxed text-ink-muted">{dive.description}</p>
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <ShareDeepDive slug={dive.slug} title={dive.title} />
-          <RequestDeepDive
-            slug={dive.slug}
-            where="top"
-            label="Request one for your product"
-            className="rounded-md border border-rule bg-raised px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
-          />
+          <AskAboutDeepDive slug={dive.slug} where="top" label="Questions? Get in touch" />
         </div>
       </header>
 
@@ -135,17 +169,12 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
       </aside>
 
       <div id="deep-dive-body" className="space-y-5">
-        {dive.blocks.map((b, i) => <BlockView key={i} block={b} />)}
+        {dive.blocks.map((b, i) => <BlockView key={i} block={b} slug={dive.slug} csvName={csvNames[i]} />)}
       </div>
 
-      <section className="space-y-3 rounded-lg border border-rule bg-raised p-5">
-        <h2 className="font-serif text-xl text-ink">A deep dive for your product</h2>
-        <p className="text-sm leading-relaxed text-ink-muted">
-          We can put every rule on your product side by side in the same way: bans, per-item charges and
-          producer fees by material and market, each checked against the law text. Containers, cutlery,
-          bottles, textiles or something else.
-        </p>
-        <RequestDeepDive slug={dive.slug} where="bottom" />
+      <section className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6">
+        <p className="text-base text-ink">Questions on this deep dive?</p>
+        <AskAboutDeepDive slug={dive.slug} where="bottom" />
       </section>
     </article>
   );

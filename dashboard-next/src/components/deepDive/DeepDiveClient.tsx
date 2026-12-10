@@ -7,7 +7,8 @@
 //   deep_dive_read          scroll depth 50 and 100 (once each)
 //   deep_dive_source_click  a link out of the article; host = the source's domain
 //   deep_dive_share         method = native | copy
-//   cta_click               entry_source = deep_dive_request_<where>, then the request modal's own
+//   deep_dive_csv           table = which table or chart was downloaded
+//   cta_click               entry_source = deep_dive_request_<where> or deep_dive_question_<where>, then the modal's own
 //                           request_access events (lead source deep_dive_<slug>)
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
@@ -126,6 +127,53 @@ export function RequestDeepDive({ slug, where, className, label = 'Request a dee
           intro="Tell us the product and the markets. We reply personally to scope it, and a written scope comes before any commitment."
           messagePlaceholder="The product (for example, takeaway containers), its materials, and where you sell it"
           submitLabel="Send request"
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </>
+  );
+}
+
+/** A table or chart's data as a CSV file. The CSV is built on the server; this only saves it. */
+export function DownloadCsv({ slug, name, csv }: { slug: string; name: string; csv: string }) {
+  function onClick() {
+    // BOM so Excel reads the file as UTF-8 (€, µm, accents).
+    const url = URL.createObjectURL(new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${slug}-${name}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    track('deep_dive_csv', { slug, table: name });
+  }
+  return (
+    <button type="button" onClick={onClick} className="text-xs text-action hover:underline">
+      Download CSV
+    </button>
+  );
+}
+
+/** The soft follow-up at the end of a deep dive: a question about this one, not a sales request. */
+export function AskAboutDeepDive({ slug, where, label = 'Get in touch' }: { slug: string; where: 'top' | 'bottom'; label?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => { track('cta_click', { entry_source: `deep_dive_question_${where}`, slug }); setOpen(true); }}
+        className="rounded-md border border-rule bg-raised px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
+      >
+        {label}
+      </button>
+      {open && (
+        <RequestAccessModal
+          plan="design"
+          planLabel="a deep dive question"
+          heading="Questions on this deep dive?"
+          source={`deep_dive_question_${slug}`}
+          intro="Ask about a rule, a rate, a market or how something here applies to you. We reply personally."
+          messagePlaceholder="Your question, and the markets or materials it's about"
+          submitLabel="Send question"
           onClose={() => setOpen(false)}
         />
       )}

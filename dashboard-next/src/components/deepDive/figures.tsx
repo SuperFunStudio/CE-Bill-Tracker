@@ -1,5 +1,6 @@
 // The cups deep dive's two figures, redrawn from the research doc in the site's tokens so they follow
 // light and dark. Both are wide SVGs: on a phone they scroll sideways rather than shrink the text.
+import type { Block } from '@/content/deepDives/types';
 
 const L = (top: number, i: number) => top + 20 + 16 * i;
 
@@ -354,3 +355,65 @@ export function TransitTimeline() {
     </svg>
   );
 }
+
+// ── CSV export of each figure's data ──────────────────────────────────────────────────────────────
+
+/** Turn a cell's wrapped display lines back into whole items: a line continues the item above when it
+ *  starts lower-case or with "(", starts with a bare date ("Jan 1, 2028"), or the line above ends
+ *  mid-phrase (",", ";", " of", " or"). Lines like "Jan 1: Oregon ends" start a new item. */
+function itemsFromLines(lines: string[]): string[] {
+  const out: string[] = [];
+  for (const t of lines) {
+    const prev = out[out.length - 1];
+    const cont = prev !== undefined && (
+      /^[a-z(]/.test(t) ||
+      (/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d/.test(t) && !/^\w+ \d+:/.test(t)) ||
+      /(,|;| of| or)$/.test(prev));
+    if (cont) out[out.length - 1] = `${prev} ${t}`;
+    else out.push(t);
+  }
+  return out;
+}
+
+export type CsvTable = { header: string[]; rows: (string | number)[][] };
+
+/** The data behind a figure, as a table, for the page's CSV download. */
+export function figureCsv(figure: Extract<Block, { k: 'figure' }>['figure']): CsvTable {
+  switch (figure) {
+    case 'timeline':
+      return {
+        header: ['Year', 'Region', 'Step'],
+        rows: YEARS.flatMap(y => y.cols.flatMap((lines, ci) => {
+          // A quiet last line under several items is the cell's shared note ("Jan 1; Italy maybe Jul"):
+          // give it to each item. Anywhere else it continues the item above ("(Jan 1)").
+          const last = lines[lines.length - 1];
+          const main = itemsFromLines(lines.slice(0, -1).map(l => l.t));
+          const items = last?.quiet && main.length > 1 ? main.map(s => `${s} ${last.t}`) : itemsFromLines(lines.map(l => l.t));
+          return items.map(s => [y.year, COLS[ci].label, s]);
+        })),
+      };
+    case 'bag-timeline':
+      return {
+        header: ['Year', 'Region', 'Step'],
+        rows: BAG_YEARS.flatMap(y => y.cols.flatMap((lines, ci) => itemsFromLines(lines.map(l => l.t)).map(s => [y.year, BAG_COLS[ci].label, s]))),
+      };
+    case 'transit-timeline':
+      return {
+        header: ['Period', 'Jurisdiction', 'Obligation'],
+        rows: TRANSIT_COLS.flatMap((c, ci) => TRANSIT_ROWS.flatMap(r => itemsFromLines(r.cells[ci] ?? []).map(s => [c.label, r.name, s]))),
+      };
+    case 'fees':
+      return {
+        header: ['Material', 'Oregon 2026 (US cents per lb)', 'Colorado 2026 (US cents per lb)'],
+        rows: FEES.map(f => [f.material, f.oregon ?? '', f.colorado ?? '']),
+      };
+    case 'bag-coverage':
+      return {
+        header: ['Continent', 'Rules apply', 'Partly', 'No rule found', 'Could not confirm'],
+        rows: BAG_COVERAGE.map(r => [r.continent, r.applies, r.partial, r.noRule, r.unknown]),
+      };
+    case 'bag-thickness':
+      return { header: ['Thickness (microns)', 'Markets'], rows: BAG_THICKNESS.map(r => [r.um, r.markets]) };
+  }
+}
+

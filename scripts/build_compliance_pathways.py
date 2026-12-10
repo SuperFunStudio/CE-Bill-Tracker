@@ -44,6 +44,10 @@ ENTITIES = [
          registration_url="https://www.paintcare.org/manufacturers/",
          jurisdiction_scope="multistate", materials=["paint"],
          description="Nonprofit paint stewardship PRO operating every U.S. state paint-EPR program."),
+    dict(slug="or-obrc", name="Oregon Beverage Recycling Cooperative (OBRC)", entity_type="pro",
+         url="https://www.obrc.com/", registration_url="https://www.obrc.com/",
+         jurisdiction_scope="single_state", home_state="OR", materials=None,
+         description="Distributor cooperative that runs Oregon's bottle-bill redemption system (BottleDrop)."),
     # Call2Recycle rebranded to "Battery Network" in 2025; the call2recycle.org links now WAF-block
     # bots (audit 2026-06-18). Slug kept stable so existing domain/material routing still resolves.
     dict(slug="call2recycle", name="Battery Network (formerly Call2Recycle)", entity_type="pro",
@@ -279,6 +283,19 @@ FOREIGN_ENTITIES = [
          entity_type="agency", url="https://www.bmuv.de/themen/wasser-ressourcen-abfall",
          registration_url=None, jurisdiction_scope="single_state", home_state=None, materials=None,
          description="Federal ministry hub for German waste and circular-economy law; starting point where no dedicated register applies."),
+    # Single-use plastics fund (EWKFondsG): producers register, report and pay the levy on UBA's DIVID
+    # platform, not in LUCID (the packaging register).
+    dict(slug="uk-hmrc-ppt", region="UK", name="HM Revenue & Customs — Plastic Packaging Tax",
+         entity_type="agency", url="https://www.gov.uk/government/collections/plastic-packaging-tax",
+         registration_url="https://www.gov.uk/guidance/register-for-plastic-packaging-tax",
+         jurisdiction_scope="single_state", home_state=None, materials=None,
+         description="HMRC registration, returns and payment for the UK Plastic Packaging Tax."),
+    dict(slug="de-uba-divid", region="DE", name="Umweltbundesamt — Einwegkunststofffonds (DIVID)",
+         entity_type="agency", url="https://www.umweltbundesamt.de/ewkf",
+         registration_url="https://www.einwegkunststofffonds.de/", jurisdiction_scope="single_state",
+         home_state=None, materials=None,
+         description="UBA's DIVID platform for the single-use plastics fund: producer registration, annual "
+                     "volume reports and levy payment under the EWKFondsG."),
     # India — no PRO / éco-organisme model. Producers, importers and brand owners (PIBOs) register
     # directly with the Central Pollution Control Board on its per-stream EPR portals (one Single
     # Sign-On at epr.cpcb.gov.in). URLs are the ones CPCB itself lists at
@@ -322,6 +339,25 @@ FOREIGN_MATERIAL_TO_SLUG = {}
 for _fe in FOREIGN_ENTITIES:
     for _m in (_fe.get("materials") or []):
         FOREIGN_MATERIAL_TO_SLUG.setdefault((_fe["region"], _m), _fe["slug"])
+
+# Stream routing rule, shared by the US (PRO laws), EU and foreign paths. A law goes to a stream-specific
+# body only when its FIRST material tag maps to one and the law isn't horizontal. Scanning every tag for the
+# first one that maps let a stray tag decide the route: vehicle and appliance laws carrying an incidental
+# plastic_packaging tag went to the packaging registers, and framework laws listing 5-20 streams went to
+# whichever stream happened to be listed first (audit 2026-12-10: ~120 misroutes across EU/FR/JP/UK/DE/US).
+# Anything else falls back to the neutral hub, which is never wrong, only less specific; landmark laws that
+# need a specific body get a curated override.
+HORIZONTAL_TAG_COUNT = 5
+
+
+def stream_tag(mats, maps_to_body):
+    """The material tag that decides a law's stream body, or None to use the neutral hub."""
+    mats = mats or []
+    if not mats or len(mats) >= HORIZONTAL_TAG_COUNT:
+        return None
+    return mats[0] if maps_to_body(mats[0]) else None
+
+
 # The generic per-region hub entity used when no material-specific éco-organisme is known.
 FOREIGN_REGION_DEFAULT = {"FR": "fr-syderep", "JP": "jp-meti", "UK": "uk-producer-responsibility",
                           "DE": "de-bmuv", "IN": "in-cpcb"}
@@ -383,6 +419,70 @@ def _norm_bn(bn):
 
 
 BILL_OVERRIDES = {
+    # Oregon's bottle bill runs through the distributors' cooperative, not packaging EPR (Circular Action
+    # Alliance). SB 1520 charges distributors outside the cooperative for redemption.
+    ("OR", _norm_bn("SB-1520")): dict(
+        entity_slug="or-obrc", action_type="join_pro", has_fee=True,
+        action_summary="Beverage distributors either join the Oregon Beverage Recycling Cooperative, which "
+                       "runs redemption through BottleDrop, or provide redemption services themselves and "
+                       "pay the law's fees; the cooperative reports annually, and canned wine carries a "
+                       "refund value from July 1, 2025."),
+    # Washington's packaging EPR. Pinned because the bill's management model was wiped by a re-extraction
+    # (2026-12-08), which would otherwise drop the PRO on any rebuild.
+    ("WA", _norm_bn("SB-5284")): dict(
+        entity_slug="circular-action-alliance", action_type="join_pro",
+        action_summary="Join Circular Action Alliance and report your packaging."),
+    # US EPR laws with no management model on prod but a known, single program body (verified 2026-12-10:
+    # MPCA registration 18 Feb 2025; CalRecycle lists CARE as the sole carpet steward; WA DOH lists MED-Project
+    # as the sole drug take-back operator since Inmar left on 30 Jun 2026).
+    ("CA", _norm_bn("SB-54")): dict(
+        entity_slug="circular-action-alliance", action_type="join_pro",
+        action_summary="Join Circular Action Alliance, the producer responsibility organization for California's "
+                       "SB 54 program, and report the single-use packaging and plastic food service ware you sell "
+                       "into the state."),
+    ("MN", _norm_bn("HF-3911")): dict(
+        entity_slug="circular-action-alliance", action_type="join_pro",
+        action_summary="Join Circular Action Alliance, the producer responsibility organization the MPCA "
+                       "registered in February 2025, and report your packaging."),
+    **{("MD", _norm_bn(bn)): dict(
+        entity_slug="paintcare", action_type="join_pro",
+        action_summary="Join PaintCare, which runs the state paint stewardship programs, and register the "
+                       "architectural paint brands you sell in Maryland.") for bn in ("SB-325", "HB-1")},
+    **{("CA", _norm_bn(bn)): dict(
+        entity_slug="carpet-america-recovery-effort", action_type="join_pro", has_fee=True,
+        action_summary="Join CARE (Carpet America Recovery Effort), California's sole carpet stewardship "
+                       "organization, and remit the stewardship assessment on carpet sold in the state.")
+       for bn in ("AB-904", "AB-863")},
+    **{(st, _norm_bn(bn)): dict(
+        entity_slug="thermostat-recycling-corp", action_type="join_pro",
+        action_summary="Manufacturers of mercury thermostats fund and run collection through the Thermostat "
+                       "Recycling Corporation.")
+       for st, bn in (("CA", "AB-2347"), ("CA", "AB-707"), ("NH", "SB-528"), ("VT", "H-515"),
+                      ("NY", "A-11392"), ("NY", "S-7458"), ("NY", "A-10284"), ("NY", "A-8596"))},
+    ("MT", _norm_bn("HB-26")): dict(
+        action_type="monitor",
+        action_summary="Repeals Montana's mercury thermostat collection requirement; no producer duty remains."),
+    **{("DC", _norm_bn(bn)): dict(
+        entity_slug="call2recycle", action_type="join_pro",
+        action_summary="Battery producers join a stewardship organization; Call2Recycle runs the District's "
+                       "battery stewardship program.")
+       for bn in ("B-24-0535", "B-24-0534", "PR-24-0911", "PR-24-0498")},
+    **{("WA", _norm_bn(bn)): dict(
+        entity_slug="med-project", action_type="join_pro",
+        action_summary="Drug manufacturers fund Washington's Safe Medication Return program through MED-Project, "
+                       "its only approved program operator.")
+       for bn in ("HB-1161", "HB-1422")},
+    # Right to repair, not e-waste: the RI electronics program page doesn't apply.
+    ("RI", _norm_bn("SB-884")): dict(
+        action_type="monitor",
+        action_summary="No registration. Original manufacturers of power wheelchair equipment must give "
+                       "independent service providers the repair information and tools needed to maintain "
+                       "and repair it."),
+    ("RI", _norm_bn("HB-5017")): dict(
+        action_type="monitor",
+        action_summary="No registration. Manufacturers of assistive technology devices, including powered "
+                       "wheelchairs, must make documentation, parts, software and software updates available "
+                       "to owners and independent repair providers."),
     ("CA", _norm_bn("AB-732")): dict(
         entity_slug="ca-dtsc",
         url="https://dtsc.ca.gov/toxics-in-products/mercury-thermostat-requirements/",
@@ -637,10 +737,10 @@ def apply_override(state, bn, mats, p, entities_by_slug):
     """Apply a curated override (per-bill, else per-material) onto a computed pathway dict."""
     ov = BILL_OVERRIDES.get((state, _norm_bn(bn)))
     if ov is None:
-        for m in (mats or []):
-            if (state, m) in PROGRAM_PAGES:
-                ov = PROGRAM_PAGES[(state, m)]
-                break
+        # Same first-tag rule as stream routing: a program page applies only to laws OF that stream.
+        tag = stream_tag(mats, lambda m: (state, m) in PROGRAM_PAGES)
+        if tag:
+            ov = PROGRAM_PAGES[(state, tag)]
     if not ov:
         return p
     if ov.get("entity_slug"):
@@ -673,12 +773,21 @@ MATERIAL_LABEL_PRIORITY = [
 ]
 
 
+MATERIAL_LABELS = {**dict(MATERIAL_LABEL_PRIORITY),
+                   "plastics": "plastics", "glass": "glass", "metals": "metals", "textiles": "textiles",
+                   "vehicles": "end-of-life vehicles", "organics": "organic waste", "construction": "construction materials",
+                   "hazardous_materials": "hazardous materials", "used_oil": "used oil", "furniture": "furniture",
+                   "paper": "paper", "biobased": "bio-based materials", "agriculture": "agricultural materials"}
+
+
 def material_label(mats):
+    """The stream a law is about, for "affecting X" / "report your X". Follows the routing rule: the FIRST
+    tag names the stream (a priority list made a vehicles law with a stray packaging tag read "affecting
+    packaging"), and a horizontal law covers several streams."""
     mats = mats or []
-    for key, label in MATERIAL_LABEL_PRIORITY:
-        if key in mats:
-            return label
-    return "covered products"
+    if len(mats) >= HORIZONTAL_TAG_COUNT:
+        return "multiple waste streams"
+    return MATERIAL_LABELS.get(mats[0], "covered products") if mats else "covered products"
 
 
 def pick_entity_slug(model, mats, source_url):
@@ -687,9 +796,9 @@ def pick_entity_slug(model, mats, source_url):
         if dom in surl:
             return slug, "pro_domain"
     if model in ("pro_collective", "pro_multiple"):
-        for m in (mats or []):
-            if m in MATERIAL_TO_SLUG:
-                return MATERIAL_TO_SLUG[m], "material"
+        tag = stream_tag(mats, MATERIAL_TO_SLUG.__contains__)
+        if tag:
+            return MATERIAL_TO_SLUG[tag], "material"
     return None, None
 
 
@@ -726,6 +835,12 @@ EU_OVERRIDES = {
         action_summary="Packaging EPR obligations under the Packaging & Packaging Waste Directive are "
                        "administered through national packaging registers (now superseded/strengthened "
                        "by the PPWR — see Regulation (EU) 2025/40)."),
+    _norm_bn("32018L0852"): dict(  # amends the Packaging Directive; 5 material tags, so pinned here
+        entity_slug="eu-packaging-registers", action_type="register_with_state",
+        action_summary="Amends the Packaging Directive: packaging recycling targets of 65% by end-2025 and "
+                       "70% by end-2030, and EPR schemes for all packaging by end-2024. Packaging producers "
+                       "register with the national packaging register in each member state; now largely "
+                       "superseded by the PPWR (Regulation (EU) 2025/40)."),
     _norm_bn("32008L0098"): dict(  # Waste Framework Directive
         entity_slug="eu-commission-env", action_type="monitor",
         action_summary="The Waste Framework Directive sets the EPR minimum requirements transposed into "
@@ -780,6 +895,33 @@ FOREIGN_OVERRIDES = {
         entity_slug="fr-refashion", action_type="join_pro", has_fee=True,
         action_summary="Extends the French TLC filière to textile decoration items: join Refashion or "
                        "an approved individual system and pay the eco-modulated contribution."),
+
+    # France EPRO (professional packaging), Décret 2025-1081. Tagged with 5 materials, so pinned here.
+    ("FR", _norm_bn("JORFTEXT000052587525")): dict(
+        entity_slug="fr-citeo", action_type="join_pro", has_fee=True,
+        action_summary="From 1 January 2027, producers of professional (non-household) packaging must join "
+                       "an éco-organisme approved for the EPRO filière (Citeo Pro, Léko Pro or Twiice, each "
+                       "approved to 31 December 2031) and pay its eco-modulated contribution."),
+    # UK Plastic Packaging Tax: a tax paid to HMRC, not packaging EPR (PackUK).
+    ("UK", _norm_bn("ukpga/2021/26")): dict(
+        entity_slug="uk-hmrc-ppt", action_type="register_with_state", has_fee=True,
+        action_summary="Register with HMRC if you manufacture or import 10 tonnes or more of plastic "
+                       "packaging in 12 months, and pay the tax on packaging with less than 30% recycled "
+                       "plastic: GBP 228.82 a tonne from 1 April 2026, GBP 236.56 from 1 April 2027."),
+    # Germany: single-use plastics fund. The levy is registered, reported and paid on UBA's DIVID platform;
+    # the packaging register (LUCID) the material routing picks is the wrong body.
+    ("DE", _norm_bn("ewkfondsg")): dict(
+        entity_slug="de-uba-divid", action_type="register_with_state", has_fee=True,
+        action_summary="Producers of the single-use plastic products the act lists (including food "
+                       "containers, beverage containers and cups, wrappers, light carrier bags, wet wipes, "
+                       "balloons and tobacco filters) register with the "
+                       "Umweltbundesamt on its DIVID platform, report the weight placed on the German "
+                       "market each year by 15 May, and pay the levy the EWKFondsV sets per kilogram."),
+    ("DE", _norm_bn("ewkfondsv")): dict(
+        entity_slug="de-uba-divid", action_type="register_with_state", has_fee=True,
+        action_summary="Sets the per-kilogram levy rates for the single-use plastics fund (for example "
+                       "EUR 0.177/kg for food containers and EUR 1.236/kg for cups). Report volumes and pay "
+                       "on UBA's DIVID platform."),
 
     # India. Producers register directly with CPCB, so the generic "national register / éco-organisme"
     # text was wrong for every IN law. Every IN row is pinned here: the solid-waste rules carry ten
@@ -887,10 +1029,10 @@ def build_pathway_foreign(law, entities_by_slug, region):
     """Foreign national law: attach the per-region register/éco-organisme hub (material-specific if
     known) so a link renders, default action to 'monitor', then apply any curated override. The
     bill-specific registration page is filled later by propose_compliance_links.py (basis='ai_verified')."""
-    state, bn, model, scope, conf, mats, surl, next_dl, has_fee = law
+    state, bn, model, scope, conf, mats, surl, next_dl, has_fee = law[:9]
     mat = material_label(mats)
-    slug = next((FOREIGN_MATERIAL_TO_SLUG[(region, m)] for m in (mats or [])
-                 if (region, m) in FOREIGN_MATERIAL_TO_SLUG), None) or FOREIGN_REGION_DEFAULT.get(region)
+    tag = stream_tag(mats, lambda m: (region, m) in FOREIGN_MATERIAL_TO_SLUG)
+    slug = FOREIGN_MATERIAL_TO_SLUG[(region, tag)] if tag else FOREIGN_REGION_DEFAULT.get(region)
     entity = entities_by_slug.get(slug) if slug else None
     reg = (entity.get("registration_url") or entity.get("url")) if entity else surl
     country = FOREIGN_REGION_LABELS.get(region, region)
@@ -920,15 +1062,14 @@ def _eu_material_slug(mats):
     # directive, Reg. 1013/2006 all list "textiles" without being textile law). Reordering it by
     # stream specificity was tried and swept those horizontal acts into the textile register — so
     # landmark stream-specific acts get a curated EU_OVERRIDES entry instead, which is exact.
-    for m in (mats or []):
-        if m in EU_MATERIAL_TO_SLUG:
-            return EU_MATERIAL_TO_SLUG[m]
-    return "eu-commission-env"
+    # Superseded 2026-12-10: only the FIRST tag routes, and horizontal acts go to the hub (stream_tag).
+    tag = stream_tag(mats, EU_MATERIAL_TO_SLUG.__contains__)
+    return EU_MATERIAL_TO_SLUG[tag] if tag else "eu-commission-env"
 
 
 def build_pathway_eu(law, entities_by_slug):
     """EU pathway: curated CELEX override first, else a material-based national-register pointer."""
-    state, bn, model, scope, conf, mats, surl, next_dl, has_fee = law
+    state, bn, model, scope, conf, mats, surl, next_dl, has_fee = law[:9]
     mat = material_label(mats)
     ov = EU_OVERRIDES.get(_norm_bn(bn))
     if ov:
@@ -952,12 +1093,51 @@ def build_pathway_eu(law, entities_by_slug):
                 has_fee=has_fee, confidence=conf, basis="region_default")
 
 
+# US laws with no management model on record (the extraction never reached prod for most). The old fallback
+# said "statutory text unavailable" for all of them, which was false for nearly every one. This gives an honest
+# baseline from the instrument type instead; a management-model extraction or a BILL_OVERRIDES entry replaces it.
+US_INSTRUMENT_FALLBACK = {
+    "disposal_ban": ("monitor", "No producer registration. This law bans or restricts certain {mat} or their "
+                                "disposal; check which items it covers, who it binds and from when."),
+    "labeling": ("monitor", "No producer registration. This law sets labeling or marketing-claim rules for {mat}; "
+                            "check your labels and claims against it."),
+    "recycled_content": ("monitor", "This law sets recycled-content requirements for {mat}; check the minimums, "
+                                    "their dates, and whether you must report or certify compliance."),
+    "deposit_return": ("monitor", "A beverage container deposit (bottle bill) law; check whether you must "
+                                  "charge deposits, register containers or provide redemption."),
+    "right_to_repair": ("monitor", "No registration. A right-to-repair law: manufacturers of {mat} must "
+                                   "make parts, tools and repair information available; check which products it covers."),
+    "incentives": ("monitor", "A funding, grant or incentive measure for {mat}, not a producer duty; check "
+                              "whether you qualify."),
+    "organics_diversion": ("monitor", "Check whether your business generates enough organic waste to be covered, "
+                                      "and which separation or diversion duties apply."),
+    "chemical_restriction": ("monitor", "This law restricts chemicals in {mat}; check your products against the "
+                                        "listed substances, dates and any reporting duty."),
+    "preemption": ("monitor", "Limits what local governments can require for {mat}; check whether local rules "
+                              "you follow are affected."),
+    "epr": ("monitor", "An extended producer responsibility law for {mat}. How it is run hasn't been assessed "
+                       "yet; check whether producers must join a producer responsibility organization (PRO), "
+                       "file their own plan or register with the state."),
+}
+
+
+def us_instrument_fallback(instrument, mat, has_text):
+    if not has_text:
+        return "none", "Compliance pathway not yet determined (statutory text unavailable)."
+    action, text = US_INSTRUMENT_FALLBACK.get(instrument or "", (
+        "none", "Compliance pathway not yet determined; check the law for who it covers and what it requires."))
+    if mat in ("multiple waste streams", "covered products"):
+        mat = "products"
+    return action, text.format(mat=mat)
+
+
 def build_pathway(law, entities_by_slug, region="US"):
     if region == "EU":
         return build_pathway_eu(law, entities_by_slug)
     if region != "US":  # any foreign national law — never run through US management-model logic
         return build_pathway_foreign(law, entities_by_slug, region)
-    state, bn, model, scope, conf, mats, surl, next_dl, has_fee = law
+    state, bn, model, scope, conf, mats, surl, next_dl, has_fee = law[:9]
+    instrument, has_text = (law[9], law[10]) if len(law) > 10 else (None, True)
     mat = material_label(mats)
     slug, basis = pick_entity_slug(model, mats, surl)
     entity = entities_by_slug.get(slug) if slug else None
@@ -995,10 +1175,10 @@ def build_pathway(law, entities_by_slug, region="US"):
         action = "monitor"; entity = None
         summary = "No producer registration established by this law; monitor for implementing rules / fees."
         basis = "management_model"
-    else:  # unknown / missing
-        action = "none"; entity = None
-        summary = "Compliance pathway not yet determined (statutory text unavailable)."
-        basis = "management_model"
+    else:  # no management model assessed: an honest baseline from the law's instrument type
+        action, summary = us_instrument_fallback(instrument, mat, has_text)
+        entity = None
+        basis = "instrument_default"
 
     p = dict(entity_slug=(entity["slug"] if entity else None), action_type=action,
              action_summary=summary, registration_url=reg, management_model=model,
@@ -1010,6 +1190,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--prod-dsn", default=None)
+    ap.add_argument("--only-existing", action="store_true",
+                    help="Rebuild only laws that already have a pathway (don't create pathways for new laws).")
     ap.add_argument("--region", default="US",
                     help="US (default), EU, or all — which region's enacted laws to build pathways for.")
     args = ap.parse_args()
@@ -1070,9 +1252,12 @@ def main():
                b.material_categories, b.source_url,
                (select min(d.deadline_date) from compliance_deadlines d
                   where d.bill_id=b.id and d.deadline_date>=current_date),
-               exists(select 1 from bill_fee_citation f where f.bill_id=b.id)
+               exists(select 1 from bill_fee_citation f where f.bill_id=b.id),
+               b.instrument_type,
+               exists(select 1 from bill_texts t where t.bill_id=b.id)
         from bills b
         where b.ce_relevant and b.status='enacted' {region_clause}
+          {"and exists (select 1 from compliance_pathway x where x.bill_id=b.id)" if args.only_existing else ""}
     """)
     params = {} if (region in ("US", "ALL") or "," in region) else {"region": region}
     with engine.connect() as c:

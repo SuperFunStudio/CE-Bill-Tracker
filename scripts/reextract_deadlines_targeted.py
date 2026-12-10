@@ -180,10 +180,16 @@ async def _write_result(c, bill_id, extraction):
         return 0, 0
     rows = _rows_for(extraction, b["bill_number"])
     n_future = sum(1 for _, d, _ in rows if d >= date.today())
+    # Merge, don't replace: keys the extractor doesn't produce (the management model, `_corrections` notes,
+    # curated additions such as epr_certificate_price_band) were being wiped. WA SB 5284 lost its
+    # management model this way on 2026-12-08.
+    old = await c.fetchval("select compliance_details from bills where id=$1", bill_id)
+    old = json.loads(old) if isinstance(old, str) else (old or {})
+    merged = {**{k: v for k, v in old.items() if k not in extraction.raw_json}, **extraction.raw_json}
     async with c.transaction():
         await c.execute(
             "update bills set compliance_details = cast($1 as jsonb), updated_at = now() where id = $2",
-            json.dumps(extraction.raw_json), bill_id)
+            json.dumps(merged), bill_id)
         await c.execute("delete from compliance_deadlines where bill_id=$1", bill_id)
         for dtype, ddate, desc in rows:
             await c.execute(

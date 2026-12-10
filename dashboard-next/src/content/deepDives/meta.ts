@@ -4,10 +4,10 @@ import type { DeepDiveMeta } from './types';
 
 export const CUPS_META: DeepDiveMeta = {
  "slug": "cups",
- "title": "Single-use cups: product and material deep dive",
- "short": "Single-use cups",
- "description": "Which bans, per-cup charges and producer fees reach single-use cups, by material (PE- and PLA-coated paper, PP, PET, foam) and market, with dates to 2032.",
- "published": "2026-12-04"
+ "title": "Cups, single-use and reusable: product and material deep dive",
+ "short": "Cups, single-use and reusable",
+ "description": "Which bans, per-cup charges, producer fees and reuse duties reach drink cups, by material (PE- and PLA-coated paper, PP, PET, foam) and market, from reusable-cup offers and own-cup fills to event and dine-in rules, with dates to 2032.",
+ "published": "2026-12-10"
 };
 
 export const BAGS_META: DeepDiveMeta = {
@@ -27,7 +27,7 @@ export const TRANSIT_META: DeepDiveMeta = {
 };
 
 /** Every published product deep dive, newest first. */
-export const DEEP_DIVES: DeepDiveMeta[] = [TRANSIT_META, BAGS_META, CUPS_META];
+export const DEEP_DIVES: DeepDiveMeta[] = [CUPS_META, TRANSIT_META, BAGS_META];
 
 export const deepDiveHref = (d: Pick<DeepDiveMeta, 'slug'>) => `/deep-dives/${d.slug}/`;
 

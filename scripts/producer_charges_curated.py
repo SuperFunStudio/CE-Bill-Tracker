@@ -14,14 +14,17 @@ add the new program year as a new row rather than editing the old one.
 Loaded by scripts/load_producer_charges.py (origin curated_reference or deep_dive).
 """
 
+import datetime
+
 REF = "scripts/pro_fee_reference.py"
 
 # Primary sources named in the reference file.
 CITEO = "https://www.citeo.com/le-mag/economie-circulaire-et-rep-ce-qui-change-en-2026/"
-CITEO_PRO = "https://www.unfea.org/wp-content/uploads/2025/12/CITEO-PRO-offre-et-tarif-11-Juin-2026.pdf"
 ECOEMBES = "https://ecoembesempresas.com/es/precios"
-BOE_7_2022 = "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690"
+BOE_7_2022 = "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809"   # Ley 7/2022 (was RD 1055/2022's id)
 CONAI = "https://www.conai.org/download/guida-al-contributo-ambientale-2026/"
+CONAI_GUIDE = "Guida CONAI 2026 (update of Dec 2025), rate table p. 3"
+CONAI_GUIDE_PALLETS = "Guida CONAI 2026 (update of Dec 2025), wood-pallet weight reductions"
 REPAK = "https://repak.ie/images/uploads/downloads/Repak_Regular_Member_Guide_2026.pdf"
 VERPACT = "https://www.verpact.nl/nl/tarieven"
 EWKFONDS = "https://www.gesetze-im-internet.de/ewkfondsv/__2.html"
@@ -127,17 +130,62 @@ ROWS += [
          conditions="Delivered restaurant meals billed per order (street food €0.1829). The flat per-order "
                     "route is for declarants of 10k–500k units a year.", source_url=CITEO),
 ]
-for mat, rate in [("plastic", 221.10), ("paper and board", 40.90), ("steel", 30.20), ("aluminium", 16.80)]:
-    ROWS.append(_ref("FR", "packaging", "pro_fee", f"Citeo Pro professional packaging fee, {mat}, per tonne",
-                     "producer", "per_tonne", amount=rate, currency="EUR", payee="Citeo Pro", program_year=2026,
-                     product_scope=mat, effective_from="2027-01-01", status="scheduled",
-                     conditions="Professional-packaging EPR (EPRO) starts 1 Jan 2027 per the arrêté of 3 Nov "
-                                "2026; Citeo Pro invoiced from H2 2026.", source_url=CITEO_PRO))
+# Professional packaging (EPRO), from Jan 1, 2027 (arrêté of Nov 3, 2026). The Citeo Pro rows that sat here
+# came from its June 2026 schedule, withdrawn when the start moved from Jul 1, 2026; the 2027 rows below replace
+# them. Léko Pro's 2027 tariff, read at its own PDF on 2026-12-09:
+LEKO_PRO = ("Léko Pro, Barème des emballages professionnels applicable au 1er janvier 2027",
+            "https://www.leko-organisme.fr/wp-content/uploads/Bareme-Leko-Pro-2027-Tariff-2027.pdf")
+CITEO_PRO_2027 = ("Citeo Pro, Guide Tarif 2027 Emballages professionnels (Oct 5, 2026), p. 10",
+                  "https://www.citeopro.com/tarif-emballages-professionnels/")
+TWIICE = ("Twiice eco-contribution calculator (2027 rate guide, applicable Jan 1, 2027)",
+          "https://www.twiice.org/calculatrice/")
+_LEKO_TERMS = ("Per tonne by material, before modulation. New reusable packaging pays 50% (0% in an adopted standard "
+               "range); reused packaging is exempt once it has paid on first placing. Minimum €220 a year.")
+for mat, rate in [("plastic", 259.00), ("paper and board", 34.65), ("wood", 8.07),
+                  ("other materials (steel, aluminium, glass, textile)", 5.05),
+                  ("non-plastic packaging of dangerous goods", 82.69)]:
+    ROWS.append(_r("FR", "packaging", "pro_fee", f"Léko Pro professional packaging fee, {mat}, per tonne",
+                   "producer", "per_tonne", amount=rate, currency="EUR", payee="Léko Pro", program_year=2027,
+                   product_scope=mat, effective_from="2027-01-01", effective_to="2027-12-31", status="scheduled",
+                   conditions=_LEKO_TERMS, source_label=LEKO_PRO[0], source_url=LEKO_PRO[1]))
 ROWS += [
-    _ref("FR", "packaging", "pro_fee", "Citeo Pro flat fee under 4 tonnes", "producer", "flat_annual", amount=145,
-         currency="EUR", payee="Citeo Pro", program_year=2026, effective_from="2027-01-01", status="scheduled",
-         conditions="Professional-packaging EPR (EPRO) starts 1 Jan 2027; Citeo Pro invoiced from H2 2026.",
-         source_url=CITEO_PRO),
+    _r("FR", "packaging", "pro_fee", "Léko Pro flat fee under 4 tonnes", "producer", "flat_annual", amount=220,
+       currency="EUR", payee="Léko Pro", program_year=2027, effective_from="2027-01-01", effective_to="2027-12-31",
+       status="scheduled", conditions="Optional for producers placing under 4 t of professional packaging a year.",
+       source_label=LEKO_PRO[0], source_url=LEKO_PRO[1]),
+    # Citeo Pro 2027, from its Guide Tarif 2027 REP EPRO (Oct 5, 2026), p. 9–13; downloaded by the founder
+    # through the form on its rates page and read 2026-12-09.
+    *[_r("FR", "packaging", "pro_fee", f"Citeo Pro 2027 professional packaging fee, {mat}, per tonne", "producer",
+         "per_tonne", amount=rate, currency="EUR", payee="Citeo Pro", program_year=2027, product_scope=mat,
+         effective_from="2027-01-01", effective_to="2027-12-31", status="scheduled",
+         conditions="Per tonne by material, before eco-modulation. New reusable packaging pays 50%; reused packaging "
+                    "is exempt once it has paid on first placing. Minimum bill €240.",
+         source_label=CITEO_PRO_2027[0], source_url=CITEO_PRO_2027[1])
+      for mat, rate in [("plastic", 281.84), ("paper and board", 35.47), ("wood and cork", 9.00), ("steel", 8.90),
+                        ("steel packaging of hazardous waste", 82.80), ("aluminium", 8.00),
+                        ("other materials (ceramic, stoneware, glass)", 8.00)]],
+    _r("FR", "packaging", "pro_fee", "Citeo Pro 2027 flat fee, 4 tonnes or less", "producer", "flat_annual", amount=240,
+       currency="EUR", payee="Citeo Pro", program_year=2027, effective_from="2027-01-01", effective_to="2027-12-31",
+       status="scheduled", conditions="Excluding VAT; for producers placing 4 t or less of professional packaging in 2027.",
+       source_label=CITEO_PRO_2027[0], source_url=CITEO_PRO_2027[1]),
+    # Twiice 2027, from its calculator, which encodes its "Guide des tarifs d'éco-contributions 2027" (the guide PDF is
+    # members-only). Read 2026-12-09; matches its rates page (plastic €264.54/t, flat fee €200).
+    *[_r("FR", "packaging", "pro_fee", f"Twiice professional packaging fee, {mat}, per tonne", "producer", "per_tonne",
+         amount=rate, currency="EUR", payee="Twiice", program_year=2027, product_scope=mat,
+         effective_from="2027-01-01", effective_to="2027-12-31", status="scheduled",
+         conditions="Before eco-modulation. Reusable packaging −50%, reused packaging €0; minimum contribution €50.",
+         source_label=TWIICE[0], source_url=TWIICE[1])
+      for mat, rate in [("plastic", 264.54), ("paper and board", 34.34), ("wood", 7.91), ("steel", 23.84),
+                        ("aluminium", 5.90), ("glass, textile, ceramic and other materials", 5.94)]],
+    *[_r("FR", "packaging", "pro_fee", f"Twiice professional packaging fee, {what}, per unit", "producer", "per_unit",
+         amount=rate, currency="EUR", payee="Twiice", program_year=2027, product_scope=what,
+         effective_from="2027-01-01", effective_to="2027-12-31", status="scheduled",
+         conditions="Flat per IBC instead of per material weight.", source_label=TWIICE[0], source_url=TWIICE[1])
+      for what, rate in [("IBC", 3.00), ("reconditioned IBC with a new inner bag", 1.50)]],
+    _r("FR", "packaging", "pro_fee", "Twiice flat fee under 4 tonnes", "producer", "flat_annual", amount=200,
+       currency="EUR", payee="Twiice", program_year=2027, effective_from="2027-01-01", effective_to="2027-12-31",
+       status="scheduled", conditions="Excluding VAT; for producers placing up to 4 t of packaging a year.",
+       source_label=TWIICE[0], source_url=TWIICE[1]),
     _ref("FR", "packaging", "penalty", "Fine for missing producer ID or registration", "producer", "per_violation",
          amount_max=30000, currency="EUR", payee="French state",
          conditions="Up to €30,000, plus up to €20,000 a day.", source_url=CITEO),
@@ -189,9 +237,10 @@ for mat, rate in [("film and flexibles", 1.269), ("other rigid plastics", 0.773)
                                 "household service packaging; the restaurant is the packer.", source_url=ECOEMBES))
 ROWS += [
     _ref("ES", "packaging", "product_tax", "Plastic packaging tax, non-recycled plastic, per kg", "producer", "per_kg",
-         amount=0.45, currency="EUR", payee="Agencia Tributaria",
-         conditions="Ley 7/2022 arts. 67–83. Owed by manufacturers, importers and intra-EU buyers; paying "
-                    "Ecoembes does not discharge it.", source_url=BOE_7_2022),
+         amount=0.45, currency="EUR", payee="Agencia Tributaria", effective_from="2023-01-01",
+         conditions="Ley 7/2022 arts. 67–83 (Title VII, in force Jan 1, 2023). Owed by manufacturers, importers and "
+                    "intra-EU buyers, including on film wrapping imported goods; paying Ecoembes does not discharge "
+                    "it.", source_url=BOE_7_2022),
     _ref("ES", "packaging", "collected_charge", "Itemized charge for single-use cups and food containers",
          "consumer", "per_unit", currency="EUR",
          conditions="Ley 7/2022 art. 55.2: the charge must be shown separately; amount set by the seller.",
@@ -200,16 +249,68 @@ ROWS += [
          currency="EUR", conditions="Very serious breaches up to €3.5m.", source_url=BOE_7_2022),
 ]
 
+# Spain: Envalora 2027 tariffs for single-use commercial and industrial packaging (PDF p. 2; its text layer is
+# scrambled, so the table was read as rendered, then each figure matched in the text). Metal is one category.
+ENVALORA = ("Envalora, Tarifas RAP 2027", "https://envalora.es/wp-content/uploads/2026/10/Envalora-Tarifas-RAP-2027.pdf")
+for cat, ind, com in [("paper and cardboard, wood, metal", 15, 40), ("plastic, primary", 30, 160),
+                      ("plastic, secondary and tertiary (incl. stretch film)", 6, 160),
+                      ("hazardous packaging and non-hazardous aerosols", 210, 280), ("hazardous aerosols", 900, 900),
+                      ("glass, textile and other materials", 90, 160), ("pallets", 6, 6), ("IBCs", 15, 15),
+                      ("drums of 60 L or more, non-hazardous", 40, 40), ("drums of 60 L or more, hazardous", 120, 120)]:
+    for kind, rate in (("industrial", ind), ("commercial", com)):
+        ROWS.append(_r("ES", "packaging", "pro_fee", f"Envalora {kind} packaging fee, {cat}, per tonne", "producer",
+                       "per_tonne", amount=rate, currency="EUR", payee="Envalora", program_year=2027,
+                       product_scope=cat, effective_from="2027-01-01", effective_to="2027-12-31", status="scheduled",
+                       conditions="Single-use packaging. Envalora is one of several approved systems for commercial "
+                                  "and industrial packaging; each sets its own rates.",
+                       source_label=ENVALORA[0], source_url=ENVALORA[1]))
+
 # ── Italy ─────────────────────────────────────────────────────────────────────────────────────────
 for scope, rate in [("plastic band A1.1 (best)", 40), ("plastic band C (worst, incl. PVC and carbon black)", 790),
                     ("PP cups, band B2.1", 611), ("PET cups, band B1.2", 228), ("PE film, band A2", 258),
                     ("glass", 40), ("steel", 5), ("aluminium", 12)]:
     ROWS.append(_ref("IT", "packaging", "pro_fee", f"CONAI environmental contribution, {scope}, per tonne",
                      "producer", "per_tonne", amount=rate, currency="EUR", payee="CONAI", program_year=2026,
-                     product_scope=scope,
+                     product_scope=scope, effective_from="2026-01-01",
+                     **({"effective_to": "2026-09-30", "status": "expired"} if "band" in scope else {}),
                      conditions="Paid at first transfer: built into the supplier's invoice when bought in Italy; "
-                                "importers declare it.", source_url=CONAI))
+                                "importers declare it."
+                                + (" Replaced on Oct 1, 2026." if "band" in scope else ""),
+                     source_label=CONAI_GUIDE, source_url=CONAI))
+# Plastic bands from Oct 1, 2026 (CONAI board, May 25, 2026). CONAI's band-list page still shows the July 2025
+# values, so the source is the press release; conai.org refuses scripted reads, so these came from the founder's
+# retrieval on 2026-12-09 and match BDO's June 2026 table.
+CONAI_PR = ("CONAI press release, new plastic contribution values (May 25, 2026)",
+            "https://www.conai.org/news-e-press/imballaggi-in-plastica-definiti-i-nuovi-valori-del-contributo-ambientale-conai/")
+for band, rate in [("A1.1", 51), ("A1.2", 92), ("A2", 264), ("B1.1", 260), ("B1.2", 304), ("B2.1", 639),
+                   ("B2.2", 856), ("B2.3", 917), ("C", 922)]:
+    ROWS.append(_r("IT", "packaging", "pro_fee", f"CONAI environmental contribution, plastic band {band}, per tonne",
+                   "producer", "per_tonne", amount=rate, currency="EUR", payee="CONAI", program_year=2026,
+                   product_scope=f"plastic band {band}", effective_from="2026-10-01",
+                   conditions="Band A covers commercial and industrial packaging with established sorting and "
+                              "recycling; the band lists say which formats fall where (the CONAI guide's example "
+                              "prices shrink film at A2). Simplified import rates from Oct 2026: €131/t per tara, "
+                              "0.25% (food) or 0.11% (non-food) of value.",
+                   source_label=CONAI_PR[0], source_url=CONAI_PR[1]))
 ROWS += [
+    # Wood and the pallet rules, Guida CONAI 2026 p. 3 (rate) and the wood-pallet section (Circolare CONAI
+    # 10.12.2012 as extended): used pallets put back on the market pay on 60% of their weight; pallets built to a
+    # coded specification and used in controlled circuits (EPAL-type pools), new or reused, pay on 10%.
+    _ref("IT", "packaging", "pro_fee", "CONAI environmental contribution, wood, per tonne", "producer", "per_tonne",
+         amount=10, currency="EUR", payee="CONAI", program_year=2026, product_scope="wood (pallets, crates, cases)",
+         effective_from="2026-01-01", conditions="€9/t until Dec 31, 2025.", source_label=CONAI_GUIDE,
+         source_url=CONAI),
+    _ref("IT", "packaging", "pro_fee", "CONAI contribution, used wood pallets put back on the market, per tonne of pallet",
+         "producer", "per_tonne", amount=6, currency="EUR", payee="CONAI", program_year=2026,
+         product_scope="used or repaired wood pallets", effective_from="2026-01-01",
+         conditions="The €10/t wood rate applied to 60% of the pallet's weight.", source_label=CONAI_GUIDE_PALLETS,
+         source_url=CONAI),
+    _ref("IT", "packaging", "pro_fee", "CONAI contribution, pooled wood pallets in controlled circuits, per tonne of pallet",
+         "producer", "per_tonne", amount=1, currency="EUR", payee="CONAI", program_year=2026,
+         product_scope="wood pallets built to a coded specification, used in controlled circuits",
+         effective_from="2026-01-01",
+         conditions="The €10/t wood rate applied to 10% of the pallet's weight, new or reused (since Jan 1, 2022).",
+         source_label=CONAI_GUIDE_PALLETS, source_url=CONAI),
     _ref("IT", "packaging", "pro_fee", "CONAI environmental contribution, paper, per tonne", "producer", "per_tonne",
          amount_min=45, amount_max=285, currency="EUR", payee="CONAI", program_year=2026, product_scope="paper",
          source_url=CONAI),
@@ -299,6 +400,13 @@ ROWS += [
                                                            "it on the market, not the restaurant."),
     _dd(DD_PL, "PL", "packaging", "shortfall_levy", "Product fee on missed recycling target, plastic, per kg",
         "producer", "per_kg", amount=2.70, currency="PLN", conditions="Dz.U. 2023/2683; owed only on the shortfall."),
+    *[_r("PL", "packaging", "shortfall_levy", f"Product fee on missed recycling target, {mat}, per kg", "producer",
+         "per_kg", amount=rate, currency="PLN", effective_from="2024-01-01", product_scope=mat,
+         conditions="Owed only on a shortfall: mass × (target % − achieved %) × rate. Applies to unit, collective "
+                    "and transport packaging.",
+         source_label="Regulation on packaging product-fee rates (Dec 9, 2023), consolidated Dz.U. 2025 poz. 988, "
+                      "annex table 2", source_url="https://api.sejm.gov.pl/eli/acts/DU/2025/988/text.pdf")
+      for mat, rate in [("ferrous metal (steel)", 0.80), ("wood", 0.30)]],
     _dd(DD_PL, "PL", "packaging", "shortfall_levy", "Deposit-system shortfall fee, per kg", "producer", "per_kg",
         amount=1, currency="PLN", effective_to="2026-12-31", status="in_force"),
     _dd(DD_PL, "PL", "packaging", "shortfall_levy", "Deposit-system shortfall fee, per kg", "producer", "per_kg",
@@ -389,6 +497,24 @@ ROWS.append(_r("UK", "packaging", "government_epr_fee", "PackUK disposal fee, pl
                effective_from="2026-04-01", effective_to="2027-03-31", confidence="web_checked",
                conditions="2026/27 confirmed fee for green-rated plastic.",
                source_label="PackUK confirmed fees 2026 to 2027 (GOV.UK, 25 Nov 2026)", source_url=PACKUK))
+# Plastic Packaging Tax: the 2026/27 rate (HMRC page, updated Feb 12, 2026) and the announced 2027/28 rate (Budget
+# 2026 annex A), both read 2026-12-09.
+ROWS.append(_r("UK", "packaging", "product_tax", "Plastic packaging tax, per tonne", "producer", "per_tonne",
+               amount=228.82, currency="GBP", payee="HMRC", program_year=2026, effective_from="2026-04-01",
+               effective_to="2027-03-31",
+               conditions="On plastic packaging components with under 30% recycled plastic, made in or imported into "
+                          "the UK; 10 t registration threshold. Transport packaging (pallet wrap, straps, reusable "
+                          "pallets) on imported goods is exempt; IBCs are not.",
+               source_label="HMRC, Plastic Packaging Tax: steps to take",
+               source_url="https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"))
+ROWS.append(_r("UK", "packaging", "product_tax", "Plastic packaging tax, per tonne", "producer", "per_tonne",
+               amount=236.56, currency="GBP", payee="HMRC", program_year=2027, effective_from="2027-04-01",
+               effective_to="2028-03-31", status="proposed",
+               conditions="Announced in Budget 2026; legislated in Finance Bill 2026-27. From the same date "
+                          "pre-consumer plastic no longer counts toward the 30% threshold, and mass balance starts for "
+                          "chemically recycled plastic.",
+               source_label="GOV.UK, Budget 2026 OOTLAR, Annex A: rates and allowances",
+               source_url="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances"))
 
 # Türkiye: recovery contribution fee (GEKAP), 2026 amounts, Official Gazette 30 Dec 2025 (Tebliğ 2026/1).
 for label, basis, rate in [("plastic packaging (not bags), per kg", "per_kg", 7.00),
@@ -403,8 +529,11 @@ for label, basis, rate in [("plastic packaging (not bags), per kg", "per_kg", 7.
                    payee="Ministry of Environment (GEKAP)",
                    program_year=2026, effective_from="2026-01-01", effective_to="2026-12-31",
                    confidence="web_checked",
-                   conditions="Owed by those placing packaging on the market unless they meet recovery "
-                              "obligations through an authorized scheme; carrier bags are charged at the till.",
+                   # Corrected 2026-12-09 (transit/cups coverage sweep): scheme membership does NOT waive GEKAP.
+                   conditions="Owed by those placing packaging on the market and importers; carrier bags are "
+                              "charged at the till. Joining an authorised packaging scheme does not waive it (GEKAP "
+                              "Regulation Art. 5(9)). Not owed on exports, on primary packaging of products that "
+                              "themselves pay GEKAP (Art. 5(12)), or on packaging in a Ministry-approved deposit scheme.",
                    source_label="GEKAP Tebliğ 2026/1, Resmî Gazete 33123 (30 Dec 2025)", source_url=GEKAP))
 
 # Carryout bag charges from the bags deep dive (8 Dec 2026), each with the law or regulator page it cites.
@@ -488,7 +617,14 @@ for _jur, _src, _items in [
                               ("HDPE/LDPE flexible and film", 12, "base 29¢ less a 17¢ reserve drawdown"),
                               ("PP flexible and film", 56, "base 97¢ less a 41¢ reserve drawdown"),
                               ("PLA/PHA/PHB flexible and film", 56, "base 97¢ less a 41¢ reserve drawdown"),
-                              ("plastic laminates and other flexible plastic", 56, "base 97¢ less a 41¢ reserve drawdown")]),
+                              ("plastic laminates and other flexible plastic", 56, "base 97¢ less a 41¢ reserve drawdown"),
+                              # Transit packaging (transit deep dive, 2026-12-09). Oregon exempts rigid pallets and
+                              # pallet wrap added by a non-producer (ORS 459A.863(6)(b)(D), (H)).
+                              ("HDPE/LDPE pallet wrap, non-consumer", 12, "base 20¢ less an 8¢ reserve drawdown"),
+                              ("wood and other organic materials", 48, "base 71¢ less a 23¢ reserve drawdown"),
+                              ("steel containers", 4, "base 9¢ less a 5¢ reserve drawdown"),
+                              ("steel, other forms", 34, "base 51¢ less a 17¢ reserve drawdown"),
+                              ("HDPE pails and buckets", 10, "base 15¢ less a 5¢ reserve drawdown")]),
         ("US-CO", _CAA_CO27, [("kraft paper", 9, None), ("HDPE/LDPE flexible and film", 62, None),
                               ("PP flexible and film", 69, "includes a 4¢ adjustment"),
                               ("compostable flexible plastic (ASTM D6400)", 27, "includes a 17¢ adjustment"),
@@ -665,7 +801,8 @@ _tariff("FI", "Rinki", "EUR", "per_kg", [("paper fibre packaging, class A", 0.07
         ("plastic packaging, class B", 0.274), ("plastic packaging, class C", 0.36), ("metal packaging, class A", 0.029),
         ("metal packaging, class B", 0.044), ("metal packaging, class C", 0.063), ("glass, class A", 0.076),
         ("glass, class B", 0.097)], "Rinki/SPT price list 2026", url="https://eprrates.com/finland/2026/",
-        conditions="Graded by recyclability class: A is easiest to recycle.")
+        conditions="Consumer packaging (kuluttajapakkaukset) rates; business packaging has separate, lower "
+                   "rates. Graded by recyclability class: A is easiest to recycle.")
 _tariff("PT", "Sociedade Ponto Verde", "EUR", "per_kg", [("glass", 0.0868), ("paper and cardboard", 0.3104),
         ("beverage cartons", 0.514), ("steel", 0.5219), ("aluminium", 0.0399), ("plastics, all types", 0.5432),
         ("wood", 0.0599)], "Valor Ponto Verde 2026", url="https://eprrates.com/portugal/2026/",
@@ -703,11 +840,112 @@ _tariff("LV", "State Revenue Service", "EUR", "per_kg", [("glass", 0.44), ("pape
         ("plastics", 1.25), ("polystyrene", 2.2), ("expanded polystyrene", 44)],
         "Natural Resources Tax Law, Annex 7", line_type="shortfall_levy", url="https://eprrates.com/latvia/2026/",
         conditions="Natural resources tax, owed only on packaging not covered by an approved recovery system.")
-_tariff("SE", "NPA", "SEK", "per_kg", [("paper, recyclable", 6.67), ("paper, partly recyclable", 9.65),
-        ("plastic, recyclable", 13.4), ("plastic, partly recyclable", 18.02), ("plastic, not recyclable", 19.56),
-        ("aluminium", 12.59), ("steel", 21.49), ("glass", 2.8), ("wood", 15.7)],
-        "NPA packaging fees 2026 (v. 2026-06-08)", url="https://eprrates.com/sweden/2026/",
-        conditions="Household packaging, from Apr 1, 2026; NPA is one of two approved organisations.")
+# Sweden: NPA's own fee sheet (decided 2026-11-30, published 2026-12-01), read 2026-12-09. Household ("privat
+# bruk") and non-household ("annat än privat bruk", i.e. commercial and transport packaging) rates, 2026 and 2027.
+NPA = ("NPA Förpackningsavgifter, decided Nov 30, 2026",
+       "https://admin.npa.se/wp-content/uploads/2026/12/Forpackningsavgifter-2026-och-2027-version-20261130-01-SWE.pdf")
+
+
+def _npa(label, rate, frm, to, year, conditions):
+    today = datetime.date.today().isoformat()
+    ROWS.append(_r("SE", "packaging", "pro_fee", f"NPA fee, {label}, per kg", "producer", "per_kg", amount=rate,
+                   currency="SEK", payee="NPA", program_year=year, effective_from=frm, effective_to=to,
+                   status="expired" if to and to < today else ("scheduled" if frm > today else "in_force"),
+                   conditions=conditions, source_label=NPA[0], source_url=NPA[1]))
+
+
+_NPA_HH = "Household packaging; NPA is one of two approved organisations."
+for year in (2026, 2027):
+    frm, to = f"{year}-01-01", f"{year}-12-31"
+    for label, rate in [("paper, recyclable", 6.67), ("paper, partly recyclable", 9.65), ("plastic, recyclable", 13.40),
+                        ("plastic, partly recyclable", 18.02), ("plastic, not recyclable", 19.56), ("aluminium", 12.59),
+                        ("steel", 21.49), ("glass", 2.80)]:
+        _npa(label, rate, frm, to, year, _NPA_HH)
+    for label, rate in [("paper, recyclable", 0.01), ("paper, partly or not recyclable", 0.05),
+                        ("plastic, recyclable", 0.10), ("plastic in a reuse system", 0.05),
+                        ("plastic, partly or not recyclable", 10.55), ("aluminium", 0.01), ("steel", 0.01),
+                        ("glass", 6.70), ("wood, single-use", 2.50), ("wood in a reuse system", 0.05),
+                        ("textile, ceramic and other materials", 0.23)]:
+        _npa(f"non-household {label}", rate, frm, to, year,
+             "Packaging not for private use (commercial, industrial and transport packaging).")
+_npa("wood", 13.70, "2026-01-01", "2026-03-31", 2026, _NPA_HH + " Single-use wood; rose to SEK 15.70 on Apr 1, 2026.")
+_npa("wood", 15.70, "2026-04-01", "2026-12-31", 2026, _NPA_HH + " Single-use wood.")
+_npa("wood", 15.70, "2027-01-01", "2027-12-31", 2027, _NPA_HH + " Single-use wood.")
+
+# ── Commercial and industrial (B2B) packaging tariffs: pallets, drums, stretch film ─────────────────
+# Transit-packaging deep dive (2026-12-09). Each read at the scheme's own page or PDF that day.
+def _b2b(jur, payee, label, basis, rate, currency, year, frm, to, src, conditions=None):
+    ROWS.append(_r(jur, "packaging", "pro_fee", f"{payee} {label}, per {'kg' if basis == 'per_kg' else 'tonne'}",
+                   "producer", basis, amount=rate, currency=currency, payee=payee, program_year=year,
+                   effective_from=frm, effective_to=to, product_scope=label.split(", ", 1)[-1],
+                   status="scheduled" if frm > datetime.date.today().isoformat() else "in_force",
+                   conditions=conditions, source_label=src[0], source_url=src[1]))
+
+
+VALIPAC = ("Valipac, tariffs 2026 and from Jan 1, 2027", "https://www.valipac.be/vous-netes-pas-client/")
+for label, rate in [("industrial packaging fee, recyclable non-plastic (wood, metal, paper)", 20),
+                    ("industrial packaging fee, recyclable plastic", 63), ("industrial packaging fee, non-recyclable", 126),
+                    ("industrial packaging fee, reusable packaging", 0)]:
+    _b2b("BE", "Valipac", label, "per_tonne", rate, "EUR", 2026, "2026-01-01", "2026-12-31", VALIPAC)
+for label, rate in [("industrial packaging fee, recyclable non-plastic (wood, metal, paper)", 25.50),
+                    ("industrial packaging fee, clear film, rigid and expanded plastic, strapping", 85),
+                    ("industrial packaging fee, coloured or printed film", 160), ("industrial packaging fee, woven plastic", 170),
+                    ("industrial packaging fee, other plastic", 170), ("industrial packaging fee, non-recyclable", 340),
+                    ("industrial packaging fee, reusable packaging", 0)]:
+    _b2b("BE", "Valipac", label, "per_tonne", rate, "EUR", 2027, "2027-01-01", "2027-12-31", VALIPAC,
+         "Plus, from 2027, an EPRiBEL regional tax (€50–500) and registration fee (€125–500) by 2026 tonnage band.")
+
+VERPACT_B2B = ("Verpact policy 2026 (v3.3), §4.1.5 Table 3 and §3.1.3",
+               "https://www.verpact.nl/sites/default/files/2026-01/Beleid%202026_concept.pdf")
+for label, rate in [("B2B packers' tariff, flexible plastic", 0.2499), ("B2B packers' tariff, rigid plastic", 0.2319),
+                    ("B2B packers' tariff, other metals (steel)", 0.0771), ("B2B packers' tariff, aluminium", 0.0735),
+                    ("B2B packers' tariff, wood", 0.0150), ("B2B packers' tariff, paper and board", 0.0154),
+                    ("B2B packers' tariff, glass", 0.0303)]:
+    _b2b("NL", "Verpact", label, "per_kg", rate, "EUR", 2026, "2026-01-01", "2026-12-31", VERPACT_B2B,
+         "Only for producers enrolled as B2B packers (the whole chain is industrial users). Logistics aids pay no "
+         "fee at all: pallets, IBCs, drums and jerrycans of 20 L or more, crates of 8 L or more, big bags; "
+         "single-use ones are still declared.")
+
+ARA_2027 = ("ARA list of tariff rates 2027 (version of Sep 28, 2026)",
+            "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2027.pdf")
+for label, rate in [("commercial packaging fee, foils", 0.180), ("commercial packaging fee, ferrous metal", 0.070),
+                    ("commercial packaging fee, wood", 0.020), ("commercial packaging fee, moulded containers", 0.100),
+                    ("commercial packaging fee, EPS", 0.350), ("commercial packaging fee, paper", 0.070),
+                    ("commercial packaging fee, aluminium", 0.090), ("commercial packaging fee, textile fibres", 0.100)]:
+    _b2b("AT", "ARA", label, "per_kg", rate, "EUR", 2026, "2026-01-01", "2027-12-31", ARA_2027,
+         "Same rate from Jan 1, 2026 and Jan 1, 2027. Pallets, strapping and tape are presumed about 92% commercial "
+         "(BGBl. II 18/2026). Competing systems set their own prices.")
+
+# Repak's other materials (steel, plastic, paper, glass) are already above, from its 2026 member guide; wood is not.
+REPAK_2026 = ("Repak Regular Member fees 2026", "https://repak.ie/images/uploads/downloads/Repak_Regular_Member_2026_Fees_Sheet.pdf")
+ROWS.append(_r("IE", "packaging", "pro_fee", "Repak fee, recycled wood, per tonne", "producer", "per_tonne", amount=18.18,
+               currency="EUR", payee="Repak", program_year=2026, effective_from="2026-01-01", effective_to="2026-12-31",
+               product_scope="wood (pallets, crates)",
+               conditions="Total per tonne across the supply chain: brand holder or importer €14.18, manufacturer and "
+                          "converter €1 each, retailer €2.",
+               source_label=REPAK_2026[0], source_url=REPAK_2026[1]))
+
+EKOKOM_2026 = ("EKO-KOM price list valid from Jan 1, 2026",
+               "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf")
+for label, rate in [("transport and group packaging fee, plastic (virgin)", 830),
+                    ("transport and group packaging fee, plastic (recycled)", 200),
+                    ("transport and group packaging fee, steel and aluminium", 325),
+                    ("transport and group packaging fee, wood and chipboard", 1817),
+                    ("transport and group packaging fee, paper and board", 398),
+                    ("transport and group packaging fee, reusable packaging", 0)]:
+    _b2b("CZ", "EKO-KOM", label, "per_tonne", rate, "CZK", 2026, "2026-01-01", "2026-12-31", EKOKOM_2026,
+         "One-way group and transport packaging (industrial one-way packaging is priced the same). Reusable packaging "
+         "meeting §13(3) of Act 477/2001 pays nothing.")
+
+VANA_2026 = ("VANA base prices, quantities over 8 tonnes, valid from Aug 1, 2026",
+             "https://www.vana.dk/en/membership/prices/vanas-base-prices/")
+for label, rate in [("commercial packaging fee, wood", 3.15), ("commercial packaging fee, plastic", 3.28),
+                    ("commercial packaging fee, metal", 1.22), ("commercial packaging fee, cardboard", 2.60),
+                    ("commercial packaging fee, paper", 2.14), ("commercial packaging fee, glass", 3.12)]:
+    _b2b("DK", "VANA", label, "per_kg", rate, "DKK", 2026, "2026-08-01", None, VANA_2026,
+         "Base price for members over 8 t (under 8 t: a flat DKK 3.40/kg). Plastic and metal are eco-modulated: "
+         "plastic red 4.33, green 3.05. Reusable packaging is registered once and taken back by the producer, outside "
+         "the collective scheme.")
 
 # Canada · British Columbia: Recycle BC 2026 fee schedule (cents/kg, stored in CAD/kg), read at the
 # primary page 2026-12-03. Stored as CA-BC: provincial programs, billed under Canada.
@@ -745,3 +983,46 @@ _tariff("CZ", "EKO-KOM", "CZK", "per_kg", [("paper and board", 7.152), ("glass",
         ("aluminium foil", 18.032), ("steel", 2.611)], "EKO-KOM ceník od 1. 1. 2026",
         url="https://www.ekokom.cz/cz/klienti/poplatky/",
         conditions="Primary-resin rates; recycled PET bottles pay less (clear rPET CZK 2.822/kg).")
+
+# ── Deep-dive fix batches (docs/deep-dive-process.md, step 4) ─────────────────────────────────────
+# Fee rows confirmed against the law or the PRO's own schedule by the deep-dive verification agents, and
+# approved for prod. scripts/apply_deep_dive_fixes.py writes one JSON file per batch, only on `apply`.
+# Each row carries its own primary source_url and a locator (page, table or article) in its conditions.
+import json as _json  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+# Source fixes to the curated rows above (data/deep_dives/source_fixes/<batch>.json, written by
+# apply_deep_dive_fixes.py on apply): a verification agent re-read the figure in the law or the PRO's own
+# schedule, so the row takes that primary source and locator (and any corrected label, dates or status).
+# Matched on (jurisdiction, label as it stood in prod).
+for _f in sorted((_Path(__file__).parent.parent / "data" / "deep_dives" / "source_fixes").glob("*.json")):
+    for _e in _json.loads(_f.read_text(encoding="utf-8")):
+        _hits = [r for r in ROWS if r["jurisdiction"] == _e["jurisdiction"] and r["label"] == _e["label"]]
+        if not _hits:
+            raise ValueError(f"source fix {_f.name}: no curated row {_e['jurisdiction']} '{_e['label']}'")
+        _fx = dict(_e["fields"])
+        _loc = _fx.pop("locator", None)
+        _fx.pop("payee_name", None)
+        _fx.pop("materials", None)
+        for _row in _hits:
+            if _fx.get("conditions") is None:
+                _fx.pop("conditions", None)
+            _row.update(_fx)
+            if _loc:
+                _row["conditions"] = " ".join(x for x in (_row.get("conditions"), f"Source locator: {_loc}.") if x)
+            if _fx.get("source_url") and _row.get("confidence") in ("web_checked", "unverified"):
+                _row["confidence"] = "verified"
+            if _fx.get("effective_from"):
+                _row["program_year"] = int(str(_fx["effective_from"])[:4])
+
+for _f in sorted((_Path(__file__).parent.parent / "data" / "deep_dives" / "charges").glob("*.json")):
+    for _c in _json.loads(_f.read_text(encoding="utf-8")):
+        _cond = " ".join(x for x in (_c.get("conditions"), f"Source locator: {_c['locator']}." if _c.get("locator") else None) if x)
+        ROWS.append(_r(_c["jurisdiction"], _c.get("category") or "packaging", _c["line_type"], _c["label"][:120], _c["payer"],
+                       _c["basis"], amount=_c["amount"], currency=_c["currency"], payee=_c.get("payee"),
+                       conditions=_cond or None, product_scope=_c.get("product_scope"),
+                       program_year=int(_c["effective_from"][:4]) if _c.get("effective_from") else None,
+                       effective_from=_c.get("effective_from"), effective_to=_c.get("effective_to"),
+                       status=_c["status"], origin="deep_dive",
+                       source_label=(_c.get("source_label") or f"Deep-dive fix batch {_f.stem}")[:200],
+                       source_url=_c["source_url"]))

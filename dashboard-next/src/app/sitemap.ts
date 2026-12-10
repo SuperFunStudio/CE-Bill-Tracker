@@ -15,6 +15,7 @@ const STATIC_PATHS = [
   '/deep-dives/',
   '/deep-dives/cups/',
   '/deep-dives/bags/',
+  '/deep-dives/transit/',
   '/faq/',
   '/methodology/',
   '/compliance/',

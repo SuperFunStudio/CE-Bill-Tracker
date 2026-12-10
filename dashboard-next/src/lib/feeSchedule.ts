@@ -377,29 +377,24 @@ export const UNPRICED_JURISDICTIONS: Record<string, UnpricedJurisdiction> = {
  * The plastic PPMF+reuse adder (21¢/lb) becomes the sole modulation rule, scoped
  * to plastic categories; the best/worst palette formats become base-rate tiers.
  *
- * ⚠️ STATUS: ILLUSTRATIVE, AND THE RATES BELOW NEED RE-VERIFICATION.
- * CAA published a "California Illustrative Fees" table on 1 May 2026 that is
- * explicitly "not final fees… good faith, non-binding"; final rates land with the
- * program plan in October 2026. Two known problems with what is encoded here:
+ * STATUS: PRELIMINARY. Rates are CAA's "2027 California Producer Fees Schedule"
+ * (published 1 Oct 2026, file CA-2027FeeSchedule_1126-1.pdf, pp. 2-5, read 2026-12-09),
+ * which CAA says "remain preliminary pending regulatory approval of the California
+ * program plan and should be considered non-binding until that process is complete."
+ * Each format is one covered-material line (CMC code in the comment), base fee in ¢/lb.
+ * Plastic components also pay 3¢/lb reuse investment + 26¢/lb PPMF weight fee, modelled
+ * as the adder below. The values mirror app/scoring/ca_sb54_fees.py and studio.ts.
  *
- *   1. The values predate the 1 May 2026 publication and are believed stale.
- *   2. `pp_ps` at 98¢/lb is labelled "PP bottle / PS foam — hard to recycle", but
- *      98 is reported to correspond to *Other/Mixed Plastics — Textiles* in the
- *      published table, i.e. the LABEL and the RATE may describe different rows.
+ * (Earlier revisions encoded the June 2026 program plan's Table 5 draft, e.g. 29-98¢/lb
+ * plastic with a 21¢ adder. Those values were superseded and matched no schedule line.)
  *
- * These have NOT been corrected here because the source PDF could not be retrieved
- * to verify replacements, and the governing rule (docs/PRO_TARIFF_INGESTION_PLAN.md)
- * is that a rate is never taken from a summary — a hallucinated tariff is worse than
- * no tariff because it looks authoritative. Fix by ingesting the CAA table directly.
- *
- * ⚠️ MISSING DIMENSION: California also levies a PPMF *component-based* fee of
- * ~$0.0010–0.0012 per plastic COMPONENT UNIT (20% of the $500M/yr fund, allocated
- * by piece count, not weight). This model has no piece-count input, so that charge
+ * ⚠️ MISSING DIMENSION: California also levies a PPMF *component* fee of $0.001 per
+ * plastic COMPONENT (2027 schedule, last column), allocated by piece count, not weight. This model has no piece-count input, so that charge
  * cannot be expressed at all. For a QSR shipping ~1bn lids/straws/sauce cups a year
  * it is a seven-figure line item. See docs/EXPOSURE_CALCULATOR_SPEC.md §4.
  */
 export function caSb54Schedule(): Schedule {
-  const plasticAdderPerTonne = toRatePerTonne(21.0, 'cents_per_lb'); // PPMF 17 + Reuse 4
+  const plasticAdderPerTonne = toRatePerTonne(29.0, 'cents_per_lb'); // PPMF weight 26 + Reuse 3
   const isPlastic = (ctx: RuleContext) =>
     ctx.category === 'plastic_packaging' || ctx.category === 'plastic_film';
 
@@ -411,27 +406,26 @@ export function caSb54Schedule(): Schedule {
     currency: 'USD',
     rateUnit: 'cents_per_lb',
     effectiveFrom: '2027-01-01',
-    citation: 'Circular Action Alliance — California SB 54 EPR Program Plan, Ch. 9 Table 5 (draft; final Oct 2026).',
-    sourceUrl: 'https://circularactionalliance.org/',
-    provenance: 'CA SB-54 2027 ILLUSTRATIVE (non-binding) — final Oct 2026; rates predate the 1 May 2026 table',
+    citation: 'Circular Action Alliance — 2027 California Producer Fees Schedule (1 Oct 2026), pp. 2-5. Preliminary until CalRecycle approves the program plan.',
+    sourceUrl: 'https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf',
+    provenance: 'CA SB-54 2027 PRELIMINARY (CAA schedule of 1 Oct 2026; non-binding until CalRecycle approves the plan)',
     formats: [
-      // base ¢/lb from Table 5 (low scenario); mirrors studio.ts FALLBACK_PALETTE.
-      { id: 'pet_clear', label: 'PET / HDPE bottle — clear or natural', category: 'plastic_packaging', baseRateNative: 29, tier: 'best', recyclable: true, tag: 'best-in-class plastic' },
-      { id: 'plastic_rep', label: 'Rigid plastic — mixed / pigmented', category: 'plastic_packaging', baseRateNative: 33, tier: 'representative', recyclable: true },
-      { id: 'pp_ps', label: 'PP bottle / PS foam — hard to recycle', category: 'plastic_packaging', baseRateNative: 98, tier: 'worst', recyclable: false, tag: 'worst-in-class plastic' },
-      // TODO: add an explicit 'other/mixed plastic — no recycling stream' worst-bucket
-      // so niche resins (EVA foam, PC, PVC blends, multilayer) map to the ceiling rate
-      // instead of having no home. See EVA-foam gap note.
-      { id: 'corrugated', label: 'Corrugated cardboard — uncoated', category: 'paper_packaging', baseRateNative: 2, tier: 'best', recyclable: true },
-      { id: 'poly_carton', label: 'Plastic-coated / laminate carton', category: 'paper_packaging', baseRateNative: 27, tier: 'worst', recyclable: false },
-      { id: 'glass', label: 'Glass bottle / jar', category: 'glass_packaging', baseRateNative: 1, tier: 'best', recyclable: true },
-      { id: 'aluminum', label: 'Aluminum can / container', category: 'aluminum_packaging', baseRateNative: 11, tier: 'representative', recyclable: true },
+      // base ¢/lb, CAA 2027 schedule; mirrors studio.ts FALLBACK_PALETTE.
+      { id: 'pet_clear', label: 'HDPE bottle or jug — clear / natural', category: 'plastic_packaging', baseRateNative: 10, tier: 'best', recyclable: true, tag: 'best-in-class plastic' }, // 25_P6P; PET clear 25_P1P is 12
+      { id: 'plastic_rep', label: 'PET or HDPE bottle — pigmented', category: 'plastic_packaging', baseRateNative: 13, tier: 'representative', recyclable: true }, // 25_P2P, 25_P7P
+      { id: 'pp_ps', label: 'Other / mixed rigid plastic — hard to recycle', category: 'plastic_packaging', baseRateNative: 26, tier: 'worst', recyclable: false, tag: 'worst-in-class plastic' }, // 25_P35P
+      { id: 'pp_rigid', label: 'PP rigid container, cup or lid', category: 'plastic_packaging', baseRateNative: 12, tier: 'representative', recyclable: true }, // 25_P41P
+      { id: 'ps_foam', label: 'PS foam container, cup or tray', category: 'plastic_packaging', baseRateNative: 14, tier: 'representative', recyclable: false }, // 25_P23P
+      { id: 'corrugated', label: 'Corrugated cardboard — no plastic', category: 'paper_packaging', baseRateNative: 3, tier: 'representative', recyclable: true }, // 25_PF9N
+      { id: 'poly_carton', label: 'Plastic-coated paperboard / carton', category: 'paper_packaging', baseRateNative: 7, tier: 'worst', recyclable: false }, // 25_PF17P, 25_PF15P, 25_PF5P
+      { id: 'glass', label: 'Glass bottle / jar', category: 'glass_packaging', baseRateNative: 2, tier: 'best', recyclable: true }, // 25_G1N
+      { id: 'aluminum', label: 'Aluminum can / container', category: 'aluminum_packaging', baseRateNative: 1, tier: 'best', recyclable: true }, // 25_M1N
     ],
     modulation: {
       rules: [
         {
           id: 'plastic-ppmf-reuse',
-          label: 'PPMF + Reuse Investment adder (plastic CMCs)',
+          label: 'PPMF weight fee 26¢ + reuse investment 3¢ per lb (plastic components)',
           role: 'malus',
           op: { kind: 'add_per_tonne', value: plasticAdderPerTonne },
           applies: (_a, ctx) => isPlastic(ctx),
@@ -443,9 +437,10 @@ export function caSb54Schedule(): Schedule {
 }
 
 /**
- * UK pEPR (PackUK) — the cleanest new jurisdiction. Base fees are the Year-2
- * (2026-27) illustrative AMBER column (£/tonne); RAM grade sets the base via a
- * mutually-exclusive multiplier. Selector composition: exactly one grade applies.
+ * UK pEPR (PackUK) — the cleanest new jurisdiction. Base fees are the CONFIRMED
+ * 2026-27 AMBER column (£/tonne; gov.uk "EPR for packaging: confirmed fees 2026 to
+ * 2027", read 2026-12-09); RAM grade sets the base via a mutually-exclusive
+ * multiplier. Selector composition: exactly one grade applies.
  *
  * THE RED ESCALATOR IS THE HEADLINE NUMBER
  * ----------------------------------------
@@ -456,16 +451,13 @@ export function caSb54Schedule(): Schedule {
  * this projection more valuable than the current-year rate. Pass `programYear`
  * to price a future year.
  *
- * WHY GREEN IS NOT A RATE
- * -----------------------
- * Green is NOT a published multiplier. The red premium forms a redistribution
- * pot that PackUK spreads as an EQUAL PERCENTAGE DISCOUNT across all green-rated
- * material — so the actual discount is arithmetically dependent on the red/amber/
- * green mix of the whole market and cannot be known before the year is assessed.
- * PackUK's own Y2 working estimate is ~9%, and it is an estimate, not a rate.
- * (An earlier revision of this file hardcoded 0.9 as if it were published. It
- * isn't — hence the explicit label, which travels into the UI via
- * AppliedModulation.label so a user never sees the discount presented as fact.)
+ * GREEN IS A POOLED DISCOUNT
+ * --------------------------
+ * The red premium forms a pot that PackUK spreads as an EQUAL PERCENTAGE DISCOUNT
+ * across all green-rated material, so the discount depends on the market's
+ * red/amber/green mix. For 2026-27 PackUK published it: 7.5% (e.g. plastic £505
+ * amber → £467 green). Later years are not yet published, so they reuse the 2026-27
+ * figure and the rule label says so.
  *
  * NOTE ON LAG: modulated fees for 2026-27 are calculated from packaging supplied
  * in 2025. A redesign made today does not move the bill for ~18 months. Callers
@@ -478,14 +470,16 @@ export const UK_RAM_RED_MULTIPLIER: Record<number, number> = {
   2028: 2.0, // 2028-29
 };
 
-/** PackUK's own working estimate of the Y2 green discount. NOT a published rate — the
- *  real figure is a market-mix-dependent redistribution of the red premium. Used only so
- *  a green-rated component isn't priced identically to amber; always surfaced as an estimate. */
-export const UK_RAM_GREEN_ESTIMATE = 0.91;
+/** Green multiplier by program year. 2026-27 is PackUK's published 7.5% discount (confirmed
+ *  fees); later years are not published yet and fall back to it, labelled as an estimate. */
+export const UK_RAM_GREEN_MULTIPLIER: Record<number, number> = {
+  2026: 0.925, // 2026-27, published
+};
 
 export function ukPeprSchedule(programYear = 2026): Schedule {
   const red = UK_RAM_RED_MULTIPLIER[programYear] ?? UK_RAM_RED_MULTIPLIER[2026];
-  const greenEstimate = UK_RAM_GREEN_ESTIMATE;
+  const greenPublished = programYear in UK_RAM_GREEN_MULTIPLIER;
+  const green = UK_RAM_GREEN_MULTIPLIER[programYear] ?? UK_RAM_GREEN_MULTIPLIER[2026];
   return {
     id: `uk-pepr-${programYear}`,
     jurisdiction: 'UK',
@@ -494,19 +488,19 @@ export function ukPeprSchedule(programYear = 2026): Schedule {
     currency: 'GBP',
     rateUnit: 'per_tonne',
     effectiveFrom: '2026-04-01',
-    citation: 'DEFRA / PackUK — Year 2 (2026-27) illustrative waste-disposal fees + RAM modulation statement.',
-    sourceUrl: 'https://www.gov.uk/government/publications/year-2-illustrative-waste-disposal-fees-extended-producer-responsibility-for-packaging/year-2-illustrative-waste-disposal-fees-extended-producer-responsibility-for-packaging',
-    provenance: `UK pEPR ${programYear}-${String(programYear + 1).slice(2)} ILLUSTRATIVE (amber base) — RAM red ×${red}; green discount estimated, not published`,
+    citation: 'DEFRA / PackUK — EPR for packaging: confirmed fees 2026 to 2027 (amber base; red ×1.2, green −7.5%) + RAM modulation statement.',
+    sourceUrl: 'https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027',
+    provenance: `UK pEPR ${programYear}-${String(programYear + 1).slice(2)} CONFIRMED 2026-27 amber base — RAM red ×${red}; green ×${green}${greenPublished ? '' : ' (2026-27 figure, later years not yet published)'}`,
     formats: [
-      // Amber column, £/tonne (the unmodulated base). Green/red derived via the grade multiplier.
-      { id: 'aluminium', label: 'Aluminium', category: 'aluminum_packaging', baseRateNative: 270, tier: 'single', recyclable: true },
-      { id: 'fbc', label: 'Fibre-based composite', category: 'paper_packaging', baseRateNative: 525, tier: 'single', recyclable: false },
-      { id: 'glass', label: 'Glass', category: 'glass_packaging', baseRateNative: 205, tier: 'single', recyclable: true },
-      { id: 'paper', label: 'Paper and board', category: 'paper_packaging', baseRateNative: 210, tier: 'single', recyclable: true },
-      { id: 'plastic', label: 'Plastic', category: 'plastic_packaging', baseRateNative: 455, tier: 'single', recyclable: true },
-      { id: 'steel', label: 'Steel', category: 'aluminum_packaging', baseRateNative: 290, tier: 'single', recyclable: true },
-      { id: 'wood', label: 'Wood', category: 'wood_packaging', baseRateNative: 450, tier: 'single', recyclable: true },
-      { id: 'other', label: 'Other (bamboo, ceramic, cork, hemp…)', category: 'other_packaging', baseRateNative: 225, tier: 'single', recyclable: false },
+      // Confirmed 2026-27 amber column, £/tonne (the unmodulated base). Green/red via the grade multiplier.
+      { id: 'aluminium', label: 'Aluminium', category: 'aluminum_packaging', baseRateNative: 290, tier: 'single', recyclable: true },
+      { id: 'fbc', label: 'Fibre-based composite', category: 'paper_packaging', baseRateNative: 518, tier: 'single', recyclable: false },
+      { id: 'glass', label: 'Glass', category: 'glass_packaging', baseRateNative: 207, tier: 'single', recyclable: true },
+      { id: 'paper', label: 'Paper and board', category: 'paper_packaging', baseRateNative: 215, tier: 'single', recyclable: true },
+      { id: 'plastic', label: 'Plastic', category: 'plastic_packaging', baseRateNative: 505, tier: 'single', recyclable: true },
+      { id: 'steel', label: 'Steel', category: 'aluminum_packaging', baseRateNative: 296, tier: 'single', recyclable: true },
+      { id: 'wood', label: 'Wood', category: 'wood_packaging', baseRateNative: 581, tier: 'single', recyclable: true },
+      { id: 'other', label: 'Other (bamboo, ceramic, cork, hemp…)', category: 'other_packaging', baseRateNative: 232, tier: 'single', recyclable: false },
     ],
     modulation: {
       rules: [
@@ -519,9 +513,11 @@ export function ukPeprSchedule(programYear = 2026): Schedule {
         },
         {
           id: 'ram-green',
-          label: 'RAM green — ESTIMATED discount (~9%); the published figure depends on the whole market’s RAG mix',
+          label: greenPublished
+            ? `RAM green — published ${Math.round((1 - green) * 1000) / 10}% discount (${programYear}-${String(programYear + 1).slice(2)})`
+            : `RAM green — ESTIMATED from the 2026-27 discount (${Math.round((1 - green) * 1000) / 10}%); not yet published for ${programYear}-${String(programYear + 1).slice(2)}`,
           role: 'selector',
-          op: { kind: 'multiplier', value: greenEstimate },
+          op: { kind: 'multiplier', value: green },
           applies: (a) => a.recyclabilityGrade === 'green',
         },
         // amber = no rule → base fee applies unmodulated.
@@ -535,12 +531,12 @@ export function ukPeprSchedule(programYear = 2026): Schedule {
         kind: 'select',
         help:
           `PackUK Recyclability Assessment. Amber is the base fee; red pays ×${red} this program year ` +
-          `(rising to ×1.6 in 2027-28 and ×2.0 in 2028-29). The green discount is an estimate, not a ` +
-          `published rate — it is funded by the red premium and depends on the market’s RAG mix. ` +
+          `(rising to ×1.6 in 2027-28 and ×2.0 in 2028-29). Green gets a pooled discount funded by the ` +
+          `red premium: 7.5% for 2026-27, set each year from the market’s RAG mix. ` +
           `Assess per COMPONENT, not per pack: a cup, its lid and its sleeve can grade differently.`,
         options: [
           { value: 'amber', label: 'Amber — base fee' },
-          { value: 'green', label: 'Green — widely recyclable (discount estimated)' },
+          { value: 'green', label: greenPublished ? 'Green — widely recyclable (−7.5%)' : 'Green — widely recyclable (discount estimated)' },
           { value: 'red', label: `Red — not currently recyclable (×${red})` },
         ],
       },
@@ -550,41 +546,44 @@ export function ukPeprSchedule(programYear = 2026): Schedule {
 
 /**
  * Japan — JCPRA Containers & Packaging Recycling Law commissioned unit prices.
- * A flat per-material tariff in ¥/kg (FY2025 execution prices), NO eco-modulation
- * (a cost pass-through set by reverse auction). Plastic additionally carries the
- * FY2024 contribution unit price (1.8 ¥/kg) — modeled as an add-rate, mirroring
- * CA's adder. Proves the currency (JPY) + unit (per_kg) + "no modulation" paths.
+ * A flat per-material tariff in ¥/kg (FY2026 / 令和8年度 再商品化実施委託単価, excl. tax),
+ * NO eco-modulation (a cost pass-through set by reverse auction). PET bottles also
+ * carry the latest published contribution unit price (令和7年度 拠出委託単価, 1.4 ¥/kg;
+ * zero for every other material) — modeled as an add-rate, mirroring CA's adder.
+ * Source: JCPRA r08itakutanka.pdf, tables 1 and 2, read 2026-12-09. (Earlier revisions
+ * put the FY2024 contribution of 1.8 ¥/kg on plastic; it was on PET bottles.)
  */
 export function jpJcpraSchedule(): Schedule {
   return {
-    id: 'jp-jcpra-2025',
+    id: 'jp-jcpra-2026',
     jurisdiction: 'JP',
     materialScope: 'all',
     program: 'Japan JCPRA (Containers & Packaging Recycling Law)',
     currency: 'JPY',
     rateUnit: 'per_kg',
-    effectiveFrom: '2025-04-01',
-    citation: 'JCPRA — FY2025 再商品化実施委託単価 (recycling execution commissioned unit prices) + FY2024 contribution unit price.',
-    sourceUrl: 'https://www.jcpra.or.jp/library/fee-data.html',
-    provenance: 'Japan JCPRA FY2025 unit prices (¥/kg)',
+    effectiveFrom: '2026-04-01',
+    effectiveTo: '2027-03-31',
+    citation: 'JCPRA — 令和8年度 (FY2026) 再商品化実施委託単価 + 令和7年度 (FY2025) 拠出委託単価, excl. consumption tax.',
+    sourceUrl: 'https://www.jcpra.or.jp/Portals/0/tokuji/tanka/r08/r08itakutanka.pdf',
+    provenance: 'Japan JCPRA FY2026 unit prices (¥/kg), CONFIRMED',
     formats: [
-      { id: 'glass_clear', label: 'Glass — colorless', category: 'glass_packaging', baseRateNative: 11.0, tier: 'single', recyclable: true },
-      { id: 'glass_amber', label: 'Glass — amber/brown', category: 'glass_packaging', baseRateNative: 13.9, tier: 'single', recyclable: true },
-      { id: 'glass_other', label: 'Glass — other colors', category: 'glass_packaging', baseRateNative: 20.2, tier: 'single', recyclable: true },
-      // PET bottles are a distinct JCPRA category from plastic packaging and carry NO
-      // contribution price — kept out of 'plastic_packaging' so the adder rule skips it.
-      { id: 'pet', label: 'PET bottles', category: 'pet_bottle_packaging', baseRateNative: 8.8, tier: 'single', recyclable: true },
-      { id: 'paper', label: 'Paper packaging', category: 'paper_packaging', baseRateNative: 22.0, tier: 'single', recyclable: true },
-      { id: 'plastic', label: 'Plastic packaging', category: 'plastic_packaging', baseRateNative: 63.0, tier: 'single', recyclable: false },
+      { id: 'glass_clear', label: 'Glass — colorless', category: 'glass_packaging', baseRateNative: 11.6, tier: 'single', recyclable: true },
+      { id: 'glass_amber', label: 'Glass — amber/brown', category: 'glass_packaging', baseRateNative: 14.1, tier: 'single', recyclable: true },
+      { id: 'glass_other', label: 'Glass — other colors', category: 'glass_packaging', baseRateNative: 21.0, tier: 'single', recyclable: true },
+      // PET bottles are a distinct JCPRA category from plastic packaging, and the only one
+      // with a non-zero contribution price — the adder rule targets this category.
+      { id: 'pet', label: 'PET bottles', category: 'pet_bottle_packaging', baseRateNative: 6.5, tier: 'single', recyclable: true },
+      { id: 'paper', label: 'Paper packaging', category: 'paper_packaging', baseRateNative: 17.0, tier: 'single', recyclable: true },
+      { id: 'plastic', label: 'Plastic packaging', category: 'plastic_packaging', baseRateNative: 71.0, tier: 'single', recyclable: false },
     ],
     modulation: {
       rules: [
         {
-          id: 'plastic-contribution',
-          label: 'Rationalization contribution (plastic, FY2024)',
+          id: 'pet-contribution',
+          label: 'Contribution unit price (PET bottles, FY2025 — latest published)',
           role: 'malus',
-          op: { kind: 'add_per_tonne', value: toRatePerTonne(1.8, 'per_kg') },
-          applies: (_a, ctx) => ctx.category === 'plastic_packaging',
+          op: { kind: 'add_per_tonne', value: toRatePerTonne(1.4, 'per_kg') },
+          applies: (_a, ctx) => ctx.category === 'pet_bottle_packaging',
         },
       ],
       policy: { compose: 'stack' },

@@ -2,9 +2,9 @@
 // sharing and the request form (DeepDiveClient).
 import Link from 'next/link';
 import type { Block, DeepDive, Para } from '@/content/deepDives/types';
-import { BagFeesChart, BagTimeline, CupFeesChart, CupTimeline } from './figures';
+import { BagFeesChart, BagTimeline, CupFeesChart, CupTimeline, TransitTimeline } from './figures';
 
-const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': BagTimeline, 'bag-fees': BagFeesChart } as const;
+const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': BagTimeline, 'bag-fees': BagFeesChart, 'transit-timeline': TransitTimeline } as const;
 import { DeepDiveTracker, RequestDeepDive, ShareDeepDive } from './DeepDiveClient';
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -127,6 +127,12 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
           ))}
         </ol>
       </nav>
+
+      <aside role="note" className="rounded-lg border border-rule bg-surface px-4 py-3 text-sm leading-relaxed text-ink-muted">
+        <strong className="font-semibold text-ink">Check current rates before you budget.</strong> Fees and taxes
+        here are as published on {date}. Producer responsibility organizations change their rates every year and
+        sometimes mid-year, so confirm the figure with the organization or authority linked beside it.
+      </aside>
 
       <div id="deep-dive-body" className="space-y-5">
         {dive.blocks.map((b, i) => <BlockView key={i} block={b} />)}

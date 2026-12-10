@@ -258,3 +258,42 @@ export function BagFeesChart() {
     </svg>
   );
 }
+
+/** Transit packaging: dated obligations by jurisdiction (rows) and period (columns), from the transit deep dive. */
+const TRANSIT_COLS = [{ x: 132, label: '2027' }, { x: 282, label: '2028–2029' }, { x: 432, label: '2030' }, { x: 582, label: '2035–2040' }];
+const TRANSIT_ROWS: { name: string; y: number; h: number; cells: (string[] | null)[] }[] = [
+  { name: 'EU (PPWR)', y: 88, h: 64, cells: [['Reuse count method', 'due Jun 30'], ['Design-for-recycling', 'acts due Jan 1, 2028', 'Loose-fill ban 2029'], ['40% reusable; 100%', 'in-company, domestic', '35% recycled plastic'], ['Grade A–B by 2038', '65% recycled, 2040', '70% reuse aim, 2040']] },
+  { name: 'France', y: 158, h: 48, cells: [['EPRO fees start', 'Jan 1'], ['Recycling 2028:', 'wood 25%, steel 70%'], ['40%/100% reuse;', 'wood 30%, steel 80%'], null] },
+  { name: 'Germany', y: 212, h: 48, cells: [['Take-back record', 'due May 15'], ['ZSVR authorization', 'needed Jan 1, 2028'], null, null] },
+  { name: 'Spain', y: 266, h: 48, cells: [null, null, ['20% reusable;', 'film 30% recycled'], ['30% reusable, 2035']] },
+  { name: 'Italy', y: 320, h: 48, cells: [['€0.45/kg plastic tax', 'Jan 1 or Jul 1'], null, null, null] },
+  { name: 'UK', y: 374, h: 48, cells: [['PPT £236.56/t, Apr 1', 'post-consumer only'], null, null, null] },
+  { name: 'Poland', y: 428, h: 48, cells: [null, ['EPR replaces fee', 'Jan 1, 2028 (draft)'], null, null] },
+  { name: 'India', y: 482, h: 48, cells: [['Film recycled 20%', 'from Apr 1'], ['Rigid recycled 60%', 'from Apr 1, 2028'], null, null] },
+  { name: 'Brazil', y: 536, h: 48, cells: [null, null, ['30% recycled plastic'], ['35% recycled, 2035', '40% recycled, 2040']] },
+];
+
+export function TransitTimeline() {
+  return (
+    <svg viewBox="0 0 760 628" role="img" aria-label="Most transit-packaging obligations land on Jan 1, 2030" fontSize="11.5" className="w-full min-w-[640px]">
+      <text x="24" y="28" fontSize="15" fontWeight="600" className="fill-ink">Most transit-packaging obligations land on Jan 1, 2030</text>
+      <text x="24" y="48" className="fill-ink-subtle">Dated obligations for pallets, drums and stretch film, by jurisdiction; columns not to scale</text>
+      <rect x="426" y="60" width="156" height="530" rx="8" className="fill-atlas-teal/10" />
+      {TRANSIT_COLS.map(c => (
+        <text key={c.label} x={c.x + 72} y="78" textAnchor="middle" fontSize="13" fontWeight="600" className="fill-ink">{c.label}</text>
+      ))}
+      {TRANSIT_ROWS.map(r => (
+        <g key={r.name}>
+          <text x="24" y={r.y + 20} fontSize="13" fontWeight="600" className="fill-ink">{r.name}</text>
+          {r.cells.map((lines, ci) => lines && (
+            <g key={ci}>
+              <rect x={TRANSIT_COLS[ci].x} y={r.y} width="144" height={r.h} rx="6" fill="none" className="stroke-rule" />
+              {lines.map((t, li) => <text key={li} x={TRANSIT_COLS[ci].x + 10} y={L(r.y, li)} className="fill-ink">{t}</text>)}
+            </g>
+          ))}
+        </g>
+      ))}
+      <text x="24" y="612" className="fill-ink-subtle">Italy moves to Jul 1 only if the 2027 budget law passes. Poland is draft law UC100. India runs on fiscal years.</text>
+    </svg>
+  );
+}

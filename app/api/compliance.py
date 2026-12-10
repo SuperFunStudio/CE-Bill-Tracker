@@ -8,7 +8,7 @@ Empty list => the state has no enacted EPR law; the frontend renders the "no law
 and the bill page look their law up by id, so it must not inherit the US region default.
 See app/models.py CompliancePathway/ComplianceEntity and scripts/build_compliance_pathways.py.
 
-GET /compliance/fee-schedule returns the CA SB 54 (2027 draft) producer fee schedule —
+GET /compliance/fee-schedule returns the CA SB 54 2027 (preliminary) producer fee schedule —
 pure in-code reference data (app/scoring/ca_sb54_fees.py, the same grounded anchor the
 company-obligations scoring uses), no DB. Public/free, like /pathways. This is Layer B — the
 curated, runnable per-material rate-table engine.
@@ -67,9 +67,9 @@ from app.synthesis.fee_kind import classify_fee_kind
 router = APIRouter(prefix="/compliance", tags=["compliance"])
 logger = logging.getLogger(__name__)
 
-# Final 2027 rates land October 2026 (see ca_sb54_fees.py module docstring); until then
-# these are the published draft ranges.
-RATES_FINAL_EXPECTED = "October 2026"
+# CAA published the 2027 rates on 1 Oct 2026 as preliminary; they become binding when CalRecycle
+# approves the program plan (see ca_sb54_fees.py module docstring).
+RATES_FINAL_EXPECTED = "on CalRecycle approval of the program plan"
 
 # Breadth gate for the Layer-A row endpoints. Sign-in is the only gate now (no paid tiers; a free
 # account carries the full capability set), and it guards BREADTH, not a reader's own answer: a
@@ -104,7 +104,7 @@ def _fee_rate(tier: str, name: str | None, base_cents: float, adder_cents: float
 
 @router.get("/fee-schedule", response_model=FeeScheduleResponse)
 async def fee_schedule():
-    """CA SB 54 (2027 draft) per-material-format producer fee schedule. Public reference data."""
+    """CA SB 54 2027 (preliminary) per-material-format producer fee schedule. Public reference data."""
     categories: list[FeeScheduleCategory] = []
     for category, spec in CA_SB54_2027_SCHEDULE.items():
         adder = spec["plastic_adder_cents_lb"]

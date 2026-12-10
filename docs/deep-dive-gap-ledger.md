@@ -1,4 +1,4 @@
-# Deep-dive gap ledger (2026-12-08)
+# Deep-dive gap ledger (2026-12-09)
 
 | Deep dive | Closed | Open | Blocking | Ready to publish |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@
 | mexico | 1 | 2 | 0 | yes |
 | poland | 0 | 3 | 0 | yes |
 | ram | 1 | 0 | 0 | yes |
+| transit | 31 | 4 | 0 | yes |
 | uk | 1 | 4 | 0 | yes |
 
 ## all
@@ -139,6 +140,44 @@
 ## ram
 
 - [closed] error, US: Eco-modulation extracted for WA 104217
+
+## transit
+
+- [open] missing, IT: Italy plastic tax law (L. 160/2019)
+- [open] missing, CA: Canada Federal Plastics Registry
+- [open] missing, CN: China express-packaging rules (NDRC 2020 No. 80 / GB 43352-2023)
+- [open] recheck, UK: UK Plastic Packaging Tax £236.56/t from Apr 1, 2027: stored as proposed (Budget 2026); mark scheduled once Finance Bill 2026-27 passes (due 2027-03-15)
+- [closed] error, -: FR Décret 2025-1081 dated Nov 17, 2025, contributions from Jan 1, 2027
+- [closed] error, -: AT Verpackungsabgrenzungsverordnung enacted (BGBl. II 18/2026)
+- [closed] error, -: NJ S2515 enacted as P.L.2021 c.391
+- [closed] error, -: UK SI 1997/648 marked repealed (SI 2005/3468)
+- [closed] error, -: UK SI 1999/3447 marked repealed (SI 2005/3468)
+- [closed] error, -: UK Plastic Packaging Tax effective Apr 1, 2022
+- [closed] error, -: CO HB22-1355 duplicate hidden (keep 104215)
+- [closed] error, ES: RD 1055/2022 reuse targets and recycled-content aims filled
+- [closed] error, CL: DS 12/2020 collection targets filled (household and non-household)
+- [closed] error, FR: Citeo Pro rows from the withdrawn June 2026 schedule removed
+- [closed] missing, IT: CONAI plastic bands from Oct 1, 2026 (A2 €264/t per BDO); needs CONAI's plastic-CAC circular
+- [closed] error, SE: NPA household wood SEK 15.70 from Apr 1, 2026 (was dated Jan 1), NPA's own sheet as source
+- [closed] error, ES: Spain plastic tax line cites Ley 7/2022 (BOE-A-2022-5809), from Jan 1, 2023
+- [closed] error, UK: UK Plastic Packaging Tax line dated 2026/27 (HMRC source)
+- [closed] missing, FR: Léko Pro 2027 tariff
+- [closed] missing, FR: Citeo Pro 2027 tariff (behind a download form)
+- [closed] missing, FR: Twiice 2027 plastic rate
+- [closed] missing, SE: NPA non-household tariff
+- [closed] missing, IT: CONAI wood €10/t from 2026
+- [closed] missing, BE: Valipac industrial tariff
+- [closed] missing, NL: Verpact B2B-only tariff and logistics-item exemption
+- [closed] missing, AT: ARA commercial tariff
+- [closed] missing, IE: Repak 2026 wood fee
+- [closed] missing, CZ: EKO-KOM transport and industrial tariff
+- [closed] missing, DK: VANA commercial tariff
+- [closed] missing, OR: Oregon CAA 2027 non-consumer pallet-wrap line
+- [closed] missing, ES: Envalora 2027 industrial tariff (only a trade-press source so far)
+- [closed] missing, FR: Twiice 2027 wood and steel rates (its rate table loads only in a browser)
+- [closed] missing, -: FR EPRO start deadline
+- [closed] missing, -: ES 20% reusable B2B deadline
+- [closed] missing, BE: Belgian interregional cooperation agreement (2008)
 
 ## uk
 

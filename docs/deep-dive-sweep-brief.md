@@ -1,0 +1,141 @@
+# Deep-dive coverage sweep: research brief
+
+You are one of nine research agents. Each covers one group of jurisdictions for TWO product deep dives
+at once. The goal is a verdict for **every** jurisdiction in your slice, for **both** products. Today
+is 2026-12-09.
+
+Why this exists: earlier deep dives leaned on the US and the EU, because that is where English sources
+and our own database (prod) are thickest. This sweep checks every jurisdiction on a fixed checklist, so
+a country with a real rule can't be missed just because nobody searched for it.
+
+## The two products
+
+**transit**: transit (transport, tertiary, B2B, commercial/industrial) packaging, especially:
+- pallets (wood, plastic, pooled/rented);
+- drums (steel, plastic, fibre) and IBCs;
+- stretch film, shrink film and pallet wrap, plus strapping.
+
+Rules that count:
+- EPR that covers B2B or transport packaging: who registers and pays, the fee per material, exemptions for pallets/IBCs;
+- packaging or plastic taxes that hit film or drums;
+- reuse quotas for transport packaging;
+- recycled-content minimums for film;
+- take-back duties; landfill or disposal bans on pallets or film;
+- deposit or return systems for drums and IBCs.
+
+Not in scope: ISPM-15 phytosanitary treatment, dangerous-goods transport rules, and the general
+waste-management law, unless it puts a specific duty on this packaging.
+
+**cups**: single-use beverage cups: PET, PP, foamed polystyrene (EPS) and PE- or PLA-coated paper.
+
+Rules that count:
+- bans (foam, plastic cups, all single-use cups);
+- consumption reduction: per-cup charges, mandatory reusable offers, reduction targets;
+- EPR fees for cups or the materials in them;
+- plastic or packaging taxes;
+- required labels or marking;
+- recycled content;
+- deposits on cups.
+
+Bans on "single-use plastic food-service ware" or "disposable tableware" count when cups fall within them. Check the definition.
+
+## Your inputs
+
+Your slice file holds one record per jurisdiction. `transit_prod` and `cups_prod` are what prod already holds:
+- `tier`: "specific" (prod names the product), "general" (prod has packaging law but nothing naming the product) or "none" (prod holds nothing);
+- `specific_laws` and `general_laws`: our law records, with prod bill ids;
+- `specific_charges`: our fee and tax rows;
+- `upcoming_deadlines`.
+
+## How to spend your effort
+
+1. **Tier "none" and "general" jurisdictions come first.** This is where we are blind. Search properly:
+   - Search in the local language: Spanish, Portuguese, French, Arabic, Chinese, Japanese, Korean, Thai, Vietnamese, Bahasa, Turkish and so on, using the local words for cup, foam, pallet, packaging, EPR.
+   - Go to the official gazette, the environment ministry and any producer responsibility organization (PRO).
+   - FAOLEX, ECOLEX, UNEP's Law and Environment Assistance Platform, and the OECD EPR database are fine as finding aids. Cite the primary document they point to, not the aid.
+2. **Tier "specific" jurisdictions: verify, don't re-research.** For each product, check against primary sources:
+   - prod's status and key dates for its main law;
+   - the headline figure that applies to the product.
+   Report only what differs, or what is missing and matters.
+3. Don't stop at a ban on plastic BAGS. A bag ban usually says nothing about cups or pallets. Check what the law actually covers.
+
+## Search budget
+
+Web searches are rationed. Every agent started in the same turn shares one pool: 200 by default, or more
+if the setting has been raised. Your task names your share, typically 15 to 25 searches. Fetching a page
+by URL is not rationed. So:
+
+- **Fetch before you search.** Your slice may carry `known_sources` for a jurisdiction: gazette,
+  ministry and PRO pages found by earlier sweeps. Start there. Go straight to official law databases
+  you know of (EUR-Lex, legislation.gov.uk, BOE, Légifrance, e-Gov, law.go.kr, the US state code sites,
+  FAOLEX).
+- **Use one search to find a document, then fetch it.** Don't search for facts that the document you
+  already have will tell you.
+- **Do the blind spots first.** Order your work: tier "none", then "general", then "specific". If the
+  budget runs out, the jurisdictions left unchecked should be the ones prod already covers.
+- **When the budget runs out, stop searching.** Finish what you can by fetching. Mark the rest
+  `verdict: "unknown"` with `tried: "search budget exhausted"` plus any leads. Those records are re-run
+  automatically in a later turn, so an honest "unknown" costs nothing.
+- Write your file as you go, so nothing is lost if you stop early.
+
+## Rules
+
+- **Never invent.** "unknown" is an acceptable verdict. Say in `tried` what you searched (sites, terms, languages).
+- **Money figures come from primary sources only:** the law itself, the regulator, or the PRO's own published schedule. If you only find a figure in a secondary source (consultancy, news, compliance vendor), record it with `source_kind: "secondary"`. It will not be loaded, but it tells us where to look.
+- Dates are YYYY-MM-DD. If only a year is known, use the first day of that year and say so in `date_meaning`.
+- A pending bill counts if it has passed at least one chamber, or is a published draft regulation with a date. Mark it `status: "pending"`.
+- Keep each `what` to one sentence, about this product specifically.
+
+## Output
+
+Write a JSON file to `c:/Users/kenny/SignalScout/tmp/deep_dive/research/<group>.json`, where `<group>` is
+named in your task. Write it as you go, every few jurisdictions, so partial work survives. The file is a
+list with one object per (jurisdiction, product):
+
+```json
+{
+  "key": "KE",
+  "dive": "cups",
+  "verdict": "applies | partial | no_rule | unknown",
+  "rules": [
+    {
+      "kind": "ban | epr | tax | charge | reuse_target | recycled_content | deposit | labeling | take_back | disposal_ban | other",
+      "name": "short name of the law or scheme",
+      "citation": "official number, e.g. Legal Notice 2/2024, Decree 12.688/2025",
+      "status": "in_force | scheduled | pending | repealed",
+      "what": "one sentence on what it requires for THIS product",
+      "payer": "who bears it (producer, importer, retailer, outlet, consumer, n/a)",
+      "money": {"amount": 0.0, "currency": "EUR", "basis": "per_ton | per_kg | per_unit | flat | percent", "note": "which material/line"},
+      "next_date": "YYYY-MM-DD",
+      "date_meaning": "what happens on that date",
+      "reach": "all | threshold | sector | city",
+      "reach_note": "e.g. producers over 1 t/yr; only food outlets; one city",
+      "source_url": "primary URL",
+      "source_kind": "law | regulator | pro | secondary",
+      "source_format": "pdf | html | api | other",
+      "official_feed": "URL of an official API, bulk download, RSS or open-data endpoint for this jurisdiction's gazette or law database, or null"
+    }
+  ],
+  "prod_check": {
+    "result": "matches | prod_wrong | prod_missing | nothing_needed",
+    "notes": ["prod bill 108268 shows X; the decree says Y", "..."],
+    "prod_ids": [108268]
+  },
+  "tried": "for unknown or no_rule: what you searched",
+  "confidence": "high | medium | low"
+}
+```
+
+Field notes:
+- `money` is null when there is no figure.
+- `verdict: "partial"` means a rule exists but covers only part of the product, e.g. foam cups only, or plastic pallets only.
+- `prod_check.result`:
+  - "prod_missing": a rule that applies is not in prod at all.
+  - "prod_wrong": prod has it, with a wrong status, date or figure.
+  - "nothing_needed": no rule, so prod correctly has nothing.
+
+When done, reply with at most 200 words:
+- counts by verdict for each product;
+- the 5 most important findings, with dates and money;
+- every prod error you found;
+- any figure that needs a manual download (a form, paywall, or blocked site), with its URL.

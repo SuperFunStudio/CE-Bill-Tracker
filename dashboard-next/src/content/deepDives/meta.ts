@@ -18,8 +18,16 @@ export const BAGS_META: DeepDiveMeta = {
  "published": "2026-12-08"
 };
 
+export const TRANSIT_META: DeepDiveMeta = {
+ "slug": "transit",
+ "title": "Transit packaging: product and material deep dive",
+ "short": "Pallets, drums and stretch film",
+ "description": "Which reuse mandates, producer fees and taxes reach pallets, drums and stretch film, by material (wood, steel, plastic) and market, with dates to 2040.",
+ "published": "2026-12-09"
+};
+
 /** Every published product deep dive, newest first. */
-export const DEEP_DIVES: DeepDiveMeta[] = [BAGS_META, CUPS_META];
+export const DEEP_DIVES: DeepDiveMeta[] = [TRANSIT_META, BAGS_META, CUPS_META];
 
 export const deepDiveHref = (d: Pick<DeepDiveMeta, 'slug'>) => `/deep-dives/${d.slug}/`;
 

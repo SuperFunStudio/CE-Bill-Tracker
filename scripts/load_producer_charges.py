@@ -78,11 +78,10 @@ def encoded_rows(schedules):
     rows = []
     for s in schedules:
         illustrative = "ILLUSTRATIVE" in s["provenance"].upper()
+        preliminary = "PRELIMINARY" in s["provenance"].upper()
         confirmed = "CONFIRMED" in s["provenance"].upper()
         uk = s["jurisdiction"] == "UK"
         eff_to = s.get("effectiveTo")
-        if s["id"] == "jp-jcpra-2025" and not eff_to:
-            eff_to = "2026-03-31"  # FY2025 = Apr 2025 to Mar 2026; the FY2026/27 rates are curated rows
         year = next((int(t) for t in s["id"].split("-") if t.isdigit() and len(t) == 4), None)
         mods = "; ".join(s.get("modulation") or [])
         for f in s["formats"]:
@@ -96,13 +95,40 @@ def encoded_rows(schedules):
                 "conditions": (f"Native rate {f['nativeRate']} ({s['rateUnit'].replace('_', ' ')})."
                                + (f" Modulation: {mods}." if mods else "")),
                 "effective_from": s.get("effectiveFrom"), "effective_to": eff_to, "program_year": year,
-                "status": "illustrative" if illustrative else "in_force",
+                "status": "illustrative" if illustrative else ("proposed" if preliminary else "in_force"),
                 "confidence": "verified" if confirmed else ("unverified" if s["jurisdiction"] == "US-CA" else "web_checked"),
                 "origin": "encoded_schedule", "bill_id": None, "rate_index": None,
                 "source_label": s["provenance"][:200], "source_url": s.get("sourceUrl"), "source_excerpt": None,
                 "classified_by": None,
             })
     return rows
+
+
+def drop_encoded_duplicates(curated_rows, enc_rows):
+    """Skip a calculator row when a curated or deep-dive row already states the same rate for the same
+    jurisdiction and start date: the calculator's number came from that primary row, and listing both
+    would show the fee twice. Calculator rows with no primary twin stay."""
+    def per_tonne(r):
+        a = r.get("amount")
+        if a is None:
+            return None
+        a = float(a)
+        return a * 1000 if r.get("basis") == "per_kg" else (a if r.get("basis") == "per_tonne" else None)
+    have = {}
+    for r in curated_rows:
+        v = per_tonne(r)
+        if v is not None and r.get("status") not in ("expired", "illustrative"):
+            have.setdefault((r["jurisdiction"], str(r.get("effective_from") or "")[:10]), []).append(v)
+    keep, dropped = [], 0
+    for r in enc_rows:
+        v = per_tonne(r)
+        # An undated primary row counts as a twin of any dated calculator row in its jurisdiction.
+        twins = have.get((r["jurisdiction"], str(r.get("effective_from") or "")[:10]), []) + have.get((r["jurisdiction"], ""), [])
+        if v is not None and any(abs(v - t) <= max(0.005 * t, 0.01) for t in twins):
+            dropped += 1
+            continue
+        keep.append(r)
+    return keep, dropped
 
 
 def extracted_row(bill, idx, rate, cls, excerpt):
@@ -262,7 +288,11 @@ async def main():
     a = ap.parse_args()
     dsn = (a.dsn or "").replace("postgresql+asyncpg://", "postgresql://")
 
-    file_rows = [validate(dict(r)) for r in curated.ROWS] + [validate(r) for r in encoded_rows(load_schedules(a.schedules))]
+    cur_rows = [validate(dict(r)) for r in curated.ROWS]
+    enc_rows, enc_dupes = drop_encoded_duplicates(cur_rows, [validate(r) for r in encoded_rows(load_schedules(a.schedules))])
+    if enc_dupes:
+        print(f"calculator rows skipped as duplicates of curated/deep-dive rows: {enc_dupes}")
+    file_rows = cur_rows + enc_rows
     for r in file_rows:
         r["fee_class"] = pc.fee_class(r["label"], r["category"], r["basis"], r.get("materials"))
     prog_rows = [validate_program(dict(r)) for r in programs.PROGRAMS]

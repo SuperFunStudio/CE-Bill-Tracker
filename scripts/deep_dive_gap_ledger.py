@@ -117,6 +117,110 @@ for reg, what, pats in [("IT", "Italy art. 226-bis compostable bag rule", ["%226
                         ("ZA", "South Africa GN 317/2021", [BAG]), ("KE", "Kenya bag ban", ["%2356%", "%carrier bag%"]), ("AE", "UAE single-use bag ban", [BAG])]:
     add(Gap("bags", "missing", reg, what, law(reg, *pats), blocking=False))
 
+# ── Transit packaging: pallets, drums, stretch film (Dec 9, 2026; doc only, no page yet) ──────────────
+# Fixes: scripts/correct_transit_deep_dive.py (law records) + producer_charges_curated.py (fee lines).
+for bid, what, cond in [(107795, "FR Décret 2025-1081 dated Nov 17, 2025, contributions from Jan 1, 2027", "status_date='2025-11-17'"),
+                        (117362, "AT Verpackungsabgrenzungsverordnung enacted (BGBl. II 18/2026)", "status='enacted'"),
+                        (81727, "NJ S2515 enacted as P.L.2021 c.391", "status='enacted'"),
+                        (108139, "UK SI 1997/648 marked repealed (SI 2005/3468)", "status='repealed'"),
+                        (108137, "UK SI 1999/3447 marked repealed (SI 2005/3468)", "status='repealed'"),
+                        (111603, "UK Plastic Packaging Tax effective Apr 1, 2022", "effective_date='2022-04-01'"),
+                        (72416, "CO HB22-1355 duplicate hidden (keep 104215)", "not ce_relevant")]:
+    add(Gap("transit", "error", "", what, f"select 1 from bills where id={bid} and {cond}"))
+add(Gap("transit", "error", "ES", "RD 1055/2022 reuse targets and recycled-content aims filled", corrected(108268, "reuse targets")))
+add(Gap("transit", "error", "CL", "DS 12/2020 collection targets filled (household and non-household)", corrected(108277, "targets filled")))
+add(Gap("transit", "error", "FR", "Citeo Pro rows from the withdrawn June 2026 schedule removed",
+        "select 1 where not exists (select 1 from producer_charge where label like 'Citeo Pro professional packaging fee%' "
+        "and program_year=2026)"))
+# Rates we couldn't get from the PRO itself don't block: every deep-dive page carries a "check current rates"
+# note (founder decision, 2026-12-09), so these stay open as non-blocking until a source turns up.
+add(Gap("transit", "missing", "IT", "CONAI plastic bands from Oct 1, 2026 (A2 €264/t per BDO); needs CONAI's plastic-CAC circular",
+        "select 1 from producer_charge where jurisdiction='IT' and label ilike '%band A2%' and amount=264", blocking=False))
+add(Gap("transit", "error", "SE", "NPA household wood SEK 15.70 from Apr 1, 2026 (was dated Jan 1), NPA's own sheet as source",
+        "select 1 from producer_charge where jurisdiction='SE' and label='NPA fee, wood, per kg' and effective_from='2026-04-01' "
+        "and source_url like '%npa.se%'"))
+add(Gap("transit", "error", "ES", "Spain plastic tax line cites Ley 7/2022 (BOE-A-2022-5809), from Jan 1, 2023",
+        "select 1 from producer_charge where jurisdiction='ES' and label='Plastic packaging tax, non-recycled plastic, per kg' "
+        "and source_url like '%BOE-A-2022-5809%' and effective_from='2023-01-01'"))
+add(Gap("transit", "error", "UK", "UK Plastic Packaging Tax line dated 2026/27 (HMRC source)",
+        "select 1 from producer_charge where jurisdiction='UK' and label='Plastic packaging tax, per tonne' and program_year=2026 "
+        "and origin<>'law_extraction'"))
+# B2B fee lines the page's fee table quotes. Blocking: the page can't show rates prod doesn't hold.
+for jur, label, what in [("FR", "Léko Pro professional packaging fee%", "Léko Pro 2027 tariff"),
+                         ("FR", "Citeo Pro%2027%", "Citeo Pro 2027 tariff (behind a download form)"),
+                         ("FR", "Twiice%plastic%", "Twiice 2027 plastic rate"),
+                                                  ("SE", "NPA fee, non-household%", "NPA non-household tariff"),
+                         ("IT", "CONAI%wood%", "CONAI wood €10/t from 2026"),
+                         ("BE", "Valipac%", "Valipac industrial tariff"),
+                         ("NL", "Verpact%B2B%", "Verpact B2B-only tariff and logistics-item exemption"),
+                         ("AT", "ARA%commercial%", "ARA commercial tariff"),
+                         ("IE", "Repak%wood%", "Repak 2026 wood fee"),
+                         ("CZ", "EKO-KOM%transport%", "EKO-KOM transport and industrial tariff"),
+                         ("DK", "VANA%", "VANA commercial tariff"),
+                         ("US-OR", "%Pallet Wrap%", "Oregon CAA 2027 non-consumer pallet-wrap line")]:
+    add(Gap("transit", "missing", jur.split("-")[-1], what, charge(jur, label)))
+add(Gap("transit", "missing", "ES", "Envalora 2027 industrial tariff (only a trade-press source so far)",
+        charge("ES", "Envalora%"), blocking=False))
+add(Gap("transit", "missing", "FR", "Twiice 2027 wood and steel rates (its rate table loads only in a browser)",
+        charge("FR", "Twiice%wood%"), blocking=False))
+for bid, date, what in [(107795, "2027-01-01", "FR EPRO start deadline"), (108268, "2030-01-01", "ES 20% reusable B2B deadline")]:
+    add(Gap("transit", "missing", "", what,
+            f"select 1 from compliance_deadlines where bill_id={bid} and deadline_date='{date}'"))
+for reg, what, pats in [("BE", "Belgian interregional cooperation agreement (2008)", ["%samenwerkingsakkoord%", "%accord de coopération%", "%cooperation agreement%"]),
+                        ("IT", "Italy plastic tax law (L. 160/2019)", ["%160/2019%"]),
+                        ("CA", "Canada Federal Plastics Registry", ["%Plastics Registry%"]),
+                        ("CN", "China express-packaging rules (NDRC 2020 No. 80 / GB 43352-2023)", ["%43352%", "%快递%"])]:
+    add(Gap("transit", "missing", reg, what, law(reg, *pats, status=None), blocking=False))
+add(Gap("transit", "recheck", "UK", "UK Plastic Packaging Tax £236.56/t from Apr 1, 2027: stored as proposed (Budget 2026); mark scheduled once Finance Bill 2026-27 passes",
+        "select 1 from producer_charge where jurisdiction='UK' and label='Plastic packaging tax, per tonne' and program_year=2027 "
+        "and status in ('scheduled','in_force')",
+        due="2027-03-15"))
+
+# ── Coverage-sweep gaps (Dec 9, 2026; docs/deep-dive-process.md) ──────────────────────────────────────
+# One item per blocking gap the transit and cups sweeps found, generated from the verified fix batch in
+# data/deep_dives/fixes/. Closed once any of that item's fixes is on prod: a bill carrying the item's
+# correction note, a law-text fee row reviewed under the batch, or one of its new fee rows.
+def _sweep_items():
+    import json
+    from pathlib import Path
+    for f in sorted((Path(__file__).parent.parent / "data" / "deep_dives" / "fixes").glob("*.json")):
+        batch = f.stem
+        for it in json.loads(f.read_text(encoding="utf-8")):
+            what = f"[{it['kind']}, sweep {batch}] {it.get('summary', '')[:150]}"
+            reg = it["key"]
+            if it["verdict"] == "already_in_prod":
+                add(Gap(it["dive"], it["kind"], reg, what + " (verified already on prod)", "select 1"))
+                continue
+            if it["verdict"] == "unverified":
+                add(Gap(it["dive"], "missing", reg, what + " (unverified: needs a manual source read)", "select 1 where false",
+                        blocking=False))
+                continue
+            # Either dive's tag counts: a bill fix shared by two dives is applied once, under the first item.
+            tag = f"deep dive [a-z]+ {it['key']} ({batch})".replace("(", "\\\\(").replace(")", "\\\\)")
+            fx = it.get("fix") or {}
+            labels = [c["label"][:120].replace("'", "''") for c in fx.get("charges") or []
+                      if c.get("action") == "add" and not c.get("hold") and c.get("label")]
+            jur = it["key"].replace("'", "''")
+            checks = [f"select 1 from bills where compliance_details->'_corrections' @? "
+                      f"'$[*] ? (@.note like_regex \"{tag}\")'",
+                      f"select 1 from producer_charge where jurisdiction='{jur}' and reviewed_by='deep_dive_fix_{batch}'"]
+            if labels:
+                checks.append("select 1 from producer_charge where label in (" + ",".join(f"'{l}'" for l in labels[:40]) + ")")
+            # Source-citation items (dive "fees"): closed once the region's fee program cites a primary source.
+            if it.get("fee_program"):
+                checks.append(f"select 1 from fee_program where jurisdiction='{jur}' and category='packaging' "
+                              f"and source_url not ilike '%eprrates%'")
+            # Deadline-only fixes: closed once any of the item's deadlines on an existing bill is in prod.
+            for dl in fx.get("deadlines") or []:
+                if isinstance(dl.get("bill_id"), int) and dl.get("deadline_date"):
+                    checks.append(f"select 1 from compliance_deadlines where bill_id={dl['bill_id']} "
+                                  f"and deadline_date='{dl['deadline_date']}' and deadline_type='{dl.get('deadline_type', '')}'")
+            add(Gap(it["dive"], it["kind"], reg, what, " union all ".join(f"({c} limit 1)" for c in checks) + " limit 1",
+                    note=f"fix batch {batch}"))
+
+
+_sweep_items()
+
 # ── Country profiles (Nov 2026) ───────────────────────────────────────────────────────────────────
 for reg, what, pats in [
         ("IN", "PWM Rules 2026 (G.S.R. 237(E))", ["gsr-237e-2026"]), ("IN", "2022 EPR guidelines (133(E))", ["gsr-133e-2022"]),

@@ -1,40 +1,42 @@
 """California SB 54 (2027) published producer fee schedule — grounded anchor data.
 
-Source: Circular Action Alliance (CAA) California EPR Program Plan, Chapter 9
-"Fee-Setting", Table 5 "2027 EPR Base Fee Schedule: Ranges from Low to High"
-(submitted to CalRecycle June 2026; final rates to be published October 2026).
-https://circularactionalliance.org/
+Source: Circular Action Alliance (CAA), "2027 California Producer Fees Schedule"
+(originally published 1 Oct 2026; file CA-2027FeeSchedule_1126-1.pdf), pp. 2-5, read
+2026-12-09. CAA states the 2027 rates "remain preliminary pending regulatory approval of
+the California program plan and should be considered non-binding until that process is
+complete."
+https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf
 
 This is the most economically significant EPR fee schedule in the US — California is
-the largest market and the only program with per-material-category rates published in
-enough detail to ground a real producer cost. Every other US packaging program either
-defers fees to post-enactment rulemaking or publishes only an aggregate target, so we
-treat CA SB 54 as the flagship anchor and express other states relative to it.
+the largest market and publishes per-material rates in enough detail to ground a real
+producer cost, so we treat CA SB 54 as the flagship anchor and express other states
+relative to it.
 
 WHAT WE ENCODE
 --------------
-The published table is per Covered Material Category (CMC) in ¢/lb, with a Low and High
-scenario, plus separate Reuse Investment and Plastic Pollution Mitigation Fund (PPMF)
-adders that apply ONLY to plastic CMCs. We collapse the ~60 CMCs into the five coarse
-material categories the company model uses, and convert ¢/lb → $/tonne:
+The schedule is per Covered Material Category (CMC) in $/lb: a base fee for every CMC,
+plus a Reuse Investment fee (3¢/lb), a PPMF weight fee (26¢/lb) and a PPMF component fee
+($0.001 per plastic component) that apply ONLY to plastic components. We collapse the
+~90 CMCs into the five coarse material categories the company model uses, and convert
+¢/lb → $/tonne:
 
     $/tonne = (¢/lb) / 100 * 2204.62        # 1 tonne = 2204.62 lb
 
-For plastics the rate INCLUDES the published Reuse (4¢/lb low) and PPMF weight
-(17¢/lb low) adders, because a producer pays the total — that is the honest "what's at
-stake" number. We keep a `base_only` figure too, for transparency.
+For plastics the rate INCLUDES the reuse and PPMF weight fees, because a producer pays the
+total — that is the honest "what's at stake" number. The per-component PPMF fee cannot be
+expressed per tonne and is left out (see docs/EXPOSURE_CALCULATOR_SPEC.md §4).
 
 ECO-MODULATION (the design lever)
 ---------------------------------
-Within each category the published rates span an enormous range driven by recyclability
-— e.g. glass bottles at 1¢/lb ($22/t) vs. pigmented PET at 69¢/lb, PP bottles at 98¢/lb.
-SB 54 Ch.10 adds active maluses up to +100% (doubling the base fee) for non-recyclable
-formats / carbon-black / problematic features, and PCR + source-reduction bonuses that
-cut fees. So `best_format` / `worst_format` below are the real published low/high formats
-in each category — the spread IS the redesign opportunity, quantified.
+Within each category the base fee spans a range driven by recyclability — e.g. aluminum
+cans at 1¢/lb vs. foil sheets at 17¢/lb; HDPE natural bottles at 10¢/lb vs. other/mixed
+rigid plastics at 26¢/lb. `best_format` / `worst_format` below are the cheapest and most
+expensive published CMC in each category (ignoring the "small, 2 in or less" lines).
 
-All values are $/tonne, rounded. These are draft published ranges; the final 2027
-schedule lands October 2026. Confidence is capped accordingly in the estimator.
+Earlier revisions encoded the June 2026 program plan's Table 5 draft ranges (e.g. plastic
+29-98¢/lb with a 21¢ adder); those were superseded by this schedule. HIGH_SCENARIO_MULTIPLIER
+is kept from that plan's own published high/low range as the upper bound while the rates
+stay preliminary.
 """
 from __future__ import annotations
 
@@ -48,63 +50,64 @@ def _cents_lb_to_per_tonne(cents_per_lb: float) -> float:
     return round(cents_per_lb / 100.0 * LB_PER_TONNE)
 
 
-# Plastic adders that apply to every plastic CMC (low scenario), ¢/lb.
-_PLASTIC_REUSE_ADDER = 4.0
-_PLASTIC_PPMF_ADDER = 17.0
-_PLASTIC_ADDER_CENTS = _PLASTIC_REUSE_ADDER + _PLASTIC_PPMF_ADDER  # 21¢/lb
+# Fees on every plastic component, ¢/lb (schedule columns "Reuse Investment Fees" and
+# "PPMF Weight Fees").
+_PLASTIC_REUSE_ADDER = 3.0
+_PLASTIC_PPMF_ADDER = 26.0
+_PLASTIC_ADDER_CENTS = _PLASTIC_REUSE_ADDER + _PLASTIC_PPMF_ADDER  # 29¢/lb
 
 
-# Per coarse category: representative base ¢/lb (low scenario) + the cheapest
+# Per coarse category: representative base ¢/lb + the cheapest
 # ("best") and most-expensive ("worst") published format in that category, used to
 # show the eco-modulation design lever. Plastic categories carry the PPMF + reuse adder.
-# Format example rates are base ¢/lb from Table 5 (low scenario).
+# Format example rates are base ¢/lb from the 2027 schedule (CMC codes in the names).
 CA_SB54_2027_SCHEDULE: dict[str, dict] = {
     "plastic_packaging": {
-        "representative_base_cents_lb": 33.0,   # blended rigid (PET/HDPE/PP/PS/PVC)
+        "representative_base_cents_lb": 13.0,   # 25_P2P / 25_P7P PET or HDPE pigmented bottles
         "plastic_adder_cents_lb": _PLASTIC_ADDER_CENTS,
-        "best_format": {"name": "Recyclable PET/HDPE bottle (clear/natural)", "base_cents_lb": 29.0},
-        "worst_format": {"name": "PP bottle / PS foam (low-value, hard to recycle)", "base_cents_lb": 98.0},
-        "note": "Plastics also pay the PPMF ($500M/yr, allocated by plastic-weight share) and Reuse Investment fees; PCR content and source reduction earn bonuses that lower the rate.",
+        "best_format": {"name": "HDPE (#2) bottles, jugs and jars, clear/natural (25_P6P)", "base_cents_lb": 10.0},
+        "worst_format": {"name": "Other/mixed plastics, rigid items (25_P35P)", "base_cents_lb": 26.0},
+        "note": "Plastics also pay 3¢/lb reuse investment, 26¢/lb PPMF weight fee and $0.001 per plastic component. PP rigid cups and lids are 12¢/lb base, PS foam 14¢/lb.",
     },
     "plastic_film": {
-        "representative_base_cents_lb": 30.0,   # blended film/flexible
+        "representative_base_cents_lb": 25.0,   # 25_P46P multi-material laminate pouches; 25_P15P LDPE clear film
         "plastic_adder_cents_lb": _PLASTIC_ADDER_CENTS,
-        "best_format": {"name": "Mono-material pouch / recyclable PE film", "base_cents_lb": 13.0},
-        "worst_format": {"name": "PET film / multi-material laminate", "base_cents_lb": 49.0},
-        "note": "Flexible film and multi-material laminates are among the hardest to recycle; mono-material redesign moves toward the low end.",
+        "best_format": {"name": "LDPE (#4) other flexible and film items (25_P16P)", "base_cents_lb": 24.0},
+        "worst_format": {"name": "PVC (#3) or PS (#6) flexible and film items (25_P12P, 25_P29P)", "base_cents_lb": 30.0},
+        "note": "Film base fees sit in a narrow 24-30¢/lb band; with the plastic fees, film pays roughly 53-59¢/lb.",
     },
     "paper_packaging": {
-        "representative_base_cents_lb": 5.0,    # paperboard
+        "representative_base_cents_lb": 3.0,    # 25_PF9N cardboard without plastic
         "plastic_adder_cents_lb": 0.0,
-        "best_format": {"name": "Corrugated cardboard (uncoated)", "base_cents_lb": 2.0},
-        "worst_format": {"name": "Plastic-coated / multi-material laminate carton", "base_cents_lb": 27.0},
-        "note": "Clean fiber is among the cheapest materials; plastic coatings and laminates push fiber up ~13x.",
+        "best_format": {"name": "Paperboard, kraft paper or molded fiber without plastic (25_PF10N, 25_PF1N, 25_PF14N)", "base_cents_lb": 2.0},
+        "worst_format": {"name": "Waxed cardboard with a plastic component (25_PF8P)", "base_cents_lb": 19.0},
+        "note": "Clean fiber is among the cheapest materials. Plastic-coated paperboard and cartons are 7¢/lb, and their plastic component also pays the plastic fees.",
     },
     "glass_packaging": {
-        "representative_base_cents_lb": 1.0,    # bottles & jars
+        "representative_base_cents_lb": 2.0,    # 25_G1N bottles and jars
         "plastic_adder_cents_lb": 0.0,
-        "best_format": {"name": "Glass bottles & jars", "base_cents_lb": 1.0},
-        "worst_format": {"name": "Glass — other / small (<2in) forms", "base_cents_lb": 23.0},
-        "note": "Glass bottles & jars are the lowest-fee covered material in the schedule — the design anchor to move toward.",
+        "best_format": {"name": "Glass bottles and jars (25_G1N)", "base_cents_lb": 2.0},
+        "worst_format": {"name": "Glass, other forms (25_G2N)", "base_cents_lb": 14.0},
+        "note": "Glass bottles and jars are among the lowest-fee covered materials.",
     },
     "aluminum_packaging": {
-        "representative_base_cents_lb": 11.0,   # aluminum non-aerosol container
+        "representative_base_cents_lb": 2.0,    # 25_M6N tin/steel/bimetal non-aerosol container
         "plastic_adder_cents_lb": 0.0,
-        "best_format": {"name": "Steel/tin or other-ferrous container", "base_cents_lb": 5.0},
-        "worst_format": {"name": "Aluminum foil / aerosol can", "base_cents_lb": 14.0},
-        "note": "Metals carry mid-range fees; high recycling rates earn passive bonuses.",
+        "best_format": {"name": "Aluminum non-aerosol container (25_M1N)", "base_cents_lb": 1.0},
+        "worst_format": {"name": "Aluminum foil sheets (25_M2N)", "base_cents_lb": 17.0},
+        "note": "Aluminum cans are the cheapest covered material at 1¢/lb; foil and other forms cost far more.",
     },
 }
 
-# High-scenario multiplier observed across Table 5 (published high ≈ 2.5x low for plastics).
-# Used to express the upper bound of the program's own published range.
+# High-scenario multiplier from the June 2026 program plan, Table 5 (published high ≈ 2.5x low
+# for plastics). Kept as the upper bound while the 2027 rates remain preliminary.
 HIGH_SCENARIO_MULTIPLIER = 2.5
 
 SCHEDULE_CITATION = (
-    "Circular Action Alliance — California SB 54 EPR Program Plan, Ch. 9 Table 5, "
-    "2027 EPR Base Fee Schedule (draft; final October 2026)."
+    "Circular Action Alliance — 2027 California Producer Fees Schedule (published 1 Oct 2026), "
+    "pp. 2-5. Preliminary and non-binding until CalRecycle approves the program plan."
 )
-SCHEDULE_SOURCE_URL = "https://circularactionalliance.org/"
+SCHEDULE_SOURCE_URL = "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf"
 
 
 def category_rate_per_tonne(category: str) -> dict | None:

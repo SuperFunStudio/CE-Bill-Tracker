@@ -7,7 +7,7 @@
  *      The real enacted-law obligations, PROs to join, and deadlines per market,
  *      matched to the materials in your spec.
  *   2. WHAT A SWAP COSTS (published) — the California SB 54 (2027) producer fee
- *      schedule from Circular Action Alliance, Ch.9 Table 5. Per-material
+ *      schedule from Circular Action Alliance (preliminary, 1 Oct 2026). Per-material
  *      eco-modulation rates in ¢/lb → $/tonne. Fetched from
  *      GET /compliance/fee-schedule when available, with the published table
  *      bundled as a fallback so the studio always prices.
@@ -31,15 +31,16 @@ const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:8000
 
 export const LB_PER_TONNE = 2204.62;
 
-/** ¢/lb — PPMF (17) + Reuse Investment (4). Applies to plastic CMCs only. */
-export const FALLBACK_PLASTIC_ADDER = 21.0;
+/** ¢/lb — PPMF weight fee (26) + Reuse Investment (3). Applies to plastic components only. */
+export const FALLBACK_PLASTIC_ADDER = 29.0;
 
 export const SCHEDULE_CITATION =
-  'Circular Action Alliance — California SB 54 EPR Program Plan, Ch. 9 Table 5, ' +
-  '2027 EPR Base Fee Schedule (draft; final October 2026).';
-export const SCHEDULE_SOURCE_URL = 'https://circularactionalliance.org/';
+  'Circular Action Alliance — 2027 California Producer Fees Schedule (published 1 Oct 2026), ' +
+  'pp. 2-5. Preliminary and non-binding until CalRecycle approves the program plan.';
+export const SCHEDULE_SOURCE_URL =
+  'https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf';
 /** Short provenance line shown in the UI whether rates are live or bundled. */
-export const SCHEDULE_PROVENANCE = 'CA SB-54 draft 2027 rates — final Oct 2026';
+export const SCHEDULE_PROVENANCE = 'CA SB-54 2027 rates — preliminary until CalRecycle approves the plan';
 
 /**
  * A canonical coarse material category. Historically the CA studio's fixed five;
@@ -95,30 +96,32 @@ export interface PaletteOption {
 }
 
 /**
- * The designer's palette. Each option is a real published named format from
- * CAA Table 5, so its ¢/lb is grounded, not interpolated. Bundled fallback —
+ * The designer's palette. Each option is a real published covered-material line
+ * from CAA's 2027 California schedule (code in the comment), so its ¢/lb is
+ * grounded, not interpolated. Labels and roles mirror app/scoring/ca_sb54_fees.py,
+ * because the live endpoint refreshes each option's rate by its role. Bundled fallback —
  * when GET /compliance/fee-schedule responds, the per-role rates are refreshed
  * from the live table.
  */
 export const FALLBACK_PALETTE: PaletteOption[] = [
-  // plastics
-  { id: 'pet_clear',   label: 'PET / HDPE bottle — clear or natural',  category: 'plastic_packaging',  cents: 29, default_g: 22,  recyclable: true,  tag: 'best-in-class plastic',        role: 'best' },
-  { id: 'plastic_rep', label: 'Rigid plastic — mixed / pigmented',     category: 'plastic_packaging',  cents: 33, default_g: 22,  recyclable: true,  tag: 'representative',               role: 'representative' },
-  { id: 'pp_ps',       label: 'PP bottle / PS foam — hard to recycle', category: 'plastic_packaging',  cents: 98, default_g: 22,  recyclable: false, tag: 'worst-in-class plastic',       role: 'worst' },
+  // plastics (rigid)
+  { id: 'pet_clear',   label: 'HDPE bottle or jug — clear / natural',   category: 'plastic_packaging',  cents: 10, default_g: 22,  recyclable: true,  tag: 'best-in-class plastic',        role: 'best' },           // 25_P6P (PET clear 25_P1P: 12)
+  { id: 'plastic_rep', label: 'PET or HDPE bottle — pigmented',         category: 'plastic_packaging',  cents: 13, default_g: 22,  recyclable: true,  tag: 'representative',               role: 'representative' }, // 25_P2P, 25_P7P
+  { id: 'pp_ps',       label: 'Other / mixed rigid plastic — hard to recycle', category: 'plastic_packaging', cents: 26, default_g: 22, recyclable: false, tag: 'worst-in-class plastic', role: 'worst' },      // 25_P35P
   // film
-  { id: 'pe_pouch',    label: 'Mono-material PE pouch',                category: 'plastic_film',       cents: 13, default_g: 6,   recyclable: true,  tag: 'best-in-class film',           role: 'best' },
-  { id: 'laminate',    label: 'Multi-material laminate pouch',         category: 'plastic_film',       cents: 49, default_g: 6,   recyclable: false, tag: 'worst-in-class film',          role: 'worst' },
+  { id: 'pe_pouch',    label: 'Mono-material PE film or pouch',         category: 'plastic_film',       cents: 24, default_g: 6,   recyclable: true,  tag: 'best-in-class film',           role: 'best' },           // 25_P16P
+  { id: 'laminate',    label: 'Multi-material laminate pouch',          category: 'plastic_film',       cents: 25, default_g: 6,   recyclable: false, tag: 'representative',               role: 'representative' }, // 25_P46P
   // fiber / paper
-  { id: 'corrugated',  label: 'Corrugated cardboard — uncoated',       category: 'paper_packaging',    cents: 2,  default_g: 30,  recyclable: true,  tag: 'best-in-class fiber',          role: 'best' },
-  { id: 'paperboard',  label: 'Paperboard sleeve / carton',            category: 'paper_packaging',    cents: 5,  default_g: 12,  recyclable: true,  tag: 'representative',               role: 'representative' },
-  { id: 'poly_carton', label: 'Plastic-coated / laminate carton',      category: 'paper_packaging',    cents: 27, default_g: 30,  recyclable: false, tag: 'worst-in-class fiber',         role: 'worst' },
+  { id: 'corrugated',  label: 'Corrugated cardboard — no plastic',      category: 'paper_packaging',    cents: 3,  default_g: 30,  recyclable: true,  tag: 'representative',               role: 'representative' }, // 25_PF9N
+  { id: 'paperboard',  label: 'Paperboard sleeve / carton — no plastic', category: 'paper_packaging',   cents: 2,  default_g: 12,  recyclable: true,  tag: 'best-in-class fiber',          role: 'best' },           // 25_PF10N
+  { id: 'poly_carton', label: 'Plastic-coated paperboard / carton',     category: 'paper_packaging',    cents: 7,  default_g: 30,  recyclable: false, tag: 'plastic-lined fiber',          role: 'other' },          // 25_PF17P, 25_PF15P, 25_PF5P
   // glass
-  { id: 'glass',       label: 'Glass bottle / jar',                    category: 'glass_packaging',    cents: 1,  default_g: 180, recyclable: true,  tag: 'lowest-fee covered material',  role: 'best' },
-  { id: 'glass_small', label: 'Glass — small / non-standard form',     category: 'glass_packaging',    cents: 23, default_g: 60,  recyclable: false, tag: 'worst-in-class glass',         role: 'worst' },
+  { id: 'glass',       label: 'Glass bottle / jar',                     category: 'glass_packaging',    cents: 2,  default_g: 180, recyclable: true,  tag: 'lowest-fee glass',             role: 'best' },           // 25_G1N
+  { id: 'glass_small', label: 'Glass — other forms',                    category: 'glass_packaging',    cents: 14, default_g: 60,  recyclable: false, tag: 'worst-in-class glass',         role: 'worst' },          // 25_G2N
   // metal
-  { id: 'steel',       label: 'Steel / tin container',                 category: 'aluminum_packaging', cents: 5,  default_g: 25,  recyclable: true,  tag: 'best-in-class metal',          role: 'best' },
-  { id: 'aluminum',    label: 'Aluminum can / container',              category: 'aluminum_packaging', cents: 11, default_g: 14,  recyclable: true,  tag: 'representative',               role: 'representative' },
-  { id: 'foil',        label: 'Aluminum foil / aerosol',               category: 'aluminum_packaging', cents: 14, default_g: 8,   recyclable: false, tag: 'worst-in-class metal',         role: 'worst' },
+  { id: 'steel',       label: 'Steel / tin container',                  category: 'aluminum_packaging', cents: 2,  default_g: 25,  recyclable: true,  tag: 'representative',               role: 'representative' }, // 25_M6N
+  { id: 'aluminum',    label: 'Aluminum can / container',               category: 'aluminum_packaging', cents: 1,  default_g: 14,  recyclable: true,  tag: 'lowest-fee covered material',  role: 'best' },           // 25_M1N
+  { id: 'foil',        label: 'Aluminum foil',                          category: 'aluminum_packaging', cents: 17, default_g: 8,   recyclable: false, tag: 'worst-in-class metal',         role: 'worst' },          // 25_M2N
 ];
 
 /** Per-category low/high published formats bounding the eco-modulation spread (¢/lb base),
@@ -131,11 +134,11 @@ export interface CategorySpread {
 }
 
 const FALLBACK_SPREAD: Record<MaterialCategory, CategorySpread> = {
-  plastic_packaging:  { best: 29, worst: 98, adderCents: FALLBACK_PLASTIC_ADDER },
-  plastic_film:       { best: 13, worst: 49, adderCents: FALLBACK_PLASTIC_ADDER },
-  paper_packaging:    { best: 2,  worst: 27, adderCents: 0 },
-  glass_packaging:    { best: 1,  worst: 23, adderCents: 0 },
-  aluminum_packaging: { best: 5,  worst: 14, adderCents: 0 },
+  plastic_packaging:  { best: 10, worst: 26, adderCents: FALLBACK_PLASTIC_ADDER },
+  plastic_film:       { best: 24, worst: 30, adderCents: FALLBACK_PLASTIC_ADDER },
+  paper_packaging:    { best: 2,  worst: 19, adderCents: 0 },
+  glass_packaging:    { best: 2,  worst: 14, adderCents: 0 },
+  aluminum_packaging: { best: 1,  worst: 17, adderCents: 0 },
 };
 
 // ---------------------------------------------------------------------------
@@ -230,7 +233,7 @@ function buildEngineSchedule(
     if (adderCents > 0) {
       rules.push({
         id: `adder-${cat}`,
-        label: 'PPMF + Reuse Investment adder',
+        label: 'PPMF weight + Reuse Investment fees',
         role: 'malus',
         op: { kind: 'add_per_tonne', value: toRatePerTonne(adderCents, 'cents_per_lb') },
         applies: (_a, ctx) => ctx.category === cat,

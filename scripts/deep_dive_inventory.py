@@ -1,0 +1,208 @@
+"""Step 1 of a product and material deep dive: what prod already holds, for every jurisdiction on the checklist.
+
+Read-only. For each jurisdiction (prod's own regions as the baseline, plus the additions in
+deep_dive_universe.py) it lists:
+  - laws that name the product (title, summary or extracted details match the dive's patterns);
+  - general packaging laws that cover the product by default (packaging EPR, deposits, bans, taxes);
+  - producer_charge rows that name the product, and how many packaging charges are on file at all;
+  - upcoming deadlines on those laws.
+Each jurisdiction lands in one of three tiers: "specific" (prod names the product), "general" (prod has
+packaging law but nothing product-specific), "none" (prod holds nothing). Research then gives every
+jurisdiction a verdict; the inventory is what it checks against, not what it is limited to.
+
+  python scripts/deep_dive_inventory.py --dsn postgresql://... --dive transit --out tmp/deep_dive
+  python scripts/deep_dive_inventory.py --dsn ... --dive cups --out tmp/deep_dive
+
+Writes <out>/<dive>_inventory.json (one record per jurisdiction, for research agents) and
+<out>/<dive>_inventory.md (the coverage table, with counts by continent so skew is visible).
+"""
+import argparse
+import asyncio
+import datetime
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import asyncpg
+
+sys.path.insert(0, str(Path(__file__).parent))
+from deep_dive_universe import ADDITIONS, continent  # noqa: E402
+
+# Patterns are Postgres regexes (case-insensitive, \m \M = word boundaries). Native-language terms are
+# included on purpose: an English-only pattern is one of the ways the US/EU lean gets in.
+DIVES = {
+    "transit": {
+        "name": "Transit packaging (pallets, drums and IBCs, stretch film)",
+        "pattern": (
+            r"\mpallets?\M|\mpalettes?\M|\mpalets?\M|\mpaletes?\M|\mdrums?\M|\mIBCs?\M|intermediate bulk|"
+            r"stretch|pallet wrap|transport(ation)? packaging|tertiary packaging|transit packaging|"
+            r"commercial packaging|industrial packaging|\mB2B\M|non-household packaging|"
+            r"emballages? (industriel|professionnel|commerci)|Transportverpackung|imballagg?i (secondari|terziari)|"
+            r"envases? (industrial|comercial)|embalagens? (de transporte|terci)|terciari|"
+            r"Transportverpakking|bedrijfsmatige verpakking|opakowa[nń]\w* (transportow|zbiorcz)"
+        ),
+    },
+    "cups": {
+        "name": "Cups (PET, PP, foamed PS, coated paper)",
+        "pattern": (
+            r"\mcups?\M|gobelets?|\mBecher|\mvasos?\M|\mcopos?\M|\mbicchier|\mkubk|food ?service|"
+            r"polystyrene|polistireno|polystyr[eè]ne|styrofoam|\mfoam|\mEPS\M|take-?away|takeout|to-go|"
+            r"single[- ]use plastic|\mSUP\M|disposable|Einweg|usage unique|un solo uso|desechable|descart[aá]ve"
+        ),
+    },
+}
+
+# Only the extracted-detail fields that describe what a law covers or charges. Matching the whole
+# compliance_details blob counted laws that merely mention a word in passing (a battery standard's
+# "producer obligations", a hazardous-waste rule's "exemptions") as naming the product.
+PRODUCT_KEYS = ["covered_products", "bans_restrictions", "reuse_refill", "recycled_content", "fee_amounts",
+                "collection_targets", "eco_modulation", "fees"]
+
+PACKAGING_MATERIALS =["plastic_packaging", "paper_packaging"]
+PACKAGING_INSTRUMENTS = ["epr", "deposit_return", "recycled_content", "disposal_ban", "labeling", "other", "incentives"]
+
+
+def key_for(region: str, state: str) -> str:
+    """Map a prod (region, state) to a checklist key. US states become US-XX; Canadian provinces,
+    Australian states and UK nations keep their code; cities fold into their parent."""
+    if region == "US":
+        if state == "US":
+            return "US"
+        return "US-" + state.split("-")[0]
+    if "-" in state and state.split("-")[0] == region:
+        unit = state.split("-", 1)[1]
+        if region in ("CA", "AU", "UK") and "-" not in unit:
+            return state
+        return region
+    return region
+
+
+def charge_key(jur: str) -> str:
+    if jur.startswith("US-"):
+        return "US-" + jur.split("-")[1]
+    if jur.split("-")[0] in ("CA", "AU", "UK"):
+        return jur
+    return jur.split("-")[0]
+
+
+async def run(dsn: str, dive: str, out: Path):
+    spec = DIVES[dive]
+    pat = spec["pattern"]
+    conn = await asyncpg.connect(dsn, ssl=False)
+    today = datetime.date.today()
+
+    bills = await conn.fetch(
+        """
+        select id, region, state, title, status, status_date, effective_date, instrument_type,
+               material_categories,
+               (coalesce(title,'') || ' ' || coalesce(description,'') || ' ' || coalesce(ai_summary,'') || ' '
+                || coalesce((select string_agg(v::text, ' ') from jsonb_each(
+                       case when jsonb_typeof(compliance_details) = 'object' then compliance_details else '{}'::jsonb end) e(k, v)
+                     where k = any($2::text[])), '')) ~* $1 as names_product
+        from bills where ce_relevant
+        """,
+        pat, PRODUCT_KEYS,
+    )
+    charges = await conn.fetch(
+        """
+        select id, jurisdiction, region, category, line_type, label, amount, currency, basis, status,
+               effective_from, origin,
+               (coalesce(label,'') || ' ' || coalesce(product_scope,'') || ' ' || coalesce(conditions,'') || ' '
+                || coalesce(materials::text,'')) ~* $1 as names_product
+        from producer_charge where status in ('in_force','scheduled','proposed')
+        """,
+        pat,
+    )
+    deadlines = await conn.fetch(
+        "select bill_id, deadline_type, deadline_date, description from compliance_deadlines "
+        "where bill_id is not null and deadline_date >= $1 order by deadline_date", today)
+    await conn.close()
+
+    dl_by_bill = defaultdict(list)
+    for d in deadlines:
+        dl_by_bill[d["bill_id"]].append(d)
+
+    recs: dict[str, dict] = {}
+
+    def rec(key):
+        if key not in recs:
+            recs[key] = {"key": key, "name": ADDITIONS.get(key, key), "continent": continent(key),
+                         "in_prod": False, "specific_laws": [], "general_law_count": 0, "general_laws": [],
+                         "specific_charges": [], "packaging_charge_count": 0, "upcoming_deadlines": []}
+        return recs[key]
+
+    for b in bills:
+        r = rec(key_for(b["region"], b["state"]))
+        r["in_prod"] = True
+        mats = b["material_categories"] or []
+        if isinstance(mats, str):
+            mats = json.loads(mats)
+        row = {"id": b["id"], "title": (b["title"] or "")[:160], "status": b["status"],
+               "status_date": str(b["status_date"] or ""), "effective_date": str(b["effective_date"] or ""),
+               "instrument": b["instrument_type"]}
+        is_packaging = any(m in mats for m in PACKAGING_MATERIALS) and b["instrument_type"] in PACKAGING_INSTRUMENTS
+        if b["names_product"]:
+            r["specific_laws"].append(row)
+        elif is_packaging and b["status"] == "enacted":
+            r["general_law_count"] += 1
+            if len(r["general_laws"]) < 6:
+                r["general_laws"].append(row)
+        if b["names_product"] or (is_packaging and b["status"] == "enacted"):
+            for d in dl_by_bill.get(b["id"], [])[:4]:
+                r["upcoming_deadlines"].append({"bill_id": b["id"], "type": d["deadline_type"],
+                                                "date": str(d["deadline_date"]), "what": (d["description"] or "")[:140]})
+
+    for c in charges:
+        r = rec(charge_key(c["jurisdiction"]))
+        r["in_prod"] = True
+        if c["category"] == "packaging":
+            r["packaging_charge_count"] += 1
+        if c["names_product"]:
+            r["specific_charges"].append({"id": c["id"], "label": c["label"], "amount": float(c["amount"]) if c["amount"] is not None else None,
+                                          "currency": c["currency"], "basis": c["basis"], "status": c["status"],
+                                          "from": str(c["effective_from"] or ""), "origin": c["origin"]})
+
+    for k in ADDITIONS:
+        rec(k)
+
+    for r in recs.values():
+        r["specific_laws"].sort(key=lambda x: (x["status"] != "enacted", x["title"]))
+        r["upcoming_deadlines"] = sorted(r["upcoming_deadlines"], key=lambda x: x["date"])[:8]
+        r["tier"] = ("specific" if (r["specific_laws"] or r["specific_charges"])
+                     else "general" if (r["general_law_count"] or r["packaging_charge_count"]) else "none")
+
+    ordered = sorted(recs.values(), key=lambda r: (r["continent"], r["key"]))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{dive}_inventory.json").write_text(json.dumps({"dive": dive, "name": spec["name"], "as_of": str(today),
+                                                             "jurisdictions": ordered}, indent=1, ensure_ascii=False), encoding="utf-8")
+
+    by_cont = defaultdict(Counter)
+    for r in ordered:
+        by_cont[r["continent"]][r["tier"]] += 1
+        by_cont[r["continent"]]["in_prod" if r["in_prod"] else "added"] += 1
+    lines = [f"# {spec['name']}: prod inventory ({today})", "",
+             f"{len(ordered)} jurisdictions on the checklist: {sum(r['in_prod'] for r in ordered)} from prod's baseline, "
+             f"{sum(not r['in_prod'] for r in ordered)} added because prod holds nothing for them.", "",
+             "| Continent | Jurisdictions | From prod | Added | Prod names the product | Packaging law only | Nothing |",
+             "|---|---|---|---|---|---|---|"]
+    for cont, cnt in sorted(by_cont.items()):
+        total = cnt["specific"] + cnt["general"] + cnt["none"]
+        lines.append(f"| {cont} | {total} | {cnt['in_prod']} | {cnt['added']} | {cnt['specific']} | {cnt['general']} | {cnt['none']} |")
+    lines += ["", "| Jurisdiction | Continent | Tier | Laws naming the product | Packaging laws | Charges naming the product | Next deadline |",
+              "|---|---|---|---|---|---|---|"]
+    for r in ordered:
+        nd = r["upcoming_deadlines"][0]["date"] if r["upcoming_deadlines"] else ""
+        lines.append(f"| {r['key']} {'' if r['name'] == r['key'] else r['name']} | {r['continent']} | {r['tier']} | "
+                     f"{len(r['specific_laws'])} | {r['general_law_count']} | {len(r['specific_charges'])} | {nd} |")
+    (out / f"{dive}_inventory.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines[:4 + 2 + len(by_cont) + 1]))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--dsn", required=True)
+    ap.add_argument("--dive", required=True, choices=sorted(DIVES))
+    ap.add_argument("--out", default="tmp/deep_dive")
+    a = ap.parse_args()
+    asyncio.run(run(a.dsn, a.dive, Path(a.out)))

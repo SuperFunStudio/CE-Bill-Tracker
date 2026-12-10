@@ -16,7 +16,7 @@ export type Block =
   | { k: 'p'; runs: Para }
   | { k: 'list'; ordered: boolean; items: Para[][] }
   | { k: 'table'; rows: { header: boolean; cells: Para[][] }[] }
-  | { k: 'figure'; figure: 'timeline' | 'fees' | 'bag-timeline' | 'bag-fees'; caption: string };
+  | { k: 'figure'; figure: 'timeline' | 'fees' | 'bag-timeline' | 'bag-fees' | 'transit-timeline'; caption: string };
 
 export interface DeepDiveMeta {
   slug: string;

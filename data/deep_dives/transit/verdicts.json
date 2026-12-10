@@ -1,0 +1,2446 @@
+{
+ "AE": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AL": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AR": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AT": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108328,
+    117362
+   ],
+   "specific_charge_labels": [
+    "ARA commercial packaging fee, EPS, per kg",
+    "ARA commercial packaging fee, aluminium, per kg",
+    "ARA commercial packaging fee, ferrous metal, per kg",
+    "ARA commercial packaging fee, foils, per kg",
+    "ARA commercial packaging fee, moulded containers, per kg",
+    "ARA commercial packaging fee, paper, per kg",
+    "ARA commercial packaging fee, textile fibres, per kg",
+    "ARA commercial packaging fee, wood, per kg"
+   ],
+   "general_law_count": 2
+  }
+ },
+ "AU": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108625
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 7
+  }
+ },
+ "AU-ACT": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-NSW": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-NT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-QLD": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-SA": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-TAS": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-VIC": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-WA": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BA": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BB": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BD": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BE": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Valipac industrial packaging fee, clear film, rigid and expanded plastic, strapping, per tonne",
+    "Valipac industrial packaging fee, coloured or printed film, per tonne",
+    "Valipac industrial packaging fee, non-recyclable, per tonne",
+    "Valipac industrial packaging fee, other plastic, per tonne",
+    "Valipac industrial packaging fee, recyclable non-plastic (wood, metal, paper), per tonne",
+    "Valipac industrial packaging fee, recyclable plastic, per tonne",
+    "Valipac industrial packaging fee, reusable packaging, per tonne",
+    "Valipac industrial packaging fee, woven plastic, per tonne"
+   ],
+   "general_law_count": 4
+  }
+ },
+ "BG": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  }
+ },
+ "BH": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BO": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BR": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 6
+  }
+ },
+ "BS": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BW": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BY": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BZ": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "CA-AB": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-BC": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 9
+  }
+ },
+ "CA-MB": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-NB": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-NL": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-NS": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-ON": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108592,
+    108593
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-PE": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-QC": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-SK": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CH": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "CI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CL": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108277
+   ],
+   "specific_charge_labels": [
+    "ReSimple household fee, PET bottles, per tonne",
+    "ReSimple household fee, PS and EPS, per tonne",
+    "ReSimple household fee, PVC and other plastics, per tonne",
+    "ReSimple household fee, aluminium cans, per tonne",
+    "ReSimple household fee, beverage cartons, per tonne",
+    "ReSimple household fee, compostable plastic, per tonne",
+    "ReSimple household fee, flexible PE/PP, per tonne",
+    "ReSimple household fee, glass, per tonne",
+    "ReSimple household fee, other PET packaging, per tonne",
+    "ReSimple household fee, paper and cardboard, per tonne",
+    "ReSimple household fee, rigid PE/PP, per tonne",
+    "ReSimple household fee, tinplate steel, per tonne"
+   ],
+   "general_law_count": 2
+  }
+ },
+ "CM": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CN": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108461
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 28
+  }
+ },
+ "CO": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  }
+ },
+ "CR": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CY": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Green Dot Cyprus 2017-2025 commercial/industrial packaging fee, other materials (e.g. metal drums), per tonne",
+    "Green Dot Cyprus 2017-2025 commercial/industrial packaging fee, paper/cardboard (corrugated boxes), per tonne",
+    "Green Dot Cyprus 2017-2025 commercial/industrial packaging fee, plastic (incl. stretch film), per tonne",
+    "Green Dot Cyprus 2017-2025 commercial/industrial packaging fee, wood (incl. pallets), per tonne"
+   ],
+   "general_law_count": 4
+  }
+ },
+ "CZ": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "EKO-KOM transport and group packaging fee, paper and board, per tonne",
+    "EKO-KOM transport and group packaging fee, plastic (recycled), per tonne",
+    "EKO-KOM transport and group packaging fee, plastic (virgin), per tonne",
+    "EKO-KOM transport and group packaging fee, reusable packaging, per tonne",
+    "EKO-KOM transport and group packaging fee, steel and aluminium, per tonne",
+    "EKO-KOM transport and group packaging fee, wood and chipboard, per tonne"
+   ],
+   "general_law_count": 2
+  }
+ },
+ "DE": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108217,
+    108218,
+    108229,
+    113142
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 5
+  }
+ },
+ "DK": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108399,
+    117388
+   ],
+   "specific_charge_labels": [
+    "Dansk Producentansvar 2026 annual admin fee, packaging, per kg",
+    "Dansk Producentansvar 2027 annual admin fee, packaging, per kg",
+    "VANA commercial packaging fee, cardboard, per kg",
+    "VANA commercial packaging fee, glass, per kg",
+    "VANA commercial packaging fee, metal, per kg",
+    "VANA commercial packaging fee, paper, per kg",
+    "VANA commercial packaging fee, plastic, per kg",
+    "VANA commercial packaging fee, wood, per kg"
+   ],
+   "general_law_count": 6
+  }
+ },
+ "DO": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "DZ": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "EC": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 5
+  }
+ },
+ "EE": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108418
+   ],
+   "specific_charge_labels": [
+    "ETO 2026 fee, group and transport packaging, aluminium and other non-ferrous metal, per tonne",
+    "ETO 2026 fee, group and transport packaging, ferrous metal, per tonne",
+    "ETO 2026 fee, group and transport packaging, other material, per tonne",
+    "ETO 2026 fee, group and transport packaging, paper and cardboard, per tonne",
+    "ETO 2026 fee, group and transport packaging, plastic, per tonne",
+    "ETO 2026 fee, group and transport packaging, wood, per tonne",
+    "Packaging excise (PakAS), glass/ceramics, per kg of shortfall",
+    "Packaging excise (PakAS), metal, per kg of shortfall",
+    "Packaging excise (PakAS), paper/cardboard incl. multilayer board, per kg of shortfall",
+    "Packaging excise (PakAS), plastic, per kg of shortfall",
+    "Packaging excise (PakAS), wood and other materials, per kg of shortfall"
+   ],
+   "general_law_count": 2
+  }
+ },
+ "EG": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "ES": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108268
+   ],
+   "specific_charge_labels": [
+    "Envalora commercial packaging fee, IBCs, per tonne",
+    "Envalora commercial packaging fee, drums of 60 L or more, hazardous, per tonne",
+    "Envalora commercial packaging fee, drums of 60 L or more, non-hazardous, per tonne",
+    "Envalora commercial packaging fee, glass, textile and other materials, per tonne",
+    "Envalora commercial packaging fee, hazardous aerosols, per tonne",
+    "Envalora commercial packaging fee, hazardous packaging and non-hazardous aerosols, per tonne",
+    "Envalora commercial packaging fee, pallets, per tonne",
+    "Envalora commercial packaging fee, paper and cardboard, wood, metal, per tonne",
+    "Envalora commercial packaging fee, plastic, primary, per tonne",
+    "Envalora commercial packaging fee, plastic, secondary and tertiary (incl. stretch film), per tonne",
+    "Envalora industrial packaging fee, IBCs, per tonne",
+    "Envalora industrial packaging fee, drums of 60 L or more, hazardous, per tonne",
+    "Envalora industrial packaging fee, drums of 60 L or more, non-hazardous, per tonne",
+    "Envalora industrial packaging fee, glass, textile and other materials, per tonne",
+    "Envalora industrial packaging fee, hazardous aerosols, per tonne",
+    "Envalora industrial packaging fee, hazardous packaging and non-hazardous aerosols, per tonne",
+    "Envalora industrial packaging fee, pallets, per tonne",
+    "Envalora industrial packaging fee, paper and cardboard, wood, metal, per tonne",
+    "Envalora industrial packaging fee, plastic, primary, per tonne",
+    "Envalora industrial packaging fee, plastic, secondary and tertiary (incl. stretch film), per tonne"
+   ],
+   "general_law_count": 3
+  }
+ },
+ "ET": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "EU": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    107258,
+    107278,
+    107285,
+    107396,
+    107472,
+    107529,
+    107541,
+    107573,
+    107775
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 72
+  }
+ },
+ "FI": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108409
+   ],
+   "specific_charge_labels": [
+    "SPT (Rinki) 2026 recycling fee, business packaging, metal class A, per kg",
+    "SPT (Rinki) 2026 recycling fee, business packaging, plastic class A, per kg",
+    "SPT (Rinki) 2026 recycling fee, business packaging, wood class A, per kg",
+    "SPT (Rinki) 2026 recycling fee, business packaging, wood class B, per kg",
+    "SPT (Rinki) 2027 recycling fee, business packaging, metal class A, per kg",
+    "SPT (Rinki) 2027 recycling fee, business packaging, plastic class A, per kg",
+    "SPT (Rinki) 2027 recycling fee, business packaging, wood class A, per kg",
+    "SPT (Rinki) 2027 recycling fee, business packaging, wood class B, per kg"
+   ],
+   "general_law_count": 6
+  }
+ },
+ "FJ": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "FR": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    107795
+   ],
+   "specific_charge_labels": [
+    "Twiice professional packaging fee, IBC, per unit",
+    "Twiice professional packaging fee, reconditioned IBC with a new inner bag, per unit"
+   ],
+   "general_law_count": 53
+  }
+ },
+ "GE": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "GH": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "GR": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "EEAA (HERRCo) 2026 fixed fee per packaging unit",
+    "EEAA (HERRCo) 2026 packaging fee, aluminium, per tonne",
+    "EEAA (HERRCo) 2026 packaging fee, composites (paper-, plastic- or glass-based), per tonne",
+    "EEAA (HERRCo) 2026 packaging fee, ferrous metals (incl. steel drums), per tonne",
+    "EEAA (HERRCo) 2026 packaging fee, glass, per tonne",
+    "EEAA (HERRCo) 2026 packaging fee, paper/board (incl. transport board), per tonne",
+    "EEAA (HERRCo) 2026 packaging fee, plastics (incl. PET, multilayer, EPS, film), per tonne",
+    "EEAA (HERRCo) 2026 packaging fee, wood (incl. pallets), per tonne"
+   ],
+   "general_law_count": 4
+  }
+ },
+ "GT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "HN": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "HR": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Croatia NN 137/2024 transitional packaging waste fee, wood (incl. pallets), per tonne"
+   ],
+   "general_law_count": 2
+  }
+ },
+ "HU": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Hungary 2026 EPR fee (KGF), F01 wood (incl. pallets) packaging, per kg",
+    "Hungary 2026 EPR fee (KGF), K01 composite packaging, per kg",
+    "Hungary 2026 EPR fee (KGF), M01 plastic (incl. stretch film) packaging, per kg",
+    "Hungary 2026 EPR fee (KGF), P01 paper and board packaging, per kg",
+    "Hungary 2026 EPR fee (KGF), U01 glass packaging, per kg",
+    "Hungary 2026 EPR fee (KGF), V01 metal (incl. drums) packaging, per kg",
+    "Hungary 2026 EPR fee (KGF), X01 other packaging, per kg"
+   ],
+   "general_law_count": 3
+  }
+ },
+ "ID": {
+  "verdict": "unknown",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  }
+ },
+ "IE": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Repak fee, recycled wood, per tonne"
+   ],
+   "general_law_count": 3
+  }
+ },
+ "IL": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "IN": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 7
+  }
+ },
+ "IS": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "IT": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "CONAI contribution, pooled wood pallets in controlled circuits, per tonne of pallet",
+    "CONAI contribution, used wood pallets put back on the market, per tonne of pallet",
+    "CONAI environmental contribution, plastic band A1.1, per tonne",
+    "CONAI environmental contribution, plastic band A1.2, per tonne",
+    "CONAI environmental contribution, plastic band A2, per tonne",
+    "CONAI environmental contribution, plastic band B1.1, per tonne",
+    "CONAI environmental contribution, plastic band B1.2, per tonne",
+    "CONAI environmental contribution, plastic band B2.1, per tonne",
+    "CONAI environmental contribution, plastic band B2.2, per tonne",
+    "CONAI environmental contribution, plastic band B2.3, per tonne",
+    "CONAI environmental contribution, plastic band C, per tonne",
+    "CONAI environmental contribution, wood, per tonne"
+   ],
+   "general_law_count": 4
+  }
+ },
+ "JM": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "JO": {
+  "verdict": "unknown",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "JP": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 48
+  }
+ },
+ "KE": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Kenya EPR Regulations 2024 (L.N. 176): import EPR fee, hazardous product packaging",
+    "Kenya EPR Regulations 2024 (L.N. 176): import EPR fee, non-hazardous product packaging",
+    "Kenya Plastic Packaging Regs 2024 (L.N. 181): licence application fee, plastic bags/film up to 500,000 kg/yr"
+   ],
+   "general_law_count": 4
+  }
+ },
+ "KH": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "KR": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    115780,
+    115790
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 7
+  }
+ },
+ "KW": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "KZ": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "LA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "LB": {
+  "verdict": "unknown",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "LK": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "LT": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "LU": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108412
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "LV": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "MA": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "MD": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "ME": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "MK": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "MM": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "MN": {
+  "verdict": "unknown",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "MT": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    114726,
+    114727
+   ],
+   "specific_charge_labels": [
+    "Packaging shortfall fee 10-25pp, per tonne",
+    "Packaging shortfall fee <10pp, per tonne",
+    "Packaging shortfall fee >25pp, per tonne"
+   ],
+   "general_law_count": 2
+  }
+ },
+ "MU": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "MW": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "MX": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "MY": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "MZ": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "NA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "NG": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "NI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "NL": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Verpact B2B packers' tariff, aluminium, per kg",
+    "Verpact B2B packers' tariff, flexible plastic, per kg",
+    "Verpact B2B packers' tariff, glass, per kg",
+    "Verpact B2B packers' tariff, other metals (steel), per kg",
+    "Verpact B2B packers' tariff, paper and board, per kg",
+    "Verpact B2B packers' tariff, rigid plastic, per kg",
+    "Verpact B2B packers' tariff, wood, per kg"
+   ],
+   "general_law_count": 12
+  }
+ },
+ "NO": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "NP": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "NZ": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "OM": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "PA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "PE": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "PG": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "PH": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  }
+ },
+ "PK": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "PL": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108368,
+    108369,
+    108371,
+    108372,
+    108375
+   ],
+   "specific_charge_labels": [
+    "Product fee on missed recycling target, ferrous metal (steel), per kg",
+    "Product fee on missed recycling target, wood, per kg"
+   ],
+   "general_law_count": 19
+  }
+ },
+ "PT": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "PY": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "QA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "RO": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    114711
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "RS": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "RU": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 15
+  }
+ },
+ "RW": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "SA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "SC": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "SE": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108281,
+    108294,
+    108299,
+    108309,
+    108320
+   ],
+   "specific_charge_labels": [
+    "NPA fee, non-household aluminium, per kg",
+    "NPA fee, non-household glass, per kg",
+    "NPA fee, non-household paper, partly or not recyclable, per kg",
+    "NPA fee, non-household paper, recyclable, per kg",
+    "NPA fee, non-household plastic in a reuse system, per kg",
+    "NPA fee, non-household plastic, partly or not recyclable, per kg",
+    "NPA fee, non-household plastic, recyclable, per kg",
+    "NPA fee, non-household steel, per kg",
+    "NPA fee, non-household textile, ceramic and other materials, per kg",
+    "NPA fee, non-household wood in a reuse system, per kg",
+    "NPA fee, non-household wood, single-use, per kg"
+   ],
+   "general_law_count": 15
+  }
+ },
+ "SG": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "SI": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108432
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "SK": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  }
+ },
+ "SN": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "SV": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "TH": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "TN": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "TR": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Recovery contribution fee (GEKAP) 2026, wooden packaging, per item"
+   ],
+   "general_law_count": 3
+  }
+ },
+ "TT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "TW": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 8
+  }
+ },
+ "TZ": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "UA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "UG": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "UK": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108137,
+    108139,
+    108157,
+    108158,
+    108181
+   ],
+   "specific_charge_labels": [
+    "Plastic packaging tax, per tonne"
+   ],
+   "general_law_count": 32
+  }
+ },
+ "UK-ENGLAND": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "UK-NI": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "UK-SCOTLAND": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "UK-WALES": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-AK": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-AL": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-AR": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-AZ": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-CA": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "CAA California 2027 fee, HDPE (#2) pails and buckets (25_P8P), per tonne",
+    "CAA California 2027 fee, LDPE (#4) other flexible and film items (25_P16P), per tonne",
+    "CAA California 2027 fee, tin/steel/bimetal non-aerosol container, no plastic (25_M6N), per tonne",
+    "CAA California 2027 fee, wood/organics untreated, no plastic (25_WO1N), per tonne"
+   ],
+   "general_law_count": 17
+  }
+ },
+ "US-CO": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 5
+  }
+ },
+ "US-CT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 5
+  }
+ },
+ "US-DC": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "US-DE": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "US-FL": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-GA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-HI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "US-IA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "US-ID": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-IL": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "US-IN": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-KS": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-KY": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-LA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-MA": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "US-MD": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "US-ME": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 10
+  }
+ },
+ "US-MI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "US-MN": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-MO": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-MS": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-MT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NC": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-ND": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NE": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NH": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NJ": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "US-NM": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NV": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NY": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "US-OH": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-OK": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-OR": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Circular Action Alliance 2027 fee, HDPE/LDPE pallet wrap, non-consumer, per tonne",
+    "Oregon RMA (Circular Action Alliance): HDPE/LDPE pallet wrap — non-consumer"
+   ],
+   "general_law_count": 7
+  }
+ },
+ "US-PA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "US-RI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  }
+ },
+ "US-SC": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-SD": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-TN": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-TX": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-UT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-VA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "US-VT": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "US-WA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  }
+ },
+ "US-WI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-WV": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-WY": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "UY": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    111334
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "UZ": {
+  "verdict": "unknown",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "VE": {
+  "verdict": "unknown",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "VN": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 5
+  }
+ },
+ "VU": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "WS": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-09",
+  "confidence": "medium",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "ZA": {
+  "verdict": "applies",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "ZM": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "high",
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "ZW": {
+  "verdict": "partial",
+  "as_of": "2026-12-09",
+  "confidence": "low",
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ }
+}

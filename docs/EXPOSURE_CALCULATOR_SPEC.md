@@ -399,12 +399,14 @@ wildcard handling), `canon()`, `ACTION_REQUIRED`, the pathways fetch/cache. Stud
   as an equal percentage across all green material — market-mix dependent and unknowable in advance. Now
   `UK_RAM_GREEN_ESTIMATE`, labelled as an estimate in the rule text that travels into the UI via
   `AppliedModulation.label`.
-- ⚠️ **`FALLBACK_PALETTE` / `ca_sb54_fees.py` — NOT corrected, deliberately.** Values predate the 1 May
-  2026 CAA illustrative table and `pp_ps` at 98¢/lb is labelled "PP bottle / PS foam" while 98 is
-  reported to be *Other/Mixed Plastics — Textiles* — label and rate may describe different rows. The
-  source PDF could not be retrieved to verify replacements, and the governing rule is that **a rate is
-  never taken from a summary**. Both files now carry the caveat in-line; fix by ingesting the CAA table.
-  CA pricing is unchanged and regression-checked (plastic_rep still $1,190.49/t).
+- ✅ **CA, UK and JP schedules re-based on primary documents (2026-12-09).** California now uses CAA's
+  2027 California Producer Fees Schedule (1 Oct 2026, pp. 2-5; preliminary until CalRecycle approves the
+  plan): plastic base 10-26¢/lb plus 29¢/lb plastic fees (PPMF weight 26 + reuse 3), replacing the Table 5
+  draft (29-98¢ + 21¢). `ca_sb54_fees.py`, `FALLBACK_PALETTE` and `caSb54Schedule()` carry the same CMC
+  lines. The UK uses the confirmed 2026-27 amber fees with the published 7.5% green discount
+  (`UK_RAM_GREEN_MULTIPLIER`); Japan uses JCPRA FY2026 prices, and the contribution adder moved from
+  plastic to PET bottles (1.4 ¥/kg), where JCPRA's table puts it. The fee loader skips calculator rows
+  that duplicate a curated or deep-dive row.
 - ❌ **Piece count** — still no home in the model, so California's PPMF component fee cannot be
   expressed at all. Documented in-line at `caSb54Schedule()`. Needs the §4 input change.
 - ❌ **Jurisdiction granularity must go sub-state.** WA, VT, RI and OR preempt local bag ordinances; CA,

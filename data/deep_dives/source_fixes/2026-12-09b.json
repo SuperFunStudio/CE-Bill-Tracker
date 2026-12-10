@@ -1,0 +1,1522 @@
+[
+ {
+  "id": 20297,
+  "origin": "curated_reference",
+  "label": "Ecopack fee, plastic beverage bottles, per kg",
+  "jurisdiction": "BG",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ecopack.bg/bg/za-chlenove/ceni-i-tyrgovska-politika",
+   "source_label": "Ecopack Bulgaria, Цени и търговска политика: rates from 01.01.2026",
+   "conditions": "Base rate, EUR/kg ex VAT. Members above 10 t a year get 10% off for reporting by the 15th and a further 20% for paying by the 25th; minimum EUR 80 a year.",
+   "label": "Ecopack 2026 fee, PET beverage bottles up to 3 L, per kg",
+   "locator": "Table 'Считано от 01.01.2026 г.', row 'PET beverage bottles up to 3 L (ППЕУ)', base-rate column"
+  },
+  "tag": "deep dive fees BG (2026-12-09b)"
+ },
+ {
+  "id": 20298,
+  "origin": "curated_reference",
+  "label": "Ecopack fee, other plastics, per kg",
+  "jurisdiction": "BG",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ecopack.bg/bg/za-chlenove/ceni-i-tyrgovska-politika",
+   "source_label": "Ecopack Bulgaria, Цени и търговска политика: rates from 01.01.2026",
+   "conditions": "Base rate, EUR/kg ex VAT. Members above 10 t a year get 10% off for reporting by the 15th and a further 20% for paying by the 25th; minimum EUR 80 a year.",
+   "locator": "Table 'Считано от 01.01.2026 г.', row 'Other plastics', base-rate column"
+  },
+  "tag": "deep dive fees BG (2026-12-09b)"
+ },
+ {
+  "id": 20299,
+  "origin": "curated_reference",
+  "label": "Ecopack fee, paper and cardboard, per kg",
+  "jurisdiction": "BG",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ecopack.bg/bg/za-chlenove/ceni-i-tyrgovska-politika",
+   "source_label": "Ecopack Bulgaria, Цени и търговска политика: rates from 01.01.2026",
+   "conditions": "Base rate, EUR/kg ex VAT. Members above 10 t a year get 10% off for reporting by the 15th and a further 20% for paying by the 25th; minimum EUR 80 a year.",
+   "locator": "Table 'Считано от 01.01.2026 г.', row 'Paper and cardboard', base-rate column"
+  },
+  "tag": "deep dive fees BG (2026-12-09b)"
+ },
+ {
+  "id": 20300,
+  "origin": "curated_reference",
+  "label": "Ecopack fee, glass, per kg",
+  "jurisdiction": "BG",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ecopack.bg/bg/za-chlenove/ceni-i-tyrgovska-politika",
+   "source_label": "Ecopack Bulgaria, Цени и търговска политика: rates from 01.01.2026",
+   "conditions": "Base rate, EUR/kg ex VAT. Members above 10 t a year get 10% off for reporting by the 15th and a further 20% for paying by the 25th; minimum EUR 80 a year.",
+   "locator": "Table 'Считано от 01.01.2026 г.', row 'Glass', base-rate column"
+  },
+  "tag": "deep dive fees BG (2026-12-09b)"
+ },
+ {
+  "id": 20301,
+  "origin": "curated_reference",
+  "label": "Ecopack fee, steel, per kg",
+  "jurisdiction": "BG",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ecopack.bg/bg/za-chlenove/ceni-i-tyrgovska-politika",
+   "source_label": "Ecopack Bulgaria, Цени и търговска политика: rates from 01.01.2026",
+   "conditions": "Base rate, EUR/kg ex VAT. Members above 10 t a year get 10% off for reporting by the 15th and a further 20% for paying by the 25th; minimum EUR 80 a year.",
+   "locator": "Table 'Считано от 01.01.2026 г.', row 'Steel', base-rate column"
+  },
+  "tag": "deep dive fees BG (2026-12-09b)"
+ },
+ {
+  "id": 20302,
+  "origin": "curated_reference",
+  "label": "Ecopack fee, aluminium, per kg",
+  "jurisdiction": "BG",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ecopack.bg/bg/za-chlenove/ceni-i-tyrgovska-politika",
+   "source_label": "Ecopack Bulgaria, Цени и търговска политика: rates from 01.01.2026",
+   "conditions": "Base rate, EUR/kg ex VAT. Members above 10 t a year get 10% off for reporting by the 15th and a further 20% for paying by the 25th; minimum EUR 80 a year.",
+   "locator": "Table 'Считано от 01.01.2026 г.', row 'Aluminium', base-rate column"
+  },
+  "tag": "deep dive fees BG (2026-12-09b)"
+ },
+ {
+  "id": 20303,
+  "origin": "curated_reference",
+  "label": "Ecopack fee, composite, per kg",
+  "jurisdiction": "BG",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ecopack.bg/bg/za-chlenove/ceni-i-tyrgovska-politika",
+   "source_label": "Ecopack Bulgaria, Цени и търговска политика: rates from 01.01.2026",
+   "conditions": "Base rate, EUR/kg ex VAT. Members above 10 t a year get 10% off for reporting by the 15th and a further 20% for paying by the 25th; minimum EUR 80 a year.",
+   "locator": "Table 'Считано от 01.01.2026 г.', row 'Composite', base-rate column"
+  },
+  "tag": "deep dive fees BG (2026-12-09b)"
+ },
+ {
+  "id": 20424,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, paper and board, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Paper / paperboard / corrugated board rows"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20425,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, glass, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Glass rows"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20426,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, clear PET bottles, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Plastics, PET clear transparent row, Beverage rigid up to 3 L, virgin column"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20427,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, coloured PET bottles, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Plastics, PET coloured transparent row, Beverage rigid up to 3 L, virgin column"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20428,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, opaque PET bottles, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Plastics, PET coloured opaque row, Beverage rigid up to 3 L, virgin column"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20429,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, rigid plastics (PE, PP, PS, PVC), per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Plastics, PE/PP/PS/PVC rows, Rigid, hollow rigid columns"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20430,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, flexible plastics, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Plastics rows, Soft, flexible columns"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20431,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, XPS and EPS, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Plastics, EPS and XPS rows"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20432,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, plastic composite, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Plastics, Composite rows"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20433,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, beverage cartons, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Composite material, Beverage carton row"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20434,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, aluminium, rigid, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Metals, Al row, Rigid, hollow rigid columns"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20435,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, aluminium foil, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Metals, Al row, Soft, flexible column"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20436,
+  "origin": "curated_reference",
+  "label": "EKO-KOM fee, steel, per kg",
+  "jurisdiction": "CZ",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+   "source_label": "EKO-KOM Price list valid from 1 January 2026",
+   "conditions": "Sales one-way packaging, CZK ex VAT (CZK/t in the schedule). Beverage PET up to 3 L: rPET share CZK 2,822/t (clear) plus a CZK 2,052/t rPET discount, capped at 35% of the bottle weight.",
+   "locator": "p. 1, 'Sales one-way packaging and packaging means' table, Metals, Fe row"
+  },
+  "tag": "deep dive fees CZ (2026-12-09b)"
+ },
+ {
+  "id": 20281,
+  "origin": "curated_reference",
+  "label": "ETO fee, glass, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 120/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Klaas', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20282,
+  "origin": "curated_reference",
+  "label": "ETO fee, paper and cardboard, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 115/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Paber ja kartong monomaterjal', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20283,
+  "origin": "curated_reference",
+  "label": "ETO fee, composite paper, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 130/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Paber ja kartong komposiit', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20284,
+  "origin": "curated_reference",
+  "label": "ETO fee, plastic, mono-material, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 460/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Plast monomaterjal', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20285,
+  "origin": "curated_reference",
+  "label": "ETO fee, plastic beverage bottles, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 460/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Plastist joogipudelid', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20286,
+  "origin": "curated_reference",
+  "label": "ETO fee, plastic composite, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 570/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Plast komposiit', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20287,
+  "origin": "curated_reference",
+  "label": "ETO fee, ferrous metal, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 260/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Mustmetall', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20288,
+  "origin": "curated_reference",
+  "label": "ETO fee, aluminium, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 290/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Alumiinium ja muu värviline metall', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20289,
+  "origin": "curated_reference",
+  "label": "ETO fee, beverage cartons, per tonne",
+  "jurisdiction": "EE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+   "source_label": "ETO teenustasud 2026 (Eesti Taaskasutusorganisatsioon)",
+   "conditions": "ETO's final cost to the packaging company (calculation tariff EUR 115/t), plus 24% VAT; other recovery organizations set their own.",
+   "locator": "'Müügipakend' table, row 'Joogikartong', column 'Lõplik kulu pakendiettevõtjale Eur/t'"
+  },
+  "tag": "deep dive fees EE (2026-12-09b)"
+ },
+ {
+  "id": 20304,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, PET, per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi (NN 137/2024), Art. 10",
+   "conditions": "Transitional statutory unit fee, owed to the Fund for packaging not in a system run by an Art. 95 organization; eco-modulation and Registry coefficients are 1 until the Fund adopts its Art. 3(5) decision.",
+   "effective_from": "2024-12-07",
+   "effective_to": null,
+   "locator": "Čl. 10. st. 1. t. 7. podt. a) PET"
+  },
+  "tag": "deep dive fees HR (2026-12-09b)"
+ },
+ {
+  "id": 20305,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, glass, per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi (NN 137/2024), Art. 10",
+   "conditions": "Transitional statutory unit fee, owed to the Fund for packaging not in a system run by an Art. 95 organization; eco-modulation and Registry coefficients are 1 until the Fund adopts its Art. 3(5) decision.",
+   "effective_from": "2024-12-07",
+   "effective_to": null,
+   "locator": "Čl. 10. st. 1. t. 7. podt. b) staklo"
+  },
+  "tag": "deep dive fees HR (2026-12-09b)"
+ },
+ {
+  "id": 20306,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, aluminium cans, per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi (NN 137/2024), Art. 10",
+   "conditions": "Transitional statutory unit fee, owed to the Fund for packaging not in a system run by an Art. 95 organization; eco-modulation and Registry coefficients are 1 until the Fund adopts its Art. 3(5) decision.",
+   "effective_from": "2024-12-07",
+   "effective_to": null,
+   "locator": "Čl. 10. st. 1. t. 7. podt. c) Al – limenke"
+  },
+  "tag": "deep dive fees HR (2026-12-09b)"
+ },
+ {
+  "id": 20307,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, steel cans, per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi (NN 137/2024), Art. 10",
+   "conditions": "Transitional statutory unit fee, owed to the Fund for packaging not in a system run by an Art. 95 organization; eco-modulation and Registry coefficients are 1 until the Fund adopts its Art. 3(5) decision.",
+   "effective_from": "2024-12-07",
+   "effective_to": null,
+   "locator": "Čl. 10. st. 1. t. 7. podt. d) Fe – limenke"
+  },
+  "tag": "deep dive fees HR (2026-12-09b)"
+ },
+ {
+  "id": 20308,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, multi-layer beverage cartons, per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi (NN 137/2024), Art. 10",
+   "conditions": "Transitional statutory unit fee, owed to the Fund for packaging not in a system run by an Art. 95 organization; eco-modulation and Registry coefficients are 1 until the Fund adopts its Art. 3(5) decision.",
+   "effective_from": "2024-12-07",
+   "effective_to": null,
+   "locator": "Čl. 10. st. 1. t. 7. podt. e) višeslojna ambalaža za pića i napitke"
+  },
+  "tag": "deep dive fees HR (2026-12-09b)"
+ },
+ {
+  "id": 20309,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, paper and cardboard, per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi (NN 137/2024), Art. 10",
+   "conditions": "Transitional statutory unit fee, owed to the Fund for packaging not in a system run by an Art. 95 organization; eco-modulation and Registry coefficients are 1 until the Fund adopts its Art. 3(5) decision.",
+   "effective_from": "2024-12-07",
+   "effective_to": null,
+   "locator": "Čl. 10. st. 1. t. 7. podt. g) papir, karton"
+  },
+  "tag": "deep dive fees HR (2026-12-09b)"
+ },
+ {
+  "id": 20310,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, other plastics (polymers), per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi (NN 137/2024), Art. 10",
+   "conditions": "Transitional statutory unit fee, owed to the Fund for packaging not in a system run by an Art. 95 organization; eco-modulation and Registry coefficients are 1 until the Fund adopts its Art. 3(5) decision.",
+   "effective_from": "2024-12-07",
+   "effective_to": null,
+   "locator": "Čl. 10. st. 1. t. 7. podt. j) ostali polimerni materijali"
+  },
+  "tag": "deep dive fees HR (2026-12-09b)"
+ },
+ {
+  "id": 20311,
+  "origin": "curated_reference",
+  "label": "Environmental Protection Fund fee, plastic carrier bags, per tonne",
+  "jurisdiction": "HR",
+  "action": "update",
+  "fields": {
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+   "source_label": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi (NN 137/2024), Art. 10",
+   "conditions": "Transitional statutory unit fee, owed to the Fund for packaging not in a system run by an Art. 95 organization; eco-modulation and Registry coefficients are 1 until the Fund adopts its Art. 3(5) decision.",
+   "effective_from": "2024-12-07",
+   "effective_to": null,
+   "locator": "Čl. 10. st. 1. t. 7. podt. l) plastične vrećice"
+  },
+  "tag": "deep dive fees HR (2026-12-09b)"
+ },
+ {
+  "id": 20312,
+  "origin": "curated_reference",
+  "label": "State Revenue Service fee, glass, per kg",
+  "jurisdiction": "LV",
+  "action": "expire",
+  "fields": {
+   "source_url": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums",
+   "status": "expired",
+   "effective_to": "2026-12-09",
+   "locator": "Annex 7, Table 2 (from 1 Jan 2024), glass, row 1"
+  },
+  "tag": "deep dive fees LV (2026-12-09b)"
+ },
+ {
+  "id": 20313,
+  "origin": "curated_reference",
+  "label": "State Revenue Service fee, paper and cardboard, per kg",
+  "jurisdiction": "LV",
+  "action": "expire",
+  "fields": {
+   "source_url": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums",
+   "status": "expired",
+   "effective_to": "2026-12-09",
+   "locator": "Annex 7, Table 2 (from 1 Jan 2024), wood/paper/cardboard, row 2"
+  },
+  "tag": "deep dive fees LV (2026-12-09b)"
+ },
+ {
+  "id": 20314,
+  "origin": "curated_reference",
+  "label": "State Revenue Service fee, metal, per kg",
+  "jurisdiction": "LV",
+  "action": "expire",
+  "fields": {
+   "source_url": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums",
+   "status": "expired",
+   "effective_to": "2026-12-09",
+   "locator": "Annex 7, Table 2 (from 1 Jan 2024), metal, row 3"
+  },
+  "tag": "deep dive fees LV (2026-12-09b)"
+ },
+ {
+  "id": 20315,
+  "origin": "curated_reference",
+  "label": "State Revenue Service fee, plastics, per kg",
+  "jurisdiction": "LV",
+  "action": "expire",
+  "fields": {
+   "source_url": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums",
+   "status": "expired",
+   "effective_to": "2026-12-09",
+   "locator": "Annex 7, Table 2 (from 1 Jan 2024), plastic polymer, row 4.2"
+  },
+  "tag": "deep dive fees LV (2026-12-09b)"
+ },
+ {
+  "id": 20316,
+  "origin": "curated_reference",
+  "label": "State Revenue Service fee, polystyrene, per kg",
+  "jurisdiction": "LV",
+  "action": "expire",
+  "fields": {
+   "source_url": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums",
+   "status": "expired",
+   "effective_to": "2026-12-09",
+   "locator": "Annex 7, Table 2 (from 1 Jan 2024), polystyrene, row 4.4"
+  },
+  "tag": "deep dive fees LV (2026-12-09b)"
+ },
+ {
+  "id": 20317,
+  "origin": "curated_reference",
+  "label": "State Revenue Service fee, expanded polystyrene, per kg",
+  "jurisdiction": "LV",
+  "action": "expire",
+  "fields": {
+   "source_url": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums",
+   "status": "expired",
+   "effective_to": "2026-12-09",
+   "locator": "Annex 7, Table 2 (from 1 Jan 2024), expanded polystyrene, row 4.6"
+  },
+  "tag": "deep dive fees LV (2026-12-09b)"
+ },
+ {
+  "id": 20228,
+  "origin": "curated_reference",
+  "label": "ARA fee, paper, per kg",
+  "jurisdiction": "AT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2026.pdf",
+   "source_label": "ARA List of Tariff Rates 2026 (ara.at)",
+   "locator": "p.1, Household packaging table, row 1.01.0 'Paper, household', column 'from 01.01.2026' = EUR 0.208/kg"
+  },
+  "tag": "deep dive fees AT (2026-12-09b)"
+ },
+ {
+  "id": 20229,
+  "origin": "curated_reference",
+  "label": "ARA fee, glass, per kg",
+  "jurisdiction": "AT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2026.pdf",
+   "source_label": "ARA List of Tariff Rates 2026 (ara.at)",
+   "locator": "p.1, Household packaging table, row 1.02.0 'Glass, household', column 'from 01.01.2026' = EUR 0.108/kg"
+  },
+  "tag": "deep dive fees AT (2026-12-09b)"
+ },
+ {
+  "id": 20230,
+  "origin": "curated_reference",
+  "label": "ARA fee, steel (ferrous), per kg",
+  "jurisdiction": "AT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2026.pdf",
+   "source_label": "ARA List of Tariff Rates 2026 (ara.at)",
+   "locator": "p.1, Household packaging table, row 1.03.1 'Ferrous metal, household', column 'from 01.01.2026' = EUR 0.450/kg"
+  },
+  "tag": "deep dive fees AT (2026-12-09b)"
+ },
+ {
+  "id": 20231,
+  "origin": "curated_reference",
+  "label": "ARA fee, aluminium, per kg",
+  "jurisdiction": "AT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2026.pdf",
+   "source_label": "ARA List of Tariff Rates 2026 (ara.at)",
+   "locator": "p.1, Household packaging table, row 1.03.2 'Aluminium, household', column 'from 01.01.2026' = EUR 0.480/kg"
+  },
+  "tag": "deep dive fees AT (2026-12-09b)"
+ },
+ {
+  "id": 20232,
+  "origin": "curated_reference",
+  "label": "ARA fee, plastic, all types, per kg",
+  "jurisdiction": "AT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2026.pdf",
+   "source_label": "ARA List of Tariff Rates 2026 (ara.at)",
+   "locator": "p.1, Household packaging table, row 1.04.1 'Plastic, household', column 'from 01.01.2026' = EUR 1.040/kg"
+  },
+  "tag": "deep dive fees AT (2026-12-09b)"
+ },
+ {
+  "id": 20233,
+  "origin": "curated_reference",
+  "label": "ARA fee, beverage cartons, per kg",
+  "jurisdiction": "AT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2026.pdf",
+   "source_label": "ARA List of Tariff Rates 2026 (ara.at)",
+   "locator": "p.1, Household packaging table, row 1.04.2 'Beverage cartons, household', column 'from 01.01.2026' = EUR 1.020/kg"
+  },
+  "tag": "deep dive fees AT (2026-12-09b)"
+ },
+ {
+  "id": 20234,
+  "origin": "curated_reference",
+  "label": "ARA fee, other composites, per kg",
+  "jurisdiction": "AT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2026.pdf",
+   "source_label": "ARA List of Tariff Rates 2026 (ara.at)",
+   "locator": "p.1, Household packaging table, row 1.04.3 'Other composite materials, household', column 'from 01.01.2026' = EUR 1.140/kg"
+  },
+  "tag": "deep dive fees AT (2026-12-09b)"
+ },
+ {
+  "id": 20235,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, paper and cardboard, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 002-A/002-B/002-C paper-cardboard, rate EUR 0.1503/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20236,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, glass, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 001 glass, rate EUR 0.1052/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20237,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, steel, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 003 steel (>=50%), rate EUR 0.1864/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20238,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, aluminium, rigid, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 004 aluminium >=50 µm, rate EUR 0.0491/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20239,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, aluminium, thin foil, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 013 aluminium <50 µm, rate EUR 0.4513/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20240,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, beverage cartons, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 008 beverage cartons, rate EUR 0.8080/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20241,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, clear PET bottles, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 005-01 PET bottles transparent colourless, rate EUR 0.3604/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20242,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, light-blue PET bottles, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 005-02 PET bottles transparent blue, rate EUR 0.5527/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20243,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, coloured PET bottles, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 005-03 PET bottles transparent other colours, rate EUR 1.2568/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20244,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, opaque PET bottles, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.1, category 011-06 PET bottles opaque, rate EUR 0.8776/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20245,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, rigid PP, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.2, category 011-01 PP rigid, rate EUR 1.0161/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20246,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, rigid PE, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.2, category 011-03 PE rigid, rate EUR 0.8019/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20247,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, PE film, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.2, category 011-07 PE films, rate EUR 1.0804/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20248,
+  "origin": "curated_reference",
+  "label": "Fost Plus fee, PP and other films, per kg",
+  "jurisdiction": "BE",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.fostplus.be/en/media/1930/download",
+   "source_label": "Fost Plus, Green Dot rates 2026 per material (fostplus.be)",
+   "locator": "p.2, category 011-09-A PP films and 011-09 other plastic films, rate EUR 2.2095/kg excl. VAT"
+  },
+  "tag": "deep dive fees BE (2026-12-09b)"
+ },
+ {
+  "id": 20151,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, PET other bottles, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row PET, 'Otras botellas': 0.260 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20152,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, PET single-use beverage bottles, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row PET, 'Botellas de bebidas ≤ 3L (excl. bebidas lácteas y vegetales) SUP': 0.271 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20153,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, PET trays and other rigid, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row PET, 'Bandejas y otros rígidos': 0.659 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20154,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, HDPE rigid, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row HDPE, 'Cuerpo rígido': 0.285 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20155,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, other rigid plastics (PP, PS, PVC, EPS), per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Resto plásticos rígidos, 'Cuerpo rígido': 0.748 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20156,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, film and flexibles, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Plástico film y flexibles, 'Flexible': 1.243 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20157,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, paper and board, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Papel y cartón, 'Envases no SUP': 0.115 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20158,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, paper and board with plastic (single-use), per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Papel y cartón, 'Envases SUP (con contenido plástico)': 0.126 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20159,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, beverage and food cartons, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Cartón para bebidas y alimentos, 'Envases no SUP': 0.533 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20160,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, steel, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Acero (latas de bebidas / resto): 0.197 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20161,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, aluminium, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Aluminio (latas de bebidas / resto): 0.040 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20162,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, compostables, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Envase compostable, 'Envases no SUP': 0.205 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20163,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee 2026, wood and cork, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2025/06/Ecoembes_Precios2026.pdf",
+   "source_label": "Ecoembes, Precios 2026, Envases domésticos (ecoembesempresas.com)",
+   "locator": "p.1 'Precios 2026 – Envases domésticos' table, row Madera y corcho: 0.030 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 19982,
+  "origin": "curated_reference",
+  "label": "Ecoembes household fee, PET, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "source_url": "https://ecoembesempresas.com/app/uploads/2026/08/Ecoembes_Precios2027.pdf",
+   "source_label": "Ecoembes, Precios 2027, Envases domésticos (ecoembesempresas.com)",
+   "label": "Ecoembes household fee 2027, PET trays and other rigid, per kg",
+   "locator": "p.1 Precios 2027 table, PET, 'Bandejas y otros rígidos': 0,682 €/kg"
+  },
+  "tag": "deep dive fees ES (2026-12-09b)"
+ },
+ {
+  "id": 20249,
+  "origin": "curated_reference",
+  "label": "Rinki fee, paper fibre packaging, class A, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.2, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Paperikuitupakkaukset, Luokka A, Kuluttajapakkaukset column: 0.0790 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20250,
+  "origin": "curated_reference",
+  "label": "Rinki fee, paper fibre packaging, class B, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.2, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Paperikuitupakkaukset, Luokka B, Kuluttajapakkaukset column: 0.1620 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20251,
+  "origin": "curated_reference",
+  "label": "Rinki fee, paper fibre packaging, class C, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.2, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Paperikuitupakkaukset, Luokka C, Kuluttajapakkaukset column: 0.2410 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20252,
+  "origin": "curated_reference",
+  "label": "Rinki fee, plastic packaging, class A, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.2, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Muovipakkaukset, Luokka A, Kuluttajapakkaukset column: 0.2140 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20253,
+  "origin": "curated_reference",
+  "label": "Rinki fee, plastic packaging, class B, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.2, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Muovipakkaukset, Luokka B, Kuluttajapakkaukset column: 0.2740 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20254,
+  "origin": "curated_reference",
+  "label": "Rinki fee, plastic packaging, class C, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.2, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Muovipakkaukset, Luokka C, Kuluttajapakkaukset column: 0.3600 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20255,
+  "origin": "curated_reference",
+  "label": "Rinki fee, metal packaging, class A, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.3, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Metallipakkaukset, Luokka A, Kuluttajapakkaukset column: 0.0290 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20256,
+  "origin": "curated_reference",
+  "label": "Rinki fee, metal packaging, class B, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.3, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Metallipakkaukset, Luokka B, Kuluttajapakkaukset column: 0.0440 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20257,
+  "origin": "curated_reference",
+  "label": "Rinki fee, metal packaging, class C, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.3, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Metallipakkaukset, Luokka C, Kuluttajapakkaukset column: 0.0630 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20258,
+  "origin": "curated_reference",
+  "label": "Rinki fee, glass, class A, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.3, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Lasipakkaukset, Luokka A, Kuluttajapakkaukset column: 0.0760 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20259,
+  "origin": "curated_reference",
+  "label": "Rinki fee, glass, class B, per kg",
+  "jurisdiction": "FI",
+  "action": "update",
+  "fields": {
+   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
+   "source_label": "Suomen Pakkaustuottajat Oy (Rinki), hinnasto 2026 (rinkiin.fi)",
+   "locator": "p.3, table 1 'Kierrätysmaksut, tarkka ilmoituslomake', Lasipakkaukset, Luokka B, Kuluttajapakkaukset column: 0.0970 €/kg"
+  },
+  "tag": "deep dive fees FI (2026-12-09b)"
+ },
+ {
+  "id": 20267,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, glass, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV01 'Glass', 2026 column: 0.0203 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20268,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, paper and cardboard, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV02 'Paper/cardboard (>85%)', 2026 column: 0.0389 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20269,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, beverage cartons, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV03 'Beverage cartons', 2026 column: 0.2810 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20270,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, steel, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV04 'Steel (>=50%)', 2026 column: 0.0396 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20271,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, aluminium, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV05 'Aluminium (>=50% and >=50 µm)', 2026 column: 0.0151 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20272,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, clear PET bottles, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV06 'PET bottles, transparent colourless or slightly blue', 2026 column: 0.2498 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20273,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, coloured PET bottles, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "label": "Valorlux fee, PET bottles transparent dark blue or green, per kg",
+   "locator": "p.1, row PV07 'PET bottles, transparent dark blue or green', 2026 column: 0.3739 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20274,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, other-colour PET bottles, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV08 'PET bottles, transparent other colours', 2026 column: 0.4857 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20275,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, opaque PET bottles, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV09 'PET bottles, opaque', 2026 column: 0.4871 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20276,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, PET trays, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV14d 'PET trays', 2026 column: 0.7806 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20277,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, HDPE rigid, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV10 'HDPE bottles, flasks and other rigid', 2026 column: 0.3058 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20278,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, PP rigid, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV12 'PP bottles, flasks and other rigid', 2026 column: 0.4279 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20279,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, PS rigid, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV13 'PS rigid (excl. EPS)', 2026 column: 0.4372 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20280,
+  "origin": "curated_reference",
+  "label": "Valorlux fee, PE film, per kg",
+  "jurisdiction": "LU",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.valorlux.lu/media/ea7f3361-3412-43cf-b63b-e93370830938/green-dot-tariffs-2027detailed.pdf",
+   "source_label": "Valorlux, Green Dot tariffs 2027 (detailed reporting), 2025-2027 columns (valorlux.lu)",
+   "locator": "p.1, row PV11 'PE films', 2026 column: 0.7120 €/kg"
+  },
+  "tag": "deep dive fees LU (2026-12-09b)"
+ },
+ {
+  "id": 20260,
+  "origin": "curated_reference",
+  "label": "Sociedade Ponto Verde fee, glass, per kg",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.pontoverde.pt/wp-content/uploads/2026/06/Tabela-VPV-2026.pdf",
+   "source_label": "Sociedade Ponto Verde, Tabela de Valores Ponto Verde (VPV) 2026 (pontoverde.pt)",
+   "locator": "p.1 'Fluxo Urbano', row Vidro, '2026 base' column: 0.0868 €/kg"
+  },
+  "tag": "deep dive fees PT (2026-12-09b)"
+ },
+ {
+  "id": 20261,
+  "origin": "curated_reference",
+  "label": "Sociedade Ponto Verde fee, paper and cardboard, per kg",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.pontoverde.pt/wp-content/uploads/2026/06/Tabela-VPV-2026.pdf",
+   "source_label": "Sociedade Ponto Verde, Tabela de Valores Ponto Verde (VPV) 2026 (pontoverde.pt)",
+   "locator": "p.1 'Fluxo Urbano', row Papel/Cartão, '2026 base' column: 0.3104 €/kg"
+  },
+  "tag": "deep dive fees PT (2026-12-09b)"
+ },
+ {
+  "id": 20262,
+  "origin": "curated_reference",
+  "label": "Sociedade Ponto Verde fee, beverage cartons, per kg",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.pontoverde.pt/wp-content/uploads/2026/06/Tabela-VPV-2026.pdf",
+   "source_label": "Sociedade Ponto Verde, Tabela de Valores Ponto Verde (VPV) 2026 (pontoverde.pt)",
+   "locator": "p.1 'Fluxo Urbano', row ECAL (cartão para alimentos líquidos), '2026 base' column: 0.5140 €/kg"
+  },
+  "tag": "deep dive fees PT (2026-12-09b)"
+ },
+ {
+  "id": 20263,
+  "origin": "curated_reference",
+  "label": "Sociedade Ponto Verde fee, steel, per kg",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.pontoverde.pt/wp-content/uploads/2026/06/Tabela-VPV-2026.pdf",
+   "source_label": "Sociedade Ponto Verde, Tabela de Valores Ponto Verde (VPV) 2026 (pontoverde.pt)",
+   "locator": "p.1 'Fluxo Urbano', row Aço, '2026 base' column: 0.5219 €/kg"
+  },
+  "tag": "deep dive fees PT (2026-12-09b)"
+ },
+ {
+  "id": 20264,
+  "origin": "curated_reference",
+  "label": "Sociedade Ponto Verde fee, aluminium, per kg",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.pontoverde.pt/wp-content/uploads/2026/06/Tabela-VPV-2026.pdf",
+   "source_label": "Sociedade Ponto Verde, Tabela de Valores Ponto Verde (VPV) 2026 (pontoverde.pt)",
+   "locator": "p.1 'Fluxo Urbano', row Alumínio, '2026 base' column: 0.0399 €/kg"
+  },
+  "tag": "deep dive fees PT (2026-12-09b)"
+ },
+ {
+  "id": 20265,
+  "origin": "curated_reference",
+  "label": "Sociedade Ponto Verde fee, plastics, all types, per kg",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.pontoverde.pt/wp-content/uploads/2026/06/Tabela-VPV-2026.pdf",
+   "source_label": "Sociedade Ponto Verde, Tabela de Valores Ponto Verde (VPV) 2026 (pontoverde.pt)",
+   "locator": "p.1 'Fluxo Urbano', row Filme plástico / PEAD / PET / PP / Outras embalagens de plástico / Termoformados PET / EPS, '2026 base' column: 0.5432 €/kg"
+  },
+  "tag": "deep dive fees PT (2026-12-09b)"
+ },
+ {
+  "id": 20266,
+  "origin": "curated_reference",
+  "label": "Sociedade Ponto Verde fee, wood, per kg",
+  "jurisdiction": "PT",
+  "action": "update",
+  "fields": {
+   "source_url": "https://www.pontoverde.pt/wp-content/uploads/2026/06/Tabela-VPV-2026.pdf",
+   "source_label": "Sociedade Ponto Verde, Tabela de Valores Ponto Verde (VPV) 2026 (pontoverde.pt)",
+   "locator": "p.1 'Fluxo Urbano', row Madeira, '2026 base' column: 0.0599 €/kg"
+  },
+  "tag": "deep dive fees PT (2026-12-09b)"
+ },
+ {
+  "id": 20035,
+  "origin": "curated_reference",
+  "label": "Plastic tax (MACSI), per kg",
+  "jurisdiction": "IT",
+  "action": "update",
+  "fields": {
+   "line_type": "product_tax",
+   "label": "L. 160/2019 plastic tax (MACSI), per kg of plastic",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Single-use plastic products that contain, protect, handle or deliver goods or food (incl. sheets, films, strips); compostable (EN 13432), medical devices and medicine packaging excluded",
+   "payer": "producer",
+   "payee_name": "Agenzia delle dogane e dei monopoli (ADM)",
+   "basis": "per_kg",
+   "amount": 0.45,
+   "currency": "EUR",
+   "effective_from": "2027-01-01",
+   "effective_to": null,
+   "status": "scheduled",
+   "source_label": "Legge 160/2019 art. 1 cc. 634-658; start date per L. 199/2025 art. 1 c. 125(a)",
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160~art1-com634",
+   "conditions": "Payer: domestic manufacturer, business buying from another EU state, or importer (c. 637). Quarterly declaration and payment by end of the following month (c. 641). Start 1 Jan 2027 (c. 652). The 2027 budget bill (A.C. 3174 art. 40 c. 1 a) would defer to 1 Jul 2027; not law on 9 Dec 2026.",
+   "locator": "L. 160/2019 art. 1 cc. 634, 637, 640, 641, 652"
+  },
+  "tag": "deep dive transit IT (2026-12-09b)"
+ }
+]

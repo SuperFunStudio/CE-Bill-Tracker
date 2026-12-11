@@ -119,13 +119,14 @@ h2.font-serif, h3.font-serif { font-weight: 600; }
 /* Page titles (founder, 2026-12-10; Figma: Roboto Serif ExtraLight, small caps, 1.86px tracking at 37px).
    Every page h1 takes this one class instead of font-serif + weight + tracking: ExtraLight small caps,
    tracked out 0.05em (the Figma 1.86px, kept proportional), and a hairline rule ending in a dot beneath.
-   Lowercase letters set as small capitals, so acronyms typed in capitals (EPR) stand a little taller.
+   All small caps (founder, 2026-12-10): capitals shrink too, so every letter, an opening capital or
+   an acronym like EPR included, stands the same height.
    Unlayered and h1-qualified so it beats both Tailwind's font-* utilities and the h1 weight above. */
 :root { --atlas-title-rule: var(--atlas-action); }
 h1.atlas-title, .atlas-title {
   font-family: var(--atlas-font-serif);
   font-weight: 200;
-  font-variant-caps: small-caps;
+  font-variant-caps: all-small-caps;
   font-variant-numeric: lining-nums;
   letter-spacing: 0.05em;
 }

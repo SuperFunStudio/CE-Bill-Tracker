@@ -200,7 +200,7 @@ export default function DashboardPage() {
 
         {/* Each role's engagement, side by side: the reader picks, nothing is pushed. */}
         <section className="space-y-3 border-t border-rule pt-6">
-          <h2 className="font-serif text-xl text-ink">Go further</h2>
+          <h2 className="atlas-heading text-2xl text-ink">Go further</h2>
           <div className="grid gap-px overflow-hidden rounded-lg border border-rule bg-rule md:grid-cols-3">
             {DOOR_IDS.map(id => {
               const o = DOORS[id].offer;
@@ -319,9 +319,9 @@ function Section({ title, more, children }: { title: string; more?: { href: stri
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="flex items-center gap-2.5 font-serif text-xl text-ink">
+        <h2 className="atlas-type flex items-center gap-2.5 text-2xl text-ink">
           {group && <span aria-hidden className={`h-1 w-5 rounded-full ${GROUPS[group].band}`} />}
-          {title}
+          <span className="atlas-heading">{title}</span>
         </h2>
         {more && <Link href={more.href} className="text-sm text-action hover:underline">{more.label} →</Link>}
       </div>
@@ -570,7 +570,7 @@ function DashboardLibrary() {
   if (!user) {
     return (
       <section className="space-y-2">
-        <h2 className="font-serif text-xl text-ink">Your library</h2>
+        <h2 className="atlas-heading text-2xl text-ink">Your library</h2>
         <p className="text-sm text-ink-muted">
           Star any law to follow it, and your tracked bills collect here.{' '}
           <button type="button" onClick={openAuth} className="text-action hover:underline">Sign in</button>{' '}
@@ -636,7 +636,7 @@ function ScopeAlerts() {
   return (
     <section className="space-y-3 rounded-lg border border-rule bg-raised p-4 sm:p-5">
       <div>
-        <h2 className="font-serif text-xl text-ink">Alerts for your products and markets</h2>
+        <h2 className="atlas-heading text-2xl text-ink">Alerts for your products and markets</h2>
         <p className="mt-1 text-sm text-ink-muted">
           An email when a bill on {summary} is introduced or changes status. We check every 30 minutes.
         </p>

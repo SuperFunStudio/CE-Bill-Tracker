@@ -204,13 +204,13 @@ function Card({ q, label, onPick, action, compact, children }: {
   const { title, line } = label;
   return (
     <div className={`group relative flex flex-col bg-raised transition-colors duration-[160ms] hover:bg-action-tint focus-within:bg-action-tint ${compact ? 'gap-2 p-4 sm:gap-3 sm:p-5' : 'gap-3 p-5'}`}>
-      <h3 className={`font-serif leading-snug text-ink ${compact ? 'text-xl sm:text-2xl' : 'text-2xl'}`}>
+      <h3 className={`atlas-type leading-snug text-ink ${compact ? 'text-xl sm:text-2xl' : 'text-2xl'}`}>
         <button
           type="button"
           onClick={() => onPick(q)}
           className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
         >
-          {title}
+          <span className="atlas-heading">{title}</span>
         </button>
       </h3>
       <p className={`text-[0.9375rem] leading-snug text-ink-muted ${compact ? 'hidden sm:block' : ''}`}>{line}</p>

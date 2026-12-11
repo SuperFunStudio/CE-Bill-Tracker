@@ -122,23 +122,44 @@ h2.font-serif, h3.font-serif { font-weight: 600; }
    All small caps (founder, 2026-12-10): capitals shrink too, so every letter, an opening capital or
    an acronym like EPR included, stands the same height.
    Unlayered and h1-qualified so it beats both Tailwind's font-* utilities and the h1 weight above. */
+/* Page titles (.atlas-title) and section headings (.atlas-heading): Roboto Serif ExtraLight in all small
+   caps, so every letter is the same height, letter-spaced 0.05em (Figma: 1.86px at 37px). Underlined just
+   below the letters by a thin blue rule that runs a short way past the last word and ends in a dot
+   (founder, 2026-12-10). A real text underline, so it hugs the words on every line of a wrapped title;
+   the ::after is the tail and dot, centered on the underline. Section headings take a lighter rule, 75%
+   of the title's. .atlas-type is the type alone, for a flex heading whose underline goes on an inner
+   span (text-decoration would break across flex gaps and skip buttons).
+   The rule is blue although blue marks what you can click (DESIGN.md): --atlas-title-rule is its own
+   variable so it can go ink-colored in one line. */
 :root { --atlas-title-rule: var(--atlas-action); }
-h1.atlas-title, .atlas-title {
+.atlas-title, .atlas-heading, .atlas-type {
   font-family: var(--atlas-font-serif);
   font-weight: 200;
   font-variant-caps: all-small-caps;
   font-variant-numeric: lining-nums;
   letter-spacing: 0.05em;
 }
-.atlas-title::after {
-  content: '';
-  display: block;
-  width: min(8.5em, 100%);   /* em = the title's size, so the rule scales with it */
-  height: 7px;
-  margin-top: 0.75rem;
-  background:
-    radial-gradient(circle at calc(100% - 3.5px) 50%, var(--atlas-title-rule) 3px, transparent 3.5px),
-    linear-gradient(var(--atlas-title-rule), var(--atlas-title-rule)) left center / calc(100% - 3.5px) 1.5px no-repeat;
+.atlas-title, .atlas-heading {
+  --rule-line: 1.5px;
+  --rule-dot: 7px;
+  --rule-gap: 0.14em;
+  text-decoration-line: underline;
+  text-decoration-color: var(--atlas-title-rule);
+  text-decoration-thickness: var(--rule-line);
+  text-underline-offset: var(--rule-gap);
+  text-decoration-skip-ink: none;
+}
+.atlas-heading { --rule-line: 1.125px; --rule-dot: 5.25px; }
+/* The tail and dot. The tail is a word joiner and a no-break space, so the heading's own underline runs
+   on past the last letter at the same weight, and the dot can never wrap onto a line of its own. The dot
+   is the pseudo-element's background, placed from the top of its inline box, which sits 0.922em above
+   the baseline in Roboto Serif (measured), so it lands centered on the underline. */
+.atlas-title::after, .atlas-heading::after {
+  content: '\2060\00a0';
+  padding-right: calc(var(--rule-dot) / 2);
+  padding-bottom: 0.2em;
+  background: radial-gradient(circle closest-side, var(--atlas-title-rule) 80%, transparent 100%)
+    right 0 top calc(0.922em + var(--rule-gap) + var(--rule-line) / 2 - var(--rule-dot) / 2) / var(--rule-dot) var(--rule-dot) no-repeat;
 }
 
 /* Deep-dive password screen (lib/deepDiveLock.ts). Locked by default, so the dive stays hidden before

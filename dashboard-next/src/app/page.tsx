@@ -530,7 +530,7 @@ export default function HomePage() {
           />
         </section>
         <section aria-labelledby="sample-title" className="mt-10">
-          <h2 id="sample-title" className="font-serif text-2xl text-ink">A sample result</h2>
+          <h2 id="sample-title" className="atlas-heading text-2xl text-ink">A sample result</h2>
           <Link
             href={`${deepDiveHref(SAMPLE_DEEP_DIVE)}?from=home`}
             onClick={() => track('cta_click', { entry_source: 'home_sample_deep_dive', slug: SAMPLE_DEEP_DIVE.slug })}
@@ -608,8 +608,8 @@ export default function HomePage() {
       <header id="atlas" className="scroll-mt-20 border-t border-rule pt-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="min-w-0">
-            <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl leading-tight text-ink sm:text-[1.75rem]">
-              <span>Laws and bills</span>
+            <h2 className="atlas-type flex flex-wrap items-baseline gap-x-3 text-2xl leading-tight text-ink sm:text-[1.75rem]">
+              <span className="atlas-heading">Laws and bills</span>
               {focusProduct && (
                 <>
                   <span aria-hidden className="font-sans font-extralight text-ink-subtle">·</span>

@@ -328,7 +328,7 @@ export function HeadlinesDeadlines({ deadlines, notices, compact = false, id = '
 }) {
   return (
     <section aria-labelledby={id}>
-      <h2 id={id} className={`font-serif leading-tight text-ink ${compact ? 'text-2xl' : 'text-4xl sm:text-5xl'}`}>
+      <h2 id={id} className={`atlas-heading leading-tight text-ink ${compact ? 'text-2xl' : 'text-4xl sm:text-5xl'}`}>
         Headlines <span className="italic text-ink-muted">&amp;</span> Deadlines
       </h2>
       <p className={`mt-1 text-ink-subtle ${compact ? 'text-sm' : 'text-lg'}`}>What moved, and what&rsquo;s due.</p>

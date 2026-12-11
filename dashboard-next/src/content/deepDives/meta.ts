@@ -33,3 +33,8 @@ export const deepDiveHref = (d: Pick<DeepDiveMeta, 'slug'>) => `/deep-dives/${d.
 
 /** The one the dashboard shows as the sample. */
 export const SAMPLE_DEEP_DIVE = CUPS_META;
+
+/** The site's "See a sample" links. ?sample=1 opens the sample dive past the password screen for that
+ *  visit only (lib/deepDiveLock.ts); a bare link to the same page, like the one Share copies, still asks. */
+export const sampleDeepDiveHref = (from: string) =>
+  `${deepDiveHref(SAMPLE_DEEP_DIVE)}?sample=1&from=${encodeURIComponent(from)}`;

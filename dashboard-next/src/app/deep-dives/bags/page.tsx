@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: `${BAGS.title} | Atlas Circular`,
   description: BAGS.description,
   alternates: { canonical: '/deep-dives/bags/' },
+  robots: { index: false, follow: false }, // behind the client password screen (lib/deepDiveLock.ts)
   openGraph: { images: [OG_IMAGE], title: BAGS.title, description: BAGS.description, url: '/deep-dives/bags/', type: 'article' },
 };
 

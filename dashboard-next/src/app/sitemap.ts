@@ -12,10 +12,7 @@ const STATIC_PATHS = [
   '/about/',
   '/work-with-us/',
   '/producer-check/',
-  '/deep-dives/',
-  '/deep-dives/cups/',
-  '/deep-dives/bags/',
-  '/deep-dives/transit/',
+  '/deep-dives/', // the dives themselves sit behind a password screen and are noindex
   '/faq/',
   '/methodology/',
   '/compliance/',

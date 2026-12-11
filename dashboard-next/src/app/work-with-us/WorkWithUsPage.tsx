@@ -10,7 +10,7 @@ import {
 } from '@/lib/tiers';
 import { track } from '@/lib/analytics';
 import type { PlanInterest } from '@/lib/api';
-import { SAMPLE_DEEP_DIVE, deepDiveHref } from '@/content/deepDives/meta';
+import { SAMPLE_DEEP_DIVE, sampleDeepDiveHref } from '@/content/deepDives/meta';
 
 // Who you'd be talking to, named beside the call button (review, 2026-12-09). No photo (founder).
 function FounderNote() {
@@ -98,7 +98,7 @@ export default function WorkWithUsPage() {
             <ul className="space-y-2 mb-4 flex-1">{e.features.map(feat)}</ul>
             {/* A sample deliverable beside each offer: the published cups deep dive. */}
             <Link
-              href={`${deepDiveHref(SAMPLE_DEEP_DIVE)}?from=work_with_us`}
+              href={sampleDeepDiveHref('work_with_us')}
               onClick={() => track('cta_click', { entry_source: `work_sample_${e.interest}`, slug: SAMPLE_DEEP_DIVE.slug })}
               className="mb-4 text-sm text-action hover:underline"
             >

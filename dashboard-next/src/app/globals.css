@@ -140,6 +140,13 @@ h1.atlas-title, .atlas-title {
     linear-gradient(var(--atlas-title-rule), var(--atlas-title-rule)) left center / calc(100% - 3.5px) 1.5px no-repeat;
 }
 
+/* Deep-dive password screen (lib/deepDiveLock.ts). Locked by default, so the dive stays hidden before
+   any script runs; <html data-dd-unlocked> (set by the pre-paint script or the form) swaps the form for
+   the dive; <article data-dd-open> does the same for one dive opened from a "See a sample" link.
+   Hiding only, never restoring a display value, so each element keeps its own layout. */
+html:not([data-dd-unlocked]) article:not([data-dd-open]) .dd-gate-content { display: none !important; }
+html[data-dd-unlocked] .dd-gate-form, article[data-dd-open] .dd-gate-form { display: none !important; }
+
 /* Visible keyboard focus for every interactive element. Mouse clicks don't trigger
    :focus-visible, so this only shows for keyboard/AT users. */
 @layer base {

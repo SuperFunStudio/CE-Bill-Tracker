@@ -23,7 +23,7 @@ import { ObligatedByMarket, answersSummary } from '@/components/producer/Obligat
 import { useProducerResult } from '@/components/producer/useProducerResult';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { RequestDeepDive } from '@/components/deepDive/DeepDiveClient';
-import { SAMPLE_DEEP_DIVE, deepDiveHref } from '@/content/deepDives/meta';
+import { SAMPLE_DEEP_DIVE, sampleDeepDiveHref } from '@/content/deepDives/meta';
 import { regionLabel } from '@/components/insights/RegionFilter';
 import { FEE_MAGNITUDE } from '@/data/designGuideFees';
 import { DASHBOARD_CARDS, QuestionCards, deadlinePlace, scopeLevers, useScopeDeadlines, type QuestionId } from '@/components/scope/QuestionCards';
@@ -546,7 +546,7 @@ function DeepDivesTab() {
         <div className="flex flex-wrap items-center gap-3">
           <RequestDeepDive slug="dashboard" where="dashboard" />
           <Link
-            href={`${deepDiveHref(SAMPLE_DEEP_DIVE)}?from=dashboard`}
+            href={sampleDeepDiveHref('dashboard')}
             onClick={() => track('cta_click', { entry_source: 'dashboard_deep_dive_sample', slug: SAMPLE_DEEP_DIVE.slug })}
             className="text-sm font-semibold text-action hover:underline"
           >

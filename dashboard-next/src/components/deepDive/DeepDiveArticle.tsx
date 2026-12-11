@@ -3,6 +3,9 @@
 // as CSV; the file is built here, on the server, from the same blocks the page renders.
 import Link from 'next/link';
 import type { Block, DeepDive, Para } from '@/content/deepDives/types';
+import { DEEP_DIVE_KEY, DEEP_DIVE_OPEN_ATTR, DEEP_DIVE_STORAGE, DEEP_DIVE_UNLOCKED_ATTR } from '@/lib/deepDiveLock';
+import { SAMPLE_DEEP_DIVE } from '@/content/deepDives/meta';
+import { DeepDiveUnlockForm } from './DeepDiveUnlockForm';
 import { BagCoverageChart, BagThicknessChart, BagTimeline, CupFeesChart, CupTimeline, TransitTimeline, figureCsv, type CsvTable } from './figures';
 
 const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': BagTimeline, 'bag-coverage': BagCoverageChart, 'bag-thickness': BagThicknessChart, 'transit-timeline': TransitTimeline } as const;
@@ -122,7 +125,21 @@ function BlockView({ block, slug, csvName }: { block: Block; slug: string; csvNa
   }
 }
 
+// Runs inside the <article> before anything paints (see lib/deepDiveLock.ts): sets <html data-dd-unlocked>
+// if this browser already holds the current key, and on the sample dive opened from a "See a sample" link
+// (?sample=1) marks just this <article data-dd-open>. The sample test mirrors isSampleVisit().
+function unlockPrepaint(slug: string): string {
+  const stored = `if(localStorage.getItem(${JSON.stringify(DEEP_DIVE_STORAGE)})===${JSON.stringify(DEEP_DIVE_KEY)})document.documentElement.setAttribute(${JSON.stringify(DEEP_DIVE_UNLOCKED_ATTR)},'');`;
+  const sample = slug === SAMPLE_DEEP_DIVE.slug
+    ? `if(new URLSearchParams(location.search).get('sample')==='1')document.currentScript.parentElement.setAttribute(${JSON.stringify(DEEP_DIVE_OPEN_ATTR)},'');`
+    : '';
+  return `try{${sample}${stored}}catch(e){}`;
+}
+
 export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
+  // Without a key (local `next dev` with no DEEP_DIVE_PASSWORD) there is no gate.
+  const gated = Boolean(DEEP_DIVE_KEY);
+  const lockedClass = gated ? 'dd-gate-content' : '';
   const sections = dive.blocks.filter((b): b is Extract<Block, { k: 'h' }> => b.k === 'h' && b.level === 2);
   // CSV file names: the section a table or chart sits under, numbered when a section has several.
   const csvNames: (string | undefined)[] = [];
@@ -139,7 +156,11 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
   }
   const date = new Date(`${dive.published}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return (
-    <article className="page measure space-y-8 py-10">
+    // suppressHydrationWarning: the pre-paint script may add data-dd-open before React hydrates.
+    <article className="page measure space-y-8 py-10" suppressHydrationWarning>
+      {/* Password screen (lib/deepDiveLock.ts). Runs before anything paints, so a returning visitor who
+          has unlocked never sees the form flash. */}
+      {gated && <script dangerouslySetInnerHTML={{ __html: unlockPrepaint(dive.slug) }} />}
       <DeepDiveTracker slug={dive.slug} />
       <header className="space-y-3">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
@@ -147,12 +168,19 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
         </p>
         <h1 className="atlas-title text-[1.875rem] leading-[1.15] text-ink sm:text-[2.25rem]">{dive.title}</h1>
         <p className="max-w-[72ch] text-base leading-relaxed text-ink-muted">{dive.description}</p>
-        <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className={`flex flex-wrap items-center gap-2 pt-1 ${lockedClass}`}>
           <ShareDeepDive slug={dive.slug} title={dive.title} />
           <AskAboutDeepDive slug={dive.slug} where="top" label="Questions? Get in touch" />
         </div>
       </header>
 
+      {gated && (
+        <section aria-label="Password" className="dd-gate-form">
+          <DeepDiveUnlockForm slug={dive.slug} />
+        </section>
+      )}
+
+      <div className={`space-y-8 ${lockedClass}`}>
       <nav aria-label="On this page" className="rounded-lg border border-rule bg-raised p-4">
         <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">On this page</p>
         <ol className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
@@ -176,6 +204,7 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
         <p className="text-base text-ink">Questions on this deep dive?</p>
         <AskAboutDeepDive slug={dive.slug} where="bottom" />
       </section>
+      </div>
     </article>
   );
 }

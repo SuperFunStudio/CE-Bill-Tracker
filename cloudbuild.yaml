@@ -269,6 +269,7 @@ steps:
     id: build-dashboard-next
     waitFor: [deploy-api]
     entrypoint: bash
+    secretEnv: ['DEEP_DIVE_PASSWORD']  # deep-dive password screen; next.config.mjs hashes it
     args:
       - -c
       - |
@@ -295,5 +296,7 @@ steps:
 # The Cloud Build SA needs roles/secretmanager.secretAccessor on SIGNALSCOUT_DB_PASSWORD.
 availableSecrets:
   secretManager:
+    - versionName: projects/${_PROJECT_ID}/secrets/DEEP_DIVE_PASSWORD/versions/latest
+      env: 'DEEP_DIVE_PASSWORD'
     - versionName: projects/${_PROJECT_ID}/secrets/SIGNALSCOUT_DB_PASSWORD/versions/latest
       env: 'DB_PASSWORD'

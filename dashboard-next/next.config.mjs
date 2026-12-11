@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,10 +29,23 @@ function bakedSiteCounts() {
   }
 }
 
+// Deep-dive password screen (src/lib/deepDiveLock.ts). The shared password comes from DEEP_DIVE_PASSWORD
+// (Secret Manager in Cloud Build, .env.local on a laptop); only its salted SHA-256 is inlined into the
+// site. A production build without it FAILS rather than shipping the dives with no screen. `next dev`
+// without it just shows the dives open.
+function deepDiveKey() {
+  const password = (process.env.DEEP_DIVE_PASSWORD ?? '').trim();
+  if (!password) {
+    if (isDev) return '';
+    throw new Error('DEEP_DIVE_PASSWORD is not set: the deep-dive password screen needs it (see src/lib/deepDiveLock.ts).');
+  }
+  return createHash('sha256').update(`atlas-deep-dive:${password}`).digest('hex'); // salt = DEEP_DIVE_SALT
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   ...(isDev ? {} : { output: 'export' }),
-  env: { NEXT_PUBLIC_SITE_COUNTS: bakedSiteCounts() },
+  env: { NEXT_PUBLIC_SITE_COUNTS: bakedSiteCounts(), NEXT_PUBLIC_DEEP_DIVE_KEY: deepDiveKey() },
   trailingSlash: true,
   images: { unoptimized: true },
   ...(isDev && {

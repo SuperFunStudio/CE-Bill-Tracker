@@ -29,7 +29,7 @@ import { FEE_MAGNITUDE } from '@/data/designGuideFees';
 import { DASHBOARD_CARDS, QuestionCards, deadlinePlace, leverHeadline, scopeLevers, useBillLevers, useScopeDeadlines, type QuestionId } from '@/components/scope/QuestionCards';
 import { useRouter } from 'next/navigation';
 import { DOORS, DOOR_IDS, DOORS_LAYOUT, type DoorId } from '@/lib/doors';
-import { isEmptyScope, packagingInScope, type Scope } from '@/lib/scope';
+import { inScope, isEmptyScope, packagingInScope, type Scope } from '@/lib/scope';
 import { PACKAGING_STREAMS, STREAMS, streamLabel } from '@/lib/producerProfile';
 import { formatDate, formatInstrumentType, formatStatusLabel } from '@/lib/utils';
 import { formatCount } from '@/lib/format';
@@ -37,7 +37,7 @@ import { track } from '@/lib/analytics';
 import type { BillSummary, DeadlineSummary } from '@/lib/types';
 import { BindsTag, deadlineHeadline } from '@/components/compliance/DeadlineBinds';
 import {
-  BillLink, BillOpenerContext, FeesForScope, IN_FORCE, ProducerLawsByMarket, activityDate, useScopeBills, where,
+  BillLink, BillOpenerContext, FeesForScope, IN_FORCE, ProducerLawsByMarket, activityDate, producerLaws, useScopeBills, where,
 } from '@/components/scope/ScopeLawTables';
 
 const ENDED = new Set(['failed', 'vetoed', 'repealed', 'dead', 'tabled', 'withdrawn', 'expired']);
@@ -81,7 +81,7 @@ export default function DashboardPage() {
   const [offer, setOffer] = useState<DoorId | null>(null);
   const [modalBill, setModalBill] = useState<BillSummary | null>(null);
   const [tab, setTab] = useState<TabId>('owe');
-  const tabsRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLElement>(null);
   const router = useRouter();
 
   // The same laws Producer Check and the onboarding read (useScopeBills), so the three agree.
@@ -161,9 +161,7 @@ export default function DashboardPage() {
           }}
         />
 
-        <div ref={tabsRef} className="scroll-mt-4">
-          <TabBar current={tab} onPick={t => openTab(t, 'tab')} />
-        </div>
+        <TabBar barRef={tabsRef} current={tab} onPick={t => openTab(t, 'tab')} />
 
         <GroupContext.Provider value={current.group}>
           <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="min-h-[16rem]">
@@ -243,10 +241,13 @@ export default function DashboardPage() {
 }
 
 /**
- * The tab bar: one row, grouped by role (each group under its color band and name), sticky at the top
- * of the scroll area, scrolling sideways on a phone with the current tab kept in view.
+ * The tab bar: one row, grouped by role (each group under its color band and name), pinned to the top of
+ * the page's scroll area (<main>, which starts under the site header) once scrolled to (founder,
+ * 2026-12-12: it had stopped sticking because a wrapper div, there only to scroll to it, was its whole
+ * sticky range; it must stay a direct child of the page column). Scrolls sideways on a phone with the
+ * current tab kept in view.
  */
-function TabBar({ current, onPick }: { current: TabId; onPick: (t: TabId) => void }) {
+function TabBar({ current, onPick, barRef }: { current: TabId; onPick: (t: TabId) => void; barRef?: React.Ref<HTMLElement> }) {
   const listRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const list = listRef.current;
@@ -259,7 +260,11 @@ function TabBar({ current, onPick }: { current: TabId; onPick: (t: TabId) => voi
   }, [current]);
   const groups = (Object.keys(GROUPS) as GroupId[]).map(g => ({ g, tabs: TABS.filter(t => t.group === g) }));
   return (
-    <nav aria-label="Dashboard sections" className="sticky top-0 z-20 -mx-4 border-b border-rule bg-bg/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
+    <nav
+      ref={barRef}
+      aria-label="Dashboard sections"
+      className="sticky top-0 z-30 -mx-4 border-b border-rule bg-bg/95 px-4 backdrop-blur sm:-mx-6 sm:px-6"
+    >
       <div ref={listRef} role="tablist" className="flex items-end gap-4 overflow-x-auto pb-2 pt-2 [scrollbar-width:none]">
         {groups.map(({ g, tabs }) => (
           <div key={g} className="shrink-0" role="presentation">
@@ -342,11 +347,65 @@ interface ViewProps {
 
 /** Who owes: the cited obligated producer for packaging (with the follow-ups a rule turns on), and the
  *  producer responsibility laws for every other product. Parts with nothing to show are left out. */
-function OweTab({ mine, loading, onAnswer }: ViewProps & { onAnswer: (patch: Partial<Scope>) => void }) {
+/**
+ * A product's packaging is its own obligation (founder, 2026-12-12, checked against the laws): the EU
+ * Packaging Regulation gives producers EPR for "packaging, including packaging of packaged products"
+ * (Regulation (EU) 2025/40, Art. 45(1)), and Oregon (ORS 459A.866), California (PRC 42041(w)) and
+ * Colorado (C.R.S. 25-17-703(30)) make the brand owner of the packaged item its packaging's producer.
+ * So a reader who named electronics or textiles but not packaging is shown the packaging laws in their
+ * markets, with one step to add packaging to their products.
+ */
+function YourPackaging({ all, onAnswer }: { all: BillSummary[]; onAnswer: (patch: Partial<Scope>) => void }) {
+  const { scope } = useScope();
+  const packagingMaterials = STREAMS.consumer_packaging.materials as readonly string[];
+  const laws = useMemo(() => {
+    const asPackaging: Scope = { ...scope, streams: ['consumer_packaging'], materials: [...packagingMaterials] };
+    return producerLaws(all.filter(b => inScope(b, asPackaging)));
+  }, [all, scope, packagingMaterials]);
+  const markets = useMemo(() => new Set(laws.map(where)).size, [laws]);
+  const ppwr = useMemo(() => all.find(b => b.region === 'EU' && b.bill_number === '32025R0040') ?? null, [all]);
+  if (laws.length === 0) return null;
+  const products = scope.streams.map(streamLabel).join(', ').toLowerCase();
+  return (
+    <section aria-labelledby="your-packaging" className="space-y-2 rounded-lg border border-rule bg-surface p-4">
+      <h3 id="your-packaging" className="font-serif text-lg text-ink">Your packaging is a separate obligation</h3>
+      <p className="text-sm text-ink-muted">
+        The boxes, wrapping and shipping materials around your {products} fall under packaging laws too, usually
+        with their own registration and producer organization.{' '}
+        <span className="text-ink">
+          {formatCount(laws.length)} packaging producer responsibility {laws.length === 1 ? 'law is' : 'laws are'} in force
+          in {formatCount(markets)} of your {markets === 1 ? 'market' : 'markets'}.
+        </span>
+      </p>
+      <p className="text-xs text-ink-subtle">
+        Whoever sells a product under their own brand is usually the producer of its packaging too:{' '}
+        {ppwr ? <BillLink bill={ppwr}>the EU Packaging Regulation</BillLink> : 'the EU Packaging Regulation'} (Art. 45)
+        covers &ldquo;packaging of packaged products&rdquo;, and Oregon, California and Colorado name the brand owner of
+        the packaged item.
+      </p>
+      <button
+        type="button"
+        onClick={() => {
+          track('cta_click', { entry_source: 'dashboard_add_packaging' });
+          onAnswer({
+            streams: [...scope.streams, 'consumer_packaging'],
+            materials: [...new Set([...scope.materials, ...packagingMaterials])],
+          });
+        }}
+        className="text-sm font-semibold text-action hover:underline"
+      >
+        Add packaging to your products →
+      </button>
+    </section>
+  );
+}
+
+function OweTab({ mine, loading, onAnswer, byId }: ViewProps & { onAnswer: (patch: Partial<Scope>) => void }) {
   const { scope } = useScope();
   const result = useProducerResult(scope);
   const packaging = packagingInScope(scope);
   const others = scope.streams.filter(s => !PACKAGING_STREAMS.includes(s));
+  const allBills = useMemo(() => [...byId.values()], [byId]);
   const otherMaterials = others.flatMap(s => STREAMS[s].materials as readonly string[]);
   return (
     <div className="space-y-8">
@@ -370,6 +429,7 @@ function OweTab({ mine, loading, onAnswer }: ViewProps & { onAnswer: (patch: Par
       {!packaging && !loading && !mine.some(b => IN_FORCE.has(b.status ?? '')) && (
         <p className="text-sm text-ink-muted">No laws in force for your products and markets yet.</p>
       )}
+      {!packaging && scope.role !== 'recycler' && !loading && <YourPackaging all={allBills} onAnswer={onAnswer} />}
     </div>
   );
 }

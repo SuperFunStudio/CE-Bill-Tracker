@@ -23,7 +23,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.alerts.applinks import DASHBOARD_URL, bill_url, state_url
-from app.alerts.email_shell import render_shell
+from app.alerts.email_shell import render_shell, section_heading
 from app.alerts.digest import (
     _ACCENT,
     _INK,
@@ -237,9 +237,7 @@ def render_onboarding_html(content: OnboardingContent) -> str:
         else:
             state_str = "all 50 states"
         follows = f"""
-    <h2 style="font:bold 14px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;color:{_INK};
-        border-bottom:1px solid rgba(26,26,46,0.25);padding-bottom:6px;margin:26px 0 8px;">
-      You also follow</h2>
+    {section_heading('You also follow', '26px 0 8px')}
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0;">
       <strong>{topic_str}</strong> in {state_str} — you'll get these updates in the same alerts.</p>"""
 

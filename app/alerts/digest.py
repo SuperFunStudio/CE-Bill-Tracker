@@ -517,6 +517,7 @@ from app.alerts.email_shell import (  # noqa: E402  (re-export for downstream em
     _RULE,
     _SERIF,
     render_shell,
+    section_heading,
 )
 from app.alerts.email_shell import DASHBOARD_URL as _DASHBOARD_URL
 
@@ -652,7 +653,6 @@ def _section(heading: str, rows: str, overflow: int = 0, campaign: str | None = 
             "view all in the dashboard</a>.</p>"
         )
     return f"""
-  <h2 style="font:bold 15px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;color:{_INK};
-      border-bottom:1px solid rgba(26,26,46,0.25);padding-bottom:6px;margin:26px 0 2px;">{heading}</h2>
+  {section_heading(heading, '26px 0 4px')}
   <table style="width:100%;border-collapse:collapse;">{rows}
   </table>{more}"""

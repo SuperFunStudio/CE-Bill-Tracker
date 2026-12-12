@@ -48,7 +48,7 @@ from app.alerts.digest import (
     topic_label,
 )
 from app.alerts.applinks import bill_url, substack_url
-from app.alerts.email_shell import _ENACTED, cta_button, render_shell
+from app.alerts.email_shell import _ENACTED, cta_button, render_shell, section_heading
 from app.alerts.unsubscribe import confirm_url, unsubscribe_url
 from app.config import settings
 from app.models import AlertSubscription, Bill
@@ -522,8 +522,7 @@ def _standings_table(rows: list[StandingRow]) -> str:
 
 def _section(heading: str, inner: str) -> str:
     return f"""
-  <h2 style="font:bold 15px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;color:{_INK};
-      border-bottom:1px solid rgba(26,26,46,0.25);padding-bottom:6px;margin:26px 0 4px;">{heading}</h2>
+  {section_heading(heading, '26px 0 4px')}
   {inner}"""
 
 
@@ -690,9 +689,7 @@ def render_welcome_html(
         padding:10px 14px;background:{_PAPER};border-left:3px solid {_RULE};">
       <strong>Your watch list</strong> · {scope_line}</p>
     {body}
-    <h2 style="font:bold 15px {_SERIF};text-transform:uppercase;letter-spacing:0.06em;color:{_INK};
-        border-bottom:1px solid rgba(26,26,46,0.25);padding-bottom:6px;margin:28px 0 8px;">
-      What lands in your inbox next</h2>
+    {section_heading('What lands in your inbox next', '28px 0 8px')}
     <p style="font:15px {_SERIF};color:{_INK_SOFT};line-height:1.6;margin:0 0 14px;">
       That's the catch-up — from here it's only fresh movement: a new bill matching
       <strong>{_topics_summary(sub)}</strong>{mat_html} in

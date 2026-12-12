@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { track } from '@/lib/analytics';
 import { isEmptyScope } from '@/lib/scope';
@@ -48,8 +48,15 @@ export function DoorsHome({ onCheck, onBrowse }: { onCheck: () => void; onBrowse
     <section aria-labelledby="home-headline" className="pb-10 pt-8 sm:pt-12">
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
         <div>
-          <h1 id="home-headline" className="max-w-[22ch] atlas-title text-[2.25rem] leading-[1.1] text-ink sm:text-[3rem]">
-            {HERO_HEADLINE}
+          {/* EPR in Regular against the ExtraLight small caps, so the subject stands out (founder,
+              2026-12-12). Sized so the balanced wrap never leaves one word on a line. */}
+          <h1 id="home-headline" className="max-w-[26ch] atlas-title text-[2rem] leading-[1.12] text-ink sm:text-[2.625rem]">
+            {HERO_HEADLINE.split('EPR').map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && <span className="font-normal">EPR</span>}
+                {part}
+              </Fragment>
+            ))}
           </h1>
           <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-muted">{HERO_LINE}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">

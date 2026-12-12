@@ -13,11 +13,16 @@ import type { PlanInterest } from '@/lib/api';
 import { SAMPLE_DEEP_DIVE, sampleDeepDiveHref } from '@/content/deepDives/meta';
 
 // Who you'd be talking to, named beside the call button (review, 2026-12-09). No photo (founder).
+// A title, not one former role (founder, 2026-12-12); no clients named (they haven't approved it).
+// The About page carries the full background.
 function FounderNote() {
   return (
     <span className="text-sm leading-tight">
       with <Link href="/about" className="font-semibold text-ink hover:underline">Kenny Arnold</Link>
-      <span className="block text-xs text-ink-subtle">Founder. Formerly Senior Manager, Ellen MacArthur Foundation</span>
+      <span className="block text-xs text-ink-subtle">
+        Circular economy strategist. Read more about his expertise on{' '}
+        <Link href="/about" className="text-action hover:underline">About</Link>
+      </span>
     </span>
   );
 }

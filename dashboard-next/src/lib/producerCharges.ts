@@ -207,6 +207,23 @@ export function sourceTag(line: ChargeLine): string {
 }
 
 /** "€0.177/kg", "up to €200,000", "PLN 0.20 per item". */
+/** Rates by weight and each one's factor to a metric tonne. A law's own unit is kept ("$0.40 per
+ *  pound", a US "ton" of 2,000 lb) and the per-tonne equivalent shown beside it (founder, 2026-12-12:
+ *  per-pound rates had been filed as per tonne and shown about 2,200 times too low). */
+export const TO_PER_TONNE: Record<string, number> = {
+  per_kg: 1000, per_tonne: 1, per_lb: 2204.62262, per_short_ton: 1.10231131,
+  per_ton: 1, // fee-amount rows: per_ton is a metric tonne
+};
+
+/** "≈ $882/t" for a rate stated per pound or per short ton; '' for any other basis. */
+export function perTonneEquivalent(amount: number | null | undefined, basis: string | null | undefined, currency: string | null | undefined): string {
+  if (!amount || !basis || (basis !== 'per_lb' && basis !== 'per_short_ton')) return '';
+  const v = amount * TO_PER_TONNE[basis];
+  const sym: Record<string, string> = { USD: '$', EUR: '€', GBP: '£', CAD: 'C$' };
+  const s = v.toLocaleString('en-US', { maximumFractionDigits: v >= 100 ? 0 : 2 });
+  return `≈ ${sym[currency ?? ''] ?? `${currency ?? ''} `}${s}/t`;
+}
+
 export function formatCharge(line: ChargeLine): string {
   const cur = line.currency ?? '';
   const sym: Record<string, string> = { EUR: '€', GBP: '£', USD: '$', JPY: '¥', INR: '₹', CLF: 'UF ' };
@@ -218,14 +235,15 @@ export function formatCharge(line: ChargeLine): string {
     return sym[cur] ? `${v < 0 ? '−' : ''}${sym[cur]}${s.replace('-', '')}` : `${cur} ${s}`.trim();
   };
   const unit: Record<string, string> = {
-    per_kg: '/kg', per_tonne: '/t', per_unit: ' per item', per_order: ' per order', flat_annual: ' a year',
+    per_kg: '/kg', per_tonne: '/t', per_lb: '/lb', per_short_ton: ' per short ton', per_unit: ' per item', per_order: ' per order', flat_annual: ' a year',
     percent_revenue: '% of revenue', percent_value: '% of value',
   };
   const u = unit[line.basis] ?? '';
   if (line.basis === 'percent_revenue' || line.basis === 'percent_value') {
     return line.amount != null ? `${line.amount}${u}` : 'Rate not stated';
   }
-  if (line.amount != null) return `${money(line.amount)}${u}`;
+  const eq = (v: number | null | undefined) => { const e = perTonneEquivalent(v, line.basis, cur); return e ? ` (${e})` : ''; };
+  if (line.amount != null) return `${money(line.amount)}${u}${eq(line.amount)}`;
   if (line.amount_min != null && line.amount_max != null) return `${money(line.amount_min)}–${money(line.amount_max)}${u}`;
   if (line.amount_max != null) return `up to ${money(line.amount_max)}`;
   return '—';
@@ -235,7 +253,7 @@ export function formatCharge(line: ChargeLine): string {
  *  with volume), then flat fees, then lines with no published rate. Stable otherwise. */
 export function compactOrder(lines: ChargeLine[]): ChargeLine[] {
   const rank = (l: ChargeLine) =>
-    !isPriced(l) ? 2 : ['per_kg', 'per_tonne', 'per_unit', 'per_order'].includes(l.basis) ? 0 : 1;
+    !isPriced(l) ? 2 : ['per_kg', 'per_tonne', 'per_lb', 'per_short_ton', 'per_unit', 'per_order'].includes(l.basis) ? 0 : 1;
   return lines.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(x => x.l);
 }
 
@@ -328,7 +346,8 @@ export function estimateBill(receipt: Receipt, it: EstimateItem, units: number, 
     if (!c) continue;
     let value: number | null = null;
     let exact = true;
-    const perMass = l.basis === 'per_kg' ? l.amount * kg : l.basis === 'per_tonne' ? (l.amount / 1000) * kg : null;
+    const toTonne = l.basis === 'per_unit' ? undefined : TO_PER_TONNE[l.basis];
+    const perMass = toTonne != null && l.basis !== 'per_ton' ? ((l.amount * toTonne) / 1000) * kg : null;
     // A stand-in rate competes with the exact rate in the same group (item or material), never adds to it:
     // Refashion's trousers rate stands in for jeans only where no jeans rate exists.
     const itemFallback = it.item != null && (FALLBACK[it.item] ?? []).includes(c);

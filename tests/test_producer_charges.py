@@ -8,8 +8,9 @@ from app.synthesis import producer_charges as pc
 _MIGRATION = Path(__file__).resolve().parents[1] / "alembic" / "versions" / "057_producer_charge.py"
 
 
-def _migration():
-    spec = importlib.util.spec_from_file_location("m057", _MIGRATION)
+def _migration(name: str | None = None):
+    path = _MIGRATION if name is None else _MIGRATION.with_name(name)
+    spec = importlib.util.spec_from_file_location(f"m{path.name[:3]}", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -20,7 +21,8 @@ def test_vocabulary_matches_migration():
     assert set(m.LINE_TYPES) == set(pc.LINE_TYPES)
     assert set(m.PAYERS) == set(pc.PAYERS)
     assert set(m.CATEGORIES) == set(pc.CATEGORIES)
-    assert set(m.BASES) == set(pc.BASES)
+    # Migration 060 widened the basis check (per_lb, per_short_ton); the code's list matches the widest.
+    assert set(_migration("060_charge_imperial_bases.py").NEW) == set(pc.BASES)
     assert set(m.ORIGINS) == set(pc.ORIGINS)
     assert set(m.STATUSES) == set(pc.STATUSES)
     assert set(m.CONFIDENCE) == set(pc.CONFIDENCE)

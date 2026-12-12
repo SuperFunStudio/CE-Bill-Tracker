@@ -36,6 +36,8 @@ const STATE_LABEL: Record<CostState, string> = {
 };
 const BASIS_LABEL: Record<string, string> = {
   per_ton: 'per tonne',
+  per_short_ton: 'per short ton',
+  per_lb: 'per lb',
   per_unit: 'per unit',
   flat: 'flat',
   percent_revenue: '% of revenue',

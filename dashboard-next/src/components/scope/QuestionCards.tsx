@@ -5,8 +5,10 @@
 // data (the bill list and the deadline feed) except the fee-gap example, which is one fixed, sourced
 // published rate.
 import { useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { fetchBillLevers } from '@/lib/api';
 import { useDeadlines, useDeadlineStats } from '@/hooks/useDeadlines';
-import { deadlineInScope, scopeJurisdictionCodes, type Scope } from '@/lib/scope';
+import { deadlineInScope, packagingInScope, scopeJurisdictionCodes, type Scope } from '@/lib/scope';
 import { formatDate } from '@/lib/utils';
 import { formatCount } from '@/lib/format';
 import { jurisdiction } from '@/components/home/HeadlinesDeadlines';
@@ -14,7 +16,7 @@ import { deadlineHeadline } from '@/components/compliance/DeadlineBinds';
 import { TEASER_LEVERS, type TeaserLever } from '@/data/designGuideTeaser';
 import { FEE_MAGNITUDE } from '@/data/designGuideFees';
 import { inRegions, productSummary } from '@/components/scope/SiteScopeBar';
-import { producerLaws, where } from '@/components/scope/ScopeLawTables';
+import { IN_FORCE, instrumentsOf, producerLaws, where } from '@/components/scope/ScopeLawTables';
 import type { BillSummary, DeadlineParams, DeadlineSummary } from '@/lib/types';
 
 export type QuestionId = 'owe' | 'next' | 'change';
@@ -102,14 +104,72 @@ export function deadlinePlace(d: DeadlineSummary, byId: Map<number, BillSummary>
 // ── Design levers for a scope ───────────────────────────────────────────────────────────────────
 
 /** The Design Guide's levers ranked by how many of these laws carry them (unscoped: the whole guide). */
-export function scopeLevers(mine: BillSummary[], scoped: boolean, max = 4): { l: TeaserLever; n: number }[] {
-  const ids = new Set(mine.map(b => b.id));
+/** Requirements that are a design lever in themselves. The guide's levers were drawn from a sample of
+ *  mostly packaging law, so for electronics, textiles and the rest their source laws barely touch the
+ *  scope: a right-to-repair law in the reader's markets counts toward the repair lever even though it
+ *  isn't one of the guide's sources (founder, 2026-12-12). */
+const INSTRUMENT_LEVER: Record<string, string> = {
+  right_to_repair: 'repairability_durability',
+  recycled_content: 'recycled_content',
+  labeling: 'labeling_marking',
+  chemical_restriction: 'toxics_elimination',
+};
+
+/** Each law's levers from its structured extraction (GET /design-guide/bill-levers, app/synthesis/
+ *  bill_levers.py): eco-modulation criteria, recycled content, bans, labeling, repairability, reuse.
+ *  Category-agnostic, so textiles, batteries, furniture and the rest get levers from their own laws
+ *  (founder, 2026-12-12). Until it loads, or if it fails, the guide's sources and the tags still count. */
+export function useBillLevers() {
+  return useQuery({
+    queryKey: ['bill-levers'],
+    queryFn: fetchBillLevers,
+    staleTime: 60 * 60 * 1000,
+  });
+}
+
+/** The design levers for a scope: every lever with at least one law or bill in it, by laws in force
+ *  first, then pending bills. Counted from the guide's source laws in the scope plus the scope's laws
+ *  whose requirement is the lever, each law once. `n` is laws in force, `pending` the rest; unscoped,
+ *  `n` is the whole guide's count. */
+export function scopeLevers(
+  mine: BillSummary[], scoped: boolean, max = TEASER_LEVERS.length, extracted?: Record<string, string[]>,
+): { l: TeaserLever; n: number; pending: number }[] {
+  if (!scoped) {
+    return TEASER_LEVERS.map(l => ({ l, n: l.billCount, pending: 0 })).sort((a, b) => b.n - a.n).slice(0, max);
+  }
+  const byId = new Map(mine.map(b => [b.id, b]));
+  const byLever = new Map(TEASER_LEVERS.map(l => [l.lever, new Set(l.bills.filter(b => byId.has(b.billId)).map(b => b.billId))]));
+  for (const b of mine) {
+    for (const i of instrumentsOf(b)) {
+      const lever = INSTRUMENT_LEVER[i];
+      if (lever) byLever.get(lever)?.add(b.id);
+    }
+    for (const lever of extracted?.[b.id] ?? []) byLever.get(lever)?.add(b.id);
+  }
   return TEASER_LEVERS
-    .map(l => ({ l, n: scoped ? l.bills.filter(b => ids.has(b.billId)).length : l.billCount }))
-    .filter(x => x.n > 0)
-    .sort((a, b) => b.n - a.n)
+    .map(l => {
+      const ids = [...(byLever.get(l.lever) ?? [])];
+      const n = ids.filter(id => IN_FORCE.has(byId.get(id)?.status ?? '')).length;
+      return { l, n, pending: ids.length - n };
+    })
+    .filter(x => x.n + x.pending > 0)
+    .sort((a, b) => b.n - a.n || b.pending - a.pending)
     .slice(0, max);
 }
+
+/** The guide's headlines speak of packaging; for other products the same lever in product terms. */
+const PRODUCT_HEADLINE: Record<string, string> = {
+  design_for_recycling: 'Design products to be recyclable in the systems that exist',
+  recycled_content: 'Use a minimum share of post-consumer recycled material',
+  source_reduction: 'Use less material per unit',
+  reuse_refill: 'Shift to reusable or refillable formats',
+  material_restriction: 'Avoid banned and restricted materials',
+  labeling_marking: 'Apply the required recycling and disposal labels',
+  repairability_durability: 'Design for repair, spare-parts access and a longer life',
+};
+
+export const leverHeadline = (l: TeaserLever, packaging: boolean) =>
+  packaging ? l.headline : PRODUCT_HEADLINE[l.lever] ?? l.headline;
 
 // ── The cards ───────────────────────────────────────────────────────────────────────────────────
 
@@ -136,7 +196,11 @@ export function QuestionCards({
   const byId = useMemo(() => new Map((lookup ?? bills).map(b => [b.id, b])), [lookup, bills]);
   const producer = useMemo(() => producerLaws(bills), [bills]);
   const producerRegions = useMemo(() => new Set(producer.map(b => b.region)).size, [producer]);
-  const lever = useMemo(() => (scope ? scopeLevers(bills, true, 1)[0] ?? null : null), [scope, bills]);
+  const { data: billLevers } = useBillLevers();
+  const lever = useMemo(
+    () => (scope ? scopeLevers(bills, true, 1, billLevers?.levers)[0] ?? null : null),
+    [scope, bills, billLevers],
+  );
   const where = scope ? inRegions(scope) : '';
   const what = scope ? productSummary(scope).toLowerCase() : '';
 
@@ -162,7 +226,11 @@ export function QuestionCards({
             loading={billsLoading}
             figure={lever.l.name}
             small
-            caption={`${lever.l.headline}. Required or rewarded by ${formatCount(lever.n)} ${lever.n === 1 ? 'law' : 'laws'} in your markets.`}
+            caption={`${leverHeadline(lever.l, scope ? packagingInScope(scope) : true)}. ${
+              lever.n > 0
+                ? `Required or rewarded by ${formatCount(lever.n)} ${lever.n === 1 ? 'law' : 'laws'} in force in your markets.`
+                : `In ${formatCount(lever.pending)} pending ${lever.pending === 1 ? 'bill' : 'bills'} in your markets.`
+            }`}
           />
         ) : billsLoading && scope ? (
           <Fact loading figure="" caption="" />

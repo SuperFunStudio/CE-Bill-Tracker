@@ -52,7 +52,7 @@ _ADMIN = re.compile(
 )
 
 # `basis` values that, absent a more specific descriptor signal, mean a producer-borne compliance fee.
-_PRODUCER_BASES = frozenset({"per_ton", "per_unit", "percent_revenue", "eco_modulated"})
+_PRODUCER_BASES = frozenset({"per_ton", "per_short_ton", "per_lb", "per_kg", "per_unit", "percent_revenue", "eco_modulated"})
 
 
 def classify_fee_kind(basis: str | None, material: str | None) -> str:

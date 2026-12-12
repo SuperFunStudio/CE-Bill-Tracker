@@ -383,7 +383,7 @@ async def fee_amounts(
     regions: str | None = Query(default=None, description="CSV of codes; wins over `region`."),
     state: str | None = None,
     status: str | None = None,
-    basis: str | None = Query(default=None, description="per_ton|per_unit|flat|eco_modulated|percent_revenue|unspecified"),
+    basis: str | None = Query(default=None, description="per_ton|per_short_ton|per_lb|per_kg|per_unit|flat|eco_modulated|percent_revenue|unspecified"),
     fee_kind: str | None = Query(default=None, description="producer_fee|registration|incentive|penalty|threshold|admin_cost|unspecified"),
     currency: str | None = Query(default=None, description="ISO 4217, e.g. USD, EUR, GBP"),
     has_amount: bool | None = Query(default=None, description="true = only entries with a numeric amount"),

@@ -26,7 +26,7 @@ import { RequestDeepDive } from '@/components/deepDive/DeepDiveClient';
 import { SAMPLE_DEEP_DIVE, sampleDeepDiveHref } from '@/content/deepDives/meta';
 import { regionLabel } from '@/components/insights/RegionFilter';
 import { FEE_MAGNITUDE } from '@/data/designGuideFees';
-import { DASHBOARD_CARDS, QuestionCards, deadlinePlace, scopeLevers, useScopeDeadlines, type QuestionId } from '@/components/scope/QuestionCards';
+import { DASHBOARD_CARDS, QuestionCards, deadlinePlace, leverHeadline, scopeLevers, useBillLevers, useScopeDeadlines, type QuestionId } from '@/components/scope/QuestionCards';
 import { useRouter } from 'next/navigation';
 import { DOORS, DOOR_IDS, DOORS_LAYOUT, type DoorId } from '@/lib/doors';
 import { isEmptyScope, packagingInScope, type Scope } from '@/lib/scope';
@@ -492,8 +492,9 @@ function DesignTab({ mine, active, loading }: ViewProps & { active: boolean }) {
   const { scope } = useScope();
   // The guide's fee sizes are packaging fees; under a non-packaging scope they'd mislead.
   const packaging = packagingInScope(scope);
-  // The levers ranked by how many of the reader's laws carry them; unscoped, by the whole guide.
-  const levers = useMemo(() => scopeLevers(mine, active), [mine, active]);
+  // Every lever with a law in the reader's scope, most first; unscoped, the whole guide.
+  const { data: billLevers } = useBillLevers();
+  const levers = useMemo(() => scopeLevers(mine, active, undefined, billLevers?.levers), [mine, active, billLevers]);
 
   return (
     <Section title="Design levers for your products" more={{ href: '/design-guide', label: 'The Design Guide' }}>
@@ -503,14 +504,16 @@ function DesignTab({ mine, active, loading }: ViewProps & { active: boolean }) {
         <p className="text-sm text-ink-muted">None of the Design Guide&apos;s laws cover your products and markets yet. The guide covers packaging first.</p>
       ) : (
         <div className="grid gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-2">
-          {levers.map(({ l, n }) => {
+          {levers.map(({ l, n, pending }) => {
             const fee = FEE_MAGNITUDE[l.lever];
             return (
               <article key={l.lever} className="space-y-2 bg-raised p-4">
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
-                  {l.name} · {formatCount(n)} {n === 1 ? 'law' : 'laws'}{active ? ' for your products and markets' : ''}
+                  {l.name} · {active
+                    ? [n > 0 && `${formatCount(n)} in force`, pending > 0 && `${formatCount(pending)} pending`].filter(Boolean).join(' · ')
+                    : `${formatCount(n)} ${n === 1 ? 'law' : 'laws'}`}
                 </p>
-                <h3 className="font-serif text-lg leading-snug text-ink">{l.headline}</h3>
+                <h3 className="font-serif text-lg leading-snug text-ink">{leverHeadline(l, packaging)}</h3>
                 {fee && packaging && (
                   <p className="text-sm text-ink-muted">
                     {fee.fact}{' '}

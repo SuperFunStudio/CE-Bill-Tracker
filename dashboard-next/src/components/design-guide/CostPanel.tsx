@@ -16,6 +16,8 @@ const FEE_PREVIEW = 3;
 export const PER: Record<string, string> = { day: 'per day', violation: 'per violation', unit: 'per unit' };
 const BASIS: Record<string, string> = {
   per_ton: 'per tonne',
+  per_short_ton: 'per short ton',
+  per_lb: 'per lb',
   per_unit: 'per unit',
   flat: 'flat',
   per_violation: 'per violation',

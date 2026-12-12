@@ -47,9 +47,14 @@ CATEGORIES = (
 )
 
 BASES = (
-    "per_kg", "per_tonne", "per_unit", "per_order", "flat_annual", "percent_revenue", "percent_value",
+    "per_kg", "per_tonne", "per_lb", "per_short_ton", "per_unit", "per_order", "flat_annual", "percent_revenue", "percent_value",
     "per_violation", "other",
 )
+
+# Rates by weight, and each one's factor to a metric tonne: a law's own unit is kept (a US law's "ton"
+# is 2,000 lb) and the per-tonne equivalent is worked out from it.
+WEIGHT_BASES = ("per_kg", "per_tonne", "per_lb", "per_short_ton")
+TO_PER_TONNE = {"per_kg": 1000.0, "per_tonne": 1.0, "per_lb": 2204.62262, "per_short_ton": 1.10231131}
 
 # Where the row came from. law_extraction rows are re-derived from bills.compliance_details.fee_amounts
 # and keyed by (bill_id, rate_index); every other origin is curated.
@@ -144,7 +149,7 @@ def fee_class(label: str, category: str, basis: str, materials=None) -> str | No
     None when the line isn't a volume rate an item estimate should use: flat fees, credits and
     maluses, reusable-item rates, ceramics."""
     import re
-    if basis not in ("per_kg", "per_tonne", "per_unit"):
+    if basis not in ("per_kg", "per_tonne", "per_lb", "per_short_ton", "per_unit"):
         return None
     t = (label or "").lower()
     if re.search(r"\b(bonus|credit|malus|penalt)", t) or "reusable" in t or ("ceramic" in t and "glass" not in t) \
@@ -165,7 +170,7 @@ def fee_class(label: str, category: str, basis: str, materials=None) -> str | No
             return "textile_sweater"
         if re.search(r"\bcoat|jacket", t):
             return "textile_coat"
-        return "textile_kg" if basis in ("per_kg", "per_tonne") else "textile_item"
+        return "textile_kg" if basis in WEIGHT_BASES else "textile_item"
     if category != "packaging":
         return None
     # Single-use plastics items (fund levies, city taxes, litter charges) before materials.
@@ -283,7 +288,7 @@ def build_receipt(rows, jurisdiction, category, *, payers=None, as_of=None, incl
 
     confirmed = {(r["line_type"], cls(r)) for r in pick
                  if r["origin"] != "law_extraction" and r["status"] != "illustrative"
-                 and r.get("basis") in ("per_kg", "per_tonne") and not expired(r) and not not_yet(r)}
+                 and r.get("basis") in WEIGHT_BASES and not expired(r) and not not_yet(r)}
     replaced = [r for r in pick if r["status"] == "illustrative" and (r["line_type"], cls(r)) in confirmed]
     superseded += len(replaced)
     pick = [r for r in pick if not any(r is x for x in replaced)]

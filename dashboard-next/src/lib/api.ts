@@ -495,3 +495,11 @@ export async function fetchCompliancePathways(
 ): Promise<CompliancePathway[]> {
   return apiFetch<CompliancePathway[]>(buildUrl('/compliance/pathways', params));
 }
+
+/** Each ce-relevant law's design levers, from its structured extraction: { levers: { "<bill id>": [...] } }.
+ *  Public (app/api/design.py /design-guide/bill-levers). */
+export async function fetchBillLevers(): Promise<{ levers: Record<string, string[]> }> {
+  const res = await fetch(buildUrl('/design-guide/bill-levers'));
+  if (!res.ok) throw new Error(`API error ${res.status}: design-guide/bill-levers`);
+  return res.json();
+}

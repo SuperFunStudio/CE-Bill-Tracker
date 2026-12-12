@@ -107,7 +107,7 @@ def law_costs(details) -> dict | None:
 
 FIELDS = ("penalty", "fees", "eco_modulation")
 PENALTY_PER = ("violation", "day", "unit")
-FEE_BASES = ("per_ton", "per_unit", "flat", "percent_revenue", "per_violation", "per_capita")
+FEE_BASES = ("per_ton", "per_short_ton", "per_lb", "per_kg", "per_unit", "flat", "percent_revenue", "per_violation", "per_capita")
 
 
 def fact_hash(fact: dict | None) -> str | None:

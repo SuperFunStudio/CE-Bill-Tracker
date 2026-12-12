@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.auth import CAP_DESIGN_GUIDE, AuthedUser, require_capability
 from app.database import get_db
+from app.synthesis.bill_levers import levers_for
 from app.synthesis.design_costs import build_costs
 from app.synthesis.design_filter import build_guide, jurisdiction_code
 from app.synthesis.design_store import LIVE_SIGNAL_SQL
@@ -56,6 +57,29 @@ async def fetch_packaging_signals(db: AsyncSession) -> list[dict]:
         r["jurisdiction"] = jurisdiction_code(r.pop("region"), r.pop("state"))
         rows.append(r)
     return rows
+
+
+@router.get("/bill-levers")
+async def bill_levers(db: AsyncSession = Depends(get_db)):
+    """Every ce-relevant law's design levers, read from its structured extraction (app/synthesis/
+    bill_levers.py), as {bill_id: [lever, ...]}. Public: the dashboard counts the levers in a reader's
+    scope from this, for any product category."""
+    rows = (await db.execute(text(
+        """select id, jsonb_build_object(
+                  'eco_modulation', compliance_details->'eco_modulation',
+                  'recycled_content', compliance_details->'recycled_content',
+                  'labeling', compliance_details->'labeling',
+                  'repairability', compliance_details->'repairability',
+                  'remanufacturing', compliance_details->'remanufacturing',
+                  'reuse_refill', compliance_details->'reuse_refill',
+                  'bans_restrictions', compliance_details->'bans_restrictions') d
+           from bills where ce_relevant and compliance_details is not null"""))).all()
+    out = {}
+    for bill_id, d in rows:
+        levers = levers_for(d if isinstance(d, dict) else json.loads(d))
+        if levers:
+            out[str(bill_id)] = levers
+    return {"levers": out}
 
 
 @router.get("/principles")

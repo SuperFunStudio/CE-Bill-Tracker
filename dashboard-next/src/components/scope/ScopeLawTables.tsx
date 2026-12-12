@@ -10,9 +10,10 @@ import { useAuth } from '@/components/auth/AuthContext';
 import { useScope } from '@/components/scope/ScopeContext';
 import { regionLabel } from '@/components/insights/RegionFilter';
 import { fetchFeeAmounts } from '@/lib/api';
+import { perTonneEquivalent } from '@/lib/producerCharges';
 import { useBills } from '@/hooks/useBills';
 import { inScope, type Scope } from '@/lib/scope';
-import { FeeBills } from '@/components/producer/FeeBills';
+import { FeeBills, useFeeBills } from '@/components/producer/FeeBills';
 import { billHref, formatInstrumentType, formatStatusLabel, STATE_NAMES } from '@/lib/utils';
 import { formatCount } from '@/lib/format';
 import type { BillSummary, FeeAmountRow } from '@/lib/types';
@@ -77,7 +78,10 @@ export function where(b: BillSummary): string {
 // themselves, so electronics, batteries, textiles and the rest get a dashboard of their own.
 
 const TAKE_BACK = new Set(['epr', 'deposit_return']);
-const instrumentsOf = (b: BillSummary) => (b.instrument_types?.length ? b.instrument_types : b.instrument_type ? [b.instrument_type] : []);
+export const instrumentsOf = (b: BillSummary) => (b.instrument_types?.length ? b.instrument_types : b.instrument_type ? [b.instrument_type] : []);
+/** A law's main requirement: its first tag other than "other" (the first-tag routing rule). Counting
+ *  each law once, under this, is what keeps a table's rows adding up to the number of laws. */
+export const mainInstrument = (b: BillSummary) => instrumentsOf(b).find(i => i !== 'other') ?? 'other';
 
 export function ProducerLawsByMarket({ mine, loading, title }: { mine: BillSummary[]; loading: boolean; title?: React.ReactNode }) {
   const { scope } = useScope();
@@ -236,18 +240,24 @@ const INSTRUMENT_ASK: Record<string, string> = {
   organics_diversion: 'Divert organic waste',
   waste_shipment: 'Conditions on shipping waste across borders',
   preemption: 'Limits on what local rules can require',
+  chemical_restriction: 'Keep restricted substances out of the product',
+  budget: 'Public funding for collection and recycling programs',
+  other: 'Other obligations, such as bans, reporting and procurement rules',
 };
 
+// Each law in force counted once, under its main requirement, so the rows add up to the total above
+// them (founder, 2026-12-12: a law with three tags used to count three times, so the table read 134
+// laws where the scope had far fewer). The producer-responsibility share is named in the same line, so
+// it reconciles with the dashboard's "Laws in force" card.
 export function RulesByInstrument({ mine, loading }: { mine: BillSummary[]; loading: boolean }) {
+  const inForce = useMemo(() => mine.filter(b => IN_FORCE.has(b.status ?? '')), [mine]);
+  const producer = useMemo(() => producerLaws(mine).length, [mine]);
   const rows = useMemo(() => {
     const by = new Map<string, BillSummary[]>();
-    for (const b of mine) {
-      if (!IN_FORCE.has(b.status ?? '')) continue;
-      for (const i of instrumentsOf(b)) {
-        if (i === 'other') continue;
-        if (!by.has(i)) by.set(i, []);
-        by.get(i)!.push(b);
-      }
+    for (const b of inForce) {
+      const i = mainInstrument(b);
+      if (!by.has(i)) by.set(i, []);
+      by.get(i)!.push(b);
     }
     return [...by.entries()]
       .map(([i, list]) => ({
@@ -256,13 +266,21 @@ export function RulesByInstrument({ mine, loading }: { mine: BillSummary[]; load
         regions: new Set(list.map(b => b.region)).size,
         latest: list.slice().sort((a, b) => activityDate(b).localeCompare(activityDate(a)))[0],
       }))
-      .sort((a, b) => b.n - a.n);
-  }, [mine]);
+      // "Other" last: it's the remainder, not a requirement of its own.
+      .sort((a, b) => Number(a.i === 'other') - Number(b.i === 'other') || b.n - a.n);
+  }, [inForce]);
 
   if (loading) return <div className="h-40 animate-pulse rounded-lg bg-surface" />;
   if (!rows.length) return <p className="text-sm text-ink-muted">No laws in force for your products and markets yet.</p>;
   return (
     <>
+    <p className="text-sm text-ink">
+      <span className="font-semibold tabular-nums">{formatCount(inForce.length)}</span>{' '}
+      {inForce.length === 1 ? 'law' : 'laws'} in force, each counted once under its main requirement.{' '}
+      <span className="text-ink-muted">
+        {formatCount(producer)} of them {producer === 1 ? 'sets' : 'set'} up producer responsibility (EPR or a deposit).
+      </span>
+    </p>
     <ul className="divide-y divide-rule rounded-lg border border-rule sm:hidden">
       {rows.map(r => (
         <li key={r.i} className="space-y-0.5 px-3 py-2.5">
@@ -321,7 +339,8 @@ const FEE_KIND_LABEL: Record<string, string> = {
   producer_fee: 'Producer fee', registration: 'Registration', admin_cost: 'Administrative fee', unspecified: 'Fee',
 };
 const BASIS_LABEL: Record<string, string> = {
-  per_ton: 'per tonne', per_unit: 'per unit', flat: 'flat', percent_revenue: 'of revenue',
+  per_ton: 'per tonne', per_short_ton: 'per short ton', per_lb: 'per lb', per_kg: 'per kg',
+  per_unit: 'per unit', flat: 'flat', percent_revenue: 'of revenue',
   eco_modulated: 'eco-modulated', unspecified: '',
 };
 
@@ -342,7 +361,8 @@ function rate(r: FeeAmountRow): string {
   } catch {
     n = `${r.amount.toLocaleString('en-US')} ${r.currency ?? ''}`.trim();
   }
-  return basis ? `${n} ${basis}` : n;
+  const eq = perTonneEquivalent(r.amount, r.basis, r.currency);
+  return `${basis ? `${n} ${basis}` : n}${eq ? ` (${eq})` : ''}`;
 }
 
 /** What a percentage is a share of, read from the row's own descriptor: the extractor files cost
@@ -377,9 +397,15 @@ function rateRange(rows: { r: FeeAmountRow }[]): string | null {
   return `${low}–${rate(hi)}`;
 }
 
-export function ScopeFees({ mine, loading, title, onResult, scope: scopeProp }: {
+/** The market a law belongs to, in the fee bills' codes: "US-CA", "FR", "EU". */
+const marketOf = (b: BillSummary) => (b.region === 'US' ? `US-${b.state}` : b.region);
+
+export function ScopeFees({ mine, loading, title, onResult, scope: scopeProp, exclude }: {
   mine: BillSummary[];
   loading: boolean;
+  /** Markets already shown above with their fee bill, which carries the rates their laws state too:
+   *  left out here so no market appears twice. */
+  exclude?: Set<string>;
   /** The scope to read; defaults to the saved one (the onboarding passes its unsaved answers). */
   scope?: Scope;
   /** Shown above the list only when there is something to list. */
@@ -406,6 +432,7 @@ export function ScopeFees({ mine, loading, title, onResult, scope: scopeProp }: 
     for (const r of data.rows) {
       const bill = byId.get(r.bill_id);
       if (!bill || !FEE_KINDS_SHOWN.has(r.fee_kind)) continue;
+      if (exclude?.has(marketOf(bill))) continue;
       const k = where(bill);
       if (!by.has(k)) by.set(k, []);
       by.get(k)!.push({ r, bill });
@@ -418,7 +445,7 @@ export function ScopeFees({ mine, loading, title, onResult, scope: scopeProp }: 
           || Number(b.r.amount != null) - Number(a.r.amount != null)),
       }))
       .sort((a, b) => b.rows.length - a.rows.length);
-  }, [data, mine]);
+  }, [data, mine, exclude]);
   const total = groups.reduce((n, g) => n + g.rows.length, 0);
   const settled = !(loading || isPending);
   useEffect(() => { if (settled) onResult?.(!isError && total > 0); }, [settled, isError, total, onResult]);
@@ -543,6 +570,10 @@ export function FeesForScope({
 }) {
   const [tariffs, setTariffs] = useState<boolean | null>(null);
   const [stated, setStated] = useState<boolean | null>(null);
+  // One entry per market (founder, 2026-12-12): a market with a fee bill above isn't repeated in the
+  // law-stated list, because its bill already carries those rates. Same cached queries as FeeBills.
+  const { pairs } = useFeeBills(scope, enabled);
+  const billed = useMemo(() => new Set(pairs.map(p => p.market)), [pairs]);
   const H = heading;
   const h = heading === 'h2' ? 'font-serif text-lg text-ink' : 'font-serif text-base text-ink';
   const none = tariffs === false && stated === false;
@@ -552,6 +583,7 @@ export function FeesForScope({
       <FeeBills
         scope={scope}
         compact={compact}
+        collapsible={!compact}
         enabled={enabled}
         onResult={setTariffs}
         title={<H className={h}>How your fees add up</H>}
@@ -561,7 +593,8 @@ export function FeesForScope({
         mine={mine}
         loading={loading}
         onResult={setStated}
-        title={<H className={h}>Fees the laws state</H>}
+        exclude={billed}
+        title={<H className={h}>{billed.size ? 'Rates stated in law, other markets' : 'Fees the laws state'}</H>}
       />
       {none && (
         <p className="text-sm text-ink-muted">

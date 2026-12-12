@@ -12,10 +12,11 @@
 // total per currency (no FX). Typical weights are a starting point; an Exposure Estimate uses the client's specs.
 import { useEffect, useState } from 'react';
 import { SubscribeForm } from '@/components/about/SubscribeForm';
-import { useQueries } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import type { Scope } from '@/lib/scope';
 import {
-  CATEGORY_LABEL, CATEGORY_MATERIALS, ESTIMATE_ITEMS, billCategories, billPairs, compactOrder, estimateBill, fetchProgramMarkets, fetchReceipt,
+  CATEGORY_LABEL, CATEGORY_MATERIALS, ESTIMATE_ITEMS, billCategories, billPairs, compactOrder, estimateBill, fetchChargeCoverage, fetchProgramMarkets, fetchReceipt,
+  isEuMember,
   formatCharge, formatRange, payerRoles, sourceTag,
   type BillEstimate, type ChargeLine, type EstimateItem, type FeeProgram, type Receipt, type ReceiptSection,
 } from '@/lib/producerCharges';
@@ -37,6 +38,7 @@ const SUMMARY_NOUN: Partial<Record<ReceiptSection, [string, string]>> = {
 };
 const COMPACT_LINES = 4;
 const US_STATES_SHOWN = 8;
+const EU_MEMBERS_SHOWN = 8;
 
 interface EstimateInput { itemId: string; units: string; grams: string }
 
@@ -60,7 +62,22 @@ export function useFeeBills(scope: Scope, enabled = true) {
     ? categories.flatMap((c, i) => (usLists[i]?.data ?? []).slice(0, US_STATES_SHOWN).map(m => ({ market: m.market, category: c })))
     : [];
   const usCounts = usWithoutStates ? categories.map((c, i) => ({ c, n: usLists[i]?.data?.length ?? 0, loading: usLists[i]?.isLoading })) : [];
-  const pairs = [...named, ...usPairs].slice(0, 16);
+  // The EU has no fee program of its own: each member state runs its own. Picking the EU without naming
+  // a member lists the members with published fees on record, as the US lists its states (founder,
+  // 2026-12-12: an EU scope showed US fees only).
+  const euWithoutMembers = scope.regions.includes('EU') && !scope.regions.some(isEuMember);
+  const coverage = useQuery({
+    queryKey: ['charge-coverage'],
+    queryFn: fetchChargeCoverage,
+    enabled: enabled && euWithoutMembers,
+    staleTime: 30 * 60 * 1000,
+  });
+  const euLists = euWithoutMembers
+    ? categories.map(c => ({ c, markets: (coverage.data?.by_category[c] ?? []).filter(isEuMember) }))
+    : [];
+  const euPairs = euLists.flatMap(({ c, markets }) => markets.slice(0, EU_MEMBERS_SHOWN).map(m => ({ market: m, category: c })));
+  const euCounts = euLists.map(({ c, markets }) => ({ c, n: markets.length, loading: coverage.isLoading }));
+  const pairs = [...named, ...usPairs, ...euPairs].slice(0, 24);
   const results = useQueries({
     queries: pairs.map(p => ({
       queryKey: ['receipt', p.market, p.category, payers?.join(',') ?? ''],
@@ -69,12 +86,15 @@ export function useFeeBills(scope: Scope, enabled = true) {
       staleTime: 30 * 60 * 1000, // loaded from research and tariffs; changes on a reload, not per visit
     })),
   });
-  return { pairs, results, categories, usWithoutStates, usCounts };
+  return { pairs, results, categories, usWithoutStates, usCounts, euWithoutMembers, euCounts };
 }
 
-export function FeeBills({ scope, compact = false, enabled = true, title, onResult }: {
+export function FeeBills({ scope, compact = false, collapsible = false, enabled = true, title, onResult }: {
   scope: Scope;
   compact?: boolean;
+  /** Each market starts as a one-line summary the reader can open (founder, 2026-12-12: the dashboard's
+   *  fees ran to thousands of pixels with every market's lines open). One market alone starts open. */
+  collapsible?: boolean;
   enabled?: boolean;
   /** Shown above the bills only when there are some. */
   title?: React.ReactNode;
@@ -83,8 +103,8 @@ export function FeeBills({ scope, compact = false, enabled = true, title, onResu
   onResult?: (shown: boolean) => void;
 }) {
   const showPending = !compact || scope.horizon === 'strategy';
-  const { pairs, results, categories, usWithoutStates, usCounts } = useFeeBills(scope, enabled);
-  const finding = usWithoutStates && usCounts.some(u => u.loading);
+  const { pairs, results, categories, usWithoutStates, usCounts, euWithoutMembers, euCounts } = useFeeBills(scope, enabled);
+  const finding = (usWithoutStates && usCounts.some(u => u.loading)) || (euWithoutMembers && euCounts.some(u => u.loading));
   useEffect(() => {
     if (!finding) onResult?.(pairs.length > 0);
   }, [finding, pairs.length, onResult]);
@@ -198,27 +218,35 @@ export function FeeBills({ scope, compact = false, enabled = true, title, onResu
             compact={compact}
             showPending={showPending}
             estimate={estimates[i]}
+            collapsible={collapsible && pairs.length > 1}
             estimating={totals.size > 0}
           />
         );
       })}
       {usCounts.filter(u => u.n > US_STATES_SHOWN).map(u => (
         <p key={u.c} className="text-xs text-ink-subtle">
-          {u.n - US_STATES_SHOWN} more US states have a {CATEGORY_LABEL[u.c]?.toLowerCase()} program on record. Pick states to see their bills.
+          {u.n - US_STATES_SHOWN} more US states have a program on record for {CATEGORY_LABEL[u.c]?.toLowerCase()}. Pick states to see their bills.
+        </p>
+      ))}
+      {euCounts.filter(u => u.n > EU_MEMBERS_SHOWN).map(u => (
+        <p key={`eu-${u.c}`} className="text-xs text-ink-subtle">
+          {u.n - EU_MEMBERS_SHOWN} more EU countries have published {CATEGORY_LABEL[u.c]?.toLowerCase()} fees. Pick countries to see their bills.
         </p>
       ))}
       <p className="text-xs text-ink-subtle">
         Rates are per unit of material or item, as each source publishes them.
         {usWithoutStates && ' Across the US, fees are set state by state; these are the states with a program on record.'}
+        {euWithoutMembers && ' In the EU, fees are set country by country; these are the member states with published fees.'}
       </p>
     </div>
   );
 }
 
-function Bill({ title, market, category, receipt, loading, error, compact, showPending, estimate, estimating }: {
+function Bill({ title, market, category, receipt, loading, error, compact, showPending, estimate, estimating, collapsible = false }: {
   title: string; market: string; category: string; receipt?: Receipt; loading: boolean; error: boolean; compact: boolean;
-  showPending: boolean; estimate: BillEstimate | null; estimating: boolean;
+  showPending: boolean; estimate: BillEstimate | null; estimating: boolean; collapsible?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
   const head = <h4 className="font-serif text-base text-ink">{title}</h4>;
   if (loading) return <div className="rounded-lg border border-rule bg-surface p-3">{head}<p className="text-sm text-ink-subtle mt-1">Loading the fees…</p></div>;
   if (error || !receipt) return <div className="rounded-lg border border-rule bg-surface p-3">{head}<p className="text-sm text-ink-subtle mt-1">The fees didn&apos;t load. Try again shortly.</p></div>;
@@ -229,10 +257,46 @@ function Bill({ title, market, category, receipt, loading, error, compact, showP
     .every(k => s[k].length === 0);
   const cat = (CATEGORY_LABEL[category] ?? category).toLowerCase();
 
+  // Collapsed: the market, what its fees come to in one line, and the estimate if there is one.
+  if (collapsible && !open) {
+    const summary = [
+      costs.length ? `${costs.length} ${costs.length === 1 ? 'fee you pay' : 'fees you pay'}` : null,
+      ...(['contingent', 'pass_through', 'upcoming', 'paid_by_others'] as ReceiptSection[])
+        .filter(k => s[k].length)
+        .map(k => `${s[k].length} ${SUMMARY_NOUN[k]![s[k].length === 1 ? 0 : 1]}`),
+    ].filter(Boolean).join(' · ');
+    return (
+      <button
+        type="button"
+        aria-expanded={false}
+        onClick={() => setOpen(true)}
+        className="flex w-full items-start gap-3 rounded-lg border border-rule bg-surface p-3 text-left hover:bg-action-tint sm:px-4"
+      >
+        <span aria-hidden className="pt-1 text-xs text-ink-subtle">▶</span>
+        <span className="min-w-0 flex-1">
+          {head}
+          <span className="mt-0.5 block text-xs text-ink-subtle">
+            {summary || (receipt.program?.summary ?? 'No fee on record yet')}
+          </span>
+        </span>
+        {estimate && (
+          <span className="shrink-0 font-mono text-sm text-ink tabular-nums">
+            {formatRange(estimate)}<span className="text-ink-subtle"> /yr</span>
+          </span>
+        )}
+      </button>
+    );
+  }
+
   return (
     <div className="rounded-lg border border-rule bg-surface p-3 sm:p-4">
       <div className="flex items-baseline justify-between gap-3">
-        {head}
+        {collapsible ? (
+          <button type="button" aria-expanded onClick={() => setOpen(false)} className="flex items-baseline gap-3 text-left">
+            <span aria-hidden className="inline-block rotate-90 text-xs text-ink-subtle">▶</span>
+            {head}
+          </button>
+        ) : head}
         {estimate ? (
           <span className="shrink-0 font-mono text-sm text-ink tabular-nums">
             {formatRange(estimate)}<span className="text-ink-subtle"> /yr</span>

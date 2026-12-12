@@ -250,7 +250,7 @@ remanufacturing) with an explicit "status":
   }},
   "fee_amounts": {{
     "status": "<present|absent|not_applicable>",
-    "rates": [{{"basis": "<per_ton|per_unit|flat|eco_modulated|percent_revenue|unspecified>", "amount": <number or null>, "currency": "<ISO 4217, e.g. USD, EUR>", "material": "<what the rate applies to, or null>"}}],
+    "rates": [{{"basis": "<per_ton|per_short_ton|per_lb|per_kg|per_unit|flat|eco_modulated|percent_revenue|unspecified>", "amount": <number or null>, "currency": "<ISO 4217, e.g. USD, EUR>", "material": "<what the rate applies to, or null>"}}],
     "source_excerpt": "<verbatim quote, original language>"
   }},
   "labeling": {{
@@ -290,6 +290,11 @@ remanufacturing) with an explicit "status":
     "source_excerpt": "<verbatim quote, original language>"
   }}
 }}
+
+Fee rate units: record each rate in fee_amounts in the unit the law states, and never convert it. Use
+per_lb for a rate per pound; per_short_ton for a US ton of 2,000 lb, which is what a US law means by "ton"
+unless it says metric; per_ton for a metric tonne (1,000 kg); per_kg for a rate per kilogram. Put the law's
+own figure in "amount" ("forty cents per pound" is basis per_lb, amount 0.40).
 
 Deadline descriptions: each is the action half of a calendar headline that reads "{{Place}}: {{description}}",
 so write a short plain phrase, at most 15 words, in English:

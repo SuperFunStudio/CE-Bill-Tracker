@@ -1153,7 +1153,7 @@ class FeeAmountRow(BaseModel):
     bill_title: str | None = None
     status: str | None = None
     source_url: str | None = None
-    basis: str | None = None  # per_ton | per_unit | flat | eco_modulated | percent_revenue | unspecified
+    basis: str | None = None  # per_ton (metric) | per_short_ton | per_lb | per_kg | per_unit | flat | eco_modulated | percent_revenue | unspecified
     amount: float | None = None
     currency: str | None = None  # ISO 4217
     material: str | None = None  # free-text descriptor of what the rate applies to

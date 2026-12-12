@@ -69,7 +69,7 @@ def num(v):
 
 def basis_of(raw, label):
     return {"per_ton": "per_tonne", "per_tonne": "per_tonne", "per_kg": "per_kg", "per_unit": "per_unit",
-            "percent_revenue": "percent_revenue"}.get(raw) or (
+            "per_lb": "per_lb", "per_short_ton": "per_short_ton", "percent_revenue": "percent_revenue"}.get(raw) or (
         "flat_annual" if raw == "flat" and "annual" in (label or "").lower() else "other")
 
 
@@ -113,7 +113,8 @@ def drop_encoded_duplicates(curated_rows, enc_rows):
         if a is None:
             return None
         a = float(a)
-        return a * 1000 if r.get("basis") == "per_kg" else (a if r.get("basis") == "per_tonne" else None)
+        f = pc.TO_PER_TONNE.get(r.get("basis"))
+        return a * f if f else None
     have = {}
     for r in curated_rows:
         v = per_tonne(r)
@@ -253,7 +254,7 @@ def fmt_amount(r):
         a = f"{n(r['amount_min'])}–{n(r['amount_max'])}" if r["amount_max"] is not None else f"from {n(r['amount_min'])}"
     else:
         return "rate not stated"
-    unit = {"per_kg": "/kg", "per_tonne": "/t", "per_unit": "/item", "per_order": "/order", "flat_annual": "/yr",
+    unit = {"per_kg": "/kg", "per_tonne": "/t", "per_lb": "/lb", "per_short_ton": "/short ton", "per_unit": "/item", "per_order": "/order", "flat_annual": "/yr",
             "percent_revenue": "% of revenue", "per_violation": " max"}.get(r["basis"], "")
     return f"{r['currency'] or ''} {a}{unit}".strip()
 

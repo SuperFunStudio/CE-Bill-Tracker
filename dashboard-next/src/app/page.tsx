@@ -80,6 +80,18 @@ function globeIdsForBill(b: BillSummary): string[] {
   return b.region ? highlightIdsFor(b.region) : [];
 }
 
+/** Runs before the landing paints: a reader with saved products is about to be forwarded to their
+ *  dashboard, so hide the landing (globals.css, html[data-home-forward]). Mirrors the forward's own
+ *  conditions: not on a #updates link, not on Back/Forward, and a scope that isn't empty. */
+const HOME_FORWARD_PREPAINT = `(function(){try{
+if(location.pathname!=='/'||location.hash==='#updates')return;
+var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+if(n&&n.type==='back_forward')return;
+var s=JSON.parse(localStorage.getItem('scope:v1')||'null');
+if(s&&['regions','states','materials','streams'].some(function(k){return Array.isArray(s[k])&&s[k].length;}))
+document.documentElement.setAttribute('data-home-forward','');
+}catch(e){}})();`;
+
 export default function HomePage() {
   const [billFilters, setBillFilters] = useState<BillFilterState>(DEFAULT_FILTERS);
   const [rowsPerPage, setRowsPerPage] = useState(DEFAULT_ROWS);
@@ -119,6 +131,10 @@ export default function HomePage() {
   useEffect(() => { if (DOORS_LAYOUT && window.location.hash === '#updates') setToUpdates(true); }, []);
   const exploreOnly = DOORS_LAYOUT && !!pathname?.startsWith('/explore');
   const forwarding = DOORS_LAYOUT && !exploreOnly && !cameBack && !toUpdates && (!scopeReady || !isEmptyScope(scope));
+  // Staying on the landing (no scope, Back/Forward, #updates): undo the pre-paint hide.
+  useEffect(() => {
+    if (DOORS_LAYOUT && !exploreOnly && scopeReady && !forwarding) document.documentElement.removeAttribute('data-home-forward');
+  }, [exploreOnly, scopeReady, forwarding]);
   useEffect(() => {
     if (!DOORS_LAYOUT || exploreOnly || cameBack || toUpdates || !scopeReady || isEmptyScope(scope)) return;
     const { search, hash } = window.location;
@@ -508,13 +524,18 @@ export default function HomePage() {
     />
   ) : null;
 
-  if (forwarding) return <div className="min-h-[60vh]" aria-busy="true" />;
+  // Until the scope is read (the static HTML, and the first client paint) the landing renders, so a
+  // crawler or AI tool reading the HTML gets the page (founder, 2026-12-12: it got nav and footer only).
+  // A returning reader with saved products is forwarded; HOME_FORWARD_PREPAINT hides the landing for
+  // them before it paints, so they don't see it flash on the way to their dashboard.
+  if (forwarding && scopeReady) return <div className="min-h-[60vh]" aria-busy="true" />;
 
   // Doors layout: the landing is the hero, three questions, one sample and a short signup (review,
   // 2026-12-09). The laws table, its filters and the five-field form live on /explore and /about.
   if (DOORS_LAYOUT && !exploreOnly) {
     return (
-      <div className="page pb-12 pt-4">
+      <div id="home-landing" className="page pb-12 pt-4">
+        <script dangerouslySetInnerHTML={{ __html: HOME_FORWARD_PREPAINT }} />
         <CorpusJsonLd />
         <DoorsHome
           onCheck={() => openScopeEditor('door', 'ops')}

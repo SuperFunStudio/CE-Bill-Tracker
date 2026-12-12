@@ -2,6 +2,7 @@ import { isArchivedPath } from '@/lib/doors';
 import type { MetadataRoute } from 'next';
 import { loadBuildCorpus } from '@/lib/buildCorpus';
 import { billHref } from '@/lib/utils';
+import { allJurisdictionParams } from '@/lib/jurisdictions';
 
 const SITE_URL = 'https://www.atlascircular.com';
 
@@ -68,8 +69,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   let billEntries: MetadataRoute.Sitemap = [];
+  // Jurisdiction pages that have laws to describe (their static "at a glance" section; founder,
+  // 2026-12-12). Same matching as the page itself (lib/jurisdictionIndex).
+  let jurisdictionEntries: MetadataRoute.Sitemap = [];
   try {
     const bills = await loadBuildCorpus();
+    const has = new Set<string>();
+    for (const b of bills) {
+      if (b.region === 'US') has.add(`us/${(b.state ?? '').toLowerCase()}`);
+      else if (b.region === 'EU') has.add('eu/eu');
+      else has.add(`${b.region.toLowerCase()}/${b.region.toLowerCase()}`);
+    }
+    jurisdictionEntries = allJurisdictionParams()
+      .filter(p => has.has(`${p.region}/${p.code}`))
+      .map(p => ({
+        url: `${SITE_URL}/jurisdictions/${p.region}/${p.code}/`,
+        lastModified: now,
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      }));
     billEntries = bills.map(b => ({
       url: `${SITE_URL}${billHref(b)}`,
       lastModified: pageLastModified(b.status_date || b.last_action_date),
@@ -82,5 +100,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     billEntries = [];
   }
 
-  return [...staticEntries, ...billEntries];
+  return [...staticEntries, ...jurisdictionEntries, ...billEntries];
 }

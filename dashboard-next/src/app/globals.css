@@ -163,6 +163,9 @@ h2.font-serif, h3.font-serif { font-weight: 600; }
     right 0 top calc(0.922em + var(--rule-gap) + var(--rule-line) / 2 - var(--rule-dot) / 2) / var(--rule-dot) var(--rule-dot) no-repeat;
 }
 
+/* Homepage: hidden before paint for a reader being forwarded to their dashboard (app/page.tsx). */
+html[data-home-forward] #home-landing { visibility: hidden; }
+
 /* Deep-dive password screen (lib/deepDiveLock.ts). Locked by default, so the dive stays hidden before
    any script runs; <html data-dd-unlocked> (set by the pre-paint script or the form) swaps the form for
    the dive; <article data-dd-open> does the same for one dive opened from a "See a sample" link.

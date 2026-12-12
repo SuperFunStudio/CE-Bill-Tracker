@@ -64,7 +64,11 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
 
   // regions:'all' so foreign/EU profiles get their own bills — the endpoint defaults to US, which left
   // every non-US jurisdiction page showing "0 tracked bills" (billMatcher keys on region/state).
-  const { data: bills = [], isLoading } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
+  const { data: bills = [], isLoading, isPending } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
+  // No laws loaded yet: the static HTML and the first paint. Say nothing rather than "0 enacted" and
+  // "no EPR law yet", which a crawler would take as fact (the page's at-a-glance section, rendered at
+  // build, carries the real counts).
+  const noData = isPending && bills.length === 0;
   const { data: deadlines = [] } = useDeadlines();
   // Pathways now exist for every region (build_compliance_pathways --region ALL). A US state scopes by
   // `state`; a foreign/EU jurisdiction scopes by `region` (the country/EU code) — so non-US profiles
@@ -219,9 +223,9 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
           a momentum read-out that matches the Momentum bar. ("In motion" left: it repeated the tracked
           count.) */}
       <section className="grid grid-cols-3 gap-3">
-        <Stat label="Bills tracked" value={stats.total} onClick={() => focusBills({})} />
-        <Stat label="Enacted" value={stats.stages.enacted} onClick={() => focusBills({ status: 'enacted' })} />
-        <Stat label="Advancing" value={stats.stages.advancing} hint="cleared at least one chamber" />
+        <Stat label="Bills tracked" value={noData ? '—' : stats.total} onClick={() => focusBills({})} />
+        <Stat label="Enacted" value={noData ? '—' : stats.stages.enacted} onClick={() => focusBills({ status: 'enacted' })} />
+        <Stat label="Advancing" value={noData ? '—' : stats.stages.advancing} hint="cleared at least one chamber" />
       </section>
 
       {/* Tab bar — one section on screen at a time instead of a page-long scroll. */}
@@ -254,7 +258,9 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
             </p>
           </div>
 
-          {stats.stages.enacted === 0 ? (
+          {noData ? (
+            <div className="space-y-2">{[...Array(2)].map((_, i) => <div key={i} className="h-20 bg-raised rounded animate-pulse" />)}</div>
+          ) : stats.stages.enacted === 0 ? (
             <p className="rounded-lg border border-rule bg-raised px-4 py-3 text-body text-ink-muted">
               No enacted EPR law in {name} yet.{' '}
               {stats.total > 0 && (
@@ -472,7 +478,7 @@ export function JurisdictionProfile({ region, code }: { region: string; code: st
   );
 }
 
-function Stat({ label, value, hint, danger, onClick }: { label: string; value: number; hint?: string; danger?: boolean; onClick?: () => void }) {
+function Stat({ label, value, hint, danger, onClick }: { label: string; value: number | string; hint?: string; danger?: boolean; onClick?: () => void }) {
   const inner = (
     <>
       <div className={`font-serif text-2xl lining-nums proportional-nums ${danger ? 'text-urgency-high' : 'text-ink'}`}>{value}</div>

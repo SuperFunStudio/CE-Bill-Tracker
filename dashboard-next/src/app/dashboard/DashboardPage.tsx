@@ -82,6 +82,18 @@ export default function DashboardPage() {
   const [modalBill, setModalBill] = useState<BillSummary | null>(null);
   const [tab, setTab] = useState<TabId>('owe');
   const tabsRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  // Picking a tab from the pinned bar while scrolled down: bring the new section's top up to just under
+  // the bar (founder, 2026-12-12: from the foot of the page a tab showed only "Go further").
+  const showPanelTop = () => requestAnimationFrame(() => {
+    const bar = tabsRef.current;
+    const panel = panelRef.current;
+    if (!bar || !panel) return;
+    const barBottom = bar.getBoundingClientRect().bottom;
+    if (panel.getBoundingClientRect().top >= barBottom) return; // already in view below the bar
+    panel.style.scrollMarginTop = `${bar.offsetHeight + 12}px`;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   const router = useRouter();
 
   // The same laws Producer Check and the onboarding read (useScopeBills), so the three agree.
@@ -161,10 +173,10 @@ export default function DashboardPage() {
           }}
         />
 
-        <TabBar barRef={tabsRef} current={tab} onPick={t => openTab(t, 'tab')} />
+        <TabBar barRef={tabsRef} current={tab} onPick={t => { openTab(t, 'tab'); showPanelTop(); }} />
 
         <GroupContext.Provider value={current.group}>
-          <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="min-h-[16rem]">
+          <div ref={panelRef} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="min-h-[16rem]">
             {tab === 'owe' && <OweTab {...view} onAnswer={answer} />}
             {tab === 'fees' && (
               <Section title="Fees for your products and markets">

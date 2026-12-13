@@ -62,7 +62,7 @@ def main():
             rules.sort(key=lambda x: ORDER[x["evidence"]])
             dv = {"verdict": r.get("verdict"), "confidence": r.get("confidence"), "as_of": v.get("as_of"),
                   "verified_as_of": r.get("verified_as_of"), "rules": rules}
-            for f in ("route", "scope", "scope_verification", "verdict_verification", "gap_verifications", "manual_downloads",
+            for f in ("route", "eol", "scope", "scope_verification", "verdict_verification", "gap_verifications", "manual_downloads",
                       "single_use_verdict", "reuse_verdict"):
                 if r.get(f):
                     dv[f] = r[f]

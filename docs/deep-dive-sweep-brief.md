@@ -135,6 +135,21 @@ list with one object per (jurisdiction, product):
     "source_kind": "law | regulator | pro | secondary",
     "notes": "e.g. 17 approved schemes, list linked rather than named"
   },
+  "eol": {
+    "treatment_standard": "the standard collected products must be treated to, e.g. EN 50625 series, WEEE Annex VII, a state rule, or null",
+    "recycler_requirement": "certified | licensed | registered | none",
+    "recycler_detail": "which certification or permit, e.g. R2 or e-Stewards; ISO 14001; state permit",
+    "export": "banned | restricted | basel_only | no_rule",
+    "export_detail": "conditions, e.g. only to facilities meeting equivalent standards, proof required",
+    "targets": [{"kind": "collection | recovery | recycling | preparation_for_reuse | reuse",
+                 "value": "65% of average weight placed on market", "applies_to": "all categories", "from": "2019"}],
+    "disposal_ban": "landfill | incineration | both | none",
+    "reuse_priority": "what the law says about reuse before recycling, or null",
+    "reporting": "downstream tracking or reporting duties on producers, PROs or recyclers, or null",
+    "source_url": "primary URL",
+    "source_kind": "law | regulator | pro | secondary",
+    "notes": ""
+  },
   "prod_check": {
     "result": "matches | prod_wrong | prod_missing | nothing_needed",
     "notes": ["prod bill 108268 shows X; the decree says Y", "..."],
@@ -153,6 +168,11 @@ Field notes:
   collects the money (Taiwan's Recycling Fund, Hungary's product fee); `individual_plans` means each
   producer files its own plan (most US e-waste states). A register that isn't a PRO (stiftung ear,
   a state agency) goes in `register`, not `pros`.
+- `eol` is how collected products must be handled at end of life: treatment standards, who may
+  recycle them, export limits, targets, disposal bans, reuse priority and downstream reporting. Fill
+  it for every jurisdiction with a rule (null for no_rule). Read it from the law's own recycler,
+  treatment and export sections; for EU members, start from the directive and record only what the
+  member adds or changes.
 - `money` is null when there is no figure.
 - `verdict: "partial"` means a rule exists but covers only part of the product, e.g. foam cups only, or plastic pallets only.
 - `prod_check.result`:

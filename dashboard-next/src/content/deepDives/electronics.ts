@@ -14797,12 +14797,6753 @@ export const ELECTRONICS: DeepDive = {
   {
    "k": "h",
    "level": 2,
+   "text": "What must happen at end of life"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "The third part of each regime: what must happen to products once collected. \"Who may treat it\" says whether recyclers need a third-party certification (R2, e-Stewards, WEEELABEX or the EN 50625 standards), a government licence or only registration. \"Export\" says whether collected e-waste may leave the country. Targets are as the law sets them. EU members apply the directive's baseline (first table) and their rows show what they add."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "European Union"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "European Union"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment other than preparing for re-use, recovery or recycling must include removal of all fluids and…; treatment: Annex VII selective treatment + Annex VIII site requirements; EN…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Treatment outside the Member State or Union must comply with Regulation (EC) 1013/2006 and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 65% of average weight of EEE placed on market in preceding 3 years, or 85%…; recovery: 85% (cat 1,4), 80% (cat 2), 75% (cat 5,6) recovered (WEEE by category (Annex V…; recycling: 80% prepared for re-use and recycled (cat 1,4), 70% (cat 2), 55% (cat 5,6);…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Art. 16: Member States collect annual data on EEE placed on market and WEEE collected,…"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "US states"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "California"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Recyclers and collectors must be approved by CalRecycle to receive recovery and recycling payments; DTSC…; treatment: CalRecycle regulations (14 CCR ch. 8.5); DTSC universal-waste rules…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Export of covered electronic waste or devices for recycling or disposal requires 60 days prior…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: CalRecycle sets annual statewide recycling goals for covered electronic…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CalRecycle approved participants report amounts collected and recycled; payment schedule…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colorado"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Connecticut"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Covered electronic recyclers must be approved by DEEP (22a-629(6), 22a-638); all collectors, transporters…; treatment: EPA Plug-In To eCycling Guidelines for Materials Management"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Covered devices may not be exported for disposal in a manner that poses a significant risk to…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: statewide per-capita collection and recycling goals set in a plan reviewed…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recyclers keep a written log of brand and weight of each CED to attribute to…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "District of Columbia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Manufacturer registration must include a signed statement that vendors who recycle or reuse collected…; treatment: Manufacturers certify handling complies with local, state, federal…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Manufacturer must certify collection, handling and recycling comply with international laws…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "diversion: District shall strive to divert at least 80% of covered electronic equipment…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Per-capita collection data used when Mayor reviews representative organization plans…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Hawaii"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found; treatment: Electronics Recycling Operating Practices (ISRI) adopted as binding…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Illinois"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Recyclers must register annually with Illinois EPA and certify compliance (415 ILCS 151/1-40(d)): legal…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "transport: Each recycler must transport at least 75% of the weight of CEDs present at…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recyclers keep downstream contracts/receipts and report to the Agency; manufacturers…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Indiana"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: All recyclers recycling e-waste must register annually with Indiana E-Cycle (IDEM) and file an annual report…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: Manufacturers must recycle at least 60% of the weight of video display…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Collectors and recyclers submit annual registration/report through IDEM Re-TRAC."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kansas"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Maine"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found; treatment: Recycling and dismantling facilities must meet DEP guidelines (sworn…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Consolidators log weight by device type monthly and file an annual accounting by March 1…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Maryland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "9-1728(a): manufacturers with a takeback program report annually the devices received…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Massachusetts"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Michigan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Recyclers register annually with EGLE and certify they substantially meet MCL 324.17315 (17317). Must keep a…; treatment: EPA Plug-in To eCycling Guidelines; ISRI Electronics Recycling…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recyclers report total weight recycled each fiscal year and keep records identifying all…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Minnesota"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Manufacturers may only count devices recycled by a registered recycler certified by an ANSI-ASQ National…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: Statewide recycling goal published each May 1, set in weight from prior…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recyclers provide an annual report to each registered collector; manufacturers keep…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Missouri"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found; treatment: Mandatory ISRI Electronics Recycling Operating Practices (Apr 25…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Manufacturers report weight collected, recycled and reused each Jan 31 with…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Hampshire"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Jersey"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Only registered recyclers holding R2 or e-Stewards certification and named in an approved manufacturer…; treatment: Management in compliance with state universal waste rules (Class D)…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: Manufacturers collect and recycle their market share by weight each program…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Authorized recyclers report twice a year (Feb 1 and Aug 1) on sources, device types,…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New York"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Recycling facilities register once with DEC ($250) at least 90 days before receiving e-waste, post financial…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Facilities track date, weight, type, origin and destination of all e-waste in and out,…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "North Carolina"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found; treatment: Television manufacturers must do and document due diligence on…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: Each television manufacturer recycles its market share by weight…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Manufacturers report annually; no recycler reporting found."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oklahoma"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oregon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found; treatment: Environmentally sound management standards set by EQC rule (OAR 340…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Under older DEQ standards, exporters must comply with all laws of transit and recipient countries;…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: Network of collection sites so that 95% of residents are within 15 miles of…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PRO plans list all processors; records kept 3 years; DEQ approves annual reports."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Pennsylvania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Entities must demonstrate to DEP that the recycling facility has achieved and maintained third-party…; treatment: Environmentally sound management requirements (Act 108 s.505)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Covered devices may not be exported for disposal in a manner that poses a significant risk to…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: each manufacturer must collect, transport and recycle its market share in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Manufacturers report; plans name recyclers used."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Rhode Island"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: 23-24.10-10.1(b): from 31 July 2010 no person may recycle covered electronic devices without registering…; treatment: Environmentally sound management practices, to be defined by DEM…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: 23-24.10-12(i): DEM must adopt environmentally sound recycling rules; collectors, transporters and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: Manufacturers must meet 90% of their assigned share by weight each calendar…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Manufacturers file quarterly progress reports (30 Apr, 31 Jul, 31 Oct) and a final…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Carolina"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Recoverers (recyclers) must achieve and maintain third-party accredited certification, e.g. R2 or…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "transport: Recoverers must transport at least 75% of the weight of covered devices…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recoverers keep on-site records for inspection and apply due-diligence principles when…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Texas"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Television recyclers must register with TCEQ, certify compliance with the adopted ISRI standard, and renew…; treatment: Electronics Recycling Operating Practices (ISRI, 2006) or comparable…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: Manufacturers must recycle their market share in weight of televisions…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Manufacturers report weights collected, recycled and reused each Jan 31 (361.955(h));…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Utah"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "19-6-1203: manufacturers (individually or through a group or trade organization) report…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vermont"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Electronics recyclers, collectors and transporters register with ANR (valid up to 5 years) and certify…; treatment: State guidelines for environmentally sound management of consumer…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: Statewide recycling goal: 5.5 lb per person (2011-12), 6.0 lb (2012-13),…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recyclers report type and total weight recycled by program year; transporters not…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Virginia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found; treatment: Computer equipment must be recycled or reused in compliance with…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Manufacturers report weight collected, recycled and reused each year with documentation…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Washington"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Collectors, transporters and processors register annually with Ecology; processors used in plans must meet…; treatment: WAC 173-900-650 minimum performance standards for direct processors…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Processors that export must comply with the laws of all transit and recipient countries (WAC…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ecology keeps the names and addresses of processors used; plans document processor…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "West Virginia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Manufacturers report weight received and number recycled, refurbished and reused."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Wisconsin"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Registered recyclers (287.17(8)): certify compliance with operating requirements, keep financial assurance…; treatment: Recyclers must follow federal rules on storage, transport,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: Each manufacturer has a target recycling weight based on its share of pounds…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recyclers report weight received per manufacturer (by 1st day of 2nd month, and…"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Canada and Mexico"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Alberta"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: ARMA says electronics go to ARMA-approved registered electronics processors, which are private companies…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Processors report to ARMA; incentive program excludes unapproved downstream processors (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "British Columbia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: EPRA contractually requires primary and downstream recyclers to meet the Electronics Recycling Standard…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recovery: Reg s.5(1): plan must achieve a 75% recovery rate or another rate set by the…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual report by 30 April and quarterly collection data (Recycling Regulation s.14);…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Canada (federal)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: SOR/2021-25: exports of circuit boards, display devices and equipment containing them need a…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Permit and movement documents under the cross-border regulations"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Manitoba"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Program requirement, not statute. EPRA contractually requires all recyclers to meet the Electronics…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "MR 17/2010 s.16: operator files an annual report on the program with the minister. Plan…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Mexico"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Import and export of RAEE needs SEMARNAT (DGGIMAR) authorization (procedure SEMARNAT-07-029) with…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "NOM-161 s.10.3: plans are filed with the state authority and, for national or regional…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Brunswick"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Program requirement, not statute. EPRA NB's approved plan (October 2025) says EPRA NB contractually requires…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reg s.50.42: annual report to the Board on tonnes reused, recycled, recovered for…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Newfoundland and Labrador"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Program requirement, not statute. EPRA's approved NL plan (2024-2028, amended 2026) commits that end-of-life…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reg s.31.28: annual report within 90 days of fiscal year end on e-waste collected by…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Northwest Territories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nova Scotia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Program requirement, not statute. The approved Nova Scotia plan (2019, ACES/EPSC, now run by EPRA) says…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Solid Waste-Resource Management Regs s.18O(1): brand owners report total electronic…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ontario"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: O. Reg. 522/20 s.22: EEE processors, haulers and refurbishers must register with RPRA. s.17(4): processors…; treatment: EEE Processing and Refurbishing Procedure (RPRA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "management: 70% of the 3-year average supply weight (65% in 2024, 60% in 2023, 55% in…; management: 50% from 2027 (30% 2023-25, 40% 2026) (lighting); processor efficiency: Recycling efficiency rate at least 80% for processors (ITT/AV)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Producers and PROs report to RPRA; processors file annual reports (s.28); independent…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Prince Edward Island"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Program requirement, not statute. EPRA's approved PEI program plan (June 2025) says EPRA contractually…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual report to the province by EPRA; processors audited under RQP"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Quebec"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Regulation (RRVPE, Q-2 r.40.1) art. 5(2)-(4): the program must ensure recovered products are handled by the…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recovery: 65% of the weight placed on the market, reached by 2020 (40% in 2015, +5…; recovery: 65% reached by 2023 (25% in 2015, +5 a year) (phones, cameras, GPS)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual program report with traceability to final destination; environmental verification…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saskatchewan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Program requirement, not statute. EPRA's approved Saskatchewan plan (June 2018) says recyclers must meet the…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual report to the province by EPRA; processors audited under RQP"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Yukon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Europe"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Austria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment under a waste permit to the state of the art (Stand der Technik) and the…; treatment: State of the art + Abfallbehandlungspflichtenverordnung (BGBl. II…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Exports count toward Annex 3 targets only if the producer shows para. 11(1) treatment and EU…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Belgium"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste permit under regional rules (Flanders VLAREMA, Wallonia, Brussels). Commission lists BE among states…; treatment: Regional minimum treatment requirements beyond Directive; EN 50625…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bosnia and Herzegovina"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Art. 9(7): recovery and disposal of waste equipment only by entities holding a waste-management permit; the…; treatment: Pre-treatment per Annex 3 to the rulebook (removal of hazardous…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 5% / 10% / 15% / 20% / 25% of weight of equipment placed on the FBiH market,…; recovery: 80% recovered / 75% re-use+recycled (classes 1,10); 75/65 (3,4); 70/50…; recycling: 80% re-use and recycling of components/materials (gas-discharge lamps)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Art. 9(9)-(10): system operator files a five-year plan with the ministry and keeps…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bulgaria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Croatia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment only by an operator under contract with the Fund (FZOEU) holding a waste permit for recovery…; treatment: Annex 8 minimum treatment (all liquids removed, selective treatment)…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: WEEE collected in Croatia must be recovered in Croatia if capacity exists (Art. 30(6));…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cyprus"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Czechia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Processor must hold a waste permit and have compliance with the technical requirements and selected national…; treatment: EN 50625 series via national technical standards, accredited…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: WEEE exported outside the EU counts toward recovery targets only if processing met conditions…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Denmark"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Estonia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Finland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "France"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Treatment to the EN 50625 standards is a legal requirement (European Commission WEEE evaluation, Annex III…; treatment: EN 50625 series, obligatory by law"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline; recovery: min % recovered by category: 95% heat exchange, 80% screens, 88% large, 85%…; recycling: min % recycled + prepared for re-use: 80% heat exchange, 70% screens, 87%…; reuse: 2% of mass of used EEE put on the market the previous year must be re-used or…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Eco-organismes report annually by category on recovery, recycling and re-use per…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Georgia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment requires a waste-management permit under national law implementing Directive 2012/19/EU Art. 8 and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive… (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Germany"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: First treatment of WEEE may be done only by certified first-treatment plants (ElektroG §21(1)); plant…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Treatment abroad allowed if export is proper under Reg. 1013/2006, 1418/2007 and the…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline; collection: 65% of EEE placed on market (Directive rate)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "§22(3)-(4): first-treatment operators keep mass records for WEEE, components, materials…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Greece"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Hungary"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment requires a waste-management permit under national law implementing Directive 2012/19/EU Art. 8 and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive… (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Iceland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Collected WEEE must be treated by operations holding a valid operating permit (starfsleyfi) (Art. 4, Art.…; treatment: Minimum treatment per Annex II and technical requirements per Annex…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Exported WEEE counts toward collection/recovery duties only if the exporter proves recovery under…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 45% of average weight placed on market 2014-2016; from 2019 65% of average…; recovery: 85% (cat 1,4), 80% (cat 2), 75% (cat 5,6) (WEEE by Annex I category); recycling: 80% prepared for re-use and recycled (cat 1,4), 70% (cat 2), 55% (cat 5,6);…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters keep records of treated quantities and hazardous substances available to…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ireland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Reg. 22(1)(b) S.I. 149/2014: waste contractor used by the producer must ensure WEEE is treated according to…; treatment: WEEELABEX or EN equivalent"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Italy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: CORRECTION: D.Lgs. 49/2014 Art. 18 requires treatment in permitted plants meeting Annexes VII and VIII and…; treatment: Annexes VII-VIII of D.Lgs. 49/2014 and best available techniques; no…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Plants report quantities to CdCRAEE annually (D.Lgs. 49/2014)."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Latvia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Lithuania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Commission lists LT among the six member states that made the full EN 50625 series (or WEEELABEX) obligatory…; treatment: EN 50625 series / WEEELABEX obligatory by law (per Commission)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Luxembourg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste permit; Commission lists LU among states with national minimum treatment requirements beyond the…; treatment: EN 50625 (mandatory per WEEE Forum; national minimum treatment…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Malta"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Moldova"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Selective treatment per Annex 6 to the Regulation; treatment operator authorisation under general waste law;…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Not extracted; Basel/general shipment rules assumed."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 5% (2020), 10% (2021), 15% (2022), 20% (2023), 25% (2024), 30% (2025)…; recovery: 80% recovered/75% re-use and recycling of components (cat 1,10); 75/65 (cat…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not read. (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Montenegro"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment requires a waste-management permit under national law implementing Directive 2012/19/EU Art. 8 and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Law on Waste Management 2024 Arts. 95-97: cross-border movement needs movement documentation and a…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive… (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Netherlands"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Dutch WEEE rules require WEEE to be treated according to the CENELEC standard: the Regeling AEEA lists the…; treatment: NEN-EN 50625 series (via Regeling AEEA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "North Macedonia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment/recovery operator must hold the permit required by the Law on Waste Management (definition of…; treatment: Best available treatment, recovery and recycling techniques (Art.…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Art. 23(9)-(11): WEEE exported under waste-management rules; exported quantity counts toward…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 25% (2022), 30% (2023), 35% (2024), 40% (2025), 45% (2026), 55% (2027), 65%…; recovery: 85% (cat 1,3,4), 80% (cat 2), 75% (cat 5,6) (separately collected WEEE by…; recycling: 80% prepared for re-use and recycled (cat 1,3,4), 70% (cat 2), 55% (cat 5,6);…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Operators keep kg records by category of inputs and outputs and report to the producer…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Norway"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: First treaters and exporters need a permit under the Pollution Control Act (s.1-23). Return companies must…; treatment: Best available techniques (s.1-22); weigh inputs/outputs; manual…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: s.1-24: each used EE product must be functionally tested and assessed for hazardous substances…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recovery: 85% recovered / 80% re-used+recycled (groups 1,4); 80/70 (group 2); 75/55…; recycling: 80% material recycled (group 3 (lamps)); collection: Return companies: 75% in latest year and 90% over three years (collective…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters keep annual accounts of received/treated quantities, removed components and…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Poland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: General waste permits plus an annual external audit of every treatment plant by an accredited EMAS…; treatment: Annual EMAS-verifier audit of treatment plants (no EN 50625 duty)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Export of WEEE waste for treatment must follow Regulations 1013/2006 and 1418/2007 (Art. 9); no…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Portugal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste permit under Decree-Law 152-D/2017; Commission lists PT among states with national provisions…; treatment: Elements of EN 50625 in national provisions (per Commission)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "RU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: 25% utilisation norm in 2025 (secondary source); general norms rise about 10…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not read. (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Romania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste-management permit under the national WEEE rules implementing Directive 2012/19/EU Art. 8; no national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Serbia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Art. 16(1): collected waste equipment must be treated at a treatment plant with a permit under the waste…; treatment: Best available techniques (Art. 16(4)); treatment per Annex 5,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Art. 15: exports under the Basel Convention count toward recovery shares only if the exporter…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 4 kg per inhabitant per year (household), 2 kg by end 2015 (household waste…; recovery: 80% recovered / 75% re-use+recycled (classes 1,10); 75/65 (3,4); 70/50…; recycling: 80% re-use and recycling of components/materials (gas-discharge lamps)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Operators keep kg records of inputs to and outputs from treatment plants, including…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Slovakia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste permit (Act 79/2015 paras. 41, 89-96); Commission lists SK among states with national provisions…; treatment: Elements of EN 50625 in national provisions (per Commission)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Slovenia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Commission and WEEE Forum both list Slovenia among member states that made the EN 50625 series obligatory by…; treatment: EN 50625 series obligatory by law (per Commission and WEEE Forum)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Spain"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: RD 110/2015: specific-treatment operators must hold authorization, meet Annex VIII.2 (storage) and Annex…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Managers report via the national electronic platform (RII-AEE); handovers documented…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Sweden"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment requires a waste-management permit under national law implementing Directive 2012/19/EU Art. 8 and…; treatment: EN 50625 recommended, not mandatory"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted (EU rule)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU baseline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Treaters/exporters report to the national authority or register as required by Directive…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Switzerland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Disposal firms must dispose 'umweltvertraeglich und nach dem Stand der Technik'. Industry-solution recyclers…; treatment: State of the art (VREG disposal requirements Art. 9 in draft:…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recyclers, collection points and take-back parties report quantities and…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Türkiye"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Facilities must obtain an environmental permit and licence from the Ministry (Art. 12(1)(b)); licences…; treatment: TS 13615 (treatment), TS EN 50614 (re-use)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 4 kg per person per year (WEEE); collection: 40% in 2025, +5 points a year to 65% in 2030 (WEEE); recovery: 80% recovered/75% recycled (cat 1,10); 75/65 (cat 3,4); 70/50 (cat 2,5,6,7,9);…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Facilities file mass-balance notifications online and keep records 5 years (Art.…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "United Kingdom"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment of WEEE for evidence notes must be at an Approved Authorised Treatment Facility (AATF) with an…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: WEEE treated at an AATF and then exported must be exported by an Approved Exporter (AE); evidence…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recovery: From 2019 (Sch.3 categories): 85% (cat 1,4), 80% (cat 2), 75% (cat 5,6) (WEEE…; recycling: 80% re-used and recycled (cat 1,4), 70% (cat 2), 55% (cat 5,6); lamps 80%…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "AATFs/AEs issue and keep duplicate evidence notes, available to the regulator; AATFs…"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Asia"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bangladesh"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Producers, importers and recyclers must register with the Department of Environment; recyclers submit a WEEE…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Banned: E-waste imports banned under the Rules and import policy (per TIB policy brief); no export rule…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 10% in year 1 rising to 50% by year 5 (Schedule 1 EEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cambodia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Used EEE must be collected via an MoE-permitted take-back system or licensed collectors and treated by…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Re-export to the origin country, or Basel-compliant export under Sub-Decree 16; imports of some…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "six-monthly reports of imported EEE and collected waste (Annex 2)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "China"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: No enterprise may dispose of waste electrical and electronic products without a treatment qualification…; treatment: state technical specifications; eliminated processes banned (art. 15)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "treaters keep a data system and report to the city environmental authority; data kept 3…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "India"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Producers, refurbishers, dismantlers and recyclers must register on the CPCB EPR portal (rule 4); recycler…; treatment: CPCB guidelines for recycling facilities"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: 60% of EEE placed on market in year Y-X (X = average product life) in 2023-24…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recyclers file quarterly and annual returns on the portal and record material sent on"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Indonesia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Japan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Collected appliances go to manufacturer-designated recycling plants under HARA; waste handling permits apply…; treatment: CFC and HCFC recovery before recycling (HARA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: Air conditioners 80%, CRT TVs 55%, LCD/plasma TVs 74%, fridges/freezers 70%,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manifest system from retailer to manufacturer"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kazakhstan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Waste must go to a recipient with an appropriate licence/permit; liability stays with the shipper until…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Malaysia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Industrial e-waste (SW110) must be recovered at DOE-licensed facilities."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Philippines"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: WEEE treaters, transporters and generators must register under DAO 2013-22 (hazardous waste rules)."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Singapore"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Consumer e-waste goes to NEA-licensed recyclers, who must meet material recovery targets, remove specified…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "material_recovery: recyclers must meet NEA material recovery targets (figures not…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recyclers submit quarterly reports; the PRS operator tracks and reports e-waste collected"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Korea"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Obligated producers must hand wastes to a person permitted to recycle under the Wastes Control Act art.…; treatment: recycling methods and standards under art. 16-2 (annexes not read)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: annual per-head recycling target set by the Minister under a five-year…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers submit recycling plans and results to the Minister (art. 17)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Sri Lanka"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: E-waste handling needs a Scheduled Waste Management licence from the CEA (hazardous-waste rules), per slice."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Taiwan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Collection and disposal enterprises above a set scale register with the local authority and report volumes…; treatment: Standards (2018): enclosed, roofed plants with impermeable floors;…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Treatment must be domestic (Art. 6). Export, transit or transshipment of resulting waste must meet…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Collectors and disposers report volumes to the local authority; subsidy volumes audited…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vietnam"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Recyclers hired by producers or a PRO must hold an environmental permit or component permit covering the…; treatment: dismantle, sort and recover by material; grind glass for other…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Collection for export to foreign recyclers or refurbishers needs Basel Convention notification…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: 5% fridges/freezers/ACs/ovens; 9% washers/dryers/speakers; 7% TVs/monitors;…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Middle East"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahrain"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Collection, transport, treatment and recycling of e-waste need a licence from the competent authority (SCE);…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Per FAOLEX abstract of Ministerial Order 5 of 2021: e-waste imports prohibited subject to…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Israel"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment facilities must meet facility rules (impermeable surfaces, roofing, drainage, leachate treatment)…; treatment: minimum treatment steps in Second Schedule: remove PCB transformers,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Collection-centre operators may export only in line with this and other law (s.37(2)); producers…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: 50% of equipment weight sold each year, net of reuse; transitional 15% in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "facility operators keep monthly records and report to the Director (s.39)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jordan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Treatment facilities need a Ministry permit (Art. 8); producers must contract a certified treatment facility…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Export of e-waste or components needs the Ministry written consent (2022 article quoting the…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers report WEEE quantities generated, collected and treated (secondary) (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saudi Arabia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "United Arab Emirates"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: WEEE generators must use Tadweer-permitted collectors and send WEEE only to Tadweer-permitted facilities…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "e-manifest for WEEE movements"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Latin America and the Caribbean"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Argentina"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Ley 14.321 creates a registry of RAEE gestores (Buenos Aires province); collection and final-disposal…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recovery: 70% recovery by average weight per appliance; 65% reuse and recycling of…; recovery: 65% recovery; 55% reuse and recycling (cat. 3 and 4: IT/telecom, consumer…; recovery: 60% recovery; 40% reuse and recycling (cat. 2, 5, 6, 7, 9) (small appliances…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Authority inspects producers and gestores; registry reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahamas"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bolivia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Ley 755 art. 33: anyone providing collection, transport, treatment or final-disposal services for waste must…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "DS 2954 art. 49(h): producers' compliance programmes must include compliance reports;…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Brazil"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Art. 13: only recyclers holding an environmental licence from a Sisnama agency, qualified by the managing…; treatment: ABNT NBR 16156:2013 (WEEE reverse-logistics manufacturing/treatment)…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 1% (2021), 3% (2022), 6% (2023), 12% (2024), 17% (2025) by weight of 2018…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual performance report to the Ministry of the Environment by 31 March (Art. 56);…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Chile"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Art. 36-37: gestores must be authorised under sanitary rules and registered in the RETC Ventanilla Unica;…; treatment: NCh 3241:2017 and NCh 3301:2017 for cooling equipment"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection and recovery: 3% year 1, 5%, 8%, 12%, 16%, 20%, 24%, 30%, 37%, 45% from year…; collection and recovery: Specific target 6% year 3 rising to 30% from year 9 (cooling…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual report certified by external auditors (Art. 18-19)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colombia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Res. 0851/2022: gestores must hold an environmental licence or authorisation and issue certificates of…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: Weight target = amount placed on market x collection percentage from Annexes…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual report via VITAL; gestor certificates within 90 days (Art. 22)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Costa Rica"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Registered recyclers: Decreto 35933-S Art. 16: e-waste treatment operators must be registered with the Ministry of Health and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recovery: Annual recovery targets set and published by the compliance authority; no…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual volumes and types to Ministry of Health"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Dominican Republic"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Decreto 253-23: gestores must be authorised and registered; the exporter is the gestor, who must ensure the…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Export of RAEE or components only by the Dominican gestor, who must report the systems the…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection and recycling: Set after a one-year baseline as a percentage of generated…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Traceability records; audit reports public"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ecuador"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Acuerdo Ministerial 191 (used mobile phones): promoters of dismantling, refurbishment, recycling, treatment…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Art. 28: export for reuse, repair, recycling, treatment or disposal follows the Basel Convention…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: At least 3% of used phones managed against annual imports (or units placed…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Art. 15: importers/manufacturers file monthly declarations of receipt, handling and…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Honduras"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Peru"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: DS 009-2019-MINAM Art. 27: RAEE operators must own a valorisation plant, be registered in the MINAM…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Art. 28 e: exports follow competent-authority procedures; annual declaration must document exports…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 28% of baseline weight in 2024 (16% 2020, 19%, 22%, 25%) (IT/telecom and…; collection: 16% in 2024 (4% 2020, 7%, 10%, 13%) (large and small appliances (cat. 1, 2))"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Operator annual declaration to MINAM with quantities, destinations and final disposal…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uruguay"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Art. 42: Ministry of Environment authorisation needed for centralised storage, dismantling, recycling and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Art. 50: hazardous RAEE exports follow the Basel Convention; Art. 19 gives priority to national…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection: 40% of RAEE generated within 2 years, 60% within 4 years (general-use EEE); recovery: 85% of collected RAEE valorised within 5 years (general-use EEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annual audited performance reports (Art. 30); traceability at every stage (Art. 39)"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Africa"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cameroon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Management may be entrusted only to an approved operator (operateur agree) under a specification and…; treatment: Annexes II and III technical requirements, selective treatment (art.…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers report quantities and disposal routes to a national register (art. 12)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Côte d'Ivoire"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: All actors must register with the DEEE register and obtain approval (agrement) from the environment…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Any export of WEEE needs authorisation from the environment minister (art. 17); import of WEEE…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ethiopia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Persons running collection centres, storage and transport (and the other regulated activities) must apply to…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Storage centre owners keep records of date, type, origin and quantity of e-waste…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ghana"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Recyclers must register and obtain an EPA permit, and the facility must be registered as a recycler for…; treatment: best available technology and practice (reg 57)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Producers may export e-waste for treatment or recovery only through an approved exporter, with…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recovery: 80% by average weight of equipment recovered, and 75% of components re-used…; recovery: 75% recovered by weight, 50% of components re-used and recycled (categories 3…; recovery: 70% recovered by weight; 80% of lamp components re-used and recycled…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "annual returns to EPA by 15 March (reg 50(1)(f))"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kenya"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Draft 2025 E-waste Regulations require NEMA-licensed recyclers; refurbishment must be considered before…; treatment: Draft Reg 13(1) and Sixth Schedule: dismantle and segregate into…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Draft Reg 13(5): parts that cannot be recycled in Kenya exported in accordance with s.91 of the…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "draft: recyclers report tonnage received, recovered materials, technologies and exports…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nigeria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Recyclers must register with NESREA under the Thirteenth Schedule, hold a recycling permit (12 months,…; treatment: recycling must follow Agency guidelines and ESM principles"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Export or transit of e-waste requires a transaction-specific trans-boundary movement permit from…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill and incineration"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recyclers file annual returns by 30 June; records kept 6 years"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Rwanda"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: RURA issues an e-waste recycling licence; collectors must forward waste to a RURA-licensed recycler…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "— (not yet confirmed from an official source)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Africa"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: EPR notice and regulations do not set a recycler standard; recycling facilities need a waste management…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "collection_recycling: 36,000 t in year 1, 47,000 t, 61,000 t, 79,000 t, 103,000 t in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "schemes report generated, collected, diverted, exported and disposed quantities; DFFE…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Tanzania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: A permit is required to own or operate a recovery or recycling plant, and for collection, storage and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Separate permits are required for export, import and transit of e-waste, with notification to…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "permit register kept by the Minister (reg 67)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uganda"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Licensed recyclers: Collected e-waste must go to a waste handler authorised under the Act; handlers must segregate materials and…; treatment: segregation of materials and hazardous components (reg 41(3)-(4))"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "stewards and local governments record quantities and types received and exported or…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Zambia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No rule found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Oceania"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who may treat it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Export"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Disposal ban"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reporting"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Australia (federal)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Certified recyclers: Recycling must be done by a person certified to AS/NZS 5377 at a certified facility, and in line with that…; treatment: AS/NZS 5377"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Restricted: Exported products count toward the scheme only if the administrator reports unit counts and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycling: 70% of waste arising in 2021-22, rising 2 points a year to 78% in 2025-26,…; material_recovery: 90% by weight of recycled product sent on for processing into usable…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "administrator annual, quarterly and membership reports plus audit report; records kept 5…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New South Wales"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Zealand"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Australia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Victoria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Western Australia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No requirement found; treatment: AS 5377:2022 as the reasonable-steps benchmark"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Basel rules only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Landfill"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "e-waste service providers keep records; significant entities report by 31 July each…"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
    "text": "What this means for a company selling electronics"
   },
   {
    "k": "list",
    "ordered": false,
    "items": [
+    [
+     [
+      {
+       "t": "Ask your PRO or recycler where the e-waste goes.",
+       "b": 1
+      },
+      {
+       "t": " Several markets require certified or licensed recyclers and restrict exports, so check that the recyclers behind your PRO or your own plan qualify in each market."
+      }
+     ]
+    ],
     [
      [
       {

@@ -143,7 +143,28 @@
     "settles": "UAE RoHS Cabinet Resolution 10/2017: issue/gazette date, enforcement date, annex categories and exemptions (portal 403 to fetcher)",
     "group": "e_mideast"
    }
-  ]
+  ],
+  "route": {
+   "system": "none",
+   "pros": [
+    {
+     "name": "MOCCAE-Tadweer EPR pilot",
+     "role": "state_body",
+     "products": "EEE, batteries, packaging (voluntary MoU pilot, Abu Dhabi and Dubai)",
+     "url": "https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "MoIAT ECAS (RoHS conformity registration only)",
+   "source_url": "https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste",
+   "source_kind": "regulator",
+   "notes": "No operative EPR route. The 2025 pilot is voluntary and the final fee is not set. Abu Dhabi WEEE circular puts duties on generators, not producers.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "AL",
@@ -346,6 +367,20 @@
    "locator": "Arts. 2, 3, 6(1)-(2); Anexo I A (10 categories) and Anexo I B",
    "note": "Art. 6(1) defines EEE as Anexo I categories up to 1,000 V AC / 1,500 V DC, and Art. 6(2) counts RAEE from households and professional use (b2b yes); Art. 3 excludes only state-security, nuclear, military and pathogen-contaminated items; the Anexo I B exclusions follow WEEE 2002/96 (large fixed industrial tools, implanted/infected medical products, filament bulbs, household luminaires). Province of Buenos Aires only.",
    "group": "e_latam"
+  },
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "Buenos Aires province registry under OPDS (authority per Decreto 735/2021)",
+   "source_url": "https://normas.gba.gob.ar/ar-b/ley/2011/14321/11491",
+   "source_kind": "law",
+   "notes": "Ley 14.321 (Buenos Aires province only) requires producer registration and plans, but the financing chapter was vetoed (Decreto 2300/2011); an ITU 2024 report says regulations still not developed. No PRO or collective scheme found. Whether the 2011 plan rule (Res. 101/11) is still in force is unclear (reported repealed 2019).",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
   }
  },
  {
@@ -465,7 +500,58 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ERA Elektro Recycling Austria",
+     "role": "pro",
+     "products": "all WEEE, household and commercial",
+     "url": "https://www.era-gmbh.at"
+    },
+    {
+     "name": "European Recycling Platform (ERP) Austria",
+     "role": "pro",
+     "products": "all WEEE, household and commercial",
+     "url": "https://www.erp-recycling.org/de-at/"
+    },
+    {
+     "name": "Interzero Circular Solutions Europe",
+     "role": "pro",
+     "products": "all WEEE, household and commercial",
+     "url": "https://www.interzero.at"
+    },
+    {
+     "name": "UFH Elektroaltgeräte Systembetreiber",
+     "role": "pro",
+     "products": "all WEEE except gas-discharge lamps",
+     "url": "https://www.ufh.at"
+    },
+    {
+     "name": "UFH Altlampen Systembetreiber",
+     "role": "pro",
+     "products": "gas-discharge lamps only",
+     "url": "https://www.ufh.at"
+    },
+    {
+     "name": "Elektroaltgeräte Koordinierungsstelle (EAK)",
+     "role": "clearinghouse",
+     "products": "allocates pick-up of municipal WEEE by system mass share",
+     "url": "https://www.eak-austria.at"
+    }
+   ],
+   "pro_count": 5,
+   "must_join": "yes",
+   "official_list_url": "https://www.bmluk.gv.at/themen/abfall-und-kreislaufwirtschaft/abfallsammlung-behandlung-und-verbringung/elektroaltgeraete/systeme/liste-eag.html",
+   "register": "EDM / USP register (edm.gv.at); reporting to EAK",
+   "source_url": "https://www.bmluk.gv.at/themen/abfall-und-kreislaufwirtschaft/abfallsammlung-behandlung-und-verbringung/elektroaltgeraete/systeme/liste-eag.html",
+   "source_kind": "regulator",
+   "notes": "Ministry list of approved systems under s.29 AWG 2002 (status Oct 2025): 4 operators, 5 licences. Producers must take part in an approved system (EAG-VO).",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "AU",
@@ -560,7 +646,34 @@
    ]
   },
   "tried": "legislation.gov.au F2021L00624 text + versions; consult.dcceew.gov.au; dcceew.gov.au pages 403 (NTCRS page, Minister's priority list) - fetch manually",
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ANZRP (Australia and New Zealand Recycling Platform)",
+     "role": "pro",
+     "products": "TVs, computers, printers, peripherals (NTCRS)",
+     "url": "https://www.anzrp.com.au"
+    },
+    {
+     "name": "Ecycle Solutions",
+     "role": "pro",
+     "products": "TVs, computers, printers, peripherals (NTCRS)",
+     "url": null
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes",
+   "official_list_url": "https://www.nationalepa.gov.au/node/269",
+   "register": "Liable parties are registered with the National EPA / DCCEEW under the NTCRS",
+   "source_url": "https://www.nationalepa.gov.au/node/269",
+   "source_kind": "regulator",
+   "notes": "Liable importers/manufacturers above threshold must join an approved co-regulatory arrangement. Names of ANZRP and Ecycle Solutions come from a commercial summary and ANZRP's own site; the regulator page (403 to our fetcher) also lists EPSA as previously approved. Confirm the current approved list at the URL. Count is a minimum.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
+  }
  },
  {
   "key": "AU-ACT",
@@ -652,7 +765,21 @@
    ]
   },
   "tried": "NSW EPA batteries page and 2026-09-21 solar media release (fetched); legislation.nsw.gov.au act-2025-022 seen in search, not read; no NSW e-waste landfill ban found",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "unclear",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/batteries",
+   "register": null,
+   "source_url": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/batteries",
+   "source_kind": "regulator",
+   "notes": "Federal NTCRS (see AU) is the route for TVs and computers. NSW battery scheme (covers e-bikes/e-scooters): EPA is running a competitive process to appoint one or more Product Stewardship Organisations; none confirmed as of last check, and without one brand owners must meet requirements directly. Solar panel scheme is draft only.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "AU-NT",
@@ -825,6 +952,20 @@
    "locator": "Sch 4 cl 1 items 2, 15-22; cl 3 (definitions, no definition of electrical or electronic equipment)",
    "note": "Open scope via item 21-22 catch-all 'electrical or electronic equipment not referred to above'; EEE is undefined; lead acid batteries separately banned statewide (item 2); EPA may suspend items by Gazette notice (Sch 4 cl 3).",
    "group": "e_oceania"
+  },
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": "https://www.nationalepa.gov.au/node/269",
+   "register": null,
+   "source_url": "https://www.nationalepa.gov.au/node/269",
+   "source_kind": "regulator",
+   "notes": "South Australia: e-waste landfill ban only, no state producer scheme. Producers comply through the federal NTCRS (see AU entry) for TVs and computers.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -969,6 +1110,20 @@
    "sweep_values": {
     "list_source": "Environment Protection Regulations 2021 (Vic) reg 5 definition of 'e-waste'; regs 23(d) and 24(2)(d) (landfill licences/permits must not allow receipt of e-waste)"
    }
+  },
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": "https://www.nationalepa.gov.au/node/269",
+   "register": null,
+   "source_url": "https://www.nationalepa.gov.au/node/269",
+   "source_kind": "regulator",
+   "notes": "Victoria: e-waste landfill ban only, no state producer scheme. Producers comply through the federal NTCRS (see AU entry) for TVs and computers.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -1061,6 +1216,20 @@
     "thresholds": "medical devices only if they would not fit in a 50 x 50 x 50 cm container; large appliances and temperature exchange equipment 'when used in a home, office or professional environment'",
     "notes": "Schedule 1 categories: screens/IT/telecom (TVs, monitors, computers incl. laptops/tablets, printers/copiers/fax/projectors, servers/routers, webcams, cash registers, ticket machines; peripherals incl. joysticks/gamepads/controllers, chargers and cords; calculators; mobile phones, cordless phones, base stations); lighting (CFL, fluorescent tubes, special lamps, LED products, household luminaires, Christmas lights, bicycle lights); large appliances (dishwashers, ovens, range hoods, washers/dryers, non-cooled vending and commercial coffee machines); all batteries (fact sheet: unless embedded and not user-removable); temperature exchange (fridges, freezers, ACs, dehumidifiers, heat pump dryers, cooled dispensers, heating and ventilation); large medical devices. Game consoles, audio and AV players are not named."
    }
+  },
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": "https://www.nationalepa.gov.au/node/269",
+   "register": null,
+   "source_url": "https://www.nationalepa.gov.au/node/269",
+   "source_kind": "regulator",
+   "notes": "Western Australia: e-waste landfill ban only, no state producer scheme. Producers comply through the federal NTCRS (see AU entry) for TVs and computers.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -1201,6 +1370,33 @@
     "excluded": [],
     "thresholds": "10 classes of WEEE 2002/96 style with product list (Prilog 1-2); Federation of BiH only verified"
    }
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "ZEOS eko-sistem d.o.o.",
+     "role": "pro",
+     "products": "authorised system operator for WEEE in the Federation of BiH",
+     "url": "https://www.zeos.ba"
+    },
+    {
+     "name": "Fond za zaštitu okoliša FBiH",
+     "role": "state_body",
+     "products": "environmental fund; WEEE management fee if not in a system",
+     "url": "https://www.fzofbih.org.ba"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "FBiH Environmental Protection Fund (waste information system)",
+   "source_url": "https://faolex.fao.org/docs/pdf/bih149213.pdf",
+   "source_kind": "law",
+   "notes": "Applies to the Federation of Bosnia and Herzegovina only (Rulebook SN FBiH 87/12). Producers transfer duties to the licensed system operator or pay the Fund. Republika Srpska and Brcko District not covered here. Permit list from the Federal Ministry not opened.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
   }
  },
  {
@@ -1294,7 +1490,21 @@
     "settles": "June 2021 SRO of the E-waste Management Rules: targets, Schedule 1",
     "group": "e_retry_ap"
    }
-  ]
+  ],
+  "route": {
+   "system": "unclear",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "Department of Environment (registration under 2021 rules)",
+   "source_url": "https://ti-bangladesh.org/upload/files/policy-brief/2026/Policy-Brief-on-e-Waste-Management-152-En.pdf",
+   "source_kind": "secondary",
+   "notes": "Rules require producers/importers to register and collect; no approved PRO or collective scheme found. Source is an NGO policy brief, not a regulator list.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
+  }
  },
  {
   "key": "BE",
@@ -1422,7 +1632,28 @@
    ]
   },
   "tried": "recupel.be pages (take-back, contribution, legislation); 1 search for the BE vape-ban decree. Regional legal texts not fetched.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "Recupel",
+     "role": "pro",
+     "products": "all household and professional EEE, lamps, solar panels",
+     "url": "https://www.recupel.be"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.recupel.be/en/place-appliances-market/what-recupel-contribution",
+   "register": null,
+   "source_url": "https://www.recupel.be/en/place-appliances-market/what-recupel-contribution",
+   "source_kind": "pro",
+   "notes": "Recupel is the one approved collective scheme for WEEE; producers pay a visible per-appliance contribution. An individual plan is legally possible but rare. Regional approvals (Flanders, Wallonia, Brussels) not checked.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "BG",
@@ -1528,7 +1759,40 @@
     "settles": "scope and exclusion article of the WEEE ordinance",
     "group": "e_retry_eu"
    }
-  ]
+  ],
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Eltechresource",
+     "role": "pro",
+     "products": "EEE, first licensed recovery organisation (2006)",
+     "url": "https://www.eltechresource.bg"
+    },
+    {
+     "name": "Ecobultex",
+     "role": "pro",
+     "products": "EEE collection (reported)",
+     "url": "https://www.ecobultex.com"
+    },
+    {
+     "name": "Greentech Bulgaria",
+     "role": "pro",
+     "products": "EEE compliance scheme (reported)",
+     "url": "https://www.greentech.bg"
+    }
+   ],
+   "pro_count": 3,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Executive Environment Agency waste information system",
+   "source_url": "https://www.barco.com/en/about/sustainability/weee-compliance-bulgaria",
+   "source_kind": "secondary",
+   "notes": "Producers meet duties via a ministry-permitted recovery organisation or pay the product fee to the PUDOOS enterprise (clue). Names are from secondary and older sources; one source says 5 organisations hold permits. Ministry of Environment and Waters list not opened.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "BH",
@@ -1625,7 +1889,21 @@
     "settles": "Supreme Council for Environment Resolution 5/2021: gazette date (issue 3574 per search listing), household-disposal ban article, category annex (403 to fetcher)",
     "group": "e_retry_afme"
    }
-  ]
+  ],
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": null,
+   "source_kind": "regulator",
+   "notes": "No producer-funded scheme; generators arrange licensed disposal.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "BO",
@@ -1720,6 +1998,20 @@
     "list_source": "Ley 755 Art. 38 (RAEE among the initial REP streams); classification in Norma Boliviana NB 69018 (2012) - not read",
     "changes": "2015-10-28 Ley 755; 2016-10-19 DS 2954 (register, 5-year compliance programmes); 2024-08-01 RM 334/2024 Reglamento General de Responsabilidad Extendida del Productor; RAEE-specific gradual implementation strategy not found"
    }
+  },
+  "route": {
+   "system": "unclear",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "Environment ministry (REP registry under Ley 755 / DS 2954); ministry reorganised 2026, authority may have changed",
+   "source_url": "https://bolivia.vlex.com/vid/resolucion-n-334-ministerio-1061398178",
+   "source_kind": "secondary",
+   "notes": "REP regime exists in general terms but the gradual implementation instrument for e-waste has not been found; no approved PRO or compliance programme located.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
   }
  },
  {
@@ -1810,7 +2102,34 @@
    ]
   },
   "tried": "Fetched planalto.gov.br Decreto 10.240 text (full); no search spent. Post-2025 targets and ABREE/Green Eletron results not checked.",
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ABREE",
+     "role": "pro",
+     "products": "household electronics and appliances",
+     "url": "https://abree.org.br"
+    },
+    {
+     "name": "Green Eletron",
+     "role": "pro",
+     "products": "electronics, small appliances, power tools, batteries",
+     "url": "https://greeneletron.org.br"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Environment ministry / SINIR (not confirmed)",
+   "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10240.htm",
+   "source_kind": "law",
+   "notes": "Decreto 10.240/2020 allows a collective model (entidades gestoras) or an individual model. Two gestoras identified from their own sites; the official ministry list of gestoras was not opened, so others may exist.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
+  }
  },
  {
   "key": "BS",
@@ -1877,6 +2196,20 @@
     "list_source": null,
     "changes": null
    }
+  },
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://www.bahamascustoms.gov.bs/wp-content/uploads/2024/08/Frequently-Imported-Brochure-2024-FINAL.pdf",
+   "source_kind": "regulator",
+   "notes": "No producer scheme found; only customs environmental levy on imports, and electronics-specific coverage not confirmed. New Providence Ecology Park runs a voluntary e-waste certification, not a compliance route.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
   }
  },
  {
@@ -2005,7 +2338,21 @@
     "group": "e_canada"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/cross-border-regulations/cross-border.html",
+   "source_kind": "regulator",
+   "notes": "No federal EPR for electronics; producer responsibility is provincial/territorial. Federal rule is the hazardous-waste cross-border permit only.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
+  }
  },
  {
   "key": "CA-AB",
@@ -2119,6 +2466,27 @@
     ],
     "thresholds": "display fee bands <30 in. and >=30 in.; telecom/IT sub-bands <2 kg, 2-50 kg, 50-200 kg; 'designated very small items' excluded"
    }
+  },
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Alberta Recycling Management Authority (ARMA)",
+     "role": "state_body",
+     "products": "designated electronics (environmental fee program)",
+     "url": "https://www.albertarecycling.ca"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "ARMA registry: suppliers selling or importing designated electronics must register and remit fees",
+   "source_url": "https://www.albertarecycling.ca/",
+   "source_kind": "regulator",
+   "notes": "Delegated regulatory agency collects the per-unit fee and runs the program; EPRA does not operate in Alberta.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -2220,7 +2588,46 @@
     "group": "e_canada"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "Electronic Products Recycling Association (EPRA)",
+     "role": "pro",
+     "products": "electronic and electrical products (plan approved Sept 2024; absorbed former small-appliance/tool plan)",
+     "url": "https://epra.ca"
+    },
+    {
+     "name": "Product Care Recycling",
+     "role": "pro",
+     "products": "lamps and lighting equipment",
+     "url": "https://www.productcare.org"
+    },
+    {
+     "name": "Call2Recycle",
+     "role": "pro",
+     "products": "e-transport products (plan approved July 2024)",
+     "url": "https://call2recycle.ca"
+    },
+    {
+     "name": "Canadian Beverage Association",
+     "role": "pro",
+     "products": "refrigeration units (plan approved Feb 2025)",
+     "url": null
+    }
+   ],
+   "pro_count": 4,
+   "must_join": "yes",
+   "official_list_url": "https://www2.gov.bc.ca/gov/content/environment/waste-management/recycling/epr-plans-and-reports",
+   "register": "BC Ministry of Environment (approved plans)",
+   "source_url": "https://www2.gov.bc.ca/gov/content/environment/waste-management/recycling/epr-plans-and-reports",
+   "source_kind": "regulator",
+   "notes": "Different agency per product stream. No separate small-appliance plan listed; CESA withdrew in 2024 and joined EPRA. Product Care says stand-alone producer plans are no longer an option, so producers must join an agency.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
+  }
  },
  {
   "key": "CA-MB",
@@ -2340,6 +2747,27 @@
     ],
     "thresholds": "display EHF bands <=29 in., 30-45, 46-64, >=65 in."
    }
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "EPRA Manitoba",
+     "role": "pro",
+     "products": "designated electrical and electronic equipment",
+     "url": "https://recyclemyelectronics.ca"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "EPRA steward registration",
+   "source_url": "https://www.recyclemy-assets.com/1780319839-epra-mb-obligated-products-definitions-june-2026.pdf",
+   "source_kind": "pro",
+   "notes": "EPRA confirmed as operating in Manitoba on its site; the approving regulator page was not opened.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -2447,6 +2875,27 @@
      "instrument"
     ]
    }
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "EPRA New Brunswick",
+     "role": "pro",
+     "products": "designated electronic products",
+     "url": "https://recyclemyelectronics.ca"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "Recycle NB (producer registration)",
+   "source_url": "https://laws.gnb.ca/en/document/cr/2024-37",
+   "source_kind": "law",
+   "notes": "Producers register with Recycle NB and run or join an approved plan; EPRA is the approved plan.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -2540,6 +2989,27 @@
    "locator": "NLR 59/03 s. 31.18(f)(i)-(ix); EPRA NL definitions June 2026 (Phase 4 small appliances 2024-10-01; Phase 5 2026-06-01: electronic toys, micro toys, small battery ride-on toys <12 V, IT and telecom equipment up to 200 kg incl. routers/switches/business servers, UPS, e-bikes/e-scooters, hand-held power tools, sewing/textile machines, floor-standing printers)",
    "note": "Covered and excluded codes match the EPRA NL list; smart watches and smart glasses are in Personal/Portable A/V (wearable), e-bikes up to 200 kg, e-scooters split at 20 kg, and medical/biometric devices are excluded.",
    "group": "e_canada"
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "EPRA Newfoundland and Labrador",
+     "role": "pro",
+     "products": "electronic products incl. toys, power tools, e-mobility, small IT/telecom",
+     "url": "https://recyclemyelectronics.ca"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "MMSB (Multi-Materials Stewardship Board) oversees",
+   "source_url": "https://www.recyclemy-assets.com/1780319839-epra-nl-obligated-products-definitions-june-2026.pdf",
+   "source_kind": "pro",
+   "notes": "MMSB-approved plan run by EPRA.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -2659,6 +3129,27 @@
     ],
     "thresholds": "display EHF bands <=29 in., 30-45, 46-64, >=65 in."
    }
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "EPRA Nova Scotia",
+     "role": "pro",
+     "products": "designated electronic products",
+     "url": "https://recyclemyelectronics.ca"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "EPRA steward registration",
+   "source_url": "https://www.recyclemy-assets.com/1780319839-epra-ns-obligated-products-definitions-june-2026.pdf",
+   "source_kind": "pro",
+   "notes": "Regulator list not opened; EPRA confirmed operating in the province.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -2745,6 +3236,33 @@
    "locator": "R-071-2015 s. 1 'electronics' (excludes devices incapable of operating stand-alone), s. 2(2), Schedule items 1-7",
    "note": "The Schedule covers only computers and servers, portable computers (laptop, tablet, notebook), displays incl. TVs in three bands, and desktop and floor-standing (<1,000 kg) printing/copying/scanning/fax devices, which matches the record.",
    "group": "e_canada"
+  },
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Government of the Northwest Territories (Environment Fund)",
+     "role": "state_body",
+     "products": "listed electronics (surcharge program)",
+     "url": "https://www.gov.nt.ca/ecc/en/services/waste-reduction-and-recycling/electronics-recycling-program"
+    },
+    {
+     "name": "Alberta Recycling Management Authority (ARMA)",
+     "role": "clearinghouse",
+     "products": "administers revenue collection under GNWT contract",
+     "url": "https://www.albertarecycling.ca"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "Distributors register with the program (aligned with Alberta; large online sellers already registered)",
+   "source_url": "https://www.gov.nt.ca/ecc/en/services/waste-reduction-and-recycling/electronics-recycling-program",
+   "source_kind": "regulator",
+   "notes": "Government program funded by a fee; no PRO. GNWT page says it is no longer updated; sources differ on whether GNWT or ARMA administers day to day.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -2841,7 +3359,52 @@
    ]
   },
   "tried": "ontario.ca e-Laws and CanLII blocked (JS/403); scope taken from RPRA program pages",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Electronic Products Recycling Association (EPRA)",
+     "role": "pro",
+     "products": "ITT/AV",
+     "url": "https://epra.ca"
+    },
+    {
+     "name": "Quantum Lifecycle Partners",
+     "role": "pro",
+     "products": "ITT/AV",
+     "url": null
+    },
+    {
+     "name": "Ryse Solutions Ontario",
+     "role": "pro",
+     "products": "ITT/AV",
+     "url": null
+    },
+    {
+     "name": "Landbell Canada (formerly H2 Compliance)",
+     "role": "pro",
+     "products": "ITT/AV",
+     "url": null
+    },
+    {
+     "name": "RLG Systems Canada",
+     "role": "pro",
+     "products": "ITT/AV",
+     "url": null
+    }
+   ],
+   "pro_count": 13,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://rpra.ca/programs/ittav/pros/",
+   "register": "RPRA Registry (registry.rpra.ca)",
+   "source_url": "https://rpra.ca/programs/ittav/pros/",
+   "source_kind": "regulator",
+   "notes": "13 ITT/AV PROs with producer clients plus 3 prospective (ALTA E-Solutions, Call2Recycle, ERI); others include MRM, DNA Group, Greentec, ERS International, COM2, eCycle Solutions, Dynamic Lifecycle, A-1 Wireless. Lighting has its own RPRA PRO list (not opened). Producers may also meet duties themselves.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
+  }
  },
  {
   "key": "CA-PE",
@@ -2964,6 +3527,27 @@
     ],
     "thresholds": "display EHF bands <=29 in., 30-45, 46-64, >=65 in.; e-bikes up to 200 kg; e-scooters split at 20 kg"
    }
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "EPRA PEI",
+     "role": "pro",
+     "products": "designated electronics incl. small appliances, e-bikes/e-scooters",
+     "url": "https://recyclemyelectronics.ca"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "EPRA steward registration",
+   "source_url": "https://www.recyclemy-assets.com/1780319839-epra-pei-obligated-products-definitions-june-2026.pdf",
+   "source_kind": "pro",
+   "notes": "Regulator list not opened; EPRA confirmed operating in PEI.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -3152,6 +3736,45 @@
     ],
     "thresholds": "appliances > 400 kg and building-integrated systems (e.g. central AC, rink refrigeration) excluded; fridges/freezers < 2.5 cu ft and coolers excluded"
    }
+  },
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "EPRA-Quebec (ARPE-Quebec)",
+     "role": "pro",
+     "products": "electronic products",
+     "url": "https://epra.ca"
+    },
+    {
+     "name": "GoRecycle",
+     "role": "pro",
+     "products": "household appliances and air conditioners",
+     "url": null
+    },
+    {
+     "name": "SORAC (Societe de recuperation des appareils commerciaux)",
+     "role": "pro",
+     "products": "commercial appliances/refrigeration",
+     "url": null
+    },
+    {
+     "name": "AGRP (RecycFluo)",
+     "role": "pro",
+     "products": "mercury lamps",
+     "url": null
+    }
+   ],
+   "pro_count": 4,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.recyc-quebec.gouv.qc.ca/sites/default/files/documents/fiche-vue-ensemble-produits-rep.pdf",
+   "register": "Recyc-Quebec (recognises organizations)",
+   "source_url": "https://www.recyc-quebec.gouv.qc.ca/entreprises-organismes/se-conformer/responsabilite-elargie-producteurs/appareils-menagers",
+   "source_kind": "regulator",
+   "notes": "One recognised organization per stream under the RRVPE. Appliance bodies come from a search summary and the Recyc-Quebec overview PDF (could not be read); verify. Embedded-battery electronics reportedly move to the batteries category from 2026-07-01 (Appel a Recycler).",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -3338,6 +3961,27 @@
     "thresholds": "display EHF bands <=29 in., 30-45, 46-64, >=65 in.; floor-standing printers/MFDs over 200 kg excluded; countertop microwaves typically < 2.2 cu ft",
     "list_source": "EPRA Saskatchewan Product Definitions and Clarifications (rev. 2026-06-01); legal basis was The Electronic Equipment Stewardship Regulations (2018), replaced in 2025 by The Electronic Equipment Stewardship Program Regulations (OC 386/2025, per secondary sources)"
    }
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "EPRA Saskatchewan",
+     "role": "pro",
+     "products": "listed electronics; widening under 2025 regulations",
+     "url": "https://recyclemyelectronics.ca/sk/product-definitions-and-ehf"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "EPRA steward registration",
+   "source_url": "https://recyclemyelectronics.ca/sk/product-definitions-and-ehf",
+   "source_kind": "pro",
+   "notes": "Regulator list not opened.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -3444,6 +4088,27 @@
     ],
     "thresholds": "display surcharge bands <=29 in. ($14), 30-45 in. ($24), >=46 in. ($56)"
    }
+  },
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Government of Yukon (Environment Yukon, Recycling Fund)",
+     "role": "state_body",
+     "products": "designated electronic and electrical products",
+     "url": null
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "Producers pay surcharge to the Minister",
+   "source_url": "https://faolex.fao.org/docs/pdf/yu134406.pdf",
+   "source_kind": "law",
+   "notes": "Slice clue said EPRA administers; EPRA's site says the program is operated by Environment Yukon. Treated as government-run; no PRO.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
   }
  },
  {
@@ -3570,7 +4235,40 @@
     "group": "e_europe_rest"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "SENS eRecycling",
+     "role": "pro",
+     "products": "household appliances, tools, garden and other EEE",
+     "url": "https://www.erecycling.ch"
+    },
+    {
+     "name": "Swico Recycling",
+     "role": "pro",
+     "products": "IT, office, consumer electronics, telecoms",
+     "url": "https://www.swicorecycling.ch"
+    },
+    {
+     "name": "SLRS (Stiftung Licht Recycling Schweiz)",
+     "role": "pro",
+     "products": "lamps and luminaires",
+     "url": "https://www.slrs.ch"
+    }
+   ],
+   "pro_count": 3,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "VREG take-back rules; advance recycling contribution vRB set by each system",
+   "source_url": "https://www.erecycling.ch",
+   "source_kind": "pro",
+   "notes": "One system per product stream. The ordinance (VREG) requires take-back and recycling, but producers fund it through the voluntary advance recycling contribution run by these private systems; in practice almost all join one. Not checked against FOEN text.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "CI",
@@ -3736,6 +4434,27 @@
     "excluded": [],
     "thresholds": "Annex 1 WEEE-style 10 categories"
    }
+  },
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "SGS Renovo eco-levy certificate programme (state-appointed)",
+     "role": "clearinghouse",
+     "products": "EEE and tyres: eco-levy paid at export/import clearance",
+     "url": "https://faolex.fao.org/docs/pdf/IVC187371.pdf"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "DEEE register under Decree 2017-217",
+   "source_url": "https://faolex.fao.org/docs/pdf/IVC187371.pdf",
+   "source_kind": "law",
+   "notes": "Decree provides an eco-tax or approved individual systems. A 2019 trade source describes an SGS-run eco-levy certificate needed for customs; current status and whether any eco-organisme is approved are not confirmed.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
   }
  },
  {
@@ -3838,7 +4557,34 @@
     "group": "e_latam"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "unclear",
+   "pros": [
+    {
+     "name": "TRAEE (Camara de Comercio de Santiago initiative)",
+     "role": "pro",
+     "products": "EEE and batteries; collective system in formation, not authorized",
+     "url": null
+    },
+    {
+     "name": "Wee Chile",
+     "role": "pro",
+     "products": "EEE; collective system in formation, not authorized (named in a Contraloria note, secondary)",
+     "url": null
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Environment ministry REP register (RETC/ventanilla unica)",
+   "source_url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/03/44615/01/2911854.pdf",
+   "source_kind": "regulator",
+   "notes": "Law 20.920 (REP) with DS 22/2025: producers choose a collective or individual management system; obligations for EEE start 7 May 2028, so no system is authorized yet. TRAEE and Wee Chile are in formation. ReSimple is authorized for packaging only. A headline in El Desconcierto suggests the decree was withdrawn by the new government; the official 3 Dec 2026 resolution still treats DS 22/2025 as in force.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "CM",
@@ -4009,6 +4755,20 @@
     ],
     "excluded": []
    }
+  },
+  "route": {
+   "system": "unclear",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "National register kept by environment ministry (MINEPDED)",
+   "source_url": "https://www.pseau.org/outils/ouvrages/minepded_arrete_conjoint_n_005_minepded_mincommerce_du_24_octobre_2012_fixant_les_conditions_specifiques_de_gestion_des_equipements_electriques_et_electroniques_ainsi_que_l_elimination_des_dechets_issus_de_ces_equipements_2012.pdf",
+   "source_kind": "law",
+   "notes": "Law lets producers run an approved individual system or pay a permitted collective body; no approved collective body was found.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
   }
  },
  {
@@ -4158,6 +4918,27 @@
     "excluded": [],
     "thresholds": "WEEE treatment catalog (2014 edition, in force 2016-03-01): 14 products - TVs, fridges, air conditioners, range hoods, washing machines, electric water heaters, gas water heaters, printers, copiers, fax machines, monitors, micro-computers, mobile phones, fixed telephones. Since 2024 the central special fund supports only 5 of them (TVs, fridges, washing machines, ACs, micro-computers)."
    }
+  },
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Central government WEEE treatment special fund (MOF/MEE)",
+     "role": "state_body",
+     "products": "TVs, fridges, washing machines, ACs, microcomputers; rewards licensed treaters",
+     "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk04/202502/t20250213_1102236.html"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "MEE-listed treatment enterprises",
+   "source_url": "https://szs.mof.gov.cn/zt/mlqd_8464/zcgd/202401/t20240118_3926323.htm",
+   "source_kind": "regulator",
+   "notes": "Producer/importer levy into the WEEE fund stopped 2024-01-01; treaters are rewarded from the central budget (2024-2027). Producers pay nothing into the fund now.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -4245,7 +5026,21 @@
    ]
   },
   "tried": "Fetched Res. 0851/2022 compiled text (cancilleria.gov.co normograma); Anexos 1-3 (HS codes, thresholds, collection %) are in a separate PDF, not read.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "mixed",
+   "pros": [],
+   "pro_count": 9,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.anla.gov.co/tramites-y-servicios/permisos-tramites-ambientales/raee-electricos-y-electronicos",
+   "register": "ANLA (approves individual and collective systems)",
+   "source_url": "https://quimicos.minambiente.gov.co/wp-content/uploads/2026/07/3.-ANLA__Sistemas-de-Recoleccion-y-Gestion-de-RAEE-de-consumo-masivo-1.pdf",
+   "source_kind": "regulator",
+   "notes": "Under Res. 851/2022 producers file an individual or collective system with ANLA via VITAL. ANLA 2026 presentation: 42 approved RAEE systems (33 individual, 9 collective, 516 producers); legacy streams count separately: computers/peripherals 19 (14 individual, 5 collective), batteries 19 (16/3), lamps 2 (both individual). Names of the collective systems are not in the presentation; the ANLA RAEE page URL returned 404 in this pass.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "CR",
@@ -4380,6 +5175,20 @@
     "list_source": "Decreto Ejecutivo 35933-S, Anexo I",
     "changes": "2010-05-05 in force (La Gaceta 86; errata La Gaceta 104 2010-05-31). Art. 2 lets the Health Ministry extend the list; a reform drafted by CEGIRE has been 'in process' since 2018 (per 2025 national RAEE strategy 2025-2029) but no amended decree found."
    }
+  },
+  "route": {
+   "system": "mixed",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "Ministerio de Salud (registry of unidades de cumplimiento; reportedly moving to SINIGIR)",
+   "source_url": "https://faolex.fao.org/docs/pdf/cos191036.pdf",
+   "source_kind": "secondary",
+   "notes": "Producers belong to a registered compliance unit, individual or collective; an undated UCR slide cites about 230 units. No current official list found. Unconfirmed: a 2016 Ministry table named units such as Printer de Costa Rica, GEEP Costa Rica and ASEGIRE; not current.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
   }
  },
  {
@@ -4454,7 +5263,28 @@
    ]
   },
   "tried": "1 search in Greek; cylaw links from results (not fetched).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "WEEE Cyprus Ltd (formerly Electrocyclosis)",
+     "role": "pro",
+     "products": "all WEEE",
+     "url": "https://www.electrocyclosis.com.cy"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Department of Environment, Ministry of Agriculture",
+   "source_url": "https://www.moa.gov.cy/moa/environment/environmentnew.nsf/All/6BE9EE366213FCF9C22580260031D969/$file/envWeee.pdf",
+   "source_kind": "secondary",
+   "notes": "One collective system plus two individual systems per a 2026 secondary report. Press says not all producers register. Department of Environment list not opened.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "CZ",
@@ -4538,7 +5368,58 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ELEKTROWIN",
+     "role": "pro",
+     "products": "categories 1-6 incl. solar panels placed before 2013",
+     "url": "https://www.elektrowin.cz"
+    },
+    {
+     "name": "ASEKOL",
+     "role": "pro",
+     "products": "categories 1-6",
+     "url": "https://www.asekol.cz"
+    },
+    {
+     "name": "EKOLAMP",
+     "role": "pro",
+     "products": "categories 1-6",
+     "url": "https://www.ekolamp.cz"
+    },
+    {
+     "name": "REMA Systém",
+     "role": "pro",
+     "products": "categories 1-6",
+     "url": "https://www.rema.cloud"
+    },
+    {
+     "name": "RETELA",
+     "role": "pro",
+     "products": "categories 1-6",
+     "url": "https://www.retela.cz"
+    },
+    {
+     "name": "ČEZ Recyklace",
+     "role": "pro",
+     "products": "solar panels only (4b)",
+     "url": "https://www.cez.cz"
+    }
+   ],
+   "pro_count": 6,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://mzp.gov.cz/system/files/2025-06/OCEO-kolektivni_systemy_seznam-20250630.pdf",
+   "register": "Ministry of Environment list of producers (Act 542/2020)",
+   "source_url": "https://mzp.gov.cz/system/files/2025-06/OCEO-kolektivni_systemy_seznam-20250630.pdf",
+   "source_kind": "regulator",
+   "notes": "MoE list 30 Jun 2025: 6 licensed collective systems (5 general + CEZ Recyklace solar-only). A further 7 solar-panel-only operators (ASEKOL Solar, ECOPARTNER, FitCraft, MINTES, PV Recovery, Recycling Systems, REsolar) are registered under the Waste Act for legacy panels placed before 2013. Individual fulfilment is allowed by law.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "DE",
@@ -4665,7 +5546,52 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "stiftung elektro-altgeräte register (stiftung ear)",
+     "role": "register",
+     "products": "register and pick-up coordination for all EEE",
+     "url": "https://www.stiftung-ear.de"
+    },
+    {
+     "name": "take-e-back",
+     "role": "pro",
+     "products": "household and professional EEE, compliance service",
+     "url": "https://www.take-e-back.de"
+    },
+    {
+     "name": "Interzero",
+     "role": "pro",
+     "products": "household EEE and batteries, compliance service",
+     "url": "https://www.interzero.de"
+    },
+    {
+     "name": "Lightcycle",
+     "role": "pro",
+     "products": "lamps",
+     "url": "https://www.lightcycle.de"
+    },
+    {
+     "name": "Reclay",
+     "role": "pro",
+     "products": "EEE, compliance service",
+     "url": "https://www.reclay.de"
+    }
+   ],
+   "pro_count": 4,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "stiftung ear (Elektro-Altgeräte Register)",
+   "source_url": "https://www.stiftung-ear.de",
+   "source_kind": "secondary",
+   "notes": "Registration with stiftung ear is mandatory and ear allocates municipal pick-ups to producers, who provide a guarantee. There is no statutory PRO membership; most producers hire compliance service providers. The four named are leading providers, not an official list; official list does not exist. ear site could not be fetched (certificate error on www.ear-stiftung.de; correct host is www.stiftung-ear.de).",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "DK",
@@ -4778,7 +5704,64 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Elretur",
+     "role": "pro",
+     "products": "electronics",
+     "url": "https://www.elretur.dk"
+    },
+    {
+     "name": "Recipo",
+     "role": "pro",
+     "products": "electronics",
+     "url": "https://www.recipo.com"
+    },
+    {
+     "name": "ERP Denmark",
+     "role": "pro",
+     "products": "electronics",
+     "url": "https://www.erp-recycling.org/da-dk/"
+    },
+    {
+     "name": "RLG RENE",
+     "role": "pro",
+     "products": "electronics",
+     "url": "https://www.rlgrene.com"
+    },
+    {
+     "name": "VANA",
+     "role": "pro",
+     "products": "electronics",
+     "url": "https://www.vana.dk"
+    },
+    {
+     "name": "Emballage Indberetning",
+     "role": "pro",
+     "products": "electronics",
+     "url": "https://www.emballageindberetning.dk"
+    },
+    {
+     "name": "Dansk Producentansvar (DPA-system)",
+     "role": "register",
+     "products": "producer register; allocates municipal WEEE by market share",
+     "url": "https://producentansvar.dk"
+    }
+   ],
+   "pro_count": 6,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/",
+   "register": "DPA-system producer register",
+   "source_url": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/",
+   "source_kind": "regulator",
+   "notes": "Producers register with DPA and either join a collective scheme or comply individually; the scheme list is the electronics section of DPA's page. URLs for the schemes beyond Elretur/Recipo are best-guess homepages.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "DO",
@@ -4912,6 +5895,20 @@
    "locator": "Decreto 253-23 Arts. 2 (Párrafo), 4 (AEE definition, 1,000 V AC / 1,500 V DC), Anexo 1 categories 1-6 and Notes 1-3",
    "note": "The scope record matches the six EU-style categories in Anexo 1: 4b is PV panels, integrated lamps count with the host device (Note 1), and the only exclusions are state security, military and infectious-contaminated items. Category 6 'aparatos inteligentes' may reach wearables, but no code was added.",
    "group": "e_latam"
+  },
+  "route": {
+   "system": "unclear",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Ministerio de Medio Ambiente y Recursos Naturales",
+   "source_url": "https://industriasrd.micm.gob.do/wp-content/uploads/2024/05/Conf-002-REP-y-ley-225-20.pdf",
+   "source_kind": "secondary",
+   "notes": "Decreto 253-23 allows an individual system or a collective one (legal entity created for the purpose). No approved collective system or registration procedure located.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
   }
  },
  {
@@ -4999,7 +5996,21 @@
    ]
   },
   "tried": "WebSearch x2 (ES) MAATE REP RAEE acuerdo ministerial; El Comercio 2022 article; USC/POTENCIAL Ecuador report (gives AM MAATE-2022-067 citation and URL). ambiente.gob.ec PDF failed (TLS error) - manual download needed; suiadoc AM 191 not fetched.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Environment ministry (SUIA platform): approves programa de gestion integral (PGI) and annual progress report",
+   "source_url": "https://www.gob.ec/mae/tramites/emision-aprobacion-programa-gestion-integral-residuos-desechos-peligrosos-especiales-sujetos-responsabilidad-extendida-productor",
+   "source_kind": "regulator",
+   "notes": "Each producer (or a collective of producers) files an approved PGI under AM 061 Art. 104; MAATE-2022-067 sets a recovery target for EEE importers/producers by end of 2026 (figure not read). No named approved collective scheme found.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "EE",
@@ -5072,7 +6083,34 @@
    ]
   },
   "tried": "riigiteataja.ee (JS-only, no text); 1 search in Estonian (ministry slides, draft explanatory memo).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Eesti Elektroonikaromu",
+     "role": "pro",
+     "products": "electronics and batteries",
+     "url": "https://www.elektroonikaromu.ee"
+    },
+    {
+     "name": "EES-Ringlus",
+     "role": "pro",
+     "products": "electrical and electronic equipment",
+     "url": "https://www.eesringlus.ee"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "PROTO problem-product register (Environmental Board)",
+   "source_url": "https://kliimaministeerium.ee/en/extendedproducerresponsibility",
+   "source_kind": "regulator",
+   "notes": "Ministry: producers must hold a written contract with a producer responsibility organisation (or appoint an authorised representative). Two electronics PROs per secondary sources. Registration in PROTO required.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "EG",
@@ -5191,7 +6229,94 @@
    ]
   },
   "tried": "BOE consolidated RD 110/2015 (first 100k chars)",
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Fundación Ecolec",
+     "role": "pro",
+     "products": "household and professional EEE",
+     "url": "https://www.ecolec.es"
+    },
+    {
+     "name": "Ecotic",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.ecotic.es"
+    },
+    {
+     "name": "Ecoasimelec",
+     "role": "pro",
+     "products": "IT and electronics",
+     "url": "https://www.ecoasimelec.org"
+    },
+    {
+     "name": "ERP España",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://erp-recycling.org/es-es/"
+    },
+    {
+     "name": "Fundación Ecolum",
+     "role": "pro",
+     "products": "lamps",
+     "url": "https://www.ecolum.es"
+    },
+    {
+     "name": "Asociación Ambilamp",
+     "role": "pro",
+     "products": "lamps",
+     "url": "https://www.ambilamp.es"
+    },
+    {
+     "name": "Ecofimática",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.ecofimatica.es"
+    },
+    {
+     "name": "Eco-RAEE's",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.ecoraees.com"
+    },
+    {
+     "name": "Ecoeche",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.ecoeche.com"
+    },
+    {
+     "name": "Asociación Reinicia",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.reinicia.es"
+    },
+    {
+     "name": "Fundación Ecotic Clima",
+     "role": "pro",
+     "products": "cooling and heating equipment",
+     "url": "https://www.ecotic.es"
+    },
+    {
+     "name": "Sunreuse Association",
+     "role": "pro",
+     "products": "solar panels",
+     "url": "https://www.sunreuse.org"
+    }
+   ],
+   "pro_count": 12,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.miteco.gob.es/en/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/flujos/responsabilidad-ampliada.html",
+   "register": "Registro de Productores de Aparatos Eléctricos y Electrónicos (RII-AEE), MITECO",
+   "source_url": "https://www.miteco.gob.es/content/dam/miteco/es/calidad-y-evaluacion-ambiental/sgecocir/raee%27s/objetivos-de-recogida-separada/Resolución%20objetivos%20mínimos%20de%20recogida%20separada%20de%20RAEE%20para%20productores%202026.pdf",
+   "source_kind": "regulator",
+   "notes": "12 collective systems named in MITECO's 2026 collection-targets resolution; individual systems also allowed (RD 110/2015). Names from search extract; scheme homepage URLs are best guesses and Ecolec's domain may differ.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "ET",
@@ -5332,6 +6457,20 @@
     "thresholds": null,
     "list_source": "Council of Ministers Regulation No. 425/2018 (e-waste management and disposal), definition of e-waste: all discarded EEE powered by electric current or electromagnetic fields, excluding radioactive materials (per secondary summary)"
    }
+  },
+  "route": {
+   "system": "unclear",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "Environment Protection Authority (EPA) registers collection centres",
+   "source_url": "https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf",
+   "source_kind": "secondary",
+   "notes": "Regulation obliges producers/importers to set up take-back and fund recycling; no PRO or approved scheme found.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
   }
  },
  {
@@ -5694,7 +6833,52 @@
     "settles": "which draft prod 117356 (Government Bill of 2025-09-16, batteries/electronics) tracks. The public API gives no source URL; if it is the consultation draft of HE 4/2026, merge it into 117368 or mark it enacted as 188/2026. Act 799/2025 is unrelated (HE 13/2025).",
     "group": "e_eu"
    }
-  ]
+  ],
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "SER-Tuottajayhteisö",
+     "role": "pro",
+     "products": "EEE, lamps",
+     "url": "https://www.serty.fi"
+    },
+    {
+     "name": "ERP Finland",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://erp-recycling.org/en-fi/"
+    },
+    {
+     "name": "SELT",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.selt.fi"
+    },
+    {
+     "name": "ICT Producers Co-operative",
+     "role": "pro",
+     "products": "ICT equipment",
+     "url": "https://www.ictproducers.fi"
+    },
+    {
+     "name": "Flip",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.flip.fi"
+    }
+   ],
+   "pro_count": 5,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.ely-keskus.fi/en/web/tuottajavastuu/tuottajayhteisolle",
+   "register": "Producer Responsibility Register (Pirkanmaa ELY Centre)",
+   "source_url": "https://www.ely-keskus.fi/en/web/tuottajavastuu/tuottajayhteisolle",
+   "source_kind": "regulator",
+   "notes": "ELY lists five approved EEE producer organisations. Direct registration as an individual producer is an exception. Some PRO homepage URLs are best guesses.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "FJ",
@@ -5886,7 +7070,40 @@
    ]
   },
   "tried": "Légifrance (403), ecologie.gouv.fr durability index page, 1 search for the vape-ban law; bonus réparation amounts not retrieved (pages 404).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ecosystem",
+     "role": "pro",
+     "products": "household and professional EEE, lamps",
+     "url": "https://www.ecosystem.eco"
+    },
+    {
+     "name": "Ecologic France",
+     "role": "pro",
+     "products": "household and professional EEE",
+     "url": "https://www.ecologic-france.com"
+    },
+    {
+     "name": "Soren",
+     "role": "pro",
+     "products": "photovoltaic panels",
+     "url": "https://www.soren.eco"
+    }
+   ],
+   "pro_count": 3,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "ADEME SYDEREP (producer declarations)",
+   "source_url": "https://www.ecosystem.eco",
+   "source_kind": "pro",
+   "notes": "Government approves eco-organismes by arrêté per product stream; the list was not opened. Producers can also file an individual approved system. Membership is renewed per approval period.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "GE",
@@ -6064,6 +7281,27 @@
      "medical"
     ]
    }
+  },
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Wasteless",
+     "role": "pro",
+     "products": "EPR organisation covering EEE among other streams",
+     "url": "https://www.wasteless.ge"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://mepa.gov.ge",
+   "register": "EPR register (Ministry of Environmental Protection and Agriculture, Order 2-774/2020)",
+   "source_url": "https://leap.unep.org/en/countries/ge/national-legislation/resolution-no-326-2020-georgian-government-technical-regulation",
+   "source_kind": "regulator",
+   "notes": "Resolution 326 (2020) creates an EPR registry and compliance schemes; producers register and join an EPR organisation or run an individual scheme. Only Wasteless found; more may exist.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
   }
  },
  {
@@ -6282,7 +7520,28 @@
     "settles": "Act 1124 eco levy, e-waste fund, repeal of Act 917 and savings for L.I. 2250 (scanned and encrypted)",
     "group": "e_africa2"
    }
-  ]
+  ],
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Electrical and Electronic Waste Management Fund (EPA Ghana)",
+     "role": "state_body",
+     "products": "Advance eco levy on new EEE, paid at import; funds collection and recycling",
+     "url": "https://faolex.fao.org/docs/pdf/gha232276.pdf"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "EPA Ghana (permits)",
+   "source_url": "https://faolex.fao.org/docs/pdf/gha232276.pdf",
+   "source_kind": "law",
+   "notes": "Act 1124 (2025) repealed Act 917 and reinstated the E-Waste Fund; the eco levy goes to the Fund. 2016 Regulations also require producers to set up own or collective take-back. Details of the levy under Act 1124 not verified from text.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "GR",
@@ -6391,7 +7650,52 @@
     "settles": "scope article of the WEEE JMD",
     "group": "e_retry_eu"
    }
-  ]
+  ],
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Anakyklosi Syskevon A.E. (ElectroCycle)",
+     "role": "pro",
+     "products": "EEE (household and professional)",
+     "url": "https://www.electrocycle.gr"
+    },
+    {
+     "name": "Photokyklosi A.E.",
+     "role": "pro",
+     "products": "lamps",
+     "url": "https://www.photokyklosi.gr"
+    },
+    {
+     "name": "Re-Lat A.E.",
+     "role": "pro",
+     "products": "photovoltaic panels only",
+     "url": null
+    },
+    {
+     "name": "PV Revive A.E.",
+     "role": "pro",
+     "products": "photovoltaic panels only",
+     "url": null
+    },
+    {
+     "name": "ANA.FO.S. A.E.",
+     "role": "pro",
+     "products": "photovoltaic panels only",
+     "url": null
+    }
+   ],
+   "pro_count": 5,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.eoan.gr/sistimata-enallaktikis-diaxeirisis-aiie",
+   "register": null,
+   "source_url": "https://www.eoan.gr/foreis-sistimaton-enallaktikis-diaxeirisis",
+   "source_kind": "regulator",
+   "notes": "EOAN's page of approved WEEE collective alternative-management systems lists five: ElectroCycle, Photokyklosi (lamps) and three PV-only systems (Re-Lat, PV Revive, ANA.FO.S.). ERP Hellas is not on that list. EOAN approval lasts six years and individual systems can also be approved; no individual-system list was read.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "GT",
@@ -6476,6 +7780,20 @@
     "list_source": null,
     "changes": null
    }
+  },
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "SERNA / CESCCO oversees e-waste",
+   "source_url": "https://serna.gob.hn/wp-content/uploads/2024/11/ESTRATEGIA-NACIONAL-SOBRE-GESTION-DE-RAEEE.pdf",
+   "source_kind": "regulator",
+   "notes": "A 2024 national e-waste strategy exists; the national RAEE regulation was still being drafted per a 2021 ITU presentation. No in-force producer scheme found; slice clue of post-consumer programmes not confirmed.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
   }
  },
  {
@@ -6567,7 +7885,28 @@
    ]
   },
   "tried": "1 search in Croatian; Narodne novine NN 124/2023 (first 100k characters).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Fond za zaštitu okoliša i energetsku učinkovitost (FZOEU)",
+     "role": "state_body",
+     "products": "management fee per kg for EEE, fund organises collection",
+     "url": "https://www.fzoeu.hr"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "FZOEU register of EEE placed on market",
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2007_07_74_2327.html",
+   "source_kind": "law",
+   "notes": "Pravilnik o gospodarenju otpadnim elektricnim i elektronickim uredajima (NN 74/07, consolidated to 2026) has producers paying a fee to the Fund when placing EEE on the market, per search extracts of the regulation and an FZOEU payer presentation. A June 2026 press report mentions a new pravilnik on special waste categories adding a charge for disassembled e-waste. A producer-organised alternative was not found.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "HU",
@@ -6674,7 +8013,28 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "MOHU MOL Hulladékgazdálkodási Zrt.",
+     "role": "state_body",
+     "products": "concessionaire, collects EPR fee and runs collection incl. EEE",
+     "url": "https://mohu.hu"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "MOHU Partner Portal (EPR registration), then waste authority",
+   "source_url": "https://njt.jog.gov.hu/jogszabaly/2023-80-20-22",
+   "source_kind": "law",
+   "notes": "State concession (Decree 80/2023). Producers register on MOHU's portal and pay a per-kg fee; individual contracts possible. 2026 EEE fee rates not located.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "ID",
@@ -6756,6 +8116,20 @@
     "excluded": [],
     "thresholds": null
    }
+  },
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://setkab.go.id/inilah-pp-27-2020-tentang-pengelolaan-sampah-spesifik/",
+   "source_kind": "law",
+   "notes": "Producer withdrawal duty exists in PP 27/2020 but no implementing roadmap or scheme.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -6862,6 +8236,39 @@
     "list_source": "S.I. 149/2014 Schedules 1-2",
     "excluded": []
    }
+  },
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "WEEE Ireland",
+     "role": "pro",
+     "products": "B2C WEEE",
+     "url": "https://www.weeeireland.ie"
+    },
+    {
+     "name": "ERP Ireland",
+     "role": "pro",
+     "products": "B2C WEEE",
+     "url": "https://www.erp-recycling.org/en-ie/"
+    },
+    {
+     "name": "Producer Register Limited",
+     "role": "register",
+     "products": "registration of EEE and battery producers",
+     "url": "https://www.producerregister.ie"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.epa.ie/our-services/compliance--enforcement/waste/weee/information-for-eee-producers/",
+   "register": "Producer Register Limited",
+   "source_url": "https://www.epa.ie/our-services/compliance--enforcement/waste/weee/information-for-eee-producers/",
+   "source_kind": "regulator",
+   "notes": "EPA: B2C producers must join one of two approved schemes or self-comply. Schemes do not currently serve B2B producers. Government review of the scheme model was consulted on.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
   }
  },
  {
@@ -6998,6 +8405,33 @@
    "locator": "s.1-2 definitions; First Schedule (cats 1-6)",
    "note": "Definition covers products operating on electric current or EM field up to 1,000 V AC/1,500 V DC, and the First Schedule groups (heating/cooling first) match the record's six categories; the s.63 exclusions were not re-read. (Knesset PDF of Sefer HaHukim 2372, 26.7.2012, original text; later amendments not read.)",
    "group": "e_retry_afme"
+  },
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "M.A.I. (Israel Electronics Recycling Corporation)",
+     "role": "pro",
+     "products": "EEE and batteries",
+     "url": "https://www.mai-recycle.co.il"
+    },
+    {
+     "name": "Ecommunity",
+     "role": "pro",
+     "products": "EEE and batteries",
+     "url": "https://www.gov.il/en/departments/units/producers_responsibility_law_dept"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.gov.il/en/departments/units/producers_responsibility_law_dept",
+   "register": "Ministry of Environmental Protection (exemption application for individual compliance)",
+   "source_url": "https://www.gov.il/en/departments/units/producers_responsibility_law_dept",
+   "source_kind": "regulator",
+   "notes": "Two recognised bodies per press; in Aug 2024 the ministry moved to withdraw Ecommunity's recognition and a court granted an interim injunction, outcome not found. Law of 2012 covers EEE and batteries. Ministry page returned 403; MAI URL not fetched.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -7132,6 +8566,27 @@
    "locator": "Schedule I (gazette pp. 31-33): ITEW1-27, CEEW1-19, LSEEW1-34, EETW1-8, TLSEW1-6, MDW1-10, LIW1-2 = 106 items; rule 2 exclusions; Chapter V rule 12 (PV storage to 2034-35); Schedule III note (3)",
    "note": "Counts and exclusions read from the gazette text: ACs exclude centralised plants (CEEW4), CEEW18 excludes filament bulbs, tools exclude large-scale stationary industrial tools, medical excludes implanted and infected products, PV (CEEW14) exempt from recycling targets; batteries excluded by rule 2(a).",
    "group": "e_asia_rest"
+  },
+  "route": {
+   "system": "individual_plans",
+   "pros": [
+    {
+     "name": "CPCB E-Waste EPR portal",
+     "role": "register",
+     "products": "Producers register; buy EPR certificates from registered recyclers",
+     "url": "https://eprewaste.cpcb.gov.in"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "CPCB E-Waste EPR portal (eprewaste.cpcb.gov.in)",
+   "source_url": "https://eprewaste.cpcb.gov.in/assets/PDF/EC-Guidelines-under-E-Waste-Management-Rules-2022-25.08.25.pdf.pdf",
+   "source_kind": "regulator",
+   "notes": "No mandatory PRO. Each producer meets its target by purchasing certificates from CPCB-registered recyclers; shortfall pays environmental compensation. Certificate price floor/ceiling set by CPCB. Private PROs may act as agents but were not verified.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -7304,6 +8759,27 @@
      "wearable"
     ]
    }
+  },
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Úrvinnslusjóður (Icelandic Recycling Fund)",
+     "role": "state_body",
+     "products": "product charge on EEE by customs tariff number, funds collection and treatment",
+     "url": "https://www.urvinnslusjodur.is"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "customs-based product charge (úrvinnslugjald)",
+   "source_url": "https://www.urvinnslusjodur.is",
+   "source_kind": "regulator",
+   "notes": "Importers and domestic producers pay the charge; the Fund contracts collection and treatment. Clue from slice, confirmed against the Fund's role only from memory.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
   }
  },
  {
@@ -7378,7 +8854,52 @@
    ]
   },
   "tried": "not re-verified: search budget prioritised blind spots",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Erion WEEE",
+     "role": "pro",
+     "products": "household and professional WEEE",
+     "url": "https://www.erion.it"
+    },
+    {
+     "name": "Ecodom",
+     "role": "pro",
+     "products": "household appliances",
+     "url": "https://www.ecodom.it"
+    },
+    {
+     "name": "Ecolight",
+     "role": "pro",
+     "products": "lamps and electronics",
+     "url": "https://www.ecolightsc.it"
+    },
+    {
+     "name": "Ecoem",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.ecoem.it"
+    },
+    {
+     "name": "Centro di Coordinamento RAEE (CdC RAEE)",
+     "role": "clearinghouse",
+     "products": "allocates municipal pick-ups across systems",
+     "url": "https://www.cdcraee.it"
+    }
+   ],
+   "pro_count": 14,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.registroaee.it/RicercaSCF",
+   "register": "Registro AEE, Italian Chamber of Commerce",
+   "source_url": "https://www.registroaee.it",
+   "source_kind": "regulator",
+   "notes": "About 13-14 collective systems register with the CdC RAEE per Chamber of Commerce sources; the official search is on registroaee.it (not opened). Four named are the best-known; the rest are not listed here.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "JM",
@@ -7496,7 +9017,21 @@
     "settles": null,
     "group": "e_misc2"
    }
-  ]
+  ],
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": null,
+   "source_kind": "secondary",
+   "notes": "Instructions 2021 require reporting by producers; no producer-funded scheme found.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
+  }
  },
  {
   "key": "JP",
@@ -7621,7 +9156,46 @@
     "group": "e_asia_east"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "Home appliance maker Group A (Panasonic, Toshiba, Daikin, LG and others)",
+     "role": "pro",
+     "products": "ACs, TVs, fridges/freezers, washers/dryers (HARA)",
+     "url": "https://panasonic.net/eco/petec/qanda/"
+    },
+    {
+     "name": "Home appliance maker Group B (other manufacturers)",
+     "role": "pro",
+     "products": "ACs, TVs, fridges/freezers, washers/dryers (HARA)",
+     "url": null
+    },
+    {
+     "name": "Association for Electric Home Appliances (AEHA)",
+     "role": "clearinghouse",
+     "products": "Home appliance recycling ticket system",
+     "url": null
+    },
+    {
+     "name": "JEITA PC recycling programme (PC Recycle mark)",
+     "role": "pro",
+     "products": "Household PCs and displays",
+     "url": null
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes",
+   "official_list_url": "https://www.meti.go.jp/policy/recycle/main/english/law/home.html",
+   "register": "No central register; manufacturers designate take-back sites under HARA",
+   "source_url": "https://www.meti.go.jp/policy/recycle/main/english/law/home.html",
+   "source_kind": "regulator",
+   "notes": "Four HARA appliance types: producers take back and recycle via two manufacturer groups, consumer pays fee at disposal. PCs: producers self-collect under the Resource Utilization Act, run via JEITA's scheme. Small appliances: municipal collection plus accredited recyclers, no producer duty. Group B membership and operator names not verified.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "KE",
@@ -7756,7 +9330,28 @@
     "as_of": "2026-12-12",
     "group": "e_retry_afme"
    }
-  ]
+  ],
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "E-Waste Producer Responsibility Organisation of Kenya (EPROK)",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://nema.go.ke/extended-producer-responsibility-epr/"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "NEMA EPR producer registration portal",
+   "source_url": "https://nema.go.ke/extended-producer-responsibility-epr/",
+   "source_kind": "secondary",
+   "notes": "EPR Regs 2024 let producers act individually or join a registered compliance scheme (PRO); importers pay KShs 150/item for an EPR certificate. EPROK registered 2023 per EACO and press; a law-firm note also lists a general Kenya EPR Organisation. NEMA's register not seen. Draft E-waste Regulations 2025 would add a producer registry. NEMA's EPR page also links presentations from PAKPRO, KEPRO and KEHAPRO (unconfirmed whether they cover e-waste; other PRO names may exist). Draft e-waste regulations (2025) were still at public validation in March 2026.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
+  }
  },
  {
   "key": "KH",
@@ -7870,7 +9465,21 @@
     "settles": "Sub-Decree 16 (2016) content from an official copy",
     "group": "e_retry_ap"
    }
-  ]
+  ],
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Ministry of Environment (permit for own take-back system)",
+   "source_url": "https://data.opendevelopmentcambodia.net/km/dataset/8718dd32-14bb-4ec3-80eb-19e473ab6e62/resource/7970f73d-3c0d-42dd-a010-e72def1303e9/download/prakas_no.-2196__18.03.2025.pdf",
+   "source_kind": "law",
+   "notes": "Prakas 2196 (2025): producers run a MoE-permitted own take-back system or contract licensed collectors; no PRO identified.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "KR",
@@ -7991,7 +9600,28 @@
     "group": "e_asia_east"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "E-Soonhwan Governance (formerly Korea E-products Recycling Cooperative, 한국전자제품자원순환공제조합)",
+     "role": "pro",
+     "products": "Household and, from 2026, all EEE (mutual-aid association)",
+     "url": null
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Korea Environment Corporation (KECO) administers EPR charges",
+   "source_url": "https://www.etnews.com/20230601000167",
+   "source_kind": "secondary",
+   "notes": "Obligated producers either meet quotas themselves or contribute to the mutual-aid association, which hands member products to ~50 collection/recycling sites; shortfall triggers a recycling charge. Scope widened to all EEE from 2026-01-01. Association URL and KECO role not confirmed from an official page.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "KW",
@@ -8139,6 +9769,27 @@
    "sweep_values": {
     "thresholds": "listed by HS (TN VED) heading; dryers only up to 10 kg dry-laundry capacity; UV lamps excluded; some phone/transmitter subheadings excluded where classed under 8443/8525/8527/8528; consoles exclude HS 9504 30"
    }
+  },
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Zhasyl Damu JSC (state EPR operator)",
+     "role": "state_body",
+     "products": "Listed EEE, ROP / recycling fee",
+     "url": "https://recycle.kz/en"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://recycle.kz/en",
+   "register": "Zhasyl Damu JSC",
+   "source_url": "https://recycle.kz/en/press/where-does-recycling-fee-money-go-depth-interview-head-zhasyl-damu",
+   "source_kind": "pro",
+   "notes": "Producers/importers pay the recycling fee to the state operator or organise own collection and recycling. Electronics-specific rates and own-collection mechanics not verified; rules were amended in 2026.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -8210,6 +9861,20 @@
    "locator": "Part IVF s. 23QQ(1)",
    "note": "The Act names no product category, and goods enter scope only by ministerial gazette Order; no such order for EEE was found (www.documents.gov.lk was unreachable), so model 'none' stands.",
    "group": "e_asia_rest"
+  },
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": null,
+   "source_kind": "law",
+   "notes": "EPR enabling power only; no electronics regulation gazetted.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -8341,7 +10006,34 @@
     "settles": "Art. 102-3 liability for missed household WEEE targets from 2026-01-01",
     "group": "e_retry_eu"
    }
-  ]
+  ],
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Žaliasis taškas",
+     "role": "pro",
+     "products": "licensed producer organisation (EEE scope unconfirmed)",
+     "url": "https://www.zaliasistaskas.lt"
+    },
+    {
+     "name": "Gamtos ateitis",
+     "role": "pro",
+     "products": "licensed producer organisation (EEE scope unconfirmed)",
+     "url": "https://www.gamtosateitis.lt"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://aaa.lrv.lt/en/extended-producer-responsibility/",
+   "register": null,
+   "source_url": "https://aaa.lrv.lt/en/extended-producer-responsibility/",
+   "source_kind": "secondary",
+   "notes": "Ministry EPR page (HTTP 403 to our fetcher) publishes a list of licensed producer organisations. Names come from a secondary guide that focuses on packaging. Treat as a lead only; EEE-specific PROs not confirmed.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "LU",
@@ -8435,6 +10127,27 @@
    "locator": "AEV guide pp. 5-6: six categories; exclusions in Art. 1 of the loi DEEE",
    "note": "The regulator guide gives the six WEEE categories (open scope) and refers to Art. 1 of the 2022 law for exclusions, e.g. large-scale stationary industrial tools and large-scale fixed installations. The full exclusion list was not read from the law.",
    "group": "e_eu"
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "Ecotrel ASBL",
+     "role": "pro",
+     "products": "household EEE (mandatory); non-household EEE (optional)",
+     "url": "https://www.ecotrel.lu"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Environment Agency (e-RA tool; annual report by 30 April)",
+   "source_url": "https://guichet.public.lu/en/entreprises/urbanisme-environnement/dechets-subst-dangereuses/recyclage-valorisation-dechets/dechets-electriques.html",
+   "source_kind": "regulator",
+   "notes": "Guichet.lu: Ecotrel is the only organisation authorised for household equipment, so household producers must join it. Non-household producers may choose individual approval or Ecotrel. Law of 9 June 2022.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
   }
  },
  {
@@ -8544,7 +10257,40 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "Latvijas Zaļais punkts",
+     "role": "pro",
+     "products": "EEE, packaging",
+     "url": "https://www.zalais.lv"
+    },
+    {
+     "name": "Zaļā josta",
+     "role": "pro",
+     "products": "EEE, packaging, textiles, plastics",
+     "url": "https://www.zalajosta.lv"
+    },
+    {
+     "name": "State Environmental Service (VVD)",
+     "role": "register",
+     "products": "supervises PROs exempt from natural resource tax",
+     "url": "https://www.vvd.gov.lv"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.vvd.gov.lv/en/extended-producer-responsibility",
+   "register": null,
+   "source_url": "https://www.vvd.gov.lv/en/extended-producer-responsibility",
+   "source_kind": "regulator",
+   "notes": "Slice clue says PROs; the usual Latvian model is that producers pay the natural resources tax unless they contract a licensed PRO that earns an exemption. Two PROs found; official VVD list of exempt PROs not opened.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "MA",
@@ -8732,6 +10478,51 @@
     ],
     "excluded": []
    }
+  },
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Eco-Green",
+     "role": "pro",
+     "products": "WEEE collective system (named in the Agency's 2021 report)",
+     "url": null
+    },
+    {
+     "name": "Moldcontrol",
+     "role": "pro",
+     "products": "WEEE collective system (2021 report)",
+     "url": null
+    },
+    {
+     "name": "Colectez.EU",
+     "role": "pro",
+     "products": "WEEE collective system (2021 report)",
+     "url": null
+    },
+    {
+     "name": "Univers Ecologic",
+     "role": "pro",
+     "products": "WEEE collective system (2021 report)",
+     "url": null
+    },
+    {
+     "name": "Fundatia Eco Save",
+     "role": "pro",
+     "products": "WEEE collective system with Agency waste permit (2021 report)",
+     "url": null
+    }
+   ],
+   "pro_count": 5,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Environment Agency list of registered producers (EPR)",
+   "source_url": "https://am.gov.md/sites/default/files/document/attachments/Raport%20Narativ_REP_2023.pdf",
+   "source_kind": "regulator",
+   "notes": "Per search extracts of the Environment Agency's 2021 implementation report on the WEEE Regulation (GD 212/2018), five collective systems were named (the 2020 report had three). The Agency's 2023 narrative report reviewed four collective systems. A Radio Moldova item also names PRO REP Association as an authorised system (secondary, unconfirmed). Producers can instead run their own scheme with a financial guarantee. Current authorisation list not opened; the 2021 and 2023 report URLs returned 404 on direct fetch.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
   }
  },
  {
@@ -8831,7 +10622,21 @@
     "settles": "categories, product lists and exclusions",
     "group": "e_retry_eu"
    }
-  ]
+  ],
+  "route": {
+   "system": "unclear",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Environmental Protection Agency",
+   "source_url": "https://leap.unep.org/en/countries/me/national-legislation/regulation-manner-and-procedure-establishment-system-taking",
+   "source_kind": "law",
+   "notes": "Regulation requires an organised take-back and treatment system and allows individual or collective operation. I found no approved operator or list; tried one search and the legal summary only.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "MK",
@@ -9039,6 +10844,20 @@
     ],
     "excluded": []
    }
+  },
+  "route": {
+   "system": "pro_competing",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Ministry of Environment and Physical Planning (moepp.gov.mk)",
+   "source_url": "https://www.moepp.gov.mk/en-GB/uslugi/otpad",
+   "source_kind": "regulator",
+   "notes": "Ministry says EEE systems have been set up by producer responsibility organisations. Names not found; ministry EPR report to June 2024 holds them (moepp.gov.mk/wp-content/uploads/2022/07/извештај-до-30-јуни-2024-ПОП.pdf, not parsed). A statutory per-kg fee also applies per slice clue.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
   }
  },
  {
@@ -9113,7 +10932,34 @@
    ]
   },
   "tried": "one search; legislation.mt texts not read",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "WEEE Malta Ltd",
+     "role": "pro",
+     "products": "all WEEE",
+     "url": "https://www.weeemalta.com"
+    },
+    {
+     "name": "WEEE Recycle (GreenPak Coop Society Ltd)",
+     "role": "pro",
+     "products": "all WEEE",
+     "url": "https://www.greenpak.com.mt"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://era.org.mt/topic/extended-producer-responsibility-2/",
+   "register": null,
+   "source_url": "https://era.org.mt/topic/extended-producer-responsibility-2/",
+   "source_kind": "regulator",
+   "notes": "ERA lists two permitted WEEE organisations (permits EP 0112/20 and EP 0105/20, annual reports to 2022). Current validity not confirmed.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "MU",
@@ -9258,7 +11104,21 @@
    ]
   },
   "tried": "DOF full text of NOM-161 and LGEC; CDMX waste law (PAOT PDF); one Spanish search for an EEE REP acuerdo (none found)",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "SEMARNAT (registration of planes de manejo under NOM-161)",
+   "source_url": "https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013",
+   "source_kind": "law",
+   "notes": "Producers file their own or a collective management plan; no state-mandated PRO. Registered collective plans not identified. Ley General de Economia Circular REP duties await a sector implementation agreement. A 2026 draft NOM-160 would add traceability and collection duties; not in force as of this check.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "MY",
@@ -9364,7 +11224,21 @@
     "settles": "DOE statement on household e-waste regulation status",
     "group": "e_retry_ap"
    }
-  ]
+  ],
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": null,
+   "source_kind": "law",
+   "notes": "Scheduled-waste rules for industrial e-waste; household collection is voluntary and no producer scheme.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "MZ",
@@ -9574,6 +11448,27 @@
    "locator": "First Schedule categories 1-10",
    "note": "Ten categories match, including filament-bulb exclusion, large-scale stationary tool exclusion, implanted/infected medical exclusion and automatic dispensers.",
    "group": "e_africa2"
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "E-waste Producer Responsibility Organisation Nigeria (EPRON)",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://nesrea.gov.ng/extended-producer-responsibility"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "NESREA (registration alongside the PRO)",
+   "source_url": "https://nesrea.gov.ng/extended-producer-responsibility",
+   "source_kind": "regulator",
+   "notes": "2022 Regulations require manufacturers/importers to register with NESREA and the PRO and pay recycling fees to it. EPRON set up 2018 under NESREA; no formal list of PROs seen.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -9723,7 +11618,34 @@
     "group": "e_retry_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "Stichting OPEN",
+     "role": "pro",
+     "products": "EEE incl. lamps and PV, via waste management contribution (AVV)",
+     "url": "https://www.stichting-open.org"
+    },
+    {
+     "name": "Wecycle",
+     "role": "pro",
+     "products": "collection and recycling operator for OPEN, household appliances and lamps",
+     "url": "https://www.wecycle.nl"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": "https://www.stichting-open.org",
+   "register": null,
+   "source_url": "https://www.stichting-open.org",
+   "source_kind": "pro",
+   "notes": "OPEN is the single binding AVV scheme (clue confirmed from slice). Producers register through OPEN. Wecycle is the operational arm. Not checked against the Dutch Rijkswaterstaat register.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "NO",
@@ -9813,7 +11735,46 @@
    ]
   },
   "tried": "lovdata.no chapter 1 (first 100k chars) and forskrift 2026-12-08-2691",
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Norsirk",
+     "role": "pro",
+     "products": "WEEE",
+     "url": "https://www.norsirk.no"
+    },
+    {
+     "name": "RENAS",
+     "role": "pro",
+     "products": "all WEEE categories",
+     "url": "https://www.renas.no"
+    },
+    {
+     "name": "ERP Norge",
+     "role": "pro",
+     "products": "WEEE",
+     "url": "https://erp-recycling.org/en-no/"
+    },
+    {
+     "name": "Recipo",
+     "role": "pro",
+     "products": "electronics (named in the Nordic Council table)",
+     "url": null
+    }
+   ],
+   "pro_count": 4,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "EE-registeret (Miljødirektoratet / Norwegian Environment Agency)",
+   "source_url": "https://pub.norden.org/temanord2024-513/appendix-4-collection-and-sorting-of-waste-in-the-nordics.html",
+   "source_kind": "secondary",
+   "notes": "A 2024 Nordic Council of Ministers table of EPR schemes approved by the Norwegian Environment Agency lists Norsirk, Renas, ERP Norway and Recipo for WEEE; Elretur was not in it (it appears to be a Danish scheme), so it was removed. Miljodirektoratet's own pages say producers must belong to an approved return company but do not name them; eeregisteret.no did not resolve. Norsirk and RENAS URLs are unconfirmed.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "NP",
@@ -9955,7 +11916,21 @@
     "settles": "current MfE status of the regulated e-product stewardship scheme (bot-blocked)",
     "group": "e_oceania"
    }
-  ]
+  ],
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://gazette.govt.nz/notice/id/2020-go3343",
+   "source_kind": "regulator",
+   "notes": "Priority product declared but no regulated scheme or accredited scheme yet; any producer scheme is voluntary.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "OM",
@@ -10096,7 +12071,21 @@
    ]
   },
   "tried": "WebSearch for 2026 adoption of a new RAEE regime (none found); read the 2025 draft decree and its explanatory memorandum (gob.pe PDFs). DS 009-2019 annex itself not fetched (sinia.minam.gob.pe 403).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_competing",
+   "pros": [],
+   "pro_count": 9,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.gob.pe/institucion/minam/informes-publicaciones/1503643-regimen-especial-de-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos",
+   "register": "MINAM (approves RAEE management plans, PMRAEE); OEFA supervises",
+   "source_url": "https://www.gob.pe/institucion/minam/informes-publicaciones/1503643-regimen-especial-de-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos",
+   "source_kind": "regulator",
+   "notes": "MINAM says nine collective systems hold approved PMRAEE (list dated 09.11.2026 on that page, which returned HTTP 418 and could not be opened); an older count was 19 plans, 9 collective and 10 individual. Names not captured.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
+  }
  },
  {
   "key": "PG",
@@ -10181,7 +12170,21 @@
   },
   "tried": "English search on DENR WEEE AO and e-waste bills 2025-2026; HB 11301 PDF encrypted (not read)",
   "confidence": "medium",
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://www.emb.gov.ph/wp-content/uploads/2018/06/dao-2013-22.pdf",
+   "source_kind": "regulator",
+   "notes": "Generator-based hazardous waste rules only. Not checked whether the 2022 EPR Act's regulations reach EEE.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
+  }
  },
  {
   "key": "PK",
@@ -10312,7 +12315,46 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ElektroEko",
+     "role": "pro",
+     "products": "EEE, one of the largest WEEE PROs",
+     "url": "https://www.elektroeko.pl"
+    },
+    {
+     "name": "ERP Polska",
+     "role": "pro",
+     "products": "EEE and packaging",
+     "url": "https://www.erp-recycling.org/pl-pl/"
+    },
+    {
+     "name": "TOM Organizacja Odzysku",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.tom-recycling.pl"
+    },
+    {
+     "name": "ReElektro",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.reelektro.pl"
+    }
+   ],
+   "pro_count": 4,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://bdo.mos.gov.pl",
+   "register": "BDO (Baza danych o produktach i opakowaniach oraz o gospodarce odpadami)",
+   "source_url": "https://eli.gov.pl/api/acts/DU/2024/573/text.html",
+   "source_kind": "law",
+   "notes": "Producers may comply alone or through a recovery organisation (organizacja odzysku) under the 2024 ZSEiE act. ElektroEko, ERP Polska and TOM confirmed to exist in search; ReElektro from memory.  The 2024 act (Art. 11) confirms producers comply alone or through an organizacja odzysku under a written contract, with a 5 million zloty share-capital condition (Art. 63) and supervision by the regional marshal (Art. 64). The list of organisations was not found; the BDO register is the lead and there are more than four.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "PT",
@@ -10420,7 +12462,40 @@
     "settles": "UNILEX EEE annex scope",
     "group": "e_retry_eu"
    }
-  ]
+  ],
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Electrão (formerly Amb3E)",
+     "role": "pro",
+     "products": "household and professional EEE",
+     "url": "https://www.electrao.pt"
+    },
+    {
+     "name": "ERP Portugal",
+     "role": "pro",
+     "products": "EEE; licence valid to 31 Dec 2034",
+     "url": "https://erp-recycling.org/pt-pt/"
+    },
+    {
+     "name": "Weee Cycle",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.weeecycle.pt"
+    }
+   ],
+   "pro_count": 3,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://apambiente.pt/residuos/reee",
+   "register": null,
+   "source_url": "https://apambiente.pt/sites/default/files/_Residuos/FluxosEspecificosResiduos/REEE/informacao_minima_eg_sigreee.pdf",
+   "source_kind": "regulator",
+   "notes": "SIGREEE licensed entities by APA. Electrão and ERP confirmed from APA/ERP documents; the third and any others not verified. Producers register in SIGREEE via SILiAmb.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "PY",
@@ -10639,7 +12714,40 @@
   },
   "tried": "Romanian search; news report on Law 220/2026; consolidated OUG 5/2015 not read",
   "confidence": "medium",
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ECOTIC",
+     "role": "pro",
+     "products": "EEE, first Romanian EEE PRO",
+     "url": "https://www.ecotic.ro"
+    },
+    {
+     "name": "Environ",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.environ.ro"
+    },
+    {
+     "name": "Recolamp",
+     "role": "pro",
+     "products": "lighting equipment",
+     "url": "https://www.recolamp.ro"
+    }
+   ],
+   "pro_count": 14,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Environmental Fund Administration (AFM) / Ministry of Environment licences",
+   "source_url": "https://www.ecotic.ro/wp-content/uploads/2025/01/ordin1494_2016.pdf",
+   "source_kind": "law",
+   "notes": "Collective organisations are licensed under Order 1494/2016 and must hold 5% market share and a 2 million lei guarantee. Press says about 14 were relicensed in 2025 (down from 18); the licence list was not opened.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "RS",
@@ -10759,6 +12867,20 @@
    "sweep_values": {
     "excluded": []
    }
+  },
+  "route": {
+   "system": "unclear",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Ministry of Environmental Protection (register of producers, in development)",
+   "source_url": "https://www.euzatebe.rs/en/news/waste-management-introducing-extended-producer-responsibility-schemes",
+   "source_kind": "secondary",
+   "notes": "Slice clue says a statutory fee to the budget with no PRO model. A July 2025 regional guide says Serbia has functioning PROs, and a new EPR law was being introduced; I could not confirm which applies for WEEE. Check ekologija.gov.rs and Službeni glasnik.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
   }
  },
  {
@@ -10909,7 +13031,21 @@
     "settles": "goods list and utilisation norms",
     "group": "e_retry_eu"
    }
-  ]
+  ],
+  "route": {
+   "system": "mixed",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Rosprirodnadzor (declaration of utilisation / ekosbor payment)",
+   "source_url": "https://www.rpn.gov.ru",
+   "source_kind": "regulator",
+   "notes": "Not searched this pass. Producers either self-recycle to the utilisation norm (typically by contract with licensed recyclers) or pay the environmental fee to the federal budget; there is no competing PRO model. Slice clue taken as given.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "RW",
@@ -11020,7 +13156,28 @@
     "settles": "RURA Regulation N°002 of 26/04/2018 art.24 EPR and scope (Official Gazette no.31, 30/07/2018; 401 to fetcher)",
     "group": "e_retry_afme"
    }
-  ]
+  ],
+  "route": {
+   "system": "unclear",
+   "pros": [
+    {
+     "name": "Planned single PRO (Private Sector Federation)",
+     "role": "pro",
+     "products": "EEE (planned, not operative)",
+     "url": null
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "RICA/RRA import registration (planned)",
+   "source_url": "https://www.rura.rw/fileadmin/Documents/ICT/Laws/Draft_regulation_for_the_management_of_waste_from_electrical_and_electronic_equipment_.pdf",
+   "source_kind": "secondary",
+   "notes": "Regulation provides for EPR but registration, fees and the PRO were still being designed; ITU is helping set up a PRO. No operating scheme found.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
+  }
  },
  {
   "key": "SA",
@@ -11134,7 +13291,21 @@
     "settles": "Saudi RoHS TR: Gazette and entry-into-force dates by category, exclusions (guide and V2 PDF 404/refused)",
     "group": "e_retry_afme"
    }
-  ]
+  ],
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": null,
+   "source_kind": "secondary",
+   "notes": "No EEE-specific EPR; the Waste Management Law's general EPR needs executive regulations.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "SC",
@@ -11267,7 +13438,34 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "El-Kretsen",
+     "role": "pro",
+     "products": "household and professional EEE, lamps",
+     "url": "https://www.el-kretsen.se"
+    },
+    {
+     "name": "Recipo",
+     "role": "pro",
+     "products": "household EEE",
+     "url": "https://www.recipo.com"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes",
+   "official_list_url": "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-elutrustning/producentansvarsorganisation-for-elutrustning/",
+   "register": "Naturvårdsverket (notify before first sale)",
+   "source_url": "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-elutrustning/producentansvarsorganisation-for-elutrustning/",
+   "source_kind": "regulator",
+   "notes": "Naturvårdsverket names two approved PROs for household WEEE. Producers must notify the agency separately from joining a PRO. Further operators may exist for B2B equipment.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "SG",
@@ -11382,6 +13580,27 @@
    "locator": "NEA EPR System page, regulated products table (ICT equipment, solar PV panels, large household appliances, batteries, lamps, electric mobility devices)",
    "note": "NEA lists consumer ICT (printers <=20 kg, desktops, laptops, tablets, desktop monitors, routers, modems, set-top boxes, hubs <=8 ports, Class B switches, phones), non-consumer ICT (servers, Class A routers/switches, printers >20 kg), large appliances (fridges, ACs, washers, dryers, TVs), lamps, non-consumer solar PV and regulated EMDs (PMDs, PABs, mobility scooters, all consumer); per-class PRS thresholds in the First Schedule of the 2019 Regulations were not read (sso.agc.gov.sg 403).",
    "group": "e_asia_rest"
+  },
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "ALBA E-Waste Smart Recycling Pte Ltd",
+     "role": "pro",
+     "products": "Regulated consumer EEE (IT, display, large appliances, batteries, lamps per NEA list)",
+     "url": "https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/extended-producer-responsibility-(epr)-system-for-e-waste-management-system"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": "https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/extended-producer-responsibility-(epr)-system-for-e-waste-management-system",
+   "register": "NEA (producers register with NEA, free)",
+   "source_url": "https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/extended-producer-responsibility-(epr)-system-for-e-waste-management-system",
+   "source_kind": "regulator",
+   "notes": "Producers above supply thresholds must join the licensed PRS; non-consumer producers self-fund take-back. ALBA's licence ran 2021-07-01 to 2026-06-30; no renewal or successor found, so confirm current licensee.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -11456,7 +13675,52 @@
    ]
   },
   "tried": "Slovenian search (snippets); uradni-list.si fetch failed (certificate)",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ZEOS",
+     "role": "pro",
+     "products": "electrical and electronic equipment",
+     "url": "https://www.zeos.si"
+    },
+    {
+     "name": "Interzero (formerly Interseroh)",
+     "role": "pro",
+     "products": "EEE",
+     "url": "https://www.interzero.si"
+    },
+    {
+     "name": "Slopak",
+     "role": "pro",
+     "products": "EEE joint plan",
+     "url": "https://www.slopak.si"
+    },
+    {
+     "name": "Trigana",
+     "role": "pro",
+     "products": "EEE joint plan",
+     "url": "https://www.trigana.si"
+    },
+    {
+     "name": "Recikel",
+     "role": "pro",
+     "products": "EEE joint plan",
+     "url": "https://www.recikel.si"
+    }
+   ],
+   "pro_count": 5,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.gov.si/assets/ministrstva/MOP/Okolje/Odpadki/Podatki/Evidenca-nacrtov-ravnanja-z-OEEO.pdf",
+   "register": "Ministry of Environment register of producers (Evidenca proizvajalcev)",
+   "source_url": "https://www.arso.gov.si/varstvo%20okolja/odpadki/poro%c4%8dila%20in%20publikacije/Objava%20OEEO%202024.pdf",
+   "source_kind": "regulator",
+   "notes": "Joint-plan holders per ARSO 2024 WEEE report. Ministry register of management plans holds the current list (not parsed).",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "SK",
@@ -11541,7 +13805,46 @@
     "group": "e_eu"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "SEWA",
+     "role": "pro",
+     "products": "electrical equipment, largest scheme",
+     "url": "https://www.sewa.sk"
+    },
+    {
+     "name": "ENVIDOM",
+     "role": "pro",
+     "products": "electrical equipment, mainly categories 1-2",
+     "url": "https://www.envidom.sk"
+    },
+    {
+     "name": "ASEKOL SK",
+     "role": "pro",
+     "products": "electrical equipment",
+     "url": "https://www.asekol.sk"
+    },
+    {
+     "name": "ELEKTROWIN Slovensko",
+     "role": "pro",
+     "products": "electrical equipment",
+     "url": "https://www.elektrowin.sk"
+    }
+   ],
+   "pro_count": 9,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "register of producers of reserved products (Ministry of Environment)",
+   "source_url": "https://www.sewa.sk",
+   "source_kind": "secondary",
+   "notes": "A trade article says nine producer-responsibility organisations operate; only SEWA and ENVIDOM were confirmed in searched sources, the others named are from memory. Official OZV list not opened.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "SN",
@@ -11820,7 +14123,34 @@
     "group": "e_europe_rest"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "Ministry of Environment, Urbanisation and Climate Change (EEE information system)",
+     "role": "state_body",
+     "products": "producer registration numbers and reporting",
+     "url": "https://eeb.csb.gov.tr"
+    },
+    {
+     "name": "Turkiye Cevre Ajansi (TUCA)",
+     "role": "state_body",
+     "products": "may support producers or take over obligations under voluntary agreements (Art. 5(11))",
+     "url": null
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "EEE information system (Ministry); producer registration number required (Art. 24)",
+   "source_url": "https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-1.htm",
+   "source_kind": "law",
+   "notes": "WEEE Regulation (OG 32055, 26 Dec 2022, in force 1 Feb 2023): producers register in the EEE information system, set up and/or support a collection and treatment system or join a collection organisation (Art. 9), and for post-2020 products paying the GEKAP recycling participation fee or applying a deposit counts as the financial guarantee (Art. 22). The text creates no new authorisation regime for collective schemes; bodies already authorised by the Ministry continue within their terms (Art. 5, transitional). No list of such bodies was found.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_europe_routes.json"
+  }
  },
  {
   "key": "TT",
@@ -11945,7 +14275,28 @@
     "group": "e_asia_east"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Recycling Fund Management Board, Environmental Protection Administration (Resource Recycling Management Fund)",
+     "role": "state_body",
+     "products": "Listed home appliances, IT products, lighting",
+     "url": "https://www.epa.gov/sites/default/files/2014-08/documents/taiwan_iemn_case_study_12.7_final.pdf"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes",
+   "official_list_url": null,
+   "register": "EPA Taiwan fund (bi-monthly fee declaration)",
+   "source_url": "https://www.rootlaw.com.tw/Attach/L-Doc/A040300061024100-1150805-1000-001.pdf",
+   "source_kind": "law",
+   "notes": "Four-in-one program: producers/importers pay per-unit fees into the Fund, which subsidises collectors and treaters. Revised rates from 2027-01-01.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "TZ",
@@ -12113,7 +14464,21 @@
     "settles": "TCRA 2024 amendment take-back scheme provisions",
     "group": "e_africa2"
    }
-  ]
+  ],
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "NEMC / Vice President's Office (Environment)",
+   "source_url": "https://faolex.fao.org/docs/pdf/tan215574.pdf",
+   "source_kind": "law",
+   "notes": "2021 Regulations let manufacturers and dealers set up take-back individually or collectively; no PRO found. TCRA separately requires take-back for communications equipment.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
+  }
  },
  {
   "key": "UA",
@@ -12295,6 +14660,20 @@
    "locator": "reg 2 definition of electrical or electronic equipment",
    "note": "Open definition with no voltage cap, as recorded; the definition sits in reg 2 not reg 3.",
    "group": "e_africa2"
+  },
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "NEMA Uganda",
+   "source_url": "https://faolex.fao.org/docs/pdf/uga203454.pdf",
+   "source_kind": "law",
+   "notes": "Importers, distributors and sellers take back waste from what they sell; no PRO or fee scheme found. ITU-backed EPR roadmap still at scoping stage.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
   }
  },
  {
@@ -12415,7 +14794,64 @@
     "group": "e_europe_rest"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "ERP UK",
+     "role": "pro",
+     "products": "all WEEE, household and non-household",
+     "url": "https://www.erp-recycling.org/en-gb/"
+    },
+    {
+     "name": "Valpak",
+     "role": "pro",
+     "products": "all WEEE",
+     "url": "https://www.valpak.co.uk"
+    },
+    {
+     "name": "REPIC",
+     "role": "pro",
+     "products": "all WEEE",
+     "url": "https://www.repic.co.uk"
+    },
+    {
+     "name": "Recolight",
+     "role": "pro",
+     "products": "lamps and lighting",
+     "url": "https://www.recolight.co.uk"
+    },
+    {
+     "name": "PV Cycle UK",
+     "role": "pro",
+     "products": "all WEEE, solar panels",
+     "url": "https://www.pvcycle.org.uk"
+    },
+    {
+     "name": "Veolia ES WEEE Compliance Scheme (UK)",
+     "role": "pro",
+     "products": "all WEEE",
+     "url": "https://www.veolia.co.uk"
+    },
+    {
+     "name": "Transform (Biffa)",
+     "role": "pro",
+     "products": "all WEEE",
+     "url": "https://www.biffa.co.uk"
+    }
+   ],
+   "pro_count": 24,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://assets.publishing.service.gov.uk/media/6ae20a3039d29f3f9b9b3f53/WEEE_approved_compliance_schemes_public_register.ods",
+   "register": "Environment Agency / SEPA / NRW / NIEA producer registers (WEEE public register)",
+   "source_url": "https://assets.publishing.service.gov.uk/media/6ae20a3039d29f3f9b9b3f53/WEEE_approved_compliance_schemes_public_register.ods",
+   "source_kind": "regulator",
+   "notes": "EA register (updated 28 Oct 2026) lists 24 approved producer compliance schemes, incl. England and Scotland entries (Accerio, B2B Compliance, Beyondly, Clarity, GAMBICA, WEEECare, WEEELight, etc.). Seven largest/best known named here. Producers must join a PCS or register as a self-complying producer. Overseas marketplaces may also need an OMP route from 2026.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_europe_routes.json"
+  }
  },
  {
   "key": "US",
@@ -12815,7 +15251,28 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "CalRecycle (Covered Electronic Waste Recycling Program)",
+     "role": "state_body",
+     "products": "video display devices; from 2026 battery-embedded products",
+     "url": "https://calrecycle.ca.gov/electronics/"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "CalRecycle (manufacturer sales reports); CDTFA collects the fee",
+   "source_url": "https://calrecycle.ca.gov/electronics/",
+   "source_kind": "regulator",
+   "notes": "CalRecycle runs the Covered Electronic Waste program: approved collectors and recyclers are paid from the state fund built from the consumer fee. Manufacturers do not join a PRO; they report sales to CalRecycle, notify retailers of the fee and give consumers recycling information. From 2026-01-01 SB 1215 adds battery-embedded products on the same fee-and-claims model (recyclers claim reimbursement; no manufacturer take-back).",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-CO",
@@ -12911,7 +15368,21 @@
   },
   "tried": "Statute text via colorado.public.law (a mirror; official CRS is on Lexis). cdphe.colorado.gov returned 403.",
   "confidence": "medium",
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://cdphe.colorado.gov/hm/epr-program",
+   "source_kind": "regulator",
+   "notes": "No consumer-electronics producer responsibility law found. Colorado's EPR law (HB 22-1355, Circular Action Alliance) covers packaging and paper; SB26-003 covers EV propulsion batteries. Generators pay recyclers; disposal bans only. Not checked at the electronics-specific CDPHE page.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-CT",
@@ -12994,7 +15465,34 @@
    ]
   },
   "tried": null,
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "Electronics Recycling Coordination Clearinghouse (ERCC)",
+     "role": "clearinghouse",
+     "products": "registration portal and market-share data for CT, ME, VT and other states (managed by NCER, administered by NERC)",
+     "url": "https://www.nerc.org/electronics-recycling"
+    },
+    {
+     "name": "Thermostat Recycling Corporation (TRC)",
+     "role": "pro",
+     "products": "mercury thermostats",
+     "url": "https://www.thermostat-recycle.org"
+    }
+   ],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://portal.ct.gov/deep/reduce-reuse-recycle/electronics/requirements-for-manufacturers",
+   "register": "CT DEEP via ERCC eCycle Registration",
+   "source_url": "https://portal.ct.gov/deep/reduce-reuse-recycle/electronics/requirements-for-manufacturers",
+   "source_kind": "regulator",
+   "notes": "Manufacturers register through the ERCC eCycle Registration system and pay DEEP-approved rates of DEEP-approved covered electronics recyclers (CERs) for their attributed share, or run a compliant private program (mail-back, retail collection) and report weights by 15 Aug. About four approved CERs plus one private program (2023 report). Computers, monitors, printers, TVs. DEEP runs the program with minimal staff. Mercury thermostats: TRC meets the CT 2012 law.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-DC",
@@ -13084,7 +15582,21 @@
    ]
   },
   "tried": null,
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://doee.dc.gov/ecycle",
+   "register": "DC Department of Energy and Environment",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/8-1041.04",
+   "source_kind": "law",
+   "notes": "Manufacturers register with DOEE and either meet a minimum collection share (or, via a representative organization, a ward-by-ward convenience requirement) or pay a $0.30/lb shortfall fee. Partnerships pay the sum of members' fees up to $10,000; ROs pay $10,000 under the statute. DOEE reported no RO registered for the 2025 program year, so compliance is by individual manufacturers. Fees go to the Sustainable Materials and Building Fund.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-DE",
@@ -13287,7 +15799,21 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Hawaii Department of Health, Solid and Hazardous Waste Branch",
+   "source_url": "https://health.hawaii.gov/ewaste/",
+   "source_kind": "regulator",
+   "notes": "Manufacturers, or groups of manufacturers, submit annual plans to the Department of Health; mail-back-only plans are not approved. DOH publishes the registered manufacturer list and recycling goals (70% target from 2027 under Act 162, 2025). Which groups, if any, are approved was not confirmed.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-IA",
@@ -13450,7 +15976,34 @@
    ]
   },
   "tried": null,
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "individual_plans",
+   "pros": [
+    {
+     "name": "ERRO clearinghouse (Illinois)",
+     "role": "clearinghouse",
+     "products": "covered electronic devices (computers, monitors, printers, TVs, etc.)",
+     "url": null
+    },
+    {
+     "name": "National Center for Electronics Recycling (NCER)",
+     "role": "clearinghouse",
+     "products": "administers manufacturer clearinghouses and share calculations",
+     "url": "https://www.electronicsrecycling.org"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Illinois EPA",
+   "source_url": "https://epa.illinois.gov/topics/waste-management/materials-management/electronics-recycling1/manufacturers/program-plans.html",
+   "source_kind": "regulator",
+   "notes": "Manufacturers file a plan individually or through a manufacturer clearinghouse (statute). Illinois EPA lists two clearinghouses: ERRO (8 plans, 2019 to 2026) and NCER (1 plan, 2027). ERRO's Illinois clearinghouse is administered by NCER; ERRO also runs South Carolina's. Plan status (approved or draft) not shown on the page. HB 3098 (PA 104-0274) adds audio components and peripherals from 2027. Mercury thermostats have a separate manufacturer program (Illinois EPA page; TRC historically).",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-IN",
@@ -13523,7 +16076,21 @@
    ]
   },
   "tried": null,
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "IDEM (Re-TRAC)",
+   "source_url": "https://www.in.gov/idem/recycle/indiana-e-cycle/",
+   "source_kind": "regulator",
+   "notes": "Video display manufacturers register and report via IDEM's Re-TRAC portal by 1 March and may use any Indiana E-Cycle registered collectors and recyclers to meet the 60% target. No PRO or clearinghouse named by IDEM.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-KS",
@@ -13572,7 +16139,21 @@
    ]
   },
   "tried": "One web search to find HB 2700, then read the session law (kssos.org). No e-waste law in ERCC's state list or its 2021 landfill-ban list.",
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://www.kdhe.ks.gov/",
+   "source_kind": "regulator",
+   "notes": "No state e-waste producer responsibility law found; not verified at a KDHE page in this pass.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-KY",
@@ -13768,7 +16349,21 @@
     "settles": null,
     "group": "e_retry_us"
    }
-  ]
+  ],
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://www.resource-recycling.com/e-scrap/2026/11/02/electronics-recycling-legislation-evolves-with-devices/",
+   "source_kind": "secondary",
+   "notes": "Disposal ban only (CRTs/electronics); no producer duty. A state EPR commission recommended electronics EPR in Jan 2026; bills H.1015 and S.653 pending, no law yet.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-MD",
@@ -13843,7 +16438,28 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "Maryland Department of the Environment (State Recycling Trust Fund)",
+     "role": "state_body",
+     "products": "covered electronic devices",
+     "url": "https://mde.maryland.gov"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://mde.maryland.gov/eCycling",
+   "register": "Maryland Department of the Environment",
+   "source_url": "https://mde.maryland.gov/eCycling",
+   "source_kind": "regulator",
+   "notes": "Not a state-run collection system. Each manufacturer registers with MDE and either runs an MDE-approved free takeback program (low renewal fee) or pays a high registration fee into the State Recycling Trust Fund, which funds county and municipal eCycling grants (MDE says none currently offered). No PRO. Counties run drop-off sites. 2025-26 bills (SB 591, HB 992) would restructure the fund; enactment not confirmed.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-ME",
@@ -13908,7 +16524,28 @@
    ]
   },
   "tried": null,
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "individual_plans",
+   "pros": [
+    {
+     "name": "Electronics Recycling Coordination Clearinghouse (ERCC)",
+     "role": "clearinghouse",
+     "products": "registration portal and market-share data for CT, ME, VT and other states (managed by NCER, administered by NERC)",
+     "url": "https://www.nerc.org/electronics-recycling"
+    }
+   ],
+   "pro_count": null,
+   "must_join": "yes",
+   "official_list_url": "https://www.maine.gov/dep/waste/ewaste/documents/2025 Approved consolidators.pdf",
+   "register": "Maine DEP (or ERCC portal)",
+   "source_url": "https://legislature.maine.gov/statutes/38/title38sec1610.html",
+   "source_kind": "law",
+   "notes": "Not state_run. Under 38 M.R.S. 1610 municipalities, consolidators, manufacturers and the State share responsibility, but manufacturers carry the cost: each pays consolidators' operating, transport and recycling costs in proportion to its DEP-assigned national market share (reimbursement within 90 days of invoice; de minimis below 0.1%). Manufacturers register annually by 1 April ($750 or $3,000, paid to the Environmental Protection Fund); unregistered brands cannot be sold. DEP may pay a consolidator from the state fund only if a manufacturer defaults, then recover up to three times. The statute names no PRO and lets DEP join a regional compact (ERCC, run via NERC, is a registration/market-share clearinghouse, role taken from the first pass and not seen in the statute). Consolidator list PDF and DEP comply page returned 403.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-MI",
@@ -13980,7 +16617,21 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.michigan.gov/egle/about/organization/materials-management/ewaste/manufacturer-takeback-list",
+   "register": "Michigan EGLE",
+   "source_url": "https://www.michigan.gov/egle/about/Organization/Materials-Management/Ewaste/takeback-program",
+   "source_kind": "regulator",
+   "notes": "Manufacturers register brands annually ($3,000) and run a takeback program alone or jointly with other manufacturers. EGLE posts a registered brands list and a manufacturer takeback list. No named PRO confirmed.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-MN",
@@ -14094,7 +16745,21 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Minnesota Pollution Control Agency",
+   "source_url": "https://www.pca.state.mn.us/business-with-us/electronics-recycling",
+   "source_kind": "regulator",
+   "notes": "MPCA sends each video display manufacturer an obligation letter on 1 May. Manufacturers meet it by buying eligible pounds from MPCA-registered collectors and recyclers (credits capped at 25%); a scaled fee applies to any shortfall; $2,500 registration if 100+ units sold. No collective found.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-MO",
@@ -14147,7 +16812,21 @@
   },
   "tried": "revisor.mo.gov Â§260.1053; ERCC state map",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://dnr.mo.gov/waste-recycling/reduce-reuse-recycle/what-to-do-with-specific/electronics/registered-computer-equipment-manufacturers-list",
+   "register": "Missouri DNR Waste Management Program (Registered Computer Equipment Manufacturers List)",
+   "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=260.1053",
+   "source_kind": "regulator",
+   "notes": "RSMo 260.1050-260.1101 and 10 CSR 25-19: manufacturers of computers and monitors must have a DNR-approved recovery plan (individual, or via a cooperative group) to sell in Missouri, at no cost to household consumers; DNR lists about 56 brands (a 2026 policy note, secondary). No PRO, state fee or clearinghouse.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-MS",
@@ -14367,7 +17046,21 @@
   },
   "tried": "ncleg.gov G.S. 130A-309.10, .131, .134, .135",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://deq.nc.gov/about/divisions/waste-management/solid-waste-section/special-wastes-and-alternative-handling/electronics-management",
+   "source_kind": "regulator",
+   "notes": "Computer makers register and run their own recycling plans; TV makers register and recycle their market share (shares from ERCC and commercial sales data). DEQ keeps registered-manufacturer lists. No PRO named.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-ND",
@@ -14495,7 +17188,21 @@
   },
   "tried": "gc.nh.gov RSA 149-M:27 and 149-M:4",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://www.des.nh.gov/",
+   "source_kind": "regulator",
+   "notes": "Disposal ban only; no producer duty found. NH has a mercury thermostat law (RSA 149-M:58-a) that was surfaced but not read.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-NJ",
@@ -14606,7 +17313,21 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "NJ DEP",
+   "source_url": "https://www.nj.gov/dep/dshw/ewaste/manufacturers.html",
+   "source_kind": "regulator",
+   "notes": "Manufacturers register ($5,000) and fund collection by DEP-assigned return share; they may use their own program or collection services. Rules moving to N.J.A.C. 7:26J. Solar PV recycling act (2025) is not operative until DEP finds PV recycling widely available; no solar stewardship organization yet.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-NM",
@@ -14796,7 +17517,40 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Electronic Manufacturers Recycling Management Co. (MRM)",
+     "role": "pro",
+     "products": "TVs, computers, monitors, printers and other covered devices",
+     "url": "https://www.mrmrecycling.com"
+    },
+    {
+     "name": "Dynamic Lifecycle Innovations (DLI)",
+     "role": "pro",
+     "products": "covered electronic equipment",
+     "url": null
+    },
+    {
+     "name": "Thermostat Recycling Corporation (TRC)",
+     "role": "pro",
+     "products": "mercury thermostats",
+     "url": "https://www.thermostat-recycle.org"
+    }
+   ],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://dec.ny.gov/environmental-protection/recycling-composting/electronic-waste-recycling/covered-electronic-equipment-manufacturer-requirements",
+   "register": "NY DEC",
+   "source_url": "https://dec.ny.gov/environmental-protection/recycling-composting/electronic-waste-recycling",
+   "source_kind": "regulator",
+   "notes": "Manufacturers either run their own acceptance program or use a DEC-registered collective ($10,000 collective fee vs $5,000 individual). DEC's contact table lists MRM and Dynamic Lifecycle Innovations; the full collective roster is not confirmed (6 collectives in 2013-2015). Mercury thermostats: TRC under the 2013 Act.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-OH",
@@ -14887,7 +17641,21 @@
   },
   "tried": "OK DEQ OCERA page; 1 web search; statute on justia (not fetched, justia 403)",
   "confidence": "medium",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Oklahoma DEQ",
+   "source_url": "https://oklahoma.gov/deq/divisions/land-protection/sust-materials-management/recycling/electronics-recycling/ocera.html",
+   "source_kind": "regulator",
+   "notes": "Each manufacturer (50+ devices) runs its own take-back (often mail-back), files a recovery plan and annual report by 1 March and pays a tiered fee. DEQ names no collective or PRO.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-OR",
@@ -14973,7 +17741,28 @@
   },
   "tried": "oregon.gov/deq/ecycles; HB 3220 and SB 1596 enrolled PDFs (OLIS)",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "pro_single",
+   "pros": [
+    {
+     "name": "Electronic Manufacturers Recycling Management Co. (MRM)",
+     "role": "pro",
+     "products": "TVs, computers, monitors, printers and other covered devices",
+     "url": "https://www.mrmrecycling.com"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes",
+   "official_list_url": "https://www.oregon.gov/deq/ecycles/Documents/ecListProPROs.pdf",
+   "register": "Oregon DEQ",
+   "source_url": "https://www.oregon.gov/deq/ecycles/pages/ecycles2026.aspx",
+   "source_kind": "regulator",
+   "notes": "From 2026-01-01 manufacturers register with DEQ and must designate a DEQ-approved PRO. DEQ conditionally approved only MRM for 2026 (30 Dec 2025) and rejected Dynamic Lifecycle Innovations, so MRM runs the whole program and no coordinating body was set. DEQ rejected MRM's 2027 plan in Aug 2026; a revised plan was undecided as of 27 Oct 2026. Covered list expanded; 95% of residents within 15 miles of a collection site.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-PA",
@@ -15068,7 +17857,21 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://www.pa.gov/agencies/dep/programs-and-services/waste-programs/recycling-in-pennsylvania/electronics-recycling/manufacturer-requirements",
+   "source_kind": "regulator",
+   "notes": "Manufacturers register ($5,000) and individually or as a group run a plan to collect and recycle their prior-two-years sales weight. DEP lists registered brands; no named PRO found (DEP presented on manufacturer clearinghouses in May 2024; contents not readable).",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-RI",
@@ -15129,7 +17932,28 @@
   },
   "tried": "webserver.rilegislature.gov Â§23-24.10-3",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Rhode Island Resource Recovery Corporation (RIRRC)",
+     "role": "state_body",
+     "products": "computers, monitors, laptops/tablets, TVs over 9 in.",
+     "url": "https://rirrc.org"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "RI DEM",
+   "source_url": "https://dem.ri.gov/programs/wastemanagement/facilities/e-waste.php",
+   "source_kind": "regulator",
+   "notes": "Manufacturers register with DEM ($5,000) and either run their own take-back or join the state-run program operated by Rhode Island Resource Recovery Corporation, which bills manufacturers by share ($0.27/lb in 2025).",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-SC",
@@ -15216,7 +18040,34 @@
   },
   "tried": "scstatehouse.gov Title 48 Ch. 60",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "individual_plans",
+   "pros": [
+    {
+     "name": "ERRO clearinghouse (South Carolina)",
+     "role": "clearinghouse",
+     "products": "consumer computers, laptops, tablets, printers, monitors, TVs",
+     "url": null
+    },
+    {
+     "name": "National Center for Electronics Recycling (NCER)",
+     "role": "clearinghouse",
+     "products": "administers manufacturer clearinghouses and share calculations",
+     "url": "https://www.electronicsrecycling.org"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "SC Department of Environmental Services",
+   "source_url": "https://www.scstatehouse.gov/code/t48c060.php",
+   "source_kind": "law",
+   "notes": "Manufacturers run programs individually or via the ERRO South Carolina manufacturer clearinghouse (first year 2023), administered by NCER (per a PA DEP 2024 presentation, via search summary). SC DES registration not checked.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-SD",
@@ -15472,7 +18323,21 @@
     "settles": "Current text of H&S Code Subch. Y (361.952 et seq.) and Subch. Z (361.971 et seq.), incl. whether the $2,500 TV registration fee in 361.976 is unchanged (script-only page; TCEQ program pages returned 404).",
     "group": "e_us_gaps"
    }
-  ]
+  ],
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "TCEQ",
+   "source_url": "https://www.tceq.texas.gov/p2/recycle/electronics/manufacturer-list.html",
+   "source_kind": "regulator",
+   "notes": "Computer makers file a notification and recovery plan; TV makers notify TCEQ of a recycling program (at least 200 Texas collection sites). TCEQ keeps listed-manufacturer lists; retailers may sell only listed brands. No PRO named. HB 3229 solar/wind/battery rules apply to recyclers, not producers (no PV stewardship organization).",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-UT",
@@ -15530,7 +18395,21 @@
   },
   "tried": "le.utah.gov Â§Â§19-6-1202 to -1205 current versions",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": null,
+   "source_url": "https://le.utah.gov/xcode/Title19/Chapter6/C19-6-S1202_2025050720250507.html",
+   "source_kind": "law",
+   "notes": "Manufacturers may not sell consumer electronic devices in Utah without an annual report to the Division by 1 August listing eligible recycling programs (own or others'), filed individually or through a group manufacturer organization or trade group; the law does not require them to fund collection.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-VA",
@@ -15587,7 +18466,21 @@
   },
   "tried": "law.lis.virginia.gov Â§10.1-1425.27",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.deq.virginia.gov/land-waste/waste-management/recycling/statewide-recycling-programs/computer-electronics-recycling",
+   "register": "Virginia DEQ (Computer Manufacturer Registration Form)",
+   "source_url": "https://law.lis.virginia.gov/vacode/title10.1/chapter14/section10.1-1425.27/",
+   "source_kind": "law",
+   "notes": "Computer Recovery and Recycling Act (10.1-1425.26 ff.): manufacturers with over 500 units sold in Virginia adopt a recovery plan, register with DEQ, offer free, convenient recycling and publish an annual report by 31 January. No PRO or state fund found.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-VT",
@@ -15656,7 +18549,40 @@
   },
   "tried": "legislature.vermont.gov 10 V.S.A. Â§7551",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Vermont E-Cycles State Standard Plan (Agency of Natural Resources; administered by NERC/NCER)",
+     "role": "state_body",
+     "products": "computers, tablets, monitors, printers, TVs",
+     "url": "https://vermont.electronicsrecycling.org"
+    },
+    {
+     "name": "Mercury Lamp Recyclers Association (MLRA)",
+     "role": "pro",
+     "products": "mercury-containing lamps (CFL, linear fluorescent, some HID)",
+     "url": "https://www.lightrecycle.org/"
+    },
+    {
+     "name": "Thermostat Recycling Corporation (TRC)",
+     "role": "pro",
+     "products": "mercury thermostats",
+     "url": "https://www.thermostat-recycle.org"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://anrweb.vt.gov/DEC/EWaste/eWasteP1.aspx",
+   "register": "Vermont Agency of Natural Resources (anrweb.vt.gov E-Cycles registration)",
+   "source_url": "https://dec.vermont.gov/content/e-cycles-retailers-and-manufacturers",
+   "source_kind": "regulator",
+   "notes": "Manufacturers register by market share by weight and either pay quarterly implementation fees into the State Standard Plan or get an opt-out (independent) plan approved, paying registration only. The standard plan is run for the Agency by NERC with NCER. Manufacturers selling under 20 units are exempt. Lamps: Mercury Lamp Recyclers Association (2024-2027 plan). Thermostats: manufacturer program under the 2008 law (TRC).",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-WA",
@@ -15754,7 +18680,34 @@
   },
   "tried": "app.leg.wa.gov RCW 70A.500.020, 70A.510; ESHB 1483 final bill report; ecology.wa.gov page 404; 1 web search",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "state_run",
+   "pros": [
+    {
+     "name": "Washington Materials Management & Financing Authority (WMMFA)",
+     "role": "state_body",
+     "products": "TVs, computers, laptops, monitors, tablets, e-readers",
+     "url": "https://wmmfa.net/"
+    },
+    {
+     "name": "Mercury Lamp Recyclers Association (MLRA)",
+     "role": "pro",
+     "products": "mercury-containing lamps (CFL, linear fluorescent, some HID)",
+     "url": "https://www.lightrecycle.org/"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://fortress.wa.gov/ecy/ecyclepublic/UILists/manufacturer.aspx",
+   "register": "Washington Department of Ecology",
+   "source_url": "https://ecology.wa.gov/Waste-Toxics/Reducing-recycling-waste/Electronics",
+   "source_kind": "regulator",
+   "notes": "E-Cycle Washington: manufacturers join the standard plan run by the manufacturer-governed Washington Materials Management and Financing Authority (state-chartered) or file an independent plan; Ecology publishes the registered manufacturer list. Free for TVs, computers, laptops, monitors, tablets, e-readers. Lamps: LightRecycle Washington (run by Mercury Lamp Recyclers Association; CFLs, linear fluorescents, some HID; funded by an environmental handling charge at retail). Solar PV: 2025 amendment delayed the stewardship-plan deadline to 31 Jan 2031; no approved plan or PV stewardship organization yet; Ecology report to legislature due Dec 2026.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-WI",
@@ -15836,7 +18789,21 @@
   },
   "tried": "docs.legis.wisconsin.gov Â§287.17(1),(3),(4); Â§287.07(5) page would not load",
   "confidence": "high",
-  "dive": "electronics"
+  "dive": "electronics",
+  "route": {
+   "system": "individual_plans",
+   "pros": [],
+   "pro_count": null,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "Wisconsin DNR",
+   "source_url": "https://dnr.wisconsin.gov/topic/Ecycle/manufacturers.html",
+   "source_kind": "regulator",
+   "notes": "Manufacturers register and meet weight-based targets either by working with registered E-Cycle recyclers or by joining a manufacturer collective (DNR fact sheet); shortfall fees 30 to 50 cents per lb under the 2026 rule. No specific collective named; DNR roster not located.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_us_routes.json"
+  }
  },
  {
   "key": "US-WV",
@@ -15925,7 +18892,28 @@
     "group": "e_us_gaps"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "West Virginia DEP (Covered Electronic Devices Takeback Program fund)",
+     "role": "state_body",
+     "products": "TVs, computers, displays over 4 in.",
+     "url": "https://dep.wv.gov"
+    }
+   ],
+   "pro_count": 1,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "West Virginia DEP",
+   "source_url": "https://code.wvlegislature.gov/22-15A-25/",
+   "source_kind": "law",
+   "notes": "Manufacturers register with the Secretary annually; those that adopt a free takeback program pay $500, those that do not pay $5,000; fees go to the Takeback Fund (administered by the Secretary, subject to appropriation) which makes recycling grants to counties and municipalities. If several make the same brand the Secretary may designate a responsible manufacturer. No PRO. The statute says 'the secretary'; DEP's role was not stated in the text read.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "c_americas_us_routes.json"
+  }
  },
  {
   "key": "US-WY",
@@ -16069,7 +19057,46 @@
    ]
   },
   "tried": "Found via WebSearch; read IMPO text of Decreto 292/024 and gub.uy page (no approved plans or extensions listed).",
-  "confidence": "high"
+  "confidence": "high",
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "Circuito Circular",
+     "role": "pro",
+     "products": "AEE-G",
+     "url": "https://plancircuitocircular.com"
+    },
+    {
+     "name": "Plan GAIA (CUIMOI)",
+     "role": "pro",
+     "products": "AEE-G",
+     "url": null
+    },
+    {
+     "name": "Consorcio SIGRAEE",
+     "role": "pro",
+     "products": "AEE-G",
+     "url": null
+    },
+    {
+     "name": "Plan GIRA (CIEMSA)",
+     "role": "pro",
+     "products": "AEE-G",
+     "url": null
+    }
+   ],
+   "pro_count": 4,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/preguntas-frecuentes-raee",
+   "register": "DINACEA registry via VUCE (RAEE-MA procedure)",
+   "source_url": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/preguntas-frecuentes-raee",
+   "source_kind": "regulator",
+   "notes": "Importers/manufacturers of general-use EEE must register and adhere to an approved collective plan or hold their own approved plan.",
+   "confidence": "high",
+   "checked_on": "2026-12-13",
+   "pass": "p_americas_routes.json"
+  }
  },
  {
   "key": "VN",
@@ -16158,7 +19185,28 @@
     "group": "e_asia_rest"
    }
   ],
-  "verified_as_of": "2026-12-12"
+  "verified_as_of": "2026-12-12",
+  "route": {
+   "system": "mixed",
+   "pros": [
+    {
+     "name": "Vietnam Environment Protection Fund (VEPF)",
+     "role": "state_body",
+     "products": "Contribution F = R x V x Fs where producer does not recycle or contract",
+     "url": "https://english.luatvietnam.vn/decree-no-110-2026-nd-cp-dated-april-01-2026-of-the-government-detailing-a-number-of-articles-of-the-law-on-environmental-protection-regarding-respo-430991-doc1.html"
+    }
+   ],
+   "pro_count": 0,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "National EPR Information System (Ministry of Agriculture and Environment)",
+   "source_url": "https://english.luatvietnam.vn/decree-no-110-2026-nd-cp-dated-april-01-2026-of-the-government-detailing-a-number-of-articles-of-the-law-on-environmental-protection-regarding-respo-430991-doc1.html",
+   "source_kind": "law",
+   "notes": "Decree 110/2026 (effective 2026-05-25): self-recycle, hire a licensed recycler, authorise a recycling organisation, or pay VEPF (declare by 1 April, pay by 20 April). Ministry publishes recycling entities on the EPR system; no electronics-specific PRO identified.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
+  }
  },
  {
   "key": "VU",
@@ -16403,6 +19451,33 @@
    "locator": "GN 1185 paras 1, 3(2), 4; GN 1186 para 4",
    "note": "EEE up to 1000 V AC/1500 V DC in three size classes plus batteries; lighting excluded from GN 1185 but covered by GN 1186, consistent with the record; solar PV is not named in either notice.",
    "group": "e_africa2"
+  },
+  "route": {
+   "system": "pro_competing",
+   "pros": [
+    {
+     "name": "eWASA (EPR Waste Association of South Africa)",
+     "role": "pro",
+     "products": "EEE, lighting, portable batteries, paper and packaging",
+     "url": "https://ewasa.org/epr"
+    },
+    {
+     "name": "Circular Energy",
+     "role": "pro",
+     "products": "EEE (published fee R2.70/kg large, R2.16 medium, R1.89 small)",
+     "url": "https://circular-energy.org/epr-fees/"
+    }
+   ],
+   "pro_count": 2,
+   "must_join": "yes_or_individual",
+   "official_list_url": null,
+   "register": "DFFE via SAWIC (producer and PRO registration)",
+   "source_url": "https://ewasa.org/epr",
+   "source_kind": "pro",
+   "notes": "Producers run own scheme or join a DFFE-registered PRO. eWASA EEE registration 19/7/6/E/PRO/20210512/001. CGCSA was registered as a PRO in Dec 2023 (sector not confirmed). No DFFE register of PROs seen, so the count is a minimum.",
+   "confidence": "medium",
+   "checked_on": "2026-12-13",
+   "pass": "p_apac_mea_routes.json"
   }
  },
  {
@@ -16475,7 +19550,21 @@
    ]
   },
   "tried": "read FAOLEX zam228997 (SI 65/2018 gazette); fee-unit kwacha value not checked; 1 search surfaced the draft E-Waste Regs 2024 (FAOLEX zam225022, read)",
-  "confidence": "medium"
+  "confidence": "medium",
+  "route": {
+   "system": "none",
+   "pros": [],
+   "pro_count": 0,
+   "must_join": "no",
+   "official_list_url": null,
+   "register": "ZEMA (producer registration and permit)",
+   "source_url": "https://faolex.fao.org/docs/pdf/zam228997.pdf",
+   "source_kind": "law",
+   "notes": "2018 Regulations require registration and a permit; no collective scheme or PRO. Draft 2024 e-waste licensing regulations; ITU drafting a PRO work plan.",
+   "confidence": "low",
+   "checked_on": "2026-12-13",
+   "pass": "c_apac_mea_routes.json"
+  }
  },
  {
   "key": "ZW",

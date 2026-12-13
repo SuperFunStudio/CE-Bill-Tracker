@@ -62,7 +62,7 @@ def main():
             rules.sort(key=lambda x: ORDER[x["evidence"]])
             dv = {"verdict": r.get("verdict"), "confidence": r.get("confidence"), "as_of": v.get("as_of"),
                   "verified_as_of": r.get("verified_as_of"), "rules": rules}
-            for f in ("scope", "scope_verification", "verdict_verification", "gap_verifications", "manual_downloads",
+            for f in ("route", "scope", "scope_verification", "verdict_verification", "gap_verifications", "manual_downloads",
                       "single_use_verdict", "reuse_verdict"):
                 if r.get(f):
                     dv[f] = r[f]
@@ -105,6 +105,12 @@ def main():
                 sv = (dv.get("scope_verification") or {}).get("status")
                 L.append(f"  - scope ({sc.get('model')}{', ' + sv if sv else ''}): covers {', '.join(sc.get('covered') or []) or '-'}"
                          + (f"; excludes {', '.join(sc['excluded'])}" if sc.get("excluded") else ""))
+            rt = dv.get("route") or {}
+            if rt.get("system"):
+                names = ", ".join(x.get("name") for x in rt.get("pros") or [] if x.get("name")) or "none named"
+                more = f" ({rt['pro_count']} in all)" if (rt.get("pro_count") or 0) > len(rt.get("pros") or []) else ""
+                lst = f"; [official list]({rt['official_list_url']})" if rt.get("official_list_url") else ""
+                L.append(f"  - who producers join or pay: {rt['system']}: {names}{more}{lst}")
             for ru in dv["rules"]:
                 money = ru.get("money") or {}
                 m = f" {money.get('amount')} {money.get('currency')} {money.get('basis')}" if money.get("amount") is not None else ""

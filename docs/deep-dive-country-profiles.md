@@ -1,4 +1,4 @@
-# Country profiles from deep dives (2026-12-12)
+# Country profiles from deep dives (2026-12-13)
 
 What the product deep dives found for each jurisdiction prod doesn't hold yet, merged across dives. Built by `scripts/deep_dive_profiles.py` from data/deep_dives/<dive>/research.json; the full record, prod regions included, is data/deep_dives/profiles.json.
 
@@ -96,6 +96,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] Chaco: Programa de Reducción de Utilización de Sorbetes y Vasos Plásticos de un solo uso (Ley provincial 3700 (Chaco), sanctioned 2022-09-28, B.O. 2022-10-24, arts. 1-5), in_force 5 ARS-SMVM flat. [source](https://www.marval.com/archive/a_newsletters/Chaco-Ley3700.pdf)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (open, confirmed): covers large_appliance, cooling, small_appliance, desktop, laptop, monitor, printer, peripheral, phone, it_business, tv, av_player, audio, lighting, tool, toy, medical, instrument, vending
+  - who producers join or pay: none: none named
   - [verified] Ley 14.321 gestión sustentable de RAEE (Provincia de Buenos Aires) (Ley 14.321 (promulgated 2011-11-22, BO 2011-12-15), partially vetoed by Decreto 2300/2011), in_force. [source](https://normas.gba.gob.ar/ar-b/ley/2011/14321/11491)
   - [verified] Ley 14.321 Art. 10 (Ley 14.321 Art. 10 (Provincia de Buenos Aires)), in_force. [source](https://www.ambiente.gba.gob.ar/sites/default/files/LEY%2014321.pdf)
   - [verified] Ley 14.321 Arts. 7(3), 9(3), Anexo III (Ley 14.321 Anexo III), in_force. [source](https://www.ambiente.gba.gob.ar/sites/default/files/LEY%2014321.pdf)
@@ -117,6 +118,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Civil liability immunity for filling customers' own containers (Civil Liability Act 1936 (SA) s 74B, inserted by Civil Liability (BYO Containers) Amendment Act 2022 (No 6 of 2022)), in_force. [source](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/civil-liability-act-1936/current/1936.2267.auth.pdf)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (open, confirmed): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, solar_pv, vape, tool, toy, medical, instrument, it_business, wearable, cable_charger, e_mobility, vending
+  - who producers join or pay: none: none named; [official list](https://www.nationalepa.gov.au/node/269)
   - [verified] SA landfill ban on e-waste (Schedule 4 prohibited landfill waste) (Environment Protection (Waste to Resources) Policy 2010, cl 12, Sch 4 items 15-22), in_force. [source](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-waste-to-resources-policy-2010/current/2010.-.un.pdf)
 - **transit**: partial (swept 2026-12-09)
   - [cited] SA implementation of UPM NEPM (Environment Protection (Used Packaging Materials) Policy 2012 (SA)), in_force. [source](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-used-packaging-materials-policy-2012/current/2012.-.un.pdf)
@@ -129,6 +131,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Victoria single-use plastics ban: EPS drink containers (Environment Protection Amendment (Banning Single-Use Plastic Items) Regulations 2022), in_force. [source](https://www.epa.vic.gov.au/single-use-plastics)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (open, corrected): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, solar_pv, vape, tool, toy, medical, it_business, wearable, cable_charger, e_mobility, vending
+  - who producers join or pay: none: none named; [official list](https://www.nationalepa.gov.au/node/269)
   - [verified] Victorian e-waste landfill ban (Environment Protection Regulations 2021 (S.R. No. 47/2021) reg 4 (def. e-waste), regs 23(d) and 29(2)(d)), in_force. [source](https://www.legislation.vic.gov.au/in-force/statutory-rules/environment-protection-regulations-2021/011)
 - **transit**: partial (swept 2026-12-09)
   - [cited] Victoria implementation of UPM NEPM (Environment Protection Regulations 2021, Part 4.3), in_force. [source](https://www.epa.vic.gov.au/manage-used-packaging-materials)
@@ -145,6 +148,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] WA Plan for Plastics Stage 2: hot and cold cups and lids (Environmental Protection (Prohibited Plastics and Balloons) Regulations 2018 (WA)), in_force. [source](https://wa.gov.au/system/files/2024-12/plan-for-plastics-faq-december-2024.pdf)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, it_business, cable_charger, lighting, large_appliance, cooling, vending, medical; excludes small_appliance, toy, vape, solar_pv
+  - who producers join or pay: none: none named; [official list](https://www.nationalepa.gov.au/node/269)
   - [verified] WA e-waste to landfill ban (Waste Avoidance and Resource Recovery (e-waste) Regulations 2024 (SL 2024/70) reg 8, Sch 1), in_force 10000 AUD flat. [source](https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47040.pdf/$FILE/Waste%20Avoidance%20and%20Resource%20Recovery%20(e-waste)%20Regulations%202024%20-%20%5B00-00-00%5D.pdf)
 - **transit**: partial (swept 2026-12-09)
   - [cited] WA implementation of UPM NEPM (Environmental Protection (NEPM-UPM) Regulations 2013 (WA)), in_force. [source](https://www.wa.gov.au/service/building-utilities-and-essential-services/waste-management/used-packaging-obligations-wa-businesses)
@@ -161,6 +165,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Ekopak (FBiH PRO) tariff - paper (Papir) (Ekopak published fee schedule (Prilog I: Visina naknada po ambalaznim materijalima), under Pravilnik o upravljanju ambalazom i ambalaznim otpadom (FBiH), Sluzbene novine FBiH 27/2023), in_force 25.0 BAM per_ton. [source](https://www.ekopak.ba/files/user/docs/Naknade_za_ambalazni_otpad.pdf)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, corrected): covers tv, monitor, desktop, laptop, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, tool, toy, medical, instrument, vending, it_business; excludes large stationary industrial tools, medical devices that may cause radiation or infection
+  - who producers join or pay: pro_single: ZEOS eko-sistem d.o.o., Fond za zaštitu okoliša FBiH
   - [verified] FBiH Rulebook on management of WEEE (Pravilnik o upravljanju otpadom od električnih i elektronskih proizvoda, Sl. novine FBiH 87/12 (amended 107/14)), in_force. [source](https://faolex.fao.org/docs/pdf/bih149213.pdf)
   - [verified] FBiH general fee and WEEE management fee (Art. 10, Prilog 7) (Sl. novine FBiH 87/12, Art. 11(4)-(5) and Prilog 7), in_force. [source](https://faolex.fao.org/docs/pdf/bih149213.pdf)
 - **transit**: applies (swept 2026-12-09)
@@ -184,6 +189,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] MoEFCC notification identifying 17 single-use plastic items (MoEFCC notification of 27/28 Aug 2024), in_force. [source](https://news.mongabay.com/2024/10/bangladeshs-new-government-implements-strong-measures-to-eliminate-single-use-plastic)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, unverifiable): covers large_appliance, cooling, small_appliance, instrument, medical, vending, desktop, laptop, phone, printer, it_business; excludes e_mobility, solar_pv, toy
+  - who producers join or pay: unclear: none named
   - [lead] Hazardous Waste (E-waste) Management Rules 2021 (Hazardous Waste (E-waste) Management Rules 2021, under the Bangladesh Environment Conservation Act 1995, published 2021-06-10), in_force. [source](https://ti-bangladesh.org/upload/files/policy-brief/2026/Policy-Brief-on-e-Waste-Management-152-En.pdf)
   - manual download needed: https://www.dpp.gov.bd/bgpress/index.php/document/gazettes/140 (June 2021 SRO of the E-waste Management Rules: targets, Schedule 1)
 - **transit**: partial (swept 2026-12-09)
@@ -208,6 +214,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] Selective collection regulation: sector integration deferred (O.C. 938-2026 (2026-06-17), amending RLRQ c Q-2, r 46.01), scheduled. [source](https://gowlingwlg.com/insights-resources/articles/2026/canadian-product-stewardship-and-epr-2026-summer-update)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, corrected): covers desktop, laptop, tablet, monitor, tv, printer, phone, wearable, av_player, game_console, audio, peripheral, cable_charger, it_business, large_appliance, cooling, vending, lighting; excludes small_appliance, tool, solar_pv, e_mobility, medical
+  - who producers join or pay: mixed: EPRA-Quebec (ARPE-Quebec), GoRecycle, SORAC (Societe de recuperation des appareils commerciaux), AGRP (RecycFluo); [official list](https://www.recyc-quebec.gouv.qc.ca/sites/default/files/documents/fiche-vue-ensemble-produits-rep.pdf)
   - [verified] Recovery and reclamation of products by enterprises - electronic products (CQLR c Q-2, r. 40.1, Division 1 (s.22-28), as amended by O.C. 933-2022), in_force 0.6 CAD per_unit. [source](https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1)
   - [verified] Recovery and reclamation of products by enterprises - household appliances and air conditioners (CQLR c Q-2, r. 40.1, Division 6 (s.53.0.1-53.0.7), added by O.C. 1074-2019), in_force. [source](https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1)
   - [verified] Recovery and reclamation of products by enterprises - mercury lamps (CQLR c Q-2, r. 40.1, Division 3 (s.35)), in_force. [source](https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1)
@@ -225,6 +232,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Mandatory deposit (consigne) system for non-biodegradable packaging (Arrêté conjoint n° 004/MINEPDED/MINCOMMERCE du 24 octobre 2012, art. 6), in_force. [source](https://faolex.fao.org/docs/pdf/cmr205197.pdf)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, corrected): covers large_appliance, cooling, small_appliance, desktop, laptop, tablet, phone, printer, peripheral, it_business, monitor, tv, audio, av_player, game_console, lighting, tool, toy, medical, instrument, vending; excludes household luminaires, filament bulbs, large stationary industrial tools, implanted or infected medical products, state-security equipment, arms, munitions and war material for exclusively military purposes
+  - who producers join or pay: unclear: none named
   - [verified] Arrêté conjoint 005/MINEPDED/MINCOMMERCE fixing conditions for managing EEE and disposal of WEEE (Arrêté conjoint n°005/MINEPDED/MINCOMMERCE du 24 octobre 2012, art. 5(3), 12, 14), in_force. [source](https://www.pseau.org/outils/ouvrages/minepded_arrete_conjoint_n_005_minepded_mincommerce_du_24_octobre_2012_fixant_les_conditions_specifiques_de_gestion_des_equipements_electriques_et_electroniques_ainsi_que_l_elimination_des_dechets_issus_de_ces_equipements_2012.pdf)
   - [verified] Distributor 1:1 take-back of household EEE (Arrêté conjoint 005/2012 art. 5(2)), in_force. [source](https://www.pseau.org/outils/ouvrages/minepded_arrete_conjoint_n_005_minepded_mincommerce_du_24_octobre_2012_fixant_les_conditions_specifiques_de_gestion_des_equipements_electriques_et_electroniques_ainsi_que_l_elimination_des_dechets_issus_de_ces_equipements_2012.pdf)
   - [verified] Prior technical visa for manufacture/import/sale of EEE (Arrêté conjoint 005/2012 art. 4), in_force 50000 XAF flat. [source](https://www.pseau.org/outils/ouvrages/minepded_arrete_conjoint_n_005_minepded_mincommerce_du_24_octobre_2012_fixant_les_conditions_specifiques_de_gestion_des_equipements_electriques_et_electroniques_ainsi_que_l_elimination_des_dechets_issus_de_ces_equipements_2012.pdf)
@@ -242,6 +250,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Ley para combatir la contaminación por plástico y proteger el ambiente, art. 6 (Ley N.º 9786 (La Gaceta 233, Alcance 272, 2019-12-06), art. 6, Transitorio III), in_force. [source](https://www.binasss.sa.cr/opac-ms/media/digitales/Ley%20para%20combatir%20la%20contaminaci%c3%b3n%20por%20pl%c3%a1stico%20y%20proteger%20el%20ambiente.pdf)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers monitor, desktop, laptop, peripheral, cable_charger, phone, printer, it_business, large_appliance, cooling, lighting; excludes small_appliance, solar_pv, vape, tool, toy, medical, e_mobility
+  - who producers join or pay: mixed: none named
   - [verified] Reglamento para la Gestión Integral de los Residuos Electrónicos (SINAGIRE) (Decreto Ejecutivo 35933-S (signed 2010-02-12, La Gaceta 86 2010-05-05)), in_force. [source](https://www.binasss.sa.cr/opac-ms/media/digitales/Gesti%c3%b3n%20Integral%20de%20los%20Residuos%20Electr%c3%b3nicos.pdf)
   - [verified] Decreto 35933-S Art. 23(a) (Decreto Ejecutivo 35933-S Art. 23), in_force. [source](https://www.binasss.sa.cr/opac-ms/media/digitales/Gesti%c3%b3n%20Integral%20de%20los%20Residuos%20Electr%c3%b3nicos.pdf)
 - **transit**: partial (swept 2026-12-09)
@@ -255,6 +264,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Ban on polystyrene (Styrofoam) foam products (Presidential directive implemented by EPA Ghana (legal instrument not named on EPA pages)), scheduled. [source](https://www.epa.gov.gh/new/epa-intensifies-public-education-on-ban-of-polystyrene-foam-products/)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, corrected): covers large_appliance, cooling, small_appliance, desktop, laptop, tablet, phone, printer, peripheral, tv, audio, av_player, lighting, tool, toy, game_console, medical, instrument, vending, monitor
+  - who producers join or pay: state_run: Electrical and Electronic Waste Management Fund (EPA Ghana)
   - [verified] Advance eco levy on EEE (Act 917 s.20, Fifth Schedule) (Hazardous and Electronic Waste Control and Management Act, 2016 (Act 917) s.20-21, Fifth Schedule), repealed. [source](https://faolex.fao.org/docs/pdf/gha205550.pdf)
   - [verified] Hazardous, Electronic and Other Wastes (Classification) Control and Management Regulations 2016 (L.I. 2250, gazetted 2016-10-13, entry into force 2017-01-06, regs 44-58, Eighth Schedule), in_force. [source](https://faolex.fao.org/docs/pdf/gha206927.pdf)
   - [verified] L.I. 2250 reg 54 hazardous substance restriction (L.I. 2250 reg 54), in_force. [source](https://faolex.fao.org/docs/pdf/gha206927.pdf)
@@ -278,6 +288,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] Purchase tax on disposable tableware (Customs Tariff and Exemptions and Purchase Tax Order (amendment), in force 1 Nov 2021), repealed 11.0 ILS per_kg. [source](https://www.jdn.co.il/?p=2329942)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, confirmed): covers cooling, tv, monitor, laptop, tablet, desktop, phone, printer, peripheral, lighting, large_appliance, small_appliance, it_business, vending, audio, av_player, game_console, toy, tool, instrument, wearable, medical, cable_charger
+  - who producers join or pay: pro_competing: M.A.I. (Israel Electronics Recycling Corporation), Ecommunity; [official list](https://www.gov.il/en/departments/units/producers_responsibility_law_dept)
   - [verified] Environmental Treatment of Electrical and Electronic Equipment and Batteries Law 2012 (Law 5772-2012, Sefer HaHukim 2372 p.530 (26 Jul 2012), as amended 2015, 2023, 2024, 2026), in_force. [source](https://he.wikisource.org/wiki/חוק_לטיפול_סביבתי_בציוד_חשמלי_ואלקטרוני_ובסוללות)
   - [verified] Retailer old-for-new take-back (s.30) (Law 5772-2012 s.30), in_force. [source](https://he.wikisource.org/wiki/חוק_לטיפול_סביבתי_בציוד_חשמלי_ואלקטרוני_ובסוללות)
   - [verified] Landfill ban on WEEE and batteries (s.40) (Law 5772-2012 s.40), in_force. [source](https://he.wikisource.org/wiki/חוק_לטיפול_סביבתי_בציוד_חשמלי_ואלקטרוני_ובסוללות)
@@ -297,6 +308,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] SUP consumption-reduction goal for cups (Directive 2019/904 Art. 4 via EEA) (Directive (EU) 2019/904 Art. 4 as applied in Iceland; Icelandic implementing article not read), in_force. [source](https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/plastvorur)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, corrected): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, tool, toy, instrument, it_business, cable_charger, wearable, e_mobility
+  - who producers join or pay: state_run: Úrvinnslusjóður (Icelandic Recycling Fund)
   - [verified] Regulation 1061/2018 on WEEE (Reglugerð nr. 1061/2018 um raf- og rafeindatækjaúrgang), in_force. [source](https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/raftaeki)
   - [verified] Úrvinnslugjald on electrical and electronic equipment (Act No. 162/2002 on úrvinnslugjald, Annex XIX (BU), last amended by Act No. 99/2025 arts. 31-36), in_force 24.0 ISK per_kg. [source](https://www.skatturinn.is/fagadilar/tollamal/hugbunadarhus/tilkynningar-til-hugbunadarhusa/breytingar-a-tollskra-adflutningsgjoldum-og-fleira-sem-tekur-gildi-1.-januar-2026)
   - [verified] Retailer take-back of small WEEE (Reglugerð nr. 1061/2018), in_force. [source](https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/raftaeki)
@@ -312,6 +324,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Extended producer (importer) obligations (ROP): list of covered products (Environmental Code No. 400-VI of 2021-01-02, art. 386; product list: Order of the Minister of Ecology No. 689 of 2022-11-09 (reg. No. 30484), amended by Order No. 283 of 2023-10-13; ROP rules: Government Decree No. 763 of 2021-10-25), in_force. [source](https://zakon.uchet.kz/rus/docs/V2200030484)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers lighting, large_appliance, cooling, tv, monitor, printer, desktop, laptop, small_appliance, tool, phone, audio, av_player, game_console, medical, wearable
+  - who producers join or pay: state_run: Zhasyl Damu JSC (state EPR operator); [official list](https://recycle.kz/en)
   - [verified] Extended producer (importer) obligations (ROP) for listed EEE (Environmental Code of the RK 2021, Ch. 31 (Arts. 386-392); Order of the Minister of Ecology, Geology and Natural Resources No. 689 of 2022-11-09 (MoJ reg. No. 30484, 2022-11-10), in force 60 calendar days after first official publication; list amended by Order No. 283 of 2023-10-13), in_force. [source](https://zakon.uchet.kz/rus/docs/V2200030484)
 - **transit**: partial (swept 2026-12-09)
   - [cited] Extended producer (importer) obligations (ROP): list of covered products (Environmental Code No. 400-VI of 2021-01-02, art. 386; product list: Order of the Minister of Ecology No. 689 of 2022-11-09 (reg. No. 30484), amended by Order No. 283 of 2023-10-13; ROP rules: Government Decree No. 763 of 2021-10-25), in_force. [source](https://zakon.uchet.kz/rus/docs/V2200030484)
@@ -329,6 +342,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Draft amendment of Waste Law 209/2016 - reusable alternatives and separate price (Draft law amending Law 209/2016 (Ministry of Environment), consumption-reduction article for SUP products (attachment 38016)), pending. [source](https://particip.gov.md/ro/download_attachment/38016)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, corrected): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, solar_pv, tool, toy, medical, instrument, vending, it_business; excludes large stationary industrial tools, implanted and infected medical devices
+  - who producers join or pay: pro_competing: Eco-Green, Moldcontrol, Colectez.EU, Univers Ecologic, Fundatia Eco Save
   - [verified] Regulation on WEEE (HG 212/2018) (Govt Decision No. 212 of 2018-03-07, Monitorul Oficial 95-104 art. 262 (2018-03-23)), in_force. [source](https://faolex.fao.org/docs/pdf/mol178565.pdf)
   - [verified] Distributor take-back, HG 212/2018 points 26-27 (Govt Decision No. 212/2018, Regulation points 26-27), in_force. [source](https://faolex.fao.org/docs/pdf/mol178565.pdf)
   - [verified] Producer register, HG 212/2018 point 52 (Govt Decision No. 212/2018, Regulation point 52), in_force. [source](https://faolex.fao.org/docs/pdf/mol178565.pdf)
@@ -351,6 +365,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] National Waste Management Plan 2025-2029: SUP consumption reduction (Drzavni plan upravljanja otpadom 2025-2029 (Vlada CG, 2025-10-23; Sl. list CG 2026)), in_force. [source](https://www.sluzbenilist.me/registri/390996/download)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, unverifiable): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, tool, toy, instrument, it_business, cable_charger
+  - who producers join or pay: unclear: none named
   - [verified] Law on Waste Management 2024, EPR programme and WEEE system (Zakon o upravljanju otpadom, Sl. list CG 34/2024 and 92/2024, Arts. 15, 54, 55), in_force. [source](https://faolex.fao.org/docs/pdf/mne230606.pdf)
   - manual download needed: https://www.sluzbenilist.me/ (Montenegro WEEE rulebook under the 2024 Waste Law) (categories, product lists and exclusions)
 - **transit**: applies (swept 2026-12-09)
@@ -369,6 +384,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Ban on single-use plastic packaging in hospitality venues in protected areas (Закон за управување со пакување и отпад од пакување (2021; repeals the 2009 law, Sl. vesnik 161/2009 as amended, per its Art. 57; FAOLEX mac209456; gazette number not verified), Art. 10(2), Art. 56(1)), in_force. [source](https://faolex.fao.org/docs/pdf/mac209456.pdf)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, corrected): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, solar_pv, tool, toy, medical, instrument, it_business, wearable, cable_charger, vending, vape, e_mobility; excludes military, filament bulbs, space equipment, large-scale stationary industrial tools, large-scale fixed installations, vehicles except non-type-approved two-wheel EVs, professional non-road mobile machinery, R&D-only B2B equipment, infectious medical/IVD devices and active implants
+  - who producers join or pay: pro_competing: none named
   - [verified] Law on Management of EEE and WEEE (Law on Management of Electrical and Electronic Equipment and WEEE, Sl. vesnik RSNM 2021 (FAOLEX MAC209472; gazette number not confirmed)), in_force. [source](https://faolex.fao.org/docs/pdf/mac209472.pdf)
   - [verified] WEEE management fee, Art. 36 (Law on Management of EEE and WEEE (2021), Art. 36(2)), in_force 150 MKD per_kg. [source](https://faolex.fao.org/docs/pdf/mac209472.pdf)
   - [verified] Retailer take-back, Art. 13 (Law on Management of EEE and WEEE (2021), Art. 13), in_force. [source](https://faolex.fao.org/docs/pdf/mac209472.pdf)
@@ -391,6 +407,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] Lagos State ban on Styrofoam food packs and single-use plastics (Lagos State Ministry of the Environment and Water Resources enforcement directive (announced Jan 2024; instrument number not located)), in_force 250000.0 NGN flat. [source](https://gazettengr.com/?p=398280)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, confirmed): covers large_appliance, cooling, small_appliance, desktop, laptop, tablet, phone, printer, peripheral, it_business, solar_pv, tv, audio, av_player, lighting, tool, toy, game_console, medical, instrument, vending, monitor
+  - who producers join or pay: pro_single: E-waste Producer Responsibility Organisation Nigeria (EPRON)
   - [verified] National Environmental (Electrical and Electronic Sector) Regulations 2022 (S.I. No. 79 of 2022, Official Gazette No. 160 Vol. 109 (commenced 2022-08-16)), in_force. [source](https://faolex.fao.org/docs/pdf/nig225823.pdf)
   - [verified] EEE take-back and collection point duty (S.I. 79/2022 reg 12(4), (6)), in_force. [source](https://faolex.fao.org/docs/pdf/nig225823.pdf)
   - [verified] E-waste landfill/trash and open-burning ban for collection centres (S.I. 79/2022 reg 26(3)), in_force. [source](https://faolex.fao.org/docs/pdf/nig225823.pdf)
@@ -409,6 +426,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Serbia packaging fee (naknada za ambalazu) - paper (NRk papir) (Zakon o naknadama za koriscenje javnih dobara, Sl. glasnik RS 95/2018 ... 109/2025, 35/2026, Arts. 148-152 and Prilog 7 Tabela 7), in_force 17 RSD per_kg. [source](https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara.html)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, corrected): covers tv, monitor, desktop, laptop, phone, printer, peripheral, av_player, audio, small_appliance, large_appliance, cooling, lighting, tool, toy, instrument, vending, it_business, medical; excludes large fixed industrial machines and tools, products imported for processing/re-export or incorporation into a reported product, donated/humanitarian EEE and medical equipment (with documentation)
+  - who producers join or pay: unclear: none named
   - [verified] Fee for products that become special waste streams (EEE) (Law on Fees for Use of Public Goods, Sl. glasnik RS 95/2018 ... 35/2026, Arts. 140-147, Annex 7), in_force. [source](https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara.html)
   - [verified] Law on Waste Management, special waste streams (EEE) (Zakon o upravljanju otpadom, Sl. glasnik RS 109/2025, Arts. 34, 63 (repeals the 2009 law, 36/09 ... 35/23, Art. 114); existing bylaws incl. Rulebook on the EEE list (Sl. glasnik RS 99/2010) apply until replaced (Art. 113)), in_force. [source](https://www.paragraf.rs/propisi/zakon_o_upravljanju_otpadom.html)
 - **transit**: applies (swept 2026-12-09)
@@ -429,6 +447,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Plastics producer duties (NEA 2019 s.76(3); Waste Regs 2020 reg. 39) (Act 5 of 2019; S.I. 49/2020), in_force. [source](https://faolex.fao.org/docs/pdf/uga203454.pdf)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, confirmed): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, solar_pv, tool, toy, instrument, it_business, wearable, cable_charger, vending, medical
+  - who producers join or pay: individual_plans: none named
   - [verified] Duty of product steward to receive electrical and electronic waste (National Environment (Waste Management) Regulations 2020, S.I. 49/2020, regs 35, 41 (gazetted 2020-03-20)), in_force. [source](https://faolex.fao.org/docs/pdf/uga203454.pdf)
   - [verified] Ban on landfilling e-waste (S.I. 49/2020 reg 40), in_force. [source](https://faolex.fao.org/docs/pdf/uga203454.pdf)
   - [verified] Point-of-sale e-waste disposal notices (S.I. 49/2020 reg 43), in_force. [source](https://faolex.fao.org/docs/pdf/uga203454.pdf)
@@ -449,6 +468,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Proposed Regulations regarding Extended Producer Responsibility, 2026 (GN 8145, Government Gazette 55679, 5 Nov 2026 (draft)), pending. [source](https://www.gov.za/sites/default/files/gcis_document/202611/55679gon8145.pdf)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, confirmed): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, tool, toy, medical, instrument, it_business, wearable, cable_charger, vending, solar_pv, lighting
+  - who producers join or pay: pro_competing: eWASA (EPR Waste Association of South Africa), Circular Energy
   - [verified] Extended Producer Responsibility Scheme for the Electrical & Electronic Equipment Sector (GN 1185, Government Gazette 43880, 2020-11-05 (NEM:WA s.18)), in_force. [source](https://www.gov.za/sites/default/files/gcis_document/202011/43880gon1185.pdf)
   - [verified] Extended Producer Responsibility Scheme for the Lighting Sector (GN 1186, Government Gazette 43881, 2020-11-05), in_force. [source](https://www.gov.za/sites/default/files/gcis_document/202011/43881gon1186.pdf)
   - [verified] Extended Producer Responsibility Regulations, 2020 (GN R.1184, Government Gazette 43879, 2020-11-05, as amended R.20 (2021-01-15), R.400 (2021-05-05), R.5520 (2024-11-06)), in_force. [source](https://www.gov.za/sites/default/files/gcis_document/202011/43879gon1184.pdf)
@@ -473,6 +493,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Abu Dhabi Single-Use Plastic Policy - Styrofoam ban (EAD Single-Use Plastic Policy (EAD/ADDED circular)), in_force. [source](https://www.mediaoffice.abudhabi/en/environment/environment-agency-abu-dhabi-and-abu-dhabi-department-of-economic-development-styrofoam-ban-starts-today-1-june-2024/)
   - [cited] MR 380/2022 Art. 6: availability of multi-use alternatives (Ministerial Resolution No. (380) of 2022, Art. 6(2)-(3)), in_force. [source](https://faolex.fao.org/docs/pdf/uae221657.pdf)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
+  - who producers join or pay: none: MOCCAE-Tadweer EPR pilot
   - [verified] UAE RoHS (Control of Hazardous Substances in EEE) (Cabinet Resolution No. 10 of 2017 (Official Gazette No. 614, 2017-04-27)), in_force. [source](https://uaelegislation.gov.ae/en/legislations/3201)
   - [verified] Abu Dhabi Circular No. 4 of 2022 on WEEE recycling (Abu Dhabi Waste Management Center (Tadweer) Circular 4/2022, 2022-03-22), in_force. [source](https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/Waste-managements/3-Circulars/Recycling-of-Waste-Electronics-and-Electrical-Equipment-WEEE-in-the-Emirate-of-Abu-Dhabi.pdf)
   - [verified] MOCCAE-Tadweer EPR pilot (EEE, batteries, packaging) (MoU MOCCAE / Tadweer Group, signed in Dubai, announced 2025-07-03; pilot under the UAE EPR initiative and Cabinet Resolution No. 39 of 2021), pending. [source](https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste)
@@ -512,6 +533,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Technical regulation for degradable plastic products (Ministerial Order No. (11) of 2019), in_force. [source](https://www.moic.gov.bh/en/node/1333)
   - [lead] Ban on plastic water containers and cups under 200 ml (MOICT Ministerial Order No. (77) of 2021), in_force. [source](https://newsofbahrain.com/bahrain/77878.html)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
+  - who producers join or pay: none: none named
   - [verified] Supreme Council for Environment Resolution 5/2021 on electrical and electronic waste (SCE Resolution No. 5 of 2021 (Official Gazette 3574, 2021-12-30)), in_force. [source](https://www.sce.gov.bh)
   - manual download needed: https://www.lloc.gov.bh ()
   - manual download needed: https://www.sce.gov.bh/en/Media/Pdf/legislations/2021/%D9%82%D8%B1%D8%A7%D8%B1%20%D8%B1%D9%82%D9%85%20(5)%20%D9%84%D8%B3%D9%86%D8%A9%202021%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%D8%A9.pdf (Supreme Council for Environment Resolution 5/2021: gazette date (issue 3574 per search listing), household-disposal ban article, category annex (403 to fetcher))
@@ -524,6 +546,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] La Paz departmental law on plastic bags, single-use disposable plastics and PET bottles (Ley Departamental (Asamblea Legislativa Departamental de La Paz), approved May 2019 - number and promulgation not verified), in_force. [source](https://eju.tv/2019/05/ley-departamental-prohibe-el-uso-de-bolsas-plasticas-y-botellas-pet-de-un-solo-uso-en-la-paz/)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (open, corrected): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, tool, toy, instrument, it_business
+  - who producers join or pay: unclear: none named
   - [verified] REP régimen under Ley 755 / DS 2954 / RM 334-2024 (Ley 755 (2015-10-28) Art. 38.IV; DS 2954 Art. 47 (extends REP to RAEE) and Art. 48 (registration, 5-year compliance programmes); RM 334/2024 (2024-08-01) Reglamento General de REP), in_force. [source](https://elaw.org/system/files/attachments/publicresource/BO_Ley755.pdf)
 - **transit**: partial (swept 2026-12-09)
   - [lead] Regimen de Responsabilidad Extendida del Productor (REP) (Ley 755 de 2015 art.38; DS 2954 (2016-10-19); RM 334 (2024-08-01) Reglamento General REP), in_force. [source](https://www.helvetas.org/Publications-PDFs/Latin-America/Bolivia/basura_cero/Publicaciones%202026/08-07-26/Diagn%C3%B3stico%20Nacional%20de%20Residuos.pdf)
@@ -537,6 +560,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] Environmental Protection (Control of Plastic Pollution) Act, 2019 (Act No. 38 of 2019, s. 4 and Schedule; S.I. No. 106 of 2020 (enforcement regulations)), in_force. [source](https://leap.unep.org/en/countries/bs/national-legislation/environmental-protection-control-plastic-pollution-act-no-38-2019)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers phone, desktop, laptop, peripheral, monitor, tv, av_player, printer, cooling, large_appliance, small_appliance
+  - who producers join or pay: none: none named
 - **transit**: no_rule
 
 ## BY
@@ -570,6 +594,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Edmonton bylaw: written policy to accept customers' reusable cups (Charter Bylaw 20117 (Single-use Item Reduction Bylaw)), in_force. [source](https://www.gov.edmonton.ab.ca/sites/default/files/public-files/assets/PDF/SingleUseBylawGuide.pdf)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, corrected): covers desktop, laptop, tablet, tv, monitor, printer, it_business, small_appliance, av_player, audio, game_console, toy, tool, wearable, phone, instrument; excludes large_appliance, medical, vape
+  - who producers join or pay: state_run: Alberta Recycling Management Authority (ARMA)
   - [verified] ARMA electronics environmental fee (Electronics Designation Regulation, Alta. Reg. 94/2004; ARMA Electronics Recycling Bylaw), in_force 0.3 CAD per_unit. [source](https://www.albertarecycling.ca/wp-content/uploads/2025/03/Electronic-Products-Definitions-and-Fees.pdf)
 - **transit**: no_rule
 
@@ -586,6 +611,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] MMSM (2026) / Recycle Manitoba (2027) fee: Other Plastic Packaging (not listed above) <5 L - Non-Beverage (Man. Reg. 195/2008 (Packaging and Printed Paper Stewardship Regulation); MMSM program), in_force 0.4567 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers tv, desktop, laptop, tablet, monitor, printer, peripheral, phone, av_player, audio, small_appliance; excludes game_console, wearable, large_appliance, cooling, lighting, tool, solar_pv, vape, e_mobility, toy, medical, it_business
+  - who producers join or pay: pro_single: EPRA Manitoba
   - [verified] Electrical and Electronic Equipment Stewardship Regulation / EPRA Manitoba (Man. Reg. 17/2010 under The Waste Reduction and Prevention Act (C.C.S.M. c. W40)), in_force 0.45 CAD per_unit. [source](https://www.recyclemy-assets.com/1780319839-epra-mb-obligated-products-definitions-june-2026.pdf)
 - **transit**: no_rule
 
@@ -602,6 +628,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Circular Materials New Brunswick fee: Other Plastic Packaging (not listed above) <5 L - Non-Beverage (N.B. Reg. 2008-54 (Designated Materials Regulation, packaging and paper products schedule); Circular Materials NB), in_force 1.05 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers tv, desktop, laptop, tablet, monitor, printer, peripheral, audio, av_player, phone, game_console, small_appliance, instrument, wearable; excludes cooling, large_appliance, lighting, tool, solar_pv, vape, e_mobility
+  - who producers join or pay: pro_single: EPRA New Brunswick
   - [verified] Designated Materials Regulation - electronic products (EPRA New Brunswick) (N.B. Reg. 2024-37 under the Clean Environment Act, ss.55-56), in_force 0.65 CAD per_unit. [source](https://laws.gnb.ca/en/document/cr/2024-37)
 - **transit**: no_rule
 
@@ -619,6 +646,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Circular Materials Nova Scotia fee: Other Plastic Packaging (not listed above) <5 L - Non-Beverage (Packaging, Paper Products and Packaging-like Products Materials Management Standards (Environmental Goals and Climate Change Reduction Act); Circular Materials NS), in_force 1.17 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers desktop, laptop, tablet, tv, monitor, printer, peripheral, av_player, game_console, audio, phone, small_appliance, wearable, instrument, lighting; excludes large_appliance, cooling, tool, solar_pv, vape, e_mobility, medical
+  - who producers join or pay: pro_single: EPRA Nova Scotia
   - [verified] Electronic Products Stewardship Program (EPRA Nova Scotia) (Solid Waste-Resource Management Regulations, N.S. Reg. 25/96 (electronic products stewardship provisions)), in_force 0.4 CAD per_unit. [source](https://www.recyclemy-assets.com/1780319839-epra-ns-obligated-products-definitions-june-2026.pdf)
 - **transit**: no_rule
 
@@ -637,6 +665,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] SK Recycles (formerly MMSW) fee: Other Plastic Packaging (not listed above) <5 L - Non-Beverage (The Household Packaging and Paper Stewardship Program Regulations (Sask.); SK Recycles program), in_force 0.79 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers desktop, laptop, tablet, tv, monitor, printer, peripheral, av_player, game_console, audio, wearable, phone, tool, small_appliance, instrument, medical; excludes it_business, large_appliance, cooling, lighting, solar_pv, vape, e_mobility, toy
+  - who producers join or pay: pro_single: EPRA Saskatchewan
   - [verified] Electronic Equipment Stewardship Regulations / EPRA Saskatchewan program (The Electronic Equipment Stewardship Program Regulations, RRS c E-10.22 Reg 10 (O.C. 386/2025), under The Environmental Management and Protection Act, 2010; EPRA program carried over under s. 13(2)), in_force 0.45 CAD per_unit. [source](https://www.recyclemy-assets.com/1780319839-epra-sk-obligated-products-definitions-june-2026.pdf)
   - [verified] EPRA Saskatchewan Environmental Handling Fee (EPRA SK Product Definitions and Fees, rev. 2026-06-01), in_force 0.45 CAD per_unit. [source](https://recyclemyelectronics.ca/sk/product-definitions-and-ehf)
   - [verified] Electronic Equipment Stewardship Program Regulations (2025) (RRS c E-10.22 Reg 10, O.C. 386/2025 (filed and in force 2025-09-04), Sask. Gazette Part II 2025-09-12), in_force. [source](https://publications.saskatchewan.ca/api/v1/products/127046/formats/149688/download)
@@ -653,6 +682,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Ley 98-25, art. 27 párrafo I (sales ban on uncertified foam) (Ley núm. 98-25, art. 27 párrafo I; Ley 225-20 art. 154 párrafo II), scheduled. [source](https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/98-25.pdf)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, confirmed): covers cooling, tv, monitor, tablet, laptop, lighting, large_appliance, audio, av_player, printer, it_business, medical, instrument, vending, solar_pv, small_appliance, toy, tool, phone, desktop, peripheral
+  - who producers join or pay: unclear: none named
   - [verified] Reglamento para la Gestión Integral de los RAEE (REP) (Decreto 253-23 (2023-06-07) under Ley 225-20), in_force. [source](https://faolex.fao.org/docs/pdf/dom218394.pdf)
   - [verified] Decreto 253-23 distributor/retailer duties (Decreto 253-23 Art. 18), in_force. [source](https://faolex.fao.org/docs/pdf/dom218394.pdf)
   - [verified] RAEE import ban (Decreto 253-23 Art. 68), in_force. [source](https://faolex.fao.org/docs/pdf/dom218394.pdf)
@@ -668,6 +698,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] Instructions implementing the national EPR mechanism for packaging waste (Instructions of 2022 (and amendments) under art. 7(c) of Waste Management Framework Law No. 16 of 2020), in_force. [source](https://moenv.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82_%D8%A7%D9%84%D8%A2%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9_%D9%84%D9%85%D8%A8%D8%AF%D8%A3_%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC_%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%AF%D8%A9_%D9%84%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9_%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1_%D8%A7%D9%84%D8%B3%D9%84%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%86%D8%A7%D8%AA%D8%AC%D8%A9_%D8%B9%D9%86_%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA_%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%BA%D9%84%D9%8A%D9%81_%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%D9%87%D8%A7_%D9%84%D8%B3%D9%86%D8%A9_2022.pdf)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, unverifiable): covers large_appliance, small_appliance, desktop, laptop, phone
+  - who producers join or pay: none: none named
   - [lead] WEEE Management Instructions 2021 (Ministry of Environment instructions on management of WEEE, approved 2021-02-16), in_force. [source](https://www.adherent.com/?p=5277)
   - manual download needed: https://moenv.gov.jo ()
 - **transit**: unknown
@@ -683,6 +714,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] National Environmental Act order banning single-use plastic items (Gazette Extraordinary No. 2341/30 of 19 Jul 2023), in_force. [source](https://www.documents.gov.lk/view/extra-gazettes/2023/7/2341-30_E.pdf)
   - [cited] EPS food containers, plates, cups and spoons ban (superseded) (Gazette Extraordinary No. 2034/38 of 1 Sep 2017), repealed. [source](https://www.documents.gov.lk/view/extra-gazettes/2017/9/2034-38_E.pdf)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
+  - who producers join or pay: none: none named
   - [verified] National Environmental (Amendment) Act No. 15 of 2026, Part IVF Extended Producer Responsibility (National Environmental (Amendment) Act No. 15 of 2026 (certified 2026-07-21; Gazette Part II supplement 2026-07-24), Part IVF s. 23QQ), scheduled 100000.0 LKR other. [source](https://www.documents.gov.lk/view/bill/2026/5/32-2026_E.pdf)
 - **transit**: no_rule
 
@@ -720,6 +752,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] NZ plastic phase-out Stage 1: polystyrene takeaway food and beverage packaging (Waste Minimisation (Plastic and Related Products) Regulations 2022), in_force. [source](https://www.legislation.govt.nz/regulation/public/2022/0068/latest/whole.html)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (open, confirmed): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, solar_pv, tool, toy, medical, instrument, it_business, wearable, vending
+  - who producers join or pay: none: none named
   - [verified] E-products priority product declaration (regulated product stewardship pending) (Declaration of Priority Products Notice 2020 (NZ Gazette 2020-go4533, replacing 2020-go3343 and 2020-go3468), Waste Minimisation Act 2008 s 9(1)), pending. [source](https://gazette.govt.nz/notice/id/2020-go3343)
   - manual download needed: https://www.legislation.govt.nz/act/public/2008/0089/latest/whole.html (whether any WMA s 22/23 regulations for electrical and electronic products have been made (site returns 403 to automated fetch))
   - manual download needed: https://environment.govt.nz/what-government-is-doing/areas-of-work/waste/product-stewardship/priority-product-stewardship/ (current MfE status of the regulated e-product stewardship scheme (bot-blocked))
@@ -733,6 +766,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: applies (swept 2026-12-10)
   - [cited] SASO Technical Regulation for Degradable Plastic Products (SASO technical regulation, Umm Al-Qura 13/01/1438 H (14 Oct 2016); SASO board decision 3 Feb 2020 limiting it to phase 1), in_force. [source](https://saso.gov.sa/ar/mediacenter/news/Pages/saso_news_1064.aspx)
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
+  - who producers join or pay: none: none named
   - [verified] Waste Management Law - general extended producer responsibility (Waste Management Law (Nizam Idarat al-Nufayat), Umm al-Qura 1443-02-08 (2021-09-15), art.1 and art.14), in_force. [source](https://www.uqn.gov.sa/details?p=18289)
   - [lead] SASO Technical Regulation for Restriction of Hazardous Substances in EEE (Saudi RoHS) (SASO TR, approved 2021, V2 approved by SASO board 186 on 2022-06-30), in_force. [source](https://saso.gov.sa/en/Laws-And-Regulations/Technical_regulations/Documents/TR-Restriction-of-hazardous-Substance-in-Electrical-and-Electronic-Equipment-V2.pdf)
   - manual download needed: https://saso.gov.sa/en/Laws-And-Regulations/Technical_regulations/Documents/TR-Restriction-of-hazardous-Substance-in-Electrical-and-Electronic-Equipment-V2.pdf (SASO RoHS TR V2: entry-into-force and phased dates by category, category list and exclusions (404 to fetcher))
@@ -749,6 +783,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [cited] No disposables for dine-in at new and replacement hawker centres (NEA hawker centre tenancy policy (MSE/NEA response to Citizens' Workgroup, 2021-04-10)), in_force. [source](https://www.nea.gov.sg/media/news/news/index/eight-recommendations-from-citizens-workgroup-on-reducing-excessive-consumption-of-disposables-supported-and-to-be-further-developed)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, confirmed): covers phone, desktop, laptop, tablet, monitor, printer, av_player, it_business, large_appliance, cooling, tv, lighting, solar_pv, e_mobility
+  - who producers join or pay: pro_single: ALBA E-Waste Smart Recycling Pte Ltd; [official list](https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/extended-producer-responsibility-(epr)-system-for-e-waste-management-system)
   - [verified] Resource Sustainability Act 2019 - e-waste EPR (Resource Sustainability Act 2019 (Act 29 of 2019), Part 3; Resource Sustainability (Prescribed Regulated Products) Regulations 2019), in_force. [source](https://www.nea.gov.sg/service-and-information/waste-management/waste-minimisation-recycling/epr-system)
   - [verified] Retailer take-back duties (RSA 2019 s.15 and regs) (Resource Sustainability Act 2019, s.15), in_force. [source](https://www.nea.gov.sg/media/news/news/index/new-nationwide-e-waste-management-system-kicks-in-on-1-july-2021)
 - **transit**: no_rule
@@ -812,6 +847,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: no_rule
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, confirmed): covers desktop, laptop, tablet, tv, monitor, printer, peripheral, av_player, game_console, audio, phone, small_appliance, toy, it_business, e_mobility, tool, wearable, instrument; excludes large_appliance, cooling, lighting, solar_pv, vape, medical
+  - who producers join or pay: pro_single: EPRA Newfoundland and Labrador
   - [verified] Electronic Products Stewardship Program (EPRA NL) (Waste Management Regulations, 2003, NLR 59/03, Part V; amended stewardship plan approved by MMSB 2026-06-01), in_force 0.6 CAD per_unit. [source](https://www.recyclemy-assets.com/1780319839-epra-nl-obligated-products-definitions-june-2026.pdf)
 - **transit**: no_rule
 
@@ -824,6 +860,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: no_rule
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, corrected): covers desktop, laptop, tablet, tv, monitor, printer, peripheral, av_player, game_console, audio, phone, small_appliance, e_mobility, instrument, wearable, toy; excludes large_appliance, cooling, lighting, solar_pv, vape, medical
+  - who producers join or pay: pro_single: EPRA PEI
   - [verified] Materials Stewardship and Recycling Regulations - electronics (EPRA PEI) (Environmental Protection Act, Materials Stewardship and Recycling Regulations, EC349/14, ss. 20(e)-22 (as amended by EC447/24; further amended by EC2026-1135, in force 2027-08-01)), in_force 0.4 CAD per_unit. [source](https://www.recyclemy-assets.com/1780319839-epra-pei-obligated-products-definitions-june-2026.pdf)
 - **transit**: no_rule
 
@@ -835,6 +872,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: no_rule
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, corrected): covers large_appliance, cooling, small_appliance, desktop, laptop, tablet, phone, printer, peripheral, it_business, monitor, tv, audio, av_player, game_console, lighting, tool, toy, medical, instrument, vending; excludes household luminaires (fluorescent-lamp fittings for domestic use), filament bulbs, large stationary industrial tools, implanted or infected medical products, EEE that is part of non-EEE equipment, exclusively military / state-security equipment
+  - who producers join or pay: state_run: SGS Renovo eco-levy certificate programme (state-appointed)
   - [verified] Décret 2017-217 portant gestion écologiquement rationnelle des DEEE (Décret n° 2017-217 du 5 avril 2017, JO RCI n°19 du 5 mars 2018, art. 1, 9-12, 24), in_force. [source](https://faolex.fao.org/docs/pdf/IVC187371.pdf)
   - [verified] Hazardous substances ban in EEE (Décret 2017-217 art. 5), in_force. [source](https://faolex.fao.org/docs/pdf/IVC187371.pdf)
   - [verified] WEEE disposal bans (Décret 2017-217 art. 18), in_force. [source](https://faolex.fao.org/docs/pdf/IVC187371.pdf)
@@ -867,6 +905,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: unknown
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers large_appliance, cooling, small_appliance, desktop, monitor, laptop, tablet, printer, peripheral, it_business, phone, tv, av_player, audio, game_console, toy, medical, instrument, lighting, vending; excludes radioactive equipment
+  - who producers join or pay: unclear: none named
   - [verified] Electrical and Electronic Waste Management and Disposal Council of Ministers Regulation (Council of Ministers Regulation No. 425/2018, Federal Negarit Gazette No. 43, 19 June 2018, arts. 5-7), in_force. [source](https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf)
   - [refuted] Ban on open burning / mixing e-waste with municipal waste (Council of Ministers Regulation No. 425/2018 (per secondary summary)), in_force. [source](https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf)
 - **transit**: no_rule
@@ -889,6 +928,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: no_rule
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, corrected): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, solar_pv, tool, toy, medical, instrument, it_business, wearable, cable_charger, vending, vape; excludes medical and IVD devices expected to be infective at end of life, active implantable medical devices, incandescent bulbs, military equipment, private imports up to GEL 500 and 30 kg
+  - who producers join or pay: pro_competing: Wasteless; [official list](https://mepa.gov.ge)
   - [verified] Technical Regulation on WEEE Management (Govt of Georgia Decree No. 326 of 2020-05-25), in_force. [source](https://matsne.gov.ge/ka/document/view/4877952/4)
   - [verified] Distributor take-back, Decree 326 Art. 13 (Govt of Georgia Decree No. 326, Art. 13(1)-(2), (6); Art. 11(3)), in_force. [source](https://matsne.gov.ge/ka/document/view/4877952/4)
   - [verified] Crossed-out wheeled bin, Decree 326 Art. 11(4) (Govt of Georgia Decree No. 326, Art. 11(4), Annex VI), in_force. [source](https://matsne.gov.ge/ka/document/view/4877952/4)
@@ -911,6 +951,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: no_rule
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, confirmed): covers cooling, large_appliance, printer, desktop, laptop, tablet, phone, tv, av_player, solar_pv, lighting
+  - who producers join or pay: individual_plans: none named
   - [verified] Prakas 2196 on responsibilities of producers, importers or exclusive suppliers of EEE after use (EPR-EEE) (Prakas No. 2196 MoE, 18 March 2025), in_force. [source](https://data.opendevelopmentcambodia.net/km/dataset/8718dd32-14bb-4ec3-80eb-19e473ab6e62/resource/7970f73d-3c0d-42dd-a010-e72def1303e9/download/prakas_no.-2196__18.03.2025.pdf)
   - [lead] Sub-Decree 16 on E-waste Management (Anukret No. 16 ANK.BK, 2016-02-01), in_force. [source](https://lic-public.wto.org/en/legislations/3003)
   - manual download needed: https://lic-public.wto.org/en/legislations/3003 (Sub-Decree 16 (2016) content from an official copy)
@@ -987,6 +1028,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: no_rule
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (categories, confirmed): covers large_appliance, cooling, small_appliance, desktop, laptop, tablet, phone, printer, peripheral, it_business, tv, audio, av_player, lighting, tool, toy, medical, instrument, vending, monitor
+  - who producers join or pay: individual_plans: none named
   - [verified] Environmental Management (Control and Management of EEE Waste) Regulations 2021 (GN No. 388 of 2021 (published 2021-05-14), reg 52), in_force. [source](https://faolex.fao.org/docs/pdf/tan215574.pdf)
   - [verified] Prohibition of certain hazardous substances in EEE (GN 388/2021 regs 14-15), in_force. [source](https://faolex.fao.org/docs/pdf/tan215574.pdf)
   - [verified] TCRA e-waste take-back for electronic communications equipment (GN No. 886 of 2024 amending GN 919/2020 (EPOCA e-waste regulations), 2024-11-01), in_force 1.5 USD per_unit. [source](https://tanzlii.org/en/akn/tz/act/gn/2024/886/eng@2024-11-01)
@@ -1025,12 +1067,14 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, confirmed): covers desktop, it_business, laptop, tablet, monitor, tv, printer; excludes phone, audio, av_player, game_console, small_appliance, large_appliance, cooling, lighting, tool, toy
+  - who producers join or pay: state_run: Government of the Northwest Territories (Environment Fund), Alberta Recycling Management Authority (ARMA)
   - [verified] Electronics Recycling Regulations surcharge (R-071-2015 (NWT)), in_force 3.0 CAD per_unit. [source](https://faolex.fao.org/docs/pdf/nwt154481.pdf)
 
 ## CA-YT
 
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers desktop, laptop, tablet, peripheral, printer, tv, monitor, phone, audio, av_player, small_appliance, instrument; excludes large_appliance, cooling, tool, toy, lighting, solar_pv, vape, e_mobility, medical
+  - who producers join or pay: state_run: Government of Yukon (Environment Yukon, Recycling Fund)
   - [verified] Designated Materials Regulation - electronic and electrical product surcharges (O.I.C. 2003/184, Schedule, as amended by O.I.C. 2018/123), in_force 2.0 CAD per_unit. [source](https://faolex.fao.org/docs/pdf/yu134406.pdf)
 
 ## HN
@@ -1039,6 +1083,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **cups**: no_rule
 - **electronics**: partial (swept 2026-12-12, verified 2026-12-12)
   - scope (list, corrected): covers lighting, instrument
+  - who producers join or pay: none: none named
 - **transit**: no_rule
 
 ## MM

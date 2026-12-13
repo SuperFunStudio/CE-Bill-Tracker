@@ -121,6 +121,20 @@ list with one object per (jurisdiction, product):
       "official_feed": "URL of an official API, bulk download, RSS or open-data endpoint for this jurisdiction's gazette or law database, or null"
     }
   ],
+  "route": {
+    "system": "pro_competing | pro_single | state_run | individual_plans | mixed | none | unclear",
+    "pros": [
+      {"name": "ecosystem", "role": "pro | clearinghouse | state_body | register",
+       "products": "what it takes (all EEE; lamps only; packaging)", "url": "its own site"}
+    ],
+    "pro_count": 3,
+    "must_join": "yes | yes_or_individual | no",
+    "official_list_url": "the regulator's list of approved schemes, or null",
+    "register": "where producers register, if not the PRO (e.g. stiftung ear, a state agency)",
+    "source_url": "primary URL for the above",
+    "source_kind": "law | regulator | pro | secondary",
+    "notes": "e.g. 17 approved schemes, list linked rather than named"
+  },
   "prod_check": {
     "result": "matches | prod_wrong | prod_missing | nothing_needed",
     "notes": ["prod bill 108268 shows X; the decree says Y", "..."],
@@ -132,6 +146,13 @@ list with one object per (jurisdiction, product):
 ```
 
 Field notes:
+- `route` is the other half of the regulation: **who a producer joins or pays to comply**. Fill it for
+  every jurisdiction with a rule (null for no_rule). Name every approved PRO when there are 6 or fewer;
+  above that, name the largest 3–5, give `pro_count` and link `official_list_url`. Prefer the
+  regulator's list of approved schemes over a PRO's own claim. `state_run` means a state body or fund
+  collects the money (Taiwan's Recycling Fund, Hungary's product fee); `individual_plans` means each
+  producer files its own plan (most US e-waste states). A register that isn't a PRO (stiftung ear,
+  a state agency) goes in `register`, not `pros`.
 - `money` is null when there is no figure.
 - `verdict: "partial"` means a rule exists but covers only part of the product, e.g. foam cups only, or plastic pallets only.
 - `prod_check.result`:

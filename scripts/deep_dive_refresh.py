@@ -27,6 +27,11 @@ couldn't be reached, stays a "lead". `scripts/deep_dive_profiles.py` builds per-
 
   python scripts/deep_dive_refresh.py stamp --dive electronics --groups "e_*"
 
+`routes` records the compliance-route pass (docs/deep-dive-pro-brief.md): who a producer joins or pays,
+from tmp/deep_dive/pros/p_*_routes.json, as each saved record's `route`. A route the sweep already
+captured (base brief `route` field) is only replaced by a newer pass:
+  python scripts/deep_dive_refresh.py routes --dive electronics
+
 `save` also adds every primary source the sweep cited to data/deep_dives/sources.json, keyed by
 jurisdiction. Re-sweep slices carry those known sources, so agents can fetch them directly instead of
 spending web searches to find them again.
@@ -87,7 +92,8 @@ def save(dive: str):
           f"source registry now {nsrc} jurisdictions")
 
 
-STAMP_KEYS = ("verified_as_of", "scope_verification", "verdict_verification", "gap_verifications", "manual_downloads")
+STAMP_KEYS = ("verified_as_of", "scope_verification", "verdict_verification", "gap_verifications", "manual_downloads",
+              "route")
 
 
 def carry_stamps(old: dict | None, new: dict) -> dict:
@@ -304,12 +310,39 @@ async def check(dsn: str, dives: list[str]):
             print(f"  slice for the re-sweep: {p.relative_to(ROOT)} (use docs/deep-dive-sweep-brief.md, this dive only)")
 
 
+def routes(dive: str, pattern: str = "[pc]_*_routes.json"):
+    """Merge compliance-route pass files into data/deep_dives/<dive>/research.json as `route`."""
+    path = SAVED / dive / "research.json"
+    research = json.loads(path.read_text(encoding="utf-8"))
+    by_key = {r["key"]: r for r in research}
+    n, missing = 0, []
+    for f in sorted((TMP / "pros").glob(pattern), key=lambda f: f.stat().st_mtime):
+        for e in _load(f):
+            r = by_key.get(e.get("key"))
+            if not r or not e.get("route"):
+                missing.append(e.get("key"))
+                continue
+            route = dict(e["route"])
+            route["confidence"] = e.get("confidence")
+            route["checked_on"] = e.get("checked_on")
+            route["pass"] = f.name
+            r["route"] = route
+            n += 1
+    path.write_text(json.dumps(research, indent=1, ensure_ascii=False), encoding="utf-8")
+    have = sum(1 for r in research if r.get("route"))
+    need = sum(1 for r in research if r.get("verdict") in ("applies", "partial"))
+    print(f"{dive}: {n} routes recorded; {have} of {need} jurisdictions with rules now have one"
+          + (f"; skipped {missing}" if missing else ""))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("save"); s.add_argument("--dive", required=True)
     t = sub.add_parser("stamp"); t.add_argument("--dive", required=True)
     t.add_argument("--groups", default="*", help="verify files to read: <groups>_checks.json and <groups>_result.json")
+    ro = sub.add_parser("routes"); ro.add_argument("--dive", required=True)
+    ro.add_argument("--pattern", default="[pc]_*_routes.json", help="files in tmp/deep_dive/pros/: first pass p_*, check pass c_*; read oldest first, so checks win")
     c = sub.add_parser("check"); c.add_argument("--dsn", required=True)
     g = c.add_mutually_exclusive_group(required=True)
     g.add_argument("--dive"); g.add_argument("--all", action="store_true")
@@ -318,6 +351,8 @@ if __name__ == "__main__":
         save(a.dive)
     elif a.cmd == "stamp":
         stamp(a.dive, a.groups)
+    elif a.cmd == "routes":
+        routes(a.dive, a.pattern)
     else:
         dives = sorted(p.name for p in SAVED.iterdir() if p.is_dir()) if a.all else [a.dive]
         asyncio.run(check(a.dsn, dives))

@@ -9955,12 +9955,4865 @@ export const ELECTRONICS: DeepDive = {
   {
    "k": "h",
    "level": 2,
+   "text": "Who producers join or pay"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "A law sets what's covered. How a producer actually complies is the other half: join a producer responsibility organization (PRO), pay a state body or fund, or run its own plan. \"Competing PROs\" means producers choose among several approved organizations; \"One PRO\" means one organization per product stream; \"Each producer's own plan\" means a manufacturer files its own plan or meets its own target, usually through a recycler. Where a market has more than six schemes, the largest are named and the official list is linked. Rows marked \"not yet confirmed\" come from secondary sources because the official list couldn't be reached; check them before you rely on them."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "US states"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "California"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CalRecycle (Covered Electronic Waste Recycling Program)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: CalRecycle (manufacturer sales reports); CDTFA collects the fee"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colorado"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Connecticut"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electronics Recycling Coordination Clearinghouse (ERCC) (registration portal and market-share data for CT, ME, VT…); Thermostat Recycling Corporation (TRC) (mercury thermostats)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: CT DEEP via ERCC eCycle Registration · "
+        },
+        {
+         "t": "official list",
+         "href": "https://portal.ct.gov/deep/reduce-reuse-recycle/electronics/requirements-for-manufacturers"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "District of Columbia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: DC Department of Energy and Environment · "
+        },
+        {
+         "t": "official list",
+         "href": "https://doee.dc.gov/ecycle"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Hawaii"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Hawaii Department of Health, Solid and Hazardous Waste Branch"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Illinois"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ERRO clearinghouse (Illinois) (covered electronic devices (computers, monitors, printers,…); National Center for Electronics Recycling (NCER) (administers manufacturer clearinghouses and share…)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Illinois EPA"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Indiana"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: IDEM (Re-TRAC)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kansas"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Maine"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electronics Recycling Coordination Clearinghouse (ERCC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Maine DEP (or ERCC portal) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.maine.gov/dep/waste/ewaste/documents/2025%20Approved%20consolidators.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Maryland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Maryland Department of the Environment (State Recycling Trust Fund)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Maryland Department of the Environment · "
+        },
+        {
+         "t": "official list",
+         "href": "https://mde.maryland.gov/eCycling"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Massachusetts"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Michigan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Michigan EGLE · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.michigan.gov/egle/about/organization/materials-management/ewaste/manufacturer-takeback-list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Minnesota"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Minnesota Pollution Control Agency"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Missouri"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Missouri DNR Waste Management Program (Registered Computer Equipment… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://dnr.mo.gov/waste-recycling/reduce-reuse-recycle/what-to-do-with-specific/electronics/registered-computer-equipment-manufacturers-list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Hampshire"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Jersey"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: NJ DEP"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New York"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electronic Manufacturers Recycling Management Co. (MRM) (TVs, computers, monitors, printers and other covered devices); Dynamic Lifecycle Innovations (DLI) (covered electronic equipment); Thermostat Recycling Corporation (TRC) (mercury thermostats)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: NY DEC · "
+        },
+        {
+         "t": "official list",
+         "href": "https://dec.ny.gov/environmental-protection/recycling-composting/electronic-waste-recycling/covered-electronic-equipment-manufacturer-requirements"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "North Carolina"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oklahoma"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Oklahoma DEQ"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oregon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electronic Manufacturers Recycling Management Co. (MRM)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Oregon DEQ · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.oregon.gov/deq/ecycles/Documents/ecListProPROs.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Pennsylvania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Rhode Island"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Rhode Island Resource Recovery Corporation (RIRRC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: RI DEM"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Carolina"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ERRO clearinghouse (South Carolina) (consumer computers, laptops, tablets, printers, monitors,…); National Center for Electronics Recycling (NCER) (administers manufacturer clearinghouses and share…)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: SC Department of Environmental Services"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Texas"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: TCEQ"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Utah"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vermont"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Vermont E-Cycles State Standard Plan (Agency of Natural Resources;… (computers, tablets, monitors, printers, TVs); Mercury Lamp Recyclers Association (MLRA) (mercury-containing lamps (CFL, linear fluorescent, some HID)); Thermostat Recycling Corporation (TRC) (mercury thermostats)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Vermont Agency of Natural Resources (anrweb.vt.gov E-Cycles registration) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://anrweb.vt.gov/DEC/EWaste/eWasteP1.aspx"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Virginia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Virginia DEQ (Computer Manufacturer Registration Form) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.deq.virginia.gov/land-waste/waste-management/recycling/statewide-recycling-programs/computer-electronics-recycling"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Washington"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Washington Materials Management & Financing Authority (WMMFA) (TVs, computers, laptops, monitors, tablets, e-readers); Mercury Lamp Recyclers Association (MLRA) (mercury-containing lamps (CFL, linear fluorescent, some HID))"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Washington Department of Ecology · "
+        },
+        {
+         "t": "official list",
+         "href": "https://fortress.wa.gov/ecy/ecyclepublic/UILists/manufacturer.aspx"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "West Virginia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "West Virginia DEP (Covered Electronic Devices Takeback Program fund)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: West Virginia DEP"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Wisconsin"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Wisconsin DNR"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Canada and Mexico"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Alberta"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Alberta Recycling Management Authority (ARMA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: ARMA registry: suppliers selling or importing designated electronics must…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "British Columbia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electronic Products Recycling Association (EPRA) (electronic and electrical products (plan approved Sept…); Product Care Recycling (lamps and lighting equipment); Call2Recycle (e-transport products (plan approved July 2024)); Canadian Beverage Association (refrigeration units (plan approved Feb 2025))"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: BC Ministry of Environment (approved plans) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www2.gov.bc.ca/gov/content/environment/waste-management/recycling/epr-plans-and-reports"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Canada (federal)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Manitoba"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPRA Manitoba"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EPRA steward registration"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Mexico"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: SEMARNAT (registration of planes de manejo under NOM-161) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Brunswick"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPRA New Brunswick"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Recycle NB (producer registration)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Newfoundland and Labrador"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPRA Newfoundland and Labrador"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: MMSB (Multi-Materials Stewardship Board) oversees"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Northwest Territories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Government of the Northwest Territories (Environment Fund) (listed electronics (surcharge program)); Alberta Recycling Management Authority (ARMA) (administers revenue collection under GNWT contract)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Distributors register with the program (aligned with Alberta; large online…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nova Scotia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPRA Nova Scotia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EPRA steward registration"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ontario"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electronic Products Recycling Association (EPRA); Quantum Lifecycle Partners; Ryse Solutions Ontario; Landbell Canada (formerly H2 Compliance); RLG Systems Canada; 13 in all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: RPRA Registry (registry.rpra.ca) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://rpra.ca/programs/ittav/pros/"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Prince Edward Island"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPRA PEI"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EPRA steward registration"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Quebec"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPRA-Quebec (ARPE-Quebec) (electronic products); GoRecycle (household appliances and air conditioners); SORAC (Societe de recuperation des appareils commerciaux) (commercial appliances/refrigeration); AGRP (RecycFluo) (mercury lamps)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Recyc-Quebec (recognises organizations) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.recyc-quebec.gouv.qc.ca/sites/default/files/documents/fiche-vue-ensemble-produits-rep.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saskatchewan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPRA Saskatchewan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EPRA steward registration"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Yukon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Government of Yukon (Environment Yukon, Recycling Fund)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Producers pay surcharge to the Minister"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Europe"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Austria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ERA Elektro Recycling Austria (all WEEE, household and commercial); European Recycling Platform (ERP) Austria (all WEEE, household and commercial); Interzero Circular Solutions Europe (all WEEE, household and commercial); UFH Elektroaltgeräte Systembetreiber (all WEEE except gas-discharge lamps); UFH Altlampen Systembetreiber (gas-discharge lamps only); Elektroaltgeräte Koordinierungsstelle (EAK) (allocates pick-up of municipal WEEE by system mass share)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EDM / USP register (edm.gv.at); reporting to EAK · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.bmluk.gv.at/themen/abfall-und-kreislaufwirtschaft/abfallsammlung-behandlung-und-verbringung/elektroaltgeraete/systeme/liste-eag.html"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Belgium"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recupel"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://www.recupel.be/en/place-appliances-market/what-recupel-contribution"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bosnia and Herzegovina"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ZEOS eko-sistem d.o.o. (authorised system operator for WEEE in the Federation of BiH); Fond za zaštitu okoliša FBiH (environmental fund; WEEE management fee if not in a system)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: FBiH Environmental Protection Fund (waste information system)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bulgaria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Eltechresource (EEE, first licensed recovery organisation (2006)); Ecobultex (EEE collection (reported)); Greentech Bulgaria (EEE compliance scheme (reported))"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Executive Environment Agency waste information system · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Croatia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Fond za zaštitu okoliša i energetsku učinkovitost (FZOEU)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: FZOEU register of EEE placed on market"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cyprus"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE Cyprus Ltd (formerly Electrocyclosis)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Department of Environment, Ministry of Agriculture · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Czechia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ELEKTROWIN (categories 1-6 incl. solar panels placed before 2013); ASEKOL (categories 1-6); EKOLAMP (categories 1-6); REMA Systém (categories 1-6); RETELA (categories 1-6); ČEZ Recyklace (solar panels only (4b))"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Ministry of Environment list of producers (Act 542/2020) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://mzp.gov.cz/system/files/2025-06/OCEO-kolektivni_systemy_seznam-20250630.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Denmark"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Elretur (electronics); Recipo (electronics); ERP Denmark (electronics); RLG RENE (electronics); VANA (electronics); Emballage Indberetning (electronics)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: DPA-system producer register · "
+        },
+        {
+         "t": "official list",
+         "href": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Estonia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Eesti Elektroonikaromu (electronics and batteries); EES-Ringlus (electrical and electronic equipment)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: PROTO problem-product register (Environmental Board)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Finland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SER-Tuottajayhteisö (EEE, lamps); ERP Finland (EEE); SELT (EEE); ICT Producers Co-operative (ICT equipment); Flip (EEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Producer Responsibility Register (Pirkanmaa ELY Centre) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.ely-keskus.fi/en/web/tuottajavastuu/tuottajayhteisolle"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "France"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ecosystem (household and professional EEE, lamps); Ecologic France (household and professional EEE); Soren (photovoltaic panels)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: ADEME SYDEREP (producer declarations)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Georgia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Wasteless"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EPR register (Ministry of Environmental Protection and Agriculture, Order… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://mepa.gov.ge"
+        },
+        {
+         "t": " · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Germany"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "stiftung elektro-altgeräte register (stiftung ear) (register and pick-up coordination for all EEE); take-e-back (household and professional EEE, compliance service); Interzero (household EEE and batteries, compliance service); Lightcycle (lamps); Reclay (EEE, compliance service)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: stiftung ear (Elektro-Altgeräte Register)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Greece"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Anakyklosi Syskevon A.E. (ElectroCycle) (EEE (household and professional)); Photokyklosi A.E. (lamps); Re-Lat A.E. (photovoltaic panels only); PV Revive A.E. (photovoltaic panels only); ANA.FO.S. A.E. (photovoltaic panels only)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://www.eoan.gr/sistimata-enallaktikis-diaxeirisis-aiie"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Hungary"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "MOHU MOL Hulladékgazdálkodási Zrt."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: MOHU Partner Portal (EPR registration), then waste authority"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Iceland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Úrvinnslusjóður (Icelandic Recycling Fund)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: customs-based product charge (úrvinnslugjald)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ireland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE Ireland (B2C WEEE); ERP Ireland (B2C WEEE); Producer Register Limited (registration of EEE and battery producers)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Producer Register Limited · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.epa.ie/our-services/compliance--enforcement/waste/weee/information-for-eee-producers/"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Italy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Erion WEEE (household and professional WEEE); Ecodom (household appliances); Ecolight (lamps and electronics); Ecoem (EEE); Centro di Coordinamento RAEE (CdC RAEE) (allocates municipal pick-ups across systems); 14 in all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Registro AEE, Italian Chamber of Commerce · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.registroaee.it/RicercaSCF"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Latvia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Latvijas Zaļais punkts (EEE, packaging); Zaļā josta (EEE, packaging, textiles, plastics); State Environmental Service (VVD) (supervises PROs exempt from natural resource tax)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://www.vvd.gov.lv/en/extended-producer-responsibility"
+        },
+        {
+         "t": " · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Lithuania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Žaliasis taškas; Gamtos ateitis"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://aaa.lrv.lt/en/extended-producer-responsibility/"
+        },
+        {
+         "t": " · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Luxembourg"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ecotrel ASBL"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environment Agency (e-RA tool; annual report by 30 April)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Malta"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE Malta Ltd; WEEE Recycle (GreenPak Coop Society Ltd)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://era.org.mt/topic/extended-producer-responsibility-2/"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Moldova"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Eco-Green (WEEE collective system (named in the Agency's 2021 report)); Moldcontrol (WEEE collective system (2021 report)); Colectez.EU (WEEE collective system (2021 report)); Univers Ecologic (WEEE collective system (2021 report)); Fundatia Eco Save (WEEE collective system with Agency waste permit (2021…)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environment Agency list of registered producers (EPR)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Montenegro"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environmental Protection Agency · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Netherlands"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Stichting OPEN (EEE incl. lamps and PV, via waste management contribution…); Wecycle (collection and recycling operator for OPEN, household…)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://www.stichting-open.org"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "North Macedonia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Ministry of Environment and Physical Planning (moepp.gov.mk) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Norway"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Norsirk (WEEE); RENAS (all WEEE categories); ERP Norge (WEEE); Recipo (electronics (named in the Nordic Council table))"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EE-registeret (Miljødirektoratet / Norwegian Environment Agency) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Poland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ElektroEko (EEE, one of the largest WEEE PROs); ERP Polska (EEE and packaging); TOM Organizacja Odzysku (EEE); ReElektro (EEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: BDO (Baza danych o produktach i opakowaniach oraz o gospodarce odpadami) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://bdo.mos.gov.pl"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Portugal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electrão (formerly Amb3E) (household and professional EEE); ERP Portugal (EEE; licence valid to 31 Dec 2034); Weee Cycle (EEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://apambiente.pt/residuos/reee"
+        },
+        {
+         "t": " · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "RU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Rosprirodnadzor (declaration of utilisation / ekosbor payment) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Romania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ECOTIC (EEE, first Romanian EEE PRO); Environ (EEE); Recolamp (lighting equipment); 14 in all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environmental Fund Administration (AFM) / Ministry of Environment licences · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Serbia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Ministry of Environmental Protection (register of producers, in development) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Slovakia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SEWA (electrical equipment, largest scheme); ENVIDOM (electrical equipment, mainly categories 1-2); ASEKOL SK (electrical equipment); ELEKTROWIN Slovensko (electrical equipment); 9 in all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: register of producers of reserved products (Ministry of Environment) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Slovenia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ZEOS (electrical and electronic equipment); Interzero (formerly Interseroh) (EEE); Slopak (EEE joint plan); Trigana (EEE joint plan); Recikel (EEE joint plan)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Ministry of Environment register of producers (Evidenca proizvajalcev) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.gov.si/assets/ministrstva/MOP/Okolje/Odpadki/Podatki/Evidenca-nacrtov-ravnanja-z-OEEO.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Spain"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Fundación Ecolec (household and professional EEE); Ecotic (EEE); Ecoasimelec (IT and electronics); ERP España (EEE); Fundación Ecolum (lamps); Asociación Ambilamp (lamps)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Registro de Productores de Aparatos Eléctricos y Electrónicos (RII-AEE), MITECO · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.miteco.gob.es/en/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/flujos/responsabilidad-ampliada.html"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Sweden"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "El-Kretsen (household and professional EEE, lamps); Recipo (household EEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Naturvårdsverket (notify before first sale) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-elutrustning/producentansvarsorganisation-for-elutrustning/"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Switzerland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SENS eRecycling (household appliances, tools, garden and other EEE); Swico Recycling (IT, office, consumer electronics, telecoms); SLRS (Stiftung Licht Recycling Schweiz) (lamps and luminaires)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: VREG take-back rules; advance recycling contribution vRB set by each system"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Türkiye"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Ministry of Environment, Urbanisation and Climate Change (EEE… (producer registration numbers and reporting); Turkiye Cevre Ajansi (TUCA) (may support producers or take over obligations under…)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EEE information system (Ministry); producer registration number required (Art.…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "United Kingdom"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ERP UK (all WEEE, household and non-household); Valpak (all WEEE); REPIC (all WEEE); Recolight (lamps and lighting); PV Cycle UK (all WEEE, solar panels); Veolia ES WEEE Compliance Scheme (UK) (all WEEE); 24 in all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environment Agency / SEPA / NRW / NIEA producer registers (WEEE public register) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://assets.publishing.service.gov.uk/media/6ae20a3039d29f3f9b9b3f53/WEEE_approved_compliance_schemes_public_register.ods"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Asia"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bangladesh"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Department of Environment (registration under 2021 rules) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cambodia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Ministry of Environment (permit for own take-back system)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "China"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Central government WEEE treatment special fund (MOF/MEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: MEE-listed treatment enterprises"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "India"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CPCB E-Waste EPR portal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: CPCB E-Waste EPR portal (eprewaste.cpcb.gov.in)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Indonesia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Japan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Home appliance maker Group A (Panasonic, Toshiba, Daikin, LG and… (ACs, TVs, fridges/freezers, washers/dryers (HARA)); Home appliance maker Group B (other manufacturers) (ACs, TVs, fridges/freezers, washers/dryers (HARA)); Association for Electric Home Appliances (AEHA) (Home appliance recycling ticket system); JEITA PC recycling programme (PC Recycle mark) (Household PCs and displays)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: No central register; manufacturers designate take-back sites under HARA · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.meti.go.jp/policy/recycle/main/english/law/home.html"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kazakhstan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Zhasyl Damu JSC (state EPR operator)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Zhasyl Damu JSC · "
+        },
+        {
+         "t": "official list",
+         "href": "https://recycle.kz/en"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Malaysia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Philippines"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Singapore"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ALBA E-Waste Smart Recycling Pte Ltd"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: NEA (producers register with NEA, free) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/extended-producer-responsibility-%28epr%29-system-for-e-waste-management-system"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Korea"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "E-Soonhwan Governance (formerly Korea E-products Recycling…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Korea Environment Corporation (KECO) administers EPR charges"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Sri Lanka"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Taiwan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Recycling Fund Management Board, Environmental Protection…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EPA Taiwan fund (bi-monthly fee declaration)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vietnam"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Vietnam Environment Protection Fund (VEPF)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: National EPR Information System (Ministry of Agriculture and Environment)"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Middle East"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahrain"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Israel"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "M.A.I. (Israel Electronics Recycling Corporation); Ecommunity"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Ministry of Environmental Protection (exemption application for individual… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.gov.il/en/departments/units/producers_responsibility_law_dept"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jordan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saudi Arabia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "United Arab Emirates"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "MOCCAE-Tadweer EPR pilot"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: MoIAT ECAS (RoHS conformity registration only)"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Latin America and the Caribbean"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Argentina"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Buenos Aires province registry under OPDS (authority per Decreto 735/2021) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahamas"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bolivia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environment ministry (REP registry under Ley 755 / DS 2954); ministry… · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Brazil"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ABREE (household electronics and appliances); Green Eletron (electronics, small appliances, power tools, batteries)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environment ministry / SINIR (not confirmed)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Chile"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TRAEE (Camara de Comercio de Santiago initiative) (EEE and batteries; collective system in formation, not…); Wee Chile (EEE; collective system in formation, not authorized (named…)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environment ministry REP register (RETC/ventanilla unica)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colombia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "; 9 in all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: ANLA (approves individual and collective systems) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.anla.gov.co/tramites-y-servicios/permisos-tramites-ambientales/raee-electricos-y-electronicos"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Costa Rica"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Mixed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Ministerio de Salud (registry of unidades de cumplimiento; reportedly moving… · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Dominican Republic"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Ministerio de Medio Ambiente y Recursos Naturales · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ecuador"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environment ministry (SUIA platform): approves programa de gestion integral…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Honduras"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: SERNA / CESCCO oversees e-waste · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Peru"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "; 9 in all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: MINAM (approves RAEE management plans, PMRAEE); OEFA supervises · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.gob.pe/institucion/minam/informes-publicaciones/1503643-regimen-especial-de-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uruguay"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Circuito Circular; Plan GAIA (CUIMOI); Consorcio SIGRAEE; Plan GIRA (CIEMSA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: DINACEA registry via VUCE (RAEE-MA procedure) · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/preguntas-frecuentes-raee"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Africa"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cameroon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: National register kept by environment ministry (MINEPDED) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Côte d'Ivoire"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SGS Renovo eco-levy certificate programme (state-appointed)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: DEEE register under Decree 2017-217 · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ethiopia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Environment Protection Authority (EPA) registers collection centres · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ghana"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "State body or fund"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electrical and Electronic Waste Management Fund (EPA Ghana)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: EPA Ghana (permits)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kenya"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "E-Waste Producer Responsibility Organisation of Kenya (EPROK)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: NEMA EPR producer registration portal · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nigeria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "E-waste Producer Responsibility Organisation Nigeria (EPRON)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: NESREA (registration alongside the PRO)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Rwanda"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Planned single PRO (Private Sector Federation)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: RICA/RRA import registration (planned) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Africa"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "eWASA (EPR Waste Association of South Africa) (EEE, lighting, portable batteries, paper and packaging); Circular Energy (EEE (published fee R2.70/kg large, R2.16 medium, R1.89…)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: DFFE via SAWIC (producer and PRO registration)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Tanzania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: NEMC / Vice President's Office (Environment) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uganda"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Each producer's own plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: NEMA Uganda · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Zambia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: ZEMA (producer registration and permit) · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Oceania"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Australia (federal)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Competing PROs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ANZRP (Australia and New Zealand Recycling Platform); Ecycle Solutions"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Liable parties are registered with the National EPA / DCCEEW under the NTCRS · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.nationalepa.gov.au/node/269"
+        },
+        {
+         "t": " · not yet confirmed from an official source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New South Wales"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not established"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/batteries"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Zealand"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Australia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://www.nationalepa.gov.au/node/269"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Victoria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://www.nationalepa.gov.au/node/269"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Western Australia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "No collective route"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "official list",
+         "href": "https://www.nationalepa.gov.au/node/269"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
    "text": "What this means for a company selling electronics"
   },
   {
    "k": "list",
    "ordered": false,
    "items": [
+    [
+     [
+      {
+       "t": "Find the route before the fee.",
+       "b": 1
+      },
+      {
+       "t": " In most of Europe you choose among competing PROs; in Canadian provinces there is usually one; in most US states you file your own plan or pay a state fee. The route decides who invoices you and what you report."
+      }
+     ]
+    ],
     [
      [
       {

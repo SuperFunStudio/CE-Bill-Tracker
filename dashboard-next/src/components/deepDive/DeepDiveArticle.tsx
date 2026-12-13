@@ -6,6 +6,7 @@ import type { Block, DeepDive, Para } from '@/content/deepDives/types';
 import { DEEP_DIVE_KEY, DEEP_DIVE_OPEN_ATTR, DEEP_DIVE_STORAGE, DEEP_DIVE_UNLOCKED_ATTR } from '@/lib/deepDiveLock';
 import { SAMPLE_DEEP_DIVE } from '@/content/deepDives/meta';
 import { DeepDiveUnlockForm } from './DeepDiveUnlockForm';
+import { DeepDiveSectionNav, type NavSection } from './DeepDiveSectionNav';
 import { BagCoverageChart, BagThicknessChart, BagTimeline, CupFeesChart, CupTimeline, TransitTimeline, figureCsv, type CsvTable } from './figures';
 
 const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': BagTimeline, 'bag-coverage': BagCoverageChart, 'bag-thickness': BagThicknessChart, 'transit-timeline': TransitTimeline } as const;
@@ -53,13 +54,13 @@ function Cell({ paras }: { paras: Para[] }) {
   return <>{paras.map((p, i) => <p key={i}><Inline runs={p} /></p>)}</>;
 }
 
-function BlockView({ block, slug, csvName }: { block: Block; slug: string; csvName?: string }) {
+function BlockView({ block, slug, csvName, id, tall }: { block: Block; slug: string; csvName?: string; id?: string; tall?: boolean }) {
   switch (block.k) {
     case 'h':
       return block.level === 2 ? (
-        <h2 id={slugify(block.text)} className="scroll-mt-24 pt-6 font-serif text-2xl text-ink">{block.text}</h2>
+        <h2 id={id} className={`${tall ? 'scroll-mt-28' : 'scroll-mt-20'} pt-6 font-serif text-2xl text-ink`}>{block.text}</h2>
       ) : (
-        <h3 id={slugify(block.text)} className="scroll-mt-24 pt-2 font-serif text-lg text-ink">{block.text}</h3>
+        <h3 id={id} className="scroll-mt-28 pt-2 font-serif text-lg text-ink">{block.text}</h3>
       );
     case 'p':
       return <p className="leading-relaxed text-ink-muted"><Inline runs={block.runs} /></p>;
@@ -140,7 +141,20 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
   // Without a key (local `next dev` with no DEEP_DIVE_PASSWORD) there is no gate.
   const gated = Boolean(DEEP_DIVE_KEY);
   const lockedClass = gated ? 'dd-gate-content' : '';
-  const sections = dive.blocks.filter((b): b is Extract<Block, { k: 'h' }> => b.k === 'h' && b.level === 2);
+  // Heading anchors: a section's own slug; a subsection is prefixed with its section's, since region names
+  // ("Europe", "Asia") repeat under several sections.
+  const headingIds: (string | undefined)[] = [];
+  const sections: NavSection[] = [];
+  const seen = new Set<string>();
+  for (const b of dive.blocks) {
+    if (b.k !== 'h') { headingIds.push(undefined); continue; }
+    let id = b.level === 2 || !sections.length ? slugify(b.text) : `${sections[sections.length - 1].id}--${slugify(b.text)}`;
+    for (let n = 2; seen.has(id); n++) id = `${id.replace(/-\d+$/, '')}-${n}`;
+    seen.add(id);
+    headingIds.push(id);
+    if (b.level === 2) sections.push({ id, text: b.text, subs: [] });
+    else if (sections.length) sections[sections.length - 1].subs.push({ id, text: b.text });
+  }
   // CSV file names: the section a table or chart sits under, numbered when a section has several.
   const csvNames: (string | undefined)[] = [];
   const used = new Map<string, number>();
@@ -181,14 +195,7 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
       )}
 
       <div className={`space-y-8 ${lockedClass}`}>
-      <nav aria-label="On this page" className="rounded-lg border border-rule bg-raised p-4">
-        <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">On this page</p>
-        <ol className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
-          {sections.map(s => (
-            <li key={s.text}><a href={`#${slugify(s.text)}`} className="text-action hover:underline">{s.text}</a></li>
-          ))}
-        </ol>
-      </nav>
+      <DeepDiveSectionNav sections={sections} slug={dive.slug} />
 
       <aside role="note" className="rounded-lg border border-rule bg-surface px-4 py-3 text-sm leading-relaxed text-ink-muted">
         <strong className="font-semibold text-ink">Check current rates before you budget.</strong> Fees and taxes
@@ -198,7 +205,7 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
 
       {/* break-words: a long unbroken string (a URL, a slash-joined list) wraps instead of widening the page. */}
       <div id="deep-dive-body" className="min-w-0 space-y-5 break-words">
-        {dive.blocks.map((b, i) => <BlockView key={i} block={b} slug={dive.slug} csvName={csvNames[i]} />)}
+        {dive.blocks.map((b, i) => <BlockView key={i} block={b} slug={dive.slug} csvName={csvNames[i]} id={headingIds[i]} tall={b.k === 'h' && b.level === 2 && Boolean(sections.find(x => x.id === headingIds[i])?.subs.length)} />)}
       </div>
 
       <section className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6">

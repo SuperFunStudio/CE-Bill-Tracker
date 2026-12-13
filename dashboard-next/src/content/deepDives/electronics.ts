@@ -1,0 +1,11452 @@
+// The electronics deep dive (Dec 12, 2026): what's in scope and what isn't, by product, material and market.
+// Built from tmp/deep_dive/electronics/electronics_v2.md, the research doc after verification. Database findings are left out.
+import type { DeepDive } from './types';
+import { ELECTRONICS_META } from './meta';
+
+export const ELECTRONICS: DeepDive = {
+ ...ELECTRONICS_META,
+ "blocks": [
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Summary"
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "There are three ways a law decides what's covered, and which one a market uses matters more than any single product.",
+       "b": 1
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Open scope",
+       "b": 1
+      },
+      {
+       "t": ": everything that runs on a plug or a battery, minus named exclusions. This is the EU model (since 2018-08-15), and it's spreading. The UK, Norway, Türkiye (since 2024-01-01), South Korea (since 2026-01-01), Chile, Uruguay, the Dominican Republic, South Africa, Israel and the Western Balkans all use it."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Closed list",
+       "b": 1
+      },
+      {
+       "t": ": only named products. Most US states, Japan, Taiwan, Cambodia, Kazakhstan, Singapore, Brazil and Australia's national scheme work this way."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Categories",
+       "b": 1
+      },
+      {
+       "t": ": a fixed set of categories with product examples. India (106 items), China (a 14-product catalog), Colombia, Peru, Nigeria and Bangladesh use categories."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "In the US, the list is the whole story.",
+       "b": 1
+      },
+      {
+       "t": " 24 states and DC run an electronics recycling program (Utah's law now requires only reporting and education). Colorado, Massachusetts and New Hampshire have landfill bans only. The common core is TVs, monitors, desktops and laptops. Beyond that it varies:"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "phones are excluded almost everywhere;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "printers, peripherals, game consoles and AV boxes are in only in some states;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "screen floors range from 4 to 9 inches;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "most programs cover household waste only."
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "California is the outlier. Consumers pay an advance fee at sale ($4 to $6 per screen device), and since 2026-01-01 a second fee covers products with batteries the user can't easily remove (1.5% of price, capped at $15). Texas charges TV makers a $2,500 yearly registration fee unless they run a group take-back program."
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "Canada's lists are widening fast.",
+       "b": 1
+      },
+      {
+       "t": " Since 2024, the provinces have added:"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "small appliances in Alberta, Nova Scotia, New Brunswick and Newfoundland;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "tools and toys in Alberta and Newfoundland;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "e-bikes in Newfoundland and PEI;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "decorations and signs, accessories and battery-containing products (vapes included) in BC: plans due 2026-12-15, approved plans required from 2027-08-01 and 2027-10-01;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "a wider list in PEI from 2027-08-01."
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Alberta went from IT and AV only to 500+ product types on 2025-04-01, and Saskatchewan replaced its regulation on 2025-09-04."
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "Products where markets disagree most:",
+       "b": 1
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "phones",
+       "b": 1
+      },
+      {
+       "t": ": out in most US states, Australia's scheme and Canada's western programs; in everywhere with open scope;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "large appliances and fridges",
+       "b": 1
+      },
+      {
+       "t": ": out in the US, most of Canada and Australia's scheme; in elsewhere;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "solar panels",
+       "b": 1
+      },
+      {
+       "t": ": in under the EU, UK, India, Brazil and Chile; out in Japan, Australia's scheme and Bangladesh; their own programs in Washington state and NSW;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "vapes",
+       "b": 1
+      },
+      {
+       "t": ": a separate UK category since 2025-08-12; banned single-use in France and Belgium; take-back by every seller in Germany since 2026; out in India and Australia's scheme;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "e-bikes and e-scooters",
+       "b": 1
+      },
+      {
+       "t": ": newly in under Korea, Singapore, PEI and Newfoundland; treated as batteries in NSW."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Who pays differs as much as scope.",
+       "b": 1
+      },
+      {
+       "t": " The models are:"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "producer schemes (most);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "a consumer fee at sale (California; the visible fees in Alberta, Saskatchewan, Manitoba, Nova Scotia and PEI, and Yukon's surcharge; Japan's fee paid at disposal for large appliances);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "a state fee instead of competing schemes (Hungary, Croatia, Serbia, Russia, Kazakhstan, Iceland, North Macedonia, Latvia's natural resources tax, Türkiye's recycling participation fee);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "an import levy per item (Ghana's advance eco levy, Tanzania's levy on communications equipment, the Bahamas' environmental levy)."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Watch these dates:",
+       "b": 1
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| Date | Market | What happens |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "|---|---|---|"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2026-12-15 | BC | Producer plans due for the new categories |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2027-01-01 | Taiwan | New fees: laptops NT$39 → 91 (123 by 2029); monitors and TVs of 27 in. or less NT$127 → 210 |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2027-01-01 | Netherlands | Businesses must hand e-waste only to approved channels |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2027-08-01 | BC; PEI | Approved plans for BC's new categories; PEI's wider list applies |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2027-08-01 | China | Updated hazardous-substance compliance catalogue applies |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2027-09-30 | California | Cell Phone Recycling Act becomes inoperative (repealed 2028-01-01) |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2027-07-01 | Kansas | Repair law applies |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2027-10-01 | Michigan; BC | Michigan's $3,000 registration fee ends; BC battery-product plans must be approved |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2028-01-01 | South Korea | Hazardous-substance scope widens |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2028-05-07 | Chile | Targets and retailer take-back for stores over 400 m² |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2029-07-01 | Utah | Program sunsets |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2029-12-31 | South Carolina | Program sunsets |"
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "| 2030-01-31 | Washington | Solar panel plans due |"
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "How each market draws the line"
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Open scope (EU model)"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "The baseline is WEEE Directive 2012/19/EU. It covers equipment that depends on electric current or electromagnetic fields, rated up to 1,000 V AC or 1,500 V DC, in 6 categories:"
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": true,
+   "items": [
+    [
+     [
+      {
+       "t": "temperature exchange;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "screens over 100 cm²;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "lamps;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "large equipment (any side over 50 cm);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "small equipment;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "small IT."
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Named exclusions include military equipment, large-scale stationary industrial tools, large fixed installations, means of transport (but not two-wheel electric vehicles that aren't type-approved, so most e-bikes and e-scooters are in), professional non-road mobile machinery, and implanted or infective medical devices."
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Directive (EU) 2024/884 changed who pays for older products. Producers pay for solar panels only if placed on the market from 2012-08-13, and for open-scope products only from 2018-08-15. Member states had to transpose it by 2025-10-09; those that have include Denmark, Finland, the Netherlands, Austria and Slovenia. The Commission must report on a WEEE revision by 2026-12-31."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Closed lists (US model)"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "A US state's \"covered electronic device\" definition is the scope. Products outside it are simply not covered, whatever they contain. The second US table below gives each state's list. The patterns:"
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "Always in:",
+       "b": 1
+      },
+      {
+       "t": " monitors and laptops, plus TVs everywhere except Missouri, Oklahoma and Virginia, which cover computers only."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Usually in:",
+       "b": 1
+      },
+      {
+       "t": " desktops (not in California, whose fee is on screens, or in Maine's list), tablets and printers."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Sometimes in:",
+       "b": 1
+      },
+      {
+       "t": " peripherals, AV players and boxes, game consoles, audio, small servers and routers. Oregon from 2026-01-01; Hawaii from 2023 and 2025; Illinois, New York and DC."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Almost never in:",
+       "b": 1
+      },
+      {
+       "t": " phones (only California's battery-product fee and New Hampshire's landfill ban reach them), appliances, lamps and medical devices."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Whose waste:",
+       "b": 1
+      },
+      {
+       "t": " usually households, sometimes small businesses (Maine up to 100 staff, Oregon up to 10, Washington under 50), schools and charities. Illinois from 2027 covers anyone dropping off 7 or fewer devices."
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Categories (schedule model)"
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "India.",
+       "b": 1
+      },
+      {
+       "t": " Schedule I of the E-Waste (Management) Rules 2022 lists 106 items in 7 categories, solar PV included. Solar PV has no recycling target until 2034-35. Vapes and e-bikes are not listed. Producers meet targets by buying EPR certificates from registered recyclers, within a price band set in 2024."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "China.",
+       "b": 1
+      },
+      {
+       "t": " A 14-product treatment catalog (2014 edition), with tablets counted as computers. Producers have paid no levy since 2024-01-01; a central special fund (Cai Zi Huan [2024] No. 119) now pays recyclers for 2024–27."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Others.",
+       "b": 1
+      },
+      {
+       "t": " Colombia's Res. 0851/2022 has 33 subcategories mapped to HS codes. Nigeria's S.I. 79/2022 has 10 categories, including PV panels and ATMs."
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Product by product"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Product"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Where it's in"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Where it's out or unsettled"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "TVs, monitors, laptops"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Every market with a rule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Missouri, Oklahoma and Virginia cover computers only (no TVs)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Phones"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Open-scope markets; India; Japan (designated product since 2026-04-01); Korea; Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador, PEI; California via the battery-product fee"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Most US states; Australia's NTCRS; NWT; Oregon (now fully excluded). Not named in Alberta's or Saskatchewan's current lists"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Large appliances and fridges/AC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU and open-scope markets; Japan (4 items under the Home Appliance Recycling Act, with a disposal fee paid by the consumer); Quebec; Korea; Taiwan; India"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "US state laws (Massachusetts bans white goods from landfill); most Canadian provinces; Australia's NTCRS"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Small appliances"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU and open-scope markets; Canada: Alberta, Nova Scotia, New Brunswick, Newfoundland and Labrador, PEI, Yukon, BC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "US state laws; Quebec electronics program; Australia's NTCRS"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU; UK (own category); South Africa (separate notice); Ontario; BC; Japan small appliances; Taiwan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Korea (excluded from the 2026 open scope); Brazil; most US laws (mercury lamp rules are separate)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Solar PV"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU (own collection group in Germany); UK; India; Brazil; Chile (own category); Cambodia; Nigeria; Vietnam; Singapore (non-consumer); Washington's own program (plans 2030); NJ's act (conditional); NSW draft"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Japan; Australia's NTCRS; Bangladesh; Alberta, Saskatchewan, Quebec and other provinces' lists; Kazakhstan"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vapes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU open scope; UK category 7.1 (from 2025-08-12); Germany (every seller takes back, from mid-2026); BC battery-containing category; Latvia €2/piece tax from 2026-07-15; single-use bans in FR (2025-02-26) and BE (2025-01-01)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "India; Australia; most Canadian lists; California (excluded from the battery fee)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "E-bikes, e-scooters"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU (non-type-approved two-wheelers); UK; Korea (from 2026); Singapore; Newfoundland and Labrador (2026-06-01) and PEI (2024-10-01)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "India; Bangladesh; Uruguay; NSW (treated as batteries)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Medical devices"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU (except implanted/infective); Japan small appliances; Nigeria; Colombia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Most US laws; Korea (infection-risk devices); Brazil; Uruguay"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Servers and networking"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EU; UK; Korea; Newfoundland and Labrador; Ontario; Alberta (by weight band); Hawaii, NY, Illinois, DC (small-scale only)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Most US states; Japan; Singapore (non-consumer, self-funded)"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Materials: hazardous-substance rules"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "RoHS-style limits (lead, mercury, cadmium, hexavalent chromium, PBB/PBDE, phthalates) work separately from take-back. Their scope can differ from the same market's recycling scope."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Scope and dates"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "EU (RoHS 2011/65/EU) and Germany's ElektroStoffV"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Open scope"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "China RoHS"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "MIIT Order 32 of 2016; the compliance-management catalogue was replaced by MIIT Announcement 2026 No. 11, applying from 2027-08-01"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Korea"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Widens to open scope 2028-01-01"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "UAE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Cabinet Resolution 10/2017 (in force 2017-04-28): limits for most products from 2018-01-01, medical and monitoring equipment from 2020, phthalates phased 2020–22"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saudi Arabia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "SASO technical regulation (version 2, approved 2022), phased in by product group from 2022"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ghana"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "L.I. 2250 (in force 2017-01-06; kept in force by the Environmental Protection Act 2025)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Côte d'Ivoire"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Décret 2017-217"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Tanzania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "GN 388/2021 (substance limits from 2027-05-14)"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Labelling (the crossed-out wheeled bin) comes with most open-scope laws, and Georgia's decree spells it out. France adds a repairability index (2021) and a durability index (Décret 2024-316). The EU adds:"
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "the Right to Repair Directive (EU) 2024/1799 (transposition 2026-07-31);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "the common-charger Directive 2022/2380;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "phone and tablet ecodesign rules, Reg. 2023/1670."
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "US right-to-repair laws have their own product lists:"
+    }
+   ]
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "Minnesota (§325E.72, enacted 2023);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New York (2022);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Colorado;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "California SB 244;"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Oregon (applies 2027-07-01);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Texas (from 2026-09-01, $50+ wholesale; excludes game consoles and large appliances);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Washington (2025);"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Kansas (from 2027-07-01)."
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Rules by jurisdiction"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Each table lists only jurisdictions with a rule. \"In scope\" and \"Out (named)\" use the dive's fixed product vocabulary. \"Out (named)\" lists only what the law expressly excludes. A product in neither column isn't settled by the law."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "US states"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "For every state without a rule we read the state code or the environment agency's e-waste page. Arkansas repealed its program in 2023 (Act 676). Montana's 2025 repeal (HB 26) ended a mercury-thermostat take-back, not an electronics law."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Verdict"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Model"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Out (named)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thresholds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Whose waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who pays"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "California (US-CA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, laptops, tablets, phones, wearables, audio"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, printers, vapes, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Covered electronic devices (CEDs): video display devices with screens over 4 in. diagonal (DTSC list). Covered…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "any consumer purchase in CA (fee collected at retail sale); recycler payments for CEDs/CBEPs discarded in CA"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers, via an advance recycling fee collected by retailers (CEW fee $4/$5/$6 by screen size; CBEP fee…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colorado (US-CO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs, printers, peripherals, AV players/boxes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, large appliances, fridges/AC, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "video displays and monitors > 4 in. diagonal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "any person (landfill ban); counties may opt their residents out if no adequate recycling exists"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "no producer funding; generators pay recyclers"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Connecticut (US-CT)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, TVs, printers, tablets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, peripherals, AV players/boxes, large appliances, fridges/AC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "telephones excluded unless video display area > 4 in. diagonal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "households only (residents drop off up to 7 CEDs at a time); business, school, nonprofit and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers: TVs by market-share sliding scale; computers/monitors/printers per pound billed by recyclers…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "District of Columbia (US-DC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs, printers, peripherals, audio, AV players/boxes, game consoles, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, large appliances, fridges/AC, medical, instruments, vending"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ERCC: laptops, tablets, e-readers, monitors and TVs > 6 in. screen; printers <= 100 lb; small-scale servers only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "District households, small nonprofits and small businesses buying through retail"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers meet a minimum collection share by weight or pay a $0.30/lb shortfall fee; registration…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Hawaii (US-HI)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs, printers, peripherals, AV players/boxes, audio, game consoles, cables/chargers, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, large appliances, fridges/AC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "portable computers > 4 in. screen; TVs 9 in. or larger; routers/modems only if designed for household use; portable…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "any electronic device used and discarded in HI (no household limit in statute)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers fully fund collection, transport and recycling under annual plans (since 2023-01-01) plus…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Illinois (US-IL)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs, printers, peripherals, AV players/boxes, game consoles, audio, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "small-scale servers only (desktop-form servers); portable music players only if battery powered with memory"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "residences for program years 2019-2026; from program year 2027 any person delivering 7 or fewer CEDs to a…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers (individually or via a manufacturer clearinghouse) fund transport and recycling to meet a…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Indiana (US-IN)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, laptops, tablets, desktops, printers, peripherals, AV players/boxes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturer obligation on video display devices (TVs, monitors, laptops, tablets, e-readers); collection also covers…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "households, public and charter schools, small businesses"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "video display manufacturers: registration fee plus per-lb shortfall fee against a 60%-of-sales-weight…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kansas (US-KS)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Massachusetts (US-MA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, large appliances, fridges/AC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "CRT ban covers any intact, broken or processed CRT glass from TVs, computer monitors and similar displays; flat panels…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all generators; enforced at landfills, combustors and transfer facilities"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "generators (no producer funding)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Maryland (US-MD)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, TVs, tablets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "printers, peripherals, large appliances"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "computer or video display device with screen > 4 in. diagonal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not limited by user type in the statute"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers via registration fees into the State Recycling Trust Fund (county collection grants); lower…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Maine (US-ME)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, laptops, tablets, printers, game consoles"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, medical, phones"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "flat panel / CRT / video display devices > 4 in. diagonal containing circuit boards; desktop printers <= 100 lb (incl.…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "households; 501(c)(3) nonprofits and businesses with <=100 employees; primary and secondary schools"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers, by national market share, for consolidation, transport and recycling; municipalities deliver…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Michigan (US-MI)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, printers, TVs, tablets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, peripherals"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "video display devices: screen 4 in. or larger with a tuner"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: persons using devices primarily for personal or small-business purposes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers run free takeback programs; $3,000 annual registration fee funds DEQ/EGLE administration"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Minnesota (US-MN)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, peripherals, printers, AV players/boxes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, large appliances, fridges/AC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "video display devices = TVs and monitors with CRT or flat panel screen, any size, marketed for household use"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "households only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "video display manufacturers: $2,500 registration plus a variable recycling fee per lb of shortfall against…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Missouri (US-MO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "monitors and other display devices only if they contain no tuner (TVs excluded)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: individuals using equipment bought primarily for personal or home business use"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers (free take-back/recovery plans; no state fee)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "North Carolina (US-NC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, printers, TVs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "peripherals, phones, servers/network, large appliances, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs: viewable screen 9 in. or larger; computer peripherals included except keyboards and mice"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: occupants of dwellings for personal/home-business use, plus nonprofits with fewer than 10 employees"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "computer manufacturers fund own recycling plans; TV manufacturers recycle market share; both pay state…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Hampshire (US-NH)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, peripherals, printers, TVs, phones, AV players/boxes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, servers/network, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "video display devices: screens greater than 4 in. diagonal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all (disposal ban applies to any person)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "n/a (no EPR; disposal ban only)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Jersey (US-NJ)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, printers, TVs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, large appliances, small appliances, medical, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "monitors, portable computers and TVs: viewable area greater than 4 in. diagonal; printers and fax machines: desktop…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: persons, State entities, school districts and local governments buying at retail; business…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers, by return-share/market-share collection obligations plus $5,000 registration fee"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New York (US-NY)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, peripherals, printers, TVs, AV players/boxes, game consoles, audio, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, large appliances, fridges/AC, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "monitors and TVs: viewable area greater than 4 in. diagonal; printers and document scanners of 100 lb or more…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all consumers located in the state (individuals, businesses, nonprofits, schools, government);…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers, by market-share collection goals; per-lb shortfall surcharge; $5,000 registration fee"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oklahoma (US-OK)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, phones, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none stated for monitors; minor manufacturers 51-999 devices/yr, major 1,000+ (fee tiers)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers (definition not confirmed on DEQ page)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers: recovery plans plus annual fee by size tier"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Oregon (US-OR)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs, peripherals, printers, AV players/boxes, game consoles, audio, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, large appliances, fridges/AC, small appliances, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "monitors and portable computers: viewable area greater than 4 in. diagonal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "households, businesses and nonprofits with 10 or fewer employees, or anyone giving 7 or fewer devices at a…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers through electronics producer responsibility organizations (EPROs) from 2026-01-01"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Pennsylvania (US-PA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, peripherals, printers, TVs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, large appliances, fridges/AC, medical, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs: viewable screen 4 in. or larger; notebook displays greater than 4 in."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: dwelling occupants using devices for personal or small-business use (small business = 50 or fewer…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers, by market share (obligated share by weight), plus $5,000 registration fee"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Rhode Island (US-RI)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, audio, medical, large appliances"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "viewable area greater than 9 in. diagonal; notebook displays greater than 9 in.; printers count only if/once printers…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers (not defined in §23-24.10-3; not confirmed)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers (registration and recycling obligations)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Carolina (US-SC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, printers, TVs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, game consoles, large appliances, fridges/AC, medical, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TV and monitor screens greater than 4 in.; notebook displays greater than 4 in.; tablet touch screens greater than 6…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: dwelling occupants using devices for personal or home-business use"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers via manufacturer electronic waste programs (from program year 2023) plus $3,500 annual…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Texas (US-TX)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, TVs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs: direct-view or projection with viewable screen 9 in. or larger, plus computer-peripheral displays with a TV…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: individuals using equipment bought primarily for personal or home-business use"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "computer manufacturers: free individual take-back programs; TV manufacturers: recycling programs with TCEQ…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Utah (US-UT)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs, peripherals, printers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: persons using devices bought primarily for personal or home-business use"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers fund only reporting and public education; no collection financing duty"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Virginia (US-VA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, large appliances, fridges/AC, medical, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "no screen-size limits; applies to manufacturers of more than 500 units"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers: individuals using computer equipment bought primarily for personal or home-business use"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers (free individual take-back programs; no state fee found)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vermont (US-VT)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, printers, peripherals, TVs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, audio, large appliances, fridges/AC, instruments, medical, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs: viewable area greater than 4 in. diagonal; printers: desktop/work-surface units only (floor-standing, POS…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "covered entities: households, charities, school districts, businesses with 10 or fewer employees; 7 or fewer…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers, by market share (weight); registration fee $5,000 base / $1,250 small manufacturer (per prod)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Washington (US-WA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, TVs, solar PV"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, instruments, medical, large appliances, fridges/AC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "monitors and TVs: viewable area greater than 4 in. diagonal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "covered entities: households, charities, school districts, small businesses (<50 employees), small…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers via the Washington Materials Management and Financing Authority (standard plan) or independent…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Wisconsin (US-WI)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, monitors, TVs, printers, peripherals, AV players/boxes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs and monitors: screen at least 7 in. longest diagonal; printers: desktop/work-surface units only (floor-standing,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "households and covered schools (public, charter, private and tribal K-12)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers: registration fee plus recycling targets by sales weight with shortfall fees"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "West Virginia (US-WV)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, desktops, laptops, monitors"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, medical, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "screen greater than 4 in. diagonal"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not defined in §22-15A-2 (manufacturer registration regime; grants fund county/municipal collection)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers: registration fees (lower if they run a takeback program); fees fund CED collection grants"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "No rule found: US, Alaska, Alabama, Arkansas, Arizona, Delaware, Florida, Georgia, Iowa, Idaho, Kentucky, Louisiana, Mississippi, Montana, North Dakota, Nebraska, New Mexico, Nevada, Ohio, South Dakota, Tennessee, Wyoming."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Canada and Mexico"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Federal Canada regulates cross-border movement of hazardous waste (SOR/2021-25), not take-back; the programs are provincial. Saskatchewan's new regulation took effect 2025-09-04, PEI's wider list applies from 2027-08-01, and BC adds decorations, accessories and battery-containing products in 2026–27. Mexico's scope is NOM-161's list of technological waste and appliances; the 2026 Circular Economy Law (LGEC) creates producer responsibility, but sector duties start only when rules are issued."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Verdict"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Model"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Out (named)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thresholds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Whose waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who pays"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "CA"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Alberta (CA-AB)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, TVs, monitors, printers, servers/network, small appliances, AV players/boxes, audio, game consoles, toys, tools, wearables, phones, instruments"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, medical, vapes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Fee bands: displays <30 in. / >=30 in.; telecom/IT <2 kg, 2-50 kg, >50-200 kg; printers <1,000 kg; 'designated very…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all electronics 'whether intended for consumer, industrial or commercial use' (fee schedule preamble)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers via environmental fee remitted by suppliers to the Alberta Recycling Management Authority (ARMA),…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "British Columbia (CA-BC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "tools: large-scale stationary industrial tools excluded; desktop printer = paper width <=8.5 in.; decorations/signs…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all products a producer sells, distributes or uses in a commercial enterprise in BC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via approved EPR plans (agencies such as EPRA, Product Care, MARR, Call2Recycle)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Manitoba (CA-MB)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, desktops, laptops, tablets, monitors, printers, peripherals, phones, AV players/boxes, audio, small appliances"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "game consoles, wearables, large appliances, fridges/AC, lamps, tools, solar PV, vapes, e-bikes/scooters, toys, medical, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "display EHF bands <=29 in., 30-45, 46-64, >=65 in.; small_appliance = countertop microwave ovens only (s.2(h); EPRA…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all designated material supplied for consumption in MB (steward = first person supplying in MB in the course…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers via visible EHF remitted by stewards to EPRA Manitoba"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Brunswick (CA-NB)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, desktops, laptops, tablets, monitors, printers, peripherals, audio, AV players/boxes, phones, game consoles, small appliances, instruments, wearables"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "fridges/AC, large appliances, lamps, tools, solar PV, vapes, e-bikes/scooters"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "display steward-fee bands <=29 in., 30-45, 46-64, >=65 in."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "products intended for consumer, industrial or commercial use (s.55)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via EPRA New Brunswick steward fees (EPR)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Newfoundland and Labrador (CA-NL)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, TVs, monitors, printers, peripherals, AV players/boxes, game consoles, audio, phones, small appliances, toys, servers/network, e-bikes/scooters, tools, wearables, instruments"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, lamps, solar PV, vapes, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "any product >200 kg, professionally installed, or not readily de-installable excluded; IT and telecom equipment…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all obligated products supplied in NL"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via EPRA NL steward fees, under MMSB oversight"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nova Scotia (CA-NS)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, TVs, monitors, printers, peripherals, AV players/boxes, game consoles, audio, phones, small appliances, wearables, instruments, lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, tools, solar PV, vapes, e-bikes/scooters, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "display EHF bands <=29 in., 30-45, 46-64, >=65 in.; instrument = devices for measuring time and scales only (Sch. C,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all obligated products supplied in NS"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers via visible EHF remitted by stewards to EPRA Nova Scotia"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Northwest Territories (CA-NT)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, servers/network, laptops, tablets, monitors, TVs, printers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, audio, AV players/boxes, game consoles, small appliances, large appliances, fridges/AC, lamps, tools, toys"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "display bands <30 in., 30-45 in., >45 in.; floor-standing printing devices under 1,000 kg; devices that cannot operate…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all distributors of new electronics in the NWT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "surcharge (environmental handling fee) paid by distributors into the territorial Environment Fund; ARMA…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ontario (CA-ON)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs, printers, peripherals, phones, AV players/boxes, audio, game consoles, cables/chargers, wearables, servers/network, lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "small appliances, large appliances, fridges/AC, tools, toys"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "equipment over 250 kg excluded"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ITT/AV supplied into any sector, incl. business, commercial, industrial, institutional and hospital"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (individual producer responsibility, typically via PROs) registered with RPRA"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Prince Edward Island (CA-PE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, TVs, monitors, printers, peripherals, AV players/boxes, game consoles, audio, phones, small appliances, e-bikes/scooters, instruments, wearables, toys"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, lamps, solar PV, vapes, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "display EHF bands <=29 in., 30-45, 46-64, >=65 in.; e-bikes up to 200 kg; e-scooters and fitness devices split at 20…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all obligated products supplied in PEI"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers via visible EHF remitted to EPRA PEI"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Quebec (CA-QC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, monitors, TVs, printers, phones, wearables, AV players/boxes, game consoles, audio, peripherals, cables/chargers, servers/network, large appliances, fridges/AC, vending, lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "small appliances, tools, solar PV, e-bikes/scooters, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "electronics: products designed exclusively for ICI use excluded (so it_business only for routers/servers not…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "electronics: consumer products only (products designed exclusively for industrial, commercial or…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (enterprises marketing the products) via recovery programs: EPRA-Quebec for electronics (per-unit…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saskatchewan (CA-SK)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, TVs, monitors, printers, peripherals, AV players/boxes, game consoles, audio, wearables, phones, tools, small appliances, instruments, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "servers/network, large appliances, fridges/AC, lamps, solar PV, vapes, e-bikes/scooters, toys"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "display EHF bands <=29 in., 30-45, 46-64, >=65 in.; excluded (s.2(2)): products not needing electrical/battery power,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all products in the obligated categories supplied in SK (steward = brand owner/first importer); collection…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumers via a visible Environmental Handling Fee (EHF) remitted by stewards to EPRA Saskatchewan"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Yukon (CA-YT)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, tablets, peripherals, printers, TVs, monitors, phones, audio, AV players/boxes, small appliances, instruments"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, tools, toys, lamps, solar PV, vapes, e-bikes/scooters, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "display surcharge bands <=29 in. ($14), 30-45 in. ($24), >=46 in. ($56); instrument = time measurement devices…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all designated materials supplied in Yukon"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "surcharge paid by the first producer to the Minister (Recycling Fund), passed on at point of sale; program…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Mexico (MX)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "desktops, laptops, phones, monitors, TVs, audio, cables/chargers, printers, fridges/AC, large appliances"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "management-plan duty applies to producers/importers/distributors of listed products regardless of volume; large…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers, importers, exporters, marketers and distributors of listed products, plus large generators…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers/importers via registered management plans (planes de manejo); no fee set by law"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "No rule found: Nunavut."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Europe"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Every EU member state follows the directive's open scope; the table's thresholds and payer columns are where they differ. Bosnia and Herzegovina covers the Federation only. Albania's 2025 integrated waste law (Law 57/2025) is new; its electronics provisions are not yet in force."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Verdict"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Model"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Out (named)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thresholds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Whose waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who pays"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "AT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Anhang 1a categories from 2018-08-15 (as WEEE); 0:1 take-back for very small devices (<=25 cm) at shops >=25 m2"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all; household vs commercial split (§ 3 Z 7); PV modules always treated as commercial EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via collection and recovery systems coordinated by the Elektroaltgeräte Koordinierungsstelle…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bosnia and Herzegovina (BA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, tools, toys, medical, instruments, vending, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large stationary industrial tools, medical devices that may cause radiation or infection"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10 classes (Prilog 1) with subclasses 1a cooling, 3a monitors, 4a TVs, 5a gas-discharge lamps; FBiH entity only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and importers placing EEE on the FBiH market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers/importers: general fee to the FBiH Environmental Protection Fund plus a WEEE management fee unless…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "BE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all; household and professional EEE, run regionally (Flanders, Wallonia, Brussels) with one PRO, Recupel"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via Recupel contribution per appliance (published appliance list, updated yearly)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "BG"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via collective recovery organisations; otherwise product fee paid to the Enterprise for Management…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "CH"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, tools, toys, servers/network, cables/chargers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "no size thresholds; until the DETEC departmental ordinance under VREG Art. 2(4) takes effect, the transitional list in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all end users (households and businesses) may return devices free to sellers and manufacturers/importers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "voluntary advance recycling contribution (vRB) charged by manufacturers/importers through private systems…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "CY"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via a collective system"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "CZ"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE <=1000 V AC / 1500 V DC; groups in Annex 1 (as WEEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all; household vs non-household split"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via collective systems; separate collective system for solar panels (§ 57); operators of PV plants…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "DE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "same 6 categories as WEEE (§ 2); 6 collection groups at municipal sites (§ 14(1)): 1 heat exchangers, 2 screens, 3…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all; producers register with stiftung ear per brand and device type"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (pick-up of containers from municipal collection points, guarantee for household EEE)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "DK"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all; household WEEE via municipal collection allocated to producers by Dansk Producentansvar (DPA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (individually or via collective schemes), allocated household WEEE by market share"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "EE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15; retail 0:1 for…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via producer responsibility organisations, registered in the problem-product register"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "ES"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "EU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE = equipment dependent on current/EM fields, rated <=1000 V AC / <=1500 V DC. Annex III categories: (1) temperature…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: WEEE from private households (Art. 12) and from users other than households (Art. 13); dual-use EEE…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (individually or collectively); historical household WEEE (placed on market <=2005-08-13) shared…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "FI"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via producer organisations"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "FR"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE categories as the directive (Code de l'environnement R543-172 ff.)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all; household EEE via approved eco-organismes (ecosystem, Ecologic; Soren for PV)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via eco-organisme contributions (eco-modulated); visible fee (éco-participation) passed to buyers"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Georgia (GE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "medical and IVD devices expected to be infective at end of life, active implantable medical devices, incandescent bulbs, military…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE up to 1,000 V AC / 1,500 V DC; 6 WEEE-2012 categories (large = any external dimension > 50 cm; screens > 100 cm2)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all EEE placed on the Georgian market (household and professional)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers/importers via an authorised collective scheme (pre-contribution set by the scheme) or an…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "GR"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via approved alternative management systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "HR"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15; 0:1 for <=25 cm at…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers pay a management fee (naknada gospodarenja) per kg to the state Environmental Protection and…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "HU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EPR fee lines E01-E06: heat exchangers; screens >100 cm2; lamps; large equipment >50 cm; PV panels >50 cm; small…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all producers placing EEE on the Hungarian market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers pay a per-kg EPR fee to the state concessionaire MOHU MOL Hulladékgazdálkodási Zrt. (state…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "IE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "military/security equipment, parts of excluded equipment, filament bulbs, space equipment, large-scale stationary industrial tools,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Iceland (IS)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, tools, toys, instruments, servers/network,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE up to 1,000 V AC / 1,500 V DC incl. components and accessories; 6 WEEE-2012 categories (large > 50 cm, screens >…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all EEE placed on the Icelandic market (EEA transposition of 2012/19/EU)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "importers and domestic producers via the úrvinnslugjald (product charge by customs tariff number) to…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "IT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "LT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "LU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "LV"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Moldova (MD)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, solar PV, tools, toys, medical, instruments,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large stationary industrial tools, implanted and infected medical devices"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "10 categories of WEEE 2002/96 style (Annex 1A) with an indicative HS-coded product list (Annex 1B); retail 0:1 for…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all EEE placed on the market listed in Annex 1B"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers/importers, individually (financial guarantee) or via collective systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Montenegro (ME)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, tools, toys, instruments, servers/network,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories, exclusions and product lists delegated to Ministry rulebook (not read); law defines WEEE as EEE incl.…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers placing EEE on the Montenegrin market, incl. foreign producers via authorised representative"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (EPR programme; organised take-back, collection and treatment systems, individual or collective)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "North Macedonia (MK)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "military, filament bulbs, space equipment, large-scale stationary industrial tools, large-scale fixed installations, vehicles except…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE up to 1,000 V AC / 1,500 V DC; 6 WEEE-2012 categories (large > 50 cm, screens > 100 cm2); retail 0:1 for items up…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all EEE placed on the market, including used EEE and producer-as-end-user imports"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via individual or collective handlers (EPR), plus a statutory per-kg fee paid to the environment…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "MT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "NL"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via Stichting OPEN (AVV-binding waste management contribution)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "NO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "8 product groups (§1-1a): 1 heating/cooling, 2 screens > 100 cm2, 3 light sources, 4 other large, 5 other small, 6…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and business EE waste (business WEEE taken back when equivalent new EEE is bought)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via membership of an approved collective or individual return company (returselskap)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "PL"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "PT"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "RO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Serbia (RS)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, phones, printers, peripherals, AV players/boxes, audio, small appliances, large appliances, fridges/AC, lamps, tools, toys, instruments, vending, servers/network, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large fixed industrial machines and tools, products imported for processing/re-export or incorporation into a reported product,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE up to 1,000 V AC / 1,500 V DC, classes 1-10 (old WEEE 2002/96 structure: large household appliances through…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and importers placing EEE on the Serbian market, and those using it as end consumers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and importers through a statutory fee to the budget (not a PRO model)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "RU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, AV players/boxes, audio, small appliances, large appliances, fridges/AC, lamps, tools, servers/network, vending"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "goods listed by OKPD2/TN VED code in Group 10 'Equipment and hand tools with powered drive' (computers, laptops,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and importers of listed goods (Federal Law 89-FZ Art. 24.2)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers/importers: self-recycling to the utilisation norm, or the environmental fee (ekosbor) per tonne x…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "SE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "consumer and professional EEE (PRO membership mandatory for consumer EEE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "SI"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "SK"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE 2012/19/EU open scope, 6 categories (large > 50 cm; screens > 100 cm2), up to 1,000 V AC / 1,500 V DC"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via compliance schemes (PROs) or individual systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "TR"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open scope over 6 EK-2/A categories from 2024-01-01 (closed 10-category EK-1/A scope until then); 0:1 purple bins for…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all EEE placed on the market, household and non-household; foreign distance sellers are producers and need…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers: household WEEE financed via the recycling participation fee (GEKAP) under Environment Law 2872 or…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "UK"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "15 reporting categories (Schedule 3): 1-10 old WEEE categories, 11 display equipment, 12 appliances containing…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household and non-household EEE; WEEE financial obligation by market share per category; online marketplaces…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via approved Producer Compliance Schemes, apportioned by market share in each category; OMP…"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "No rule found: Albania, Ukraine."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Asia"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Taiwan's fees rise each year from 2027 to 2029 under the Ministry of Environment's announcement of 2026-08-05. Vietnam moved producer recycling duties to Decree 110/2026; the earlier Decree 08/2022 chapter now covers only obligation years up to 2025. India's EPR certificate prices sit in a band of 30–100% of environmental compensation, with floors of Rs 22/kg for consumer electronics and Rs 34/kg for IT equipment."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Verdict"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Model"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Out (named)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thresholds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Whose waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who pays"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bangladesh (BD)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, instruments, medical, vending, desktops, laptops, phones, printers, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "e-bikes/scooters, solar PV, toys"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all generators; duties on producers, importers, distributors, consumers, collectors, repairers and recyclers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers, importers and distributors (collection duty); no fee schedule found"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "China (CN)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, fridges/AC, large appliances, desktops, laptops, tablets, monitors, phones, printers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "WEEE Treatment Catalogue (2014 edition), 14 items: fridges/freezers <=800 L; room ACs <=14,000 W cooling; range hoods;…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "licensed WEEE treatment enterprises (subsidised); producers no longer pay a levy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "central government special fund ('以奖代补', 2024-2027); producer/importer fund levy stopped 2024-01-01"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Indonesia (ID)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "AV players/boxes, phones, desktops, laptops, audio, printers, small appliances, large appliances, fridges/AC, TVs, lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Any unused electronic or electrical goods powered by battery or mains; the elucidation's examples are dry batteries,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers of products generating waste containing B3 (incl. household e-waste), in principle"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not set"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "India (IN)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "servers/network, desktops, laptops, tablets, phones, printers, peripherals, TVs, monitors, fridges/AC, large appliances, small appliances, lamps, audio, AV players/boxes, solar PV, tools, toys, game consoles, medical,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "vapes, e-bikes/scooters"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "106 items in 7 categories (ITEW 27, CEEW 19, LSEEW 34, EETW 8, TLSEW 6, MDW 10, LIW 2); ACs exclude centralised…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: manufacturers, producers (incl. importers and e-commerce sellers), refurbishers, dismantlers and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers, by buying EPR certificates from registered recyclers on the CPCB portal against targets (Schedule…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Japan (JP)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, fridges/AC, large appliances, desktops, laptops, monitors, phones, printers, peripherals, AV players/boxes, audio, tablets, small appliances, tools, instruments, medical, lamps, toys, game consoles"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "solar PV, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "HARA: TVs = CRT, plus LCD/OLED/plasma that are not battery-powered and not built into buildings. EUA designated…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "HARA and Small Appliance Act: household/consumer discards (consumer-type products). EUA: designated…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "HARA: consumer pays a manufacturer-set recycling fee at disposal (e.g. Panasonic large flat-panel TV JPY…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cambodia (KH)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "fridges/AC, large appliances, printers, desktops, laptops, tablets, phones, TVs, AV players/boxes, solar PV, lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Listed by HS code (Annex 1): 8415 air conditioners; 8418 fridges/freezers (household); 8443.39.40 ink-jet printers and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers, importers and exclusive suppliers (PIES) of listed EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "PIES: own MoE-permitted take-back system or contract with licensed e-waste collectors/treatment"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Korea (KR)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, tools, toys, instruments, servers/network, wearables,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "lamps, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE designed for <=1,500 V DC or <=1,000 V AC. Obliged producers: prior-year EEE sales >= KRW 1 bn or imports >= KRW…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all producers/importers above thresholds; all EEE regardless of user"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "obliged producers via mutual-aid association (공제조합) contributions or own recycling; shortfall triggers a…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kazakhstan (KZ)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "lamps, large appliances, fridges/AC, TVs, monitors, printers, desktops, laptops, small appliances, tools, phones, audio, AV players/boxes, game consoles, medical, wearables"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "listed by HS (TN VED) code; dryers of all capacities (13.5 <=10 kg, 13.6 other); UV and IR lamps ARE listed…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all products placed on the market (producers and importers)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and importers: either pay the EPR fee to the state EPR operator (Zhasyl Damu JSC) or organise…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Sri Lanka (LK)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not yet set: EPR enabling power only"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Malaysia (MY)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Draft household E&E regulations would control 6 items: TVs, fridges, air conditioners, washing machines, personal…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "today: industrial generators of e-waste (scheduled waste SW110) only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "waste generators (industrial); household collection via voluntary DOE-registered collection centres"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Philippines (PH)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "generators, transporters and TSD facilities handling WEEE as hazardous waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "waste generators"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Singapore (SG)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, desktops, laptops, tablets, monitors, printers, AV players/boxes, servers/network, large appliances, fridges/AC, TVs, lamps, solar PV, e-bikes/scooters"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Consumer printers <=20 kg (heavier = non-consumer); network hubs <=8 ports consumer; non-consumer lamps = single-phase…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Consumer products: producers above threshold must join and fund the licensed PRS. Non-consumer products…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers of consumer products via the single licensed PRS (ALBA E-Waste Smart Recycling Pte Ltd);…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Taiwan (TW)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, fridges/AC, large appliances, small appliances, laptops, tablets, monitors, desktops, printers, peripherals, lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Electrical/electronic items: TVs (LCD / non-LCD, over or up to 27 in.), fridges (over or up to 250 L), washing…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers and importers of the announced items pay; collection from all sources via the four-in-one…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers/importers pay per-unit recycling, clearance and treatment fees into the Resource Recycling…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Vietnam (VN)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "fridges/AC, small appliances, large appliances, audio, TVs, monitors, tablets, laptops, phones, desktops, printers, lamps, solar PV"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Group Đ excludes components and component assemblies ('không bao gồm linh kiện, cụm linh kiện'). Recycling rates:…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all producers and importers placing listed products on the VN market (the 30 bn VND/yr turnover exemption in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers/importers: self-organise recycling, contract recyclers, authorise a PRO, or pay F = R x V x Fs…"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "No rule found: Nepal, Pakistan, Thailand."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Middle East"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "The UAE and Saudi entries are hazardous-substance rules plus a pilot (UAE) or a general producer clause (Saudi); neither runs a take-back scheme for electronics yet. Bahrain licenses e-waste handlers and requires collection bins where electronics are sold, but sets no producer fee or target."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Verdict"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Model"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Out (named)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thresholds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Whose waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who pays"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "United Arab Emirates (AE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "RoHS: all EEE placed on the market; Abu Dhabi circular: WEEE generators"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "no operative EPR; July 2025 MOCCAE-Tadweer EPR pilot (Abu Dhabi and Dubai) had producers paying a…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahrain (BH)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all e-waste producers (generators), transporters and treatment units"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "no EPR financing; generators arrange licensed disposal"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Israel (IL)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE up to 1,000 V AC / 1,500 V DC; First Schedule cat. 2 screens = display over 100 cm2; cat. 4 large = at least one…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: household and non-household EEE (separate contracting duty for non-household waste holders, s.34)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and importers, through a recognised compliance body (PRO), costs shared on equal terms (s.8)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jordan (JO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, small appliances, desktops, laptops, phones"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "unknown"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "no EPR financing found; producers have reporting duties"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Saudi Arabia (SA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "RoHS: all EEE placed on the Saudi market"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "no EEE-specific EPR found; Waste Management Law art.14 puts general EPR on every producer and importer,…"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "No rule found: Kuwait, Oman, Qatar."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Latin America and the Caribbean"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "The Bahamas charges an environmental levy at import on electronics (US$5 for phones, computers and TVs; US$15 for fridges and washers). Honduras makes producers take back mercury lamps and devices. Ecuador's product annex couldn't be read, so only phones are confirmed in scope."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Verdict"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Model"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Out (named)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thresholds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Whose waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who pays"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Argentina (AR)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, laptops, monitors, printers, peripherals, phones, servers/network, TVs, AV players/boxes, audio, lamps, tools, toys, medical, instruments, vending"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE rated up to 1,000 V AC / 1,500 V DC; large fixed industrial tools, implanted/infected medical products, filament…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all RAEE produced, sold or used in Buenos Aires province (household and commercial)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not operative: the producer financing chapter (annual 'Tasa Especial' and historical-waste market-share…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bolivia (BO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, tools, toys, instruments, servers/network"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none in the decree; RAEE generated by the electricity sector's own activities (Ley 1604) excluded"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and distributors (importers, assemblers) of EEE"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers/distributors under approved compliance programmes (not yet operating for RAEE)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Brazil (BR)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, tools, servers/network, wearables, cables/chargers,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "medical, lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household products with rated voltage up to 240 V"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "households only (personal, residential or family use by individuals); corporate, industrial and commercial…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers and importers, by domestic market share, through entidades gestoras (e.g. ABREE, Green…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Bahamas (BS)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, desktops, laptops, peripherals, monitors, TVs, AV players/boxes, printers, fridges/AC, large appliances, small appliances"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "per-unit rates by tariff subheading; batteries over 12V/135Ah carry a higher rate"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all imports (levy at the border, payable by the importer)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "importer, via a customs environmental levy (not a producer scheme)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Chile (CL)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE up to 1,000 V AC / 1,500 V DC; PV panels < 0.25 m2 count as 'other EEE'; excluded large fixed industrial tools (>…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all EEE placed on the market, including imports for own professional use; microenterprises exempt from targets"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers through individual or collective management systems (GRANSIC = 20+ unrelated producers), with…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Colombia (CO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, small appliances, fridges/AC, TVs, audio, AV players/boxes, tools, desktops, laptops, tablets, monitors, phones, printers, peripherals, servers/network, instruments, medical, lamps, cables/chargers,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Anexo 1 maps each item to HS/CPC codes, marks it mass-consumption (C) or industrial/professional (I), and sets a…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: mass-consumption EEE under ANLA-approved systems; industrial/professional EEE under producer systems…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (manufacturers/importers) through individual or collective RAEE collection and management systems"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Costa Rica (CR)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "monitors, desktops, laptops, peripherals, cables/chargers, phones, printers, servers/network, large appliances, fridges/AC, lamps"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "small appliances, solar PV, vapes, tools, toys, medical, e-bikes/scooters"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none; lighting limited to fluorescent tubes and compact fluorescent bulbs (38272-S Anexo I item 10)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: household and commercial e-waste (Art. 3(p))"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers through registered 'unidades de cumplimiento' (individual or collective compliance units) under…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Dominican Republic (DO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "fridges/AC, TVs, monitors, tablets, laptops, lamps, large appliances, audio, AV players/boxes, printers, servers/network, medical, instruments, vending, solar PV, small appliances, toys, tools, phones, desktops,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE up to 1,000 V AC / 1,500 V DC; EU-style 6 categories: screens > 100 cm2; large = any external dimension > 50 cm;…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: household and non-household generators (large generators must file their own RAEE management plans)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (manufacturers, assemblers, importers, remanufacturers, refurbishers) via individual or collective…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ecuador (EC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household-origin RAEE (AM MAATE-2022-067); mobile phones (AM 191/2013)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (importers, assemblers, manufacturers) through MAATE-approved integrated management programmes…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Honduras (HN)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "lamps, instruments"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "only mercury-added products (Minamata Annex A: CFLs and linear fluorescent lamps above the Hg limits, HPMV lamps,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and importers of mercury-added products"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers/importers via post-consumer programmes"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Peru (PE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, laptops, monitors, printers, peripherals, phones, TVs, audio, AV players/boxes, lamps, tools, toys, game consoles, medical, instruments, vending"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "mandatory targets only for mass-consumption EEE ('AEE de consumo masivo') identified by Nandina tariff subheading;…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (manufacturers, importers), distributors, retailers, generators and RAEE operators nationwide"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers through individual or collective management systems (sistemas de manejo) with approved RAEE…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uruguay (UY)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, tools, toys, instruments, servers/network,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "medical, e-bikes/scooters"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none in the decree; Ministry may set product categories (Art. 7) and an indicative list of…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "AEE-G (general use: homes, commerce, industry) under producer plans; AEE-NG (specialised equipment) managed…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers and importers of AEE-G through contributions (aportes) to approved individual or collective…"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "No rule found: Belize, Guatemala, Jamaica, Panama, Paraguay, El Salvador, Trinidad and Tobago."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Africa"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Ghana's Environmental Protection Act 2025 repealed Act 917 but keeps the advance eco levy and L.I. 2250, and adds an e-waste fund. Tanzania's communications regulator charges an advance eco levy per unit (US$1.50 for computers and phones) and leaves take-back optional."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Verdict"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Model"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Out (named)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thresholds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Whose waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who pays"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Côte d'Ivoire (CI)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, laptops, tablets, phones, printers, peripherals, servers/network, monitors, TVs, audio, AV players/boxes, game consoles, lamps, tools, toys, medical,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household luminaires (fluorescent-lamp fittings for domestic use), filament bulbs, large stationary industrial tools, implanted or…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annex 1 WEEE-style 10 categories; no voltage cap"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "national manufacturers, importers and distributors of EEE via an écotaxe (financial contribution) to fund…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cameroon (CM)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, laptops, tablets, phones, printers, peripherals, servers/network, monitors, TVs, audio, AV players/boxes, game consoles, lamps, tools, toys, medical,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household luminaires, filament bulbs, large stationary industrial tools, implanted or infected medical products, state-security equipment,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE rated <=1000 V AC / 1500 V DC within Annex I categories; tools exclude large stationary industrial tools; medical…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "household WEEE plus professional equipment similar to household equipment"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers via an individual approved system or a financial contribution to a permitted collective body…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ethiopia (ET)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, monitors, laptops, tablets, printers, peripherals, servers/network, phones, TVs, AV players/boxes, audio, game consoles, toys, medical, instruments, lamps,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "radioactive equipment"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Annex One list (10 headings incl. large/small household, IT and telecom, consumer, leisure and sports, medical,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: producers, importers, distributors, consumers and recyclers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers and importers (take-back systems, funding recycling)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Ghana (GH)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, laptops, tablets, phones, printers, peripherals, TVs, audio, AV players/boxes, lamps, tools, toys, game consoles, medical, instruments, vending, monitors"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none in the list; eco-levy applies only to HS lines in the Act 917 Fifth Schedule"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers and importers of new EEE pay an advance eco levy (collected via an External Service Provider)…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Kenya (KE)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, laptops, tablets, phones, printers, peripherals, servers/network, TVs, audio, AV players/boxes, lamps, tools, toys, game consoles, medical, instruments"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "in-force regs list EEE as one line (item 3) with no categories; the draft defines EEE as up to 1000 V AC/1500 V DC…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "importers pay KShs 150 per item at the point of import for an EPR certificate; producers fund compliance…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Nigeria (NG)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, laptops, tablets, phones, printers, peripherals, servers/network, solar PV, TVs, audio, AV players/boxes, lamps, tools, toys, game consoles, medical,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none stated; lighting category excludes filament bulbs; tools exclude large-scale stationary industrial tools; medical…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: consumers and bulk consumers; manufacturers, importers, distributors and retailers all have duties"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers and importers of new and used EEE pay recycling fees to the PRO (EPRON), market-share basis…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Rwanda (RW)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "planned: producers via EPR fee to a single PRO (Private Sector Federation) collected through RRA/RICA import…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Tanzania (TZ)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "categories"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "large appliances, fridges/AC, small appliances, desktops, laptops, tablets, phones, printers, peripherals, servers/network, TVs, audio, AV players/boxes, lamps, tools, toys, medical, instruments, vending, monitors"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none; WEEE-style category list with 'others of the same nature'"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all: consumers and bulk consumers must return e-waste via dealers or take-back"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers and authorised dealers, individually or via a collective scheme"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Uganda (UG)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all; local governments may charge industries, commercial enterprises and institutions for receiving e-waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "product stewards (importers, distributors, sellers) bear take-back; no fee set"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Africa (ZA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "EEE = equipment dependent on electric currents/electromagnetic fields, rated <=1000 V AC / 1500 V DC; classes: large…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all EEE placed on the market (post-consumer and end-user waste); no household-only limit in the notice"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "producers (manufacturers, converters, refurbishers, importers of new and used EEE, brand owners) via an EPR…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Zambia (ZM)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "manufacturers, retailers, importers and commercial distributors"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "registration fee by each manufacturer, retailer or importer; collection measures to be specified by ZEMA"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "No rule found: Botswana, Egypt, Morocco, Mauritius, Malawi, Mozambique, Namibia, Seychelles, Senegal, Tunisia, Zimbabwe."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Oceania"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Australia's national scheme covers TVs, computers and peripherals; Victoria, South Australia and Western Australia ban e-waste from landfill, and New South Wales has a draft solar panel scheme and folds e-bikes and e-scooters into its battery scheme. Queensland and Tasmania have no e-waste landfill ban or regulation. New Zealand has declared e-products a priority product but has no scheme yet."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Verdict"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Model"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "In scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Out (named)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Thresholds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Whose waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Who pays"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "AU"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, printers, peripherals, cables/chargers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "phones, audio, AV players/boxes, game consoles, small appliances, large appliances, fridges/AC, lamps, solar PV, vapes, tools, toys,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "no size floor; liable parties = constitutional corporations importing/manufacturing >5,000 TVs or >5,000…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "free collection for products used for personal/domestic/household purposes or by small businesses (2 of 3:…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "liable parties (importers/manufacturers over threshold) via an approved co-regulatory arrangement, by share…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New South Wales (AU-NSW)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "e-bikes/scooters, solar PV"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "batteries scheme: removable rechargeable batteries and power banks <=5 kg; e-micromobility batteries any weight (whole…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "brand owners supplying regulated products into NSW"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "brand owners via appointed Product Stewardship Organisations (fees per product supplied; amounts not…"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Australia (AU-SA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "everything electrical (incl. e-bikes)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all (any person disposing at a landfill depot; landfill operators must not receive)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "n/a (disposal ban)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Victoria (AU-VIC)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, solar PV, vapes, tools, toys, medical,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "none; exceptions: smoke detectors, and e-waste dispersed in negligible quantities in other waste"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "all (landfill licence condition: landfills may not receive e-waste); households told it is illegal to put…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "n/a (disposal ban); collection funded by state grants and national schemes"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Western Australia (AU-WA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, servers/network, cables/chargers, lamps, large appliances, fridges/AC, vending, medical"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "small appliances, toys, vapes, solar PV"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Medical devices only if they would not fit in a 50 x 50 x 50 cm container; large appliances and temperature exchange…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "e-waste service providers, significant entities (business or public entity with >=200 employees or >=5 t…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "n/a (disposal ban)"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New Zealand (NZ)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "partial"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "open"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TVs, monitors, desktops, laptops, tablets, phones, printers, peripherals, AV players/boxes, game consoles, audio, small appliances, large appliances, fridges/AC, lamps, solar PV, tools, toys, medical, instruments,…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not set - no scheme regulations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "not set (TechCollect NZ co-design recommendations not adopted in regulation as of 2026-12)"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "No rule found: Australian Capital Territory, Northern Territory, Queensland, Tasmania, Fiji, Papua New Guinea, Vanuatu, Samoa."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "What this means for a company selling electronics"
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "Check the scope model first, then the product.",
+       "b": 1
+      },
+      {
+       "t": " In an open-scope market, assume anything with a plug or battery is in unless an exclusion names it. In a list market, check the exact definition, including screen-size floors, and whether the law covers household waste only."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Battery-containing products are the moving edge.",
+       "b": 1
+      },
+      {
+       "t": " California's battery-embedded product fee, BC's new category, Germany's seller take-back of e-cigarettes and Latvia's per-piece tax all reach products that older lists left out."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Fees are set in four different ways.",
+       "b": 1
+      },
+      {
+       "t": " PRO fees by weight or category (most of Europe), consumer fees at sale (California, several Canadian provinces), state fees and taxes (Hungary, Latvia, Türkiye, Russia), and per-item import levies (Ghana, Tanzania, the Bahamas). Budget each market on its own model."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Hazardous-substance rules travel separately.",
+       "b": 1
+      },
+      {
+       "t": " A product outside a take-back list can still fall under RoHS-type limits, and China's updated compliance catalogue applies from 2027-08-01."
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "Sources"
+  },
+  {
+   "k": "list",
+   "ordered": false,
+   "items": [
+    [
+     [
+      {
+       "t": "United Arab Emirates",
+       "b": 1
+      },
+      {
+       "t": ": https://uaelegislation.gov.ae/en/legislations/3201 · https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/Waste-managements/3-Circulars/Recycling-of-Waste-Electronics-and-Electrical-Equipment-WEEE-in-the-Emirate-of-Abu-Dhabi.pdf · https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Argentina",
+       "b": 1
+      },
+      {
+       "t": ": https://normas.gba.gob.ar/ar-b/ley/2011/14321/11491 · https://www.ambiente.gba.gob.ar/sites/default/files/LEY%2014321.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "AT",
+       "b": 1
+      },
+      {
+       "t": ": https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004052"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "AU",
+       "b": 1
+      },
+      {
+       "t": ": https://legislation.gov.au/F2021L00624/asmade/2021-05-25/text/original/epub/OEBPS/document_1/document_1.html · https://consult.dcceew.gov.au/regulation-small-electrical-products-solar-pv"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New South Wales",
+       "b": 1
+      },
+      {
+       "t": ": https://www.epa.nsw.gov.au/news/epamedia/260921-nsw-leads-australia-with-new-solar-panel-recycling-mandate · https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/batteries"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "South Australia",
+       "b": 1
+      },
+      {
+       "t": ": https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-waste-to-resources-policy-2010/current/2010.-.un.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Victoria",
+       "b": 1
+      },
+      {
+       "t": ": https://www.legislation.vic.gov.au/in-force/statutory-rules/environment-protection-regulations-2021/011"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Western Australia",
+       "b": 1
+      },
+      {
+       "t": ": https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47040.pdf/$FILE/Waste%20Avoidance%20and%20Resource%20Recovery%20(e-waste)%20Regulations%202024%20-%20%5B00-00-00%5D.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Bosnia and Herzegovina",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/bih149213.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "BE",
+       "b": 1
+      },
+      {
+       "t": ": https://www.recupel.be/en/place-appliances-market/what-recupel-contribution · https://www.recupel.be/en/place-appliances-market/take-back-obligation · https://news.belgium.be/fr/node/37888/pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "BG",
+       "b": 1
+      },
+      {
+       "t": ": https://www.moew.government.bg/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Bahrain",
+       "b": 1
+      },
+      {
+       "t": ": https://www.sce.gov.bh"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Bolivia",
+       "b": 1
+      },
+      {
+       "t": ": https://elaw.org/system/files/attachments/publicresource/BO_Ley755.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Brazil",
+       "b": 1
+      },
+      {
+       "t": ": https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10240.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "CA",
+       "b": 1
+      },
+      {
+       "t": ": https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/cross-border-regulations/cross-border.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Alberta",
+       "b": 1
+      },
+      {
+       "t": ": https://www.albertarecycling.ca/wp-content/uploads/2025/03/Electronic-Products-Definitions-and-Fees.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "British Columbia",
+       "b": 1
+      },
+      {
+       "t": ": https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/449_2004"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Manitoba",
+       "b": 1
+      },
+      {
+       "t": ": https://www.recyclemy-assets.com/1780319839-epra-mb-obligated-products-definitions-june-2026.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New Brunswick",
+       "b": 1
+      },
+      {
+       "t": ": https://laws.gnb.ca/en/document/cr/2024-37"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Newfoundland and Labrador",
+       "b": 1
+      },
+      {
+       "t": ": https://www.recyclemy-assets.com/1780319839-epra-nl-obligated-products-definitions-june-2026.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Nova Scotia",
+       "b": 1
+      },
+      {
+       "t": ": https://www.recyclemy-assets.com/1780319839-epra-ns-obligated-products-definitions-june-2026.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Northwest Territories",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/nwt154481.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ontario",
+       "b": 1
+      },
+      {
+       "t": ": https://rpra.ca/programs/ittav/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Prince Edward Island",
+       "b": 1
+      },
+      {
+       "t": ": https://www.recyclemy-assets.com/1780319839-epra-pei-obligated-products-definitions-june-2026.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Quebec",
+       "b": 1
+      },
+      {
+       "t": ": https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Saskatchewan",
+       "b": 1
+      },
+      {
+       "t": ": https://www.recyclemy-assets.com/1780319839-epra-sk-obligated-products-definitions-june-2026.pdf · https://recyclemyelectronics.ca/sk/product-definitions-and-ehf · https://publications.saskatchewan.ca/api/v1/products/127046/formats/149688/download"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Yukon",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/yu134406.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "CH",
+       "b": 1
+      },
+      {
+       "t": ": https://www.newsd.admin.ch/newsd/message/attachments/68588.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Côte d'Ivoire",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/IVC187371.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Chile",
+       "b": 1
+      },
+      {
+       "t": ": https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/07/44443/01/2805526.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Cameroon",
+       "b": 1
+      },
+      {
+       "t": ": https://www.pseau.org/outils/ouvrages/minepded_arrete_conjoint_n_005_minepded_mincommerce_du_24_octobre_2012_fixant_les_conditions_specifiques_de_gestion_des_equipements_electriques_et_electroniques_ainsi_que_l_elimination_des_dechets_issus_de_ces_equipements_2012.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "China",
+       "b": 1
+      },
+      {
+       "t": ": https://szs.mof.gov.cn/zt/mlqd_8464/zcgd/202401/t20240118_3926323.htm · https://www.mee.gov.cn/xxgk2018/xxgk/xxgk04/202502/t20250213_1102236.html · https://www.gov.cn/gongbao/content/2016/content_5065677.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Colombia",
+       "b": 1
+      },
+      {
+       "t": ": https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_0851_2022.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Costa Rica",
+       "b": 1
+      },
+      {
+       "t": ": https://www.binasss.sa.cr/opac-ms/media/digitales/Gesti%c3%b3n%20Integral%20de%20los%20Residuos%20Electr%c3%b3nicos.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "CY",
+       "b": 1
+      },
+      {
+       "t": ": https://www.cylaw.org/KDP/data/2015_1_73.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "CZ",
+       "b": 1
+      },
+      {
+       "t": ": https://www.zakonyprolidi.cz/cs/2020-542"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "DE",
+       "b": 1
+      },
+      {
+       "t": ": https://www.gesetze-im-internet.de/elektrog_2015/BJNR173910015.html · https://www.gesetze-im-internet.de/elektrog_2015/__17.html · https://www.gesetze-im-internet.de/elektrostoffv/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "DK",
+       "b": 1
+      },
+      {
+       "t": ": https://www.retsinformation.dk/eli/lta/2025/942"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Dominican Republic",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/dom218394.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ecuador",
+       "b": 1
+      },
+      {
+       "t": ": https://www.ambiente.gob.ec/wp-content/uploads/downloads/2022/07/Acuerdo-Ministerial-Nro.-MAATE-2022-067.pdf · http://suiadoc.ambiente.gob.ec/documents/10179/249439/AM+191+pdf_txt.pdf · https://www.ambiente.gob.ec/wp-content/uploads/downloads/2018/08/Acuerdo-190-2013-Post-Consumo-Equipos-Electricos-y-Electronicos.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "EE",
+       "b": 1
+      },
+      {
+       "t": ": https://www.riigiteataja.ee/akt/113032019103"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "ES",
+       "b": 1
+      },
+      {
+       "t": ": https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ethiopia",
+       "b": 1
+      },
+      {
+       "t": ": https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "EU",
+       "b": 1
+      },
+      {
+       "t": ": https://eur-lex.europa.eu/eli/dir/2012/19/2024-04-08/eng · https://eur-lex.europa.eu/eli/dir/2024/884/oj/eng · https://eur-lex.europa.eu/eli/dir/2011/65/2026-07-01/eng"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "FI",
+       "b": 1
+      },
+      {
+       "t": ": https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/188"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "FR",
+       "b": 1
+      },
+      {
+       "t": ": https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/ · https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite · https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041553759"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Georgia",
+       "b": 1
+      },
+      {
+       "t": ": https://matsne.gov.ge/ka/document/view/4877952/4"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ghana",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/gha205550.pdf · https://faolex.fao.org/docs/pdf/gha206927.pdf · https://faolex.fao.org/docs/pdf/gha232276.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "GR",
+       "b": 1
+      },
+      {
+       "t": ": https://www.e-nomothesia.gr/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "HR",
+       "b": 1
+      },
+      {
+       "t": ": https://narodne-novine.nn.hr/clanci/sluzbeni/full/2023_10_124_1717.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "HU",
+       "b": 1
+      },
+      {
+       "t": ": https://njt.jog.gov.hu/jogszabaly/2023-80-20-22 · https://njt.jog.gov.hu/jogszabaly/2023-8-20-8Y"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Indonesia",
+       "b": 1
+      },
+      {
+       "t": ": https://setkab.go.id/inilah-pp-27-2020-tentang-pengelolaan-sampah-spesifik/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "IE",
+       "b": 1
+      },
+      {
+       "t": ": https://www.irishstatutebook.ie/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Israel",
+       "b": 1
+      },
+      {
+       "t": ": https://he.wikisource.org/wiki/חוק_לטיפול_סביבתי_בציוד_חשמלי_ואלקטרוני_ובסוללות"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "India",
+       "b": 1
+      },
+      {
+       "t": ": https://andamannicobar.gov.in/admin-pannel/pressupload/1780374771_The E-Waste(Management) Rules-2022.pdf · https://eprewaste.cpcb.gov.in/assets/PDF/EC-Guidelines-under-E-Waste-Management-Rules-2022-25.08.25.pdf.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Iceland",
+       "b": 1
+      },
+      {
+       "t": ": https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/raftaeki · https://www.skatturinn.is/fagadilar/tollamal/hugbunadarhus/tilkynningar-til-hugbunadarhusa/breytingar-a-tollskra-adflutningsgjoldum-og-fleira-sem-tekur-gildi-1.-januar-2026"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "IT",
+       "b": 1
+      },
+      {
+       "t": ": https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014-03-14;49"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Japan",
+       "b": 1
+      },
+      {
+       "t": ": https://laws.e-gov.go.jp/law/410CO0000000378 · https://laws.e-gov.go.jp/law/403CO0000000327 · https://laws.e-gov.go.jp/law/425CO0000000045"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Kenya",
+       "b": 1
+      },
+      {
+       "t": ": https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf · https://nema.go.ke/wp-content/uploads/2025/11/ELECTRICAL-AND-ELECTRONIC-WASTE-MANAGEMENT-REGULATIONS-2025-FOR-PUBLICATION-min.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Cambodia",
+       "b": 1
+      },
+      {
+       "t": ": https://data.opendevelopmentcambodia.net/km/dataset/8718dd32-14bb-4ec3-80eb-19e473ab6e62/resource/7970f73d-3c0d-42dd-a010-e72def1303e9/download/prakas_no.-2196__18.03.2025.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "South Korea",
+       "b": 1
+      },
+      {
+       "t": ": https://www.law.go.kr/LSW/lsInfoP.do?lsNm=전기ㆍ전자제품및자동차의자원순환에관한법률시행령"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Kazakhstan",
+       "b": 1
+      },
+      {
+       "t": ": https://zakon.uchet.kz/rus/docs/V2200030484"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Sri Lanka",
+       "b": 1
+      },
+      {
+       "t": ": https://www.documents.gov.lk/view/bill/2026/5/32-2026_E.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "LT",
+       "b": 1
+      },
+      {
+       "t": ": https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.241701/asr · https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.2493/asr"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "LU",
+       "b": 1
+      },
+      {
+       "t": ": https://legilux.public.lu/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "LV",
+       "b": 1
+      },
+      {
+       "t": ": https://likumi.lv/ · https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Moldova",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/mol178565.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Montenegro",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/mne230606.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "North Macedonia",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/mac209472.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "MT",
+       "b": 1
+      },
+      {
+       "t": ": https://legislation.mt/eli/ln/2026/163/eng"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Mexico",
+       "b": 1
+      },
+      {
+       "t": ": https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013 · https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026 · https://www.gob.mx/cms/uploads/attachment/file/774044/Criterios_SEMARNAT-07-029_y_RAEE_07.10.22.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Malaysia",
+       "b": 1
+      },
+      {
+       "t": ": https://www.doe.gov.my/wp-content/uploads/2021/08/Environmental_Quality_Scheduled_Wastes_Regulations_2005_-_P.U.A_294-2005.pdf · https://ewaste.doe.gov.my/faq/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Nigeria",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/nig225823.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "NL",
+       "b": 1
+      },
+      {
+       "t": ": https://zoek.officielebekendmakingen.nl/stcrt-2026-23305.html · https://zoek.officielebekendmakingen.nl/stb-2026-339.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "NO",
+       "b": 1
+      },
+      {
+       "t": ": https://lovdata.no/dokument/SF/forskrift/2004-06-01-930/KAPITTEL_1"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New Zealand",
+       "b": 1
+      },
+      {
+       "t": ": https://gazette.govt.nz/notice/id/2020-go3343"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Peru",
+       "b": 1
+      },
+      {
+       "t": ": https://www.gob.pe/institucion/minam/informes-publicaciones/1503643-regimen-especial-de-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos · https://cdn.www.gob.pe/uploads/document/file/7911255/6660193-proyecto-decreto-supremo-aprueba-regimen-especial-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos-raee.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Philippines",
+       "b": 1
+      },
+      {
+       "t": ": https://www.emb.gov.ph/wp-content/uploads/2018/06/dao-2013-22.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "PL",
+       "b": 1
+      },
+      {
+       "t": ": https://api.sejm.gov.pl/eli/acts/DU/2015/1688/text.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "PT",
+       "b": 1
+      },
+      {
+       "t": ": https://diariodarepublica.pt/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "RO",
+       "b": 1
+      },
+      {
+       "t": ": https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:32012L0019 · https://www.ecotic.ro/wp-content/uploads/2026/06/OUG-196.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Serbia",
+       "b": 1
+      },
+      {
+       "t": ": https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara.html · https://www.paragraf.rs/propisi/zakon_o_upravljanju_otpadom.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Rwanda",
+       "b": 1
+      },
+      {
+       "t": ": https://rwandalii.org/akn/rw/officialGazette/government-gazette/2018-07-30/31/mul@2018-07-30 · https://www.rura.rw/fileadmin/Documents/ICT/Laws/Draft_regulation_for_the_management_of_waste_from_electrical_and_electronic_equipment_.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Saudi Arabia",
+       "b": 1
+      },
+      {
+       "t": ": https://www.uqn.gov.sa/details?p=18289 · https://saso.gov.sa/en/Laws-And-Regulations/Technical_regulations/Documents/TR-Restriction-of-hazardous-Substance-in-Electrical-and-Electronic-Equipment-V2.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "SE",
+       "b": 1
+      },
+      {
+       "t": ": https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20221276-om-producentansvar-for_sfs-2022-1276/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Singapore",
+       "b": 1
+      },
+      {
+       "t": ": https://www.nea.gov.sg/service-and-information/waste-management/waste-minimisation-recycling/epr-system · https://www.nea.gov.sg/media/news/news/index/new-nationwide-e-waste-management-system-kicks-in-on-1-july-2021"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "SI",
+       "b": 1
+      },
+      {
+       "t": ": https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3096/sklep-o-dolocitvi-delezev-izpolnjevanja-obveznosti-za-katere-morajo-proizvajalci-elektricne-in-elektronske-opreme-za-leto-2025-zagotoviti-zbiranje-in-obdelavo-odpadne-elektricne-in-elektronske-opreme"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "SK",
+       "b": 1
+      },
+      {
+       "t": ": https://static.slov-lex.sk/static/SK/ZZ/2015/79/20260101.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Thailand",
+       "b": 1
+      },
+      {
+       "t": ": https://www.onep.go.th/?p=101017 · https://www.pcd.go.th/wp-content/uploads/2021/04/pcdnew-2021-04-23_03-20-34_060056.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "TR",
+       "b": 1
+      },
+      {
+       "t": ": https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-1.htm · https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf · https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-2.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Taiwan",
+       "b": 1
+      },
+      {
+       "t": ": https://www.rootlaw.com.tw/Attach/L-Doc/A040300061024100-1150805-1000-001.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Tanzania",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/tan215574.pdf · https://tanzlii.org/en/akn/tz/act/gn/2024/886/eng@2024-11-01"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ukraine",
+       "b": 1
+      },
+      {
+       "t": ": https://me.gov.ua/Documents/Print/b6e9aba5-4a9f-4ae0-a565-71ee71d5f7ce?lang=uk-UA"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Uganda",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/uga203454.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "UK",
+       "b": 1
+      },
+      {
+       "t": ": https://www.legislation.gov.uk/uksi/2013/3113/contents · https://www.legislation.gov.uk/uksi/2025/910/made · https://www.gov.uk/government/consultations/electrical-waste-reforming-the-producer-responsibility-system/outcome/summary-of-responses-and-government-response"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "US",
+       "b": 1
+      },
+      {
+       "t": ": https://www.acquisition.gov/far/part-23"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Arkansas",
+       "b": 1
+      },
+      {
+       "t": ": https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2F&file=676.pdf&ddBienniumSession=2023%2F2023R"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "California",
+       "b": 1
+      },
+      {
+       "t": ": https://calrecycle.ca.gov/electronics/recyclingfee/ · https://cdtfa.ca.gov/taxes-and-fees/covered-electronic-waste-recycling-fee/ · https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&title=&part=3.&chapter=6.&article="
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Colorado",
+       "b": 1
+      },
+      {
+       "t": ": https://cdphe.colorado.gov/hm/info-landfill-operators-waste-haulers-electronic-waste · https://leg.colorado.gov/bills/hb24-1121"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Connecticut",
+       "b": 1
+      },
+      {
+       "t": ": https://www.cga.ct.gov/current/pub/chap_446n.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "District of Columbia",
+       "b": 1
+      },
+      {
+       "t": ": https://code.dccouncil.gov/us/dc/council/code/sections/8-1041.04 · https://code.dccouncil.gov/us/dc/council/code/sections/8-1041.07"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Hawaii",
+       "b": 1
+      },
+      {
+       "t": ": https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0339D/HRS_0339D-0022.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Illinois",
+       "b": 1
+      },
+      {
+       "t": ": https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-5.htm · https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-83.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Indiana",
+       "b": 1
+      },
+      {
+       "t": ": https://www.in.gov/idem/recycle/indiana-e-cycle/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Kansas",
+       "b": 1
+      },
+      {
+       "t": ": https://kssos.org/publications/sessionlaws/2026/Chapter-99-HB-2700.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Maryland",
+       "b": 1
+      },
+      {
+       "t": ": https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gen§ion=9-1728&enactments=false"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Maine",
+       "b": 1
+      },
+      {
+       "t": ": https://legislature.maine.gov/statutes/38/title38sec1610.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Michigan",
+       "b": 1
+      },
+      {
+       "t": ": https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-324-17303"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Minnesota",
+       "b": 1
+      },
+      {
+       "t": ": https://www.revisor.mn.gov/statutes/cite/115A.1314 · https://www.revisor.mn.gov/statutes/cite/115A.9565 · https://www.revisor.mn.gov/statutes/cite/325E.72"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Missouri",
+       "b": 1
+      },
+      {
+       "t": ": https://revisor.mo.gov/main/OneSection.aspx?section=260.1053"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "North Carolina",
+       "b": 1
+      },
+      {
+       "t": ": https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.134.html · https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.135.html · https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.10.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New Hampshire",
+       "b": 1
+      },
+      {
+       "t": ": https://gc.nh.gov/rsa/html/X/149-M/149-M-27.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New Jersey",
+       "b": 1
+      },
+      {
+       "t": ": https://pub.njleg.gov/bills/2016/PL16/87_.HTM · https://www.nj.gov/dep/dshw/ewaste/legislation.html · https://pub.njleg.gov/Bills/2024/AL25/211_.HTM"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New York",
+       "b": 1
+      },
+      {
+       "t": ": https://www.nysenate.gov/legislation/laws/ENV/27-2601 · https://www.nysenate.gov/legislation/laws/GBS/399-NN · https://www.nysenate.gov/legislation/bills/2025/A3058"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Oklahoma",
+       "b": 1
+      },
+      {
+       "t": ": https://oklahoma.gov/deq/divisions/land-protection/sust-materials-management/recycling/electronics-recycling/ocera.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Oregon",
+       "b": 1
+      },
+      {
+       "t": ": https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3220/Enrolled · https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1596/Enrolled"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Pennsylvania",
+       "b": 1
+      },
+      {
+       "t": ": https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2010&ActNum=0108.&SessInd=0"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Rhode Island",
+       "b": 1
+      },
+      {
+       "t": ": https://webserver.rilegislature.gov/Statutes/TITLE23/23-24.10/23-24.10-3.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "South Carolina",
+       "b": 1
+      },
+      {
+       "t": ": https://www.scstatehouse.gov/code/t48c060.php"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Texas",
+       "b": 1
+      },
+      {
+       "t": ": https://capitol.texas.gov/tlodocs/80R/billtext/html/HB02714F.htm · https://capitol.texas.gov/tlodocs/82R/billtext/html/SB00329F.htm · https://capitol.texas.gov/tlodocs/89R/billtext/html/HB03229F.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Utah",
+       "b": 1
+      },
+      {
+       "t": ": https://le.utah.gov/xcode/Title19/Chapter6/C19-6-S1202_2025050720250507.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Virginia",
+       "b": 1
+      },
+      {
+       "t": ": https://law.lis.virginia.gov/vacode/title10.1/chapter14/section10.1-1425.27/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Vermont",
+       "b": 1
+      },
+      {
+       "t": ": https://legislature.vermont.gov/statutes/section/10/166/07551"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Washington",
+       "b": 1
+      },
+      {
+       "t": ": https://app.leg.wa.gov/RCW/default.aspx?cite=70A.500.020 · https://app.leg.wa.gov/RCW/default.aspx?cite=70A.510&full=true · https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bill%20Reports/House/1483-S.E%20HBR%20FBR%2025.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Wisconsin",
+       "b": 1
+      },
+      {
+       "t": ": https://docs.legis.wisconsin.gov/statutes/statutes/287/ii/17 · https://docs.legis.wisconsin.gov/statutes/statutes/287"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "West Virginia",
+       "b": 1
+      },
+      {
+       "t": ": https://code.wvlegislature.gov/22-15A-25/ · https://code.wvlegislature.gov/22-15A-22/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Uruguay",
+       "b": 1
+      },
+      {
+       "t": ": https://www.impo.com.uy/bases/decretos-reglamento/292-2024"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Vietnam",
+       "b": 1
+      },
+      {
+       "t": ": https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "South Africa",
+       "b": 1
+      },
+      {
+       "t": ": https://www.gov.za/sites/default/files/gcis_document/202011/43880gon1185.pdf · https://www.gov.za/sites/default/files/gcis_document/202011/43881gon1186.pdf · https://www.gov.za/sites/default/files/gcis_document/202011/43879gon1184.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Zambia",
+       "b": 1
+      },
+      {
+       "t": ": https://faolex.fao.org/docs/pdf/zam228997.pdf · https://faolex.fao.org/docs/pdf/zam225022.pdf"
+      }
+     ]
+    ]
+   ]
+  }
+ ]
+};

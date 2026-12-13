@@ -26,8 +26,16 @@ export const TRANSIT_META: DeepDiveMeta = {
  "published": "2026-12-09"
 };
 
+export const ELECTRONICS_META: DeepDiveMeta = {
+ "slug": "electronics",
+ "title": "Electronics: product and material deep dive",
+ "short": "Electronics and e-waste",
+ "description": "Which take-back laws, recycling fees and hazardous-substance rules reach which electronic products in 189 jurisdictions, from TVs and laptops to phones, appliances, solar panels, vapes and e-bikes, and how each market draws its scope, with dates to 2030.",
+ "published": "2026-12-12"
+};
+
 /** Every published product deep dive, newest first. */
-export const DEEP_DIVES: DeepDiveMeta[] = [CUPS_META, TRANSIT_META, BAGS_META];
+export const DEEP_DIVES: DeepDiveMeta[] = [ELECTRONICS_META, CUPS_META, TRANSIT_META, BAGS_META];
 
 export const deepDiveHref = (d: Pick<DeepDiveMeta, 'slug'>) => `/deep-dives/${d.slug}/`;
 

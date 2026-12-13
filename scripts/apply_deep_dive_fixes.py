@@ -23,6 +23,7 @@ import asyncio
 import datetime
 import glob
 import json
+import os
 import re
 from pathlib import Path
 
@@ -44,7 +45,8 @@ CHARGE_FIELDS = {"label", "line_type", "payer", "payee_name", "basis", "amount",
 DATE_FIELDS = {"status_date", "effective_date", "effective_from", "effective_to", "deadline_date"}
 MATERIALS_BY_DIVE = {"cups": ["plastic_packaging", "paper_packaging"],
                      "bags": ["plastic_packaging", "paper_packaging"],
-                     "transit": ["plastic_packaging", "paper_packaging", "metals"]}
+                     "transit": ["plastic_packaging", "paper_packaging", "metals"],
+                     "electronics": ["electronics"]}
 TODAY = datetime.date.today()
 
 
@@ -397,7 +399,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("cmd", choices=["collect", "plan", "apply"])
     ap.add_argument("--batch", required=True)
-    ap.add_argument("--dsn")
+    ap.add_argument("--dsn", default=os.environ.get("DEEP_DIVE_DSN"), help="or set DEEP_DIVE_DSN, which keeps the password out of argv")
     ap.add_argument("--groups", default="*", help="collect only verify files matching <groups>_result.json")
     a = ap.parse_args()
     if a.cmd == "collect":

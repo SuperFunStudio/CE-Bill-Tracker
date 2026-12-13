@@ -304,7 +304,17 @@
    ]
   },
   "tried": "RIS §§ 13j-13m read 2026-12-10 (still in force, no end date). Did not check ARA tariff for a bag-specific line.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "AWG 2002 § 13j bans placing plastic carrier bags on the market from 2020-01-01 (prod has this), but prod omits the § 13k exemptions (home-compostable very lightweight bags mainly from renewable raw materials; reusable bags of plastic fabric with sewn seams and handles), the § 13l stock sell-off to 2020-12-31, and the § 13m annual bag-count report by 15 March; paper bags face no national bag rule, so nothing more is needed there.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "AU",
@@ -347,7 +357,17 @@
    ]
   },
   "tried": "No federal bag rule: bag bans are state/territory law. Federal packaging reform (mandatory packaging design standards) was under consultation; no bill passed a chamber found (not searched further).",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Australia has no federal carryout-bag rule; the two bag laws keyed to national 'AU' (108643 NSW, 108640 QLD) are state Acts and are re-keyed in the AU-NSW and AU-QLD items; two more state Acts in the same slice are also keyed 'AU' by their own source URLs (108642 NSW WARR Act 2001, 108641 Tasmania Container Refund Scheme Act 2022).",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "AU-ACT",
@@ -448,7 +468,24 @@
    ]
   },
   "tried": "legislation.nsw.gov.au returns 403 to automated fetches; ban facts from NSW EPA 'About the bans' (key facts). Plastics Plan 2.0 (EPA, updated 2026-10-28) lists a phase-out of plastic bags with handles of any thickness and plastic-bag disposal labelling for 2028, by future regulation with an 18-month transition; NOT counted: the Environmental Legislation Amendment (Plastic Reduction and Container Recycling) Act 2026 (passed 2026-10-22, assent reported 2026-10-28) contains no bag provision in its first print (it adds reusable-cup duties), and no draft bag regulation with a date is published. Re-check in 2027.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Bill 108643 is the NSW Plastic Reduction and Circular Economy Act 2021 (NSW Act No 31 of 2021; its source_url is legislation.nsw.gov.au) but is stored with state 'AU'; the NSW EPA confirms the 35 micron lightweight bag ban (since 2022-06-01) applies even to biodegradable, compostable and bio-plastic bags, which the extracted ban item does not say.",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://legislation.nsw.gov.au/view/html/inforce/current/act-2021-031",
+    "settles": "verbatim Sch 1 cl 2 definition of lightweight plastic bag (whether 'plastic' expressly includes biodegradable/compostable) and the assent date (status_date is stored as year-only 2021-01-01)",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "AU-NT",
@@ -570,7 +607,17 @@
    ]
   },
   "tried": "Act and Regulation read in full at legislation.qld.gov.au XML. 2018-07-01 start date from the 2017 amendment's known commencement; not re-read in the commencement notice.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Bill 108640 is Queensland's Waste Reduction and Recycling Act 2011 (legislation.qld.gov.au act-2011-031) stored with state 'AU'; its bag ban (ss 99B, 99D, inserted by Act 2017 No. 31) commenced 2018-07-01, not year-only 2018; and Regulation 2023 s 28 (in force 2023-09-01) extends the ban to 35 micron+ carry bags that fall short on recycled content and durability, which prod lacks.",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "AU-SA",
@@ -1123,7 +1170,29 @@
    ]
   },
   "tried": "Read Walloon AGW 2017 (wallex), VLAREMA and Walloon decree texts via prod /text; CRB advice PDF on annulment. ejustice blocked automated fetches, so Brussels Brudalex text, Flemish commencement date and whether the 2024 federal KB was adopted are unconfirmed. Searches: VLAREMA draagtassen; Brudalex sacs; KB lichte plastic draagtassen. Brussels details from Bruxelles Environnement leaflet (2018). Search for a 2024/2025 federal KB in the Moniteur found nothing.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Both bag rules on prod bills are mis-coded. Flanders VLAREMA 5.3.11.1 (in force 2019-06-17) bans giving away lightweight single-use plastic bags free at retail and requires the per-bag price to be shown; Walloon Decree art. 27 (in force 2023-08-10) bans light and very light plastic bags as service packaging. Three things are missing: the base Walloon AGW of 6 July 2017 (60 micron/20-use reusable test; compostable bio-based exceptions at 40%, rising to 60% in 2025), the Brussels lightweight-bag ban (2018-09-01, with exceptions to 2029-12-31), and the federal KB of 9 Dec 2021, annulled by Council of State judgment 258.384 of 11 Jan 2024. The replacement bag KB (117397) is not confirmed as adopted.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.ejustice.just.fgov.be/ (JUSTEL: Arrete du Gouvernement de la Region de Bruxelles-Capitale du 1er decembre 2016 relatif a la gestion des dechets)",
+    "settles": "Brudalex article numbers and exact start of the 2017 Brussels checkout-bag ban (JUSTEL rejected automated requests)",
+    "group": "b2_eu_b"
+   },
+   {
+    "url": "https://www.ejustice.just.fgov.be/ (search: koninklijk besluit plastic draagtassen voor eenmalig gebruik, 2024-2026)",
+    "settles": "Whether the re-issued federal bag KB (117397) was adopted and published, and the original 2023-01-17 federal ban date",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "BG",
@@ -1227,7 +1296,17 @@
    ]
   },
   "tried": "FAOLEX PDF of SG 91/2021 read in full for 'торбич'. Did not check whether the Waste Management Act still carries a separate bag ban or any 2025-2026 amendment (euro conversion from 2026-01-01 does not affect bags since no per-bag charge remains).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "PMS 354/2021 (114736) bans thin plastic bags under 25 microns (Annex 1 Part B item 10, via art. 3), and its § 1 removes the per-bag product fee and replaces it with a monthly bag declaration from 2022-01-01. Neither is a structured item in prod. The claimed 'error' is not one: the BGN 0.05-0.40 ladder deadlines and charges 1483-1492/22597-22600 are already labelled as cups and food containers, not bags.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "BH",
@@ -2155,7 +2234,17 @@
    ]
   },
   "tried": "bclaws.gov.bc.ca returned 502 on every URL today, so the regulation text was not read; rules taken from the Ministry's regulation pages (gov.bc.ca/.../plastics/supwpr and /business) and the shopping-bags factsheet. Vancouver (over 500k): its own shopping-bag by-law (plastic bag ban, paper $0.25 / reusable $2 minimums since 2022-2023) is being removed in two phases per the city's 'single-use items' page title; page blocked (403) so current status unverified; provincial rule now governs. Victoria (capital): 2018 checkout bag bylaw was struck down by the BC Court of Appeal (2019); later bylaw not checked; provincial rule governs.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "B.C. Reg. 254/2023 Part 3 (in force 2024-07-15) bars businesses from handing out any bag for carrying goods except recycled paper bags (at least 40% recycled, labelled) sold for at least $0.25 and reusable bags (100 machine washes) sold for at least $2.00. Customers must be offered their own-bag option and the charge goes on the receipt. Food-service delivery and drive-through paper bags may be free, but takeout is not exempt. Prod 128164 holds none of this. Recycle BC's 2027 bag lines are missing: LDPE/HDPE film carry-out bags 169 c/kg, kraft point-of-sale bags 79 c/kg, PLA/PHA/PHB carry-out bags 102 c/kg; the 2026 PLA line is 101 c/kg. The 2026 film (184) and kraft (77) values match prod 22942 and 22932.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "CA-MB",
@@ -3352,7 +3441,29 @@
    ]
   },
   "tried": "Searched (Chinese) for a 2026 / 15th Five-Year plastic plan: none found. Shanghai, Beijing and Guangzhou city rules implement the national 80号 phases and are not listed separately. Hainan effective date is from secondary sources; the Hainan regulation text was not fetched. Reuse verdict partial: the paid-use rule and the promotion of cloth bags push reuse, but there is no own-bag duty or deposit.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Confirmed that the two core national bag instruments are absent from prod: NDRC/MEE 发改环资〔2020〕80号 (0.025 mm ultra-thin bag ban; city-tier non-degradable bag ban naming takeaway, end-2020/2022/2025) and MOFCOM/NDRC/SAIC Order 2008 No. 8 (paid use of bags at supermarkets, malls and markets from 2008-06-01); the Hainan ban and the Solid Waste Law Art. 69 reporting duty and in-force date could not be read from an official text.",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://flk.npc.gov.cn/detail2.html?ff808081729c65d801729d455fad04be",
+    "settles": "Solid Waste Law (2020 revision) Art. 69 reporting duty wording and the in-force date (expected 2020-09-01) to replace 108440's year-only ban date and empty effective_date",
+    "group": "b2_asia_africa_oceania"
+   },
+   {
+    "url": "Hainan Provincial People's Congress Standing Committee gazette (www.hainanpc.net), 2019-12-31 session",
+    "settles": "official text of 海南经济特区禁止一次性不可降解塑料制品规定 (reported adopted 2019-12-31, in force 2020-12-01): bag ban scope, biodegradable-bag marking and traceability code; then add as a provincial bill (CN-HI or the project's Hainan code)",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "CO",
@@ -3443,7 +3554,24 @@
    ]
   },
   "tried": "Read DIAN Circular 000005/2025 (2026 rate certificate), DIAN Concepto 6073/2026, prod 111338 compliance_details. One Spanish search for the 2026 rate. Ley 2277 packaging tax (128160) may also reach plastic bags sold as packaging but was not re-checked for bags.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Colombia's national consumption tax on plastic bags (ET art. 512-15, from Ley 1819/2016 art. 207) is COP 73 per bag for 2026 (DIAN Circular 000005 of 2025-12-16, CPI-indexed yearly), and prod has neither a law nor a charge row for it. Certified reusable bags are excluded from the tax if they last 125 uses over 50 m at rated load, can be cleaned, and are labelled with the no-tax legend (Decreto 1625/2016 art. 1.5.6.3.2, ONAC lab plus ANLA certificate valid one year). The Ley 2232 bag ban (111338, 2024-07-08) is correct in prod.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr019.html (ET arts. 512-15/512-16; exact page unknown)",
+    "settles": "Taxpayer and collector of the bag tax (sujeto pasivo, responsables), whether restaurants and delivery are covered, and the Ley 1819/2016 dates.",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "CR",
@@ -3571,7 +3699,17 @@
    ]
   },
   "tried": "Text of the 2020 draft amending regulations (parliament.cy) read: it replaces Reg. 5(a) with a supply ban and deletes Reg. 5(b). The adopted KDP 68/2022 PDF (cylaw.org) and the gazette (mof.gov.cy) were unreachable (403/timeout), so the adopted wording and commencement date are unconfirmed. Search: 'Κ.Δ.Π. 68/2022 λεπτή πλαστική σακούλα'. Search 'Cyprus ban thin plastic carrier bags...': Cyprus Mail 2023-02-18 confirms enforcement date and that delivery orders are covered (secondary).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "KDP 68/2022 (Official Gazette 5669, 18 Feb 2022, in force one year after publication, i.e. 2023-02-18) replaced KDP 375/2017 reg. 5(a). Sellers may no longer supply thin plastic carrier bags at points of sale at all; the EUR 0.05 minimum charge in reg. 5(b) was deleted, and oxo-degradable carrier bags are banned. Prod's charge 473 is already expired at 2023-02-17, but 114742 still shows only the 2018 no-free rule, and KDP 68/2022 is not in prod.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "CZ",
@@ -3640,7 +3778,17 @@
    ]
   },
   "tried": "zakonyprolidi.cz consolidated Act 477/2001 (version 1 Dec 2025, read in full for 'taška'); prod API search 'taška'; EKO-KOM fee rows have no bag line. Did not check e-Sbírka for a 2026 PPWR adaptation act.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Prod's Packaging Act 108437 has no extracted bag duties, but the current consolidated text (version of 1 Dec 2025, still the latest shown) requires plastic carrier bags to be provided at the point of sale for at least their acquisition cost, very lightweight bags (≤15 µm, hygiene or loose food) exempt (§ 3(3)), with fines up to CZK 500,000 (§ 44(5), § 45(1)(b)), and lists plastic carrier bags in Annex 4 Part C point 3 (SUP producer costs); no PPWR replacement act is in force, only the 2024 draft 117381.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "DE",
@@ -3736,7 +3884,17 @@
    ]
   },
   "tried": "gesetze-im-internet VerpackDG § 12 and EWKFondsV § 2 read 2026-12-10. Municipal packaging taxes (Tübingen etc.) not counted: cities below 500k and bags not taxed per prior cups dive.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "EWKFondsV § 2 rates are unchanged (3.801 EUR/kg lightweight carrier bags; 0.876 EUR/kg 'Tüten und Folienverpackungen', which EWKFondsG Anlage 1 Nr. 2 defines as flexible bags/wrappers holding food for immediate consumption, i.e. not carrier bags) and prod stores each bag rate twice (per-kg curated + per-tonne extracted); the future deadlines on repealed VerpackG 108217 should move to VerpackDG 113142 where VerpackDG carries them (§ 45 recycled content, § 42 quotas), while the 2029 90% bottle collection and 2030 70% overall target are PPWR/EU targets, not VerpackDG.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "DK",
@@ -3833,7 +3991,17 @@
    ]
   },
   "tried": "retsinformation PDFs for LBK 1093/2024, LBK 361/2025, BEK 1146/2025, BEK 851/2026 read. plastikviden.dk (takeaway guidance) refused connection, so takeout coverage rests on the statute's 'salgssteder' wording.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "The DKK 4 minimum bag price now sits in BEK 851/2026 § 10 (in force 2026-10-15, repealing BEK 1146/2025); prod's Environmental Protection Act record is the 2019 consolidation without § 51a, whose current text (LBK 1093/2024) bans free bags (stk. 1-2) and bans plastic bags under 30 µm from 2021-01-01 (stk. 3-4); emballageafgiftsloven § 2b taxes bags of ≥5 l at DKK 33.39/kg paper and DKK 73.46/kg plastic, which prod holds only as an unextracted bill (128178).",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "DO",
@@ -4087,7 +4255,24 @@
    ]
   },
   "tried": "Read SRI resolutions NAC-DGERCGC20-00000033 (collection rules), NAC-DGERCGC23-00000038 (2024 rate USD 0.08) and NAC-DGERCGC25-00000040 (2026 rate USD 0.08); prod 113987 details. Reduced/exempt rate details from LRTI art. 82 not read directly.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Ecuador charges an ICE (special consumption tax) of USD 0.08 per plastic bag for fiscal year 2026 (SRI Resolution NAC-DGERCGC25-00000040, LRTI art. 82 Grupo V, CPI-adjusted each December), and prod holds no row or law for it; the plastics law 113987 is in prod, but the deadline table lacks its bag steps (24 months = 2022-12-21: carrier bags without minimum recycled content and oxo-fragmentable bags; 36 months = 2023-12-21: all single-use bags and wrappers without minimum recycled content) and the transition rule that bags may not be free (charge at least unit cost).",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.sri.gob.ec (Resolución NAC-DGERCGC20-00000033, ICE fundas plásticas rules)",
+    "settles": "Who collects the bag ICE (establishments as agentes de percepción, incl. franchisors/franchisees), declaration mechanics, and whether restaurants/delivery are in scope.",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "EE",
@@ -4162,7 +4347,17 @@
    ]
   },
   "tried": "EMTA excise page read. Riigi Teataja is now a JS app; its API returned metadata for the 2019 redaction but I could not retrieve the current PakS text, so any 2021-2026 change to § 5(2) is unverified.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Prod's Packaging Act 108418 is the 2019-03-15 to 2020-12-31 redaction (Riigi Teataja status KEHTINUD); the current redaction is RT I 2026-01-07 (akt 107012026023, valid 2026-01-17 to 2027-12-31), which keeps the § 5(2)1 no-free rule for thin (<50 µm) and very thin plastic carrier bags (a mandatory charge, not a sales ban) and adds § 24^2 bag record-keeping; Packaging Excise Duty Act 108419 should point to the current text (116062017021), whose Lisa sets EUR 2.5/kg plastic and EUR 1.2/kg paper, rates prod already holds as charges 1867 and 1869.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "EG",
@@ -4405,7 +4600,17 @@
   "tried": "BOE consolidated text and open-data API for RD 293/2018, Ley 7/2022, RD 1055/2022; AEAT tax page; Ecoembes 2027 PDF (ecoembesempresas.com/es/precios returns 403)",
   "confidence": "high",
   "dive": "bags",
-  "scope": "v2"
+  "scope": "v2",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "RD 293/2018 is in force (BOE consolidated, no amendments, cited by Ley 7/2022 DA 2) and absent from prod. It sets a mandatory charge on plastic bags from 2018-07-01, bans oxo bags and requires 50% recycled content in >=50 micron bags from 2020-01-01, and bans non-compostable light and very light bags from 2021-01-01. Ecoembes 2027 has a 'Bolsas UNE' line at EUR 0.530/kg that is not in prod. The plastic-tax claim is already covered by charge 22521 (EUR 0.45/kg on all non-reusable plastic packaging, bags included). Ley 7/2022's Annex IV Part F(1)(5) puts lightweight bags under SUP EPR, which is a coverage note, not a ban.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "ET",
@@ -4619,7 +4824,17 @@
    ]
   },
   "tried": "Fetched PPWR full text via CELLAR (Art. 3(55)-(59), 25, 34, 70, 71, Annex V). Directive 2019/904 Part E from memory of the text, not re-read.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Confirmed: PPWR Art. 70(1) repeals Directive 94/62/EC from 2026-08-12 without keeping Art. 4(1a), so the Directive 2015/720 bag regime (107334) should no longer read 'enacted'; PPWR Art. 34(1) sets the cap at 40 lightweight plastic carrier bags per capita (or weight equivalent) by 31 Dec 2025 and every 31 Dec after, Art. 34(3) allows instruments on bags of any thickness, Art. 34(5) requires a Commission report by 12 Feb 2032, and Annex V point 3 names bags in the dine-in HORECA restriction. None of these is linked to bags in prod. Rejected or already in prod: 107258 has no percent-null collection_targets row (it has 40-per-person deadline text); the BEMP decisions 107285 and 107600 hold no bag ban items (empty item lists, only excerpts and a covered_products entry); SUP 107261 already lists lightweight carrier bags in covered_products.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "FI",
@@ -4831,7 +5046,24 @@
    ]
   },
   "tried": "Légifrance blocked (403); Décret 2016-379 JO text read from a municipal mirror of the JORF PDF; ministry page ecologie.gouv.fr; prod LTECV text. Searched for fast-food/takeaway coverage of 'sacs de caisse' (nothing found).",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "The checkout-bag ban applied from 2016-07-01, the entry into force of Décret 2016-379 (art. 2), not the LTECV's 2016-01-01. The decree is missing from prod. It defines single-use plastic bags as <50 micron and checkout bags as bags provided at the till, and sets the bio-based ladder 30% (2017), 40% (2018), 50% (2020), 60% (2025), plus marking rules. Whether takeaway or fast-food bags count as 'sacs de caisse' is not settled by the texts read.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000032320654/",
+    "settles": "Current consolidated wording of R.543-72-1/-2 and L.541-15-10 (Legifrance 403 to automated fetch), and any administrative position on takeaway bags as sacs de caisse",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "GE",
@@ -5025,7 +5257,17 @@
    ]
   },
   "tried": "Read Law 4819/2021 arts 77, 79, 85, 92 via prod /text (FEK A' 129/2021) and lawspot art. 6A. JMD 180036/952/2017 (points of sale list) not read.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "The EUR 0.07 per-bag levy now rests on Law 4819/2021 art. 79(2), which covers plastic carrier bags of any wall thickness except biodegradable/compostable ones, is public revenue collected by AADE for EOAN via a quarterly return; art. 79(1) requires EMPA marking and art. 85 sets a 30% recycled-content minimum from 2025-01-01. None of this is structured on 114720, and charge 22638 still cites Law 4496/2017.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "GT",
@@ -5132,7 +5374,29 @@
    ]
   },
   "tried": "ZGO text via prod /text (arts 4, 17, 167, 192). narodne-novine.nn.hr was down for maintenance on 2026-12-10, so the 2023 packaging ordinance (NN 137/2023) bag rules and NN 137/2024 fee table were not re-read. FZOEU draft decisions read.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "ZGO NN 84/21 art. 17(2) bans lightweight plastic carrier bags, except very lightweight ones, from 2022-01-01, and prod lacks it. The EUR 199.08/t bag fee (22843) is not a stale kuna rate: it is the current euro figure in Uredba NN 137/2024 art. 10(1) t.7(l). That figure is transitional, applying until the Fund adopts its art. 3(5) decision. The Fund's 2026 SUP fee decision (EUR 0.20/kg for very light bags) is still only a NACRT draft.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+    "settles": "Official gazette text and publication date of Uredba NN 137/2024 (site was down for maintenance; figure read from zakon.hr consolidation)",
+    "group": "b2_eu_b"
+   },
+   {
+    "url": "https://www.fzoeu.hr/UserDocsImages/Gospodarenje%20otpadom/Odluka%20o%20naknadama%20za%20sakupljanje%20otpadne%20ambala%C5%BEe%2030.4.2026..pdf",
+    "settles": "Whether the Fund has adopted its cl. 3(5) unit-fee decision, which would end the EUR 199.08/t transitional bag rate",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "HU",
@@ -5202,7 +5466,17 @@
    ]
   },
   "tried": "Read 301/2021 (jogtar via prod /text, version 2026-07-01) and Act LXXXV/2011 (jogtar, version 2026-09-27). The MOHU EPR fee 'F' for bags (ministerial decree) not looked up.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Confirmed: Decree 301/2021 § 4(2) bans placing on the market lightweight plastic carrier bags of 15 µm up to under 50 µm unless biodegradable (in force 2021-07-01), and Act LXXXV of 2011 (version from 2026-09-27, which defines bags by reference to PPWR) charges a product fee of HUF 1,900/kg minus the EPR fee F (HUF 500/kg minus F for biodegradable bags), with a HUF 12,000/year flat option up to 75 kg; neither is in prod. Rejected in part: Decree 349/2021 is the SUP decree and not the ban, but it does name lightweight plastic carrier bags in Annex 1 points 5.8 (awareness) and 6.5 (EPR), and its 2029-12-31 date is § 19(8) bringing § 25 into force.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "ID",
@@ -5379,7 +5653,17 @@
    ]
   },
   "tried": "irishstatutebook S.I. 698/2023 read (regs 1-11); Revenue levy page read.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Bill 117415 is the TRIS draft of regulations made as S.I. 698/2023 (signed 2023-12-21, in operation 2024-01-01), which charge EUR 0.22 per plastic carrier bag, except sold bags of 50 microns or more, and exempt very lightweight (<15 micron) bags only when they hold unpackaged cooked food, fresh meat/fish, fruit, confectionery, dairy or ice; charge 22635 still dates from the 2007 regime with no law attached.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "IL",
@@ -5654,7 +5938,24 @@
    ]
   },
   "tried": "Read G.S.R. 571(E) text (FAOLEX IND225108) and the Maharashtra 2018 notification (MPCB PDF); read prod records 118187, 111386, 111387, 118188, 118189, 125675. Karnataka's 2016 all-plastic-bag notification (Bengaluru) and Delhi not re-verified; no national per-bag charge exists (the 2016 rule 15 explicit-pricing scheme was dropped in the 2018 amendment, from memory, not re-read).",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "G.S.R. 571(E) sets the carry-bag floor at 75 µm from 2021-09-30 and 120 µm from 2022-12-31, 60 GSM for non-woven bags from 2021-09-30, and a ten-year notice period for any later bag ban; prod 118187 dates these by year only and lacks the ten-year clause, 111386 still shows the superseded 50 µm floor, and the 2018 Maharashtra notification is absent; but 118187's effective_date is already 2021-08-12 and Category II/IV EPR coverage of carry bags is already in 118188's covered_products.",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://egazette.gov.in (PWM Amendment Rules notified Sep 2021)",
+    "settles": "whether the 2016 rule 4 ban on recycled-plastic carry bags for ready-to-eat food (111386) was relaxed on 2021-09-17, as an earlier note claims",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "IS",
@@ -5907,7 +6208,17 @@
   "tried": "normattiva.it arts. 226-bis and 226-ter, DL 143/2026 (new art. 226-quinquies compostable HORECA packaging; bags not listed); 1 search on MACSI deferral (secondary: ipsoa.it, quotidianopiu.it); CONAI site returns 403, so the CONAI band for shoppers is unverified (prod holds bioplastic EUR 246/t, plastic bands A1.1-C)",
   "confidence": "high",
   "dive": "bags",
-  "scope": "v2"
+  "scope": "v2",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Arts. 226-bis and 226-ter of the Environmental Code are in force (text inserted by DL 91/2017 art. 9-bis, in force 2017-08-13) and are absent from 111431's extracted bans. Art. 226-bis bans lightweight bags unless compostable, sets a reusable thickness/recycled-content grid and forbids free bags; art. 226-ter requires ultralight bags to be compostable and 60% renewable from 2021. The MACSI deferral flag is already in prod on deadline 128181/2027-01-01.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "JM",
@@ -6118,7 +6429,17 @@
    ]
   },
   "tried": "Fetched e-Gov ordinance via prod, MOE guideline PDF (env.go.jp/content/900537320.pdf), March 2026 guideline revision, JCPRA PDF. METI FAQ page returned 403; Japanese search found no METI statement on restaurant takeout, so takeout stays 'partial' (food home delivery is covered per METI briefing FAQ). Reuse partial: the charge is designed to push own bags; no own-bag duty.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "The JCPRA per-kg fees are already in prod (plastic ¥71 FY2026 = 22608, ¥74 FY2027 = 22609; paper ¥27 FY2027 = 22610, ¥17,000/t FY2026 = 23014), but they carry no dates or retailer/bag scope; 107928's details lack the guideline's ¥1 floor and deduct-on-decline rule, the March 2026 labelling relaxation, and the Act's recommendation, publication and order regime (fine up to ¥500,000) for large container users.",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "KE",
@@ -6207,7 +6528,24 @@
    ]
   },
   "tried": "Read LN 181/2024 full text (NEMA PDF) and Gazette Notice 2356/2017 (FAOLEX). Reuse: no reusable-bag standard or own-bag duty found in either text.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "All three leads hold: L.N. 181/2024 (bill 128166) bans any plastic bag (woven or non-woven, any polymer) without NEMA authorisation and sets labelling and 30% recycled-content rules, none of which its details carry; Gazette Notice 2356 of 2017 (the 2017 carrier and flat bag ban) is absent; and the Third Schedule's KES 20,000 and 50,000 tiers are missing beside charge 23013.",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://nema.go.ke/wp-content/uploads/2025/02/AIR-QUALITY-AND-PLASTICS-LN-180-181_.pdf",
+    "settles": "the second, unheaded Third Schedule fee table (5 bands, amounts misaligned in print): what it applies to and which amount goes with which band; check the Kenya Law consolidated version or a corrigendum before adding it",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "KH",
@@ -6382,7 +6720,34 @@
    ]
   },
   "tried": "Read the current Enforcement Rule (efYd 2026-06-22) Annex 2 PDF and Act (efYd 2026-08-20) on law.go.kr. Korean search on the convenience-store bag grace period: 2023-11-07 ministry plan said the grace period ended but fines would not be the focus (news sources). The prior doc's 'allowed to 2028-12-31' was not found in the current Act or Rule. Whether Art. 10(2)1 frees takeout/delivery bags from the restaurant rule is not confirmed by ministry guidance.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Confirmed: the Act's Art. 10(1) biodegradable proviso, Art. 10(2) takeaway/delivery exception and Art. 10-2 bag-proceeds duty, and Enforcement Rule Annex 2 (amended 2025-10-01) bag rules (use ban at large stores, general retail and bakeries; no free bags at restaurants/bars and other wholesale/retail; paper and moist-food bags exempt) are missing from 115774/115789 details; the 2023-11-07 non-enforcement policy and per-kg EPR rates for synthetic-resin bags could not be verified from a primary source.",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.me.go.kr (press release 2023-11-07 on single-use product measures)",
+    "settles": "whether bag fines at convenience stores are formally suspended (policy, not law) and since when",
+    "group": "b2_asia_africa_oceania"
+   },
+   {
+    "url": "https://www.pkg.or.kr (2026 분담금 단가 공지)",
+    "settles": "per-kg EPR contribution rate for synthetic-resin single-use bags and shopping bags (115775 obligated product, no rate in prod)",
+    "group": "b2_asia_africa_oceania"
+   },
+   {
+    "url": "https://www.law.go.kr (시행규칙 2021-11-24 개정 부칙)",
+    "settles": "in-force date of the current Annex 2 bag rows (sweep says 2022-11-24)",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "KW",
@@ -8096,7 +8461,29 @@
    ]
   },
   "tried": "Federal: read LGEC (DOF 2026-01-19; no 'bolsa') and LGPGIR (last reform DOF 2023-05-08; no bag provision); no federal bag ban, charge, tax or bag-specific EPR fee exists, and Cámara initiatives of 2025-04-30 (Gutiérrez Luna et al.) and 2026-03-10 (Morales Rubio) remain in committee. States read at primary source: CDMX, Chiapas, Colima, Durango, Estado de México (municipal transparency copy, last reform 2025-04-11), Guerrero (as quoted in the Congress 2025 record), Jalisco NAE, Morelos (last reform 2026-05-27), Nuevo León (Congress .doc, last reform 2026-12-03), Oaxaca, Puebla, Quintana Roo (PPA communiqué quoting art. 22), Tabasco, Yucatán, Zacatecas. Secondary only (WRI May 2024 Table A, news): Baja California, BCS, Coahuila, Nayarit, Querétaro, SLP, Sinaloa, Sonora, Veracruz (legisver/Justia blocked or not found), Tijuana, Mexicali. Not found or no rule per WRI: Guanajuato (León) has no prohibition; Chihuahua only fiscal incentives; Tamaulipas none; Tlaxcala reform vetoed 2021; Michoacán, Campeche, Aguascalientes, Hidalgo programmes/restrictions unverified. Guadalajara: regidor initiatives only (2022, 2025). Reuse: no state requires a minimum bag charge; Chiapas and Puebla require facilitating own bags; Morelos allows only non-petroleum reusable bags. Mexicali (state capital): a search summary says its 2018 municipal environmental regulation reform bans single-use bags and straws at points of sale; source not opened, so not recorded as a rule. Searches used: 13 of 14.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "The claimed error is wrong: prod 114002 (LGEC) already has effective_date 2026-01-20. Prod also correctly holds no bag rule in federal law. The gap is real, though: no Mexican state bag law is in prod. Checked against official texts: CDMX art. 25 XI BIS (non-compostable bags banned at points of sale from 2020); Nuevo León art. 168 Bis (checkout bag ban, reformed PO 2019-05-10); Puebla art. 40 Bis (restaurants included, reformed 2019-07-12); Yucatán art. 31 XII (DO 2019-06-18, bags with 30% recycled or fast-degrading content exempt); Zacatecas art. 11 (takeout delivery included, from 2022-07-01); Jalisco NAE-SEMADET-010/2019 bag standard. The other states and the Senate minuta are unverified.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://dof.gob.mx (search LGEC Reglamento 2026)",
+    "settles": "Whether the LGEC Reglamento (180-day deadline, about 2026-07-18) has been published; not checked.",
+    "group": "b2_americas"
+   },
+   {
+    "url": "Chiapas, Colima, Durango, Edomex, Guerrero, Morelos, Oaxaca, Quintana Roo, Tabasco and Zapopan sources listed in the sweep's rules",
+    "settles": "These state and municipal bag rules were not verified in this pass. Baja California, BCS, Coahuila, Nayarit, Querétaro, SLP, Sinaloa, Sonora, Veracruz and Tijuana rest only on secondary sources. The Senate LGPGIR minuta (2021-11-18) rests on a news source; the Gaceta del Senado is needed.",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "MY",
@@ -8559,7 +8946,17 @@
    ]
   },
   "tried": "lovdata avfallsforskriften kapittel 7 read in full: no ban, no free-bag ban, no consumption target in the text. Norway meets the EU bag target through the voluntary Handelens Miljøfond levy, which does not count. Produktforskriften § 2b-3 SUP bans do not list bags. No search spent.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Avfallsforskriften chapter 7 (111438) defines plastic carrier bags (§ 7-3 d: plastic bags thinner than 50 µm supplied to consumers at points of sale) and makes plastic-packaging producer responsibility companies report each year before 1 April the number of carrier bags their members placed on the market, split above and below 15 µm (§ 7-16 i); prod's extraction holds neither. Forurensningsloven (111437) has no bag rule, so nothing is needed there.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "NP",
@@ -8970,7 +9367,24 @@
    ]
   },
   "tried": "Read Ley 30884 text (FAOLEX per185435 mirror) and SUNAT orientation page; prod 111349 compliance_details and charge rows checked.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Peru's ICBPER began 2019-08-01 at PEN 0.10 and rose each calendar year to PEN 0.50 from 2023; prod rows 583-587 all wrongly start 2018-12-19, and Ley 30884 is a bag/single-use ban plus tax, not a chemical restriction; the tax is collected by any IGV-registered commercial or service establishment that hands out bags and paid monthly to SUNAT.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://leyes.congreso.gob.pe/Documentos/2016_2021/ADLP/Normas_Legales/30884-LEY.pdf",
+    "settles": "Scanned-image PDF of Ley 30884; OCR would give the verbatim art. 12 and the complementary provision fixing 2019-08-01, which the SUNAT pages restate (gob.pe page returned 418).",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "PG",
@@ -9238,7 +9652,17 @@
   "tried": "api.sejm.gov.pl ELI metadata and texts: packaging act consolidated Dz.U. 2025 poz. 870, fee rate Dz.U. 2019 poz. 1639, SUP fee Dz.U. 2023 poz. 2686; TRIS 2023/0677/PL; no searches used. Restaurant coverage of 'jednostka handlu detalicznego' is not defined in the act.",
   "confidence": "high",
   "dive": "bags",
-  "scope": "v2"
+  "scope": "v2",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Confirmed on all four points: the SUP cost-fee regulation (117409) was adopted as Dz.U. 2023 poz. 2686 (9 Dec 2023, in force 2024-01-01; lightweight carrier bags PLN 0.10/kg, already held as charge 22590); the current act (Dz.U. 2025 poz. 870) makes retail and wholesale outlets charge a recycling fee on plastic carrier bags of every thickness except very lightweight ones and pay it to the voivodeship marshal's account by the 15th of the month after each quarter; the rate is PLN 0.20 per bag from 2019-09-01 (Dz.U. 2019 poz. 1639, held as 22630), so the six null-amount rows are duplicates.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "PT",
@@ -9398,7 +9822,24 @@
   "tried": "Portal das Finanças consolidated Lei 82-D/2014 PDF; APA FAQ on bags (v1.1, Oct 2025) and Lei 77/2019 FAQ; diariodarepublica.pt pages render empty to WebFetch; 1 search (UNILEX sacos muito leves)",
   "confidence": "high",
   "dive": "bags",
-  "scope": "v2"
+  "scope": "v2",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Lei 82-D/2014 ch. V (amended by Lei 82/2023) levies EUR 0.08 per light plastic bag (<=50 micron) and EUR 0.04 per very light bulk-produce bag. The producer or importer pays and must pass it on, itemised on the invoice, and food-contact bags are exempt. UNILEX art. 25(4) bans free checkout bags of any material, including restaurant and delivery bags, from 2021-07-01. Lei 77/2019 bans very light produce bags from 2023-06-01 and requires reusable alternatives from 2022-01-01. Neither law is in prod, and 114715 does not extract art. 25(4).",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_b"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://diariodarepublica.pt/ (Lei n.º 77/2019, de 2 de setembro; republished in DL 78/2021 annex)",
+    "settles": "Official text of Lei 77/2019 arts. 4-5 as republished by DL 78/2021 (dates were read from the APA FAQ)",
+    "group": "b2_eu_b"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "PY",
@@ -9708,7 +10149,17 @@
    ]
   },
   "tried": "ips.pravo.gov.ru Res. 1041 read for group names and rates; one search (ru) to tie OKPD2 22.22.11 'мешки и сумки из полимеров этилена' to a group in Res. 2414 found no list text, so the group link is inferred from group titles. No federal bag ban or customer charge; no Moscow rule known (not searched).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Polyethylene carrier bags (OKPD2 22.22.11.190) sit in List 2414 goods groups 22 (HDPE) and 24 (LDPE). Res. 1041 gives them base eco-fees of 4,421, 4,774 and 4,965 RUB/t for 2025, 2026 and 2027, with a complexity coefficient of 2 for 2025-26 and 3 from 2027. Prod holds these figures in the HDPE/LDPE rows (380-382, 386-388, duplicated by 419-421 and 425-427), but the rows don't name bags and their dates are wrong. The 115885 'error' is only a sweep keyword hit: prod stores no bag duty for it, so nothing needs fixing.",
+    "as_of": "2026-12-10",
+    "group": "b2_uk_tr_ru"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "RW",
@@ -10004,7 +10455,17 @@
   "tried": "riksdagen.se statute pages for SFS 2021:1002 (amended to 2026:1464), 2021:996 (to 2026:688) and 2020:32; data.riksdagen.se .text endpoints timed out; NPA 2026/2027 fee PDF has no bag line (paper and plastic packaging rates only, layout unreadable); no searches used. Sweden has no national ban or mandatory till charge.",
   "confidence": "high",
   "dive": "bags",
-  "scope": "v2"
+  "scope": "v2",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Lag (2020:32) om skatt på plastbärkassar (in force 2020-03-01, tax liability from May 2020; SEK 3 per plastic carrier bag, SEK 0.30 for bags under 15 µm and up to 7 litres; § 3 never amended) was repealed by SFS 2023:802 from 2024-11-01 and is absent from prod; Ordinance 2016:1041 (108296) was repealed by Förordning 2021:996, which applies from 2022-01-01, so its status_date should be 2022-01-01.",
+    "as_of": "2026-12-10",
+    "group": "b2_eu_a"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "SG",
@@ -10611,7 +11072,17 @@
    ]
   },
   "tried": "Resmî Gazete 2026-12-05 SUP regulation and GEKAP Tebliğ 2026/1 (csb.gov.tr text PDF) read; 2021 packaging regulation and the Ministry's 2026 price announcement (Bakan Oluru 23.12.2025) read via alomaliye.com reprints, as no csb.gov.tr copy was found. Two searches (tr) on the 2026 price and restaurant/online coverage. 2027 price not yet announced as far as found.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "All five claims hold. 111442 codes the bag-pricing duty as a sales ban and the 40-bags-per-person state target as a design ban. The Ministry's 2026 fixed bag price of TRY 1.00 (Usul ve Esaslar, Bakan Oluru 23.12.2025) is not a charge row. It covers restaurants and cafes, and sets a 40-micron minimum and a ban on bags of 15 microns or less. GEKAP bag row 22629 has no payer, though the Tebliğ collects it from points of sale. 128179 lacks the bag awareness duty and the 2028-07-01 oxo ban.",
+    "as_of": "2026-12-10",
+    "group": "b2_uk_tr_ru"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "TT",
@@ -10994,7 +11465,17 @@
    ]
   },
   "tried": "UK level: legislation.gov.uk SI 2024/1332 contents (only reg 38 names bags), gov.uk PPT guidance, PackUK 2026/27 fees. No UK-wide bag ban or reuse duty; Environment Act 2021 Sch 9 is an enabling power for single-use item charges only.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "The four nations' charging instruments are missing from prod. The bill adds are filed under UK-ENGLAND, UK-SCOTLAND, UK-WALES and UK-NI so they are not duplicated here. The UK-wide bag rules are already in prod: PPT 2026/27 GBP 228.82/t (22622), PackUK plastic and paper fees (22617, 22621, 23114, 22618), and pEPR bag reporting (108115). Old PPT row 489 shows the wrong rate. 108144 (NI 2020 regs) has no bag duty, only a covered_products mention, so it needs no fix.",
+    "as_of": "2026-12-10",
+    "group": "b2_uk_tr_ru"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "UK-ENGLAND",
@@ -11107,7 +11588,17 @@
    ]
   },
   "tried": "legislation.gov.uk SI 2015/776 arts 2-3 and Sch 2 read (revised). No England bag ban.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "SI 2015/776 (Single Use Carrier Bags Charges (England) Order 2015, made 19 Mar 2015, in force 5 Oct 2015; 10p minimum and all sellers from 21 May 2021 under SI 2021/598) is not a bill in prod. Charge row 22631 is right on amount and date but has no law and no scope: plastic bags with handles of 70 microns or less, all sellers including takeaways, with bags holding only unwrapped food exempt.",
+    "as_of": "2026-12-10",
+    "group": "b2_uk_tr_ru"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "UK-NI",
@@ -11177,7 +11668,17 @@
    "prod_ids": []
   },
   "tried": "legislation.gov.uk NISR 2022/33 and NISR 2013/4 Sch 1 read. No NI bag ban.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "NISR 2013/4 (made 15 Jan 2013, in operation 8 Apr 2013) and the Carrier Bags Act (NI) 2014 c. 7 (28 Apr 2014; s. 9 from 19 Jan 2015) are not bills in prod. Levy row 22634 (25p from 1 Apr 2022 under NISR 2022/33) is right but has no law. The levy applies to bags of any material priced £5 or less, net proceeds go to the Department, and bags for hot food or hot drinks eaten off the premises are exempt.",
+    "as_of": "2026-12-10",
+    "group": "b2_uk_tr_ru"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "UK-SCOTLAND",
@@ -11247,7 +11748,17 @@
    "prod_ids": []
   },
   "tried": "legislation.gov.uk SSI 2014/161 regs 3, 6, 8 and Schedule; SSI 2020/118 (expired). Circular Economy (Scotland) Act 2024 has only an enabling power for single-use item charges; no bag ban.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "SSI 2014/161 (Single Use Carrier Bags Charge (Scotland) Regulations 2014, made 3 Jun 2014, in force 20 Oct 2014; 10p from 1 Apr 2021 under SSI 2021/134) is not a bill in prod. Charge row 22632 has no law and no material scope. The Scottish charge covers paper, natural-starch and plant-based bags as well as plastic, and takeaways pay it: the 2020 takeaway and delivery exemption lapsed on 3 Oct 2020.",
+    "as_of": "2026-12-10",
+    "group": "b2_uk_tr_ru"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "UK-WALES",
@@ -11340,7 +11851,17 @@
    ]
   },
   "tried": "legislation.gov.uk WSI 2010/2880 reg 6 and Sch 1; Wales Act 2023 Schedule; WSI title search 'Single-use Plastic Products' shows only Commencement No. 1, Civil Sanctions 2023 and Wet Wipes 2025 regs (no Commencement No. 2).",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "WSI 2010/2880 (Single Use Carrier Bags Charge (Wales) Regulations 2010, made 30 Nov 2010, in force 1 Oct 2011) is not a bill in prod. Charge row 22633 (5p) is correct but has no law. The Welsh charge covers paper, plant-based and starch bags as well as plastic. It has an exemption for unpackaged food and none for hot or takeaway food. The SUP Act carrier-bag ban is still uncommenced, which 108172 and 108175 store correctly.",
+    "as_of": "2026-12-10",
+    "group": "b2_uk_tr_ru"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US",
@@ -11747,7 +12268,24 @@
    ]
   },
   "tried": "Read HB21-1162 enrolled (C.R.S. 25-17-503 to -505) and the CAA 2027 dues PDF. Denver page 404; Denver row from Wikipedia only.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "The CAA 2027 Colorado dues for kraft ($0.09/lb) and HDPE/LDPE film ($0.62/lb) are already in prod (22650, 22651) and match the schedule; confirmed gaps are that charge 726 omits the 60% municipality/county remittance and 40% store retention and that the fee applies only to 'stores' (restaurants are outside it), and Denver's ordinance 113098 has no details (10c per disposable bag, $0.06 to the city, $0.04 kept); the 2026 kraft row 23269 could not be checked against a public 2026 schedule.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://circularactionalliance.org/ (2026 Colorado Producer Dues Schedule, CAA Producer Portal)",
+    "settles": "Whether 2026 kraft row 23269 ($176.37/t = $0.08/lb) is the real CO 2026 dues rate; it cites only the CAA homepage and equals OR row 23217.",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-CT",
@@ -11901,7 +12439,17 @@
    ]
   },
   "tried": "Fetched D.C. Code 8-102.01, 8-102.02, 8-102.03.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "DC's bag rule is the Anacostia River Clean Up and Protection Act (D.C. Law 18-55): 5c per disposable carryout bag of any material, retailer keeps 1c (2c with a reusable-bag credit program), rest to OTR for the Anacostia River Cleanup and Protection Fund; paper bags need 40% postconsumer content and a recycle message, plastic bags must be recyclable HDPE/LDPE film; D.C. Law 26-189 extended 'retail establishment' to Food Services licensees for licenses issued on or after 2025-10-01, while restaurant takeout paper bags stay excluded. Prod has charge 22639 (citing the wrong section) but no law record or split; 82742 (Zero Waste Plastic Product Stewardship Act) holds no bag rule.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-DE",
@@ -12608,7 +13156,17 @@
    ]
   },
   "tried": "Fetched 38 MRSA 1611. Actual enforcement of the ban was delayed to 2021 by later acts/executive order (not re-verified); statute still shows 2020-04-22.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "38 MRSA §1611 bans single-use carry-out bags from 2020-04-22 but, as amended by PL 2019 c. 617 Pt. J, the minimum 5c fee on recycled paper and plastic reusable bags runs from 2021-01-15 (retailer keeps it; restaurants, hunger-relief groups and small low-food stores exempt); prod dates the fee 2020-04-22 and has no ME bag charge row.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-MI",
@@ -13092,7 +13650,24 @@
    ]
   },
   "tried": "No statewide law. Santa Fe details from search snippets of santafenm.gov (page 404 on fetch), so confidence low. Albuquerque (>560k) repealed its ban 2022-03-07 (Wikipedia). Santa Fe County ordinance (2024) and Las Cruces noted but not recorded.",
-  "confidence": "low"
+  "confidence": "low",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "NM HB 392 (2025) died in House committee (action postponed indefinitely, no floor vote), so prod 83445 and its 'proposed' charges 490/491 should be marked failed/expired; the real NM bag rule is Santa Fe's Single-Use Bag Ordinance (Ord. 2013-29, SFCC 21-8: plastic carryout bag ban, restaurant takeout bags exempt) plus a 10c paper grocery bag Environmental Service Fee remitted to the city (10% retained by the retailer) from 2015-06-29.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://library.municode.com/nm/santa_fe/codes/code_of_ordinances (SFCC 21-8)",
+    "settles": "Current text of SFCC 21-8 and the 2015 amending ordinance number for the Environmental Service Fee; confirms the fee is still in force in 2026.",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-NV",
@@ -13415,7 +13990,24 @@
    ]
   },
   "tried": "Read SB 551 enrolled and CAA 2027 Oregon schedule. Portland and Salem follow state law (locals may only raise the fee). Takeout bags count as food serviceware under the EPR program per prior dive.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "The CAA 2027 Oregon rows are already in prod and match the schedule (kraft $0.02/lb = 22640, HDPE/LDPE film $0.12/lb = 22641, PLA/PHA/PHB film $0.56/lb = 22643); genuinely missing are SB 551 (2025, Or Laws 2025 ch. 276), which from 2027-01-01 limits retailers and restaurants to recycled paper checkout bags (reusable plastic and fabric bag allowances repealed), and a charge row for the 5c minimum per recycled paper bag that retailers (not restaurants) keep; the 2026 kraft row 23217 ($0.08/lb) cites only the CAA homepage and could not be checked against a public 2026 schedule.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://circularactionalliance.org/ (2026 Oregon Producer Fee Schedule, posted in the CAA Producer Portal 2025-10-29)",
+    "settles": "Whether 2026 kraft row 23217 ($176.37/t = $0.08/lb) and film row 23249 are the real OR 2026 final rates; they cite only the CAA homepage and share values with the CO 2026 rows.",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-PA",
@@ -13479,7 +14071,17 @@
    ]
   },
   "tried": "No statewide law; the state preemption rider lapsed (plasticbaglaws.org). One search found no 2025-2026 House-passed statewide bag bill. Pittsburgh (ban + 10c paper, 2023-10-14) and ~40 townships per Wikipedia. Harrisburg (capital): none found.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Philadelphia's bag ban (Bill 190610) took effect 2021-10-01 with fines (min. $150) from 2022-04-01, covering all retailers including restaurants, food trucks and delivery; it bans blown-film plastic bags of any thickness and requires 40% postconsumer paper with labels, with no required charge; prod 113096 dates it 2021-07-01 and has empty compliance_details.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-RI",
@@ -13839,7 +14441,17 @@
    ]
   },
   "tried": "Fetched 10 V.S.A. 6691-6693.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Vermont's Act 69 of 2019 (prod 125678) requires stores and food service establishments, restaurants included, to charge at least $0.10 per recyclable paper carryout bag from 2020-07-01, retained by the business; the law record holds it but there is no charge row, and the reusable-bag definition is missing from the details.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-WA",
@@ -13908,7 +14520,17 @@
    ]
   },
   "tried": "Fetched RCW 70A.530 (full chapter), Ecology bag-ban page, HB 2284 (2026) bill summary. Seattle's own bag ordinance is preempted (RCW 70A.530.050). Ban took effect 2021-10-01 after a COVID delay (prior dive); statute text says 2021-01-01.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "WA's bag rule is RCW 70A.530.020 (SB 5323, 2020 c 138, as amended by HB 1145 2021 c 33 and ESHB 1293 2025 c 312): 8c paper / 12c film charge from 2026 kept by the retailer, plus a 4c state penalty on film bags of 4 mils or more from 2026-01-01 to 2027-12-31, and the 4-mil minimum moved to 2028-01-01; prod files the charges under the pre-2025 HB 1145 text, lacks the penalty and dates the 4-mil step 2026. The small-paper-bag exemption is Ecology guidance only: the 2026 statute clause has no size limit.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-WI",
@@ -14091,7 +14713,17 @@
    ]
   },
   "tried": "Read IMPO texts of Ley 19.655 and Decreto 3/019 (as amended by 109/021). Recycled-content step for 100 µm bags: 70% first year, 100% after.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Uruguay's bag law, Ley 19.655 (promulgated 2018-08-17), and Decreto 3/019 are missing from prod. Together they allow only compostable or biodegradable plastic bags, enforceable from 2019-06-30 (non-compliant manufacture and import barred from 2019-03-01). Bags may not be given free: the minimum price is UI 0.82 plus IVA, itemised on the invoice. Points of sale must sell reusable bags and take back used ones. Prod 111334 (Ley 17.849) is a general packaging law that only lets the ministry extend plans to bags, so it is not the bag law.",
+    "as_of": "2026-12-10",
+    "group": "b2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "UZ",
@@ -14265,7 +14897,34 @@
    ]
   },
   "tried": "Read Decree 110/2026 (Công báo PDF) and the FAOLEX consolidated Decree 08/2022 (incl. Decree 05/2025 and 48/2026 amendments). Vietnamese search found no 2026 amendment of the EPT bag rate. Hanoi date conflict (2026 vs 2027) unresolved; resolution text not fetched. No HCMC binding bag resolution found (targets only). No reuse rule found.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Decree 08/2022 Art. 64 bag rules (2026-01-01 production/import ban on small thin bags, post-2025 mall/supermarket/hotel duty, post-2030 phase-out) are missing from 115904's details; Decree 110/2026 Appendix II item 6.8 puts non-biodegradable bags in the waste-treatment contribution at what reads as VND 1,500/kg (merged cell) from 2026-05-25; the VND 50,000/kg environmental protection tax on bags is absent; but the Decision 1746 lead is wrong (its ban list is already empty), and the Hanoi resolution dates could not be checked against the official text.",
+    "as_of": "2026-12-10",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://vbpl.vn (search 579/2018/UBTVQH14)",
+    "settles": "official copy of the EP tax schedule row IV (VND 50,000/kg) and confirmation that no 2025-2026 law replaced the bag rate; only an unofficial database copy was read",
+    "group": "b2_asia_africa_oceania"
+   },
+   {
+    "url": "https://storage-vnportal.vnpt.vn/gov-hni/6249/VanBanCongBao/2025/8/14/NQPQ-22-2025_signed.pdf",
+    "settles": "Hanoi Resolution 22/2025/NQ-HĐND text (404 now): whether the no-free-bag duty for markets and convenience stores starts 2026-01-01 or 2027-01-01, the 2028 no-use date, and the effective date (reported 2025-07-20). Add as a city-level bill (state VN-HN or the project's Hanoi code) once read.",
+    "group": "b2_asia_africa_oceania"
+   },
+   {
+    "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf",
+    "settles": "visual check that the VND 1,500/kg cell in Appendix II pp. 39-40 is merged across items 6.1-6.8 (text extraction shows the figure only on row 6.1)",
+    "group": "b2_asia_africa_oceania"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "VU",

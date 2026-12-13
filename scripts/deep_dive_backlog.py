@@ -54,7 +54,8 @@ def main():
     L = [f"# Ingestion backlog from deep dives ({today})", "",
          "Rules the product deep dives found that prod lacks, but that don't block a page. They seed the next "
          "ingestion round. Built by `scripts/deep_dive_backlog.py` from the saved sweeps; see "
-         "docs/deep-dive-process.md.", "",
+         "docs/deep-dive-process.md. Each country's findings across dives, with how well each rule is evidenced, are in "
+         "docs/deep-dive-country-profiles.md.", "",
          f"## New-region candidates: {len(new)} jurisdictions prod doesn't hold", "",
          "| Jurisdiction | Continent | Top score | Dives | Strongest rule found | Official feed |", "|---|---|---|---|---|---|"]
     for b in new:

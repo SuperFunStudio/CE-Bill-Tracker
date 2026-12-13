@@ -8,7 +8,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AL": {
   "verdict": "applies",
@@ -19,7 +20,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AR": {
   "verdict": "partial",
@@ -30,7 +32,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AT": {
   "verdict": "applies",
@@ -53,7 +56,8 @@
     "ARA commercial packaging fee, wood, per kg"
    ],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "AU": {
   "verdict": "partial",
@@ -66,7 +70,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 7
-  }
+  },
+  "in_prod": true
  },
  "AU-ACT": {
   "verdict": "partial",
@@ -77,7 +82,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AU-NSW": {
   "verdict": "partial",
@@ -88,7 +94,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AU-NT": {
   "verdict": "no_rule",
@@ -99,7 +106,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AU-QLD": {
   "verdict": "partial",
@@ -110,7 +118,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AU-SA": {
   "verdict": "partial",
@@ -121,7 +130,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AU-TAS": {
   "verdict": "partial",
@@ -132,7 +142,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AU-VIC": {
   "verdict": "partial",
@@ -143,7 +154,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "AU-WA": {
   "verdict": "partial",
@@ -154,7 +166,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BA": {
   "verdict": "applies",
@@ -165,7 +178,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BB": {
   "verdict": "no_rule",
@@ -176,7 +190,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BD": {
   "verdict": "partial",
@@ -187,7 +202,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BE": {
   "verdict": "applies",
@@ -207,7 +223,8 @@
     "Valipac industrial packaging fee, woven plastic, per tonne"
    ],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "BG": {
   "verdict": "applies",
@@ -218,7 +235,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "BH": {
   "verdict": "no_rule",
@@ -229,7 +247,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BO": {
   "verdict": "partial",
@@ -240,7 +259,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BR": {
   "verdict": "applies",
@@ -251,7 +271,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 6
-  }
+  },
+  "in_prod": true
  },
  "BS": {
   "verdict": "no_rule",
@@ -262,7 +283,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BW": {
   "verdict": "no_rule",
@@ -273,7 +295,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BY": {
   "verdict": "partial",
@@ -284,7 +307,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "BZ": {
   "verdict": "no_rule",
@@ -295,7 +319,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CA": {
   "verdict": "partial",
@@ -306,7 +331,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "CA-AB": {
   "verdict": "no_rule",
@@ -317,7 +343,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CA-BC": {
   "verdict": "no_rule",
@@ -328,7 +355,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 9
-  }
+  },
+  "in_prod": true
  },
  "CA-MB": {
   "verdict": "no_rule",
@@ -339,7 +367,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CA-NB": {
   "verdict": "no_rule",
@@ -350,7 +379,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CA-NL": {
   "verdict": "no_rule",
@@ -361,7 +391,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CA-NS": {
   "verdict": "no_rule",
@@ -372,7 +403,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CA-ON": {
   "verdict": "no_rule",
@@ -386,7 +418,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "CA-PE": {
   "verdict": "no_rule",
@@ -397,7 +430,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CA-QC": {
   "verdict": "partial",
@@ -408,7 +442,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CA-SK": {
   "verdict": "no_rule",
@@ -419,7 +454,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CH": {
   "verdict": "no_rule",
@@ -430,7 +466,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "CI": {
   "verdict": "no_rule",
@@ -441,7 +478,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CL": {
   "verdict": "applies",
@@ -467,7 +505,8 @@
     "ReSimple household fee, tinplate steel, per tonne"
    ],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "CM": {
   "verdict": "applies",
@@ -478,7 +517,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CN": {
   "verdict": "partial",
@@ -491,7 +531,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 28
-  }
+  },
+  "in_prod": true
  },
  "CO": {
   "verdict": "applies",
@@ -502,7 +543,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "CR": {
   "verdict": "partial",
@@ -513,7 +555,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "CY": {
   "verdict": "applies",
@@ -529,7 +572,8 @@
     "Green Dot Cyprus 2017-2025 commercial/industrial packaging fee, wood (incl. pallets), per tonne"
    ],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "CZ": {
   "verdict": "applies",
@@ -547,7 +591,8 @@
     "EKO-KOM transport and group packaging fee, wood and chipboard, per tonne"
    ],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "DE": {
   "verdict": "applies",
@@ -563,7 +608,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 5
-  }
+  },
+  "in_prod": true
  },
  "DK": {
   "verdict": "applies",
@@ -586,7 +632,8 @@
     "VANA commercial packaging fee, wood, per kg"
    ],
    "general_law_count": 6
-  }
+  },
+  "in_prod": true
  },
  "DO": {
   "verdict": "no_rule",
@@ -597,7 +644,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "DZ": {
   "verdict": "applies",
@@ -608,7 +656,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "EC": {
   "verdict": "no_rule",
@@ -619,7 +668,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 5
-  }
+  },
+  "in_prod": true
  },
  "EE": {
   "verdict": "applies",
@@ -644,7 +694,8 @@
     "Packaging excise (PakAS), wood and other materials, per kg of shortfall"
    ],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "EG": {
   "verdict": "no_rule",
@@ -655,7 +706,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "ES": {
   "verdict": "applies",
@@ -689,7 +741,8 @@
     "Envalora industrial packaging fee, plastic, secondary and tertiary (incl. stretch film), per tonne"
    ],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "ET": {
   "verdict": "no_rule",
@@ -700,7 +753,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "EU": {
   "verdict": "applies",
@@ -721,7 +775,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 72
-  }
+  },
+  "in_prod": true
  },
  "FI": {
   "verdict": "applies",
@@ -743,7 +798,8 @@
     "SPT (Rinki) 2027 recycling fee, business packaging, wood class B, per kg"
    ],
    "general_law_count": 6
-  }
+  },
+  "in_prod": true
  },
  "FJ": {
   "verdict": "no_rule",
@@ -754,7 +810,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "FR": {
   "verdict": "applies",
@@ -770,7 +827,8 @@
     "Twiice professional packaging fee, reconditioned IBC with a new inner bag, per unit"
    ],
    "general_law_count": 53
-  }
+  },
+  "in_prod": true
  },
  "GE": {
   "verdict": "no_rule",
@@ -781,7 +839,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "GH": {
   "verdict": "partial",
@@ -792,7 +851,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "GR": {
   "verdict": "applies",
@@ -812,7 +872,8 @@
     "EEAA (HERRCo) 2026 packaging fee, wood (incl. pallets), per tonne"
    ],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "GT": {
   "verdict": "no_rule",
@@ -823,7 +884,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "HN": {
   "verdict": "no_rule",
@@ -834,7 +896,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "HR": {
   "verdict": "applies",
@@ -847,7 +910,8 @@
     "Croatia NN 137/2024 transitional packaging waste fee, wood (incl. pallets), per tonne"
    ],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "HU": {
   "verdict": "applies",
@@ -866,7 +930,8 @@
     "Hungary 2026 EPR fee (KGF), X01 other packaging, per kg"
    ],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "ID": {
   "verdict": "unknown",
@@ -877,7 +942,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "IE": {
   "verdict": "applies",
@@ -890,7 +956,8 @@
     "Repak fee, recycled wood, per tonne"
    ],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "IL": {
   "verdict": "applies",
@@ -901,7 +968,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "IN": {
   "verdict": "partial",
@@ -912,7 +980,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 7
-  }
+  },
+  "in_prod": true
  },
  "IS": {
   "verdict": "applies",
@@ -923,7 +992,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "IT": {
   "verdict": "applies",
@@ -947,7 +1017,8 @@
     "CONAI environmental contribution, wood, per tonne"
    ],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "JM": {
   "verdict": "no_rule",
@@ -958,7 +1029,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "JO": {
   "verdict": "unknown",
@@ -969,7 +1041,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "JP": {
   "verdict": "partial",
@@ -980,7 +1053,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 48
-  }
+  },
+  "in_prod": true
  },
  "KE": {
   "verdict": "applies",
@@ -995,7 +1069,8 @@
     "Kenya Plastic Packaging Regs 2024 (L.N. 181): licence application fee, plastic bags/film up to 500,000 kg/yr"
    ],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "KH": {
   "verdict": "no_rule",
@@ -1006,7 +1081,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "KR": {
   "verdict": "partial",
@@ -1020,7 +1096,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 7
-  }
+  },
+  "in_prod": true
  },
  "KW": {
   "verdict": "no_rule",
@@ -1031,7 +1108,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "KZ": {
   "verdict": "partial",
@@ -1042,7 +1120,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "LA": {
   "verdict": "no_rule",
@@ -1053,7 +1132,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "LB": {
   "verdict": "unknown",
@@ -1064,7 +1144,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "LK": {
   "verdict": "no_rule",
@@ -1075,7 +1156,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "LT": {
   "verdict": "applies",
@@ -1086,7 +1168,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "LU": {
   "verdict": "applies",
@@ -1099,7 +1182,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "LV": {
   "verdict": "applies",
@@ -1110,7 +1194,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "MA": {
   "verdict": "partial",
@@ -1121,7 +1206,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "MD": {
   "verdict": "applies",
@@ -1132,7 +1218,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "ME": {
   "verdict": "applies",
@@ -1143,7 +1230,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "MK": {
   "verdict": "applies",
@@ -1154,7 +1242,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "MM": {
   "verdict": "no_rule",
@@ -1165,7 +1254,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "MN": {
   "verdict": "unknown",
@@ -1176,7 +1266,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "MT": {
   "verdict": "applies",
@@ -1194,7 +1285,8 @@
     "Packaging shortfall fee >25pp, per tonne"
    ],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "MU": {
   "verdict": "no_rule",
@@ -1205,7 +1297,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "MW": {
   "verdict": "partial",
@@ -1216,7 +1309,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "MX": {
   "verdict": "partial",
@@ -1227,7 +1321,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "MY": {
   "verdict": "no_rule",
@@ -1238,7 +1333,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "MZ": {
   "verdict": "partial",
@@ -1249,7 +1345,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "NA": {
   "verdict": "no_rule",
@@ -1260,7 +1357,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "NG": {
   "verdict": "partial",
@@ -1271,7 +1369,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "NI": {
   "verdict": "no_rule",
@@ -1282,7 +1381,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "NL": {
   "verdict": "applies",
@@ -1301,7 +1401,8 @@
     "Verpact B2B packers' tariff, wood, per kg"
    ],
    "general_law_count": 12
-  }
+  },
+  "in_prod": true
  },
  "NO": {
   "verdict": "applies",
@@ -1312,7 +1413,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "NP": {
   "verdict": "no_rule",
@@ -1323,7 +1425,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "NZ": {
   "verdict": "no_rule",
@@ -1334,7 +1437,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "OM": {
   "verdict": "no_rule",
@@ -1345,7 +1449,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "PA": {
   "verdict": "no_rule",
@@ -1356,7 +1461,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "PE": {
   "verdict": "no_rule",
@@ -1367,7 +1473,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "PG": {
   "verdict": "no_rule",
@@ -1378,7 +1485,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "PH": {
   "verdict": "partial",
@@ -1389,7 +1497,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "PK": {
   "verdict": "no_rule",
@@ -1400,7 +1509,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "PL": {
   "verdict": "applies",
@@ -1420,7 +1530,8 @@
     "Product fee on missed recycling target, wood, per kg"
    ],
    "general_law_count": 19
-  }
+  },
+  "in_prod": true
  },
  "PT": {
   "verdict": "applies",
@@ -1431,7 +1542,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "PY": {
   "verdict": "no_rule",
@@ -1442,7 +1554,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "QA": {
   "verdict": "no_rule",
@@ -1453,7 +1566,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "RO": {
   "verdict": "applies",
@@ -1466,7 +1580,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "RS": {
   "verdict": "applies",
@@ -1477,7 +1592,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "RU": {
   "verdict": "applies",
@@ -1488,7 +1604,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 15
-  }
+  },
+  "in_prod": true
  },
  "RW": {
   "verdict": "partial",
@@ -1499,7 +1616,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "SA": {
   "verdict": "no_rule",
@@ -1510,7 +1628,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "SC": {
   "verdict": "no_rule",
@@ -1521,7 +1640,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "SE": {
   "verdict": "applies",
@@ -1550,7 +1670,8 @@
     "NPA fee, non-household wood, single-use, per kg"
    ],
    "general_law_count": 15
-  }
+  },
+  "in_prod": true
  },
  "SG": {
   "verdict": "no_rule",
@@ -1561,7 +1682,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "SI": {
   "verdict": "applies",
@@ -1574,7 +1696,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "SK": {
   "verdict": "applies",
@@ -1585,7 +1708,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "SN": {
   "verdict": "partial",
@@ -1596,7 +1720,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "SV": {
   "verdict": "no_rule",
@@ -1607,7 +1732,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "TH": {
   "verdict": "no_rule",
@@ -1618,7 +1744,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "TN": {
   "verdict": "partial",
@@ -1629,7 +1756,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "TR": {
   "verdict": "applies",
@@ -1642,7 +1770,8 @@
     "Recovery contribution fee (GEKAP) 2026, wooden packaging, per item"
    ],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "TT": {
   "verdict": "no_rule",
@@ -1653,7 +1782,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "TW": {
   "verdict": "no_rule",
@@ -1664,7 +1794,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 8
-  }
+  },
+  "in_prod": true
  },
  "TZ": {
   "verdict": "no_rule",
@@ -1675,7 +1806,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "UA": {
   "verdict": "no_rule",
@@ -1686,7 +1818,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "UG": {
   "verdict": "partial",
@@ -1697,7 +1830,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "UK": {
   "verdict": "applies",
@@ -1716,7 +1850,8 @@
     "Plastic packaging tax, per tonne"
    ],
    "general_law_count": 32
-  }
+  },
+  "in_prod": true
  },
  "UK-ENGLAND": {
   "verdict": "applies",
@@ -1727,7 +1862,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "UK-NI": {
   "verdict": "applies",
@@ -1738,7 +1874,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "UK-SCOTLAND": {
   "verdict": "applies",
@@ -1749,7 +1886,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "UK-WALES": {
   "verdict": "applies",
@@ -1760,7 +1898,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US": {
   "verdict": "no_rule",
@@ -1771,7 +1910,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-AK": {
   "verdict": "no_rule",
@@ -1782,7 +1922,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-AL": {
   "verdict": "no_rule",
@@ -1793,7 +1934,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-AR": {
   "verdict": "no_rule",
@@ -1804,7 +1946,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-AZ": {
   "verdict": "no_rule",
@@ -1815,7 +1958,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "US-CA": {
   "verdict": "applies",
@@ -1831,7 +1975,8 @@
     "CAA California 2027 fee, wood/organics untreated, no plastic (25_WO1N), per tonne"
    ],
    "general_law_count": 17
-  }
+  },
+  "in_prod": true
  },
  "US-CO": {
   "verdict": "no_rule",
@@ -1842,7 +1987,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 5
-  }
+  },
+  "in_prod": true
  },
  "US-CT": {
   "verdict": "no_rule",
@@ -1853,7 +1999,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 5
-  }
+  },
+  "in_prod": true
  },
  "US-DC": {
   "verdict": "no_rule",
@@ -1864,7 +2011,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "US-DE": {
   "verdict": "no_rule",
@@ -1875,7 +2023,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "US-FL": {
   "verdict": "no_rule",
@@ -1886,7 +2035,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-GA": {
   "verdict": "no_rule",
@@ -1897,7 +2047,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-HI": {
   "verdict": "no_rule",
@@ -1908,7 +2059,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "US-IA": {
   "verdict": "no_rule",
@@ -1919,7 +2071,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "US-ID": {
   "verdict": "no_rule",
@@ -1930,7 +2083,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-IL": {
   "verdict": "no_rule",
@@ -1941,7 +2095,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "US-IN": {
   "verdict": "no_rule",
@@ -1952,7 +2107,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-KS": {
   "verdict": "no_rule",
@@ -1963,7 +2119,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-KY": {
   "verdict": "no_rule",
@@ -1974,7 +2131,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-LA": {
   "verdict": "no_rule",
@@ -1985,7 +2143,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-MA": {
   "verdict": "partial",
@@ -1996,7 +2155,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "US-MD": {
   "verdict": "no_rule",
@@ -2007,7 +2167,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "US-ME": {
   "verdict": "partial",
@@ -2018,7 +2179,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 10
-  }
+  },
+  "in_prod": true
  },
  "US-MI": {
   "verdict": "no_rule",
@@ -2029,7 +2191,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "US-MN": {
   "verdict": "applies",
@@ -2040,7 +2203,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-MO": {
   "verdict": "no_rule",
@@ -2051,7 +2215,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-MS": {
   "verdict": "no_rule",
@@ -2062,7 +2227,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-MT": {
   "verdict": "no_rule",
@@ -2073,7 +2239,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-NC": {
   "verdict": "partial",
@@ -2084,7 +2251,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-ND": {
   "verdict": "no_rule",
@@ -2095,7 +2263,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "US-NE": {
   "verdict": "no_rule",
@@ -2106,7 +2275,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-NH": {
   "verdict": "no_rule",
@@ -2117,7 +2287,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-NJ": {
   "verdict": "no_rule",
@@ -2128,7 +2299,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "US-NM": {
   "verdict": "no_rule",
@@ -2139,7 +2311,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-NV": {
   "verdict": "no_rule",
@@ -2150,7 +2323,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-NY": {
   "verdict": "no_rule",
@@ -2161,7 +2335,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 3
-  }
+  },
+  "in_prod": true
  },
  "US-OH": {
   "verdict": "no_rule",
@@ -2172,7 +2347,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-OK": {
   "verdict": "no_rule",
@@ -2183,7 +2359,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-OR": {
   "verdict": "applies",
@@ -2197,7 +2374,8 @@
     "Oregon RMA (Circular Action Alliance): HDPE/LDPE pallet wrap — non-consumer"
    ],
    "general_law_count": 7
-  }
+  },
+  "in_prod": true
  },
  "US-PA": {
   "verdict": "no_rule",
@@ -2208,7 +2386,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "US-RI": {
   "verdict": "no_rule",
@@ -2219,7 +2398,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "US-SC": {
   "verdict": "no_rule",
@@ -2230,7 +2410,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-SD": {
   "verdict": "no_rule",
@@ -2241,7 +2422,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-TN": {
   "verdict": "no_rule",
@@ -2252,7 +2434,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-TX": {
   "verdict": "no_rule",
@@ -2263,7 +2446,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-UT": {
   "verdict": "no_rule",
@@ -2274,7 +2458,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-VA": {
   "verdict": "no_rule",
@@ -2285,7 +2470,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "US-VT": {
   "verdict": "partial",
@@ -2296,7 +2482,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "US-WA": {
   "verdict": "no_rule",
@@ -2307,7 +2494,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 4
-  }
+  },
+  "in_prod": true
  },
  "US-WI": {
   "verdict": "no_rule",
@@ -2318,7 +2506,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-WV": {
   "verdict": "no_rule",
@@ -2329,7 +2518,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "US-WY": {
   "verdict": "no_rule",
@@ -2340,7 +2530,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": true
  },
  "UY": {
   "verdict": "partial",
@@ -2353,7 +2544,8 @@
    ],
    "specific_charge_labels": [],
    "general_law_count": 2
-  }
+  },
+  "in_prod": true
  },
  "UZ": {
   "verdict": "unknown",
@@ -2364,7 +2556,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "VE": {
   "verdict": "unknown",
@@ -2375,7 +2568,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "VN": {
   "verdict": "partial",
@@ -2386,7 +2580,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 5
-  }
+  },
+  "in_prod": true
  },
  "VU": {
   "verdict": "no_rule",
@@ -2397,7 +2592,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "WS": {
   "verdict": "no_rule",
@@ -2408,7 +2604,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "ZA": {
   "verdict": "applies",
@@ -2419,7 +2616,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  },
  "ZM": {
   "verdict": "partial",
@@ -2430,7 +2628,8 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 1
-  }
+  },
+  "in_prod": true
  },
  "ZW": {
   "verdict": "partial",
@@ -2441,6 +2640,7 @@
    "specific_law_ids": [],
    "specific_charge_labels": [],
    "general_law_count": 0
-  }
+  },
+  "in_prod": false
  }
 }

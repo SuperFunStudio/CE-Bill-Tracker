@@ -1,0 +1,433 @@
+[
+ {
+  "dive": "electronics",
+  "key": "KE",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "The gazette confirms prod bill 128165 (L.N. 176/2024) and the KShs 150 per-item EPR import fee on EEE (First Schedule item 3), which prod lacks as a charge row; the NEMA draft E-waste Regulations 2025 exist but are unpublished.",
+  "evidence": [
+   {
+    "claim": "L.N. 176/2024 made 14 Oct 2024, Kenya Gazette Supplement 196 of 4 Nov 2024",
+    "source_url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf",
+    "locator": "p.3051 heading; 'Made on the 14th October, 2024' p.3079"
+   },
+   {
+    "claim": "Importers of First Schedule products pay the fee at import to NEMA and obtain an EPR certificate; EEE item 3 is KShs 150 per item",
+    "source_url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf",
+    "locator": "reg 6(1)-(2); First Schedule item 3, p.3066"
+   },
+   {
+    "claim": "Producer registration KShs 5,000; scheme registration 10,000 collective/5,000 individual; annual licence 100,000/50,000",
+    "source_url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf",
+    "locator": "Third Schedule p.3079"
+   },
+   {
+    "claim": "NEMA draft EMCA (Electrical and Electronic Waste Management) Regulations 2025, with a Registry and producer registration fee KShs 5,000, not yet gazetted",
+    "source_url": "https://nema.go.ke/wp-content/uploads/2025/11/ELECTRICAL-AND-ELECTRONIC-WASTE-MANAGEMENT-REGULATIONS-2025-FOR-PUBLICATION-min.pdf",
+    "locator": "regs 1-2, Third Schedule fee, category schedule"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "KE",
+     "state": "KE",
+     "title": "Environmental Management and Co-ordination (Electrical and Electronic Waste Management) Regulations, 2025 (draft)",
+     "bill_number": "NEMA draft 2025",
+     "status": "introduced",
+     "status_date": null,
+     "effective_date": null,
+     "source_url": "https://nema.go.ke/wp-content/uploads/2025/11/ELECTRICAL-AND-ELECTRONIC-WASTE-MANAGEMENT-REGULATIONS-2025-FOR-PUBLICATION-min.pdf",
+     "instrument_type": "epr",
+     "note": "Unpublished NEMA draft; no official date, so dates left null."
+    }
+   ],
+   "charges": [
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "KE",
+     "region": "KE",
+     "category": "electronics",
+     "line_type": "government_epr_fee",
+     "label": "Sustainable Waste Management (EPR) Regulations 2024 - EPR import fee, EEE (First Schedule item 3)",
+     "materials": [],
+     "product_scope": "Electrical and electronic equipment, mercury auto switches, thermostats, batteries and accumulators",
+     "payer": "importer",
+     "payee_name": "National Environment Management Authority (NEMA)",
+     "basis": "per_unit",
+     "amount": 150.0,
+     "currency": "KES",
+     "effective_from": "2024-11-04",
+     "effective_to": null,
+     "status": "in_force",
+     "source_label": "Kenya Gazette Supplement 196, L.N. 176/2024",
+     "source_url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf",
+     "conditions": "Paid per item at the point of import for an EPR certificate (reg 6); a 2025 court stay and a 2026 NEMA fee review are reported only in secondary sources and not confirmed.",
+     "locator": "reg 6(1)-(2); First Schedule item 3, p.3066"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "AE",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://uaelegislation.gov.ae/en/legislations/3201/download",
+    "settles": "UAE RoHS Cabinet Resolution 10/2017: issue and gazette date, enforcement date, annex categories and exemptions (portal 403 to fetcher)"
+   }
+  ],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "BH",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.sce.gov.bh/en/Media/Pdf/legislations/2021/%D9%82%D8%B1%D8%A7%D8%B1%20%D8%B1%D9%82%D9%85%20(5)%20%D9%84%D8%B3%D9%86%D8%A9%202021%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%D8%A9.pdf",
+    "settles": "Supreme Council for Environment Resolution 5/2021: gazette date (issue 3574 per search listing), household-disposal ban article, category annex (403 to fetcher)"
+   }
+  ],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "JO",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://moenv.gov.jo",
+    "settles": "WEEE Management Instructions 2021: gazette/approval date, entry into force, annex categories"
+   }
+  ],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "KW",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://faolex.fao.org/docs/pdf/kuw198587.pdf",
+    "settles": "Kuwait EPA Resolution 6/2017 annexes (scanned Arabic): any e-waste provision"
+   }
+  ],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "QA",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.almeezan.qa",
+    "settles": "Qatar: any e-waste law or ministerial decision"
+   }
+  ],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "RW",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://archive.gazettes.africa/archive/rw/2018/rw-government-gazette-dated-2018-07-30-no-31.pdf",
+    "settles": "RURA Regulation N°002 of 26/04/2018 art.24 EPR and scope (Official Gazette no.31, 30/07/2018; 401 to fetcher)"
+   }
+  ],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "SA",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://saso.gov.sa/en/Laws-And-Regulations/guidelines/Documents/Guide-TR-limiting-hazardous-substances.pdf",
+    "settles": "Saudi RoHS TR: Gazette and entry-into-force dates by category, exclusions (guide and V2 PDF 404/refused)"
+   }
+  ],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "TZ",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://address.tcra.go.tz/uploads/documents/en-1732007296-THE%20ELECTRONIC%20AND%20POSTAL%20COMMUNICATIONS%20(ELECTRONIC%20COMMUNICATIONS%20EQUIPMENT%20STANDARDS%20AND%20E-WASTE%20MANAGEMENT)(AMENDMENT)%20REGULATIONS,%202024.pdf",
+    "settles": "TCRA 2020 regulations (GN 919) and 2024 amendment take-back scheme provisions (host unreachable)"
+   }
+  ],
+  "_group": "e_retry_afme"
+ },
+ {
+  "dive": "electronics",
+  "key": "AU-NT",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12268",
+    "settles": "whether NT has any e-waste landfill ban or stewardship rule"
+   }
+  ],
+  "_group": "e_retry_ap"
+ },
+ {
+  "dive": "electronics",
+  "key": "BD",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.dpp.gov.bd/bgpress/index.php/document/gazettes/140",
+    "settles": "June 2021 SRO of the E-waste Management Rules: targets, Schedule 1"
+   }
+  ],
+  "_group": "e_retry_ap"
+ },
+ {
+  "dive": "electronics",
+  "key": "KH",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://lic-public.wto.org/en/legislations/3003",
+    "settles": "Sub-Decree 16 (2016) content from an official copy"
+   }
+  ],
+  "_group": "e_retry_ap"
+ },
+ {
+  "dive": "electronics",
+  "key": "MY",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://ewaste.doe.gov.my/index.php/faq/",
+    "settles": "DOE statement on household e-waste regulation status"
+   }
+  ],
+  "_group": "e_retry_ap"
+ },
+ {
+  "dive": "electronics",
+  "key": "NZ",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.legislation.govt.nz/act/public/2008/0089/latest/whole.html",
+    "settles": "whether any WMA s 22/23 e-product regulations exist"
+   }
+  ],
+  "_group": "e_retry_ap"
+ },
+ {
+  "dive": "electronics",
+  "key": "VN",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/187432/48_2026_NĐ-CP.docx",
+    "settles": "which Decree 08 articles Decree 48/2026 amends"
+   }
+  ],
+  "_group": "e_retry_ap"
+ },
+ {
+  "dive": "electronics",
+  "key": "AL",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://qbz.gov.al/ (Ligji nr. 74/2025, Fletorja Zyrtare Dec 2025)",
+    "settles": "whether Law 74/2025 is enacted, its gazette issue, EEE scope and entry into force"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "BG",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://lex.bg/ (Наредба за ИУЕЕО, ДВ бр. 100/2013, consolidated)",
+    "settles": "scope and exclusion article of the WEEE ordinance"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "CH",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.fedlex.admin.ch/eli/cc/2021/731/de",
+    "settles": "VREG title, date, AS number and the UVEK device-list ordinance"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "DK",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.retsinformation.dk/eli/lta/2025/942",
+    "settles": "whether BEK 942/2025 became historical and which BEK replaced it"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "FI",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/188",
+    "settles": "sections amended by 188/2026 and which prod draft it matches"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "GR",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.et.gr/ (ΦΕΚ Β' 1184/2014 and Β' 6206/2025)",
+    "settles": "scope article of the WEEE JMD"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "LT",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.59267/asr",
+    "settles": "Art. 102-3 liability for missed household WEEE targets from 2026-01-01"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "ME",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://www.sluzbenilist.me/ (Montenegro WEEE rulebook under the 2024 Waste Law)",
+    "settles": "categories, product lists and exclusions"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "NL",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://wetten.overheid.nl/zoeken (Regeling beheer elektrische en elektronische apparatuur 2004)",
+    "settles": "whether the 2004 regulation was withdrawn"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "PT",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2017-114437388",
+    "settles": "UNILEX EEE annex scope"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "RU",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "http://publication.pravo.gov.ru/ (Res. 1041 of 2024-08-01 as amended by 258 of 2026-03-11)",
+    "settles": "Group 10/14 base rates 2025-2027"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "RU",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   {
+    "url": "http://publication.pravo.gov.ru/ (Res. 2414 of 2023-12-29)",
+    "settles": "goods list and utilisation norms"
+   }
+  ],
+  "_group": "e_retry_eu"
+ },
+ {
+  "dive": "electronics",
+  "key": "US-MA",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   "https://www.mass.gov/doc/310-cmr-19-solid-waste-management/download"
+  ],
+  "_group": "e_retry_us"
+ },
+ {
+  "dive": "electronics",
+  "key": "US-TX",
+  "kind": "source",
+  "verdict": "unverified",
+  "needs_manual_download": [
+   "https://statutes.capitol.texas.gov/Docs/HS/htm/HS.361.htm"
+  ],
+  "_group": "e_retry_us"
+ }
+]

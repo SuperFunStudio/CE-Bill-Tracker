@@ -19,6 +19,14 @@ A jurisdiction is stale when:
   - its verdict is "unknown" or low confidence (usually the search budget ran out; the next turn retries);
   - its verdict is older than MAX_AGE_DAYS.
 
+`stamp` records what verification found (docs/deep-dive-verify-brief.md) on the saved records:
+each checked rule gets a `verification` entry (status, date, primary URL, locator), corrected fields keep
+their sweep value under `sweep_values`, and scope and verdict checks are recorded the same way. A rule
+that verification confirmed or corrected is "verified"; one that only cites a secondary source, or that
+couldn't be reached, stays a "lead". `scripts/deep_dive_profiles.py` builds per-country profiles from this.
+
+  python scripts/deep_dive_refresh.py stamp --dive electronics --groups "e_*"
+
 `save` also adds every primary source the sweep cited to data/deep_dives/sources.json, keyed by
 jurisdiction. Re-sweep slices carry those known sources, so agents can fetch them directly instead of
 spending web searches to find them again.
@@ -63,15 +71,170 @@ def save(dive: str):
         for r in json.loads(f.read_text(encoding="utf-8")):
             if r.get("dive") != dive:
                 continue
+            prev_v = verdicts.get(r["key"], {})
+            r = carry_stamps(research.get(r["key"]), r)
             research[r["key"]] = r          # a newer sweep of a jurisdiction replaces the older one
             verdicts[r["key"]] = {"verdict": r.get("verdict"), "as_of": inv["as_of"], "confidence": r.get("confidence"),
+                                  "in_prod": bool(inv_by_key.get(r["key"], {}).get("in_prod")),
                                   "prod": fingerprint(inv_by_key.get(r["key"], {}))}
+            if r.get("verified_as_of"):
+                verdicts[r["key"]]["verified"] = r["verified_as_of"]
             n += 1
     research_path.write_text(json.dumps(sorted(research.values(), key=lambda r: r["key"]), indent=1, ensure_ascii=False), encoding="utf-8")
     verdicts_path.write_text(json.dumps(dict(sorted(verdicts.items())), indent=1, ensure_ascii=False), encoding="utf-8")
     nsrc = update_source_registry(research.values())
     print(f"{dive}: saved {n} records; {len(verdicts)} jurisdictions on record in {d.relative_to(ROOT)}; "
           f"source registry now {nsrc} jurisdictions")
+
+
+STAMP_KEYS = ("verified_as_of", "scope_verification", "verdict_verification", "gap_verifications", "manual_downloads")
+
+
+def carry_stamps(old: dict | None, new: dict) -> dict:
+    """Keep verification when a sweep record is saved again. Rules match by name. If the new rule still holds a
+    value verification corrected (the same sweep saved twice), the correction is put back."""
+    if not old:
+        return new
+    for k in STAMP_KEYS:
+        if k in old and k not in new:
+            new[k] = old[k]
+    for f, v in ((old.get("scope_verification") or {}).get("sweep_values") or {}).items():
+        if (new.get("scope") or {}).get(f) == v:
+            new["scope"][f] = old["scope"][f]
+    vv = old.get("verdict_verification") or {}
+    if vv.get("sweep_verdict") == new.get("verdict"):
+        new["verdict"] = old.get("verdict")
+    old_rules = {ru.get("name"): ru for ru in old.get("rules") or []}
+    for ru in new.get("rules") or []:
+        o = old_rules.get(ru.get("name"))
+        if not o or "verification" not in o or "verification" in ru:
+            continue
+        ru["verification"] = o["verification"]
+        sv = o.get("sweep_values") or {}
+        if sv:
+            ru["sweep_values"] = sv
+            for f, v in sv.items():
+                if ru.get(f) == v:
+                    ru[f] = o.get(f)
+    return new
+
+
+def _load(f: Path) -> list:
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        print(f"  ! skipped {f.name}: {e}")
+        return []
+    return data if isinstance(data, list) else []
+
+
+def stamp(dive: str, groups: str):
+    """Write verification results onto the dive's saved research records and verdicts."""
+    d = SAVED / dive
+    research_path, verdicts_path = d / "research.json", d / "verdicts.json"
+    research = {r["key"]: r for r in json.loads(research_path.read_text(encoding="utf-8"))}
+    verdicts = json.loads(verdicts_path.read_text(encoding="utf-8"))
+    vdir = TMP / "verify"
+    counts = {}
+    touched = set()
+
+    def entry(c, group):
+        return {k: v for k, v in {"status": c.get("status"), "as_of": c.get("_as_of"), "primary_url": c.get("primary_url"),
+                                  "locator": c.get("locator"), "note": c.get("note"), "group": group}.items() if v}
+
+    for f in sorted(vdir.glob(f"{groups}_checks.json"), key=lambda f: f.stat().st_mtime):   # oldest first: a retry wins
+        group = f.stem.replace("_checks", "")
+        as_of = str(datetime.date.fromtimestamp(f.stat().st_mtime))
+        for c in _load(f):
+            if c.get("dive", dive) != dive or c.get("key") not in research:
+                continue
+            c["_as_of"] = as_of
+            r = research[c["key"]]
+            kind, status, corr = c.get("check"), c.get("status"), c.get("corrections") or {}
+            if status == "unverifiable":     # a failed retry never undoes a settled check
+                if kind == "rule":
+                    rl = r.get("rules") or []
+                    i = c.get("rule_idx")
+                    prev = (rl[i].get("verification") or {}).get("status") if isinstance(i, int) and 0 <= i < len(rl) else None
+                else:
+                    prev = (r.get(f"{kind}_verification") or {}).get("status")
+                if prev in ("confirmed", "corrected", "wrong"):
+                    continue
+            counts[(kind, status)] = counts.get((kind, status), 0) + 1
+            touched.add(c["key"])
+            if kind == "rule":
+                rules = r.get("rules") or []
+                i = c.get("rule_idx")
+                if not (isinstance(i, int) and 0 <= i < len(rules) and rules[i].get("name") == c.get("rule_name")):
+                    i = next((j for j, ru in enumerate(rules) if ru.get("name") == c.get("rule_name")), i)
+                if not (isinstance(i, int) and 0 <= i < len(rules)):
+                    print(f"  ! {c['key']}: no rule matches {c.get('rule_name')!r}")
+                    continue
+                ru = rules[i]
+                if status == "corrected":
+                    sv = ru.setdefault("sweep_values", {})
+                    for fld, v in corr.items():
+                        sv.setdefault(fld, ru.get(fld))
+                        ru[fld] = v
+                if status in ("confirmed", "corrected") and c.get("primary_url") and ru.get("source_kind") == "secondary":
+                    ru.setdefault("sweep_values", {}).setdefault("source_url", ru.get("source_url"))
+                    ru.setdefault("sweep_values", {}).setdefault("source_kind", "secondary")
+                    ru["source_url"], ru["source_kind"] = c["primary_url"], "law"
+                ru["verification"] = entry(c, group)
+            elif kind == "scope":
+                sc = r.setdefault("scope", {}) or {}
+                r["scope"] = sc
+                e = entry(c, group)
+                if status == "corrected":
+                    sv = e.setdefault("sweep_values", {})
+                    for fld, v in corr.items():
+                        sv[fld] = sc.get(fld)
+                        sc[fld] = v
+                prev = (r.get("scope_verification") or {}).get("sweep_values")
+                if prev:                     # stamping twice keeps the original sweep values
+                    e["sweep_values"] = {**e.get("sweep_values", {}), **prev}
+                r["scope_verification"] = e
+            elif kind == "verdict":
+                e = entry(c, group)
+                e["sweep_verdict"] = (r.get("verdict_verification") or {}).get("sweep_verdict", r.get("verdict"))
+                if status == "corrected" and corr.get("verdict"):
+                    r["verdict"] = corr["verdict"]
+                r["verdict_verification"] = e
+            r["verified_as_of"] = as_of
+
+    for f in sorted(vdir.glob(f"{groups}_result.json"), key=lambda f: f.stat().st_mtime):   # oldest first: a retry wins
+        group = f.stem.replace("_result", "")
+        as_of = str(datetime.date.fromtimestamp(f.stat().st_mtime))
+        for it in _load(f):
+            if it.get("dive") != dive or it.get("key") not in research:
+                continue
+            r = research[it["key"]]
+            gv = [g for g in r.get("gap_verifications") or [] if g.get("group") != group or g.get("kind") != it.get("kind")]
+            gv.append({"kind": it.get("kind"), "verdict": it.get("verdict"), "summary": it.get("summary"),
+                       "as_of": as_of, "group": group})
+            r["gap_verifications"] = gv
+            md = r.get("manual_downloads") or []
+            for m in it.get("needs_manual_download") or []:
+                if isinstance(m, str):       # some agents give a bare URL
+                    m = {"url": m}
+                if m.get("url") and m["url"] not in {x["url"] for x in md}:
+                    md.append({"url": m["url"], "settles": m.get("settles"), "group": group})
+            if md:
+                r["manual_downloads"] = md
+            counts[("gap", it.get("verdict"))] = counts.get(("gap", it.get("verdict")), 0) + 1
+            touched.add(it["key"])
+            r["verified_as_of"] = r.get("verified_as_of") or as_of
+
+    for k in touched:
+        r = research[k]
+        if k in verdicts:
+            verdicts[k]["verdict"] = r.get("verdict")
+            verdicts[k]["verified"] = r["verified_as_of"]
+    research_path.write_text(json.dumps(sorted(research.values(), key=lambda r: r["key"]), indent=1, ensure_ascii=False), encoding="utf-8")
+    verdicts_path.write_text(json.dumps(dict(sorted(verdicts.items())), indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"{dive}: stamped {len(touched)} jurisdictions from {groups}")
+    for (kind, status), n in sorted(counts.items(), key=lambda x: (str(x[0][0]), str(x[0][1]))):
+        print(f"  {kind:<8} {status or '?':<16} {n}")
 
 
 def update_source_registry(records) -> int:
@@ -120,7 +283,7 @@ async def check(dsn: str, dives: list[str]):
                 why = "new fee or tax rows naming the product"
             elif fp["general_law_count"] != v["prod"]["general_law_count"]:
                 why = f"packaging laws {v['prod']['general_law_count']} -> {fp['general_law_count']}"
-            elif v.get("verdict") == "unknown" or v.get("confidence") == "low":
+            elif (v.get("verdict") == "unknown" or v.get("confidence") == "low") and not v.get("verified"):
                 # usually the search budget ran out or the source was unreachable; the next turn retries
                 why = f"verdict {v.get('verdict')} / confidence {v.get('confidence')}: not settled yet"
             elif (today - datetime.date.fromisoformat(v["as_of"])).days > MAX_AGE_DAYS:
@@ -145,12 +308,16 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("save"); s.add_argument("--dive", required=True)
+    t = sub.add_parser("stamp"); t.add_argument("--dive", required=True)
+    t.add_argument("--groups", default="*", help="verify files to read: <groups>_checks.json and <groups>_result.json")
     c = sub.add_parser("check"); c.add_argument("--dsn", required=True)
     g = c.add_mutually_exclusive_group(required=True)
     g.add_argument("--dive"); g.add_argument("--all", action="store_true")
     a = ap.parse_args()
     if a.cmd == "save":
         save(a.dive)
+    elif a.cmd == "stamp":
+        stamp(a.dive, a.groups)
     else:
         dives = sorted(p.name for p in SAVED.iterdir() if p.is_dir()) if a.all else [a.dive]
         asyncio.run(check(a.dsn, dives))

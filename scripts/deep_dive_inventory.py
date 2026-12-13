@@ -72,6 +72,54 @@ DIVES = {
             r"полиэтиленов\w* пакет|пакет\w* (полиэтилен|пластик)"
         ),
     },
+    "electronics": {
+        # 2026-12-12: electrical and electronic equipment (EEE/WEEE), the covered-device lists that differ
+        # by jurisdiction. A bare "electronic" is NOT a term: packaging laws say "electronic registration".
+        # Lamps, solar panels and vapes count (WEEE treats them as EEE); batteries alone do not.
+        "name": "Electronics: electrical and electronic equipment (covered devices, WEEE categories, e-waste)",
+        "pattern": (
+            r"e-?waste|\mWEEE\M|\mEEE\M|electronics|electronic (devices?|equipment|waste|products?|appliances?|scrap)|"
+            r"electrical (and|&) electronic|covered (electronic )?devices?|video display|\mtelevisions?\M|"
+            r"\mcomputers?\M|\mlaptops?\M|\mmonitors? \(|cell(ular)? phones?|mobile phones?|household appliances?|"
+            r"large appliances?|white goods|photovoltaic|solar panels?|\mvapes?\M|e-cigarettes?|"
+            r"\mRAEE\M|\mDEEE\M|\mAEE\M|\mREEE\M|\mRAEE|[eé]quipements? [eé]lectriques|apparecchiature elettri|"
+            r"aparatos el[eé]ctricos|residuos (de )?(aparatos )?el[eé]ctric|electrodom[eé]stic|eletroeletr[oô]nic|"
+            r"equipamentos? el[eé]tric|Elektro(- und Elektronik)?(alt)?ger[aä]t|ElektroG|elektrische (en|of) elektronische|"
+            r"elektro(nisch)?apparat|zu[zż]yt\w* sprz[eę]t|sprz[eę]t\w* elektr|elutrustning|elektronikk|"
+            r"s[aä]hk[oö]- ja elektroniikka|elektroza[rř]í|elektromos|ΑΗΗΕ|elektrikli ve elektronik|\mAEEE\M|"
+            r"电器电子|电子废物|废弃电器|電器電子|廢電子|家電|小型家電|電子機器|전기[·ㆍ]?전자|전자제품|폐가전|"
+            r"อิเล็กทรอนิกส์|thiết bị điện|chất thải điện tử|sampah elektronik|limbah elektronik|"
+            r"e-sisa|الإلكترونية|النفايات الإلكترونية|электронн|פסולת אלקטרונית|ציוד חשמלי"
+        ),
+        # Prod's material tag is a cleaner signal than text; it also files lamps and thermostats here.
+        "specific_material": "electronics",
+        # "general" tier for a non-packaging dive: the jurisdiction has an enacted EPR law of any kind,
+        # but nothing naming electronics. The charge count uses the same category filter.
+        "general_materials": None,
+        "general_instruments": ["epr", "disposal_ban"],
+        "charge_category": "electronics",
+        # Every US state and Canadian province/territory gets a verdict: the covered-device list is the
+        # question, and a state with no law is an answer too.
+        "extra_additions": {
+            **{f"US-{s}": n for s, n in {
+                "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+                "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia",
+                "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
+                "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+                "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+                "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+                "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+                "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
+                "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+                "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+                "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}.items()},
+            "CA-YT": "Yukon", "CA-NT": "Northwest Territories", "CA-NU": "Nunavut",
+            "CN": "China", "JP": "Japan", "KR": "South Korea", "TW": "Taiwan", "IN": "India", "VN": "Vietnam",
+            "TH": "Thailand", "PH": "Philippines", "MY": "Malaysia", "ID": "Indonesia",
+            "CL": "Chile", "CO": "Colombia", "PE": "Peru", "EC": "Ecuador", "BR": "Brazil", "UY": "Uruguay",
+            "RW": "Rwanda", "KE": "Kenya", "ZM": "Zambia", "BH": "Bahrain", "KW": "Kuwait",
+        },
+    },
 }
 
 # Only the extracted-detail fields that describe what a law covers or charges. Matching the whole
@@ -110,6 +158,11 @@ def charge_key(jur: str) -> str:
 async def run(dsn: str, dive: str, out: Path):
     spec = DIVES[dive]
     pat = spec["pattern"]
+    additions = {**ADDITIONS, **spec.get("extra_additions", {})}
+    spec_mat = spec.get("specific_material")
+    gen_mats = spec.get("general_materials", PACKAGING_MATERIALS)
+    gen_instr = spec.get("general_instruments", PACKAGING_INSTRUMENTS)
+    charge_cat = spec.get("charge_category", "packaging")
     conn = await asyncpg.connect(dsn, ssl=False)
     today = datetime.date.today()
 
@@ -148,7 +201,7 @@ async def run(dsn: str, dive: str, out: Path):
 
     def rec(key):
         if key not in recs:
-            recs[key] = {"key": key, "name": ADDITIONS.get(key, key), "continent": continent(key),
+            recs[key] = {"key": key, "name": additions.get(key, key), "continent": continent(key),
                          "in_prod": False, "specific_laws": [], "general_law_count": 0, "general_laws": [],
                          "specific_charges": [], "packaging_charge_count": 0, "upcoming_deadlines": []}
         return recs[key]
@@ -162,14 +215,16 @@ async def run(dsn: str, dive: str, out: Path):
         row = {"id": b["id"], "title": (b["title"] or "")[:160], "status": b["status"],
                "status_date": str(b["status_date"] or ""), "effective_date": str(b["effective_date"] or ""),
                "instrument": b["instrument_type"]}
-        is_packaging = any(m in mats for m in PACKAGING_MATERIALS) and b["instrument_type"] in PACKAGING_INSTRUMENTS
-        if b["names_product"]:
+        # "is_packaging" = counts toward the dive's general tier (packaging law for packaging dives).
+        is_packaging = ((gen_mats is None or any(m in mats for m in gen_mats))
+                        and b["instrument_type"] in gen_instr)
+        if b["names_product"] or (spec_mat and spec_mat in mats):
             r["specific_laws"].append(row)
         elif is_packaging and b["status"] == "enacted":
             r["general_law_count"] += 1
             if len(r["general_laws"]) < 6:
                 r["general_laws"].append(row)
-        if b["names_product"] or (is_packaging and b["status"] == "enacted"):
+        if b["names_product"] or (spec_mat and spec_mat in mats) or (is_packaging and b["status"] == "enacted"):
             for d in dl_by_bill.get(b["id"], [])[:4]:
                 r["upcoming_deadlines"].append({"bill_id": b["id"], "type": d["deadline_type"],
                                                 "date": str(d["deadline_date"]), "what": (d["description"] or "")[:140]})
@@ -177,14 +232,14 @@ async def run(dsn: str, dive: str, out: Path):
     for c in charges:
         r = rec(charge_key(c["jurisdiction"]))
         r["in_prod"] = True
-        if c["category"] == "packaging":
+        if c["category"] == charge_cat:
             r["packaging_charge_count"] += 1
-        if c["names_product"]:
+        if c["names_product"] or (charge_cat != "packaging" and c["category"] == charge_cat):
             r["specific_charges"].append({"id": c["id"], "label": c["label"], "amount": float(c["amount"]) if c["amount"] is not None else None,
                                           "currency": c["currency"], "basis": c["basis"], "status": c["status"],
                                           "from": str(c["effective_from"] or ""), "origin": c["origin"]})
 
-    for k in ADDITIONS:
+    for k in additions:
         rec(k)
 
     for r in recs.values():

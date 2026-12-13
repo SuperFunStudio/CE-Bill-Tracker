@@ -121,3 +121,67 @@ When you finish, reply with at most 150 words:
 - counts by verdict;
 - the confirmed fixes, one line each;
 - any manual downloads needed.
+
+## Source checks (added 2026-12-12)
+
+Some slices also ask you to check the sweep's findings against primary sources, not just the blocking
+gaps. Every rule and scope record we keep, including for countries prod doesn't hold yet, should end
+up either confirmed from a primary source or marked as a lead. These slices have one element per
+jurisdiction:
+- `reasons` says why it's in the pass:
+  - `blocking_gap`;
+  - `secondary_source`: the rule cites a news, consultancy or vendor page;
+  - `low_confidence`;
+  - `not_ingested`: prod doesn't hold the country, so this record is its profile;
+  - `us_no_rule`: the sweep found no state law;
+  - `memory_or_secondary_core`: the core list came from memory or a secondary page.
+- `rules` (each with `idx`) and `rules_to_check`: the idx values to check.
+- `scope`: the covered-product record, using the dive's product codes.
+- `gaps`: blocking gaps, in the usual input fields.
+- `prod`, `known_sources`, `notes`.
+
+Write two files:
+1. **`<group>_result.json`** holds one element per entry in `gaps`, in the format above, with `kind`
+   set to the gap's kind. Leave it as `[]` if the slice has no gaps.
+2. **`<group>_checks.json`** holds one element per rule in `rules_to_check`. It also holds:
+   - one `scope` element for each jurisdiction whose reasons include `not_ingested`,
+     `low_confidence` or `memory_or_secondary_core`;
+   - one `verdict` element for each jurisdiction with `us_no_rule`, or whose sweep verdict was
+     `no_rule` with `low_confidence`.
+
+```json
+{"dive": "electronics", "key": "GH", "check": "rule", "rule_idx": 0, "rule_name": "copied from the rule",
+ "status": "confirmed | corrected | wrong | unverifiable",
+ "primary_url": "law, gazette, regulator or PRO page", "locator": "s. 12 / Sch. 3 row 4 / p. 7",
+ "corrections": {"status": "in_force", "citation": "...", "next_date": "YYYY-MM-DD",
+                 "money": {"amount": 0.0, "currency": "GHS", "basis": "per_kg", "note": "..."}},
+ "note": "one sentence"}
+{"dive": "electronics", "key": "GH", "check": "scope", "status": "...", "primary_url": "...", "locator": "...",
+ "corrections": {"model": "list", "covered": ["tv", "phone"], "excluded": ["medical"], "thresholds": "..."},
+ "note": "..."}
+{"dive": "electronics", "key": "US-AL", "check": "verdict", "status": "confirmed | corrected | unverifiable",
+ "primary_url": "...", "corrections": {"verdict": "applies"}, "note": "..."}
+```
+
+What each status means:
+- `confirmed`: the primary source says what the record says. `corrections` is `{}`.
+- `corrected`: the rule exists, but some fields are wrong. Put only the changed fields in
+  `corrections`, with the values from the source.
+- `wrong`: the rule doesn't exist, or isn't in force as described, for example because it was
+  repealed, is only a draft, or is a different instrument. Explain in `note`.
+- `unverifiable`: you couldn't reach a primary copy. Put the URL that would settle it in `note`, and
+  add it to `needs_manual_download` on any result element for that key.
+
+How to check:
+- **Only a primary source can confirm.** That means the law, the gazette, the regulator, or the PRO's
+  own page. A news or consultancy page that repeats the claim leaves the status `unverifiable`.
+- **Fetch first.** Fetch the rule's `source_url` and the `known_sources`, then search for the official
+  text. For a secondary-sourced rule, the useful step is usually one search for the gazette or
+  ministry copy.
+- **Scope.** Read the law's definitions or product schedule and map them onto the dive's product codes.
+  If it's an open-scope law, list the exclusions.
+- **`us_no_rule`.** Confirm the state has no electronics take-back law, disposal ban or fee in force:
+  - search the legislature's code site;
+  - check the state environment agency's e-waste page.
+  A repealed law still counts as `no_rule`, but give the repeal act and date in `note`.
+- **Write as you go.** Keep both files valid JSON after every jurisdiction.

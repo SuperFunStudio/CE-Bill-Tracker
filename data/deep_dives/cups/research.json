@@ -331,7 +331,17 @@
    ]
   },
   "tried": "National: no federal reuse duty for cups (AWG § 14a is an enabling power only). National: no reuse rule found beyond the directly applicable EU PPWR Art. 32 (BYO refill, 2027-02-12) and Art. 33 (reuse offer, 2028-02-12; 10% aim from 2030), carried in the EU record; reuse_verdict \"partial\" reflects EU-only coverage. Salzburg also has an event Mehrweg rule (§ 7 S.AWG) but its threshold was not verified (Land, not a city). Searched Mehrwegbecher/Mehrweggebot/Veranstaltungen.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Vienna's Wr. AWG § 10d (in force since 2020-04-16) requires reusable cups at events for more than 1,000 people or on city property, and Upper Austria's Oö. AWG 2009 § 4a (from 2022-01-01) requires them at events for more than 300 people; neither is in prod. AWG 2002 § 14a in prod is only an enabling target, so no fix there.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_west"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "AU",
@@ -1207,7 +1217,34 @@
    ]
   },
   "tried": "Flemish text taken from the Raad van State advice 77.196/16 (quotes art. 5.3.12.1); vlaio.be and codex not reachable; whether the 2024 draft keeping the PET/can exception was adopted is unconfirmed. Wallonia article number not read. Antwerp (>500k) applies the VLAREMA event rule (no separate city rule checked).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "VLAREMA art. 5.3.12.1 (BVR 12 May 2023) bans serving drinks in single-use containers at Flemish events since 2023-06-15 and Walloon decree of 9 March 2023 art. 26 bans single-use plastic cups at events since 2023-09-01, and neither is in prod's compliance_details; the City of Brussels 2026 event regulation (all single-use cups banned and reusable cups with 90% return from 2026-09-01) and the Brudalex public-entity rule are not in prod.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_west"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.ejustice.just.fgov.be/ (Brudalex AGRBC 1 Dec 2016, consolidated)",
+    "settles": "Article number (4.6.3 § 2?), amending arrêté and exact in-force date of the public-entity single-use beverage-material ban",
+    "group": "c2_eu_west"
+   },
+   {
+    "url": "https://codex.vlaanderen.be/ (VLAREMA consolidated, art. 5.3.12.1)",
+    "settles": "Whether the 2024 draft BVR (TRIS 2024/0717/BE) was adopted, keeping the PET/can exception past 2025-01-01",
+    "group": "c2_eu_west"
+   },
+   {
+    "url": "https://www.bruxelles.be/ (conseil communal minutes)",
+    "settles": "Adoption date of the City of Brussels event regulation (status_date)",
+    "group": "c2_eu_west"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "BG",
@@ -1468,7 +1505,17 @@
    ]
   },
   "tried": "Planalto D12688 text (copos, reutiliz, retorn); São Paulo Lei 17.261 compiled text; Idec/Correio Braziliense 2026-08-20; Portuguese search for capital-city cup laws returned only São Paulo. Rio de Janeiro: city Lei 6.384/2018 covers straws only and state Lei 8.006/2018 covers bags only; no Rio cup ban found.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Prod 128163 (São Paulo Lei 17.261/2020) has empty compliance_details: the law bans supplying single-use plastic cups, plates, cutlery and stirrers to customers of hotels, restaurants, bars, bakeries and other businesses (art. 1), extends this to children's party venues, nightclubs and events (§1), requires children's party venues to offer reusable cups (§2), allows only biodegradable, compostable or reusable substitutes (art. 2), sets escalating fines of R$1,000-8,000 plus closure (art. 5), and is in force from 2021-01-01 (art. 7).",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "BS",
@@ -2084,7 +2131,34 @@
    ]
   },
   "tried": "Reuse: no provincial reuse/BYO duty known in B.C. Reg. 254/2023 (bclaws.gov.bc.ca returned 502 today, so not re-read; prior sweep read it). Vancouver's cup fee and BYO-acceptance duty were repealed effective 2023-05-01 (vancouver.ca bulletin; vancouver.ca main page 403). Victoria: no cup bylaw found (bag bylaw only, not searched further).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "unverified",
+    "summary": "Vancouver's foam cup and container ban (License By-law 4450, as amended by By-law 12416, from 2020-01-01) is not in prod. It may no longer be in force: search results say the City stopped regulating single-use items to avoid overlap with the province, removing foam containers in a first phase dated 2024-04-09. Every vancouver.ca and bylaws.vancouver.ca page returned 403, so neither the in-force claim nor the repeal could be read. Foam cups are banned province-wide anyway by B.C. Reg. 254/2023 s. 11 (from 2024-07-15), already in prod as 128164.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://council.vancouver.ca/20240409/documents/bylaws1to27.pdf",
+    "settles": "whether the 2024-04-09 by-law package repealed the License By-law 4450 foam cup/container provisions, and the effective date. If repealed, add the Vancouver ban as status 'repealed' (2020-01-01 to the repeal date) or skip it.",
+    "group": "c2_americas"
+   },
+   {
+    "url": "https://bylaws.vancouver.ca/consolidated/12416.PDF",
+    "settles": "the text and effective date (2020-01-01) of the foam amendment By-law 12416 to License By-law 4450, needed for a bill add",
+    "group": "c2_americas"
+   },
+   {
+    "url": "https://vancouver.ca/green-vancouver/foam-ban.aspx",
+    "settles": "the City's current statement on the foam ban's status",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "CA-MB",
@@ -2963,7 +3037,34 @@
    ]
   },
   "tried": "search (de) 'Mehrweggeschirr Pflicht Veranstaltungen öffentlichem Grund Bern Basel Zürich'; (fr) 'Genève manifestations vaisselle réutilisable obligatoire'. Read bs.ch Mehrweggeschirrpflicht + 2019/2023 news, geneve.ch reusable and plastic-ban pages, bern.ch events page. Canton Bern: belex and rsta.dij.be.ch refused connection; the BSIG 5/2025 guidance (be.ch news API PDF) was read instead; a CHF 1 maximum deposit seen only in a search snippet, not verified. Zürich city: no current rule found. Canton Geneva only recommends reusable ware. Prior: Geneva LGD L 1 20 (bags only).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "There is no federal cup rule, and the VGV (108340) covers filled beverage containers, not cups. Four sub-national reusable-cup duties are missing from prod: Basel-Stadt USG § 20a, canton of Bern GGV Art. 17a (events of 2,000+ from 2026-01-01), the City of Geneva reusable-tableware decision (2024/2025) with its 2020 single-use plastic ban, and the City of Bern's permit-condition deposit duty.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_west"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.belex.sites.be.ch/app/de/texts_of_law/935.111",
+    "settles": "Verbatim GGV Art. 17a text and amendment date (site refused connection)",
+    "group": "c2_eu_west"
+   },
+   {
+    "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/780.100 (change history)",
+    "settles": "Date § 20a(1) public-ground duty first took effect",
+    "group": "c2_eu_west"
+   },
+   {
+    "url": "https://www.geneve.ch (Conseil administratif decision)",
+    "settles": "Decision date/number for the Geneva reusable-tableware obligation and 2020 plastic ban",
+    "group": "c2_eu_west"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "CI",
@@ -3408,7 +3509,24 @@
    ]
   },
   "tried": "Searched Greek terms (ποτήρια μίας χρήσης, επαναχρησιμοποιούμενα, χρέωση). A 2024 regulation ΚΔΠ 53/2024 (https://www.cylaw.org/KDP/data/2024_1_53.pdf) surfaced but cylaw.org returns 403: needs a manual download to see whether it is the s. 36D cup-reduction regulation. National: no reuse rule found beyond the directly applicable EU PPWR Art. 32 (BYO refill, 2027-02-12) and Art. 33 (reuse offer, 2028-02-12; 10% aim from 2030), carried in the EU record; reuse_verdict \"partial\" reflects EU-only coverage.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "already_in_prod",
+    "summary": "Nothing cup-specific is missing. The s. 36D consumption-reduction duty (Law 48(I)/2022) is in prod 114741 with its 2022-12-31 and 2026 deadlines, and the Green Dot cup-relevant fees are in prod (23062 other recoverable plastics EUR 124.50/t, 23063 non-recoverable EUR 149.41/t, 23056 paper EUR 44.78/t, 23059 PET EUR 100.60/t). No national per-cup charge or reusable-cup duty was found, and Cyprus's bring-your-own-cup rules come from EU PPWR (Reg. 2025/40) from 2027-02-12, not national law.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_south"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.cylaw.org/KDP/",
+    "settles": "Whether the Council of Ministers ever issued the s. 36D regulations (national cup reduction targets / economic instruments due by end-2022); none found in one search.",
+    "group": "c2_eu_south"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "CZ",
@@ -3565,7 +3683,24 @@
    ]
   },
   "tried": "VerpackDG §§ 60-61 read on gesetze-im-internet.de; the 2028 narrowing taken from Bundesrat Drs. 98/26 (Beschluss) reasoning on Art. 4 and Drs. 377/26. Köln and Bremen packaging taxes: only council mandates/plans as of DUH paper 2026-04-23, no adopted Satzung found; Berlin has none (Senate 2026-05-19). A federal plastic-packaging consumption tax from 2027 was reported as a cabinet decision of 2026-07-06 (not verified, not recorded). Freiburg limits its tax to drink/ice-cream cups from 2027 (prior record).",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Art. 4 No. 5 of the Act aligning packaging law with Regulation (EU) 2025/40 (BGBl. 2026 I Nr. 207, 13 Jul 2026) narrows VerpackDG § 60(1) from 'Einweggetränkebecher' to 'Einwegkunststoffgetränkebecher' from 2028-02-12, and that date is not in prod. Prod's § 60/§ 61 envelope, EWKFondsV cup rate and Potsdam tax are correct.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_west"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.recht.bund.de/bgbl/1/2026/207/VO.html",
+    "settles": "Check Art. 4 Nr. 5 / Art. 8 Abs. 5 against the official BGBl. 2026 I Nr. 207 (read via the buzer.de consolidation)",
+    "group": "c2_eu_west"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "DK",
@@ -3656,7 +3791,24 @@
    ]
   },
   "tried": "Searched Danish terms (engangskopper, genbrugskopper, krav, betaling, forbrugsreduktion): the 2026 national 50% cup-reduction aim rests on a voluntary industry agreement, not law. Fødevarestyrelsen guidance on filling customers' own containers exists (hygiene, permissive) but its URL was not fetched. Copenhagen event cup rules not checked. National: no reuse rule found beyond the directly applicable EU PPWR Art. 32 (BYO refill, 2027-02-12) and Art. 33 (reuse offer, 2028-02-12; 10% aim from 2030), carried in the EU record; reuse_verdict \"partial\" reflects EU-only coverage.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "unverified",
+    "summary": "BEK 852/2026 (prod 128177, in force 2026-10-15) sets the quarterly SUP cleanup fee per product category, drink cups included (§ 1 nr. 4, § 13), payable to Energistyrelsen, but it holds no rate: § 14 says the rate is published on ens.dk and indexed each 1 January. The MST engangsplast page refused the connection, so charge 1431 still has no verified amount.",
+    "as_of": "2026-12-10",
+    "group": "c2_north_east"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://mst.dk/erhverv/groen-produktion-og-affald/producentansvar/engangsplast",
+    "settles": "Cleanup-fee rate for drikkebægre (2026 and 2027) for charge 1431, and its unit. A search snippet suggests 8.26 / 8.51 DKK per kg, but the page was not read, and Bilag 2 counts products, so per kg vs per unit needs checking. Also check ens.dk, which § 14 names as the publication site.",
+    "group": "c2_north_east"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "DO",
@@ -3827,7 +3979,17 @@
    ]
   },
   "tried": "Read RO 354 via FAOLEX ecu200078.pdf (guayaquil.gob.ec copy now 404). Quito has a draft plastics ordinance (www7.quito.gob.ec, first-debate project, not confirmed enacted); Machala canton (below threshold) bans foam cups and plastic tableware in shops.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "The prod deadlines table for 113987 already carries the right dates (2020-12-21 entry into force, 2021-12-21 hospitality tableware ban, 2022-12-21 EPS cups, 2023-12-21 non-recyclable plastic cups); the null dates are only in the compliance_details envelope, whose ban items all lack effective_date and whose reuse_refill omits the art. 12(a)(2) hospitality disposable-tableware ban.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "EE",
@@ -3972,7 +4134,29 @@
    ]
   },
   "tried": "Draft text read from the koda.ee PDF (19.06.2026); ERR reports (2026) that the ministry removed the on-site reusable-only duty and plans to postpone the reuse system; the draft is still in consultation, not yet before the Riigikogu, so the pending rules are low confidence. Keskkonnaamet inspected 20 events in 2025 (3 misdemeanour cases). Tallinn's own event reuse regulation (from 2023-06-01) is superseded by the national rule.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "Partly confirmed: the SUP transposition act (665 SE, adopted 2023-02-13, in force 2023-05-01; prod 128176) puts cup duties into PakS § 5 that prod's details don't model: an EPS cup ban, information on reusable cups, action plans from 2023-09-01, a measurable cut by 2026 vs 2022, and reusable-only serving at public events from 2024-01-01. The claim that EE has no ETO or excise rows is wrong: they are in prod.",
+    "as_of": "2026-12-10",
+    "group": "c2_north_east"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.riigiteataja.ee/akt/113032019103?leiaKehtiv",
+    "settles": "Current consolidated PakS § 5 (the RT site is script-only): whether lg 3-8 were changed after 2023, and the RT I reference of the 2023 act",
+    "group": "c2_north_east"
+   },
+   {
+    "url": "https://www.koda.ee/sites/default/files/content-type/content/2026-07/Eeln%C3%B5u%20%2814%20lk%29.pdf",
+    "settles": "The 2026 draft Packaging Act amendment (no free takeaway packaging, no non-refundable fee on reusables, excise abolition) is a consultation draft copied on a third-party site and not added; add it as 'introduced' once it is on the Riigikogu or EIS record",
+    "group": "c2_north_east"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "EG",
@@ -4192,7 +4376,17 @@
    ]
   },
   "tried": "BOE consolidated texts of Ley 7/2022 (arts. 18, 55) and RD 1055/2022 (arts. 7-11) read.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "RD 1055/2022 art. 7.6 requires event promoters, from 1 July 2023, to put in place alternatives to single-use cups and packaging, with reusable cups meeting UNE-EN 13429:2005 and any per-cup deposit refundable; prod 108268 details omit this duty.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_south"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "ET",
@@ -4586,7 +4780,17 @@
    ]
   },
   "tried": "No new search spent: the prior sweep read the consolidated Waste Act and 2026 statutes on finlex.fi; no national reusable-cup, BYO or event rule. The Finnish cup Green Deal is voluntary. National: no reuse rule found beyond the directly applicable EU PPWR Art. 32 (BYO refill, 2027-02-12) and Art. 33 (reuse offer, 2028-02-12; 10% aim from 2030), carried in the EU record; reuse_verdict \"partial\" reflects EU-only coverage.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Prod 117354 (TRIS 2025/0524/FI) is HE 166/2025, which was adopted as Act 1402/2025 amending the Waste Act (issued 2025-12-22, published 2025-12-29, in force 2026-01-01); its status should be enacted, not introduced.",
+    "as_of": "2026-12-10",
+    "group": "c2_north_east"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "FJ",
@@ -4784,7 +4988,24 @@
    ]
   },
   "tried": "Légifrance and economie.gouv.fr return 403; L541-15-10 text read from a Légifrance PDF print (version in force since 2021-08-25, printed 2023-06-21) hosted by ac-lyon.fr; later amendments (2023-2026) to L541-15-10 not re-checked. Single-use cup ban at events: no general rule found beyond the State procurement ban (bottles clause covers events contracts only). Home meal-delivery reusable cups (since 2022) noted but not recorded.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "L541-15-10 III (inserted by AGEC) carries a lower-price duty for drinks in the customer's own cup, a State single-use plastic purchase ban from 2022-01-01 and the 2020-01-01 end of single-use plastic cups, none of which are in 107838's envelope; the on-site reusable-tableware duty (2023, D.541-342) is already in prod on 107830; the collective-catering takeaway offer (2025) sits in L541-10-10 (Climate and Resilience Act), not L541-15-10.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_west"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/",
+    "settles": "Confirm current Légifrance wording and article placement of the four duties (site returned 403; AIDA consolidation used)",
+    "group": "c2_eu_west"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "GE",
@@ -4963,7 +5184,17 @@
    ]
   },
   "tried": "Searched Greek (ν. 5104/2024, άρθρο 4 ν. 4736/2020, επαναχρησιμοποιούμενα ποτήρια). taxheaven consolidated art. 4 is paywalled; opengov.gr 403. No change to the 4-cent levy found through 2026.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Law 4876/2021 art. 77 added point (h) to art. 4(3) of Law 4736/2020, so the EUR 0.04 + VAT levy also covers paper drink cups (and their lids) with a plastic coating or lining; prod charge 242 already starts 2022-01-01, and the 2022-07-01 catering ban and the 30%/2024 and 60%/2026 reduction targets are already in prod 114721, so only the charge's scope label is wrong.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_south"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "GT",
@@ -5139,7 +5370,24 @@
    ]
   },
   "tried": "Re-read Pravilnik NN 137/2023 arts. 44-49, 57, 80 on narodne-novine.nn.hr. No rule on customers' own cups or events found. FZOEU SUP-fee decision adoption not re-checked (no search budget).",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Pravilnik NN 137/2023 (in force 2023-11-23) bars single-use plastic cups in on-premises drink vending machines (art. 45), requires catering outlets to use reusable cups and simple-service outlets to offer a reusable or non-plastic alternative (art. 46), requires producers with more than 50 staff to set reduction targets (art. 48), and requires sellers to charge for every single-use plastic cup (art. 49); prod 118095 details carry none of these, only a generic envelope.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_south"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html",
+    "settles": "Official NN copy (site under maintenance on 2026-12-10); text taken from the zakon.hr consolidated mirror. Also check whether any later amendment changed arts. 45-49.",
+    "group": "c2_eu_south"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "HU",
@@ -5222,7 +5470,17 @@
    ]
   },
   "tried": "Searched Hungarian (többször használatos pohár, rendezvény, saját pohár, elvitel): no national reusable-cup, BYO or event rule. Siófok required deposit reusable cups after midnight on its Balaton strip from July 2024 (local, small town; not recorded). National: no reuse rule found beyond the directly applicable EU PPWR Art. 32 (BYO refill, 2027-02-12) and Art. 33 (reuse offer, 2028-02-12; 10% aim from 2030), carried in the EU record; reuse_verdict \"partial\" reflects EU-only coverage.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Govt Decree 301/2021 § 4(3), inserted by 124/2024 (VI.14.) from 2024-07-01, bans placing on the market beverage cups with more than 10% plastic by weight; under § 6/A cups and lids may be sold under the pre-July-2024 rules only until 2026-06-30, so the ban fully applies from 2026-07-01. Prod 128170 has the deadlines but its bans_restrictions envelope is empty.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_south"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "ID",
@@ -5549,7 +5807,29 @@
    ]
   },
   "tried": "v2 reuse: EN search on Kerala green protocol (Onmanorama, Kerala Tourism newsletter, AIR); national PWM rules have no cup reuse/BYO duty (2026 reuse targets are for 0.9 L+ rigid containers). Kerala GAD circular text and HC order number not fetched (state sites not searched). No national BYO/deposit rule found. Other state bans on disposable cups (Maharashtra 2018, Kerala 2020 statewide ban) noted but not re-verified.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Both empty effective dates are confirmed errors. G.S.R. 571(E) and G.S.R. 133(E) each came into force on publication (2021-08-12 and 2022-02-16), and the cup ban in 571(E) applies from 2022-07-01, which is already a prod deadline. The two Kerala items are not added: the High Court's June 2025 order was stayed by the Supreme Court in Aug 2025, and no official text of the Green Protocol circular was found.",
+    "as_of": "2026-12-10",
+    "group": "c2_uk_tr_ru_asia_africa"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://hckinfo.keralacourts.in/digicourt/",
+    "settles": "Kerala HC suo motu order of 17 Jun 2025 (W.P.(C) 7844/2023, reported): whether it names cups. The Supreme Court stay order (M/s Anna Polymers, 4 Aug 2025) on sci.gov.in would also settle whether the stay covers the whole order.",
+    "group": "c2_uk_tr_ru_asia_africa"
+   },
+   {
+    "url": "https://gad.kerala.gov.in/",
+    "settles": "Kerala GAD Green Protocol circular (Dec 2022): G.O. number, date and text of the reusable-cup duty at government meetings and events",
+    "group": "c2_uk_tr_ru_asia_africa"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "IS",
@@ -5792,7 +6072,24 @@
    ]
   },
   "tried": "normattiva: D.Lgs. 196/2021 art. 4, DL 143/2026, DL 111/2019 art. 7 read; searched Italian press for the 2027 plastic-tax deferral. No national HORECA reuse mandate found.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "Several claims are already covered in prod. The Law 160/2019 plastic tax is in prod as bill 128181 (effective 2027-01-01) with charge 22567 (EUR 0.45/kg, scheduled 2027-01-01), and the 2026-10-01 CONAI bands B2.1 EUR 639/t (22557) and B1.2 EUR 304/t (22556) are in prod, with the old cup rows 22546/22547 already expired 2026-09-30. Confirmed: prod 111436 details leave out D.Lgs. 196/2021 art. 4, which covers the 2026 consumption cut vs 2022 extended to single-use plastic cups by art. 4(6), green-procurement criteria for catering and events (art. 4(4)), and the lapsed 2022-2024 tax credit (art. 4(7)).",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_south"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160~art1-com652",
+    "settles": "Normattiva page is script-rendered, so the current plastic-tax start date (2027-01-01 per Law 199/2025 art. 1 c. 125) was not re-read. Re-check after the 2027 budget law is published (late Dec 2026), since it may defer the start to 2027-07-01; if so, update bill 128181 effective_date and charge 22567 effective_from.",
+    "group": "c2_eu_south"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "JM",
@@ -5982,7 +6279,24 @@
    ]
   },
   "tried": "Read LN 176/2024 (NEMA PDF) for reuse/deposit/refill terms (only the optional deposit-refund option in reg 5(1)(a) and design-for-reuse duty). Searched GN 4858/2019 again: only secondary sources (Standard, UNEP, port.ac.uk) - gazette text still not located. No Kenyan BYO-cup, reusable-offer or cup deposit rule found.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "Gazette Notice No. 4858 (CS Tourism and Wildlife, 5 Jun 2019, under s.116(2)(d) of the Wildlife Conservation and Management Act 2013) bans single-use plastics in protected areas from 4 June 2020 (not 5 June), and it is missing from prod. The notice text as quoted officially names only 'plastic bottles, straws, and related products'. Beverage cups are named in the Ministry of Environment and Forestry's Feb 2020 implementation plan, in its agreed list of items covered by the ban, not in the notice itself.",
+    "as_of": "2026-12-10",
+    "group": "c2_uk_tr_ru_asia_africa"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://new.kenyalaw.org/gazettes/2019",
+    "settles": "Kenya Gazette issue carrying GN 4858 (likely early June 2019; new.kenyalaw.org and gazettes.africa blocked automated fetches): exact gazette date and verbatim text, and confirms the notice does not name cups itself",
+    "group": "c2_uk_tr_ru_asia_africa"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "KH",
@@ -6339,7 +6653,24 @@
    ]
   },
   "tried": "e-seimas.lrs.lt returns 403; used the TRIS notification 2024/0088/LT summary and LRT news of 2025-05-01 for the adopted rules; the law number XIV-2951 and 2025-05-01 start rest on the search summary and LRT.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Prod 117401 (TRIS 2024/0088/LT) was adopted as Law XIV-2951 of 18 July 2024, which adds Article 8-3 to Packaging Law IX-517 and applies from 2025-05-01. It covers no free SUP cups in catering, an on-site reusable or plastic-free alternative, own-container information and a deposit condition at mass events and beaches. Correction to the sweep: the adopted text has no 'no higher price' parity clause.",
+    "as_of": "2026-12-10",
+    "group": "c2_north_east"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.e-tar.lt/portal/lt/legalAct/ (search XIV-2951)",
+    "settles": "TAR publication date and reference for Law XIV-2951; confirm Annex 1-1 items 1 and 4 are drink cups and food containers",
+    "group": "c2_north_east"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "LU",
@@ -6495,7 +6826,24 @@
    ]
   },
   "tried": "Read chd.lu bill 8482 government amendments of 31 Jul 2026 with coordinated texts; legilux consolidated text not fetched; valorlux guidance PDF unreachable. Strike-through formatting is lost in text extraction, so the in-force status of art. 12(9) and Annex VI(ii) rests on the coordinated text and needs a legilux check.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "The amended waste law of 21 March 2012 (not in prod) has required reusable cups for on-site restaurant drinks since 2023-01-01 (art. 12(8)) and reusable, taken-back takeaway containers since 2025-01-01 (art. 12(9)); its Annex VI bans single-use plastic drink cups at public events from 2023 and single-use cups of any material from 2025. Prod 117320 leaves out bill 8482's dated BYO (2027), reuse-offer (2028) and 10/20/40% (2030/35/40) duties and the repeal of art. 12(9).",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_west"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://legilux.public.lu/eli/etat/leg/loi/2012/03/21/n1/consolide",
+    "settles": "Official consolidated text and the amending law/date that inserted art. 12(8)-(9) and Annex VI (legilux is JS-only)",
+    "group": "c2_eu_west"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "LV",
@@ -6601,7 +6949,17 @@
    ]
   },
   "tried": "likumi.lv: natural resources tax law and the plastic consumption reduction law (id 323733) read; no event, on-site reusable or cup-deposit rule found.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Rows 1878 and 1879 already start 2024-01-01 in prod, so only row 1877 (PS 2,200 EUR/t) is misdated: the 2.20 EUR/kg polystyrene rate applies from 2017-01-01 (1.56 before); separately, the Plastic Products Consumption Reduction Law (likumi.lv 323733, in force 2021-07-03) is confirmed missing from prod.",
+    "as_of": "2026-12-10",
+    "group": "c2_north_east"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "MA",
@@ -7738,7 +8096,17 @@
    ]
   },
   "tried": "Reuse: LGEC read on dof.gob.mx: reuse only promoted (art. 21 fr. VIII, XI), with no reuse target, deposit or BYO duty. CDMX Ley de Residuos Sólidos (consolidated to 2025-12-24) read: art. 25 XI BIS bans plastic cups and lids (now also plastic coffee capsules), and the government 'promotes' reuse/deposit-return systems, but there is no BYO or reusable-offer duty. Morelos, Yucatán and Durango texts checked: no BYO duty. Searched for any state law obliging outlets to accept consumers' containers: none found (Guerrero only facilitates own bags). Quintana Roo current text unreachable (ppa.qroo.gob.mx refused; Justia 403); a 2026 initiative for a new Ley de Economía Circular was read in the Congress in April 2026 (not passed). Federal: Cámara initiatives to ban SUP/unicel (Gutiérrez Luna, May 2025) and PVEM's 30% single-use packaging reduction (2026-03-03) have not passed a chamber. Nuevo León's 2019 Ley Ambiental SUP reform: cup coverage unverified (hcnl press release gives no items). Guadalajara: 2022/2025 regidor initiatives only. Tijuana: bags only; Mexicali: straws; Monterrey: none found. Cities over 500k not covered: León, Puebla, Juárez, Mérida (Yucatán state rule applies).",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "The LGEC (114002) entered into force 2026-01-20 (Transitorio Primero: day after DOF publication of 2026-01-19), but prod has an empty effective_date, a 'takes effect 2026-01-19' deadline, and its 180-day Reglamento deadline (2026-07-19) filed under LGPGIR 111332. The LGEC never mentions 'vasos' and LGPGIR has no cup provision. Prod has no Mexican state-level cup law, though CDMX (art. 25 XI BIS, cups and lids banned unless compostable from 2021-01-01) and Zacatecas (art. 13, restaurants reusable-first from 2022-10-01) are confirmed from official texts.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "MY",
@@ -8116,7 +8484,24 @@
    ]
   },
   "tried": "afvalcirculair.nl FAQ and ondernemersplein read; wetten.overheid.nl blocked the fetcher (security check), so article numbers rest on prod and the prior record.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "Both changes are confirmed as government plans but are not law: the takeaway surcharge (meerprijs) is to be dropped from the Regeling kunststofproducten voor eenmalig gebruik in 2027 ('nog niet definitief', no date), and offices/businesses/education are to lose the on-site collection exemption with ILT grace to 2026-12-31. With no published amending regeling there is nothing to add to prod yet. The 85%/90% collection deadlines and the reusable-alternative duty are already in prod (108260).",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_west"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://www.internetconsultatie.nl / https://technical-regulation-information-system.ec.europa.eu (NL notifications 2026)",
+    "settles": "Once the amending regeling is published or notified, add it as a bill with the dates for dropping the meerprijs and the office/education exemption; the 2026-12-31 ILT grace end is enforcement policy, not a legal date",
+    "group": "c2_eu_west"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "NO",
@@ -8611,7 +8996,17 @@
    ]
   },
   "tried": "Sejm ELI API: product-fee act consolidated text Dz.U. 2024 poz. 433 read (arts. 3b-3d, 40a-40b, Annex 6); packaging act Dz.U. 2026 poz. 619 checked (no cup provisions). No national BYO or event rule found.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Both TRIS drafts were adopted: 117413 (2023/0645/PL) is Dz.U. 2023 poz. 2679 (PLN 0.20 per cup) and 117409 (2023/0677/PL) is Dz.U. 2023 poz. 2686 (PLN 0.10/kg cleanup fee), both in force 2024-01-01; the host act (Act of 14 April 2023, Dz.U. 2023 poz. 877, adding art. 3b-3o and 40a-40b to the product-fee act) is missing from prod.",
+    "as_of": "2026-12-10",
+    "group": "c2_north_east"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "PT",
@@ -8754,7 +9149,29 @@
    ]
   },
   "tried": "diariodarepublica.pt and dre.pt return no text to the fetcher; used APA documents (Portaria 331-E FAQ v2 Jun 2022, APA 28 Jun 2022 session slides quoting DL 78/2021 art. 6 and UNILEX arts. 25-A/25-B, Lei 76/2019 FAQ Jan 2022). €0.30 confirmed in the AT customs FAQ (Q10); aluminium start 2024-01-01 from Portaria 270/2023 (AT copy). DL 78/2021 art. 5(2) list and the art. 6 implementing portaria were not read at source.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "Confirmed: DL 78/2021 (SUP transposition, with the EPS cup ban and national cup-reduction targets of 80% by 2026 and 90% by 2030 vs 2022) is missing from prod, and 114715 does not extract the art. 25.º-B own-container duty or the art. 25.º-A(5) free tap water in non-disposable cups. Rejected: the EUR 0.30 takeaway contribution does not apply to cups. Portaria 312-C/2022 excluded beverage packaging from 2022-12-31, and Lei 82/2023 then revoked art. 320 and Portaria 331-E/2021 and replaced them with a EUR 0.10 per package contribution whose materials still await a portaria. The art. 6 reusable-alternative duty now names food containers only.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_south"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://data.dre.pt/eli/dec-lei/78/2021/p/cons/20240326/pt/html",
+    "settles": "Consolidated DL 78/2021 (DRE is script-only): exact art. 4 and 5 wording, the entry-into-force date (2021-11-01?), and the current art. 6 text after DL 83/2022 / DL 24/2024 (whether any reusable-alternative duty still names cups).",
+    "group": "c2_eu_south"
+   },
+   {
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+    "settles": "Whether the portaria under Lei 82-D/2014 art. 49.º-A(4)/49.º-P (materials, NC codes) has been published, so the EUR 0.10 contribution is collectable, and whether beverage cups are in scope; also check later changes by Lei 45-A/2024 and Lei 73-A/2025. Only then add a charge row.",
+    "group": "c2_eu_south"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "PY",
@@ -8910,7 +9327,24 @@
    ]
   },
   "tried": "Ministry of Environment analysis of OG 6/2021 art. 4 (June 2025, quotes art. 4(1) and 4(3)) and Legea 150/2025 (MO 946/2025) read; legislatie.just.ro not fetched. Start date of the art. 4(3) duties not confirmed.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Romania's SUP law, OG 6/2021 (MO 828/30.08.2021, approved with amendments by Legea 150/2025, MO 946/13.10.2025), is missing from prod; it requires cup reductions of 5/10/15/20% in 2023-2026 vs 2022, a separately shown price for each SUP cup, and the offer of reusable or plastic-free alternatives, with RON 20,000-40,000 fines.",
+    "as_of": "2026-12-10",
+    "group": "c2_north_east"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/245908",
+    "settles": "Consolidated OG 6/2021 text (portal reset the connection): the sanction article number for the RON 20,000-40,000 fines, the art. 5(1)/annex Part B EPS-cup ban and its date, and the entry-into-force date (2021-09-02 per the portal record)",
+    "group": "c2_north_east"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "RS",
@@ -9112,7 +9546,17 @@
    ]
   },
   "tried": "ips.pravo.gov.ru official DB: Res. 1041 (consolidated to 11.03.2026), Res. 2406, Res. 2414 lists and normatives, text searches for 'одноразовой пластиковой посуды', 'упаковки, сложной для вторичной переработки', 'перечень видов упаковки, запрещенной', '1589-р'. Reuse: no search spent; no federal law on reusable cups known from the official DB checks.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "Plastic cups sold as goods (group 7, HS 3924) are already in prod as charges 23108-23110 (4,780/5,162/5,368 RUB/t). Paper and board cups (List 2414 group 3 'Изделия из картона', item 17.22.13.190) have no group-3 row in prod; Res. 1041 sets 2,735/2,953/3,072 RUB/t for 2025/2026/2027 at coefficient 1, so three rows are added. No federal cup ban, reuse duty or deposit was found.",
+    "as_of": "2026-12-10",
+    "group": "c2_uk_tr_ru_asia_africa"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "RW",
@@ -9342,7 +9786,17 @@
    ]
   },
   "tried": "riksdagen.se 2021:996 read in full.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "already_in_prod",
+    "summary": "The status error has already been fixed: prod 117373 (SFS 2025:56) and 117402 (SFS 2024:71) are enacted with the gazette dates (issued 2025-01-30, in force 2025-03-04; issued 2024-02-22, in force 2024-03-26). The later amendments 2026:688 (to 2021:996) and 2026:1464 (to 2021:1002) touch only § 1 and § 5, so the cup rules in prod still match.",
+    "as_of": "2026-12-10",
+    "group": "c2_north_east"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "SG",
@@ -9587,7 +10041,17 @@
    ]
   },
   "tried": "slov-lex consolidated Zákon 79/2015 (version 2026-01-01) read for § 75b and Annex 7a; exact start date of the on-site ban not confirmed in the text.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Waste Act 79/2015 § 75b, in force since 2021-12-01 (Act 372/2021), requires anyone handing single-use plastic drink cups (Annex 7a Part A) to consumers for consumption off the premises to charge for them, offer a reusable alternative, or offer a biodegradable one. It bans single-use plastic products for on-site consumption in permanent restaurants and fast-food outlets, and single-use plastic tableware at public events. Prod 108424 quotes an outdated paraphrase and omits all three; the EPS cup ban (Annex 7a Part B point 9) is only implied in prod's generic Part B ban item.",
+    "as_of": "2026-12-10",
+    "group": "c2_eu_south"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "SN",
@@ -9858,7 +10322,17 @@
    ]
   },
   "tried": "Resmî Gazete 2026-12-05 text re-read for Art. 4, 6, 15. Deposit (DYS) covers bottles/cans, not cups. No BYO discount or cup charge in the regulation.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "Bill 128179 (Single-Use Plastics Regulation, RG 33451, 2026-12-05) is in prod, but its compliance_details lack the Art. 6(2)(a) hospitality reuse duties (reusable cups first except takeaway, fill the customer's own cup or thermos on request), in force on publication under Art. 15(1)(ç), and they also lack the Art. 5(2)(ğ) EPS cup and lid ban from 2029-07-01.",
+    "as_of": "2026-12-10",
+    "group": "c2_uk_tr_ru_asia_africa"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "TT",
@@ -10239,7 +10713,17 @@
    ]
   },
   "tried": "UK reuse: no national reuse offer, BYO duty, cup charge or cup deposit. The mandatory takeback duty for sellers of filled fibre-based composite (paper) cups (10+ FTE) was removed from the draft pEPR regulations in May 2024 to be made by separate regulations (foodservicefootprint.com 2024-05-10); SI 2024/1332 regs 22, Sch. 5 and the contents list have no cup takeback, and legislation.gov.uk title searches 'cup' and 'single-use' (all types, incl. drafts) show no cup instrument through 2026-12-08. England has no cup charge (latte levy never legislated). Scotland: cup charge consulted 2024 (20-25p proposed) but no regulations made or laid.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "The Wales SUP Act ban on polystyrene cup lids has not commenced. SI 2023/1149 art. 2(r) brought Schedule para. 1 into force on 2023-10-30 except the lids, carrier-bag and oxo-degradable entries, and no later commencement order exists (legislation.gov.uk, up to date to 2026-12-08). Bill 108172's compliance_details wrongly date the lid ban, and the oxo-degradable restriction, to 2023.",
+    "as_of": "2026-12-10",
+    "group": "c2_uk_tr_ru_asia_africa"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "UK-ENGLAND",
@@ -10583,7 +11067,17 @@
    ]
   },
   "tried": "legislation.gov.uk Act asc 2023/2 Schedule and SI 2023/1149 art. 2 read; title search 'single-use' shows no Commencement No. 2. No Welsh reuse offer, BYO duty, cup charge or deposit found. UK reuse: no national reuse offer, BYO duty, cup charge or cup deposit. The mandatory takeback duty for sellers of filled fibre-based composite (paper) cups (10+ FTE) was removed from the draft pEPR regulations in May 2024 to be made by separate regulations (foodservicefootprint.com 2024-05-10); SI 2024/1332 regs 22, Sch. 5 and the contents list have no cup takeback, and legislation.gov.uk title searches 'cup' and 'single-use' (all types, incl. drafts) show no cup instrument through 2026-12-08. England has no cup charge (latte levy never legislated).",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "This is the same error as the UK item. The Wales Act (108172, filed under UK) lists the polystyrene cup-lid ban as in force since 2023, but SI 2023/1149 art. 2(r) excluded it from commencement and it remains uncommenced. The fix is recorded once, on the UK item.",
+    "as_of": "2026-12-10",
+    "group": "c2_uk_tr_ru_asia_africa"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US",
@@ -10974,7 +11468,29 @@
    ]
   },
   "tried": "Prior (single-use): CAA 2027 CA fee PDF parsed; SB 343 labeling date not re-verified (CalRecycle page 404), so it is not recorded. Reuse sweep: web searches for state laws letting or requiring outlets to fill customers' own cups/containers, reusable-foodware or dine-in reuse duties, cup deposits and reuse targets (multi-state queries); prod API searched for 'consumer-owned containers', 'reusable food service ware', 'reusable foodware', 'reusable cup', 'own container'. Only CA (HSC 114075(e), AB 619), OR (SB 545), NJ (S-3195, utensils only) and packaging-EPR reuse-rate provisions (CA, WA, MN, MD) surfaced. State retail food codes generally follow FDA Food Code 3-304.17(B), which permits refilling consumer-owned take-out beverage cups; per-state adoption was not verified, so it is not recorded as a rule. CA AB 1276 (PRC 42270) checked: its single-use foodware accessories list utensils, chopsticks, condiment cups, straws, stirrers, splash sticks and cocktail sticks, not cups or lids, so it is out of scope. Cities: Berkeley (BMC 11.64; $0.25 disposable-cup charge and reusables for on-site dining per berkeleyca.gov) is below the size threshold; Los Angeles EPS ban (council file 21-0064; >26 employees from 2023-04-23, all from 2024, per Waste Dive, secondary) and LA accessories-on-request ordinance (prod 113093) not verified for cups; San Diego EPS ordinance O-2023-77 not verified for cups; no San Francisco cup charge found (a 2023 SF reusable-foodware dine-in proposal is not enacted). amlegal.com (SF code) blocked automated fetches.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "partly",
+    "summary": "The CAA California 2027 cup rates are already in prod (22986-22991, status proposed), so that note is wrong. Three gaps hold: AB 619 / HSC 114121 (consumer-owned containers) is absent; SB 54 (865) has empty reuse_refill.targets although the 2%/4%/10% reuse/refill floors are law; and San Francisco Ch. 16 (113091) has no details for the event reusable-cup and lids-on-request rules.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "manual_downloads": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200AB619",
+    "settles": "AB 619 chaptered title and Governor approval date (ch. 93, Stats. 2019); leginfo returns 403 to automated fetches",
+    "group": "c2_americas"
+   },
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PRC&sectionNum=42057",
+    "settles": "verbatim statutory wording of the SB 54 reuse/refill floors for the source_excerpt",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-CO",
@@ -11129,7 +11645,17 @@
    ]
   },
   "tried": "Prior (single-use): CAA Colorado 2027 dues PDF parsed. Reuse sweep: web searches for state laws letting or requiring outlets to fill customers' own cups/containers, reusable-foodware or dine-in reuse duties, cup deposits and reuse targets (multi-state queries); prod API searched for 'consumer-owned containers', 'reusable food service ware', 'reusable foodware', 'reusable cup', 'own container'. Only CA (HSC 114075(e), AB 619), OR (SB 545), NJ (S-3195, utensils only) and packaging-EPR reuse-rate provisions (CA, WA, MN, MD) surfaced. State retail food codes generally follow FDA Food Code 3-304.17(B), which permits refilling consumer-owned take-out beverage cups; per-state adoption was not verified, so it is not recorded as a rule. CO HB22-1355 packaging EPR has qualitative reuse goals and reuse-based fee eco-modulation (per secondary comparisons), no cup reuse duty or quantitative reuse target. Denver 'Skip the Stuff' (in force 2022-01) covers condiments, straws, cutlery and drink stoppers on request, not cups or lids. CO SB26-146 (single-use food serviceware only on request from 2027-01-01) passed both chambers but was vetoed 2026-06-02 (leg.colorado.gov), so it is not counted.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "Prod already holds the CAA Colorado 2027 cup rates for polycoated paperboard, PET, PP and EPS (22993-22997) and the D6400 flexible compostable line (22653); only the 2027 certified-compostable lines that cover cups (D6868-21 coated substrates, D6400-23 rigid plastic; both $0.27/lb) are missing. HB21-1162 (72433) is tagged disposal_ban, not preemption, so that note is wrong.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-CT",
@@ -11619,7 +12145,17 @@
    ]
   },
   "tried": "Prior (single-use): Read SB 901 text. Reuse sweep: web searches for state laws letting or requiring outlets to fill customers' own cups/containers, reusable-foodware or dine-in reuse duties, cup deposits and reuse targets (multi-state queries); prod API searched for 'consumer-owned containers', 'reusable food service ware', 'reusable foodware', 'reusable cup', 'own container'. Only CA (HSC 114075(e), AB 619), OR (SB 545), NJ (S-3195, utensils only) and packaging-EPR reuse-rate provisions (CA, WA, MN, MD) surfaced. State retail food codes generally follow FDA Food Code 3-304.17(B), which permits refilling consumer-owned take-out beverage cups; per-state adoption was not verified, so it is not recorded as a rule.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "confirmed",
+    "summary": "SB 901 (2025 ch. 431, 79747) requires each producer responsibility plan, due on or before July 1, 2028, to set performance goals per packaging covered material type, including reuse rates and return rates, to be achieved within 5 years of first plan approval; prod's reuse_refill is marked 'absent'.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-ME",
@@ -12425,7 +12961,17 @@
    ]
   },
   "tried": "Prior (single-use): CAA Oregon 2027 PDF parsed; SB 543 status from earlier cups review. Reuse sweep: web searches for state laws letting or requiring outlets to fill customers' own cups/containers, reusable-foodware or dine-in reuse duties, cup deposits and reuse targets (multi-state queries); prod API searched for 'consumer-owned containers', 'reusable food service ware', 'reusable foodware', 'reusable cup', 'own container'. Only CA (HSC 114075(e), AB 619), OR (SB 545), NJ (S-3195, utensils only) and packaging-EPR reuse-rate provisions (CA, WA, MN, MD) surfaced. State retail food codes generally follow FDA Food Code 3-304.17(B), which permits refilling consumer-owned take-out beverage cups; per-state adoption was not verified, so it is not recorded as a rule. SB 582 has no quantitative reuse target (prod reuse_refill absent, consistent). Portland city foam/accessories ordinances not counted.",
-  "confidence": "high"
+  "confidence": "high",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "partly",
+    "summary": "The CAA Oregon 2027 cup rates are already in prod (23000 polycoated paperboard $749.57/t, 23001 PET, 23003 PP, 23005 EPS $1,631.42/t, 23007 PLA rigid, plus lids 23002/23004); Oregon's schedule has no separate certified-compostable line. Only SB 545 (2023, ch. 74), the consumer-owned container law, is missing.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-PA",
@@ -12489,7 +13035,17 @@
    ]
   },
   "tried": "Prior (single-use): EPS ban per earlier cups review; EPR status read from rilegislature.gov. Reuse sweep: web searches for state laws letting or requiring outlets to fill customers' own cups/containers, reusable-foodware or dine-in reuse duties, cup deposits and reuse targets (multi-state queries); prod API searched for 'consumer-owned containers', 'reusable food service ware', 'reusable foodware', 'reusable cup', 'own container'. Only CA (HSC 114075(e), AB 619), OR (SB 545), NJ (S-3195, utensils only) and packaging-EPR reuse-rate provisions (CA, WA, MN, MD) surfaced. State retail food codes generally follow FDA Food Code 3-304.17(B), which permits refilling consumer-owned take-out beverage cups; per-state adoption was not verified, so it is not recorded as a rule. RI S 2773 (2026; Dept. of Health to permit filling customers' own reusable cups and containers by 2027-07-01) was only introduced and referred to Senate Commerce, so it is not counted.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "error",
+    "verdict": "already_in_prod",
+    "summary": "Prod already shows 104282 (S 996) and 104283 (H 6207) as failed, with titles saying they were replaced by a Sub A that was enacted as a study only, and neither has deadline rows, so the 'enacted EPR' error is already fixed. The enacted study (P.L. 2025 ch. 355, S 996 Sub A, effective on passage 2025-06-30) is not in prod as its own record; adding it is optional.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "US-SC",
@@ -12965,7 +13521,17 @@
    ]
   },
   "tried": "Web search (Uruguay decreto plásticos un solo uso vasos reutilizables 2025 2026); IMPO texts of Res. 271/021 and 272/021; gub.uy PDF of Res. 1391/024. No national cup ban or BYO/reusable duty for private outlets found; Montevideo departmental rules not checked.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "gap_verifications": [
+   {
+    "kind": "missing",
+    "verdict": "confirmed",
+    "summary": "Three Ministry of Environment resolutions are missing from prod. The 28/04/2021 resolution (RM 271/021) requires makers and importers of 'vasos descartables' and other packaging materials to run or join a packaging waste plan, with recovery targets reset by the 12/12/2024 resolution (RM 1391/024) to 30% by 2026-12-31 and 50% by 2027-12-31. The companion 28/04/2021 resolution (RM 272/021) requires public bodies' disposable-tableware reduction plans and bans straws from 2022-01-31. There is no cup ban.",
+    "as_of": "2026-12-10",
+    "group": "c2_americas"
+   }
+  ],
+  "verified_as_of": "2026-12-10"
  },
  {
   "key": "UZ",

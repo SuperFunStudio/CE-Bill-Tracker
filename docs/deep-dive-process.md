@@ -103,6 +103,33 @@ This step is unchanged; see `scripts/deep_dive_gap_ledger.py` and the deep-dive-
 `data/deep_dives/<name>/`. With them goes a fingerprint of what prod held for each jurisdiction at the
 time: its tier, the law ids naming the product, the fee labels naming it, and its count of packaging laws.
 
+**Verification covers every source, not only blocking gaps** (from the electronics dive, 2026-12-12).
+Besides the blocking gaps, the verify pass checks these against a primary source, using the "Source
+checks" section of `docs/deep-dive-verify-brief.md`:
+- every rule that cites only a secondary source;
+- every low-confidence verdict;
+- every rule and scope record in jurisdictions prod doesn't hold.
+
+`deep_dive_refresh.py stamp --dive <name> --groups "<prefix>*"` then records the results on the saved
+records:
+- **Rules** get a `verification` entry: status, date, primary URL and locator.
+- **Corrected fields** keep their sweep value under `sweep_values`.
+- **Scope and verdict checks** are stored the same way.
+- **Gap verdicts** go under `gap_verifications`.
+
+A later `save` carries stamps forward.
+
+**Country profiles.** `scripts/deep_dive_profiles.py` merges every dive's records into one profile per
+jurisdiction (`data/deep_dives/profiles.json`, `docs/deep-dive-country-profiles.md`). It grades each rule
+as one of:
+- **verified**: checked by a verification agent;
+- **cited**: the sweep cites a primary source, not yet re-checked;
+- **lead**: secondary source only, or the primary copy couldn't be reached;
+- **refuted**: verification found it wrong.
+
+So each dive adds to what we know about countries we haven't ingested, and ingesting one starts from its
+verified rules. Run it after every `save` or `stamp`.
+
 ## 6. Keep it current as prod grows
 
 Run `deep_dive_refresh.py check --dsn ... --all`:
@@ -126,3 +153,13 @@ The page is built from the research doc. It goes live at 0 blocking, with two mo
 - It states the coverage: "we checked N jurisdictions; the rules apply in X, partly in Y; none found
   in Z; couldn't confirm W".
 - It carries the "check current rates" note.
+
+What the public page leaves out, per the founder's decision of 2026-12-10, since pages are made to be shared:
+- **No gaps, confidence or corrections sections.** Open items and the database corrections stay in
+  the research doc and the gap ledger. A reader with a question uses the follow-up at the end.
+- **The page ends with Sources**, right after the "what this means" section, then a single soft
+  follow-up: "Questions on this deep dive?" with a "Get in touch" button (lead source
+  `deep_dive_question_<slug>`). The header button asks the same question ("Questions? Get in touch"), and
+  there's no "request a deep dive" pitch anywhere on the page, since these pages go to clients.
+- **Every table and chart offers its data as CSV.** The article builds it from the blocks.
+  Charts need a `figureCsv` case in `components/deepDive/figures.tsx`.

@@ -1,0 +1,57 @@
+[
+ {
+  "dive": "electronics",
+  "key": "NL",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Regeling beheer EEA (BWBR0017053, prod 108247) was withdrawn on 2014-02-14 (founder check on wetten.overheid.nl).",
+  "evidence": [
+   {
+    "claim": "Regeling vervallen per 14-02-2014",
+    "source_url": "https://wetten.overheid.nl/BWBR0017053/2011-03-05/0/informatie",
+    "locator": "informatie tab"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 108247,
+     "fields": {
+      "status": "repealed",
+      "status_date": "2014-02-14"
+     },
+     "note": "withdrawn 2014-02-14, replaced by Regeling AEEA"
+    }
+   ]
+  },
+  "_group": "e_manual"
+ },
+ {
+  "dive": "electronics",
+  "key": "DK",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Prod 108401 now describes BEK 942/2025 but its source link still points to BEK 130/2014.",
+  "evidence": [
+   {
+    "claim": "BEK 942 of 2025-06-20 in force",
+    "source_url": "https://www.retsinformation.dk/eli/lta/2025/942",
+    "locator": "§ 71"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 108401,
+     "fields": {
+      "source_url": "https://www.retsinformation.dk/eli/lta/2025/942"
+     },
+     "note": "source link to the current order"
+    }
+   ]
+  },
+  "_group": "e_manual"
+ }
+]

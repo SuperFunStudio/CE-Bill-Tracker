@@ -196,7 +196,8 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
         sometimes mid-year, so confirm the figure with the organization or authority linked beside it.
       </aside>
 
-      <div id="deep-dive-body" className="space-y-5">
+      {/* break-words: a long unbroken string (a URL, a slash-joined list) wraps instead of widening the page. */}
+      <div id="deep-dive-body" className="min-w-0 space-y-5 break-words">
         {dive.blocks.map((b, i) => <BlockView key={i} block={b} slug={dive.slug} csvName={csvNames[i]} />)}
       </div>
 

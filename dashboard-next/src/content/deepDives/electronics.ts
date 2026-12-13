@@ -10019,11 +10019,15 @@ export const ELECTRONICS: DeepDive = {
     [
      [
       {
-       "t": "United Arab Emirates",
+       "t": "Alberta",
        "b": 1
       },
       {
-       "t": ": https://uaelegislation.gov.ae/en/legislations/3201 · https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/Waste-managements/3-Circulars/Recycling-of-Waste-Electronics-and-Electrical-Equipment-WEEE-in-the-Emirate-of-Abu-Dhabi.pdf · https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste"
+       "t": ": "
+      },
+      {
+       "t": "albertarecycling.ca",
+       "href": "https://www.albertarecycling.ca/wp-content/uploads/2025/03/Electronic-Products-Definitions-and-Fees.pdf"
       }
      ]
     ],
@@ -10034,1041 +10038,18 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://normas.gba.gob.ar/ar-b/ley/2011/14321/11491 · https://www.ambiente.gba.gob.ar/sites/default/files/LEY%2014321.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "AT",
-       "b": 1
-      },
-      {
-       "t": ": https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004052"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "AU",
-       "b": 1
-      },
-      {
-       "t": ": https://legislation.gov.au/F2021L00624/asmade/2021-05-25/text/original/epub/OEBPS/document_1/document_1.html · https://consult.dcceew.gov.au/regulation-small-electrical-products-solar-pv"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "New South Wales",
-       "b": 1
-      },
-      {
-       "t": ": https://www.epa.nsw.gov.au/news/epamedia/260921-nsw-leads-australia-with-new-solar-panel-recycling-mandate · https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/batteries"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "South Australia",
-       "b": 1
-      },
-      {
-       "t": ": https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-waste-to-resources-policy-2010/current/2010.-.un.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Victoria",
-       "b": 1
-      },
-      {
-       "t": ": https://www.legislation.vic.gov.au/in-force/statutory-rules/environment-protection-regulations-2021/011"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Western Australia",
-       "b": 1
-      },
-      {
-       "t": ": https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47040.pdf/$FILE/Waste%20Avoidance%20and%20Resource%20Recovery%20(e-waste)%20Regulations%202024%20-%20%5B00-00-00%5D.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Bosnia and Herzegovina",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/bih149213.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "BE",
-       "b": 1
-      },
-      {
-       "t": ": https://www.recupel.be/en/place-appliances-market/what-recupel-contribution · https://www.recupel.be/en/place-appliances-market/take-back-obligation · https://news.belgium.be/fr/node/37888/pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "BG",
-       "b": 1
-      },
-      {
-       "t": ": https://www.moew.government.bg/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Bahrain",
-       "b": 1
-      },
-      {
-       "t": ": https://www.sce.gov.bh"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Bolivia",
-       "b": 1
-      },
-      {
-       "t": ": https://elaw.org/system/files/attachments/publicresource/BO_Ley755.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Brazil",
-       "b": 1
-      },
-      {
-       "t": ": https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10240.htm"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "CA",
-       "b": 1
-      },
-      {
-       "t": ": https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/cross-border-regulations/cross-border.html"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Alberta",
-       "b": 1
-      },
-      {
-       "t": ": https://www.albertarecycling.ca/wp-content/uploads/2025/03/Electronic-Products-Definitions-and-Fees.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "British Columbia",
-       "b": 1
-      },
-      {
-       "t": ": https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/449_2004"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Manitoba",
-       "b": 1
-      },
-      {
-       "t": ": https://www.recyclemy-assets.com/1780319839-epra-mb-obligated-products-definitions-june-2026.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "New Brunswick",
-       "b": 1
-      },
-      {
-       "t": ": https://laws.gnb.ca/en/document/cr/2024-37"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Newfoundland and Labrador",
-       "b": 1
-      },
-      {
-       "t": ": https://www.recyclemy-assets.com/1780319839-epra-nl-obligated-products-definitions-june-2026.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Nova Scotia",
-       "b": 1
-      },
-      {
-       "t": ": https://www.recyclemy-assets.com/1780319839-epra-ns-obligated-products-definitions-june-2026.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Northwest Territories",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/nwt154481.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Ontario",
-       "b": 1
-      },
-      {
-       "t": ": https://rpra.ca/programs/ittav/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Prince Edward Island",
-       "b": 1
-      },
-      {
-       "t": ": https://www.recyclemy-assets.com/1780319839-epra-pei-obligated-products-definitions-june-2026.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Quebec",
-       "b": 1
-      },
-      {
-       "t": ": https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Saskatchewan",
-       "b": 1
-      },
-      {
-       "t": ": https://www.recyclemy-assets.com/1780319839-epra-sk-obligated-products-definitions-june-2026.pdf · https://recyclemyelectronics.ca/sk/product-definitions-and-ehf · https://publications.saskatchewan.ca/api/v1/products/127046/formats/149688/download"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Yukon",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/yu134406.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "CH",
-       "b": 1
-      },
-      {
-       "t": ": https://www.newsd.admin.ch/newsd/message/attachments/68588.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Côte d'Ivoire",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/IVC187371.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Chile",
-       "b": 1
-      },
-      {
-       "t": ": https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/07/44443/01/2805526.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Cameroon",
-       "b": 1
-      },
-      {
-       "t": ": https://www.pseau.org/outils/ouvrages/minepded_arrete_conjoint_n_005_minepded_mincommerce_du_24_octobre_2012_fixant_les_conditions_specifiques_de_gestion_des_equipements_electriques_et_electroniques_ainsi_que_l_elimination_des_dechets_issus_de_ces_equipements_2012.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "China",
-       "b": 1
-      },
-      {
-       "t": ": https://szs.mof.gov.cn/zt/mlqd_8464/zcgd/202401/t20240118_3926323.htm · https://www.mee.gov.cn/xxgk2018/xxgk/xxgk04/202502/t20250213_1102236.html · https://www.gov.cn/gongbao/content/2016/content_5065677.htm"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Colombia",
-       "b": 1
-      },
-      {
-       "t": ": https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_0851_2022.htm"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Costa Rica",
-       "b": 1
-      },
-      {
-       "t": ": https://www.binasss.sa.cr/opac-ms/media/digitales/Gesti%c3%b3n%20Integral%20de%20los%20Residuos%20Electr%c3%b3nicos.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "CY",
-       "b": 1
-      },
-      {
-       "t": ": https://www.cylaw.org/KDP/data/2015_1_73.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "CZ",
-       "b": 1
-      },
-      {
-       "t": ": https://www.zakonyprolidi.cz/cs/2020-542"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "DE",
-       "b": 1
-      },
-      {
-       "t": ": https://www.gesetze-im-internet.de/elektrog_2015/BJNR173910015.html · https://www.gesetze-im-internet.de/elektrog_2015/__17.html · https://www.gesetze-im-internet.de/elektrostoffv/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "DK",
-       "b": 1
-      },
-      {
-       "t": ": https://www.retsinformation.dk/eli/lta/2025/942"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Dominican Republic",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/dom218394.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Ecuador",
-       "b": 1
-      },
-      {
-       "t": ": https://www.ambiente.gob.ec/wp-content/uploads/downloads/2022/07/Acuerdo-Ministerial-Nro.-MAATE-2022-067.pdf · http://suiadoc.ambiente.gob.ec/documents/10179/249439/AM+191+pdf_txt.pdf · https://www.ambiente.gob.ec/wp-content/uploads/downloads/2018/08/Acuerdo-190-2013-Post-Consumo-Equipos-Electricos-y-Electronicos.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "EE",
-       "b": 1
-      },
-      {
-       "t": ": https://www.riigiteataja.ee/akt/113032019103"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "ES",
-       "b": 1
-      },
-      {
-       "t": ": https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Ethiopia",
-       "b": 1
-      },
-      {
-       "t": ": https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "EU",
-       "b": 1
-      },
-      {
-       "t": ": https://eur-lex.europa.eu/eli/dir/2012/19/2024-04-08/eng · https://eur-lex.europa.eu/eli/dir/2024/884/oj/eng · https://eur-lex.europa.eu/eli/dir/2011/65/2026-07-01/eng"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "FI",
-       "b": 1
-      },
-      {
-       "t": ": https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/188"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "FR",
-       "b": 1
-      },
-      {
-       "t": ": https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/ · https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite · https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041553759"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Georgia",
-       "b": 1
-      },
-      {
-       "t": ": https://matsne.gov.ge/ka/document/view/4877952/4"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Ghana",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/gha205550.pdf · https://faolex.fao.org/docs/pdf/gha206927.pdf · https://faolex.fao.org/docs/pdf/gha232276.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "GR",
-       "b": 1
-      },
-      {
-       "t": ": https://www.e-nomothesia.gr/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "HR",
-       "b": 1
-      },
-      {
-       "t": ": https://narodne-novine.nn.hr/clanci/sluzbeni/full/2023_10_124_1717.html"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "HU",
-       "b": 1
-      },
-      {
-       "t": ": https://njt.jog.gov.hu/jogszabaly/2023-80-20-22 · https://njt.jog.gov.hu/jogszabaly/2023-8-20-8Y"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Indonesia",
-       "b": 1
-      },
-      {
-       "t": ": https://setkab.go.id/inilah-pp-27-2020-tentang-pengelolaan-sampah-spesifik/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "IE",
-       "b": 1
-      },
-      {
-       "t": ": https://www.irishstatutebook.ie/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Israel",
-       "b": 1
-      },
-      {
-       "t": ": https://he.wikisource.org/wiki/חוק_לטיפול_סביבתי_בציוד_חשמלי_ואלקטרוני_ובסוללות"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "India",
-       "b": 1
-      },
-      {
-       "t": ": https://andamannicobar.gov.in/admin-pannel/pressupload/1780374771_The E-Waste(Management) Rules-2022.pdf · https://eprewaste.cpcb.gov.in/assets/PDF/EC-Guidelines-under-E-Waste-Management-Rules-2022-25.08.25.pdf.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Iceland",
-       "b": 1
-      },
-      {
-       "t": ": https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/raftaeki · https://www.skatturinn.is/fagadilar/tollamal/hugbunadarhus/tilkynningar-til-hugbunadarhusa/breytingar-a-tollskra-adflutningsgjoldum-og-fleira-sem-tekur-gildi-1.-januar-2026"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "IT",
-       "b": 1
-      },
-      {
-       "t": ": https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014-03-14;49"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Japan",
-       "b": 1
-      },
-      {
-       "t": ": https://laws.e-gov.go.jp/law/410CO0000000378 · https://laws.e-gov.go.jp/law/403CO0000000327 · https://laws.e-gov.go.jp/law/425CO0000000045"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Kenya",
-       "b": 1
-      },
-      {
-       "t": ": https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf · https://nema.go.ke/wp-content/uploads/2025/11/ELECTRICAL-AND-ELECTRONIC-WASTE-MANAGEMENT-REGULATIONS-2025-FOR-PUBLICATION-min.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Cambodia",
-       "b": 1
-      },
-      {
-       "t": ": https://data.opendevelopmentcambodia.net/km/dataset/8718dd32-14bb-4ec3-80eb-19e473ab6e62/resource/7970f73d-3c0d-42dd-a010-e72def1303e9/download/prakas_no.-2196__18.03.2025.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "South Korea",
-       "b": 1
-      },
-      {
-       "t": ": https://www.law.go.kr/LSW/lsInfoP.do?lsNm=전기ㆍ전자제품및자동차의자원순환에관한법률시행령"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Kazakhstan",
-       "b": 1
-      },
-      {
-       "t": ": https://zakon.uchet.kz/rus/docs/V2200030484"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Sri Lanka",
-       "b": 1
-      },
-      {
-       "t": ": https://www.documents.gov.lk/view/bill/2026/5/32-2026_E.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "LT",
-       "b": 1
-      },
-      {
-       "t": ": https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.241701/asr · https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.2493/asr"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "LU",
-       "b": 1
-      },
-      {
-       "t": ": https://legilux.public.lu/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "LV",
-       "b": 1
-      },
-      {
-       "t": ": https://likumi.lv/ · https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Moldova",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/mol178565.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Montenegro",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/mne230606.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "North Macedonia",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/mac209472.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "MT",
-       "b": 1
-      },
-      {
-       "t": ": https://legislation.mt/eli/ln/2026/163/eng"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Mexico",
-       "b": 1
-      },
-      {
-       "t": ": https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013 · https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026 · https://www.gob.mx/cms/uploads/attachment/file/774044/Criterios_SEMARNAT-07-029_y_RAEE_07.10.22.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Malaysia",
-       "b": 1
-      },
-      {
-       "t": ": https://www.doe.gov.my/wp-content/uploads/2021/08/Environmental_Quality_Scheduled_Wastes_Regulations_2005_-_P.U.A_294-2005.pdf · https://ewaste.doe.gov.my/faq/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Nigeria",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/nig225823.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "NL",
-       "b": 1
-      },
-      {
-       "t": ": https://zoek.officielebekendmakingen.nl/stcrt-2026-23305.html · https://zoek.officielebekendmakingen.nl/stb-2026-339.html"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "NO",
-       "b": 1
-      },
-      {
-       "t": ": https://lovdata.no/dokument/SF/forskrift/2004-06-01-930/KAPITTEL_1"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "New Zealand",
-       "b": 1
-      },
-      {
-       "t": ": https://gazette.govt.nz/notice/id/2020-go3343"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Peru",
-       "b": 1
-      },
-      {
-       "t": ": https://www.gob.pe/institucion/minam/informes-publicaciones/1503643-regimen-especial-de-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos · https://cdn.www.gob.pe/uploads/document/file/7911255/6660193-proyecto-decreto-supremo-aprueba-regimen-especial-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos-raee.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Philippines",
-       "b": 1
-      },
-      {
-       "t": ": https://www.emb.gov.ph/wp-content/uploads/2018/06/dao-2013-22.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "PL",
-       "b": 1
-      },
-      {
-       "t": ": https://api.sejm.gov.pl/eli/acts/DU/2015/1688/text.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "PT",
-       "b": 1
-      },
-      {
-       "t": ": https://diariodarepublica.pt/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "RO",
-       "b": 1
-      },
-      {
-       "t": ": https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:32012L0019 · https://www.ecotic.ro/wp-content/uploads/2026/06/OUG-196.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Serbia",
-       "b": 1
-      },
-      {
-       "t": ": https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara.html · https://www.paragraf.rs/propisi/zakon_o_upravljanju_otpadom.html"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Rwanda",
-       "b": 1
+       "t": ": "
       },
       {
-       "t": ": https://rwandalii.org/akn/rw/officialGazette/government-gazette/2018-07-30/31/mul@2018-07-30 · https://www.rura.rw/fileadmin/Documents/ICT/Laws/Draft_regulation_for_the_management_of_waste_from_electrical_and_electronic_equipment_.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Saudi Arabia",
-       "b": 1
-      },
-      {
-       "t": ": https://www.uqn.gov.sa/details?p=18289 · https://saso.gov.sa/en/Laws-And-Regulations/Technical_regulations/Documents/TR-Restriction-of-hazardous-Substance-in-Electrical-and-Electronic-Equipment-V2.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "SE",
-       "b": 1
-      },
-      {
-       "t": ": https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20221276-om-producentansvar-for_sfs-2022-1276/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Singapore",
-       "b": 1
-      },
-      {
-       "t": ": https://www.nea.gov.sg/service-and-information/waste-management/waste-minimisation-recycling/epr-system · https://www.nea.gov.sg/media/news/news/index/new-nationwide-e-waste-management-system-kicks-in-on-1-july-2021"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "SI",
-       "b": 1
-      },
-      {
-       "t": ": https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3096/sklep-o-dolocitvi-delezev-izpolnjevanja-obveznosti-za-katere-morajo-proizvajalci-elektricne-in-elektronske-opreme-za-leto-2025-zagotoviti-zbiranje-in-obdelavo-odpadne-elektricne-in-elektronske-opreme"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "SK",
-       "b": 1
-      },
-      {
-       "t": ": https://static.slov-lex.sk/static/SK/ZZ/2015/79/20260101.html"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Thailand",
-       "b": 1
-      },
-      {
-       "t": ": https://www.onep.go.th/?p=101017 · https://www.pcd.go.th/wp-content/uploads/2021/04/pcdnew-2021-04-23_03-20-34_060056.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "TR",
-       "b": 1
-      },
-      {
-       "t": ": https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-1.htm · https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf · https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-2.htm"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Taiwan",
-       "b": 1
-      },
-      {
-       "t": ": https://www.rootlaw.com.tw/Attach/L-Doc/A040300061024100-1150805-1000-001.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Tanzania",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/tan215574.pdf · https://tanzlii.org/en/akn/tz/act/gn/2024/886/eng@2024-11-01"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Ukraine",
-       "b": 1
-      },
-      {
-       "t": ": https://me.gov.ua/Documents/Print/b6e9aba5-4a9f-4ae0-a565-71ee71d5f7ce?lang=uk-UA"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Uganda",
-       "b": 1
-      },
-      {
-       "t": ": https://faolex.fao.org/docs/pdf/uga203454.pdf"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "UK",
-       "b": 1
+       "t": "normas.gba.gob.ar",
+       "href": "https://normas.gba.gob.ar/ar-b/ley/2011/14321/11491"
       },
-      {
-       "t": ": https://www.legislation.gov.uk/uksi/2013/3113/contents · https://www.legislation.gov.uk/uksi/2025/910/made · https://www.gov.uk/government/consultations/electrical-waste-reforming-the-producer-responsibility-system/outcome/summary-of-responses-and-government-response"
-      }
-     ]
-    ],
-    [
-     [
       {
-       "t": "US",
-       "b": 1
+       "t": " · "
       },
       {
-       "t": ": https://www.acquisition.gov/far/part-23"
+       "t": "ambiente.gba.gob.ar",
+       "href": "https://www.ambiente.gba.gob.ar/sites/default/files/LEY%2014321.pdf"
       }
      ]
     ],
@@ -11079,7 +10060,167 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2F&file=676.pdf&ddBienniumSession=2023%2F2023R"
+       "t": ": "
+      },
+      {
+       "t": "arkleg.state.ar.us",
+       "href": "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2F&file=676.pdf&ddBienniumSession=2023%2F2023R"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Australia (federal)",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legislation.gov.au",
+       "href": "https://legislation.gov.au/F2021L00624/asmade/2021-05-25/text/original/epub/OEBPS/document_1/document_1.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "consult.dcceew.gov.au",
+       "href": "https://consult.dcceew.gov.au/regulation-small-electrical-products-solar-pv"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Austria",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "ris.bka.gv.at",
+       "href": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004052"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Bahrain",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "sce.gov.bh",
+       "href": "https://www.sce.gov.bh"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Belgium",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "recupel.be",
+       "href": "https://www.recupel.be/en/place-appliances-market/what-recupel-contribution"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "recupel.be",
+       "href": "https://www.recupel.be/en/place-appliances-market/take-back-obligation"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "news.belgium.be",
+       "href": "https://news.belgium.be/fr/node/37888/pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Bolivia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "elaw.org",
+       "href": "https://elaw.org/system/files/attachments/publicresource/BO_Ley755.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Bosnia and Herzegovina",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/bih149213.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Brazil",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "planalto.gov.br",
+       "href": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10240.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "British Columbia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "bclaws.gov.bc.ca",
+       "href": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/449_2004"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Bulgaria",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "moew.government.bg",
+       "href": "https://www.moew.government.bg/"
       }
      ]
     ],
@@ -11090,7 +10231,129 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://calrecycle.ca.gov/electronics/recyclingfee/ · https://cdtfa.ca.gov/taxes-and-fees/covered-electronic-waste-recycling-fee/ · https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&title=&part=3.&chapter=6.&article="
+       "t": ": "
+      },
+      {
+       "t": "calrecycle.ca.gov",
+       "href": "https://calrecycle.ca.gov/electronics/recyclingfee/"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "cdtfa.ca.gov",
+       "href": "https://cdtfa.ca.gov/taxes-and-fees/covered-electronic-waste-recycling-fee/"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "leginfo.legislature.ca.gov",
+       "href": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&title=&part=3.&chapter=6.&article="
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Cambodia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "data.opendevelopmentcambodia.net",
+       "href": "https://data.opendevelopmentcambodia.net/km/dataset/8718dd32-14bb-4ec3-80eb-19e473ab6e62/resource/7970f73d-3c0d-42dd-a010-e72def1303e9/download/prakas_no.-2196__18.03.2025.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Cameroon",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "pseau.org",
+       "href": "https://www.pseau.org/outils/ouvrages/minepded_arrete_conjoint_n_005_minepded_mincommerce_du_24_octobre_2012_fixant_les_conditions_specifiques_de_gestion_des_equipements_electriques_et_electroniques_ainsi_que_l_elimination_des_dechets_issus_de_ces_equipements_2012.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Canada (federal)",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "canada.ca",
+       "href": "https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/cross-border-regulations/cross-border.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Chile",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "diariooficial.interior.gob.cl",
+       "href": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/07/44443/01/2805526.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "China",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "szs.mof.gov.cn",
+       "href": "https://szs.mof.gov.cn/zt/mlqd_8464/zcgd/202401/t20240118_3926323.htm"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "mee.gov.cn",
+       "href": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk04/202502/t20250213_1102236.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "gov.cn",
+       "href": "https://www.gov.cn/gongbao/content/2016/content_5065677.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Colombia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "cancilleria.gov.co",
+       "href": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_0851_2022.htm"
       }
      ]
     ],
@@ -11101,7 +10364,18 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://cdphe.colorado.gov/hm/info-landfill-operators-waste-haulers-electronic-waste · https://leg.colorado.gov/bills/hb24-1121"
+       "t": ": "
+      },
+      {
+       "t": "cdphe.colorado.gov",
+       "href": "https://cdphe.colorado.gov/hm/info-landfill-operators-waste-haulers-electronic-waste"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "leg.colorado.gov",
+       "href": "https://leg.colorado.gov/bills/hb24-1121"
       }
      ]
     ],
@@ -11112,7 +10386,101 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://www.cga.ct.gov/current/pub/chap_446n.htm"
+       "t": ": "
+      },
+      {
+       "t": "cga.ct.gov",
+       "href": "https://www.cga.ct.gov/current/pub/chap_446n.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Costa Rica",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "binasss.sa.cr",
+       "href": "https://www.binasss.sa.cr/opac-ms/media/digitales/Gesti%c3%b3n%20Integral%20de%20los%20Residuos%20Electr%c3%b3nicos.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Croatia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "narodne-novine.nn.hr",
+       "href": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2023_10_124_1717.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Cyprus",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "cylaw.org",
+       "href": "https://www.cylaw.org/KDP/data/2015_1_73.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Czechia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "zakonyprolidi.cz",
+       "href": "https://www.zakonyprolidi.cz/cs/2020-542"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Côte d'Ivoire",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/IVC187371.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Denmark",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "retsinformation.dk",
+       "href": "https://www.retsinformation.dk/eli/lta/2025/942"
       }
      ]
     ],
@@ -11123,7 +10491,253 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://code.dccouncil.gov/us/dc/council/code/sections/8-1041.04 · https://code.dccouncil.gov/us/dc/council/code/sections/8-1041.07"
+       "t": ": "
+      },
+      {
+       "t": "code.dccouncil.gov",
+       "href": "https://code.dccouncil.gov/us/dc/council/code/sections/8-1041.04"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "code.dccouncil.gov",
+       "href": "https://code.dccouncil.gov/us/dc/council/code/sections/8-1041.07"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Dominican Republic",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/dom218394.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ecuador",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "ambiente.gob.ec",
+       "href": "https://www.ambiente.gob.ec/wp-content/uploads/downloads/2022/07/Acuerdo-Ministerial-Nro.-MAATE-2022-067.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "suiadoc.ambiente.gob.ec",
+       "href": "http://suiadoc.ambiente.gob.ec/documents/10179/249439/AM+191+pdf_txt.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "ambiente.gob.ec",
+       "href": "https://www.ambiente.gob.ec/wp-content/uploads/downloads/2018/08/Acuerdo-190-2013-Post-Consumo-Equipos-Electricos-y-Electronicos.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Estonia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "riigiteataja.ee",
+       "href": "https://www.riigiteataja.ee/akt/113032019103"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ethiopia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "dfp.gov.et",
+       "href": "https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "European Union",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "eur-lex.europa.eu",
+       "href": "https://eur-lex.europa.eu/eli/dir/2012/19/2024-04-08/eng"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "eur-lex.europa.eu",
+       "href": "https://eur-lex.europa.eu/eli/dir/2024/884/oj/eng"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "eur-lex.europa.eu",
+       "href": "https://eur-lex.europa.eu/eli/dir/2011/65/2026-07-01/eng"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Finland",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "finlex.fi",
+       "href": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/188"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "France",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legifrance.gouv.fr",
+       "href": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "ecologie.gouv.fr",
+       "href": "https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "legifrance.gouv.fr",
+       "href": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041553759"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Georgia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "matsne.gov.ge",
+       "href": "https://matsne.gov.ge/ka/document/view/4877952/4"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Germany",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "gesetze-im-internet.de",
+       "href": "https://www.gesetze-im-internet.de/elektrog_2015/BJNR173910015.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "gesetze-im-internet.de",
+       "href": "https://www.gesetze-im-internet.de/elektrog_2015/__17.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "gesetze-im-internet.de",
+       "href": "https://www.gesetze-im-internet.de/elektrostoffv/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ghana",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/gha205550.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/gha206927.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/gha232276.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Greece",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "e-nomothesia.gr",
+       "href": "https://www.e-nomothesia.gr/"
       }
      ]
     ],
@@ -11134,7 +10748,55 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0339D/HRS_0339D-0022.htm"
+       "t": ": "
+      },
+      {
+       "t": "data.capitol.hawaii.gov",
+       "href": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0339D/HRS_0339D-0022.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Hungary",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "njt.jog.gov.hu",
+       "href": "https://njt.jog.gov.hu/jogszabaly/2023-80-20-22"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "njt.jog.gov.hu",
+       "href": "https://njt.jog.gov.hu/jogszabaly/2023-8-20-8Y"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Iceland",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "urvinnslusjodur.is",
+       "href": "https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/raftaeki"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "skatturinn.is",
+       "href": "https://www.skatturinn.is/fagadilar/tollamal/hugbunadarhus/tilkynningar-til-hugbunadarhusa/breytingar-a-tollskra-adflutningsgjoldum-og-fleira-sem-tekur-gildi-1.-januar-2026"
       }
      ]
     ],
@@ -11145,7 +10807,40 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-5.htm · https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-83.htm"
+       "t": ": "
+      },
+      {
+       "t": "ilga.gov",
+       "href": "https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-5.htm"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "ilga.gov",
+       "href": "https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-83.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "India",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "andamannicobar.gov.in",
+       "href": "https://andamannicobar.gov.in/admin-pannel/pressupload/1780374771_The%20E-Waste%28Management%29%20Rules-2022.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "eprewaste.cpcb.gov.in",
+       "href": "https://eprewaste.cpcb.gov.in/assets/PDF/EC-Guidelines-under-E-Waste-Management-Rules-2022-25.08.25.pdf.pdf"
       }
      ]
     ],
@@ -11156,7 +10851,100 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://www.in.gov/idem/recycle/indiana-e-cycle/"
+       "t": ": "
+      },
+      {
+       "t": "in.gov",
+       "href": "https://www.in.gov/idem/recycle/indiana-e-cycle/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Indonesia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "setkab.go.id",
+       "href": "https://setkab.go.id/inilah-pp-27-2020-tentang-pengelolaan-sampah-spesifik/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ireland",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "irishstatutebook.ie",
+       "href": "https://www.irishstatutebook.ie/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Israel",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "he.wikisource.org",
+       "href": "https://he.wikisource.org/wiki/חוק_לטיפול_סביבתי_בציוד_חשמלי_ואלקטרוני_ובסוללות"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Italy",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "normattiva.it",
+       "href": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014-03-14;49"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Japan",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "laws.e-gov.go.jp",
+       "href": "https://laws.e-gov.go.jp/law/410CO0000000378"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "laws.e-gov.go.jp",
+       "href": "https://laws.e-gov.go.jp/law/403CO0000000327"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "laws.e-gov.go.jp",
+       "href": "https://laws.e-gov.go.jp/law/425CO0000000045"
       }
      ]
     ],
@@ -11167,18 +10955,107 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://kssos.org/publications/sessionlaws/2026/Chapter-99-HB-2700.html"
+       "t": ": "
+      },
+      {
+       "t": "kssos.org",
+       "href": "https://kssos.org/publications/sessionlaws/2026/Chapter-99-HB-2700.html"
       }
      ]
     ],
     [
      [
       {
-       "t": "Maryland",
+       "t": "Kazakhstan",
        "b": 1
       },
       {
-       "t": ": https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gen§ion=9-1728&enactments=false"
+       "t": ": "
+      },
+      {
+       "t": "zakon.uchet.kz",
+       "href": "https://zakon.uchet.kz/rus/docs/V2200030484"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Kenya",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "nema.go.ke",
+       "href": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "nema.go.ke",
+       "href": "https://nema.go.ke/wp-content/uploads/2025/11/ELECTRICAL-AND-ELECTRONIC-WASTE-MANAGEMENT-REGULATIONS-2025-FOR-PUBLICATION-min.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Latvia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "likumi.lv",
+       "href": "https://likumi.lv/"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "likumi.lv",
+       "href": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Lithuania",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "e-seimas.lrs.lt",
+       "href": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.241701/asr"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "e-seimas.lrs.lt",
+       "href": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.2493/asr"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Luxembourg",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legilux.public.lu",
+       "href": "https://legilux.public.lu/"
       }
      ]
     ],
@@ -11189,7 +11066,107 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://legislature.maine.gov/statutes/38/title38sec1610.html"
+       "t": ": "
+      },
+      {
+       "t": "legislature.maine.gov",
+       "href": "https://legislature.maine.gov/statutes/38/title38sec1610.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Malaysia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "doe.gov.my",
+       "href": "https://www.doe.gov.my/wp-content/uploads/2021/08/Environmental_Quality_Scheduled_Wastes_Regulations_2005_-_P.U.A_294-2005.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "ewaste.doe.gov.my",
+       "href": "https://ewaste.doe.gov.my/faq/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Malta",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legislation.mt",
+       "href": "https://legislation.mt/eli/ln/2026/163/eng"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Manitoba",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "recyclemy-assets.com",
+       "href": "https://www.recyclemy-assets.com/1780319839-epra-mb-obligated-products-definitions-june-2026.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Maryland",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "mgaleg.maryland.gov",
+       "href": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gen&section=9-1728&enactments=false"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Mexico",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "dof.gob.mx",
+       "href": "https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "dof.gob.mx",
+       "href": "https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "gob.mx",
+       "href": "https://www.gob.mx/cms/uploads/attachment/file/774044/Criterios_SEMARNAT-07-029_y_RAEE_07.10.22.pdf"
       }
      ]
     ],
@@ -11200,7 +11177,11 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-324-17303"
+       "t": ": "
+      },
+      {
+       "t": "legislature.mi.gov",
+       "href": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-324-17303"
       }
      ]
     ],
@@ -11211,7 +11192,25 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://www.revisor.mn.gov/statutes/cite/115A.1314 · https://www.revisor.mn.gov/statutes/cite/115A.9565 · https://www.revisor.mn.gov/statutes/cite/325E.72"
+       "t": ": "
+      },
+      {
+       "t": "revisor.mn.gov",
+       "href": "https://www.revisor.mn.gov/statutes/cite/115A.1314"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "revisor.mn.gov",
+       "href": "https://www.revisor.mn.gov/statutes/cite/115A.9565"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "revisor.mn.gov",
+       "href": "https://www.revisor.mn.gov/statutes/cite/325E.72"
       }
      ]
     ],
@@ -11222,18 +11221,78 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://revisor.mo.gov/main/OneSection.aspx?section=260.1053"
+       "t": ": "
+      },
+      {
+       "t": "revisor.mo.gov",
+       "href": "https://revisor.mo.gov/main/OneSection.aspx?section=260.1053"
       }
      ]
     ],
     [
      [
       {
-       "t": "North Carolina",
+       "t": "Moldova",
        "b": 1
       },
       {
-       "t": ": https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.134.html · https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.135.html · https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.10.html"
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/mol178565.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Montenegro",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/mne230606.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Netherlands",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "zoek.officielebekendmakingen.nl",
+       "href": "https://zoek.officielebekendmakingen.nl/stcrt-2026-23305.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "zoek.officielebekendmakingen.nl",
+       "href": "https://zoek.officielebekendmakingen.nl/stb-2026-339.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New Brunswick",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "laws.gnb.ca",
+       "href": "https://laws.gnb.ca/en/document/cr/2024-37"
       }
      ]
     ],
@@ -11244,7 +11303,11 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://gc.nh.gov/rsa/html/X/149-M/149-M-27.htm"
+       "t": ": "
+      },
+      {
+       "t": "gc.nh.gov",
+       "href": "https://gc.nh.gov/rsa/html/X/149-M/149-M-27.htm"
       }
      ]
     ],
@@ -11255,7 +11318,47 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://pub.njleg.gov/bills/2016/PL16/87_.HTM · https://www.nj.gov/dep/dshw/ewaste/legislation.html · https://pub.njleg.gov/Bills/2024/AL25/211_.HTM"
+       "t": ": "
+      },
+      {
+       "t": "pub.njleg.gov",
+       "href": "https://pub.njleg.gov/bills/2016/PL16/87_.HTM"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "nj.gov",
+       "href": "https://www.nj.gov/dep/dshw/ewaste/legislation.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "pub.njleg.gov",
+       "href": "https://pub.njleg.gov/Bills/2024/AL25/211_.HTM"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New South Wales",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "epa.nsw.gov.au",
+       "href": "https://www.epa.nsw.gov.au/news/epamedia/260921-nsw-leads-australia-with-new-solar-panel-recycling-mandate"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "epa.nsw.gov.au",
+       "href": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/batteries"
       }
      ]
     ],
@@ -11266,7 +11369,159 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://www.nysenate.gov/legislation/laws/ENV/27-2601 · https://www.nysenate.gov/legislation/laws/GBS/399-NN · https://www.nysenate.gov/legislation/bills/2025/A3058"
+       "t": ": "
+      },
+      {
+       "t": "nysenate.gov",
+       "href": "https://www.nysenate.gov/legislation/laws/ENV/27-2601"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "nysenate.gov",
+       "href": "https://www.nysenate.gov/legislation/laws/GBS/399-NN"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "nysenate.gov",
+       "href": "https://www.nysenate.gov/legislation/bills/2025/A3058"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "New Zealand",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "gazette.govt.nz",
+       "href": "https://gazette.govt.nz/notice/id/2020-go3343"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Newfoundland and Labrador",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "recyclemy-assets.com",
+       "href": "https://www.recyclemy-assets.com/1780319839-epra-nl-obligated-products-definitions-june-2026.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Nigeria",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/nig225823.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "North Carolina",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "ncleg.gov",
+       "href": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.134.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "ncleg.gov",
+       "href": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.135.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "ncleg.gov",
+       "href": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.10.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "North Macedonia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/mac209472.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Northwest Territories",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/nwt154481.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Norway",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "lovdata.no",
+       "href": "https://lovdata.no/dokument/SF/forskrift/2004-06-01-930/KAPITTEL_1"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Nova Scotia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "recyclemy-assets.com",
+       "href": "https://www.recyclemy-assets.com/1780319839-epra-ns-obligated-products-definitions-june-2026.pdf"
       }
      ]
     ],
@@ -11277,7 +11532,26 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://oklahoma.gov/deq/divisions/land-protection/sust-materials-management/recycling/electronics-recycling/ocera.html"
+       "t": ": "
+      },
+      {
+       "t": "oklahoma.gov",
+       "href": "https://oklahoma.gov/deq/divisions/land-protection/sust-materials-management/recycling/electronics-recycling/ocera.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ontario",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "rpra.ca",
+       "href": "https://rpra.ca/programs/ittav/"
       }
      ]
     ],
@@ -11288,7 +11562,18 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3220/Enrolled · https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1596/Enrolled"
+       "t": ": "
+      },
+      {
+       "t": "olis.oregonlegislature.gov",
+       "href": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3220/Enrolled"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "olis.oregonlegislature.gov",
+       "href": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1596/Enrolled"
       }
      ]
     ],
@@ -11299,7 +11584,108 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2010&ActNum=0108.&SessInd=0"
+       "t": ": "
+      },
+      {
+       "t": "palegis.us",
+       "href": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2010&ActNum=0108.&SessInd=0"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Peru",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "gob.pe",
+       "href": "https://www.gob.pe/institucion/minam/informes-publicaciones/1503643-regimen-especial-de-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "cdn.www.gob.pe",
+       "href": "https://cdn.www.gob.pe/uploads/document/file/7911255/6660193-proyecto-decreto-supremo-aprueba-regimen-especial-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos-raee.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Philippines",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "emb.gov.ph",
+       "href": "https://www.emb.gov.ph/wp-content/uploads/2018/06/dao-2013-22.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Poland",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "api.sejm.gov.pl",
+       "href": "https://api.sejm.gov.pl/eli/acts/DU/2015/1688/text.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Portugal",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "diariodarepublica.pt",
+       "href": "https://diariodarepublica.pt/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Prince Edward Island",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "recyclemy-assets.com",
+       "href": "https://www.recyclemy-assets.com/1780319839-epra-pei-obligated-products-definitions-june-2026.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Quebec",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legisquebec.gouv.qc.ca",
+       "href": "https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1"
       }
      ]
     ],
@@ -11310,117 +11696,180 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://webserver.rilegislature.gov/Statutes/TITLE23/23-24.10/23-24.10-3.htm"
+       "t": ": "
+      },
+      {
+       "t": "webserver.rilegislature.gov",
+       "href": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-24.10/23-24.10-3.htm"
       }
      ]
     ],
     [
      [
       {
-       "t": "South Carolina",
+       "t": "Romania",
        "b": 1
       },
       {
-       "t": ": https://www.scstatehouse.gov/code/t48c060.php"
+       "t": ": "
+      },
+      {
+       "t": "eur-lex.europa.eu",
+       "href": "https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:32012L0019"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "ecotic.ro",
+       "href": "https://www.ecotic.ro/wp-content/uploads/2026/06/OUG-196.pdf"
       }
      ]
     ],
     [
      [
       {
-       "t": "Texas",
+       "t": "Rwanda",
        "b": 1
       },
       {
-       "t": ": https://capitol.texas.gov/tlodocs/80R/billtext/html/HB02714F.htm · https://capitol.texas.gov/tlodocs/82R/billtext/html/SB00329F.htm · https://capitol.texas.gov/tlodocs/89R/billtext/html/HB03229F.htm"
+       "t": ": "
+      },
+      {
+       "t": "rwandalii.org",
+       "href": "https://rwandalii.org/akn/rw/officialGazette/government-gazette/2018-07-30/31/mul@2018-07-30"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "rura.rw",
+       "href": "https://www.rura.rw/fileadmin/Documents/ICT/Laws/Draft_regulation_for_the_management_of_waste_from_electrical_and_electronic_equipment_.pdf"
       }
      ]
     ],
     [
      [
       {
-       "t": "Utah",
+       "t": "Saskatchewan",
        "b": 1
       },
       {
-       "t": ": https://le.utah.gov/xcode/Title19/Chapter6/C19-6-S1202_2025050720250507.html"
+       "t": ": "
+      },
+      {
+       "t": "recyclemy-assets.com",
+       "href": "https://www.recyclemy-assets.com/1780319839-epra-sk-obligated-products-definitions-june-2026.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "recyclemyelectronics.ca",
+       "href": "https://recyclemyelectronics.ca/sk/product-definitions-and-ehf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "publications.saskatchewan.ca",
+       "href": "https://publications.saskatchewan.ca/api/v1/products/127046/formats/149688/download"
       }
      ]
     ],
     [
      [
       {
-       "t": "Virginia",
+       "t": "Saudi Arabia",
        "b": 1
       },
       {
-       "t": ": https://law.lis.virginia.gov/vacode/title10.1/chapter14/section10.1-1425.27/"
+       "t": ": "
+      },
+      {
+       "t": "uqn.gov.sa",
+       "href": "https://www.uqn.gov.sa/details?p=18289"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "saso.gov.sa",
+       "href": "https://saso.gov.sa/en/Laws-And-Regulations/Technical_regulations/Documents/TR-Restriction-of-hazardous-Substance-in-Electrical-and-Electronic-Equipment-V2.pdf"
       }
      ]
     ],
     [
      [
       {
-       "t": "Vermont",
+       "t": "Serbia",
        "b": 1
       },
       {
-       "t": ": https://legislature.vermont.gov/statutes/section/10/166/07551"
+       "t": ": "
+      },
+      {
+       "t": "paragraf.rs",
+       "href": "https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara.html"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "paragraf.rs",
+       "href": "https://www.paragraf.rs/propisi/zakon_o_upravljanju_otpadom.html"
       }
      ]
     ],
     [
      [
       {
-       "t": "Washington",
+       "t": "Singapore",
        "b": 1
       },
       {
-       "t": ": https://app.leg.wa.gov/RCW/default.aspx?cite=70A.500.020 · https://app.leg.wa.gov/RCW/default.aspx?cite=70A.510&full=true · https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bill%20Reports/House/1483-S.E%20HBR%20FBR%2025.htm"
+       "t": ": "
+      },
+      {
+       "t": "nea.gov.sg",
+       "href": "https://www.nea.gov.sg/service-and-information/waste-management/waste-minimisation-recycling/epr-system"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "nea.gov.sg",
+       "href": "https://www.nea.gov.sg/media/news/news/index/new-nationwide-e-waste-management-system-kicks-in-on-1-july-2021"
       }
      ]
     ],
     [
      [
       {
-       "t": "Wisconsin",
+       "t": "Slovakia",
        "b": 1
       },
       {
-       "t": ": https://docs.legis.wisconsin.gov/statutes/statutes/287/ii/17 · https://docs.legis.wisconsin.gov/statutes/statutes/287"
+       "t": ": "
+      },
+      {
+       "t": "static.slov-lex.sk",
+       "href": "https://static.slov-lex.sk/static/SK/ZZ/2015/79/20260101.html"
       }
      ]
     ],
     [
      [
       {
-       "t": "West Virginia",
+       "t": "Slovenia",
        "b": 1
       },
       {
-       "t": ": https://code.wvlegislature.gov/22-15A-25/ · https://code.wvlegislature.gov/22-15A-22/"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Uruguay",
-       "b": 1
+       "t": ": "
       },
       {
-       "t": ": https://www.impo.com.uy/bases/decretos-reglamento/292-2024"
-      }
-     ]
-    ],
-    [
-     [
-      {
-       "t": "Vietnam",
-       "b": 1
-      },
-      {
-       "t": ": https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+       "t": "uradni-list.si",
+       "href": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3096/sklep-o-dolocitvi-delezev-izpolnjevanja-obveznosti-za-katere-morajo-proizvajalci-elektricne-in-elektronske-opreme-za-leto-2025-zagotoviti-zbiranje-in-obdelavo-odpadne-elektricne-in-elektronske-opreme"
       }
      ]
     ],
@@ -11431,7 +11880,543 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://www.gov.za/sites/default/files/gcis_document/202011/43880gon1185.pdf · https://www.gov.za/sites/default/files/gcis_document/202011/43881gon1186.pdf · https://www.gov.za/sites/default/files/gcis_document/202011/43879gon1184.pdf"
+       "t": ": "
+      },
+      {
+       "t": "gov.za",
+       "href": "https://www.gov.za/sites/default/files/gcis_document/202011/43880gon1185.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "gov.za",
+       "href": "https://www.gov.za/sites/default/files/gcis_document/202011/43881gon1186.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "gov.za",
+       "href": "https://www.gov.za/sites/default/files/gcis_document/202011/43879gon1184.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "South Australia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legislation.sa.gov.au",
+       "href": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-waste-to-resources-policy-2010/current/2010.-.un.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "South Carolina",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "scstatehouse.gov",
+       "href": "https://www.scstatehouse.gov/code/t48c060.php"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "South Korea",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "law.go.kr",
+       "href": "https://www.law.go.kr/LSW/lsInfoP.do?lsNm=전기ㆍ전자제품및자동차의자원순환에관한법률시행령"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Spain",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "boe.es",
+       "href": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Sri Lanka",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "documents.gov.lk",
+       "href": "https://www.documents.gov.lk/view/bill/2026/5/32-2026_E.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Sweden",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "riksdagen.se",
+       "href": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20221276-om-producentansvar-for_sfs-2022-1276/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Switzerland",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "newsd.admin.ch",
+       "href": "https://www.newsd.admin.ch/newsd/message/attachments/68588.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Taiwan",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "rootlaw.com.tw",
+       "href": "https://www.rootlaw.com.tw/Attach/L-Doc/A040300061024100-1150805-1000-001.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Tanzania",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/tan215574.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "tanzlii.org",
+       "href": "https://tanzlii.org/en/akn/tz/act/gn/2024/886/eng@2024-11-01"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Texas",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "capitol.texas.gov",
+       "href": "https://capitol.texas.gov/tlodocs/80R/billtext/html/HB02714F.htm"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "capitol.texas.gov",
+       "href": "https://capitol.texas.gov/tlodocs/82R/billtext/html/SB00329F.htm"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "capitol.texas.gov",
+       "href": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB03229F.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Thailand",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "onep.go.th",
+       "href": "https://www.onep.go.th/?p=101017"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "pcd.go.th",
+       "href": "https://www.pcd.go.th/wp-content/uploads/2021/04/pcdnew-2021-04-23_03-20-34_060056.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Türkiye",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "resmigazete.gov.tr",
+       "href": "https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-1.htm"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "webdosya.csb.gov.tr",
+       "href": "https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "resmigazete.gov.tr",
+       "href": "https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-2.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Uganda",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/uga203454.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ukraine",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "me.gov.ua",
+       "href": "https://me.gov.ua/Documents/Print/b6e9aba5-4a9f-4ae0-a565-71ee71d5f7ce?lang=uk-UA"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "United Arab Emirates",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "uaelegislation.gov.ae",
+       "href": "https://uaelegislation.gov.ae/en/legislations/3201"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "ead.gov.ae",
+       "href": "https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/Waste-managements/3-Circulars/Recycling-of-Waste-Electronics-and-Electrical-Equipment-WEEE-in-the-Emirate-of-Abu-Dhabi.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "tadweer.ae",
+       "href": "https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "United Kingdom",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legislation.gov.uk",
+       "href": "https://www.legislation.gov.uk/uksi/2013/3113/contents"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "legislation.gov.uk",
+       "href": "https://www.legislation.gov.uk/uksi/2025/910/made"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "gov.uk",
+       "href": "https://www.gov.uk/government/consultations/electrical-waste-reforming-the-producer-responsibility-system/outcome/summary-of-responses-and-government-response"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "United States (federal)",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "acquisition.gov",
+       "href": "https://www.acquisition.gov/far/part-23"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Uruguay",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "impo.com.uy",
+       "href": "https://www.impo.com.uy/bases/decretos-reglamento/292-2024"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Utah",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "le.utah.gov",
+       "href": "https://le.utah.gov/xcode/Title19/Chapter6/C19-6-S1202_2025050720250507.html"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Vermont",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legislature.vermont.gov",
+       "href": "https://legislature.vermont.gov/statutes/section/10/166/07551"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Victoria",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legislation.vic.gov.au",
+       "href": "https://www.legislation.vic.gov.au/in-force/statutory-rules/environment-protection-regulations-2021/011"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Vietnam",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "congbaocdn.chinhphu.vn",
+       "href": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Virginia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "law.lis.virginia.gov",
+       "href": "https://law.lis.virginia.gov/vacode/title10.1/chapter14/section10.1-1425.27/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Washington",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "app.leg.wa.gov",
+       "href": "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.500.020"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "app.leg.wa.gov",
+       "href": "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.510&full=true"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "lawfilesext.leg.wa.gov",
+       "href": "https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bill%20Reports/House/1483-S.E%20HBR%20FBR%2025.htm"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "West Virginia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "code.wvlegislature.gov",
+       "href": "https://code.wvlegislature.gov/22-15A-25/"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "code.wvlegislature.gov",
+       "href": "https://code.wvlegislature.gov/22-15A-22/"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Western Australia",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "legislation.wa.gov.au",
+       "href": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47040.pdf/$FILE/Waste%20Avoidance%20and%20Resource%20Recovery%20%28e-waste%29%20Regulations%202024%20-%20%5B00-00-00%5D.pdf"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Wisconsin",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "docs.legis.wisconsin.gov",
+       "href": "https://docs.legis.wisconsin.gov/statutes/statutes/287/ii/17"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "docs.legis.wisconsin.gov",
+       "href": "https://docs.legis.wisconsin.gov/statutes/statutes/287"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Yukon",
+       "b": 1
+      },
+      {
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/yu134406.pdf"
       }
      ]
     ],
@@ -11442,7 +12427,18 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": https://faolex.fao.org/docs/pdf/zam228997.pdf · https://faolex.fao.org/docs/pdf/zam225022.pdf"
+       "t": ": "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/zam228997.pdf"
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "faolex.fao.org",
+       "href": "https://faolex.fao.org/docs/pdf/zam225022.pdf"
       }
      ]
     ]

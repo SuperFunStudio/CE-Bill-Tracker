@@ -53,7 +53,7 @@ export function DeepDiveUnlockForm({ slug }: { slug: string }) {
   return (
     <div ref={root} className="max-w-[34rem] space-y-4 rounded-lg border border-rule bg-raised p-5">
       <p className="text-base leading-relaxed text-ink">
-        This deep dive is shared with clients. Enter the password to read it.
+        Deep dive access is restricted. Enter a password to continue.
       </p>
       <form onSubmit={submit} className="space-y-3">
         <label htmlFor="deep-dive-password" className="field-label block">Password</label>

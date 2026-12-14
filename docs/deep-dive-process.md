@@ -163,3 +163,26 @@ What the public page leaves out, per the founder's decision of 2026-12-10, since
   there's no "request a deep dive" pitch anywhere on the page, since these pages go to clients.
 - **Every table and chart offers its data as CSV.** The article builds it from the blocks.
   Charts need a `figureCsv` case in `components/deepDive/figures.tsx`.
+
+## 8. Close the last unconfirmed rows by hand (Claude in Chrome)
+
+After the agent passes and their check passes, some rows still show "not yet confirmed from an official
+source". Their sources block bots, need JavaScript, or are scanned PDFs. First retry them through the repo's
+law-API clients (`docs/deep-dive-law-apis.md`). Then hand what's left to the founder for Claude in Chrome:
+
+1. Generate a handoff doc from research.json: the rows the page shows as unconfirmed, in 2–4 self-contained
+   batches by region. Each batch opens with a prompt to paste (what the dive covers, official sources only,
+   the JSON shape to return). Each item gives the current value, what's needed, URLs to start from, why the
+   automated check failed, and any lead from earlier dives. Transit's generator is
+   `tmp/deep_dive/builders/transit_chrome_handoff.py` → `tmp/deep_dive/transit2/CHROME_HANDOFF.md`; cups' is
+   `tmp/deep_dive/cups3/CHROME_HANDOFF.md`.
+2. The founder pastes one batch at a time and returns the JSON arrays
+   (`tmp/deep_dive/verify/<dive>_manual_checks_<batch>.json`).
+3. Review before applying. Hold confidence down where the check still rests on a non-official copy or names
+   no list. Turn a "confirmed: no route" into `system: none`. Drop corrections that only restate the EU
+   baseline. Then apply (`tmp/deep_dive/builders/apply_<dive>_manual.py`), rebuild the page and rerun the
+   overflow and nav checks.
+4. Whatever is still unreachable goes on a short manual-search list for the founder
+   (cups: `tmp/deep_dive/cups3/MANUAL_SEARCH.md`).
+
+This closed 41 cups rows and 20 of 24 transit rows.

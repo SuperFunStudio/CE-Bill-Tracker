@@ -10272,7 +10272,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "not yet confirmed from an official source"
+         "t": "register: No stand-alone producer register; the Minister / Department of Environment…"
         }
        ]
       ]
@@ -10458,7 +10458,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Citeo Pro (professional (B2B, transport) packaging); Leko Pro (professional packaging); Twiice; Euro Pool System; International Pallet Pool (approved individual (pooling) system); La Palette Rouge (approved individual (pooling) system)"
+         "t": "Citeo Pro; Leko Pro (professional packaging); Twiice; Euro Pool System; International Pallet Pool; La Palette Rouge"
         }
        ]
       ],
@@ -10734,14 +10734,14 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Not established"
+         "t": "Competing PROs"
         }
        ]
       ],
       [
        [
         {
-         "t": "Zaliasis taskas"
+         "t": "VšĮ \"Žaliasis taškas\"; Gamintojų ir importuotojų asociacija \"Gamtos ateitis\""
         }
        ]
       ],
@@ -10755,7 +10755,11 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "not yet confirmed from an official source"
+         "t": "register: Producers and Importers Directory (Gamintojų ir importuotojų sąvadas) in the… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://aaa.lrv.lt/en/extended-producer-responsibility/"
         }
        ]
       ]
@@ -11029,7 +11033,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "NATUR-PACK, a.s. (packaging producers, 8,500+ clients); ENVI - PAK, a.s. (packaging OZV (ISOH list)); SEWA, a.s. (packaging OZV (ISOH list)); Reclay Systems s.r.o. (packaging OZV (ISOH list)); ASEKOL SK s.r.o. (packaging OZV (ISOH list)); E-cycling s.r.o. (packaging OZV (ISOH list))"
+         "t": "NATUR-PACK, a.s. (packaging producers, 8,500+ clients); ENVI - PAK, a.s.; SEWA, a.s.; Reclay Systems s.r.o.; ASEKOL SK s.r.o.; E-cycling s.r.o.; 9 in all"
         }
        ]
       ],
@@ -11073,7 +11077,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "SLOPAK d.o.o.; INTERZERO d.o.o. (packaging waste, environmental permit); SUROVINA d.o.o. (packaging waste, environmental permit); DINOS d.d. (packaging waste, environmental permit); RECIKEL d.o.o. (packaging waste, environmental permit); EMBAKOM d.o.o. (packaging waste, environmental permit)"
+         "t": "SLOPAK d.o.o.; INTERZERO d.o.o. (packaging waste, environmental permit); SUROVINA d.o.o. (packaging waste, environmental permit); DINOS d.d. (packaging waste, environmental permit); RECIKEL d.o.o. (packaging waste, environmental permit); EMBAKOM d.o.o. (packaging waste, environmental permit); 7 in all"
         }
        ]
       ],
@@ -11245,7 +11249,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Not established"
+         "t": "Mixed"
         }
        ]
       ],
@@ -11266,7 +11270,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: National Environment Agency (AKM) register of EPR subjects and PROs; Ministry… · not yet confirmed from an official source"
+         "t": "register: National Environment Agency (AKM) state register of producers and SHPZPs (Art.…"
         }
        ]
       ]
@@ -11412,7 +11416,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "A.P. \"Moldcontrol\"; Fundația \"ECO SAVE\"; A.O. \"Smart Green Group\"; A.O. \"REGREEN MOLDOVA\"; A.O. \"PRO REP UP\"; A.O. \"Reciclare\"; 9 in all"
         }
        ]
       ],
@@ -11430,10 +11434,7 @@ export const TRANSIT: DeepDive = {
         },
         {
          "t": "official list",
-         "href": "https://am.gov.md"
-        },
-        {
-         "t": " · not yet confirmed from an official source"
+         "href": "https://am.gov.md/ro"
         }
        ]
       ]
@@ -11794,7 +11795,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Not established"
+         "t": "State body or fund"
         }
        ]
       ],
@@ -11815,7 +11816,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: Ministry of Environment (MoEnv) · not yet confirmed from an official source"
+         "t": "register: EPR Unit at the Ministry of Environment (Art. 5(b)); payments into a dedicated…"
         }
        ]
       ]
@@ -12004,7 +12005,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Not established"
+         "t": "Own take-back or plan"
         }
        ]
       ],
@@ -12025,7 +12026,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "not yet confirmed from an official source"
+         "t": "register: No producer register in the Proclamation; Art. 21(1) certificate of competence…"
         }
        ]
       ]
@@ -12149,7 +12150,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: NESREA (EPR proposal and annual report) · not yet confirmed from an official source"
+         "t": "register: Register with NESREA and with a PRO (Reg. 22(1)(b)); existing operators had… · not yet confirmed from an official source"
         }
        ]
       ]
@@ -12342,7 +12343,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Own take-back or plan"
+         "t": "Competing PROs"
         }
        ]
       ],
@@ -12363,7 +12364,11 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: Department of Environment (DoE) registration for listed producers, importers… · not yet confirmed from an official source"
+         "t": "register: Department of Environment lists obligated entities in phases (large in years… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.dpp.gov.bd/bgpress/index.php/document/get_extraordinary/62642"
         }
        ]
       ]
@@ -12502,7 +12507,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Not established"
+         "t": "Own take-back or plan"
         }
        ]
       ],
@@ -12523,47 +12528,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "not yet confirmed from an official source"
-        }
-       ]
-      ]
-     ]
-    },
-    {
-     "header": false,
-     "cells": [
-      [
-       [
-        {
-         "t": "Pakistan"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "Not established"
-        }
-       ]
-      ],
-      [
-       [
-        {
          "t": "—"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "—"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "not yet confirmed from an official source"
         }
        ]
       ]
@@ -12622,7 +12587,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Not established"
+         "t": "Own take-back or plan"
         }
        ]
       ],
@@ -12643,7 +12608,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "not yet confirmed from an official source"
+         "t": "—"
         }
        ]
       ]
@@ -12752,14 +12717,14 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "One PRO"
+         "t": "Mixed"
         }
        ]
       ],
       [
        [
         {
-         "t": "CampoLimpio (Sistema de Gestión Integral de Envases Vacíos de…"
+         "t": "Fundación CampoLimpio; BROMETAN S.R.L. / TRICAL ARGENTINA S.R.L. (empty phytosanitary containers); ECOTECINTEROCEÁNICA S.R.L. (empty phytosanitary containers)"
         }
        ]
       ],
@@ -12777,10 +12742,7 @@ export const TRANSIT: DeepDive = {
         },
         {
          "t": "official list",
-         "href": "https://www.argentina.gob.ar/agricultura/envases"
-        },
-        {
-         "t": " · not yet confirmed from an official source"
+         "href": "https://www.argentina.gob.ar/ambiente/control/fitosanitarios"
         }
        ]
       ]
@@ -13091,7 +13053,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Not established"
+         "t": "Mixed"
         }
        ]
       ],
@@ -13112,7 +13074,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: Ministerio del Poder Popular para el Ecosocialismo · not yet confirmed from an official source"
+         "t": "register: Registro de Productores (RePROD) at the Ministerio del Poder Popular para el…"
         }
        ]
       ]
@@ -13242,7 +13204,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "not yet confirmed from an official source"
+         "t": "register: No producer register; non-signatory brand owners (Australian turnover of $5m…"
         }
        ]
       ]
@@ -14201,7 +14163,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "— (not yet confirmed from an official source)"
+         "t": "Packers and importers of packaged products must collect and sort their packaging waste and send it to reuse or approved facilities; distributors must collect packaging waste or used packaging…"
         }
        ]
       ],
@@ -15204,21 +15166,21 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "Producers, importers, fillers/packers and distributors placing returnable packaging on the market must ensure its return and reuse through a deposit (kaucija) or otherwise, keep quarterly records of…"
         }
        ]
       ],
       [
        [
         {
-         "t": "— (not yet confirmed from an official source)"
+         "t": "Producers, importers, packers, distributors and final suppliers must set up a separate place to take back, collect, sort and store packaging waste taken back or arising in their own activity once…"
         }
        ]
       ],
       [
        [
         {
-         "t": "Recycling: wood 17%, plastic 21%, metal 15% (general 45%) by 2027 (packaging incl. pallets, crates, barrels (FBiH only))"
+         "t": "Recovery: 45% recovered and/or recycled (37% 2023, 39% 2024, 42% 2025, 44% 2026); then +3 points a year unless otherwise prescribed (all packaging); Recovery: 17% recovered and/or recycled (13% 2023 rising 1 point a year); then +1 point a year (wood); Recovery: 21% recovered and/or recycled (17% 2023 rising 1 point a year); then +1 point a year (plastic)"
         }
        ]
       ],
@@ -15534,28 +15496,28 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "Reusable packaging is defined (s. 2) and the recycling targets apply only to single-use packaging (s. 6); no reuse quota or pooling duty."
         }
        ]
       ],
       [
        [
         {
-         "t": "Producers and importers must collect and recycle their packaging waste to statutory targets, usually by contracting a recognized recycling body (Tamir). (not yet confirmed from an official source)"
+         "t": "Producers and importers must contract a recognized body (גוף מוכר) to meet their duties (s. 9(a)), unless exempted by the Director as able to comply alone (s. 9(e)) or selling 1,000 kg or less of…"
         }
        ]
       ],
       [
        [
         {
-         "t": "Recycling: wood 15%, plastic 22.5%, metal 50%, paper/cardboard 60% (packaging by material incl. transport packaging)"
+         "t": "Recycling: 60% of total single-use packaging weight (recovery may count up to 10 points) (all packaging); Recycling: 15% (wood); Recycling: 22.5% (plastic)"
         }
        ]
       ],
       [
        [
         {
-         "t": "—"
+         "t": "Landfill: From Jan 1, 2020 packaging waste may not be landfilled; the Director may allow landfilling for up to one year with ministerial approval where no reasonable recycling or…"
         }
        ]
       ]
@@ -15954,21 +15916,21 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "Obligated entities must act to create reusable alternatives to their plastic products (para. 6(ঙ)) and may run deposit-refund and buy-back schemes to meet targets (para. 10(5))."
         }
        ]
       ],
       [
        [
         {
-         "t": "Producers, importers and brand owners must manage plastic products after use (own collection and recycling, or jointly through a PRO); waste collected above target can be sold as plastic credits (not yet confirmed from an official source)"
+         "t": "Producers, importers and brand owners must manage plastic products after use (own collection and recycling, or jointly through a PRO); waste collected above target can be sold as plastic credits"
         }
        ]
       ],
       [
        [
         {
-         "t": "Collection: 15% collection and 7.5% recycling in the first two years, then 30% collection and 15% recycling (plastic products incl. packaging (flexible film…"
+         "t": "Collection: 15% collection and 7.5% recycling (each listed plastic category (rigid, flexible incl. film, EPS, SUP, other)); Collection: 30% collection and 15% recycling (each listed plastic category)"
         }
        ]
       ],
@@ -16684,14 +16646,14 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "Producers of single-use packaging must use materials that ease return, reuse, biodegradability or effective recycling (art. 9)."
         }
        ]
       ],
       [
        [
         {
-         "t": "A resolution of the former Ministry of Ecosocialism reportedly creates a producer registry (RePROD) and requires an extended-responsibility programme (ProREP) with return and collection for… (not yet confirmed from an official source)"
+         "t": "Producers registered in RePROD must run take-back, collection, storage and transport through an individual (art. 5) or collective (art. 6) ProREP, set marked return points and a published…"
         }
        ]
       ],
@@ -16814,21 +16776,21 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "Recovered materials must be used in order of preference: reuse in the brand owner's own packaging, then use within Australia, then export ('Obligations')."
         }
        ]
       ],
       [
        [
         {
-         "t": "NEPM brand-owner recovery duty as embedded in the ACT instrument (not yet confirmed from an official source)"
+         "t": "Non-signatory brand owners must systematically recover the consumer packaging sold with their products and undertake or assure its reuse, recycling or energy recovery. Distribution packaging is in…"
         }
        ]
       ],
       [
        [
         {
-         "t": "—"
+         "t": "Recycling: at least 70% post-consumer recycling and 70% overall recovery for paper/cardboard, glass, steel, aluminium and plastics (all packaging); Recycling: 100% of packaging reusable, recyclable or compostable (all packaging)"
         }
        ]
       ],
@@ -16861,14 +16823,14 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Non-signatory brand owners (income >= AUD 5m) must recover packaging incl. distribution packaging and ensure it is reused or recycled (not yet confirmed from an official source)"
+         "t": "Brand owners with Australian gross income of $5m or more that are not compliant Australian Packaging Covenant signatories must recover 90% of packaging materials used to contain, protect, market…"
         }
        ]
       ],
       [
        [
         {
-         "t": "Recovery: 90% recovery of all packaging materials used to contain, protect, market, handle and transport consumer products, up to and including Jun 30, 2026…"
+         "t": "Recovery: 90% recovery of all materials used in packaging products; 100% of new and existing packaging reviewed against the Sustainable Packaging Guidelines…"
         }
        ]
       ],

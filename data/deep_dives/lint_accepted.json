@@ -12,6 +12,26 @@
   "MT": "Same two schemes (GreenPak, Green MT); transit adds self-compliance for transport packaging. Label only.",
   "BD": "Same gazette (S.R.O. 293-Ain/2026): PROs to be enlisted, none yet. Label only.",
   "IS": "Same state fund (Úrvinnslusjóður); spelling only.",
-  "SE": "Same PROs (NPA, TMR) for packaging; cups also pay the single-use-plastics littering fee straight to Naturvårdsverket, so the cups route is mixed."
+  "SE": "Same PROs (NPA, TMR) for packaging; cups also pay the single-use-plastics littering fee straight to Naturvårdsverket, so the cups route is mixed.",
+  "PL": "Same system: recovery organisations (organizacje odzysku opakowań) under Packaging Act art. 17; transit names two examples, cups and bags the first of 21 alphabetically. Label only.",
+  "RS": "Same law (Packaging Act 36/2009 arts. 24-26): transfer duties to a licensed operator or self-manage under an own permit; cups and bags label it competing operators, transit mixed. Label only.",
+  "RU": "Same route under 89-FZ arts. 24.2-24.5: meet the recycling norm yourself or pay the eco-fee administered by Rosprirodnadzor; labelled mixed in cups and bags, state_run in transit. Label only."
+ },
+ "transit|bags": {
+  "BD": "Same gazette (S.R.O. 293-Ain/2026): PROs to be enlisted, none yet. Label only.",
+  "CL": "Household packaging: GRANSIC collective systems (ReSimple, GIRO). Non-household packaging: its own collective and individual systems.",
+  "DE": "Household (sales) packaging: dual systems. Transport packaging: outside the dual systems, VerpackDG § 39 take-back duty.",
+  "ES": "Household packaging: Ecoembes. Commercial and industrial packaging (since 2025): its own authorised systems.",
+  "FR": "Household packaging: Citeo. Professional (B2B) packaging: EPRO stream with Citeo Pro, Léko Pro, Twiice and approved pallet-pooling systems.",
+  "IS": "Same state fund (Úrvinnslusjóður); spelling only.",
+  "IT": "Same structure in both: CONAI collects the contribution, material consortia recover (Corepla plastic; Rilegno wood and RICREA steel matter for transit). Label only.",
+  "MT": "Same two schemes (GreenPak, Green MT); transit adds self-compliance for transport packaging. Label only.",
+  "UK": "Household packaging: pEPR disposal fees via PackUK. B2B packaging: recycling evidence (PRNs/PERNs) only.",
+  "UY": "Household packaging: Plan Vale. Agrochemical containers: Campo Limpio; industrial packaging otherwise excluded.",
+  "EC": "Bags: no producer route established yet (Organic Environmental Code art. 233, no packaging programme). Transit: agrochemical-container management plans only.",
+  "SE": "Same PROs (NPA, TMR) for packaging; thin plastic carrier bags also pay the littering fee straight to Naturvårdsverket, so the bags route is mixed.",
+  "PL": "Same system: recovery organisations (organizacje odzysku opakowań) under Packaging Act art. 17; transit names two examples, bags the first of 21 alphabetically. Label only.",
+  "RU": "Same route under 89-FZ arts. 24.2-24.5: meet the recycling norm yourself or pay the eco-fee administered by Rosprirodnadzor; labelled mixed in bags and cups, state_run in transit. Label only.",
+  "RS": "Same law (Packaging Act 36/2009 arts. 24-26): transfer duties to a licensed operator or self-manage under an own permit; bags labels it competing operators, transit mixed. Label only."
  }
 }

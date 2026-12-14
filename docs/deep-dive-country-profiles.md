@@ -91,6 +91,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## AR
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] CABA Ley 3.147 and Resolución 29/APRA/2018 (replacing Res. 341/APRA/2016) (Ley 3147 (2009); Decreto 180/2012; Res. 341/APRA/2016; Res. 29/APRA/2018 (BOCBA 2018-02-01)), in_force. [source](https://boletinoficial.buenosaires.gob.ar/normativaba/norma/398943)
   - [cited] Buenos Aires Province Ley 13.868 (polyethylene bag ban) (Ley 13.868 (BO 2008-10-14); Decreto 1521/2009), in_force. [source](https://normas.gba.gob.ar/ar-b/ley/2008/13868/2999)
 - **cups**: partial (swept 2026-12-10)
@@ -104,12 +105,13 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [verified] Ley 14.321 Arts. 7(3), 9(3), Anexo III (Ley 14.321 Anexo III), in_force. [source](https://www.ambiente.gba.gob.ar/sites/default/files/LEY%2014321.pdf)
 - **transit**: partial (swept 2026-12-09, verified 2026-12-13)
   - scope (None, corrected): covers -; excludes pallets, stretch film, non-agrochemical drums/IBCs
-  - who producers join or pay: pro_single: CampoLimpio (Sistema de Gestión Integral de Envases Vacíos de Fitosanitarios); [official list](https://www.argentina.gob.ar/agricultura/envases)
+  - who producers join or pay: mixed: Fundación CampoLimpio, BROMETAN S.R.L. / TRICAL ARGENTINA S.R.L., ECOTECINTEROCEÁNICA S.R.L.; [official list](https://www.argentina.gob.ar/ambiente/control/fitosanitarios)
   - [verified] Minimum-standards law on empty agrochemical (fitosanitario) containers (Ley 27.279 (2016)), in_force. [source](None)
 
 ## AU-SA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Single-use and Other Plastic Products (Waste Avoidance) Regulations 2021: plastic shopping bags (reg 3 (def 'plastic shopping bag') and reg 4(e), ins 27/2024; Act 2020 No 27 s 7), in_force. [source](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf)
   - [cited] SA Regulations: plastic barrier (produce) bags (reg 3 def 'plastic barrier bag' (27/2024, 97/2025), reg 4(f)), in_force. [source](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf)
   - [cited] SA compostable bag labelling (reg 3 def 'plastic shopping bag' para (f)), in_force. [source](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf)
@@ -132,6 +134,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## AU-VIC
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Victoria plastic bag ban (Environment Protection Regulations 2021 (Vic), plastic bag provisions; ban first made under 2019 amendments), in_force. [source](https://www.epa.vic.gov.au/plastic-bags)
 - **cups**: partial (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -147,6 +150,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## AU-WA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environmental Protection (Prohibited Plastics and Balloons) Regulations 2018: prescribed plastic bags (r 3B, r 4 (SL 2022/64; SL 2023/13)), in_force. [source](https://faolex.fao.org/docs/pdf/wa212677.pdf)
   - [cited] WA Prohibited Plastics Regs: plastic produce (barrier) bags (r 3B(1)(b), r 4A), in_force. [source](https://faolex.fao.org/docs/pdf/wa212677.pdf)
   - [cited] WA reusable bag fabric standard (r 3B(3)(d)-(e)), in_force. [source](https://faolex.fao.org/docs/pdf/wa212677.pdf)
@@ -166,9 +170,10 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## BA
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: mixed: Ekopak d.o.o., Eko život d.o.o., Federation of BiH Environmental Fund
   - [lead] FBiH decree on fees for plastic carrier bags (Uredba o naknadama za plastične kese tregerice, Sl. novine FBiH 9/2014), in_force. [source](https://www.paragraf.ba/dnevne-vijesti/19022020/19022020-vijest4.html)
 - **cups**: applies (swept 2026-12-10)
-  - who producers join or pay: pro_single: Ekopak d.o.o., Federation of BiH Environmental Fund
+  - who producers join or pay: mixed: Ekopak d.o.o., Eko život d.o.o., Federation of BiH Environmental Fund
   - [cited] FBiH Rulebook on packaging - single-use cups are primary packaging (Pravilnik o upravljanju ambalazom i ambalaznim otpadom (FBiH), Sluzbene novine FBiH 27/2023, Art. 6(1)(1) and Prilog II), in_force. [source](https://www.ekopak.ba/files/admin/docs/c69fc4f7a3cee8d7be565883ef6f9ca4.pdf)
   - [cited] FBiH Environmental Fund packaging fee - plastic (plastika) (Uredba o kriterijima za obracun i nacin placanja naknada (FBiH), Sluzbene novine FBiH 104/2022, Art. 8-9, Prilog 1 Tabela 1.1), in_force 0.21 BAM per_kg. [source](https://www.ekopak.ba/files/admin/docs/b1f209383c23658ca81c15542ccc41f6.pdf)
   - [cited] FBiH Environmental Fund packaging fee - paper and board (papir i karton) (Uredba o kriterijima za obracun i nacin placanja naknada (FBiH), Sluzbene novine FBiH 104/2022, Art. 8-9, Prilog 1 Tabela 1.1), in_force 0.14 BAM per_kg. [source](https://www.ekopak.ba/files/admin/docs/b1f209383c23658ca81c15542ccc41f6.pdf)
@@ -181,7 +186,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [verified] FBiH general fee and WEEE management fee (Art. 10, Prilog 7) (Sl. novine FBiH 87/12, Art. 11(4)-(5) and Prilog 7), in_force. [source](https://faolex.fao.org/docs/pdf/bih149213.pdf)
 - **transit**: applies (swept 2026-12-09, verified 2026-12-14)
   - scope (None, corrected): covers -; excludes road/rail/sea/air freight containers, long-life packaging listed in Prilog I
-  - who producers join or pay: pro_competing: Ekopak d.o.o.
+  - who producers join or pay: mixed: Ekopak d.o.o., Eko život d.o.o., Federation of BiH Environmental Fund
   - [verified] FBiH Rulebook on packaging and packaging waste - tertiary packaging in scope (Pravilnik o upravljanju ambalazom i ambalaznim otpadom (FBiH), Sluzbene novine FBiH 27/2023, Arts. 1-2, 6 and Prilog III), in_force. [source](https://www.ekopak.ba/files/admin/docs/c69fc4f7a3cee8d7be565883ef6f9ca4.pdf)
   - [verified] FBiH Environmental Fund packaging fee - wood (drvo) (Uredba o kriterijima za obracun i nacin placanja naknada (FBiH), Sluzbene novine FBiH 104/2022, Art. 8-9, Prilog 1 Tabela 1.1), in_force 0.09 BAM per_kg. [source](https://www.ekopak.ba/files/admin/docs/b1f209383c23658ca81c15542ccc41f6.pdf)
   - [verified] FBiH Environmental Fund packaging fee - plastic (plastika) (Uredba o kriterijima za obracun i nacin placanja naknada (FBiH), Sluzbene novine FBiH 104/2022, Art. 8-9, Prilog 1 Tabela 1.1), in_force 0.21 BAM per_kg. [source](https://www.ekopak.ba/files/admin/docs/b1f209383c23658ca81c15542ccc41f6.pdf)
@@ -194,6 +199,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## BD
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: mixed: none named
   - [cited] Polythene shopping bag ban under Environment Conservation Act s.6A (Bangladesh Environment Conservation Act 1995 s.6ক (inserted 2002) and s.15 table item 4; gazette notification of 2002), in_force 50000 BDT flat. [source](http://bdlaws.minlaw.gov.bd/act-print-791.html)
   - [lead] 2024 enforcement drive: superstores then kitchen markets (MoEFCC directive announced 2024-09-09), in_force. [source](https://bangla.thedailystar.net/environment/news-612696)
   - [lead] Superstore alternative-bag duty (MoEFCC directive 2024), in_force. [source](https://bangla.thedailystar.net/environment/news-612696)
@@ -207,13 +213,14 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] Hazardous Waste (E-waste) Management Rules 2021 (Hazardous Waste (E-waste) Management Rules 2021, under the Bangladesh Environment Conservation Act 1995, published 2021-06-10), in_force. [source](https://ti-bangladesh.org/upload/files/policy-brief/2026/Policy-Brief-on-e-Waste-Management-152-En.pdf)
   - manual download needed: https://www.dpp.gov.bd/bgpress/index.php/document/gazettes/140 (June 2021 SRO of the E-waste Management Rules: targets, Schedule 1)
 - **transit**: partial (swept 2026-12-09, verified 2026-12-13)
-  - who producers join or pay: individual_plans: none named
+  - who producers join or pay: pro_competing: none named; [official list](https://www.dpp.gov.bd/bgpress/index.php/document/get_extraordinary/62642)
   - [lead] Extended Producer Responsibility Guidelines for Plastic Waste Management, 2026 (S.R.O. No. 293-Act/2026 (gazette 13 Aug 2026)), in_force. [source](https://thefinancialexpress.com.bd/trade/bangladesh-enforces-2026-epr-guidelines-divides-plastic-products-into-5-categories)
   - manual download needed: https://www.dpp.gov.bd/ (Bangladesh Gazette 13 Aug 2026, MoEFCC EPR Guidelines for Plastic Waste Management 2026) (S.R.O. number, in-force date, product categories and whether transport film/drums are in scope)
 
 ## CA-QC
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: pro_single: Éco Entreprises Québec (ÉEQ)
   - [cited] ÉEQ PFP: Pellicules et sacs d'emplettes en HDPE ou LDPE (Règlement portant sur un système de collecte sélective de certaines matières résiduelles, RLRQ c Q-2, r 46.01), in_force 1781.92 CAD per_ton. [source](https://www.eeq.ca/entreprises-tout-sur-votre-role/grilles-de-taux-utiles-pour-votre-declaration)
   - [cited] ÉEQ PFP: Sacs d'emplettes et emballages de papier kraft (Règlement portant sur un système de collecte sélective de certaines matières résiduelles, RLRQ c Q-2, r 46.01), in_force 539.67 CAD per_ton. [source](https://www.eeq.ca/entreprises-tout-sur-votre-role/grilles-de-taux-utiles-pour-votre-declaration)
   - [cited] ÉEQ PFP: Sacs réutilisables en fibres synthétiques (Règlement portant sur un système de collecte sélective de certaines matières résiduelles, RLRQ c Q-2, r 46.01), in_force 3391.42 CAD per_ton. [source](https://www.eeq.ca/entreprises-tout-sur-votre-role/grilles-de-taux-utiles-pour-votre-declaration)
@@ -245,6 +252,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CM
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: individual_plans: none named
   - [cited] Arrêté conjoint réglementant les emballages non biodégradables (Arrêté conjoint n° 004/MINEPDED/MINCOMMERCE du 24 octobre 2012, art. 7), in_force. [source](https://faolex.fao.org/docs/pdf/cmr205197.pdf)
   - [cited] Arrêté 004/2012 labelling, permit and deposit duties (Arrêté conjoint n° 004/2012, arts. 4-6, 8), in_force. [source](https://faolex.fao.org/docs/pdf/cmr205197.pdf)
 - **cups**: partial (swept 2026-12-10)
@@ -265,6 +273,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CR
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Ley 9786, art. 4 (plastic bag prohibition) (Ley 9786 (La Gaceta Alcance 272, 2019-12-06); reglamento Decreto Ejecutivo 43985-S (published 2023-04-20)), in_force. [source](https://www.binasss.sa.cr/opac-ms/media/digitales/Ley%20para%20combatir%20la%20contaminaci%c3%b3n%20por%20pl%c3%a1stico%20y%20proteger%20el%20ambiente.pdf)
   - [cited] Ley 9786, art. 10 (customers' own bags) (Ley 9786 art. 10), in_force. [source](https://www.binasss.sa.cr/opac-ms/media/digitales/Ley%20para%20combatir%20la%20contaminaci%c3%b3n%20por%20pl%c3%a1stico%20y%20proteger%20el%20ambiente.pdf)
 - **cups**: partial (swept 2026-12-10)
@@ -284,6 +293,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## GH
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environmental excise duty on plastic and plastic products (Excise Duty Act, 2014 (Act 878), First Schedule Tariff No. 7 (origin: Act 863 of 2013)), in_force 10.0 GHS percent. [source](https://globalfoodlaws.georgetown.edu/wp-content/uploads/2026/03/Ghana_2014_Excise-Duty-Act-878_EN.pdf)
 - **cups**: partial (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -305,6 +315,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## IL
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: pro_single: T.M.I.R. (TMIR Manufacturers Recycling Corporation in Israel)
   - [cited] Law to Reduce the Use of Disposable Carrier Bags 5776-2016, s.3 thin-bag ban (חוק לצמצום השימוש בשקיות נשיאה חד-פעמיות, התשע"ו-2016, s.3 (in force 2017-01-01)), in_force. [source](https://www.gov.il/BlobFolder/guide/plastic_bags_use/ar/waste_plastic_bag_law_2016.pdf)
   - [cited] Carrier Bags Law s.4-6: mandatory charge and levy at large retailers (Carrier Bags Law 5776-2016 ss.4-6), in_force 0.1 ILS per_unit. [source](https://www.gov.il/BlobFolder/guide/plastic_bags_use/ar/waste_plastic_bag_law_2016.pdf)
   - [cited] Carrier Bags Law levy earmarked for reusable alternatives (Carrier Bags Law 5776-2016 s.6(b)), in_force. [source](https://www.gov.il/BlobFolder/guide/plastic_bags_use/ar/waste_plastic_bag_law_2016.pdf)
@@ -330,6 +341,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## IS
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: state_run: Urvinnslusjodur (Icelandic Recycling Fund)
   - [cited] Plastic carrier bag ban at points of sale (Lög um hollustuhætti og mengunarvarnir nr. 7/1998, as amended by Act 34/2019 (EES-reglur, burðarpokar), arts 37 a-d), in_force. [source](https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2019-05-07-Althingi-samthykkir-log-sem-banna-plastburdarpoka-)
   - [cited] No free carrier bags of any material (Act 7/1998 art 37 b (per UST inspection plan 2023), as amended by Act 34/2019), in_force. [source](https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2019-05-07-Althingi-samthykkir-log-sem-banna-plastburdarpoka-)
   - [cited] Carrier bag consumption targets (Act 7/1998 art 37 a / EEA Directive 2015/720), in_force. [source](https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/plastvorur)
@@ -338,7 +350,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - who producers join or pay: state_run: Urvinnslusjodur (Icelandic Recycling Fund)
   - [cited] Recycling fee (úrvinnslugjald) on single-use plastic products (Act 162/2002, as amended by Act 103/2021 (implementing Directive (EU) 2019/904)), in_force. [source](https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/plastvorur)
   - [cited] Single-use plastics ban (Waste Act amendment) (Act 55/2003 on waste management, as amended by Act 103/2021), in_force. [source](https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2021/07/02/Bann-vid-einnota-plastvorum-tekur-gildi/)
-  - [cited] SUP consumption-reduction goal for cups (Directive 2019/904 Art. 4 via EEA) (Directive (EU) 2019/904 Art. 4 as applied in Iceland; Icelandic implementing article not read), in_force. [source](https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/plastvorur)
+  - [cited] SUP consumption-reduction goal for cups (Directive 2019/904 Art. 4 via EEA) (Directive (EU) 2019/904 Art. 4 as applied in Iceland), in_force. [source](https://www.urvinnslusjodur.is/framleidendaabyrgd/voruflokkar/plastvorur)
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
   - scope (open, corrected): covers tv, monitor, desktop, laptop, tablet, phone, printer, peripheral, av_player, game_console, audio, small_appliance, large_appliance, cooling, lighting, tool, toy, instrument, it_business, cable_charger, wearable, e_mobility
   - who producers join or pay: state_run: Úrvinnslusjóður (Icelandic Recycling Fund)
@@ -355,6 +367,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## JO
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: state_run: AVTR (Greater Amman Municipality subsidiary)
   - [cited] Instructions implementing the national EPR mechanism for packaging waste (Instructions of 2022 (and amendments) under art. 7(c) of Waste Management Framework Law No. 16 of 2020), in_force. [source](https://moenv.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82_%D8%A7%D9%84%D8%A2%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9_%D9%84%D9%85%D8%A8%D8%AF%D8%A3_%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC_%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%AF%D8%A9_%D9%84%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9_%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1_%D8%A7%D9%84%D8%B3%D9%84%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%86%D8%A7%D8%AA%D8%AC%D8%A9_%D8%B9%D9%86_%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA_%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%BA%D9%84%D9%8A%D9%81_%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%D9%87%D8%A7_%D9%84%D8%B3%D9%86%D8%A9_2022.pdf)
   - [lead] Regulation No. 45 of 2017 on biodegradable plastic shopping bags (نظام تنظيم أكياس التسوق البلاستيكية القابلة للتحلل رقم 45 لسنة 2017, art. 4), in_force. [source](https://leap.unep.org/en/countries/jo/national-legislation/regulations-biodegradable-plastic-shopping-bags-and-its)
   - [lead] Durable multi-use bag carve-out (Regulation No. 45 of 2017), in_force. [source](https://leap.unep.org/en/countries/jo/national-legislation/regulations-biodegradable-plastic-shopping-bags-and-its)
@@ -368,12 +381,13 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - manual download needed: https://moenv.gov.jo ()
 - **transit**: partial (swept 2026-12-09, verified 2026-12-14)
   - scope (None, corrected): covers -; excludes transport/distribution packaging above a committee-set surface area, liquid containers above a committee-set capacity (drums/IBCs), single packaging units above a committee-set weight
-  - who producers join or pay: unclear: none named
+  - who producers join or pay: state_run: none named
   - [verified] Instructions implementing the national EPR mechanism for packaging waste (Instructions of 2022 (and amendments) under art. 7(c) of Waste Management Framework Law No. 16 of 2020), in_force. [source](https://moenv.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82_%D8%A7%D9%84%D8%A2%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9_%D9%84%D9%85%D8%A8%D8%AF%D8%A3_%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC_%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%AF%D8%A9_%D9%84%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9_%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1_%D8%A7%D9%84%D8%B3%D9%84%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%86%D8%A7%D8%AA%D8%AC%D8%A9_%D8%B9%D9%86_%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA_%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%BA%D9%84%D9%8A%D9%81_%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%D9%87%D8%A7_%D9%84%D8%B3%D9%86%D8%A9_2022.pdf)
 
 ## KZ
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: state_run: Zhasyl Damu JSC (ROP operator)
   - [cited] Extended producer (importer) obligations (ROP) product list (Environmental Code No. 400-VI of 2021-01-02 art. 386; Order of the Minister of Ecology No. 689 of 2022-11-09 (reg. No. 30484), amended by Order No. 283 of 2023-10-13), in_force. [source](https://zakon.uchet.kz/rus/docs/V2200030484)
 - **cups**: applies (swept 2026-12-10)
   - who producers join or pay: state_run: Zhasyl Damu JSC (АО Жасыл даму), ROP operator
@@ -391,10 +405,11 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## MD
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: pro_competing: A.P. "Moldcontrol", Fundația "ECO SAVE", A.O. "Smart Green Group", A.O. "REGREEN MOLDOVA", A.O. "PRO REP UP", A.O. "Reciclare", A.O. "Asociația Producătorilor și Importatorilor de Ambalaje din Moldova", A.O. "GEST ECO RESTART", A.O. "ECO-REP"; [official list](https://am.gov.md/ro)
   - [cited] Waste Law: ban on free plastic carrier bags (Legea nr. 209/2016 privind deșeurile, art. 54 alin. (2) lit. e)-g) and alin. (5)), in_force. [source](https://ampeid.org/static/19b395a3aea9cde0d87500e6d92179b5/mol179370..pdf)
   - [lead] Law on internal trade: ban on thin plastic bags (Legea nr. 231/2010 cu privire la comerțul interior, art. 20^1), in_force. [source](https://lex.justice.md/index.php?action=view&view=doc&id=366254&lang=1)
 - **cups**: applies (swept 2026-12-10)
-  - who producers join or pay: pro_competing: Fundația Eco Save, AO Reciclare, AO EcoRep, AP Moldcontrol, APIAM; [official list](https://am.gov.md/sites/default/files/document/attachments/Raport%20Narativ_REP_2023.pdf)
+  - who producers join or pay: pro_competing: A.P. "Moldcontrol", Fundația "ECO SAVE", A.O. "Smart Green Group", A.O. "REGREEN MOLDOVA", A.O. "PRO REP UP", A.O. "Reciclare", A.O. "Asociația Producătorilor și Importatorilor de Ambalaje din Moldova", A.O. "GEST ECO RESTART", A.O. "ECO-REP"; [official list](https://am.gov.md/ro)
   - [cited] Ban on single-use plastic tableware incl. cups (Law on internal trade) (Law 231/2010 on internal trade, art. 20^1 para. (4)), in_force. [source](https://lex.justice.md/index.php?action=view&view=doc&id=366254&lang=1)
   - [cited] Draft amendment of Waste Law 209/2016 transposing SUP Directive 2019/904 (Draft law amending Law 209/2016 (Ministry of Environment), new arts. 60^1-60^7 and Annex 5^1), pending. [source](https://particip.gov.md/ro/download_attachment/38016)
   - [cited] Draft Law on environmental payments and taxes: product tax on single-use plastic products (Draft law 688/MM/2026, art. 18 and Annex 11 item 4), pending 5.0 MDL per_kg. [source](https://particip.gov.md/ro/download_attachment/36914)
@@ -407,7 +422,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [verified] Producer register, HG 212/2018 point 52 (Govt Decision No. 212/2018, Regulation point 52), in_force. [source](https://faolex.fao.org/docs/pdf/mol178565.pdf)
 - **transit**: applies (swept 2026-12-09, verified 2026-12-14)
   - scope (None, corrected): covers -; excludes road, rail, sea and air containers, packaging whose recovery target is met (full exemption, art. 11(7)), stretch film under HS 3920 (not listed)
-  - who producers join or pay: mixed: none named; [official list](https://am.gov.md)
+  - who producers join or pay: pro_competing: A.P. "Moldcontrol", Fundația "ECO SAVE", A.O. "Smart Green Group", A.O. "REGREEN MOLDOVA", A.O. "PRO REP UP", A.O. "Reciclare", A.O. "Asociația Producătorilor și Importatorilor de Ambalaje din Moldova", A.O. "GEST ECO RESTART", A.O. "ECO-REP"; [official list](https://am.gov.md/ro)
   - [verified] Packaging tax (taxa pe ambalaje), Law on payment for environmental pollution (Law 1540/1998 art. 11(4) pt. 2, as amended by Law LP247/2023 of 31.07.2023), in_force 1400.0 MDL per_ton. [source](https://faolex.fao.org/docs/pdf/mol221178.pdf)
   - [verified] Packaging tax, plastic line (Law 1540/1998 art. 11(4) pt. 2, as amended by Law LP247/2023), in_force 4500.0 MDL per_ton. [source](https://faolex.fao.org/docs/pdf/mol221178.pdf)
   - [verified] Regulation on packaging and packaging waste (EPR recovery targets) (Government Decision HG 561/2020 of 31.07.2020 (MO 2020 nr. 212-220 art. 743), amended incl. HG 577/2025), in_force. [source](https://faolex.fao.org/docs/pdf/mol204743.pdf)
@@ -416,6 +431,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## ME
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Waste Management Law: lightweight bag ban (Zakon o upravljanju otpadom, Sl. list CG 34/2024, art 62(9)-(10)), in_force. [source](https://faolex.fao.org/docs/pdf/mne230606.pdf)
   - [cited] Seller's fee on bags over 50 µm (Zakon o upravljanju otpadom art 62(11)-(13); Uredba o naknadi koju plaća prodavac lagane plastične kese za nošenje, debljine zida više od 50 mikrona (Vlada CG, 10.12.2025; repeals Sl. list CG 105/24)), in_force 0.05 EUR per_unit. [source](https://www.sluzbenilist.me/propisi/389888/download)
   - [cited] SUP EPR incl. bags (Sl. list CG 34/2024 art 65(1)(4)), in_force. [source](https://faolex.fao.org/docs/pdf/mne230606.pdf)
@@ -439,10 +455,11 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## MK
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: pro_competing: Pakomak
   - [cited] Packaging Law: plastic carrier bag ban (Закон за управување со пакување и отпад од пакување (2021), чл. 3 т. 6-9, чл. 10(1)), in_force. [source](https://faolex.fao.org/docs/pdf/mac209456.pdf)
   - [cited] Mandatory 15 denar fee on biodegradable bags (Закон за управување со пакување и отпад од пакување, чл. 10(3)-(5)), in_force 15 MKD per_unit. [source](https://faolex.fao.org/docs/pdf/mac209456.pdf)
 - **cups**: applies (swept 2026-12-10)
-  - who producers join or pay: pro_single: Pakomak
+  - who producers join or pay: pro_competing: Pakomak
   - [cited] Law on Management of Packaging and Packaging Waste - packaging EPR (cups as packaging) (Закон за управување со пакување и отпад од пакување (2021; repeals the 2009 law, Sl. vesnik 161/2009 as amended, per its Art. 57; FAOLEX mac209456; gazette number not verified)), in_force. [source](https://faolex.fao.org/docs/pdf/mac209456.pdf)
   - [cited] Pakomak packaging EPR tariff 2026 - plastic (Пластика) (Pakomak Ценовник 2026 (tariff under Закон за управување со пакување и отпад од пакување (2021; repeals the 2009 law, Sl. vesnik 161/2009 as amended, per its Art. 57; FAOLEX mac209456; gazette number not verified))), in_force 3090.0 MKD per_ton. [source](https://pakomak.mk/Pages/Index/Za_klientite_2)
   - [cited] Pakomak packaging EPR tariff 2026 - paper/cardboard (Хартија/Картон) (Pakomak Ценовник 2026 (tariff under Закон за управување со пакување и отпад од пакување (2021; repeals the 2009 law, Sl. vesnik 161/2009 as amended, per its Art. 57; FAOLEX mac209456; gazette number not verified))), in_force 2410.2 MKD per_ton. [source](https://pakomak.mk/Pages/Index/Za_klientite_2)
@@ -467,6 +484,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## NG
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: mixed: none named
   - [cited] National Environmental (Domestic and Industrial Plastic, Rubber and Foam Sector) Regulations 2011 (S.I. No. 17 of 2011), in_force. [source](https://faolex.fao.org/docs/pdf/nig208747.pdf)
   - [lead] Lagos State ban on single-use plastics (nylon bags under 40 microns) (Lagos State Ministry of the Environment and Water Resources enforcement directive (announced Jan 2024; instrument number not located)), in_force. [source](https://www.channelstv.com/2025/07/01/lagos-enforces-single-use-plastic-ban/)
 - **cups**: partial (swept 2026-12-10)
@@ -488,6 +506,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## RS
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: pro_competing: Sekopak, Ekostar pak, Deltapak, Ceneks, Tehno eko pak, Ekopak sistem, Uni eko pak, Interzero pak
   - [cited] Environmental fee on plastic bags (naknada za plastične kese) (Zakon o naknadama za korišćenje javnih dobara (Sl. glasnik RS 95/2018 ... 109/2025), arts 116(3), 129-132, Prilog 6), in_force. [source](https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara.html)
 - **cups**: applies (swept 2026-12-10)
   - who producers join or pay: pro_competing: Sekopak, Ekostar pak, Deltapak, Ceneks, Tehno eko pak, Ekopak sistem, Uni eko pak, Interzero pak
@@ -513,6 +532,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## UG
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: individual_plans: none named
   - [cited] National Environment Act 2019 s.76(1) (kaveera ban) (Act 5 of 2019, s.76 and Schedule 9), in_force. [source](https://faolex.fao.org/docs/pdf/uga192395.pdf)
   - [cited] Producer duties for plastics (NEA s.76(3); Waste Management Regulations 2020 reg 39) (Act 5 of 2019 s.76(3); S.I. 49 of 2020 regs 37-39, 105), in_force. [source](https://faolex.fao.org/docs/pdf/uga203454.pdf)
   - [cited] Duty to minimise single-use plastics (Waste Regs 2020 reg 39(2)) (S.I. 49 of 2020 reg 39(2)), in_force. [source](https://faolex.fao.org/docs/pdf/uga203454.pdf)
@@ -533,6 +553,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## ZA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: pro_competing: Circular Energy PRO, Fibre Circle, eWASA, CGCSA PRO
   - [cited] Plastic Carrier Bags and Plastic Flat Bags Regulations (compulsory specification) (GN R.625 of 9 May 2003, reg 2(1) as substituted by GN R.317 of 7 Apr 2021), in_force 5000000.0 ZAR flat. [source](https://www.gov.za/sites/default/files/gcis_document/202104/44421gon317.pdf)
   - [cited] Post-consumer recyclate minimums for carrier and flat bags (GN R.317 of 2021, reg 2(2)-(4)), in_force. [source](https://www.gov.za/sites/default/files/gcis_document/202104/44421gon317.pdf)
   - [cited] Environmental levy on plastic bags (Customs and Excise Schedule 1 Part 3A) (Customs and Excise Act 1964, Schedule 1 Part 3A, items 147.01.01-147.01.07), in_force 0.32 ZAR per_unit. [source](https://www.sars.gov.za/legal-lprim-ce-sch1p3a-schedule-no-1-part-3a/)
@@ -559,6 +580,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## AE
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Ministerial Resolution 380/2022 on single-use products - shopping bags (Ministerial Resolution No. (380) of 2022 (MOCCAE), art. 4(First)(1)-(2) and art. 5), in_force. [source](https://faolex.fao.org/docs/pdf/uae221657.pdf)
   - [cited] MR 380/2022 art. 6 multi-use alternatives (Ministerial Resolution No. (380) of 2022, art. 6(3)), in_force. [source](https://faolex.fao.org/docs/pdf/uae221657.pdf)
   - [cited] Dubai Executive Council Resolution 124/2023 regulating single-use products (Executive Council Resolution No. (124) of 2023), in_force 200 AED flat. [source](https://mediaoffice.ae/en/news/2023/december/31-12/hamdan-bin-mohammed-issues-resolution)
@@ -581,6 +603,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## AL
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Waste law amendment: plastic carrier bag ban (Ligji nr. 28/2022 (amending Law 10 463/2011), arts 1, 3, 4, 5; implemented by VKM nr. 367/2022 'Për qeset plastike'), in_force. [source](https://faolex.fao.org/docs/pdf/alb210156.pdf)
 - **cups**: partial (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -591,12 +614,13 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **electronics**: no_rule
 - **transit**: applies (swept 2026-12-09, verified 2026-12-14)
   - scope (None, corrected): covers -; excludes road, rail, sea and air freight containers (unless also sales packaging)
-  - who producers join or pay: unclear: none named
+  - who producers join or pay: mixed: none named
   - [verified] DCM 177/2012 on packaging and packaging waste (amended by DCM 232/2018) (VKM nr. 177, date 06.03.2012 'Per ambalazhet dhe mbetjet e tyre', amended by VKM nr. 232, date 26.4.2018), in_force. [source](https://mjedisi.gov.al/wp-content/uploads/2023/07/Dokumenti-i-Politikave-Strategjike_AL.pdf)
 
 ## AU-ACT
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] ACT ban on plastic shopping bags (lightweight and heavyweight) (Circular Economy Regulation 2023 (SL2023-27) under the Circular Economy Act 2023; earlier Plastic Shopping Bags Ban Act 2010 / Plastic Reduction Act 2021), in_force. [source](https://legislation.act.gov.au/DownloadFile/sl/2023-27/current/PDF/2023-27.PDF)
   - [cited] ACT reusable bag fabric standard (Circular Economy Regulation 2023 (SL2023-27)), in_force. [source](https://legislation.act.gov.au/DownloadFile/sl/2023-27/current/PDF/2023-27.PDF)
 - **cups**: partial (swept 2026-12-10)
@@ -611,6 +635,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## BH
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Ministerial Order 14/2022 (35 µm) - superseded (MOICT Order No. 14 of 2022), repealed. [source](https://moic.gov.bh/sites/default/files/2024-02/Guideline%20for%20the%20Ministerial%20order%20to%20ban%20plastic%20bags%20with%20a%20thickness%20of%20less%20than%2035%20microns.pdf)
   - [lead] MOIC Resolution 7/2026 banning single-use plastic bags under 57 µm (Minister of Industry and Commerce Resolution No. (7) of 2026), in_force. [source](https://www.gdnonline.com/Details/1399084/Bahrain-to-ban-single-use-plastic-bags-with-thickness-of-less-than-57-microns-from-August-20)
 - **cups**: partial (swept 2026-12-10)
@@ -643,6 +668,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## BS
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environmental Protection (Control of Plastic Pollution) Act, 2019, s. 7 (Act No. 38 of 2019, s. 7 and s. 14), in_force. [source](https://elaw.org/wp-content/uploads/archive/attachments/publicresource/BS_20Dec2019.pdf)
   - [cited] Same Act, s. 9 (checkout bag fee for compostable bags) (Act No. 38 of 2019, s. 9), in_force 0.25 BSD per_unit. [source](https://elaw.org/wp-content/uploads/archive/attachments/publicresource/BS_20Dec2019.pdf)
 - **cups**: partial (swept 2026-12-10)
@@ -656,6 +682,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## BY
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: state_run: Operator vtorichnykh materialnykh resursov (State Institution 'Operator of Secondary Material Resources')
   - [cited] EPR payment for plastic bags (goods list) (Council of Ministers Resolution No. 388 of 30.06.2020 (as amended to 10.07.2026), Appendix 4 item 7 (HS 3923 except 3923 40)), in_force 360 BYN per_ton. [source](https://vtoroperator.by/rop/legislation/)
   - [cited] EPR payment for compostable plastic bags (Resolution No. 388, Appendix 4 item 6 (ex 3923 29 900 0)), in_force 90 BYN per_ton. [source](https://vtoroperator.by/rop/legislation/)
   - [cited] EPR payment for paper sacks and bags (Resolution No. 388, Appendix 4 item 16 (HS 4819 30, 4819 40)), in_force 90 BYN per_ton. [source](https://vtoroperator.by/rop/legislation/)
@@ -672,6 +699,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CA-AB
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: pro_single: Circular Materials (Alberta)
   - [cited] Circular Materials Alberta fee: LDPE/HDPE film carry-out bags (Alta Reg 194/2022 (Extended Producer Responsibility Regulation, EPEA)), in_force 1.98 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
   - [cited] Circular Materials Alberta fee: kraft paper carry-out bags (Alta Reg 194/2022 (Extended Producer Responsibility Regulation, EPEA)), in_force 1.01 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
   - [cited] Edmonton Single-use Item Reduction Bylaw: plastic shopping bags (City of Edmonton Charter Bylaw 20117), in_force. [source](https://www.edmonton.ca/programs_services/garbage_waste/single-use-items-business-resources)
@@ -695,6 +723,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CA-MB
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: pro_single: Recycle Manitoba (administered by Circular Materials)
   - [cited] MMSM (2026) / Recycle Manitoba (2027) fee: LDPE/HDPE film carry-out bags (Man. Reg. 195/2008 (Packaging and Printed Paper Stewardship Regulation)), in_force 0.7304 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
   - [cited] MMSM (2026) / Recycle Manitoba (2027) fee: kraft paper carry-out bags (Man. Reg. 195/2008 (Packaging and Printed Paper Stewardship Regulation)), in_force 0.267 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
   - [cited] MMSM (2026) / Recycle Manitoba (2027) fee: PLA/PHA/PHB (compostable) carry-out bags (Man. Reg. 195/2008 (Packaging and Printed Paper Stewardship Regulation)), in_force 0.4567 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
@@ -713,6 +742,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CA-NB
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: pro_single: Circular Materials (New Brunswick)
   - [cited] Circular Materials New Brunswick fee: LDPE/HDPE film carry-out bags (N.B. Reg. 2008-54 (Designated Materials Regulation), packaging and paper products), in_force 1.87 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
   - [cited] Circular Materials New Brunswick fee: kraft paper carry-out bags (N.B. Reg. 2008-54 (Designated Materials Regulation), packaging and paper products), in_force 0.65 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
   - [cited] Circular Materials New Brunswick fee: PLA/PHA/PHB (compostable) carry-out bags (N.B. Reg. 2008-54 (Designated Materials Regulation), packaging and paper products), in_force 1.87 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
@@ -731,6 +761,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CA-NS
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: pro_single: Circular Materials (Nova Scotia)
   - [cited] Plastic Bags Reduction Act (S.N.S. 2019, c. 25, ss. 3, 6, 8 (in force 2020-10-30)), in_force. [source](https://nslegislature.ca/sites/default/files/legc/statutes/plastic%20bags%20reduction.pdf)
   - [cited] Plastic Bags Reduction Act: own-bag duty and reusable bag definition (S.N.S. 2019, c. 25, ss. 3(d), 7), in_force. [source](https://nslegislature.ca/sites/default/files/legc/statutes/plastic%20bags%20reduction.pdf)
   - [cited] Circular Materials Nova Scotia fee: LDPE/HDPE film carry-out bags (Packaging, Paper Products and Packaging-like Products EPR Regulations (Environment Act), program from 2025-12-01), in_force 2.12 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
@@ -750,6 +781,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CA-PE
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Plastic Bag Reduction Act: plastic checkout bag ban (R.S.P.E.I. 1988, c. P-9.2, ss. 1, 4 (in force 2019-07-01)), in_force. [source](https://www.princeedwardisland.ca/sites/default/files/legislation/p-09-2-plastic_bag_reduction_act.pdf)
   - [cited] Plastic Bag Reduction Act: ask first and $1 minimum for reusable bags (R.S.P.E.I. 1988, c. P-9.2, s. 4(2)-(3) (as amended 2022, c. 84)), in_force 1.0 CAD per_unit. [source](https://www.princeedwardisland.ca/sites/default/files/legislation/p-09-2-plastic_bag_reduction_act.pdf)
   - [cited] Plastic Bag Reduction Act: own-bag duty and reusable bag standard (R.S.P.E.I. 1988, c. P-9.2, ss. 1(e), 4(4)), in_force. [source](https://www.princeedwardisland.ca/sites/default/files/legislation/p-09-2-plastic_bag_reduction_act.pdf)
@@ -765,6 +797,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CA-SK
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: pro_single: SK Recycles (formerly MMSW), administered by Circular Materials
   - [cited] SK Recycles fee: LDPE/HDPE film carry-out bags (The Household Packaging and Paper Stewardship Program Regulations (Sask.)), in_force 1.19 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
   - [cited] SK Recycles fee: kraft paper carry-out bags (The Household Packaging and Paper Stewardship Program Regulations (Sask.)), in_force 0.53 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
   - [cited] SK Recycles fee: PLA/PHA/PHB (compostable) carry-out bags (The Household Packaging and Paper Stewardship Program Regulations (Sask.)), in_force 0.79 CAD per_kg. [source](https://knowledge.werecycle.ca/@api/deki/files/5494/2026-Circular-Materials-National-Provincial-Material-FeeRates_v2.xlsx)
@@ -787,6 +820,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## DO
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: unclear: none named
   - [cited] Ley 98-25 art. 27 (no free single-use plastic bags) (Ley núm. 98-25 modifying Ley 225-20, art. 27; promulgated 2025-12-15), scheduled. [source](https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/98-25.pdf)
   - [cited] Ley 98-25 art. 26 (EPR programme for bag producers) (Ley núm. 98-25, art. 26), scheduled. [source](https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/98-25.pdf)
   - [cited] Ley 225-20 art. 163(2)(u) as added by Ley 98-25 (Ley núm. 98-25, arts. 19 and 25), in_force. [source](https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/98-25.pdf)
@@ -805,6 +839,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## ET
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: individual_plans: none named
   - [cited] Solid Waste Management and Disposal Proclamation - single-use plastics ban (Proclamation No. 1383/2025 (Federal Negarit Gazette No. 58, 31 Jul 2025), arts. 2(10)-(11), 13, 14(6), 25), in_force 50000.0 ETB flat. [source](https://faolex.fao.org/docs/pdf/eth240593.pdf)
   - [cited] Producer responsibility for plastic products (Proclamation 1383/2025) (Proclamation No. 1383/2025 (EPR articles)), in_force. [source](https://faolex.fao.org/docs/pdf/eth240593.pdf)
 - **cups**: unknown
@@ -814,12 +849,13 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [verified] Electrical and Electronic Waste Management and Disposal Council of Ministers Regulation (Council of Ministers Regulation No. 425/2018, Federal Negarit Gazette No. 43, 19 June 2018, arts. 5-7), in_force. [source](https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf)
   - [refuted] Ban on open burning / mixing e-waste with municipal waste (Council of Ministers Regulation No. 425/2018 (per secondary summary)), in_force. [source](https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf)
 - **transit**: partial (swept 2026-12-09, verified 2026-12-13)
-  - who producers join or pay: unclear: none named
+  - who producers join or pay: individual_plans: none named
   - [verified] Plastic producer responsibility (Proclamation 1383/2025 art. 5) (no citation), in_force. [source](https://faolex.fao.org/docs/pdf/eth240593.pdf)
 
 ## LK
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Consumer Affairs Authority Direction No. 95 - no free shopping bags (Gazette Extraordinary No. 2456/41 of 2025-10-01, under s.10(1)(b)(ii) Consumer Affairs Authority Act No. 9 of 2003), in_force 0 LKR per_unit. [source](https://documents.gov.lk/view/extra-gazettes/2025/10/2456-41_E.pdf)
   - [cited] National Environmental Act order on thin polythene (2017) (Gazette Extraordinary No. 2034/33 of 2017-09-01 (National Environmental Act No. 47 of 1980)), in_force. [source](https://www.documents.gov.lk/view/extra-gazettes/2017/9/2034-33_E.pdf)
   - [lead] National Environmental Act order on HDPE bags (2017) (Gazette Extraordinary No. 2034/35 of 2017-09-01), in_force. [source](https://leap.unep.org/en/countries/lk/national-legislation/national-environmental-act-order-no-203435)
@@ -836,6 +872,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## MA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Loi n° 77-15 portant interdiction de la fabrication, de l'importation, de l'exportation, de la commercialisation et de l'utilisation de sacs en matières plastiques ('zéro mika') (Loi n° 77-15 (Dahir 1-15-148, BO n° 6422 du 17-12-2015) as amended by Loi n° 57-18 (Dahir 1-19-126, BO n° 6900 du 16-7-2020)), in_force 2000.0 MAD flat. [source](https://faolex.fao.org/docs/pdf/mor178274.pdf)
 - **cups**: partial (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -850,6 +887,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## MZ
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Regulamento sobre a Gestão e Controlo do Saco de Plástico (Decreto n.º 16/2015, de 5 de Agosto (BR I Série n.º 62), Regulamento arts. 4-5, 7), in_force 50.0 minimum wages flat. [source](https://faolex.fao.org/docs/pdf/moz148141.pdf)
   - [cited] Ban on free plastic bags and separate bag price (Decreto n.º 16/2015, Regulamento arts. 4(1)(b), 5(4), 7(1)(d)-(e)), in_force 25.0 minimum wages flat. [source](https://faolex.fao.org/docs/pdf/moz148141.pdf)
   - [cited] Bag labelling and NM 596 conformity (Decreto n.º 16/2015, Regulamento art. 5(1), (4)), in_force. [source](https://faolex.fao.org/docs/pdf/moz148141.pdf)
@@ -867,6 +905,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## NZ
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Waste Minimisation (Plastic Shopping Bags) Regulations 2018 (SL 2018/270, made under Waste Minimisation Act 2008 s 23), in_force. [source](https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2018/270/en/latest/)
   - [cited] Waste Minimisation (Plastic and Related Products) Regulations 2022: single-use plastic produce bags (SL 2022/69, reg 5(1)(g), inserted by SL 2022/312), in_force. [source](https://faolex.fao.org/docs/pdf/nze208678.pdf)
   - [cited] NZ 2022 Regulations: plastics with pro-degradants (SL 2022/69, reg 5(1)(c)), in_force. [source](https://faolex.fao.org/docs/pdf/nze208678.pdf)
@@ -884,6 +923,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## PK
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [lead] Pak-EPA Ban on Polythene Bags Regulations 2019 (Islamabad Capital Territory) (Pakistan Environmental Protection Agency Ban on (Manufacturing, Import, Sale, Purchase, Storage and Usage of) Polythene Bags Regulations 2019, gazette 2019-07-25), in_force. [source](https://enviliance.com/regions/south-asia/pk/report_4214)
   - [lead] Sindh ban on plastic shopping bags (Sindh Prohibition of Non-Degradable Plastic Products Rules 2014, rule 3(5) as amended by notification of 2025-04-30 (cabinet approval 2025-04-15)), in_force. [source](https://profit.pakistantoday.com.pk/2025/05/29/sindh-clarifies-plastic-ban-applies-only-to-shopping-bags)
   - [lead] Punjab Single-Use Plastic Products Regulations 2023 (Punjab Environmental Protection (Production and Consumption of Single-Use Plastic Products) Regulations 2023, amended by Gazette Notification No. 170 of 2024-11-28), in_force. [source](https://epd.punjab.gov.pk/system/files/Plastic%20Regulations-2023.pdf)
@@ -892,12 +932,13 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
   - [lead] Single-Use Plastics (Prohibition) Regulations 2023 (Islamabad Capital Territory) (Pak-EPA regulations approved by federal cabinet June 2023; ICT only), in_force 1000000 PKR flat. [source](https://www.nation.com.pk/06-Jun-2023/minister-unveils-single-use-plastics-regulations-to-combat-plastic-pollution)
 - **electronics**: no_rule
 - **transit**: partial (swept 2026-12-09, verified 2026-12-13)
-  - who producers join or pay: unclear: none named
+  - who producers join or pay: none: none named
   - [verified] Non-degradable plastics regulations, Islamabad Capital Territory (2013) (no citation), in_force. [source](https://faolex.fao.org/docs/pdf/pak168042.pdf)
 
 ## SA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] SASO Technical Regulation for Degradable Plastic Products (phase 1) (SASO technical regulation (Umm Al-Qura 13/01/1438 H); phase 1 in force 2017-04-14; SASO board decision of 2020-02-03 keeping phase 1 and suspending phases 2 and 3), in_force. [source](https://saso.gov.sa/ar/mediacenter/news/Pages/saso_news_1064.aspx)
   - [cited] SASO degradable-plastic logo (SASO technical regulation; Conformity Certification Program for Biodegradable Plastic Products), in_force. [source](https://saso.gov.sa/ar/eservices/Documents/Conformity-Certification-Program-Biodegradable-Plastic-Products.pdf)
 - **cups**: applies (swept 2026-12-10)
@@ -914,6 +955,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## SG
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Disposable carrier bag charge (Resource Sustainability Act 2019 as amended by the Resource Sustainability (Amendment) Act 2023 (section not confirmed; SSO blocked)), in_force 0.05 SGD per_unit. [source](https://www.nea.gov.sg/our-services/waste-management/disposable-carrier-bag-charge)
   - [cited] Mandatory Packaging Reporting (Resource Sustainability Act 2019 s.19; Resource Sustainability (Packaging Reporting) Regulations 2020 (S 508/2020)), in_force. [source](https://www.nea.gov.sg/our-services/waste-management/mandatory-packaging-reporting)
 - **cups**: partial (swept 2026-12-10)
@@ -930,6 +972,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## SN
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Loi relative à la prévention et à la réduction de l'incidence sur l'environnement des produits plastiques (Loi n° 2020-04 du 8 janvier 2020, art. 5 (JO n° 7259, 20 janvier 2020)), in_force 50000.0 XOF flat. [source](https://faolex.fao.org/docs/pdf/sen200382.pdf)
   - [cited] Taxe plastique (Loi 2020-04 art. 22) (Loi n° 2020-04, art. 22), pending. [source](https://faolex.fao.org/docs/pdf/sen200382.pdf)
 - **cups**: applies (swept 2026-12-10)
@@ -946,6 +989,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## ZW
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environmental Management (Plastic Packaging and Plastic Bottles) Regulations, 2010 (S.I. 98 of 2010, s.3 and Schedule), in_force. [source](https://faolex.fao.org/docs/pdf/zim171720.pdf)
   - [cited] S.I. 98/2010 consignment slips and markings (S.I. 98 of 2010, s.5), in_force. [source](https://faolex.fao.org/docs/pdf/zim171720.pdf)
 - **cups**: partial (swept 2026-12-10)
@@ -960,6 +1004,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## AU-NT
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environment Protection (Beverage Containers and Plastic Bags) Act 2011 (NT), Part 3 (Act 2011 Part 3, ss 51-52; Regulations 2011), in_force. [source](https://legislation.nt.gov.au/en/Legislation/ENVIRONMENT-PROTECTION-BEVERAGE-CONTAINERS-AND-PLASTIC-BAGS-ACT-2011)
 - **cups**: partial (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -970,6 +1015,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## BB
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Control of Disposable Plastics Act, 2019 as amended by Act 2019-60 (Act 2019-11 s. 4(3), s. 5; Act 2019-60), in_force. [source](https://faolex.fao.org/docs/pdf/bar218853.pdf)
 - **cups**: applies (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -979,6 +1025,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## BZ
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environmental Protection (Pollution from Plastics) Regulations, 2020 (S.I. 8 of 2020, amended by S.I. 124 of 2020 and S.I. 17 of 2022 (reg. 33)), in_force. [source](https://faolex.fao.org/docs/pdf/BLZ223187.pdf)
 - **cups**: applies (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -989,6 +1036,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CA-NL
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Plastic Retail Bag Regulations (NLR 1/20 (O.C. 2020-004), Environmental Protection Act s. 111; amended NLR 26/20), in_force. [source](https://www.assembly.nl.ca/Legislation/sr/regulations/rc200001.htm)
   - [cited] NL reusable retail bag definition (NLR 1/20, s. 2(c)), in_force. [source](https://www.assembly.nl.ca/Legislation/sr/regulations/rc200001.htm)
 - **cups**: no_rule
@@ -1001,6 +1049,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## CI
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Décret portant interdiction de la production, de l'importation, de la commercialisation, de la détention et de l'utilisation des sachets plastiques (Décret n° 2013-327 du 22 mai 2013 (deadline extended by Décret n° 2013-803 du 22 novembre 2013)), in_force. [source](https://faolex.fao.org/docs/pdf/ivc132141.pdf)
   - [cited] Arrêté défininissant le sachet plastique ordinaire interdit (Arrêté N° 065/PM/CAB du 19 février 2014, arts. 2-7), in_force. [source](https://faolex.fao.org/docs/pdf/ivc140609.pdf)
 - **cups**: no_rule
@@ -1015,6 +1064,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## DZ
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Taxe sur les sacs en plastique importés et/ou produits localement (TSP) (Loi n° 03-22 (LF 2004) art. 53 as rewritten by Loi n° 24-08 (LF 2025) art. 129 (JO n° 84, 26-12-2024); Décret exécutif n° 09-87 (JO n° 12, 22-02-2009)), in_force 200.0 DZD per_kg. [source](https://www.joradp.dz/FTP/jo-francais/2024/F2024084.pdf)
   - [cited] Packaging in contact with food (black recycled bags) (Décret exécutif n° 04-210 du 28 juillet 2004), in_force. [source](https://faolex.fao.org/docs/pdf/alg45917.pdf)
 - **cups**: unknown
@@ -1026,6 +1076,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## EG
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: state_run: Waste Management Regulatory Authority (WMRA)
   - [lead] EPR for plastic shopping bags (Prime Minister Decree No. 662 of 2025 (2 Mar 2025, Official Gazette issue 9 bis (b)), under Waste Management Law No. 202/2020 art. 17), in_force 37.5 EGP per_kg. [source](https://www.dlapiper.com/en-hu/insights/publications/2026/02/extended-producer-responsibility-in-egypt)
 - **cups**: partial (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -1036,6 +1087,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## FJ
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environment Management (Budget Amendment) Act 2019: s 45A plastic bag ban (Environment Management Act 2005 s 45A (inserted 2019; Bill No 19 of 2019)), in_force. [source](https://parliament.gov.fj/wp-content/uploads/2019/06/Bill-19%E2%80%94Environment-Management-Budget-Amendment.pdf)
   - [cited] Environment and Climate Adaptation Levy (ECAL) on plastic bags (ECAL Act 2015 s 6; ECAL (Plastic Bags) Regulations 2017 (LN 61/2017)), repealed 0.1 FJD per_unit. [source](https://frcs.org.fj/files/2025/06/PS58-ECAL-on-Plastic-Bags-PS-58-2017.pdf)
 - **cups**: partial (swept 2026-12-10)
@@ -1047,6 +1099,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## GE
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named; [official list](https://mepa.gov.ge/En/News/Details/20899)
   - [cited] Technical Regulation on plastic and biodegradable bags (Government Resolution No. 472 of 14.09.2018, art 4, as amended by No. 346 (26.07.2019) ... No. 223 (12.06.2023)), in_force. [source](https://matsne.gov.ge/ka/document/view/4325640)
   - [cited] Bag labeling (Resolution No. 472 art 6), in_force. [source](https://matsne.gov.ge/ka/document/view/4622676)
 - **cups**: no_rule
@@ -1061,6 +1114,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## JM
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] NRCA (Plastic Packaging Materials Prohibition) Order, 2018 and Trade (Plastic Packaging Materials Prohibition) Order, 2018 (Jamaica Gazette Proclamations, Rules and Regulations, 2018-12-24 (NRCA Act order); Trade Order No. 192 of 2018), in_force. [source](https://www.nepa.gov.jm/sites/default/files/2019-11/Proc_2_Plastic_Packaging.pdf)
 - **cups**: partial (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -1071,6 +1125,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## KH
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Sub-Decree on Plastic Bag Management (Sub-Decree No. 168 ANK.BK of 2017-10-10, Art. 14), in_force. [source](https://data.opendevelopmentmekong.net/dataset/ecf7d0e0-86b9-4982-af37-b206e6251e99/resource/ea9eeff5-78db-4ba9-b9c3-ad5135ba1d47/download/sub_decree_no_168__10.10.2017.pdf)
   - [lead] Sub-Decree 168: cost of bags shown to consumers (Sub-Decree No. 168 ANK.BK of 2017-10-10 (charging provision; article not confirmed)), in_force. [source](https://data.opendevelopmentmekong.net/laws_record/sub-decree-no-168-on-the-management-of-plastic-bags)
 - **cups**: no_rule
@@ -1085,15 +1140,17 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## MN
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: unclear: none named
   - [cited] Government Resolution 189 banning single-use synthetic film bags (Government of Mongolia Resolution No. 189 of 2018-06-20), in_force. [source](https://faolex.fao.org/docs/pdf/mon214991.pdf)
 - **cups**: no_rule
 - **transit**: partial (swept 2026-12-09, verified 2026-12-13)
-  - who producers join or pay: unclear: none named
+  - who producers join or pay: individual_plans: none named
   - [verified] Producer responsibility for listed products, incl. packaging of hazardous chemicals (Joint Order A-429/257, 2018) (no citation), in_force. [source](https://leap.unep.org/en/countries/mn/national-legislation/joint-order-no-429257-minister-nature-environment-and-tourism-and)
 
 ## MU
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environment Protection (Banning of Plastic Bags) Regulations 2020 (GN No. 197 of 2020 (Government Gazette No. 111, 1 Sep 2020), reg 4), in_force 20000.0 MUR flat. [source](https://environment.govmu.org/Documents/Legislations/B.%20Regulations/21.%20GN%20197%20of%202020%20-%20Environment%20Protection%20(Banning%20of%20Plastic%20Bags)%20Regulations%202020.pdf)
   - [cited] Environment Protection (Banning of Plastic Bags) (Amendment) Regulations 2025 (GN No. 96 of 2025), in_force. [source](https://environment.govmu.org/Documents/Legislations/2025/Environment%20Protection%20(Banning%20of%20Plastic%20Bags)%20(Amendment)%20Regulations%202025.pdf)
   - [cited] Registration, clearance and labelling of compostable and exempt bags (GN No. 197 of 2020, regs 5-6), in_force 10000.0 MUR flat. [source](https://environment.govmu.org/Documents/Legislations/B.%20Regulations/21.%20GN%20197%20of%202020%20-%20Environment%20Protection%20(Banning%20of%20Plastic%20Bags)%20Regulations%202020.pdf)
@@ -1108,6 +1165,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## MW
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environment Management (Plastics) Regulations, 2015 (Government Notice No. 4 of 2015 (Environment Management Act Cap. 60:02), regs 3-6), in_force. [source](https://faolex.fao.org/docs/pdf/mlw247545.pdf)
 - **cups**: no_rule
 - **electronics**: no_rule
@@ -1119,6 +1177,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## PA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Ley 1 de 19 de enero de 2018 (reusable bags in commercial establishments) (Ley 1 de 2018, Gaceta Oficial 28448-B (2018-01-19); MICI Resolution of March 2019 (Gaceta 28743-A) on conformity testing), in_force. [source](https://faolex.fao.org/docs/pdf/pan189936.pdf)
   - [cited] Resolución DM-0496-2025 (single-use plastics in protected areas) (Resolución DM-0496-2025, Gaceta Oficial Digital 30398-C), in_force. [source](https://miambiente.gob.pa/miambiente-prohibe-el-uso-de-plasticos-y-foam-en-las-areas-protegidas-del-pais-a-partir-de-enero-de-2026/)
   - [cited] Ley 1 de 2018 (progressive replacement by reusable bags) (Ley 1 de 2018), in_force. [source](https://faolex.fao.org/docs/pdf/pan189936.pdf)
@@ -1131,6 +1190,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## PY
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Ley 5414/2015 (reduction of polyethylene use) and Decreto 5537/2016 (Ley 5414/2015; Decreto 5537/2016; MIC Res. 353/2017 (replacement plan and import licensing)), in_force. [source](https://faolex.fao.org/docs/pdf/par159671.pdf)
   - [cited] Certified reusable bag (INTN) (MIC Res. 353/2017; INTN ONC-RE-012 Rev. 11), in_force. [source](https://intn.gov.py/wp-content/uploads/2026/06/ONC-RE-012-Reglamento-Especifico-para-Certificacion-de-Bolsas-de-Polietileno-Rev.11.pdf)
 - **cups**: no_rule
@@ -1142,6 +1202,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## SC
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environment Protection (Restriction on manufacturing, importation, distribution and sale of Plastic Bags) Regulations 2017 (S.I. 37 of 2017 (repeals S.I. 39 of 2008), regs 3-5 and First Schedule), in_force 20000.0 SCR flat. [source](https://faolex.fao.org/docs/pdf/sey177684.pdf)
   - [cited] Customs Management (Import Permit) Regulations 2026 - bag import permits (S.I. 74 of 2026, Schedule I (HS 3923.2110, 3923.2190)), in_force. [source](https://www.gazette.sc/sites/default/files/2026-11/SI%2074%202026%20-%20Customs%20Management%20%28Import%20Permit%29%20Regulations%202026.pdf)
 - **cups**: applies (swept 2026-12-10)
@@ -1153,6 +1214,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## TN
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: unclear: none named
   - [cited] Décret gouvernemental fixant les types de sacs en plastique interdits sur le marché intérieur (Décret gouvernemental n° 2020-32 du 16 janvier 2020, arts. 2-3, 5), in_force. [source](https://faolex.fao.org/docs/pdf/tun195579.pdf)
   - [cited] Mandatory bag marking (Décret 2020-32 art. 4) (Décret gouvernemental n° 2020-32, art. 4), in_force. [source](https://faolex.fao.org/docs/pdf/tun195579.pdf)
 - **cups**: no_rule
@@ -1165,6 +1227,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## TZ
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environmental Management (Prohibition of Plastic Carrier Bags and Plastic Bottle Cap Seals) Regulations, 2022 (GN No. 291 of 2022 (revokes GN 394 of 2019)), in_force 30000.0 TZS flat. [source](https://faolex.fao.org/docs/pdf/tan215725.pdf)
 - **cups**: no_rule
 - **electronics**: applies (swept 2026-12-12, verified 2026-12-12)
@@ -1179,6 +1242,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## VU
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Waste Management Regulations Order No. 15 of 2018: single use plastic bags (Order No 15 of 2018 under Waste Management Act No 24 of 2014, cl 3; Penalty Notice Order No 17 of 2018), in_force. [source](https://environment.gov.vu/images/Environmental.Protection/Official-Gazette-No.-10-of-2018-dated-2-February-2018.pdf)
 - **cups**: applies (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -1190,6 +1254,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## WS
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Waste (Plastic Bag) Management Regulation 2018 (Waste Management Act 2010; Waste (Plastic Bag) Management Regulations 2018), in_force. [source](https://leap.unep.org/sites/default/files/2024-10/15%20Samoa%20PUBLIC%20NOTICE%20PLASTIC%20PROHIBITION%20%28BAN%29%202019.pdf)
 - **cups**: partial (swept 2026-12-10)
   - who producers join or pay: none: none named
@@ -1200,6 +1265,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## BW
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Waste Management (Plastic Carrier Bags and Plastic Flat Bags Prohibition) Regulations, 2018 (Statutory Instrument No. 74 of 2018, regs 1-5), in_force 5000.0 BWP flat. [source](https://leap.unep.org/sites/default/files/legislation/Waste%20Management%20Regulations%202018.pdf)
   - [cited] Control of Goods, Prices and Other Charges (Plastic Carrier Bags and Flat Bags) (Levy) Regulations, 2021 (Statutory Instrument No. 51 of 2021, regs 3-6), in_force 0.15 BWP per_unit. [source](https://leap.unep.org/sites/default/files/legislation/BWA/control-of-goods-prices-and-other-charges-plastic-carrier-bags-and-flat-bags-levy-regulations-2021-s-i-no-51-of-2021.pdf)
 - **cups**: no_rule
@@ -1232,6 +1298,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## MM
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [lead] Yangon polythene bag ban (Yangon Region authorities' order of April 2011 (instrument not identified)), in_force. [source](https://phys.org/news/2011-04-myanmar-main-city-plastic-bags.html)
   - [lead] Mandalay and Naypyitaw polythene bag bans (Mandalay City Development Committee (June 2009) and Naypyitaw Council (2009-10-06) orders), in_force. [source](https://www.bnionline.net/en/node/3970)
 - **cups**: no_rule
@@ -1240,6 +1307,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## NA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environmental levy on plastic carrier bags (Customs and Excise Act Schedule 1 Part 3) (Government Notice No. 226 of 2019 (Government Gazette No. 6967, 2 Aug 2019)), in_force 0.5 NAD per_unit. [source](https://www.lac.org.na/laws/2019/6967.pdf)
 - **cups**: no_rule
 - **electronics**: no_rule
@@ -1248,6 +1316,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## NP
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: individual_plans: none named
   - [lead] Plastic Bag (Regulation and Control) Directive 2082 (Directive under s.45 Environment Protection Act 2076, approved by the Ministry of Law Chaitra 19, 2082 (about 2026-04-01), replacing the Directive of 2068), in_force. [source](http://english.ratopati.com/story/57969/strict-guidelines-on-plastics-what-are-the-provisions-in-the-standards)
   - [lead] Directive 2082 producer collection duty (Plastic Bag (Regulation and Control) Directive 2082), in_force. [source](http://english.ratopati.com/story/57969/strict-guidelines-on-plastics-what-are-the-provisions-in-the-standards)
   - [lead] Directive 2082 marking (Plastic Bag (Regulation and Control) Directive 2082), in_force. [source](http://english.ratopati.com/story/57969/strict-guidelines-on-plastics-what-are-the-provisions-in-the-standards)
@@ -1258,6 +1327,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## OM
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Environment Authority Decision 8/2024 - thin bag ban (Environment Authority Decision No. 8/2024 (24 Jan 2024), Official Gazette No. 1532 of 2024-02-11, art. 1), in_force 1000 OMR flat. [source](https://qanoon.om/p/2024/ea20240008/)
   - [cited] Environment Authority Decision 8/2024 - phased ban on all plastic shopping bags (Environment Authority Decision No. 8/2024, art. 2 and annexed timetable), scheduled. [source](https://qanoon.om/p/2024/ea20240008/)
 - **cups**: no_rule
@@ -1267,6 +1337,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## PG
 
 - **bags**: partial (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [lead] PNG ban on non-biodegradable plastic shopping bags (Ministerial policy/notice under Environment Act 2000 (gazette 2009); 2014 import and manufacture ban; legal instrument not confirmed), in_force. [source](https://www.rnz.co.nz/international/pacific-news/295150/ban-on-plastic-bags-begins-in-png)
 - **cups**: no_rule
 - **electronics**: no_rule
@@ -1275,6 +1346,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## QA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Minister of Municipality Decision 143/2022 on controls for plastic bags (Ministerial Decision No. (143) of 2022, in force 2022-11-15), in_force. [source](https://www.qna.org.qa/en/News-Area/News/2022-06/23/0037-ministry-of-municipality-announces-controls-for-single-use-plastic-bags)
   - [cited] Decision 143/2022 bag marking (Ministerial Decision No. (143) of 2022), in_force. [source](https://www.qna.org.qa/en/News-Area/News/2022-06/23/0037-ministry-of-municipality-announces-controls-for-single-use-plastic-bags)
   - [cited] Decision 143/2022 multi-use alternative (Ministerial Decision No. (143) of 2022), in_force. [source](https://www.qna.org.qa/en/News-Area/News/2022-06/23/0037-ministry-of-municipality-announces-controls-for-single-use-plastic-bags)
@@ -1295,6 +1367,7 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 ## UA
 
 - **bags**: applies (swept 2026-12-10)
+  - who producers join or pay: none: none named
   - [cited] Law 1489-IX: no free bags, Cabinet minimum price (Закон № 1489-IX art 3), in_force. [source](https://www.kmu.gov.ua/news/iz-10-grudnya-diyatime-pershij-etap-obmezhen-na-obig-plastikovih-paketiv-yaki-zmini-ochikuvati-ukrayincyam)
   - [lead] Law 1489-IX on restricting plastic bags: thin and oxo bag ban (Закон України № 1489-IX від 01.06.2021 «Про обмеження обігу пластикових пакетів на території України», arts 1-2, 6), in_force. [source](https://news.dtkt.ua/society/economics/80998-z-1-sicnya-pid-zaboronoyu-nadtonki-plastikovi-paketi)
 - **cups**: no_rule
@@ -1306,5 +1379,5 @@ Evidence: **verified** = checked against the law, gazette, regulator or PRO by a
 - **bags**: no_rule
 - **cups**: unknown
 - **transit**: partial (swept 2026-12-09, verified 2026-12-13)
-  - who producers join or pay: unclear: none named
+  - who producers join or pay: mixed: none named
   - [verified] EPR for single-use packaging and tires (Resolución 0191, 2020) (no citation), in_force. [source](http://www.traviesoevans.com/memos/Gaceta-Oficial-42011-NORMAS-RESPONSABILIDAD%20PRODUCTOR-ENVASES-NEUMATICOS.pdf)

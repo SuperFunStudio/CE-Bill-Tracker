@@ -14,7 +14,7 @@ export const BAGS_META: DeepDiveMeta = {
  "slug": "bags",
  "title": "Carryout bags: product and material deep dive",
  "short": "Carryout bags",
- "description": "Which bans, per-bag charges, levies and producer fees reach takeout bags in 200 jurisdictions worldwide, by material (thin and thick film, kraft paper, non-woven, compostable) and market, with dates to 2030.",
+ "description": "Which bans, per-bag charges, levies and producer fees reach takeout bags in 200 jurisdictions, region by region, by material (thin and thick film, kraft paper, non-woven, compostable), with how producers comply, end-of-life rules, and dates to 2030.",
  "published": "2026-12-10"
 };
 

@@ -209,19 +209,21 @@ export function BagTimeline() {
   );
 }
 
-/** Verdicts from the Dec 10, 2026 coverage sweep, by continent. */
+/** Verdicts from the Dec 10, 2026 coverage sweep, by region (the regions the page's tables use). */
 const BAG_COVERAGE: { continent: string; applies: number; partial: number; noRule: number; unknown: number }[] = [
-  { continent: 'Europe', applies: 39, partial: 8, noRule: 0, unknown: 0 },
-  { continent: 'North America', applies: 16, partial: 15, noRule: 33, unknown: 0 },
-  { continent: 'Africa', applies: 14, partial: 9, noRule: 0, unknown: 0 },
-  { continent: 'Latin America', applies: 12, partial: 3, noRule: 6, unknown: 1 },
-  { continent: 'Asia', applies: 8, partial: 11, noRule: 2, unknown: 0 },
-  { continent: 'Oceania', applies: 12, partial: 1, noRule: 1, unknown: 0 },
+  { continent: 'US states', applies: 10, partial: 9, noRule: 33, unknown: 0 },
+  { continent: 'Canada and Mexico', applies: 6, partial: 6, noRule: 0, unknown: 0 },
+  { continent: 'European Union', applies: 26, partial: 2, noRule: 0, unknown: 0 },
+  { continent: 'UK, Türkiye and wider Europe', applies: 13, partial: 6, noRule: 0, unknown: 0 },
   { continent: 'Middle East', applies: 7, partial: 0, noRule: 1, unknown: 1 },
+  { continent: 'Africa', applies: 14, partial: 9, noRule: 0, unknown: 0 },
+  { continent: 'Asia', applies: 8, partial: 11, noRule: 2, unknown: 0 },
+  { continent: 'Latin America and the Caribbean', applies: 12, partial: 3, noRule: 6, unknown: 1 },
+  { continent: 'Oceania', applies: 12, partial: 1, noRule: 1, unknown: 0 },
 ];
 
 export function BagCoverageChart() {
-  const x0 = 176, span = 480, max = 64;
+  const x0 = 232, span = 420, max = 56;
   const W = (v: number) => (v / max) * span;
   const gy = (i: number) => 112 + i * 40;
   const total = BAG_COVERAGE.reduce((s, r) => s + r.applies + r.partial + r.noRule + r.unknown, 0);
@@ -233,9 +235,9 @@ export function BagCoverageChart() {
     { label: "Couldn't confirm", cls: 'fill-ink-subtle', op: 0.25 },
   ];
   return (
-    <svg viewBox="0 0 760 432" role="img" aria-label="A bag rule applies in most places checked; the gaps are US states" fontSize="12" className="w-full min-w-[640px]">
+    <svg viewBox="0 0 760 512" role="img" aria-label="A bag rule applies in most places checked; the gaps are US states" fontSize="12" className="w-full min-w-[640px]">
       <text x="24" y="30" fontSize="15" fontWeight="600" className="fill-ink">A bag rule applies in most places checked; the gaps are US states</text>
-      <text x="24" y="50" fontSize="11.5" className="fill-ink-subtle">{`Verdicts for ${total} jurisdictions, by continent: a rule applies fully or partly in ${ruled}`}</text>
+      <text x="24" y="50" fontSize="11.5" className="fill-ink-subtle">{`Verdicts for ${total} jurisdictions, by region: a rule applies fully or partly in ${ruled}`}</text>
       {legend.map((l, j) => (
         <g key={l.label}>
           <rect x={x0 + [0, 90, 220, 310][j]} y="68" width="12" height="12" className={l.cls} fillOpacity={l.op} />
@@ -268,8 +270,8 @@ export function BagCoverageChart() {
           </g>
         );
       })}
-      <line x1={x0} x2={x0} y1="104" y2="392" className="stroke-ink-subtle" />
-      <text x="24" y="416" fontSize="11.5" className="fill-ink-subtle">North America&apos;s 33 &quot;no rule&quot; verdicts are US states; 21 of them bar cities from regulating bags.</text>
+      <line x1={x0} x2={x0} y1="104" y2="472" className="stroke-ink-subtle" />
+      <text x="24" y="496" fontSize="11.5" className="fill-ink-subtle">The 33 US states with no rule include 21 that bar cities from regulating bags.</text>
     </svg>
   );
 }
@@ -409,7 +411,7 @@ export function figureCsv(figure: Extract<Block, { k: 'figure' }>['figure']): Cs
       };
     case 'bag-coverage':
       return {
-        header: ['Continent', 'Rules apply', 'Partly', 'No rule found', 'Could not confirm'],
+        header: ['Region', 'Rules apply', 'Partly', 'No rule found', 'Could not confirm'],
         rows: BAG_COVERAGE.map(r => [r.continent, r.applies, r.partial, r.noRule, r.unknown]),
       };
     case 'bag-thickness':

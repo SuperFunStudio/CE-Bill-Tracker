@@ -14827,6 +14827,47 @@ export const CUPS: DeepDive = {
       [
        [
         {
+         "t": "Maryland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Circular Action Alliance (CAA)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: Maryland Department of the Environment (MDE), producer/PRO registration under…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "mde.maryland.gov",
+         "href": "https://mde.maryland.gov/programs/land/WasteManagement/Documents/Producer-Responsibility-Meeting-Materials/PPP-EPR-Compliance-Guide.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
          "t": "Oregon"
         }
        ]
@@ -16244,7 +16285,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "register: BDO register (Ministry of Climate and Environment) · not yet confirmed from an official source"
+         "t": "register: BDO register (Ministry of Climate and Environment)"
         }
        ]
       ],
@@ -16332,9 +16373,6 @@ export const CUPS: DeepDive = {
         {
          "t": "official list",
          "href": "http://apmbh.anpm.ro/-/operatori-economici-autorizati-pentru-preluarea-responsabilitatii-pentru-deseuri-de-ambalaje"
-        },
-        {
-         "t": " · not yet confirmed from an official source"
         }
        ]
       ],
@@ -16804,7 +16842,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "register: Environmental Administration (Управа за животна средина) within the Ministry… · not yet confirmed from an official source"
+         "t": "register: Environmental Administration (Управа за животна средина) within the Ministry…"
         }
        ]
       ],
@@ -16931,7 +16969,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "register: Rosprirodnadzor · not yet confirmed from an official source"
+         "t": "register: Rosprirodnadzor"
         }
        ]
       ],
@@ -17013,7 +17051,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "register: Register of packaging-waste management permits, Ministry of Environmental… · not yet confirmed from an official source"
+         "t": "register: Register of packaging-waste management permits, Ministry of Environmental…"
         }
        ]
       ],
@@ -17666,8 +17704,8 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "giz.de",
-         "href": "https://www.giz.de/de/downloads/giz2022-en-extended-producer-responsibility-portal-for-plastic-packaging-brochure-CPCB-new-delhi.pdf"
+         "t": "egazette.gov.in",
+         "href": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
         }
        ]
       ]
@@ -18556,61 +18594,6 @@ export const CUPS: DeepDive = {
         {
          "t": "calrecycle.ca.gov",
          "href": "https://calrecycle.ca.gov/packaging/packaging-epr/"
-        }
-       ]
-      ]
-     ]
-    },
-    {
-     "header": false,
-     "cells": [
-      [
-       [
-        {
-         "t": "Maine"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "—"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "—"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "—"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "Incineration: 38 MRSA 2146(8)(B)(2): the department may not approve an alternative…"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "—"
-        }
-       ]
-      ],
-      [
-       [
-        {
-         "t": "legislature.maine.gov",
-         "href": "https://legislature.maine.gov/statutes/38/title38sec2146.html"
         }
        ]
       ]
@@ -22203,7 +22186,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "— (not yet confirmed from an official source)"
         }
        ]
       ],

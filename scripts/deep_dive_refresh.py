@@ -320,8 +320,11 @@ PASSES = {  # field: (folder under tmp/deep_dive, default file pattern: first pa
 
 def routes(dive: str, pattern: str | None = None, field: str = "route"):
     """Merge a pass (compliance routes or end-of-life rules) into data/deep_dives/<dive>/research.json as
-    `route` or `eol`. Files are read oldest first, so a check pass wins over the first pass."""
+    `route` or `eol`. Files are read oldest first, so a check pass wins over the first pass.
+    A dive's own folder (pros_<dive>, eol_<dive>) is used when it exists; electronics used the bare one."""
     folder, default = PASSES[field]
+    if (TMP / f"{folder}_{dive}").is_dir():
+        folder = f"{folder}_{dive}"
     path = SAVED / dive / "research.json"
     research = json.loads(path.read_text(encoding="utf-8"))
     by_key = {r["key"]: r for r in research}
@@ -341,7 +344,7 @@ def routes(dive: str, pattern: str | None = None, field: str = "route"):
     path.write_text(json.dumps(research, indent=1, ensure_ascii=False), encoding="utf-8")
     have = sum(1 for r in research if r.get(field))
     need = sum(1 for r in research if r.get("verdict") in ("applies", "partial"))
-    print(f"{dive}: {n} {field} records; {have} of {need} jurisdictions with rules now have one"
+    print(f"{dive} ({folder}): {n} {field} records; {have} of {need} jurisdictions with rules now have one"
           + (f"; skipped {missing}" if missing else ""))
 
 

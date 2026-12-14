@@ -22,8 +22,8 @@ portal, or the same fact from an earlier dive.
    law with snippets; `GET /bills/{id}/text` returns its full text. Search in the law's own language.
 3. **The repo's law-API clients** (`docs/deep-dive-law-apis.md`): Légifrance (PISTE), retsinformation,
    Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more. Several are seed-only:
-   if the law you need isn't among a client's seeds, note it for the adapter backlog
-   (`docs/ingestion-backlog-from-deep-dives.md`).
+   if the law you need isn't among a client's seeds, say so in your reply; it feeds the adapter backlog
+   (`docs/deep-dive-adapter-backlog.md`).
 4. **The web:** official gazette, ministry, regulator, then the scheme's own page.
 5. **Claude in Chrome** (step 8) for whatever still blocks: bot walls, JavaScript-only sites, scans.
 
@@ -42,7 +42,10 @@ portal, or the same fact from an earlier dive.
   `route.official_list_url` or `manual_check.primary_url`. `deep_dive_refresh.py save` copies these into
   `sources.json` under `registers`, so the next dive starts there. The law clients don't cover registers.
 - A client that failed, or a law missing from a client's seeds, goes in the agent's reply. The main
-  session adds it to `docs/ingestion-backlog-from-deep-dives.md`.
+  session adds a failing client to `KNOWN_FAILURES` in `scripts/deep_dive_adapter_backlog.py`, and after every
+  dive reruns it (`venv/Scripts/python.exe scripts/deep_dive_adapter_backlog.py`). That regenerates
+  `docs/deep-dive-adapter-backlog.md`: what to fix, which seeds to add and which adapters to build next, ranked by
+  what the dives needed.
 
 **Lint before the page build.** Run `python scripts/deep_dive_lint.py --dive <dive> --compare <other packaging
 dives>`. It flags:

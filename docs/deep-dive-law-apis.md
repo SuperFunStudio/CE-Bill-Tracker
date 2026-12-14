@@ -112,3 +112,5 @@ Read tool, which shows it to you like a screenshot. Then read the numbers off it
 - HTML pages: download the `<img src>`. Scanned PDFs: render the page to PNG, for example with
   `pdftoppm -png -r 150 -f N -l N`, or with PyMuPDF if it's installed.
 - Give the locator as the article plus the image or page, e.g. "art. 23 table (image 1910141-3.jpeg)".
+
+Ranked by what the dives needed: `docs/deep-dive-adapter-backlog.md` (regenerate with `scripts/deep_dive_adapter_backlog.py`).

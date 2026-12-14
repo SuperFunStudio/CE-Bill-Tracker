@@ -939,7 +939,7 @@ export const TRANSIT: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Each region opens with how its main laws treat transit packaging, then lists every jurisdiction checked. \"Reaches transit packaging\" says whether a rule covers pallets, drums or film; \"What applies\" names the rules by type; \"Next dated step\" is the next date a rule sets. Reuse targets, fees and recycled-content rules are compared side by side after the regions."
+     "t": "Each region opens with how its main laws treat transit packaging, then lists every jurisdiction checked. \"Reaches transit packaging\" says whether a rule covers pallets, drums or film; \"What applies\" names the rules by type; \"Next dated step\" is the next date a rule sets; \"Source\" links the law or official page behind the row. Reuse targets, fees and recycled-content rules are compared side by side after the regions."
     }
    ]
   },
@@ -1297,6 +1297,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -1332,6 +1339,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: producers must participate in the approved PRO plan"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "leginfo.legislature.ca.gov",
+         "href": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB54"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "circularactionalliance.org",
+         "href": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf"
         }
        ]
       ]
@@ -1371,6 +1393,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislature.maine.gov",
+         "href": "https://legislature.maine.gov/statutes/38/title38sec2146.html"
+        }
+       ]
       ]
      ]
     },
@@ -1406,6 +1436,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "law.cornell.edu",
+         "href": "https://www.law.cornell.edu/regulations/massachusetts/310-CMR-19-017"
         }
        ]
       ]
@@ -1445,6 +1483,14 @@ export const TRANSIT: DeepDive = {
          "t": "Feb 1, 2029: PRO begins funding 50% of covered recycling costs"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "revisor.mn.gov",
+         "href": "https://www.revisor.mn.gov/statutes/cite/115A.03"
+        }
+       ]
       ]
      ]
     },
@@ -1480,6 +1526,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "pub.njleg.state.nj.us",
+         "href": "https://pub.njleg.state.nj.us/Bills/2020/PL21/391_.HTM"
         }
        ]
       ]
@@ -1519,6 +1573,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "ncleg.gov",
+         "href": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.10.html"
+        }
+       ]
       ]
      ]
     },
@@ -1554,6 +1616,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: 2027 rates apply; first invoice January"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "circularactionalliance.org",
+         "href": "https://circularactionalliance.org/wp-content/uploads/2026/11/OR-2027FeeSchedule_1126.pdf"
         }
        ]
       ]
@@ -1593,6 +1663,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "rules.sos.ri.gov",
+         "href": "https://rules.sos.ri.gov/Regulations/part/250-140-20-1"
+        }
+       ]
       ]
      ]
     },
@@ -1630,6 +1708,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislature.vermont.gov",
+         "href": "https://legislature.vermont.gov/statutes/section/10/159/06621a"
+        }
+       ]
       ]
      ]
     },
@@ -1665,6 +1751,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "docs.legis.wisconsin.gov",
+         "href": "https://docs.legis.wisconsin.gov/statutes/statutes/287/ii/07/4"
         }
        ]
       ]
@@ -1952,6 +2046,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -1987,6 +2088,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Sep 29, 2027: report due for calendar-2026 data"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "gazette.gc.ca",
+         "href": "https://gazette.gc.ca/rp-pr/p1/2024/2024-04-20/html/notice-avis-eng.html"
         }
        ]
       ]
@@ -2033,6 +2142,21 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "dof.gob.mx",
+         "href": "https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "dof.gob.mx",
+         "href": "https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026"
+        }
+       ]
       ]
      ]
     },
@@ -2070,6 +2194,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "princeedwardisland.ca",
+         "href": "https://www.princeedwardisland.ca/sites/default/files/legislation/e09-10-environmental_protection_act_materials_stewardship_and_recycling_regulations.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -2105,6 +2237,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "eeq.ca",
+         "href": "https://www.eeq.ca/assets/pdf/Guide-ICI_2026_01_VF.pdf"
         }
        ]
       ]
@@ -2653,6 +2793,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -2711,6 +2858,21 @@ export const TRANSIT: DeepDive = {
          "t": "Aug 12, 2028: labelling obligation applies"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "eur-lex.europa.eu",
+         "href": "https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "eur-lex.europa.eu",
+         "href": "https://eur-lex.europa.eu/eli/dec_del/2026/429/oj/eng"
+        }
+       ]
       ]
      ]
     },
@@ -2755,6 +2917,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2027: 2027 rates take effect"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "ara.at",
+         "href": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2027.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "ris.bka.gv.at",
+         "href": "https://www.ris.bka.gv.at/"
+        }
+       ]
       ]
      ]
     },
@@ -2790,6 +2967,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: new 2027 tariff applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "valipac.be",
+         "href": "https://www.valipac.be/vous-netes-pas-client/"
         }
        ]
       ]
@@ -2829,6 +3014,21 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/bul174972.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "strategy.bg",
+         "href": "https://strategy.bg/bg/public-consultations/12303"
+        }
+       ]
       ]
      ]
     },
@@ -2864,6 +3064,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "narodne-novine.nn.hr",
+         "href": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "fzoeu.hr",
+         "href": "https://www.fzoeu.hr/UserDocsImages/Javna-Nabava2025/Odluka%20o%20naknadi%20gospodarenja%20otpadnom%20ambala%C5%BEom%20.pdf"
         }
        ]
       ]
@@ -2903,6 +3118,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "greendot.com.cy",
+         "href": "https://greendot.com.cy/packaging-definition-and-fees/packaging-fees/"
+        }
+       ]
       ]
      ]
     },
@@ -2938,6 +3161,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Dec 31, 2026: 2026 price list ends; no 2027 list published yet"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ekokom.cz",
+         "href": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf"
         }
        ]
       ]
@@ -2984,6 +3215,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2027: second allocation period for commercial packaging waste payment obligations starts; DPA…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "retsinformation.dk",
+         "href": "https://www.retsinformation.dk/eli/lta/2026/851"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "vana.dk",
+         "href": "https://www.vana.dk/en/membership/prices/vanas-base-prices/"
+        }
+       ]
       ]
      ]
     },
@@ -3026,6 +3272,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "emta.ee",
+         "href": "https://emta.ee/ariklient/maksud-ja-tasumine/aktsiisid/pakend"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "eto.ee",
+         "href": "https://www.eto.ee/pakendiettevotjale/teenustasud/"
         }
        ]
       ]
@@ -3072,6 +3333,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2027: 2027 schedule: business plastic A 0.0750, B 0.1450, C 0.2800; wood A 0.0018, B 0.0023…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "rinkiin.fi",
+         "href": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "rinkiin.fi",
+         "href": "https://rinkiin.fi/app/uploads/2026/10/FI-2027-Hinnasto-SPT.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -3107,6 +3383,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: EPR contributions for professional packaging start"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "twiice.org",
+         "href": "https://www.twiice.org/calculatrice/"
         }
        ]
       ]
@@ -3146,6 +3430,14 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2028: ZSVR authorization needed for transport packaging"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "gesetze-im-internet.de",
+         "href": "https://www.gesetze-im-internet.de/verpackdg/VerpackDG.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -3181,6 +3473,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "herrco.gr",
+         "href": "https://www.herrco.gr/wp-content/uploads/2026/05/ΣΥΜΒΑΣΗ-ΣΥΝΕΡΓΑΣΙΑΣ-V-25.1.doc"
         }
        ]
       ]
@@ -3220,6 +3520,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "net.jogtar.hu",
+         "href": "https://net.jogtar.hu/jogszabaly?docid=A2500033.ENM"
+        }
+       ]
       ]
      ]
     },
@@ -3255,6 +3563,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Dec 31, 2026: 2026 fee year ends"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "repak.ie",
+         "href": "https://repak.ie/images/uploads/downloads/Repak_Regular_Member_2026_Fees_Sheet.pdf"
         }
        ]
       ]
@@ -3301,6 +3617,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2027: CONAI has announced wood and glass rate changes from this date"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "conai.org",
+         "href": "https://www.conai.org/news-e-press/imballaggi-in-plastica-definiti-i-nuovi-valori-del-contributo-ambientale-conai/"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "conai.org",
+         "href": "https://www.conai.org/download/guida-al-contributo-ambientale-2026/"
+        }
+       ]
       ]
      ]
     },
@@ -3336,6 +3667,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "likumi.lv",
+         "href": "https://likumi.lv/ta/id/124707-dabas-resursu-nodokla-likums"
         }
        ]
       ]
@@ -3382,6 +3721,21 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "e-seimas.lrs.lt",
+         "href": "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.150891/format/MSO2010_DOCX/"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "e-seimas.lrs.lt",
+         "href": "https://e-seimas.lrs.lt/rs/actualedition/3e40b9c2bace11ea9a12d0dada3ca61b/FrLyRAzClt/format/ISO_PDF/"
+        }
+       ]
       ]
      ]
     },
@@ -3417,6 +3771,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "guichet.public.lu",
+         "href": "https://guichet.public.lu/fr/entreprises/urbanisme-environnement/dechets-subst-dangereuses/recyclage-valorisation-dechets/dechets-emballage.html"
         }
        ]
       ]
@@ -3456,6 +3818,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.mt",
+         "href": "https://legislation.mt/getpdf/676e59e30dba9f095076baa3"
+        }
+       ]
       ]
      ]
     },
@@ -3491,6 +3861,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "verpact.nl",
+         "href": "https://www.verpact.nl/sites/default/files/2026-01/Beleid%202026_concept.pdf"
         }
        ]
       ]
@@ -3530,6 +3908,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 12, 2027: TRIS standstill ends; adoption can proceed"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "api.sejm.gov.pl",
+         "href": "https://api.sejm.gov.pl/eli/acts/DU/2025/988/text.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "technical-regulation-information-system.ec.europa.eu",
+         "href": "https://technical-regulation-information-system.ec.europa.eu/"
+        }
+       ]
       ]
      ]
     },
@@ -3565,6 +3958,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/por215351.pdf"
         }
        ]
       ]
@@ -3604,6 +4005,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "mmediu.ro",
+         "href": "https://mmediu.ro/app/webroot/uploads/files/2015-06-02_Lege_ambalaje.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -3641,6 +4050,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "slov-lex.sk",
+         "href": "https://www.slov-lex.sk/"
+        }
+       ]
       ]
      ]
     },
@@ -3676,6 +4093,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "pisrs.si",
+         "href": "https://pisrs.si/"
         }
        ]
       ]
@@ -3729,6 +4154,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2027: Envalora 2027 tariff applies"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "envalora.es",
+         "href": "https://envalora.es/wp-content/uploads/2026/10/Envalora-Tarifas-RAP-2027.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "sede.agenciatributaria.gob.es",
+         "href": "https://sede.agenciatributaria.gob.es/Sede/impuestos-especiales-medioambientales/impuesto-especial-sobre-envases-plastico-reutilizables/base-imponible-tipo-impositivo-cuota-tributaria.html"
+        }
+       ]
       ]
      ]
     },
@@ -3764,6 +4204,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: 2027 fees apply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "admin.npa.se",
+         "href": "https://admin.npa.se/wp-content/uploads/2026/12/Forpackningsavgifter-2026-och-2027-version-20261130-01-SWE.pdf"
         }
        ]
       ]
@@ -3948,6 +4396,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -3983,6 +4438,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/alb122716.pdf"
         }
        ]
       ]
@@ -4022,6 +4485,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "vtoroperator.by",
+         "href": "https://vtoroperator.by/rop/legislation/"
+        }
+       ]
       ]
      ]
     },
@@ -4057,6 +4528,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: year-only: 2027 target row; after 2027 targets rise 3%/1% a year unless changed"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ekopak.ba",
+         "href": "https://www.ekopak.ba/files/admin/docs/c69fc4f7a3cee8d7be565883ef6f9ca4.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "ekopak.ba",
+         "href": "https://www.ekopak.ba/files/admin/docs/b1f209383c23658ca81c15542ccc41f6.pdf"
         }
        ]
       ]
@@ -4103,6 +4589,21 @@ export const TRANSIT: DeepDive = {
          "t": "Apr 1, 2027: rate rises to £236.56/t"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.gov.uk",
+         "href": "https://www.legislation.gov.uk/uksi/2024/1332/contents"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "gov.uk",
+         "href": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"
+        }
+       ]
       ]
      ]
     },
@@ -4138,6 +4639,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "skatturinn.is",
+         "href": "https://www.skatturinn.is/media/annad/Leidbeiningar-Urvinnslugjold-MSA-og-MSR-hugbunadarhus-og-innflytjendur-mai-2026.pdf"
         }
        ]
       ]
@@ -4184,6 +4693,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2027: planned replacement by the Law on environmental payments and taxes"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mol221178.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mol204743.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -4228,6 +4752,14 @@ export const TRANSIT: DeepDive = {
          "t": "Apr 20, 2027: Art. 62 applies after 36 months from entry into force; the producer-duty text in 62-…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mne230606.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -4263,6 +4795,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: Pakomak published 2027 tariff takes effect"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mac209456.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "pakomak.mk",
+         "href": "https://pakomak.mk/Pages/Index/Za_klientite_2"
         }
        ]
       ]
@@ -4309,6 +4856,21 @@ export const TRANSIT: DeepDive = {
          "t": "Apr 1, 2027: rate rises to £236.56/t"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.gov.uk",
+         "href": "https://www.legislation.gov.uk/uksi/2024/1332/contents"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "gov.uk",
+         "href": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"
+        }
+       ]
       ]
      ]
     },
@@ -4346,6 +4908,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2030: higher recycling targets apply: wood 30%, plastic 52%, ferrous metal 80%, aluminium 60%"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "lovdata.no",
+         "href": "https://lovdata.no/dokument/SF/forskrift/2004-06-01-930/KAPITTEL_7"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "grontpunkt.no",
+         "href": "https://www.grontpunkt.no/medlemskap/vederlagssatser"
+        }
+       ]
       ]
      ]
     },
@@ -4381,6 +4958,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: 2027 base rate 3,960 RUB/t applies"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ips.pravo.gov.ru",
+         "href": "http://ips.pravo.gov.ru/api/ips/legislation/document?nd=1000000000607277700&target_format=html"
         }
        ]
       ]
@@ -4425,6 +5010,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Apr 1, 2027: rate rises to £236.56/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.gov.uk",
+         "href": "https://www.legislation.gov.uk/uksi/2024/1332/contents"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "gov.uk",
+         "href": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"
         }
        ]
       ]
@@ -4478,6 +5078,21 @@ export const TRANSIT: DeepDive = {
          "t": "Dec 31, 2029: end of the 2025-2029 Packaging Waste Reduction Plan target period; per-material targets…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "paragraf.rs",
+         "href": "https://www.paragraf.rs/propisi_download/zakon_o_ambalazi_i_ambalaznom_otpadu.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "paragraf.rs",
+         "href": "https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara-1.html"
+        }
+       ]
       ]
      ]
     },
@@ -4520,6 +5135,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: overall packaging recycling target is 65% for 2026-2030; wood 30% applies from 2031"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "alomaliye.com",
+         "href": "https://www.alomaliye.com/2021/06/26/yeni-ambalaj-atiklarinin-kontrolu-yonetmeligi/"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "resmigazete.gov.tr",
+         "href": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251230-6-1.pdf"
         }
        ]
       ]
@@ -4566,6 +5196,21 @@ export const TRANSIT: DeepDive = {
          "t": "Apr 1, 2027: rate rises to £236.56/t"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.gov.uk",
+         "href": "https://www.legislation.gov.uk/uksi/2024/1332/contents"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "gov.uk",
+         "href": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"
+        }
+       ]
       ]
      ]
     },
@@ -4608,6 +5253,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Apr 1, 2027: rate rises to £236.56/t"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.gov.uk",
+         "href": "https://www.legislation.gov.uk/uksi/2024/1332/contents"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "gov.uk",
+         "href": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax"
         }
        ]
       ]
@@ -4678,6 +5338,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -4713,6 +5380,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "he.wikisource.org",
+         "href": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C_%D7%91%D7%90%D7%A8%D7%99%D7%96%D7%95%D7%AA"
         }
        ]
       ]
@@ -4752,6 +5427,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/jor212806.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -4776,6 +5459,13 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "— · Not yet confirmed from an official source"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
         }
        ]
       ],
@@ -4941,6 +5631,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -4983,6 +5680,21 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/alg44405.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/alg45916.pdf"
         }
        ]
       ]
@@ -5029,6 +5741,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/cmr205197.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -5066,6 +5786,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/eth240593.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -5101,6 +5829,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: ban takes effect"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "epa.gov.gh",
+         "href": "https://www.epa.gov.gh/new/epa-intensifies-public-education-on-ban-of-polystyrene-foam-products/"
         }
        ]
       ]
@@ -5147,6 +5883,21 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "nema.go.ke",
+         "href": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "nema.go.ke",
+         "href": "https://nema.go.ke/wp-content/uploads/2025/02/AIR-QUALITY-AND-PLASTICS-LN-180-181_.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -5184,6 +5935,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mlw247545.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -5219,6 +5978,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "finances.gov.ma",
+         "href": "https://www.finances.gov.ma/Publication/db/2012/1043_np_fr.pdf"
         }
        ]
       ]
@@ -5265,6 +6032,21 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "vda.pt",
+         "href": "https://www.vda.pt/xms/files/v1/Newsletters/2018/Flash_VdA_MZ_New_Regulation_on_the_Extended_Responsability.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "clubofmozambique.com",
+         "href": "https://clubofmozambique.com/news/mozambique-to-charge-environmental-levy-on-packaging-meet-the-tae-278790/"
+        }
+       ]
       ]
      ]
     },
@@ -5300,6 +6082,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/nig208747.pdf"
         }
        ]
       ]
@@ -5346,6 +6136,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/rwa201553.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -5390,6 +6188,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/sen200382.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -5427,6 +6233,21 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "gov.za",
+         "href": "https://www.gov.za/sites/default/files/gcis_document/202011/43882gon1187.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "circular-energy.org",
+         "href": "https://circular-energy.org/epr-fees/"
+        }
+       ]
       ]
      ]
     },
@@ -5462,6 +6283,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "kpmg.com",
+         "href": "https://kpmg.com/tn/fr/insights/circulaires-fiscales/lactualisation-du-regime-de-la-taxe-pour-la-protection-de-lenvironnement.html"
         }
        ]
       ]
@@ -5508,6 +6337,21 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/uga192395.pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/uga203454.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -5545,6 +6389,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/zam228997.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -5580,6 +6432,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/zim171720.pdf"
         }
        ]
       ]
@@ -5854,6 +6714,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -5891,6 +6758,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "thefinancialexpress.com.bd",
+         "href": "https://thefinancialexpress.com.bd/trade/bangladesh-enforces-2026-epr-guidelines-divides-plastic-products-into-5-categories"
+        }
+       ]
       ]
      ]
     },
@@ -5926,6 +6801,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "gov.cn",
+         "href": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
         }
        ]
       ]
@@ -5979,6 +6862,14 @@ export const TRANSIT: DeepDive = {
          "t": "Apr 1, 2027: FY 2027-28 recycling targets: 80% Category I, 60% Category II"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "egazette.gov.in",
+         "href": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -6016,6 +6907,14 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2028: full waste-reduction obligations begin; enactment targeted Nov 2026, registration/PROs…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "kemenlh.go.id",
+         "href": "https://kemenlh.go.id/news/detail/bukan-hanya-menjual-klhbplh-minta-produsen-bertanggung-jawab-atas-jejak-sampah-produknya"
+        }
+       ]
       ]
      ]
     },
@@ -6051,6 +6950,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "laws.e-gov.go.jp",
+         "href": "https://laws.e-gov.go.jp/law/503AC0000000060"
         }
        ]
       ]
@@ -6097,6 +7004,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "adilet.zan.kz",
+         "href": "https://adilet.zan.kz/rus/docs/V2200030484"
+        }
+       ]
       ]
      ]
     },
@@ -6132,6 +7047,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "leap.unep.org",
+         "href": "https://leap.unep.org/en/countries/mn/national-legislation/joint-order-no-429257-minister-nature-environment-and-tourism-and"
         }
        ]
       ]
@@ -6171,6 +7094,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/pak168042.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -6206,6 +7137,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Dec 31, 2026: compliance date for the 60% recovery/offset target"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/phi233819.pdf"
         }
        ]
       ]
@@ -6245,6 +7184,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "korea.kr",
+         "href": "https://www.korea.kr/news/policyNewsView.do?newsId=156619045"
+        }
+       ]
       ]
      ]
     },
@@ -6269,6 +7216,13 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "— · Not yet confirmed from an official source"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
         }
        ]
       ],
@@ -6313,6 +7267,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2029: first 3-yearly adjustment of recycling rates and Fs"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "congbaocdn.chinhphu.vn",
+         "href": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
         }
        ]
       ]
@@ -6546,6 +7508,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -6583,6 +7552,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "argentina.gob.ar",
+         "href": "https://www.argentina.gob.ar/normativa/nacional/266332/texto"
+        }
+       ]
       ]
      ]
     },
@@ -6618,6 +7595,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "elaw.org",
+         "href": "https://elaw.org/system/files/attachments/publicresource/BO_Ley755.pdf"
         }
        ]
       ]
@@ -6671,6 +7656,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jan 1, 2027: national recovery target steps from 32% to 33%"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "planalto.gov.br",
+         "href": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "planalto.gov.br",
+         "href": "https://www.planalto.gov.br/ccivil_03/leis/l9974.htm"
+        }
+       ]
       ]
      ]
     },
@@ -6706,6 +7706,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Jan 1, 2027: year-5 non-household targets apply: metal 61%, paper/cardboard 71%, plastic 38%"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "bcn.cl",
+         "href": "https://www.bcn.cl/leychile/navegar?idNorma=1157019"
         }
        ]
       ]
@@ -6752,6 +7760,21 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "secretariasenado.gov.co",
+         "href": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2277_2022_pr001.html"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "minambiente.gov.co",
+         "href": "https://www.minambiente.gov.co/wp-content/uploads/2021/08/resolucion-1407-de-2018.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -6787,6 +7810,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/cos136303.pdf"
         }
        ]
       ]
@@ -6826,6 +7857,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/ecu139959.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -6861,6 +7900,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "importlicensing.wto.org",
+         "href": "https://www.importlicensing.wto.org/sites/default/files/members/115/Ley%20No.3742_09%20-%20Productos%20fitosanitarios%20de%20uso%20agr%C3%ADcola_10.12.2009.pdf"
         }
        ]
       ]
@@ -6900,6 +7947,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "impo.com.uy",
+         "href": "https://www.impo.com.uy/bases/leyes/17849-2004"
+        }
+       ]
       ]
      ]
     },
@@ -6935,6 +7990,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "traviesoevans.com",
+         "href": "http://www.traviesoevans.com/memos/Gaceta-Oficial-42011-NORMAS-RESPONSABILIDAD%20PRODUCTOR-ENVASES-NEUMATICOS.pdf"
         }
        ]
       ]
@@ -7093,6 +8156,13 @@ export const TRANSIT: DeepDive = {
          "t": "Next dated step"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -7137,6 +8207,21 @@ export const TRANSIT: DeepDive = {
          "t": "Jul 1, 2027: start of next APCO membership year; fee table is an image in the PDF, not extracted"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.gov.au",
+         "href": "https://legislation.gov.au/F2011L02093/asmade/2005-07-15/text/original/pdf"
+        },
+        {
+         "t": " · "
+        },
+        {
+         "t": "documents.packagingcovenant.org.au",
+         "href": "https://documents.packagingcovenant.org.au/other-public-documents/APCO%20Member%20Fee%20Schedule%20-%20Australian%20Fees.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -7172,6 +8257,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.act.gov.au",
+         "href": "https://www.legislation.act.gov.au/DownloadFile/di/2020-256/current/PDF/2020-256.PDF"
         }
        ]
       ]
@@ -7211,6 +8304,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "epa.nsw.gov.au",
+         "href": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/Packaging"
+        }
+       ]
       ]
      ]
     },
@@ -7246,6 +8347,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.qld.gov.au",
+         "href": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-07-01/sl-2023-0127"
         }
        ]
       ]
@@ -7285,6 +8394,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.sa.gov.au",
+         "href": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-used-packaging-materials-policy-2012/current/2012.-.un.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -7320,6 +8437,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "epa.tas.gov.au",
+         "href": "https://epa.tas.gov.au/about-the-epa/policy-legislation-cooperative-arrangements/statutory-policies/national-environment-protection-measures-%28nepms%29/used-packaging-materials"
         }
        ]
       ]
@@ -7359,6 +8484,14 @@ export const TRANSIT: DeepDive = {
          "t": "Sep 29, 2027: annual report must be given 'prior to 30 September' each year"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "content.legislation.vic.gov.au",
+         "href": "https://content.legislation.vic.gov.au/sites/default/files/2026-10/21-47sra011-authorised.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -7394,6 +8527,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "wa.gov.au",
+         "href": "https://www.wa.gov.au/service/building-utilities-and-essential-services/waste-management/used-packaging-obligations-wa-businesses"
         }
        ]
       ]
@@ -9668,7 +10809,7 @@ export const TRANSIT: DeepDive = {
   {
    "k": "h",
    "level": 2,
-   "text": "Who producers join or pay"
+   "text": "How producers comply"
   },
   {
    "k": "p",
@@ -9723,6 +10864,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -9764,6 +10912,14 @@ export const TRANSIT: DeepDive = {
         },
         {
          "t": "official list",
+         "href": "https://calrecycle.ca.gov/packaging/packaging-epr/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "calrecycle.ca.gov",
          "href": "https://calrecycle.ca.gov/packaging/packaging-epr/"
         }
        ]
@@ -9811,6 +10967,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.pca.state.mn.us/news-and-stories/mpca-confirms-registration-of-minnesotas-initial-packaging-producer-responsibility-organization"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "pca.state.mn.us",
+         "href": "https://www.pca.state.mn.us/news-and-stories/mpca-confirms-registration-of-minnesotas-initial-packaging-producer-responsibility-organization"
+        }
+       ]
       ]
      ]
     },
@@ -9852,6 +11016,14 @@ export const TRANSIT: DeepDive = {
         },
         {
          "t": "official list",
+         "href": "https://apps.oregon.gov/oregon-newsroom/OR/DEQ/Posts/Post/DEQ-approves-Producer-Responsibility-Organization-program-plan-advances-Plastic-Pollution-and-Recycling-Modernization-Act"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "apps.oregon.gov",
          "href": "https://apps.oregon.gov/oregon-newsroom/OR/DEQ/Posts/Post/DEQ-approves-Producer-Responsibility-Organization-program-plan-advances-Plastic-Pollution-and-Recycling-Modernization-Act"
         }
        ]
@@ -9905,6 +11077,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -9943,6 +11122,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: State environment agency; SEMARNAT too for plans of national or regional scope"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "dof.gob.mx",
+         "href": "https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013"
         }
        ]
       ]
@@ -9985,6 +11172,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "cleanfarms.ca",
+         "href": "https://cleanfarms.ca/obligations-on-brand-owners-retailers-in-pei/"
+        }
+       ]
       ]
      ]
     },
@@ -10023,6 +11218,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: ÉEQ declaration (1 April to 31 May each year)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "eeq.ca",
+         "href": "https://www.eeq.ca/assets/pdf/Guide-ICI_2026_01_VF.pdf"
         }
        ]
       ]
@@ -10075,6 +11278,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -10113,6 +11323,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "usp.gv.at",
+         "href": "https://www.usp.gv.at/themen/betrieb-und-umwelt/abfallrecht/weitere-informationen-abfallrecht/abfall-und-produktregelungen/transport-und-verkaufsverpackungen/verpackung-pflichten-unternehmen.html"
         }
        ]
       ]
@@ -10155,6 +11373,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "valipac.be",
+         "href": "https://www.valipac.be/vous-netes-pas-client/"
+        }
+       ]
       ]
      ]
     },
@@ -10193,6 +11419,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "moew.government.bg",
+         "href": "https://moew.government.bg/en/the-moew-inspected-the-activities-of-the-packaging-waste-recovery-organizations"
         }
        ]
       ]
@@ -10235,6 +11469,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: FZOEU (producers submit data; Fund issues fee decision)"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "gov.hr",
+         "href": "https://gov.hr/hr/ambalaza-i-otpadna-ambalaza/2787"
+        }
+       ]
       ]
      ]
     },
@@ -10275,6 +11517,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: No stand-alone producer register; the Minister / Department of Environment…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "cylaw.org",
+         "href": "https://www.cylaw.org/KDP/data/2003_1_747.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -10313,6 +11563,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "mzp.gov.cz",
+         "href": "https://mzp.gov.cz/system/files/2025-04/OCEO-Konsolidovany_text_rozhodnuti-20250402.pdf"
         }
        ]
       ]
@@ -10359,6 +11617,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "producentansvar.dk",
+         "href": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/"
+        }
+       ]
       ]
      ]
     },
@@ -10397,6 +11663,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Pakendiregister (state packaging register)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "eto.ee",
+         "href": "https://www.eto.ee/pakendiettevotjale/teenustasud/"
         }
        ]
       ]
@@ -10443,6 +11717,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://lvv.fi/en/environment/how-to-manage-extended-producer-responsibility"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "lvv.fi",
+         "href": "https://lvv.fi/en/environment/how-to-manage-extended-producer-responsibility"
+        }
+       ]
       ]
      ]
     },
@@ -10484,6 +11766,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.ecologie.gouv.fr/politiques-publiques/emballages-professionnels"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "ecologie.gouv.fr",
+         "href": "https://www.ecologie.gouv.fr/politiques-publiques/emballages-professionnels"
+        }
+       ]
       ]
      ]
     },
@@ -10522,6 +11812,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Zentrale Stelle Verpackungsregister (LUCID register)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "gesetze-im-internet.de",
+         "href": "https://www.gesetze-im-internet.de/verpackdg/__39.html"
         }
        ]
       ]
@@ -10568,6 +11866,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.eoan.gr/foreis-sistimaton-enallaktikis-diaxeirisis"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "eoan.gr",
+         "href": "https://www.eoan.gr/foreis-sistimaton-enallaktikis-diaxeirisis"
+        }
+       ]
       ]
      ]
     },
@@ -10606,6 +11912,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: MOHU pre-registration, then Orszagos Hulladekgazdalkodasi Hatosag (OHH)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "nav.gov.hu",
+         "href": "https://nav.gov.hu/ado/adozasi_kerdes/20243.-Adozasi-kerdes---A-kiterjesztett-gyartoi-felelossegi-EPR-dij-es-az-onkormanyzatokat-az-EPR-dijbol-megilleto-osszeg-afa-megitelese"
         }
        ]
       ]
@@ -10648,6 +11962,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: Producer register under S.I. 541 of 2025 (Minister for Climate, Energy and the…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "algoodbody.com",
+         "href": "https://www.algoodbody.com/insights-publications/august-2026-and-beyond-implementation-of-the-new-eu-packaging-waste-regulation-in-ireland"
+        }
+       ]
       ]
      ]
     },
@@ -10688,6 +12010,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "rilegno.org",
+         "href": "https://www.rilegno.org/"
+        }
+       ]
       ]
      ]
     },
@@ -10726,6 +12056,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "official list",
+         "href": "https://registri.vvd.gov.lv/public/fs/CKFinderJava/files/IP_apsaimn_sistema_2022_12_28.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "registri.vvd.gov.lv",
          "href": "https://registri.vvd.gov.lv/public/fs/CKFinderJava/files/IP_apsaimn_sistema_2022_12_28.pdf"
         }
        ]
@@ -10773,6 +12111,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://aaa.lrv.lt/en/extended-producer-responsibility/"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "aaa.lrv.lt",
+         "href": "https://aaa.lrv.lt/en/extended-producer-responsibility/"
+        }
+       ]
       ]
      ]
     },
@@ -10814,6 +12160,14 @@ export const TRANSIT: DeepDive = {
         },
         {
          "t": "official list",
+         "href": "https://environnement.public.lu/content/dam/environnement/documents/emweltprozeduren/autorisations/agrment-rep-n-1-ag-embal-non-menager-24.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "environnement.public.lu",
          "href": "https://environnement.public.lu/content/dam/environnement/documents/emweltprozeduren/autorisations/agrment-rep-n-1-ag-embal-non-menager-24.pdf"
         }
        ]
@@ -10861,6 +12215,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://era.org.mt/topic/extended-producer-responsibility-2/"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.mt",
+         "href": "https://legislation.mt/getpdf/676e59e30dba9f095076baa3"
+        }
+       ]
       ]
      ]
     },
@@ -10899,6 +12261,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Verpact (register first, then annual declaration)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ondernemersplein.overheid.nl",
+         "href": "https://ondernemersplein.overheid.nl/afvalbeheersbijdrage-verpakkingen-betalen/"
         }
        ]
       ]
@@ -10941,6 +12311,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: BDO (waste database) register"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "api.sejm.gov.pl",
+         "href": "https://api.sejm.gov.pl/eli/acts/DU/2025/870/text/U/D20250870Lj.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -10981,6 +12359,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: APA producer register (SIGPRE)"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "apambiente.pt",
+         "href": "https://apambiente.pt/sites/default/files/_Residuos/FluxosEspecificosResiduos/ERE/valor-de-informacao-sigre-fluxo-nao-urbano.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -11019,6 +12405,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Authorization commission under Law 211/2011 (via the Ministry of Environment)…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "rubinian.com",
+         "href": "https://www.rubinian.com/legea-249-2015-gestionarea-ambalajelor-si-a-deseurilor-de-ambalaje"
         }
        ]
       ]
@@ -11065,6 +12459,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.isoh.gov.sk/en/uvod/registre/zoznam-ozv-pre-obaly.html"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "isoh.gov.sk",
+         "href": "https://www.isoh.gov.sk/en/uvod/registre/zoznam-ozv-pre-obaly.html"
+        }
+       ]
       ]
      ]
     },
@@ -11103,6 +12505,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "official list",
+         "href": "https://www.gov.si/assets/ministrstva/MOPE/Okolje/Odpadki/Podatki/Odpadna-embalaza.pdf"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "gov.si",
          "href": "https://www.gov.si/assets/ministrstva/MOPE/Okolje/Odpadki/Podatki/Odpadna-embalaza.pdf"
         }
        ]
@@ -11150,6 +12560,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/flujos/responsabilidad-ampliada.html"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "miteco.gob.es",
+         "href": "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/flujos/responsabilidad-ampliada.html"
+        }
+       ]
       ]
      ]
     },
@@ -11191,6 +12609,14 @@ export const TRANSIT: DeepDive = {
         },
         {
          "t": "official list",
+         "href": "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-forpackningar/producentansvarsorganisationer-for-forpackningar/"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "naturvardsverket.se",
          "href": "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-forpackningar/producentansvarsorganisationer-for-forpackningar/"
         }
        ]
@@ -11244,6 +12670,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -11282,6 +12715,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: National Environment Agency (AKM) state register of producers and SHPZPs (Art.…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/alb242132.pdf"
         }
        ]
       ]
@@ -11324,6 +12765,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: Operator, created by the Ministry of Housing and Communal Services"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "vtoroperator.by",
+         "href": "https://vtoroperator.by/rop/"
+        }
+       ]
       ]
      ]
     },
@@ -11364,6 +12813,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: Federal Ministry of Environment and Tourism / FBiH Environmental Fund"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "kfbih.com",
+         "href": "https://kfbih.com/en/?p=31484"
+        }
+       ]
       ]
      ]
     },
@@ -11402,6 +12859,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Skatturinn (customs entry / VAT) collects the fee; Úrvinnslusjóður administers…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "urvinnslusjodur.is",
+         "href": "https://www.urvinnslusjodur.is/"
         }
        ]
       ]
@@ -11448,6 +12913,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://am.gov.md/ro"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "am.gov.md",
+         "href": "https://am.gov.md/ro"
+        }
+       ]
       ]
      ]
     },
@@ -11486,6 +12959,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Environmental Administration, Ministry of Environment and Physical Planning… · not yet confirmed from an official source"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mac209456.pdf"
         }
        ]
       ]
@@ -11532,6 +13013,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.miljodirektoratet.no/ansvarsomrader/avfall/Returordninger-avfall/emballasje/produsentanvarsselskap/"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "miljodirektoratet.no",
+         "href": "https://www.miljodirektoratet.no/ansvarsomrader/avfall/Returordninger-avfall/emballasje/produsent/"
+        }
+       ]
       ]
      ]
     },
@@ -11570,6 +13059,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Rosprirodnadzor (annual report and payment, due 15 April)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "its.1c.ru",
+         "href": "https://its.1c.ru/db/content/newsclar/src/500536.htm"
         }
        ]
       ]
@@ -11616,6 +13113,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.ekologija.gov.rs/servisni-hub/javni-registri/"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "paragraf.rs",
+         "href": "https://www.paragraf.rs/propisi_download/zakon_o_ambalazi_i_ambalaznom_otpadu.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -11654,6 +13159,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Ambalaj Bilgi Sistemi (Ministry); GEKAP to the tax office"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "lexpera.com.tr",
+         "href": "https://www.lexpera.com.tr/resmi-gazete/metin/ambalaj-atiklarinin-kontrolu-yonetmeligi-31523"
         }
        ]
       ]
@@ -11697,6 +13210,14 @@ export const TRANSIT: DeepDive = {
         },
         {
          "t": "official list",
+         "href": "https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "gov.uk",
          "href": "https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging"
         }
        ]
@@ -11750,6 +13271,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -11788,6 +13316,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Ministry of Environmental Protection (Producer Responsibility Laws…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "pro-e.org",
+         "href": "https://www.pro-e.org/country/2088/israel"
         }
        ]
       ]
@@ -11830,6 +13366,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: EPR Unit at the Ministry of Environment (Art. 5(b)); payments into a dedicated…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "moenv.gov.jo",
+         "href": "https://moenv.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82_%D8%A7%D9%84%D8%A2%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9_%D9%84%D9%85%D8%A8%D8%AF%D8%A3_%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC_%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%AF%D8%A9_%D9%84%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9_%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1_%D8%A7%D9%84%D8%B3%D9%84%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%86%D8%A7%D8%AA%D8%AC%D8%A9_%D8%B9%D9%86_%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA_%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%BA%D9%84%D9%8A%D9%81_%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%D9%87%D8%A7_%D9%84%D8%B3%D9%86%D8%A9_2022.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -11868,6 +13412,13 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "not yet confirmed from an official source"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "—"
         }
        ]
       ]
@@ -11920,6 +13471,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -11958,6 +13516,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Agence nationale des déchets (AND)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/alg44405.pdf"
         }
        ]
       ]
@@ -12000,6 +13566,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: Ministry of Environment (MINEPDED): environmental permit (Art. 4)"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/cmr205197.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -12038,6 +13612,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: No producer register in the Proclamation; Art. 21(1) certificate of competence…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/eth240593.pdf"
         }
        ]
       ]
@@ -12084,6 +13666,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://nema.go.ke/extended-producer-responsibility-epr/"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "nema.go.ke",
+         "href": "https://nema.go.ke/extended-producer-responsibility-epr/"
+        }
+       ]
       ]
      ]
     },
@@ -12124,6 +13714,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: Ministry of Land and Environment (producers register); TAE paid at customs or… · not yet confirmed from an official source"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "clubofmozambique.com",
+         "href": "https://clubofmozambique.com/news/mozambique-to-charge-environmental-levy-on-packaging-meet-the-tae-278790/"
+        }
+       ]
       ]
      ]
     },
@@ -12162,6 +13760,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Register with NESREA and with a PRO (Reg. 22(1)(b)); existing operators had… · not yet confirmed from an official source"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/nig246632.pdf"
         }
        ]
       ]
@@ -12208,6 +13814,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.gov.za/sites/default/files/gcis_document/202611/55679gon8145.pdf"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "lawlibrary.org.za",
+         "href": "https://lawlibrary.org.za/akn/za/act/gn/2020/1187/eng@2021-05-05"
+        }
+       ]
       ]
      ]
     },
@@ -12248,6 +13862,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: National Environment Management Authority (NEMA Uganda)"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/uga203454.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -12286,6 +13908,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: ZEMA (registration)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/zam228997.pdf"
         }
        ]
       ]
@@ -12338,6 +13968,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -12382,6 +14019,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.dpp.gov.bd/bgpress/index.php/document/get_extraordinary/62642"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "dpp.gov.bd",
+         "href": "http://www.dpp.gov.bd/upload_file/gazettes/62642_41454.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -12420,6 +14065,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: CPCB centralised online EPR portal (producers, importers and brand owners…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "egazette.gov.in",
+         "href": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
         }
        ]
       ]
@@ -12462,6 +14115,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: KLH/BPLH roadmap submission (Permen LHK P.75/2019); central producer registry…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "kemenlh.go.id",
+         "href": "https://kemenlh.go.id/news/detail/bukan-hanya-menjual-klhbplh-minta-produsen-bertanggung-jawab-atas-jejak-sampah-produknya"
+        }
+       ]
       ]
      ]
     },
@@ -12500,6 +14161,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: EcoQolday information system (operator)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "recycle.kz",
+         "href": "https://www.recycle.kz"
         }
        ]
       ]
@@ -12542,6 +14211,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mon186338.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -12580,6 +14257,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: EPR Registry kept by the National Ecology Center, DENR-EMB (epr.emb.gov.ph…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/phi233819.pdf"
         }
        ]
       ]
@@ -12622,6 +14307,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "lex.uz",
+         "href": "https://lex.uz/ru/docs/6479136"
+        }
+       ]
       ]
      ]
     },
@@ -12660,6 +14353,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: National EPR system (declaration) before 1 April; Ministry of Agriculture and…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "moit.gov.vn",
+         "href": "https://moit.gov.vn/phat-trien-ben-vung/epr-viet-nam-hoan-thien-khung-phap-ly-voi-nghi-dinh-110-2026-nd-cp.html"
         }
        ]
       ]
@@ -12712,6 +14413,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -12756,6 +14464,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.argentina.gob.ar/ambiente/control/fitosanitarios"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "argentina.gob.ar",
+         "href": "https://www.argentina.gob.ar/ambiente/control/fitosanitarios"
+        }
+       ]
       ]
      ]
     },
@@ -12794,6 +14510,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: SINIR (annual results report by 30 July); entidades gestoras are habilitated…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "planalto.gov.br",
+         "href": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
         }
        ]
       ]
@@ -12837,6 +14561,14 @@ export const TRANSIT: DeepDive = {
         },
         {
          "t": "official list",
+         "href": "http://datosretc.mma.gob.cl/dataset/sistemas-de-gestion-aprobados"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "datosretc.mma.gob.cl",
          "href": "http://datosretc.mma.gob.cl/dataset/sistemas-de-gestion-aprobados"
         }
        ]
@@ -12884,6 +14616,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.anla.gov.co/metarep/documentos-rep"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "anla.gov.co",
+         "href": "https://www.anla.gov.co/tramites-y-servicios/permisos-tramites-ambientales/pge-preguntas-frecuentes"
+        }
+       ]
       ]
      ]
     },
@@ -12922,6 +14662,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Ministerio de Salud, SINIGIR platform (compliance plans and reports)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/cos191036.pdf"
         }
        ]
       ]
@@ -12964,6 +14712,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: Ministerio del Ambiente (Plan de Manejo Ambiental approval); AGROCALIDAD…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "gob.ec",
+         "href": "https://www.gob.ec/mae/tramites/emision-pronunciamiento-plan-manejo-ambiental-plaguicidas-uso-agricola"
+        }
+       ]
       ]
      ]
     },
@@ -13002,6 +14758,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: SENAVE (authority); SEAM/MADES environmental licence for recyclers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "paraguay.justia.com",
+         "href": "https://paraguay.justia.com/nacionales/leyes/ley-3742-dec-10-2009/gdoc"
         }
        ]
       ]
@@ -13048,6 +14812,14 @@ export const TRANSIT: DeepDive = {
          "href": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/gestion-residuos-derivados-del-uso-productos-quimicos-biologicos-actividad"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "gub.uy",
+         "href": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/gestion-residuos-derivados-del-uso-productos-quimicos-biologicos-actividad"
+        }
+       ]
       ]
      ]
     },
@@ -13086,6 +14858,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "register: Registro de Productores (RePROD) at the Ministerio del Poder Popular para el…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "traviesoevans.com",
+         "href": "http://www.traviesoevans.com/memos/Gaceta-Oficial-42011-NORMAS-RESPONSABILIDAD%20PRODUCTOR-ENVASES-NEUMATICOS.pdf"
         }
        ]
       ]
@@ -13138,6 +14918,13 @@ export const TRANSIT: DeepDive = {
          "t": "Register and official list"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -13176,6 +14963,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "apco.org.au",
+         "href": "https://apco.org.au/become-a-member"
         }
        ]
       ]
@@ -13218,6 +15013,14 @@ export const TRANSIT: DeepDive = {
          "t": "register: No producer register; non-signatory brand owners (Australian turnover of $5m…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.act.gov.au",
+         "href": "https://www.legislation.act.gov.au/DownloadFile/di/2020-256/current/PDF/2020-256.PDF"
+        }
+       ]
       ]
      ]
     },
@@ -13256,6 +15059,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "epa.nsw.gov.au",
+         "href": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/Packaging"
         }
        ]
       ]
@@ -13298,6 +15109,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.qld.gov.au",
+         "href": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-07-01/sl-2023-0127"
+        }
+       ]
       ]
      ]
     },
@@ -13336,6 +15155,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.sa.gov.au",
+         "href": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-used-packaging-materials-policy-2012/current/2012.-.un.pdf"
         }
        ]
       ]
@@ -13378,6 +15205,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "epa.tas.gov.au",
+         "href": "https://epa.tas.gov.au/about-the-epa/policy-legislation-cooperative-arrangements/statutory-policies/national-environment-protection-measures-%28nepms%29/used-packaging-materials"
+        }
+       ]
       ]
      ]
     },
@@ -13418,6 +15253,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "epa.vic.gov.au",
+         "href": "https://www.epa.vic.gov.au/manage-used-packaging-materials"
+        }
+       ]
       ]
      ]
     },
@@ -13456,6 +15299,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "wa.gov.au",
+         "href": "https://www.wa.gov.au/service/building-utilities-and-essential-services/waste-management/used-packaging-obligations-wa-businesses"
         }
        ]
       ]
@@ -13521,6 +15372,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -13559,6 +15417,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill: Landfill Directive 1999/31/EC art. 5 as amended by 2018/850: Member States shall endeavour to ensure that from 2030 waste suitable for recycling or other recovery is…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "eur-lex.europa.eu",
+         "href": "https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng"
         }
        ]
       ]
@@ -13611,6 +15477,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -13649,6 +15522,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill: Wood is banned from landfills only (not combustion), 310 CMR 19.017, since Jul 1, 2006; recyclable paper (incl. corrugated) and single-polymer plastics are also banned…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "law.cornell.edu",
+         "href": "https://www.law.cornell.edu/regulations/massachusetts/310-CMR-19-017"
         }
        ]
       ]
@@ -13691,6 +15572,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill: Wooden pallets may not be disposed of in landfills, except landfills permitted to accept only construction and demolition debris (G.S. 130A-309.10(f)(12))."
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "ncleg.gov",
+         "href": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.10.html"
+        }
+       ]
       ]
      ]
     },
@@ -13729,6 +15618,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "oregon.public.law",
+         "href": "https://oregon.public.law/statutes/ors_459A.926"
         }
        ]
       ]
@@ -13771,6 +15668,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill: Landfill disposal of 'wood waste' banned from Jul 1, 2016 (10 V.S.A. 6621a(a)); mandated recyclables banned from Jul 1, 2015. Pallets are not named."
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislature.vermont.gov",
+         "href": "https://legislature.vermont.gov/statutes/section/10/159/06621a"
+        }
+       ]
       ]
      ]
     },
@@ -13809,6 +15714,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill and incineration: Corrugated paper or other container board, foam polystyrene packaging and plastic containers may not be landfilled, converted to fuel or burned at solid waste treatment…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "docs.legis.wisconsin.gov",
+         "href": "https://docs.legis.wisconsin.gov/document/statutes/287.07"
         }
        ]
       ]
@@ -13861,6 +15774,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -13901,6 +15821,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "dof.gob.mx",
+         "href": "https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013"
+        }
+       ]
       ]
      ]
     },
@@ -13939,6 +15867,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "eeq.ca",
+         "href": "https://www.eeq.ca/assets/pdf/Guide-ICI_2026_01_VF.pdf"
         }
        ]
       ]
@@ -13991,6 +15927,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -14029,6 +15972,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ris.bka.gv.at",
+         "href": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2014_II_184/BGBLA_2014_II_184.html"
         }
        ]
       ]
@@ -14071,6 +16022,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill and incineration: VLAREMA (Flanders) Afdeling 4.5 sets specific landfill and incineration bans on listed waste streams, including an incineration ban for mixed waste that can be sorted…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "codex.vlaanderen.be",
+         "href": "https://codex.vlaanderen.be/PrintDocument.ashx?id=1021756"
+        }
+       ]
       ]
      ]
     },
@@ -14109,6 +16068,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill and incineration: Art. 20 bans landfilling, incineration without energy recovery and any other disposal of packaging waste that can be recycled or otherwise recovered. Art. 9(3) also…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "moew.government.bg",
+         "href": "https://www.moew.government.bg/static/media/ups/tiny/%D0%A3%D0%9E%D0%9E%D0%9F/%D0%97%D0%90%D0%9A%D0%9E%D0%9D%D0%9E%D0%94%D0%90%D0%A2%D0%95%D0%9B%D0%A1%D0%A2%D0%92%D0%9E%202021/Naredba_opakovki.pdf"
         }
        ]
       ]
@@ -14151,6 +16118,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill: Zakon o gospodarenju otpadom (NN 84/21) art. 39(1)(9): separately collected waste intended for preparation for reuse and recycling may not be landfilled, except…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "narodne-novine.nn.hr",
+         "href": "https://narodne-novine.nn.hr/clanci/sluzbeni/2021_07_84_1554.html"
+        }
+       ]
       ]
      ]
     },
@@ -14189,6 +16164,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "moa.gov.cy",
+         "href": "https://www.moa.gov.cy/moa/environment/environmentnew.nsf/All/B1AFADC1D4C1F89FC22587DB0024CCA3/$file/20211220%20-%20OFFICIAL%20-%20MWMP%20Greek.pdf"
         }
        ]
       ]
@@ -14231,6 +16214,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill: Act 541/2020 § 40: from Jan 1, 2030 a landfill operator may not accept waste with a calorific value above 6.5 MJ/kg of dry matter, above the biological stability limit…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "zakonyprolidi.cz",
+         "href": "https://www.zakonyprolidi.cz/cs/2020-541"
+        }
+       ]
       ]
      ]
     },
@@ -14269,6 +16260,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "retsinformation.dk",
+         "href": "https://www.retsinformation.dk/eli/lta/2026/851"
         }
        ]
       ]
@@ -14311,6 +16310,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "riigiteataja.ee",
+         "href": "https://www.riigiteataja.ee/en/tolge/xml/527122023010"
+        }
+       ]
       ]
      ]
     },
@@ -14349,6 +16356,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill: Government Decree on Landfills 331/2013 § 28 (as amended 1030/2021): only non-hazardous waste whose biodegradable and other organic content is at most 10% (TOC or loss…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "opendata.finlex.fi",
+         "href": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/2021/1029/fin@"
         }
        ]
       ]
@@ -14391,6 +16406,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "aida.ineris.fr",
+         "href": "https://aida.ineris.fr/reglementation/arrete-021225-portant-cahier-charges-eco-organismes-systemes-individuels-organismes"
+        }
+       ]
       ]
      ]
     },
@@ -14429,6 +16452,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Incineration: AltholzV § 9: waste wood that is not recovered must go to an approved thermal treatment plant, i.e. it cannot be landfilled; AltholzV § 3 and Annex I set which wood…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "gesetze-im-internet.de",
+         "href": "https://www.gesetze-im-internet.de/verpackdg/__39.html"
         }
        ]
       ]
@@ -14471,6 +16502,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "dsanet.gr",
+         "href": "https://dsanet.gr/Epikairothta/Nomothesia/n4819.htm"
+        }
+       ]
       ]
      ]
     },
@@ -14509,6 +16548,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "net.jogtar.hu",
+         "href": "https://net.jogtar.hu/jogszabaly?docid=A2300080.KOR"
         }
        ]
       ]
@@ -14551,6 +16598,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "irishstatutebook.ie",
+         "href": "https://www.irishstatutebook.ie/eli/2014/si/282/made/en/print"
+        }
+       ]
       ]
      ]
     },
@@ -14589,6 +16644,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "brocardi.it",
+         "href": "https://www.brocardi.it/codice-dell-ambiente/parte-quarta/titolo-ii/art221.html"
         }
        ]
       ]
@@ -14631,6 +16694,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "likumi.lv",
+         "href": "https://likumi.lv/ta/en/en/id/57207-packaging-law"
+        }
+       ]
       ]
      ]
     },
@@ -14669,6 +16740,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "e-seimas.lrs.lt",
+         "href": "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.161216/format/ISO_PDF/"
         }
        ]
       ]
@@ -14711,6 +16790,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "wdocs-pub.chd.lu",
+         "href": "https://wdocs-pub.chd.lu/docs/compilation/docpa/pdf/7654_Dossier_Complet.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -14749,6 +16836,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.mt",
+         "href": "https://legislation.mt/getpdf/676e59e30dba9f095076baa3"
         }
        ]
       ]
@@ -14791,6 +16886,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill: Wm / Besluit stortplaatsen en stortverboden afvalstoffen (Bssa): a landfill ban applies to reusable or combustible wastes on its list (45 categories after the 2021…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "zoek.officielebekendmakingen.nl",
+         "href": "https://zoek.officielebekendmakingen.nl/stb-2014-409.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -14829,6 +16932,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "api.sejm.gov.pl",
+         "href": "https://api.sejm.gov.pl/eli/acts/DU/2025/870/text/U/D20250870Lj.pdf"
         }
        ]
       ]
@@ -14871,6 +16982,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill and incineration: DL 102-D/2020 (landfill regime) art. 7(1): from 2030 no waste suitable for recycling or other recovery may be accepted at landfills, except where landfilling gives the…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "madeira.gov.pt",
+         "href": "https://www.madeira.gov.pt//Portals/19/Documentos/Legislacao/DL_102-D_2020_RG_Gest%C3%A3o_Res%C3%ADduos.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -14909,6 +17028,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—: Art. 16(14): mixing separately collected packaging waste is prohibited, as is handing it over for final landfill, except residues from collection or sorting that cannot…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "fao.org",
+         "href": "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC225397/"
         }
        ]
       ]
@@ -14951,6 +17078,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill and incineration: § 13: energy recovery of waste after sorting that can be recovered as material is prohibited (para. 13); landfilling is banned for untreated waste, separated EPR…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "static.slov-lex.sk",
+         "href": "https://static.slov-lex.sk/static/SK/ZZ/2015/79/20250101.html"
+        }
+       ]
       ]
      ]
     },
@@ -14989,6 +17124,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "tax-fin-lex.si",
+         "href": "https://tax-fin-lex.si/dokument/podrobnosti/b511e073-42b3-4093-bd5a-ce2a306e8220"
         }
        ]
       ]
@@ -15031,6 +17174,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "boe.es",
+         "href": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690"
+        }
+       ]
       ]
      ]
     },
@@ -15069,6 +17220,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill: Deponeringsförordningen (2001:512) 8 §: organic waste (incl. plastic waste and other waste containing organic carbon, 8 § item 6) and other combustible waste (item 8)…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "riksdagen.se",
+         "href": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2001512-om-deponering-av-avfall_sfs-2001-512/"
         }
        ]
       ]
@@ -15121,6 +17280,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -15159,6 +17325,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "vtoroperator.by",
+         "href": "https://vtoroperator.by/rop/legislation/"
         }
        ]
       ]
@@ -15201,6 +17375,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "ekopak.ba",
+         "href": "https://www.ekopak.ba/files/admin/docs/c69fc4f7a3cee8d7be565883ef6f9ca4.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -15239,6 +17421,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mol204743.pdf"
         }
        ]
       ]
@@ -15281,6 +17471,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill: Art. 83(3) bans landfilling of waste, especially municipal waste suitable for recycling, unless landfill is the best environmental option."
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/mne230606.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -15319,6 +17517,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill: Chapter 9 s. 9-4 bans landfilling of certain waste types."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "lovdata.no",
+         "href": "https://lovdata.no/dokument/SF/forskrift/2004-06-01-930/KAPITTEL_7"
         }
        ]
       ]
@@ -15361,6 +17567,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "paragraf.rs",
+         "href": "https://www.paragraf.rs/propisi_download/zakon_o_ambalazi_i_ambalaznom_otpadu.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -15401,6 +17615,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill: Art. 20(2): packaging waste that can be recovered may not be sent to disposal facilities; art. 19(3): local authorities must keep packaging waste out of landfills."
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "alomaliye.com",
+         "href": "https://www.alomaliye.com/2021/06/26/yeni-ambalaj-atiklarinin-kontrolu-yonetmeligi/"
+        }
+       ]
       ]
      ]
     },
@@ -15439,6 +17661,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill and incineration: Wales only: all wood waste banned from landfill; separately collected recyclables banned from landfill and incineration (gov.wales, from Apr 6, 2024). England: none…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "gov.uk",
+         "href": "https://www.gov.uk/guidance/how-to-comply-with-packaging-recycling-obligations-as-a-large-producer"
         }
        ]
       ]
@@ -15491,6 +17721,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -15529,6 +17766,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill: From Jan 1, 2020 packaging waste may not be landfilled; the Director may allow landfilling for up to one year with ministerial approval where no reasonable recycling or…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "fs.knesset.gov.il",
+         "href": "https://fs.knesset.gov.il/18/law/18_lsr_301233.pdf"
         }
        ]
       ]
@@ -15581,6 +17826,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -15619,6 +17871,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/alg44405.pdf"
         }
        ]
       ]
@@ -15661,6 +17921,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/cmr205197.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -15699,6 +17967,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "nema.go.ke",
+         "href": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf"
         }
        ]
       ]
@@ -15741,6 +18017,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "vda.pt",
+         "href": "https://www.vda.pt/xms/files/v1/Newsletters/2018/Flash_VdA_MZ_New_Regulation_on_the_Extended_Responsability.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -15779,6 +18063,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/nig208747.pdf"
         }
        ]
       ]
@@ -15821,6 +18113,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "gov.za",
+         "href": "https://www.gov.za/sites/default/files/gcis_document/202011/43882gon1187.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -15859,6 +18159,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/uga203454.pdf"
         }
        ]
       ]
@@ -15911,6 +18219,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -15949,6 +18264,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "dpp.gov.bd",
+         "href": "http://www.dpp.gov.bd/upload_file/gazettes/62642_41454.pdf"
         }
        ]
       ]
@@ -15991,6 +18314,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "gov.cn",
+         "href": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
+        }
+       ]
       ]
      ]
     },
@@ -16029,6 +18360,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "egazette.gov.in",
+         "href": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
         }
        ]
       ]
@@ -16071,6 +18410,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "laws.e-gov.go.jp",
+         "href": "https://laws.e-gov.go.jp/api/1/lawdata/503AC0000000060"
+        }
+       ]
       ]
      ]
     },
@@ -16109,6 +18456,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill: Environmental Code art. 351 (wastes not acceptable at landfills) bars: plastic, plastics and polyethylene waste and PET packaging; waste paper, cardboard and paper…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "prg.kz",
+         "href": "https://prg.kz/m/amp/document/39398025/23/3450000"
         }
        ]
       ]
@@ -16151,6 +18506,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "lawphil.net",
+         "href": "https://lawphil.net/statutes/repacts/ra2022/ra_11898_2022.html"
+        }
+       ]
       ]
      ]
     },
@@ -16189,6 +18552,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "elaw.klri.re.kr",
+         "href": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=72358"
         }
        ]
       ]
@@ -16231,6 +18602,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "lex.uz",
+         "href": "https://lex.uz/docs/6479136"
+        }
+       ]
       ]
      ]
     },
@@ -16269,6 +18648,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "congbaocdn.chinhphu.vn",
+         "href": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
         }
        ]
       ]
@@ -16321,6 +18708,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -16359,6 +18753,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "argentina.gob.ar",
+         "href": "https://www.argentina.gob.ar/normativa/nacional/norma-266332/texto"
         }
        ]
       ]
@@ -16401,6 +18803,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "elaw.org",
+         "href": "https://elaw.org/system/files/attachments/publicresource/BO_Ley755.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -16439,6 +18849,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "planalto.gov.br",
+         "href": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
         }
        ]
       ]
@@ -16481,6 +18899,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "bcn.cl",
+         "href": "https://www.bcn.cl/leychile/navegar?idNorma=1157019"
+        }
+       ]
       ]
      ]
     },
@@ -16519,6 +18945,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/cos191036.pdf"
         }
        ]
       ]
@@ -16561,6 +18995,14 @@ export const TRANSIT: DeepDive = {
          "t": "Landfill and incineration: Burying, burning or final disposal of agricultural plastic waste in the open field, and discharge into water bodies, is prohibited; treatment priority is recycling…"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "faolex.fao.org",
+         "href": "https://faolex.fao.org/docs/pdf/ecu139959.pdf"
+        }
+       ]
       ]
      ]
     },
@@ -16599,6 +19041,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "bacn.gov.py",
+         "href": "https://www.bacn.gov.py/leyes-paraguayas/2940/ley-n-3742-control-de-productos-fitosanitarios-de-uso-agricola"
         }
        ]
       ]
@@ -16641,6 +19091,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "impo.com.uy",
+         "href": "https://www.impo.com.uy/bases/leyes/17849-2004"
+        }
+       ]
       ]
      ]
     },
@@ -16679,6 +19137,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "traviesoevans.com",
+         "href": "http://www.traviesoevans.com/memos/Gaceta-Oficial-42011-NORMAS-RESPONSABILIDAD%20PRODUCTOR-ENVASES-NEUMATICOS.pdf"
         }
        ]
       ]
@@ -16731,6 +19197,13 @@ export const TRANSIT: DeepDive = {
          "t": "Disposal ban"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
       ]
      ]
     },
@@ -16769,6 +19242,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "apco.org.au",
+         "href": "https://apco.org.au/national-packaging-targets"
         }
        ]
       ]
@@ -16811,6 +19292,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.act.gov.au",
+         "href": "https://www.legislation.act.gov.au/DownloadFile/di/2020-256/current/PDF/2020-256.PDF"
+        }
+       ]
       ]
      ]
     },
@@ -16849,6 +19338,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "epa.nsw.gov.au",
+         "href": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/Packaging"
         }
        ]
       ]
@@ -16891,6 +19388,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.qld.gov.au",
+         "href": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-07-01/sl-2023-0127"
+        }
+       ]
       ]
      ]
     },
@@ -16929,6 +19434,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "Landfill: Environment Protection (Waste to Resources) Policy 2010 Sch 4 prohibits landfilling, statewide: cardboard and paper aggregated for recovery; metals (aluminium, copper…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.sa.gov.au",
+         "href": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-waste-to-resources-policy-2010/current/2010.-.un.pdf"
         }
        ]
       ]
@@ -16971,6 +19484,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "epa.tas.gov.au",
+         "href": "https://epa.tas.gov.au/about-the-epa/policy-legislation-cooperative-arrangements/statutory-policies/national-environment-protection-measures-%28nepms%29/used-packaging-materials"
+        }
+       ]
       ]
      ]
     },
@@ -17011,6 +19532,14 @@ export const TRANSIT: DeepDive = {
          "t": "—"
         }
        ]
+      ],
+      [
+       [
+        {
+         "t": "epa.vic.gov.au",
+         "href": "https://www.epa.vic.gov.au/manage-used-packaging-materials"
+        }
+       ]
       ]
      ]
     },
@@ -17049,6 +19578,14 @@ export const TRANSIT: DeepDive = {
        [
         {
          "t": "—"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "wa.gov.au",
+         "href": "https://www.wa.gov.au/service/building-utilities-and-essential-services/waste-management/used-packaging-obligations-wa-businesses"
         }
        ]
       ]

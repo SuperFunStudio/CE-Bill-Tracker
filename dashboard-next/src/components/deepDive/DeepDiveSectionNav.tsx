@@ -81,6 +81,8 @@ export function DeepDiveSectionNav({ sections, slug }: { sections: NavSection[];
     const delta = el.getBoundingClientRect().top - viewTop - barH - 12;
     if (box) box.scrollBy({ top: delta, behavior: 'smooth' });
     else window.scrollBy({ top: delta, behavior: 'smooth' });
+    // A collapsed section (Sources) opens when its chip is clicked.
+    document.querySelector<HTMLDetailsElement>(`details[data-opens-with="${id}"]`)?.setAttribute('open', '');
     history.replaceState(null, '', `#${id}`);
     track('deep_dive_nav', { slug, section: id, level });
   }, [slug, sections]);

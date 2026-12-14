@@ -10,7 +10,7 @@ import { DeepDiveSectionNav, type NavSection } from './DeepDiveSectionNav';
 import { BagCoverageChart, BagThicknessChart, BagTimeline, CupFeesChart, CupTimeline, TransitTimeline, figureCsv, type CsvTable } from './figures';
 
 const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': BagTimeline, 'bag-coverage': BagCoverageChart, 'bag-thickness': BagThicknessChart, 'transit-timeline': TransitTimeline } as const;
-import { AskAboutDeepDive, DeepDiveTracker, DownloadCsv, ShareDeepDive } from './DeepDiveClient';
+import { AskAboutDeepDive, DeepDiveTracker, DownloadAllData, DownloadCsv, ShareDeepDive } from './DeepDiveClient';
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -54,7 +54,7 @@ function Cell({ paras }: { paras: Para[] }) {
   return <>{paras.map((p, i) => <p key={i}><Inline runs={p} /></p>)}</>;
 }
 
-function BlockView({ block, slug, csvName, id, tall }: { block: Block; slug: string; csvName?: string; id?: string; tall?: boolean }) {
+function BlockView({ block, slug, csvName, sheet, id, tall }: { block: Block; slug: string; csvName?: string; sheet?: string; id?: string; tall?: boolean }) {
   switch (block.k) {
     case 'h':
       return block.level === 2 ? (
@@ -78,7 +78,7 @@ function BlockView({ block, slug, csvName, id, tall }: { block: Block; slug: str
       const head = block.rows.filter(r => r.header);
       const body = block.rows.filter(r => !r.header);
       return (
-        <div className="space-y-1.5">
+        <div className="space-y-1.5" data-sheet={sheet}>
         <div className="overflow-x-auto rounded-lg border border-rule">
           <table className="w-full min-w-[560px] border-collapse text-left text-sm">
             {head.length > 0 && (
@@ -168,6 +168,27 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
       csvNames.push(n === 1 ? base : `${base}-${n}`);
     } else csvNames.push(undefined);
   }
+  // Excel caps sheet names at 31 characters, so long section and region names get a short form.
+  const SHORT: Record<string, string> = {
+    'Rules by region': 'Rules', 'Rules by jurisdiction': 'Rules', 'How producers comply': 'Comply',
+    'What must happen at end of life': 'End of life', 'Fees and taxes': 'Fees', 'Fees and charges': 'Fees',
+    'Latin America and the Caribbean': 'Latin America', 'UK, Türkiye and wider Europe': 'UK and wider Europe',
+    'European Union (EU-wide)': 'EU-wide', 'Materials: hazardous-substance rules': 'Hazardous substances', 'EPR fees on commercial and industrial packaging': 'B2B EPR fees',
+  };
+  const short = (t: string) => SHORT[t] ?? t;
+  // Sheet names for "Download all data": the section, and the region under it ("Rules by region - Asia").
+  const sheetNames: (string | undefined)[] = [];
+  let h2 = 'Summary', h3 = '';
+  for (const b of dive.blocks) {
+    if (b.k === 'h') { if (b.level === 2) { h2 = b.text; h3 = ''; } else h3 = b.text; }
+    sheetNames.push(b.k === 'table' ? (h3 ? `${short(h2)} - ${short(h3)}` : h2) : undefined);
+  }
+  const charts = dive.blocks.flatMap(b => b.k === 'figure' ? [{ name: `Chart - ${b.caption}`, ...figureCsv(b.figure) }] : []);
+  // Sources start collapsed: a long list of links readers rarely need to scroll past.
+  const srcAt = dive.blocks.findIndex(b => b.k === 'h' && b.level === 2 && b.text === 'Sources');
+  const srcLinks = srcAt < 0 ? 0 : dive.blocks.slice(srcAt + 1).reduce((n, b) =>
+    n + (b.k === 'p' ? b.runs : b.k === 'list' ? b.items.flat(2) : []).filter(r => r.href).length, 0);
+  const view = (b: Block, i: number) => <BlockView key={i} block={b} slug={dive.slug} csvName={csvNames[i]} sheet={sheetNames[i]} id={headingIds[i]} tall={b.k === 'h' && b.level === 2 && Boolean(sections.find(x => x.id === headingIds[i])?.subs.length)} />;
   const date = new Date(`${dive.published}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return (
     // suppressHydrationWarning: the pre-paint script may add data-dd-open before React hydrates.
@@ -184,6 +205,7 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
         <p className="max-w-[72ch] text-base leading-relaxed text-ink-muted">{dive.description}</p>
         <div className={`flex flex-wrap items-center gap-2 pt-1 ${lockedClass}`}>
           <ShareDeepDive slug={dive.slug} title={dive.title} />
+          <DownloadAllData slug={dive.slug} title={dive.title} url={`https://www.atlascircular.com/deep-dives/${dive.slug}/`} date={date} charts={charts} />
           <AskAboutDeepDive slug={dive.slug} where="top" label="Questions? Get in touch" />
         </div>
       </header>
@@ -205,7 +227,16 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
 
       {/* break-words: a long unbroken string (a URL, a slash-joined list) wraps instead of widening the page. */}
       <div id="deep-dive-body" className="min-w-0 space-y-5 break-words">
-        {dive.blocks.map((b, i) => <BlockView key={i} block={b} slug={dive.slug} csvName={csvNames[i]} id={headingIds[i]} tall={b.k === 'h' && b.level === 2 && Boolean(sections.find(x => x.id === headingIds[i])?.subs.length)} />)}
+        {(srcAt < 0 ? dive.blocks : dive.blocks.slice(0, srcAt + 1)).map(view)}
+        {srcAt >= 0 && (
+          <details data-opens-with={headingIds[srcAt]} className="group space-y-5">
+            <summary className="cursor-pointer list-none text-sm text-action hover:underline">
+              <span className="group-open:hidden">Show all sources ({srcLinks} links)</span>
+              <span className="hidden group-open:inline">Hide sources</span>
+            </summary>
+            <div className="space-y-5 pt-4">{dive.blocks.slice(srcAt + 1).map((b, j) => view(b, srcAt + 1 + j))}</div>
+          </details>
+        )}
       </div>
 
       <section className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6">

@@ -8,12 +8,14 @@
 //   deep_dive_source_click  a link out of the article; host = the source's domain
 //   deep_dive_share         method = native | copy
 //   deep_dive_csv           table = which table or chart was downloaded
+//   deep_dive_xlsx          the whole page's data as one workbook (sheets = how many)
 //   cta_click               entry_source = deep_dive_request_<where> or deep_dive_question_<where>, then the modal's own
 //                           request_access events (lead source deep_dive_<slug>)
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { CheckIcon } from '@/components/ui/icons';
+import { workbook, type Sheet } from '@/lib/xlsx';
 
 const SITE_URL = 'https://www.atlascircular.com';
 
@@ -149,6 +151,51 @@ export function DownloadCsv({ slug, name, csv }: { slug: string; name: string; c
   return (
     <button type="button" onClick={onClick} className="text-xs text-action hover:underline">
       Download CSV
+    </button>
+  );
+}
+
+/** "Download all data": every table on the page plus the charts' data, one sheet each, in one .xlsx.
+ *  Tables are read from the rendered page at click time (each carries data-sheet), so the page ships no
+ *  second copy of its data; chart data comes in as props because charts are drawn, not tabled. */
+export function DownloadAllData({ slug, title, url, date, charts }: {
+  slug: string; title: string; url: string; date: string; charts: Sheet[];
+}) {
+  function onClick() {
+    const sheets: Sheet[] = [{
+      name: 'About',
+      header: ['Field', 'Value'],
+      rows: [['Deep dive', title], ['Page', url], ['Published', date],
+             ['Note', 'Each sheet is one table or chart from the page. "Source links" lists the links in that row. Check current rates with the organization or authority before you budget.']],
+    }];
+    document.querySelectorAll<HTMLElement>('#deep-dive-body [data-sheet]').forEach(box => {
+      const table = box.querySelector('table');
+      if (!table) return;
+      const text = (el: Element) => (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+      const header = [...table.querySelectorAll('thead th')].map(text);
+      const body = [...table.querySelectorAll('tbody tr')];
+      const links = body.map(tr => [...new Set([...tr.querySelectorAll('a[href]')].map(a => (a as HTMLAnchorElement).href))].join(' '));
+      const withLinks = links.some(Boolean);
+      sheets.push({
+        name: box.dataset.sheet ?? 'Table',
+        header: [...header, ...(withLinks ? ['Source links'] : [])],
+        rows: body.map((tr, i) => [...[...tr.querySelectorAll('td')].map(text), ...(withLinks ? [links[i]] : [])]),
+      });
+    });
+    sheets.push(...charts);
+    const blob = workbook(sheets);
+    const href = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = `atlas-circular-${slug}-deep-dive.xlsx`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    track('deep_dive_xlsx', { slug, sheets: sheets.length });
+  }
+  return (
+    <button type="button" onClick={onClick}
+      className="inline-flex min-h-[36px] items-center rounded-full border border-rule px-3 text-sm text-ink-muted hover:bg-surface hover:text-ink">
+      Download all data (Excel)
     </button>
   );
 }

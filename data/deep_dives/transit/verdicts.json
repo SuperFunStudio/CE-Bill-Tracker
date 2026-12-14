@@ -21,7 +21,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "AR": {
   "verdict": "partial",
@@ -33,7 +34,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "AT": {
   "verdict": "applies",
@@ -83,7 +85,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "AU-NSW": {
   "verdict": "partial",
@@ -95,7 +98,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "AU-NT": {
   "verdict": "no_rule",
@@ -119,7 +123,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "AU-SA": {
   "verdict": "partial",
@@ -131,7 +136,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "AU-TAS": {
   "verdict": "partial",
@@ -143,7 +149,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "AU-VIC": {
   "verdict": "partial",
@@ -155,7 +162,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "AU-WA": {
   "verdict": "partial",
@@ -167,7 +175,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "BA": {
   "verdict": "applies",
@@ -179,7 +188,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "BB": {
   "verdict": "no_rule",
@@ -203,7 +213,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "BE": {
   "verdict": "applies",
@@ -236,7 +247,8 @@
    "specific_charge_labels": [],
    "general_law_count": 4
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-14"
  },
  "BH": {
   "verdict": "no_rule",
@@ -248,7 +260,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "BO": {
   "verdict": "partial",
@@ -260,7 +273,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "BR": {
   "verdict": "applies",
@@ -308,7 +322,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "BZ": {
   "verdict": "no_rule",
@@ -368,7 +383,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "CA-NB": {
   "verdict": "no_rule",
@@ -392,7 +408,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "CA-NS": {
   "verdict": "no_rule",
@@ -422,7 +439,7 @@
   "in_prod": true
  },
  "CA-PE": {
-  "verdict": "no_rule",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -431,7 +448,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "CA-QC": {
   "verdict": "partial",
@@ -443,7 +461,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "CA-SK": {
   "verdict": "no_rule",
@@ -479,7 +498,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "CL": {
   "verdict": "applies",
@@ -518,7 +538,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "CN": {
   "verdict": "partial",
@@ -556,7 +577,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "CY": {
   "verdict": "applies",
@@ -657,10 +679,11 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "EC": {
-  "verdict": "no_rule",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -669,7 +692,8 @@
    "specific_charge_labels": [],
    "general_law_count": 5
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "EE": {
   "verdict": "applies",
@@ -745,7 +769,7 @@
   "in_prod": true
  },
  "ET": {
-  "verdict": "no_rule",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -754,7 +778,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "EU": {
   "verdict": "applies",
@@ -852,7 +877,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "GR": {
   "verdict": "applies",
@@ -934,7 +960,7 @@
   "in_prod": true
  },
  "ID": {
-  "verdict": "unknown",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -943,7 +969,8 @@
    "specific_charge_labels": [],
    "general_law_count": 4
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "IE": {
   "verdict": "applies",
@@ -969,7 +996,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "IN": {
   "verdict": "partial",
@@ -993,7 +1021,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "IT": {
   "verdict": "applies",
@@ -1033,7 +1062,7 @@
   "in_prod": false
  },
  "JO": {
-  "verdict": "unknown",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -1042,7 +1071,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "JP": {
   "verdict": "partial",
@@ -1109,7 +1139,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "KZ": {
   "verdict": "partial",
@@ -1121,7 +1152,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "LA": {
   "verdict": "no_rule",
@@ -1133,7 +1165,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "LB": {
   "verdict": "unknown",
@@ -1145,7 +1178,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "LK": {
   "verdict": "no_rule",
@@ -1169,7 +1203,8 @@
    "specific_charge_labels": [],
    "general_law_count": 2
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-14"
  },
  "LU": {
   "verdict": "applies",
@@ -1183,7 +1218,8 @@
    "specific_charge_labels": [],
    "general_law_count": 2
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-14"
  },
  "LV": {
   "verdict": "applies",
@@ -1207,7 +1243,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "MD": {
   "verdict": "applies",
@@ -1219,7 +1256,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "ME": {
   "verdict": "applies",
@@ -1231,7 +1269,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "MK": {
   "verdict": "applies",
@@ -1243,7 +1282,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "MM": {
   "verdict": "no_rule",
@@ -1255,10 +1295,11 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "MN": {
-  "verdict": "unknown",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -1267,7 +1308,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "MT": {
   "verdict": "applies",
@@ -1286,7 +1328,8 @@
    ],
    "general_law_count": 2
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-14"
  },
  "MU": {
   "verdict": "no_rule",
@@ -1310,7 +1353,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "MX": {
   "verdict": "partial",
@@ -1346,7 +1390,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "NA": {
   "verdict": "no_rule",
@@ -1358,7 +1403,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "NG": {
   "verdict": "partial",
@@ -1370,7 +1416,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "NI": {
   "verdict": "no_rule",
@@ -1382,7 +1429,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "NL": {
   "verdict": "applies",
@@ -1450,7 +1498,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "PA": {
   "verdict": "no_rule",
@@ -1474,7 +1523,8 @@
    "specific_charge_labels": [],
    "general_law_count": 3
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "PG": {
   "verdict": "no_rule",
@@ -1501,7 +1551,7 @@
   "in_prod": true
  },
  "PK": {
-  "verdict": "no_rule",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -1510,7 +1560,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "PL": {
   "verdict": "applies",
@@ -1543,10 +1594,11 @@
    "specific_charge_labels": [],
    "general_law_count": 2
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-14"
  },
  "PY": {
-  "verdict": "no_rule",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -1555,7 +1607,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "QA": {
   "verdict": "no_rule",
@@ -1567,7 +1620,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "RO": {
   "verdict": "applies",
@@ -1581,7 +1635,8 @@
    "specific_charge_labels": [],
    "general_law_count": 3
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-14"
  },
  "RS": {
   "verdict": "applies",
@@ -1593,7 +1648,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-14"
  },
  "RU": {
   "verdict": "applies",
@@ -1721,7 +1777,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "SV": {
   "verdict": "no_rule",
@@ -1757,7 +1814,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "TR": {
   "verdict": "applies",
@@ -1831,7 +1889,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "UK": {
   "verdict": "applies",
@@ -1923,7 +1982,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-AL": {
   "verdict": "no_rule",
@@ -1935,7 +1995,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-AR": {
   "verdict": "no_rule",
@@ -1947,7 +2008,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-AZ": {
   "verdict": "no_rule",
@@ -1959,7 +2021,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "US-CA": {
   "verdict": "applies",
@@ -1988,7 +2051,8 @@
    "specific_charge_labels": [],
    "general_law_count": 5
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-CT": {
   "verdict": "no_rule",
@@ -2000,7 +2064,8 @@
    "specific_charge_labels": [],
    "general_law_count": 5
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-DC": {
   "verdict": "no_rule",
@@ -2012,7 +2077,8 @@
    "specific_charge_labels": [],
    "general_law_count": 2
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-DE": {
   "verdict": "no_rule",
@@ -2024,7 +2090,8 @@
    "specific_charge_labels": [],
    "general_law_count": 2
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-FL": {
   "verdict": "no_rule",
@@ -2036,7 +2103,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-GA": {
   "verdict": "no_rule",
@@ -2048,7 +2116,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-HI": {
   "verdict": "no_rule",
@@ -2060,7 +2129,8 @@
    "specific_charge_labels": [],
    "general_law_count": 1
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-IA": {
   "verdict": "no_rule",
@@ -2072,7 +2142,8 @@
    "specific_charge_labels": [],
    "general_law_count": 1
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-ID": {
   "verdict": "no_rule",
@@ -2084,7 +2155,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-IL": {
   "verdict": "no_rule",
@@ -2096,7 +2168,8 @@
    "specific_charge_labels": [],
    "general_law_count": 2
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-IN": {
   "verdict": "no_rule",
@@ -2108,7 +2181,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-KS": {
   "verdict": "no_rule",
@@ -2120,7 +2194,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-KY": {
   "verdict": "no_rule",
@@ -2132,7 +2207,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-LA": {
   "verdict": "no_rule",
@@ -2144,7 +2220,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-MA": {
   "verdict": "partial",
@@ -2156,7 +2233,8 @@
    "specific_charge_labels": [],
    "general_law_count": 1
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-MD": {
   "verdict": "no_rule",
@@ -2168,7 +2246,8 @@
    "specific_charge_labels": [],
    "general_law_count": 3
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-ME": {
   "verdict": "partial",
@@ -2192,7 +2271,8 @@
    "specific_charge_labels": [],
    "general_law_count": 1
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-MN": {
   "verdict": "applies",
@@ -2216,7 +2296,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-MS": {
   "verdict": "no_rule",
@@ -2228,7 +2309,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-MT": {
   "verdict": "no_rule",
@@ -2240,7 +2322,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-NC": {
   "verdict": "partial",
@@ -2264,7 +2347,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "US-NE": {
   "verdict": "no_rule",
@@ -2276,7 +2360,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-NH": {
   "verdict": "no_rule",
@@ -2288,10 +2373,11 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-NJ": {
-  "verdict": "no_rule",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "high",
   "prod": {
@@ -2300,7 +2386,8 @@
    "specific_charge_labels": [],
    "general_law_count": 3
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-NM": {
   "verdict": "no_rule",
@@ -2312,7 +2399,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-NV": {
   "verdict": "no_rule",
@@ -2324,7 +2412,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-NY": {
   "verdict": "no_rule",
@@ -2336,7 +2425,8 @@
    "specific_charge_labels": [],
    "general_law_count": 3
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-OH": {
   "verdict": "no_rule",
@@ -2348,7 +2438,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-OK": {
   "verdict": "no_rule",
@@ -2360,7 +2451,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-OR": {
   "verdict": "applies",
@@ -2387,10 +2479,11 @@
    "specific_charge_labels": [],
    "general_law_count": 1
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-RI": {
-  "verdict": "no_rule",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "high",
   "prod": {
@@ -2399,7 +2492,8 @@
    "specific_charge_labels": [],
    "general_law_count": 4
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-SC": {
   "verdict": "no_rule",
@@ -2411,7 +2505,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-SD": {
   "verdict": "no_rule",
@@ -2423,7 +2518,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-TN": {
   "verdict": "no_rule",
@@ -2435,7 +2531,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-TX": {
   "verdict": "no_rule",
@@ -2447,7 +2544,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-UT": {
   "verdict": "no_rule",
@@ -2459,7 +2557,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-VA": {
   "verdict": "no_rule",
@@ -2471,7 +2570,8 @@
    "specific_charge_labels": [],
    "general_law_count": 2
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-VT": {
   "verdict": "partial",
@@ -2495,10 +2595,11 @@
    "specific_charge_labels": [],
    "general_law_count": 4
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-WI": {
-  "verdict": "no_rule",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "medium",
   "prod": {
@@ -2507,7 +2608,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-WV": {
   "verdict": "no_rule",
@@ -2519,7 +2621,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "US-WY": {
   "verdict": "no_rule",
@@ -2531,7 +2634,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": true
+  "in_prod": true,
+  "verified": "2026-12-13"
  },
  "UY": {
   "verdict": "partial",
@@ -2557,10 +2661,11 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "VE": {
-  "verdict": "unknown",
+  "verdict": "partial",
   "as_of": "2026-12-09",
   "confidence": "low",
   "prod": {
@@ -2569,7 +2674,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "VN": {
   "verdict": "partial",
@@ -2617,7 +2723,8 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  },
  "ZM": {
   "verdict": "partial",
@@ -2641,6 +2748,7 @@
    "specific_charge_labels": [],
    "general_law_count": 0
   },
-  "in_prod": false
+  "in_prod": false,
+  "verified": "2026-12-13"
  }
 }

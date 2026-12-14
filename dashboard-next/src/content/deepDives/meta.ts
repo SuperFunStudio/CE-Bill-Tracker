@@ -22,7 +22,7 @@ export const TRANSIT_META: DeepDiveMeta = {
  "slug": "transit",
  "title": "Transit packaging: product and material deep dive",
  "short": "Pallets, drums and stretch film",
- "description": "Which reuse mandates, producer fees and taxes reach pallets, drums and stretch film, by material (wood, steel, plastic) and market, with dates to 2040.",
+ "description": "Which reuse mandates, producer fees and taxes reach pallets, drums and stretch film in 200 jurisdictions, region by region, with who businesses join or pay for B2B packaging, end-of-life rules, and dates to 2040.",
  "published": "2026-12-09"
 };
 

@@ -100,3 +100,15 @@ PY
 - VN: `VN` (VietnamFaolexClient)
 - ZA: `ZA` (LawsAfricaZAClient)
 - ZM: `ZM` (ZambiaFaolexClient), `ZM_LII` (ZambiaLiiClient)
+
+## Tables printed as images
+
+Many gazettes print target and fee tables as images: LeyChile, scanned FAOLEX PDFs, Boletín Oficial pages.
+**An image is readable.** Don't stop at "the table is an image". Save the image to a file and open it with the
+Read tool, which shows it to you like a screenshot. Then read the numbers off it.
+- LeyChile XML (`obtxml?opt=7&idNorma=…`) embeds each image as base64 in
+  `<aem:ArchivoBinario><aem:Nombre>…jpeg</aem:Nombre>…<aem:DataCodificada>…</aem:DataCodificada>`. Decode it
+  and write the `.jpeg`.
+- HTML pages: download the `<img src>`. Scanned PDFs: render the page to PNG, for example with
+  `pdftoppm -png -r 150 -f N -l N`, or with PyMuPDF if it's installed.
+- Give the locator as the article plus the image or page, e.g. "art. 23 table (image 1910141-3.jpeg)".

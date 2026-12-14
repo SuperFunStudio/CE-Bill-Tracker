@@ -1,6 +1,6 @@
 # Deep dive: end-of-life pass (how collected products must be managed)
 
-> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country.
+> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country. A table printed as an image is readable too: save the image and open it with the Read tool (same doc).
 
 The sweep records what a law covers, and the route pass records who producers join or pay
 (`docs/deep-dive-pro-brief.md`). This pass records the third part: **what must happen to products once

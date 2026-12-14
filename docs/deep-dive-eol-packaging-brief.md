@@ -1,6 +1,6 @@
 # Deep dive: end-of-life pass for packaging dives (cups, bags, transit packaging)
 
-> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country.
+> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country. A table printed as an image is readable too: save the image and open it with the Read tool (same doc).
 
 The electronics version of this pass (`docs/deep-dive-eol-brief.md`) asks about e-waste recyclers and
 WEEE targets. Packaging ends its life differently: in the household bin, the food-waste bin, a

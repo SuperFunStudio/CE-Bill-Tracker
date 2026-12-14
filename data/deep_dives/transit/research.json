@@ -2927,8 +2927,15 @@
    "source_kind": "law",
    "notes": "Read DS 12/2020 arts. 21-25. The art. 23 target table is an embedded image, so the percentages in 'targets' are kept from the earlier law-firm summary and not re-confirmed.",
    "pass": "k_api_eol.json",
-   "confidence": "medium",
-   "checked_on": "2026-12-14"
+   "confidence": "high",
+   "checked_on": "2026-12-14",
+   "image_check": {
+    "status": "confirmed",
+    "as_of": "2026-12-14",
+    "primary_url": "https://www.bcn.cl/leychile/navegar?idNorma=1157019",
+    "locator": "DS 12/2020 art. 23 table (embedded image 1910141-3.jpeg in the LeyChile XML)",
+    "note": "Read the table image: non-household metal/paper-board/plastic year 1 23/48/13 … year 4 51/65/32 … year 9 on 70/85/55."
+   }
   }
  },
  {

@@ -1,6 +1,6 @@
 # Deep dive: compliance route pass (who producers join or pay)
 
-> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country.
+> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country. A table printed as an image is readable too: save the image and open it with the Read tool (same doc).
 
 The sweep records what a law covers. This pass records the other half: **how a producer complies in
 practice**: which producer responsibility organization (PRO) they join, whether they pay a state fund, or

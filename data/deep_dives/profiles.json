@@ -305,9 +305,9 @@
       "source_url": "https://www.argentina.gob.ar/agricultura/envases",
       "source_kind": "regulator",
       "notes": "Ley 27.279 (Decreto 134/2018): registrants in SENASA's registry must join an approved Sistema de Gestión Integral or obtain approval of a new one (art. 10); each province or CABA names its competent authority, which approves systems. The national page names no system; CampoLimpio's own site shows broad industry adherence (Casafe, CIAFA, CropLife) but cites no provincial approval, so its approved status per province is unconfirmed. No general transit packaging route (pallets, film, industrial drums).",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_am_asia_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -2077,9 +2077,9 @@
       "source_url": "https://www.ekopak.ba/files/admin/docs/c69fc4f7a3cee8d7be565883ef6f9ca4.pdf",
       "source_kind": "pro",
       "notes": "Rulebook PDF is a scanned image and could not be read; targets are taken from the slice's rule summary (FBiH rulebook, tertiary packaging in scope). No take-back, reuse or landfill provision verified.",
+      "pass": "k_api_eol.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_rest_eol.json"
+      "checked_on": "2026-12-14"
      },
      "scope": {
       "transport_packaging": "covered",
@@ -2445,9 +2445,9 @@
       "source_url": "https://thefinancialexpress.com.bd/trade/bangladesh-enforces-2026-epr-guidelines-divides-plastic-products-into-5-categories",
       "source_kind": "secondary",
       "notes": "Extended Producer Responsibility Guidelines for Plastic Waste Management 2026 (S.R.O. 293-Act/2026, gazetted 13 Aug 2026, Ministry of Environment, Forest and Climate Change): large, then medium, then small enterprises are listed by the DoE and must register within 6 months (valid 3 years) with an EPR implementation plan, then comply with their own traceable collection or through a Producer Responsibility Organisation; categories are rigid, flexible, EPS, non-banned single-use and other plastic products; export-only factories excluded. Transport or industrial packaging not addressed and no PRO named. Only secondary summaries read.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_am_asia_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -2466,9 +2466,9 @@
       "source_url": "https://thefinancialexpress.com.bd/trade/bangladesh-enforces-2026-epr-guidelines-divides-plastic-products-into-5-categories",
       "source_kind": "secondary",
       "notes": "Only a news report opened; gazette (Ministry of Environment, s13 Environment Conservation Act 1995) not found. Targets to be reviewed after three years.",
+      "pass": "k_api_eol.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_rest_eol.json"
+      "checked_on": "2026-12-14"
      },
      "scope_verification": {
       "status": "unverifiable",
@@ -4849,9 +4849,9 @@
       "source_url": "https://www.chamber.org.il/media/146151/%D7%AA%D7%9E%D7%99%D7%A8-%D7%93%D7%A3-%D7%9E%D7%99%D7%93%D7%A2.pdf",
       "source_kind": "secondary",
       "notes": "Tamir guide (Hebrew PDF) read: producers must collect and recycle to the targets in the law, per material, through a recognized recycling body; transport packaging in scope. Numbers are from a law-firm note found by search (inclusive 60%, glass/paper/cardboard 60%, metal 50%, plastic 22.5%, wood 15%) and not checked against the statute.",
+      "pass": "k_api_eol.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_rest_eol.json"
+      "checked_on": "2026-12-14"
      },
      "scope": {
       "transport_packaging": "covered",
@@ -5771,9 +5771,9 @@
       "source_url": "https://moenv.gov.jo/",
       "source_kind": "regulator",
       "notes": "2022 instructions implement a national EPR mechanism for packaging waste of finished goods sold in the local market; whether B2B transit packaging is included and which PRO/scheme operates was not established (instruction PDF unreadable). Not fetched successfully.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_emea_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -6709,9 +6709,9 @@
       "source_url": "https://am.gov.md/sites/default/files/document/attachments/Raport%20Narativ_REP_2023.pdf",
       "source_kind": "regulator",
       "notes": "Two routes: individual (producer reports quantities to the Agency) or collective (authorised third-party organisation). Producers meeting HG 561/2020 targets are exempt from the packaging tax; otherwise they pay it to the state (SFS). Tertiary packaging is in scope; stretch film HS 3920 may fall outside the tax lines. I did not find the current list of authorised collective systems, so no PRO names.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_emea_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": "Producers selling goods in reusable packaging must run a deposit system and take back the packaging, refunding the deposit (HG 561/2020 pts 33-36); renters of reusable pallets and crates answer for them (pt 13(4)).",
@@ -8270,9 +8270,9 @@
       "source_url": "https://faolex.fao.org/docs/pdf/nig208747.pdf",
       "source_kind": "law",
       "notes": "2011 Regulations (reg 11, EPR guidelines schedule): manufacturers and importers of plastics, rubber and products subscribe to a stewardship/buy-back programme and submit an EPR proposal to NESREA for approval, with an annual report due 30 June. Plastic-waste EPR rules since then require registration with a Producer Responsibility Organisation (secondary sources, 2026); FBRA is reported as the first PRO (food and beverage), with 10 to 40+ members depending on the source. No PRO for B2B or transit packaging (film, strapping, drums) found; NESREA EPR page and registered-PRO list not reachable.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_emea_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -10551,9 +10551,9 @@
       "source_url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Guide%20English_EPR%20Law_0.pdf",
       "source_kind": "secondary",
       "notes": "Law No. 74/2025 on EPR (packaging, batteries, WEEE, vehicles, oils) replaces the older DCM 177/2012 picture: producers either comply individually (suited only to very large firms) or through a PRO (\"Society for EPR\"); AKM keeps the registers. The EU-funded business guide frames this as a transition phase and names no operating PRO; a 2026 Ministry tender still seeks help to operationalise EPR. Whether B2B or transport packaging is treated separately, and the start date, were not found; secondary legislation not seen.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_emea_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -10789,9 +10789,9 @@
       "source_url": "https://www.legislation.act.gov.au/DownloadFile/di/2020-256/current/PDF/2020-256.PDF",
       "source_kind": "law",
       "notes": "ACT instrument pages returned HTTP 999 and were not read; a search snippet shows an ACT Used Packaging Materials Industry Waste Reduction Plan (2013 instrument, a 2020 instrument also exists) applying to brand owners that are not Covenant signatories and requiring a waste action plan to the Territory. Regulator body name unconfirmed. Brand owners either sign the Covenant (join APCO) or are regulated by the territory under the Used Packaging Materials NEPM. No separate B2B/transport PRO; pallets not named.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_am_asia_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -10802,9 +10802,9 @@
       "source_url": "https://www.legislation.act.gov.au/DownloadFile/di/2020-256/current/PDF/2020-256.PDF",
       "source_kind": "law",
       "notes": "Could not open (HTTP 999). Slice text used for the take_back line only.",
+      "pass": "k_api_eol.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_rest_eol.json"
+      "checked_on": "2026-12-14"
      },
      "scope_verification": {
       "status": "unverifiable",
@@ -14969,9 +14969,9 @@
       "source_url": null,
       "source_kind": "secondary",
       "notes": "Slice has no rules. No packaging EPR or transit-packaging route established; no official source reached.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_emea_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -15739,9 +15739,9 @@
       "source_url": "https://clubofmozambique.com/news/mozambique-to-charge-environmental-levy-on-packaging-meet-the-tae-278790/",
       "source_kind": "secondary",
       "notes": "Decree 79/2017 (Regulation on Extended Responsibility of Producers and Importers of Packaging), per a VdA Legal Partners summary: covers packaging used at domestic, industrial, agricultural or commercial level, so transit packaging is in scope. Producers and importers comply through a direct internal management system (alone or jointly), the packaging environmental fee system, or packaging standardisation; waste operators register with the environment ministry. A 2026 ministerial diploma introduces the TAE packaging levy (Club of Mozambique, from Lusa); whether it reaches secondary or tertiary packaging was not confirmed. No PRO named; no official list or register URL found.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_emea_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -15752,9 +15752,9 @@
       "source_url": "https://www.vda.pt/xms/files/v1/Newsletters/2018/Flash_VdA_MZ_New_Regulation_on_the_Extended_Responsability.pdf",
       "source_kind": "secondary",
       "notes": "Law-firm slide PDF unreadable; regulation text not opened. Deposit route from the slice summary.",
+      "pass": "k_api_eol.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_rest_eol.json"
+      "checked_on": "2026-12-14"
      },
      "scope_verification": {
       "status": "unverifiable",
@@ -16266,9 +16266,9 @@
       "source_url": "https://www.dawn.com/news/1979105",
       "source_kind": "secondary",
       "notes": "No national EPR rule or PRO: a 2026 Dawn report says a national framework is being developed and PROs are yet to be set up (CoRe Alliance is an industry coalition, not a PRO). Islamabad's 2021 polythene-bag rules have an EPR-style authorization with Pak-EPA but not transit packaging; the Punjab plastics EPR regulations 2023 were not found or read.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_am_asia_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -19445,9 +19445,9 @@
       "source_url": "https://leap.unep.org/en/countries/mn/national-legislation/joint-order-no-429257-minister-nature-environment-and-tourism-and",
       "source_kind": "secondary",
       "notes": "No Mongolian packaging EPR law, PRO or registry found; the national waste strategy 2017-2030 only states an EPR intention and an ITU e-waste EPR roadmap is still being drafted. Treat as no running scheme, based on absence in secondary sources.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_am_asia_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -22647,9 +22647,9 @@
       "source_url": "https://www.globalcompliancenews.com/2021/01/30/venezuela-new-rules-on-the-extended-liability-of-producers-importers-and-distributors-of-containers-paper-packaging-and-wrapping-cardboard-plastic-disposable-glass-and-tires-15122020",
       "source_kind": "secondary",
       "notes": "Res. 0191 (Gaceta Oficial 42.011, 19 Nov 2020) creates RePROD (producer registry, Ecosocialism ministry) and requires a ProREP, renewed every 2 years, with an individual or collective liability system; effective 60 days after publication. Covers single-use paper, cardboard, plastic and glass packaging and tires; transport or industrial packaging not specifically addressed and no collective system named. Sources are law-firm summaries; official text not read.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_am_asia_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -22660,9 +22660,9 @@
       "source_url": "https://faolex.fao.org/docs/pdf/ven151760.pdf",
       "source_kind": "secondary",
       "notes": "Could not open: no official text read; the lead is a law-firm bulletin found by search and should be checked in the Gaceta. Hazardous waste law (Gaceta 5554, 2001) and Ley de Gestion Integral de la Basura (Gaceta 6017, 2010) not read.",
+      "pass": "k_api_eol.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_rest_eol.json"
+      "checked_on": "2026-12-14"
      },
      "verdict_verification": {
       "status": "corrected",
@@ -23018,9 +23018,9 @@
       "source_url": null,
       "source_kind": "secondary",
       "notes": "Slice has no rules. No packaging EPR route found; no official source reached.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_emea_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -23446,9 +23446,9 @@
       "source_url": "https://gov.uz/ru/eco/news/view/32375",
       "source_kind": "secondary",
       "notes": "Draft presidential decree (Jan 2025) would make plastic producers and importers collect, sort and recycle their waste or hand it to recyclers, with beverage targets of 50% in 2026, 75% in 2027, 100% in 2028; a new Waste Law edition also proposes producer responsibility and a recycling fee. No adopted decree, scheme or operator confirmed as of Dec 2026. Decree UP-269 (waste-sector tax relief) is not EPR.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_am_asia_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -24270,9 +24270,9 @@
       "source_url": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/Packaging",
       "source_kind": "regulator",
       "notes": "Fetch of EPA page returned navigation only; 90%/30 June 2026 wording taken from a search excerpt of that page, not read in full. Regulation PDF returned 403.",
+      "pass": "k_api_eol.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_rest_eol.json"
+      "checked_on": "2026-12-14"
      },
      "scope": {
       "transport_packaging": "covered",
@@ -26556,7 +26556,7 @@
      },
      "eol": {
       "reuse": null,
-      "take_back": "Producers of non-household (including tertiary) packaging must meet collection and recovery targets through a management system (DS 12/2020, Ley REP).",
+      "take_back": "Producers of non-household (including tertiary) packaging must meet collection and recovery targets through a management system (DS 12/2020 art. 23); industrial consumers choose to hand their packaging waste to a management system or to recover it themselves through registered managers, and report either directly or via a convenio with the system (art. 24); art. 23 targets count as collected when recovered, and for the first four years up to 100% of a sub-category target may be met with tonnes from other sub-categories.",
       "targets": [
        {
         "kind": "recovery",
@@ -26568,12 +26568,12 @@
       ],
       "disposal_ban": "none",
       "disposal_detail": "",
-      "source_url": "https://www.carey.cl/envases-y-embalajes-se-publica-decreto-que-establece-metas-y-obligaciones-asociadas-a-envases-y-embalajes-en-el-marco-de-la-ley-rep",
-      "source_kind": "secondary",
-      "notes": "Table read from a law-firm summary (Carey); bcn.cl/leychile and leap.unep.org could not be opened (JS app / 403): https://www.bcn.cl/leychile/navegar?idNorma=1157019. Table has no wood row; could not confirm that pallets fall in 'other'. A Sept 2026 Diario Oficial amendment on non-household packaging was seen in search, not read. Year-4 = 2026 matches the slice.",
-      "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_rest_eol.json"
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1157019",
+      "source_kind": "law",
+      "notes": "Read DS 12/2020 arts. 21-25. The art. 23 target table is an embedded image, so the percentages in 'targets' are kept from the earlier law-firm summary and not re-confirmed.",
+      "pass": "k_api_eol.json",
+      "confidence": "medium",
+      "checked_on": "2026-12-14"
      }
     }
    },
@@ -27802,9 +27802,9 @@
       "source_url": "https://greendot.com.cy/packaging-definition-and-fees/packaging-fees/",
       "source_kind": "pro",
       "notes": "Green Dot's fee page lists a separate commercial/industrial schedule; reusable packaging pays only on new quantity put on the market. Green Dot's home page calls it the first approved collective system; secondary guides say it is the only approved packaging system and that producers may set up an approved individual scheme. The regulator's list was not opened.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_eu_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": null,
@@ -27815,9 +27815,9 @@
       "source_url": "https://greendot.com.cy/packaging-definition-and-fees/packaging-fees/",
       "source_kind": "law",
       "notes": "Law text not opened; nothing read on take-back or landfill.",
+      "pass": "k_api_eol.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_eu_eol.json"
+      "checked_on": "2026-12-14"
      }
     }
    },
@@ -29305,17 +29305,17 @@
       "pass": "p_eu_routes.json"
      },
      "eol": {
-      "reuse": "Producers of reusable packaging must arrange take-back of the packaging waste once it stops being reused (§ 69), and may join a collective scheme for that duty (§ 82). The order sets no national reuse quota.",
-      "take_back": "§ 70: a producer may, at its own cost, run a take-back scheme for packaging waste from its own and similar packaging (collection from, or drop-off by, the end user); packaging taken back is deducted from Dansk Producentansvar's allocation (§ 60, annex 10). The order separately allocates payment duties for commercial packaging waste (erhvervsemballageaffald) to producers of commercial packaging, first period 1 Oct 2025 to 31 Dec 2026 (§§ 60-61). Transport packaging is within 'producer' scope (§ 3).",
+      "reuse": "Producers of reusable packaging must arrange take-back of the packaging waste once it stops being reused (BEK 851/2026 s.63). Plastic crates and pallets may circulate in a closed, controlled chain (ss.6-9) if made with at most 20% outside raw material, visibly identifiable, at least 90% returned over their life, with stock-tracking; annual statement to Energistyrelsen by 1 April; those no longer reusable go to recycling in the same chain or to approved incineration.",
+      "take_back": "s.64: a producer may run its own take-back scheme (collection from or drop-off by the end user) for its own and similar packaging; s.63 duty for reusable packaging; commercial packaging waste payment duties are allocated by Dansk Producentansvar to producers of commercial packaging (s.54, first period 1 Oct 2025-31 Dec 2026, then two-year periods); single-use packaging producers must join a producer responsibility organisation (s.77).",
       "targets": [],
       "disposal_ban": "none",
-      "disposal_detail": "",
-      "source_url": "https://www.lovtidende.dk/api/pdf/248951",
+      "disposal_detail": "No landfill ban found in the order; s.75 requires producers to meet the recycling targets of the EU Packaging Regulation art. 52 and to document recycling. Not read: commercial-waste fraction rules in s.58 and annex 4.",
+      "source_url": "https://www.retsinformation.dk/eli/lta/2026/851",
       "source_kind": "law",
-      "notes": "Read BEK of 20 March 2025 (no. 323) on packaging and extended producer responsibility, the text the 2026 order replaces via BEK 1146/2025 and BEK 851/2026; section numbers may have moved. retsinformation.dk/eli/lta/2026/851 needs JavaScript and was not opened. Danish landfill/incineration bans on recyclable waste not verified.",
+      "notes": "Read BEK 851/2026 (Emballagebekendtgorelsen), in force 15 Oct 2026 (s.119); it repeals BEK 1146 of 29 Sep 2025.",
+      "pass": "k_api_eol.json",
       "confidence": "medium",
-      "checked_on": "2026-12-14",
-      "pass": "k_eu_eol.json"
+      "checked_on": "2026-12-14"
      }
     }
    },
@@ -37933,12 +37933,12 @@
       "must_join": "yes_or_individual",
       "official_list_url": null,
       "register": null,
-      "source_url": "https://aaa.lrv.lt/en/extended-producer-responsibility/",
-      "source_kind": "regulator",
-      "notes": "The agency's EPR page names Zaliasis taskas as the packaging producers organisation; the slice says producers join a licensed organisation or pay pollution tax. No official list of licensed organisations or transport-packaging rules was opened.",
+      "source_url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.161216",
+      "source_kind": "law",
+      "notes": "The agency's EPR page names Zaliasis taskas as the packaging producers organisation; the slice says producers join a licensed organisation or pay pollution tax. No official list of licensed organisations or transport-packaging rules was opened. Law IX-517 art. 10 (official English translation of the 2001 text): organisations of producers/importers/sellers are voluntary; art. 9(3): those not meeting targets pay the pollution tax. Transport packaging is defined (art. 2(16)) but no separate route. Licensing of organisations is not in this text.",
+      "pass": "c_api_routes.json",
       "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "c_eu_routes.json"
+      "checked_on": "2026-12-14"
      },
      "eol": {
       "reuse": "Law IX-517 art. 3 ranks reuse second after prevention; art. 4(4) sets design requirements for reusable packaging; art. 11 provides deposits where the Government designates deposit packaging. No national reuse quota in the text read.",
@@ -43509,16 +43509,24 @@
      },
      "eol": {
       "reuse": "Law 249/2015 art. 10 (ministry copy of the 2015 text): producers and sellers of products in reusable packaging must apply a deposit system, and producers must organise a collection system for multiple reuse through sellers or specialised centres; circulation of reusable pallets and crates between businesses follows the Fiscal Code VAT rules (art. 10(6)).",
-      "take_back": null,
-      "targets": [],
-      "disposal_ban": "none",
-      "disposal_detail": "",
-      "source_url": "https://mmediu.ro/app/webroot/uploads/files/2015-06-02_Lege_ambalaje.pdf",
-      "source_kind": "regulator",
-      "notes": "legislatie.just.ro would not load for scripts. The only text reached is the environment ministry's copy of the 2015 bill, so it may differ from the amended law in force (e.g. later changes of 2019 and 2021-22). Take-back duties for transport packaging and landfill rules were not found in it.",
-      "confidence": "low",
-      "checked_on": "2026-12-14",
-      "pass": "k_eu_eol.json"
+      "take_back": "Law 249/2015 art. 16(1): businesses placing packaged products on the market are responsible for waste from primary, secondary and tertiary packaging, met individually or by contract with an operator authorised by the environment ministry (art. 16(2)); Environment Fund Administration publishes the list (art. 16(3)). Holders of packaging waste code 15 01 from commercial or industrial activity must hand it to an authorised recoverer, unless returned to the supplier (art. 16(9)-(10)).",
+      "targets": [
+       {
+        "kind": "recovery",
+        "value": "min 60% recovery or energy-incineration; min 55% recycling; glass 60%, paper/board 60%, metal 50%, wood 15%, plastic 22.5%",
+        "applies_to": "all packaging waste, national",
+        "from": "unspecified in text read",
+        "basis": "national"
+       }
+      ],
+      "disposal_ban": "partial",
+      "disposal_detail": "Art. 16(14): mixing separately collected packaging waste is prohibited, as is handing it over for final landfill, except residues from collection or sorting that cannot be recovered or incinerated with energy recovery.",
+      "source_url": "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC225397/",
+      "source_kind": "law",
+      "notes": "Read arts. 10-17 of Law 249/2015 via FAOLEX 225397 (text may predate later amendments such as GEO 92/2021). Art. 10(6): reusable pallets and crates circulate between businesses under accounting and Fiscal Code rules.",
+      "pass": "k_api_eol.json",
+      "confidence": "medium",
+      "checked_on": "2026-12-14"
      },
      "scope": {
       "transport_packaging": "covered",

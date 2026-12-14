@@ -1,5 +1,7 @@
 # Deep-dive gap verification: brief
 
+> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country.
+
 This is step 4 of docs/deep-dive-process.md. A coverage sweep flagged each item in your file as either a
 prod **error** (prod says something wrong) or **missing** (a rule that matters is absent from prod).
 Those flags are leads from other agents, and some will be wrong.

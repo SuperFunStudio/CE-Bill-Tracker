@@ -14274,14 +14274,14 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Producers of reusable packaging must arrange take-back of the packaging waste once it stops being reused (§ 69), and may join a collective scheme for that duty (§ 82). The order sets no national…"
+         "t": "Producers of reusable packaging must arrange take-back of the packaging waste once it stops being reused (BEK 851/2026 s.63). Plastic crates and pallets may circulate in a closed, controlled chain…"
         }
        ]
       ],
       [
        [
         {
-         "t": "§ 70: a producer may, at its own cost, run a take-back scheme for packaging waste from its own and similar packaging (collection from, or drop-off by, the end user); packaging taken back is deducted…"
+         "t": "s.64: a producer may run its own take-back scheme (collection from or drop-off by the end user) for its own and similar packaging; s.63 duty for reusable packaging; commercial packaging waste…"
         }
        ]
       ],
@@ -14921,21 +14921,21 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "— (not yet confirmed from an official source)"
+         "t": "Law 249/2015 art. 16(1): businesses placing packaged products on the market are responsible for waste from primary, secondary and tertiary packaging, met individually or by contract with an operator…"
         }
        ]
       ],
       [
        [
         {
-         "t": "EU baseline"
+         "t": "EU baseline; Recovery: min 60% recovery or energy-incineration; min 55% recycling; glass 60%, paper/board 60%, metal 50%, wood 15%, plastic 22.5%"
         }
        ]
       ],
       [
        [
         {
-         "t": "—"
+         "t": "—: Art. 16(14): mixing separately collected packaging waste is prohibited, as is handing it over for final landfill, except residues from collection or sorting that cannot…"
         }
        ]
       ]
@@ -16491,7 +16491,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Producers of non-household (including tertiary) packaging must meet collection and recovery targets through a management system (DS 12/2020, Ley REP). (not yet confirmed from an official source)"
+         "t": "Producers of non-household (including tertiary) packaging must meet collection and recovery targets through a management system (DS 12/2020 art. 23); industrial consumers choose to hand their…"
         }
        ]
       ],

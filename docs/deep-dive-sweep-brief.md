@@ -1,5 +1,7 @@
 # Deep-dive coverage sweep: research brief
 
+> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country.
+
 You are one of nine research agents. Each covers one group of jurisdictions for TWO product deep dives
 at once. The goal is a verdict for **every** jurisdiction in your slice, for **both** products. Today
 is 2026-12-09.

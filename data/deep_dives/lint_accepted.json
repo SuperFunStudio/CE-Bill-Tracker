@@ -1,0 +1,17 @@
+{
+ "transit|cups": {
+  "FR": "Household packaging: Citeo. Professional (B2B) packaging: EPRO stream with Citeo Pro, Léko Pro, Twiice and approved pallet-pooling systems.",
+  "DE": "Household (sales) packaging: dual systems. Transport packaging: outside the dual systems, VerpackDG § 39 take-back duty.",
+  "UK": "Household packaging: pEPR disposal fees via PackUK. B2B packaging: recycling evidence (PRNs/PERNs) only.",
+  "ES": "Household packaging: Ecoembes. Commercial and industrial packaging (since 2025): its own authorised systems.",
+  "CL": "Household packaging: GRANSIC collective systems (ReSimple, GIRO). Non-household packaging: its own collective and individual systems.",
+  "UY": "Household packaging: Plan Vale. Agrochemical containers: Campo Limpio; industrial packaging otherwise excluded.",
+  "EC": "Cups: no producer route. Transit: agrochemical-container management plans only.",
+  "IT": "Same structure in both: CONAI collects the contribution, material consortia recover (Corepla plastic; Rilegno wood and RICREA steel matter for transit). Label only.",
+  "AU": "Same route (APCO Covenant or state NEPM regulation). Label only.",
+  "MT": "Same two schemes (GreenPak, Green MT); transit adds self-compliance for transport packaging. Label only.",
+  "BD": "Same gazette (S.R.O. 293-Ain/2026): PROs to be enlisted, none yet. Label only.",
+  "IS": "Same state fund (Úrvinnslusjóður); spelling only.",
+  "SE": "Same PROs (NPA, TMR) for packaging; cups also pay the single-use-plastics littering fee straight to Naturvårdsverket, so the cups route is mixed."
+ }
+}

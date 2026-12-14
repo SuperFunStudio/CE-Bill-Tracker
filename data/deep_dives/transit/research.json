@@ -1507,25 +1507,46 @@
    }
   },
   "route": {
-   "system": "pro_competing",
+   "system": "mixed",
    "pros": [
     {
      "name": "Ekopak d.o.o.",
      "role": "pro",
-     "products": "packaging waste incl. wood (pallets), plastic, metal; FBiH",
+     "products": "Packaging waste incl. tertiary packaging (rulebook Art. 6(1)(a) per transit dive)",
      "url": "https://www.ekopak.ba"
+    },
+    {
+     "name": "Eko život d.o.o.",
+     "role": "pro",
+     "products": "Authorised packaging operator; commercial scope not stated",
+     "url": null
+    },
+    {
+     "name": "Federation of BiH Environmental Fund",
+     "role": "state_body",
+     "products": "Fee for obligors outside an operator system",
+     "url": null
     }
    ],
-   "pro_count": null,
+   "pro_count": 2,
    "must_join": "yes_or_individual",
    "official_list_url": null,
-   "register": "FBiH Environmental Fund (obligors outside a licensed system pay the Fund fee per kg)",
-   "source_url": "https://www.ekopak.ba/",
-   "source_kind": "pro",
-   "notes": "Federation of BiH only. Ekopak homepage names only itself; the slice says other licensed operators exist but I could not open the ministry list. Tertiary packaging (barrels, crates, pallets) is in scope under the FBiH Rulebook; obligors with no PRO contract pay the Fund fee instead (rates per slice, from Ekopak-hosted PDF, not re-read). Republika Srpska and Brcko not covered.",
+   "register": "Federal Ministry of Environment and Tourism / FBiH Environmental Fund",
+   "source_url": "https://kfbih.com/en/?p=31484",
+   "source_kind": "regulator",
+   "notes": "Federation only; Republika Srpska and Brcko not covered. No evidence of a separate commercial-only operator.",
    "confidence": "medium",
    "checked_on": "2026-12-14",
-   "pass": "p_europe_me_africa_routes.json"
+   "pass": "p_europe_me_africa_routes.json",
+   "cross_dive_fix": {
+    "by": "cross-dive check 2026-12-14",
+    "was": {
+     "system": "pro_competing",
+     "pro_count": null
+    },
+    "locator": "Association of System Operators page (kfbih.com), founding members; Radio Free Europe article for Ekopak as first operator",
+    "note": "Both treated Ekopak as the sole operator; a second operator, Eko život d.o.o. (Tuzla), exists. Fund-fee claim is plausible but only from secondary summaries; the official ministry list was not reached."
+   }
   },
   "eol": {
    "reuse": "Producers, importers, fillers/packers and distributors placing returnable packaging on the market must ensure its return and reuse through a deposit (kaucija) or otherwise, keep quarterly records of returnable packaging placed and returned, and pay the packaging fee only on newly procured quantities (Art. 12).",
@@ -3661,28 +3682,61 @@
    "system": "pro_competing",
    "pros": [
     {
-     "name": "VANA (Dansk Emballageansvar)",
+     "name": "VANA A/S",
      "role": "pro",
-     "products": "household and commercial packaging, price per kg incl. compensation for commercial packaging waste",
+     "products": "Commercial packaging waste compensation (VANA price page); packaging",
      "url": "https://www.vana.dk"
     },
     {
-     "name": "Dansk Producentansvar (DPA)",
-     "role": "register",
-     "products": "national producer register; annual admin fee on all packaging",
-     "url": "https://producentansvar.dk"
+     "name": "Emballageretur",
+     "role": "pro",
+     "products": "Packaging (listed by DPA)",
+     "url": null
+    },
+    {
+     "name": "Emballage Indberetning ApS",
+     "role": "pro",
+     "products": "Packaging (listed by DPA)",
+     "url": null
+    },
+    {
+     "name": "ERP Denmark ApS",
+     "role": "pro",
+     "products": "Packaging (listed by DPA)",
+     "url": null
+    },
+    {
+     "name": "RLG RENE GmbH",
+     "role": "pro",
+     "products": "Packaging (listed by DPA)",
+     "url": null
+    },
+    {
+     "name": "Shenzhen Jixin Technology Co., Ltd",
+     "role": "pro",
+     "products": "Packaging (listed by DPA)",
+     "url": null
     }
    ],
-   "pro_count": null,
-   "must_join": "yes",
-   "official_list_url": null,
-   "register": "Dansk Producentansvar (DPA)",
-   "source_url": "https://www.vana.dk/en/membership/prices/vanas-base-prices/",
-   "source_kind": "pro",
-   "notes": "VANA's price page includes commercial packaging waste compensation; DPA runs the register and charges an admin fee. Other PROs exist per the slice but none were named on the pages read; BEK 851/2026 first allocation period and payment obligations by fraction come from the slice, not re-read.",
+   "pro_count": 6,
+   "must_join": "yes_or_individual",
+   "official_list_url": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/",
+   "register": "Dansk Producentansvar (DPA) producer register",
+   "source_url": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/",
+   "source_kind": "regulator",
+   "notes": "Commercial packaging = all packaging that is not household packaging. DPA allocates payment obligations for commercial packaging waste fractions to producers (par. 60 in BEK 1146/2025); a collective scheme takes these on for members (par. 81 nr. 10). Which of the six schemes actually offers the commercial service is not stated on the official list; only VANA is confirmed from its own page (commercial waste compensation).",
    "confidence": "medium",
    "checked_on": "2026-12-14",
-   "pass": "p_eu_routes.json"
+   "pass": "p_eu_routes.json",
+   "cross_dive_fix": {
+    "by": "cross-dive check 2026-12-14",
+    "was": {
+     "system": "pro_competing",
+     "pro_count": null
+    },
+    "locator": "DPA compliance schemes page (packaging column, 6 schemes); BEK 1146/2025 pars. 20, 60, 81, 85 via corpus bill 108399",
+    "note": "Cups was wrong to call DPA a single PRO (it is the register/allocation body; six schemes compete, VANA is one). Transit was right on VANA plus DPA register but left pro_count null and omitted five other listed packaging schemes. BEK 851/2026 text not re-read."
+   }
   },
   "eol": {
    "reuse": "Producers of reusable packaging must arrange take-back of the packaging waste once it stops being reused (BEK 851/2026 s.63). Plastic crates and pallets may circulate in a closed, controlled chain (ss.6-9) if made with at most 20% outside raw material, visibly identifiable, at least 90% returned over their life, with stock-tracking; annual statement to Energistyrelsen by 1 April; those no longer reusable go to recycling in the same chain or to approved incineration.",
@@ -4513,28 +4567,37 @@
    "system": "pro_competing",
    "pros": [
     {
-     "name": "Suomen Pakkaustuottajat (SPT / Rinki)",
+     "name": "Suomen Pakkaustuottajat Oy (Finnish Packaging Producers Ltd; via Rinki Oy)",
      "role": "pro",
-     "products": "business packaging incl. pallets, cable drums, film, steel; separate class rates from consumer packaging",
+     "products": "Business (B2B) packaging incl. grouped and transport packaging; companies deliver sorted waste to producers' collection terminals free of charge",
      "url": "https://rinkiin.fi"
     },
     {
      "name": "Sumi Oy",
      "role": "pro",
-     "products": "metal, glass, plastic, cardboard and wood packaging; has business-packaging and pallet sections",
+     "products": "Business packaging and pallet sections in price list",
      "url": "https://www.sumi.fi/"
     }
    ],
    "pro_count": 2,
    "must_join": "yes_or_individual",
-   "official_list_url": null,
-   "register": null,
-   "source_url": "https://rinkiin.fi/app/uploads/2026/09/2026-Hinnasto-SPT.pdf",
-   "source_kind": "pro",
-   "notes": "Two producer organisations: SPT (joined via Rinki) and Sumi Oy; a Rinki-linked 2023 document says both are approved and producers choose between them. SPT's 2026 price list has a separate business-packaging fee block (stamped pallets and rental pallets lowest). The producer register (Pirkanmaa ELY centre, tasks moving to the elinvoimakeskus) was not opened.",
-   "confidence": "medium",
+   "official_list_url": "https://lvv.fi/en/environment/how-to-manage-extended-producer-responsibility",
+   "register": "Finnish Supervisory Agency (LVV) producer register (moved from Pirkanmaa ELY Centre on 1 Jan 2026)",
+   "source_url": "https://lvv.fi/en/environment/how-to-manage-extended-producer-responsibility",
+   "source_kind": "regulator",
+   "notes": "Same two organisations as household. Rinki FAQ defines B2B packaging as packaging reaching businesses with products, such as grouped and transport packaging; consumer/business is a reporting class within the same organisations. Membership lists: tuottajayhteiso.fi per LVV.",
+   "confidence": "high",
    "checked_on": "2026-12-14",
-   "pass": "c_eu_routes.json"
+   "pass": "c_eu_routes.json",
+   "cross_dive_fix": {
+    "by": "cross-dive check 2026-12-14",
+    "was": {
+     "system": "pro_competing",
+     "pro_count": 2
+    },
+    "locator": "LVV page 'How to manage extended producer responsibility' (two approved packaging producer organisations); Rinki FAQ for B2B vs consumer",
+    "note": "Cups omitted Sumi Oy (null count). Transit was right on two organisations but cited the Pirkanmaa ELY register, which LVV took over on 1 Jan 2026."
+   }
   },
   "eol": {
    "reuse": "Government Decree 1029/2021 § 7: producers must ensure at least 90% by weight of packaging placed on the market is reused or recycled each year (national, on top of the EU recycling rates); producer-organisation fees on reusable packaging are charged only the first time the packaging is placed on the market.",
@@ -4822,40 +4885,37 @@
    "system": "pro_competing",
    "pros": [
     {
-     "name": "EEAA (Ellinikí Etaireía Axiopoíisis Anakýklosis, HERRCo)",
+     "name": "Ελληνική Εταιρεία Αξιοποίησης Ανακύκλωσης Α.Ε. (Ε.Ε.Α.Α Α.Ε.) / HERRCo",
      "role": "pro",
-     "products": "packaging, collective system licensed by EOAN",
+     "products": "Has a Businesses (Επιχειρήσεις) section; whether it takes transport/industrial packaging not confirmed",
      "url": "https://www.herrco.gr"
     },
     {
-     "name": "Antapodotiki Anakyklosi A.E.",
+     "name": "ΑΝΤΑΠΟΔΟΤΙΚΗ ΑΝΑΚΥΚΛΩΣΗ Α.Ε.",
      "role": "pro",
-     "products": "packaging system listed by EOAN",
-     "url": null
-    },
-    {
-     "name": "Elliniko Systima Eggyodotikis Anakyklosis (DRS Hellas)",
-     "role": "pro",
-     "products": "deposit-return system for beverage packaging",
-     "url": null
-    },
-    {
-     "name": "KEPED A.E.",
-     "role": "pro",
-     "products": "lubricant packaging only",
+     "products": "Listed packaging system; commercial scope not established",
      "url": null
     }
    ],
-   "pro_count": 4,
+   "pro_count": 2,
    "must_join": "yes_or_individual",
    "official_list_url": "https://www.eoan.gr/foreis-sistimaton-enallaktikis-diaxeirisis",
-   "register": null,
+   "register": "EOAN national producers register",
    "source_url": "https://www.eoan.gr/foreis-sistimaton-enallaktikis-diaxeirisis",
    "source_kind": "regulator",
-   "notes": "EOAN's page lists four bodies under packaging; EEAA is the general collective system, Antapodotiki Anakyklosi is a second listed packaging body, DRS Hellas is the beverage deposit system and KEPED covers lubricant packaging only. Whether any of them takes commercial/industrial pallet film or transport packaging was not established; individual systems also exist in law (secondary).",
+   "notes": "No official source read states a separate commercial/industrial scheme. KEPED (lubricant packaging only) and DRS Hellas (beverage deposit) should not be shown as general commercial packaging routes. Individual systems exist in law as a secondary route. Commercial scope of the two general systems remains unconfirmed.",
    "confidence": "medium",
    "checked_on": "2026-12-14",
-   "pass": "c_eu_routes.json"
+   "pass": "c_eu_routes.json",
+   "cross_dive_fix": {
+    "by": "cross-dive check 2026-12-14",
+    "was": {
+     "system": "pro_competing",
+     "pro_count": 4
+    },
+    "locator": "EOAN list, packaging section (Συσκευασίες & Απόβλητα Συσκευασιών), four bodies",
+    "note": "Cups named only HERRCo and said other schemes were unchecked; EOAN lists a second general packaging system (Antapodotiki Anakyklosi). Transit padded the commercial route with DRS Hellas and KEPED, which are product-specific; commercial scope is unproven for any body."
+   }
   },
   "eol": {
    "reuse": "Law 4819/2021 art. 81: producers placing reusable packaging on the market must declare quantities to EOAN each year through the national producer register, and reuse systems must be certified under ELOT EN 13429; the producer-system fee on reusable packaging is paid only the first time it is placed on the market.",
@@ -7187,7 +7247,7 @@
    }
   },
   "route": {
-   "system": "mixed",
+   "system": "pro_competing",
    "pros": [
     {
      "name": "A.P. \"Moldcontrol\"",
@@ -7649,20 +7709,29 @@
     {
      "name": "Pakomak",
      "role": "pro",
-     "products": "packaging waste incl. wooden pallets, plastic, metal",
+     "products": "Packaging waste incl. wooden pallets, plastic, metal (Pakomak page)",
      "url": "https://pakomak.mk"
     }
    ],
    "pro_count": null,
    "must_join": "yes_or_individual",
    "official_list_url": null,
-   "register": "Ministry of Environment and Physical Planning",
-   "source_url": "https://pakomak.mk/Pages/Index/vidovi_na_otpad",
-   "source_kind": "pro",
-   "notes": "Pakomak page lists wooden pallets among streams handled; it does not distinguish commercial from household or state a licence. Slice says another licensed PRO exists (not named; Ministry list not reached). Small producers under legal minimums pay a flat 6,000 MKD/yr to the Ministry.",
-   "confidence": "medium",
+   "register": "Environmental Administration, Ministry of Environment and Physical Planning (permits); the law does not split household and commercial schemes",
+   "source_url": "https://faolex.fao.org/docs/pdf/mac209456.pdf",
+   "source_kind": "regulator",
+   "notes": "Art. 20: producers take back group and transport packaging waste free from traders and end users on request. Traders contract a collective operator (art. 27). No separate commercial scheme in law. Producers may also hold an own (independent operator) permit.",
+   "confidence": "low",
    "checked_on": "2026-12-14",
-   "pass": "p_europe_me_africa_routes.json"
+   "pass": "p_europe_me_africa_routes.json",
+   "cross_dive_fix": {
+    "by": "cross-dive check 2026-12-14",
+    "was": {
+     "system": "pro_competing",
+     "pro_count": null
+    },
+    "locator": "Law on Packaging and Packaging Waste (FAOLEX mac209456), arts. 20, 22, 25(3), 26, 30, 35",
+    "note": "Pakomak is the only operator I could confirm. Law allows several collective operators and an independent-operator permit, so cups' pro_single is overstated; the Ministry list of permit holders was not reachable."
+   }
   },
   "eol": {
    "reuse": null,
@@ -10619,22 +10688,37 @@
    "system": "state_run",
    "pros": [
     {
-     "name": "Geri Kazanim Katilim Payi (GEKAP), recovery contribution paid to the tax office",
+     "name": "Ambalaj Bilgi Sistemi (Packaging Information System), Ministry of Environment, Urbanization and Climate Change",
+     "role": "register",
+     "products": "Registration and reporting incl. transport packaging",
+     "url": null
+    },
+    {
+     "name": "Geri Kazanım Katılım Payı (GEKAP), paid to the tax office",
      "role": "state_body",
-     "products": "packaging placed on the market from 1 Jan 2020, including transport packaging",
+     "products": "Recovery contribution on packaging placed on the market incl. transport packaging",
      "url": null
     }
    ],
-   "pro_count": null,
+   "pro_count": 1,
    "must_join": "yes",
    "official_list_url": null,
-   "register": "Packaging Information System (Ministry of Environment, Urbanization and Climate Change); GEKAP paid to the tax office",
-   "source_url": "https://www.alomaliye.com/2021/06/26/yeni-ambalaj-atiklarinin-kontrolu-yonetmeligi/",
-   "source_kind": "law",
-   "notes": "The 2021 regulation replaced the 2011 one: those placing packaging on the market register in the Packaging Information System and meet GEKAP obligations (Art. 10(2)); they may transfer duties in part or whole to a third party. Organisations authorised under the old regulation (ÇEVKO, and PAGÇEV per the first pass, neither confirmed this pass) continue only within their authorisation terms (transitional Art. 4). The ministry list of authorised organisations was not reachable, so whether any still serves commercial or transport packaging is unconfirmed.",
+   "register": "Ambalaj Bilgi Sistemi (Ministry); GEKAP to the tax office",
+   "source_url": "https://www.lexpera.com.tr/resmi-gazete/metin/ambalaj-atiklarinin-kontrolu-yonetmeligi-31523",
+   "source_kind": "regulator",
+   "notes": "Same route as household: no household/commercial split in the producer route. Producers may transfer duties in part or whole to a third party (art. 9(4)). The ministry list of authorised organisations was not reachable.",
    "confidence": "medium",
    "checked_on": "2026-12-14",
-   "pass": "c_emea_routes.json"
+   "pass": "c_emea_routes.json",
+   "cross_dive_fix": {
+    "by": "cross-dive check 2026-12-14",
+    "was": {
+     "system": "state_run",
+     "pro_count": null
+    },
+    "locator": "RG 31523 (26 Jun 2021) arts. 8, 9, 10(2), 16, Geçici 4, text as reproduced by Lexpera",
+    "note": "Cups named Türkiye Çevre Ajansı as the producer route; its role is the deposit system and voluntary-agreement support only. Transit's Packaging Information System plus GEKAP is the producer route. Text read from a gazette reproduction, not resmigazete.gov.tr."
+   }
   },
   "eol": {
    "reuse": "Reusable packaging falls under the deposit system (art. 18); art. 12(3)(b) requires reusable packaging to be fit for repeated use.",

@@ -10338,7 +10338,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "VANA (Dansk Emballageansvar); Dansk Producentansvar (DPA)"
+         "t": "VANA A/S; Emballageretur; Emballage Indberetning ApS; ERP Denmark ApS; RLG RENE GmbH; Shenzhen Jixin Technology Co., Ltd"
         }
        ]
       ],
@@ -10352,7 +10352,11 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: Dansk Producentansvar (DPA)"
+         "t": "register: Dansk Producentansvar (DPA) producer register · "
+        },
+        {
+         "t": "official list",
+         "href": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/"
         }
        ]
       ]
@@ -10418,7 +10422,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Suomen Pakkaustuottajat (SPT / Rinki); Sumi Oy"
+         "t": "Suomen Pakkaustuottajat Oy (Finnish Packaging Producers Ltd; via…; Sumi Oy"
         }
        ]
       ],
@@ -10432,7 +10436,11 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "register: Finnish Supervisory Agency (LVV) producer register (moved from Pirkanmaa ELY… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://lvv.fi/en/environment/how-to-manage-extended-producer-responsibility"
         }
        ]
       ]
@@ -10539,7 +10547,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "EEAA (Ellinikí Etaireía Axiopoíisis Anakýklosis, HERRCo) (packaging, collective system licensed by EOAN); Antapodotiki Anakyklosi A.E. (packaging system listed by EOAN); Elliniko Systima Eggyodotikis Anakyklosis (DRS Hellas) (deposit-return system for beverage packaging); KEPED A.E. (lubricant packaging only)"
+         "t": "Ελληνική Εταιρεία Αξιοποίησης Ανακύκλωσης Α.Ε. (Ε.Ε.Α.Α Α.Ε.) / HERRCo; ΑΝΤΑΠΟΔΟΤΙΚΗ ΑΝΑΚΥΚΛΩΣΗ Α.Ε."
         }
        ]
       ],
@@ -10552,6 +10560,9 @@ export const TRANSIT: DeepDive = {
       ],
       [
        [
+        {
+         "t": "register: EOAN national producers register · "
+        },
         {
          "t": "official list",
          "href": "https://www.eoan.gr/foreis-sistimaton-enallaktikis-diaxeirisis"
@@ -11329,14 +11340,14 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Competing PROs"
+         "t": "Mixed"
         }
        ]
       ],
       [
        [
         {
-         "t": "Ekopak d.o.o."
+         "t": "Ekopak d.o.o.; Eko život d.o.o.; Federation of BiH Environmental Fund (Fee for obligors outside an operator system)"
         }
        ]
       ],
@@ -11350,7 +11361,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: FBiH Environmental Fund (obligors outside a licensed system pay the Fund fee…"
+         "t": "register: Federal Ministry of Environment and Tourism / FBiH Environmental Fund"
         }
        ]
       ]
@@ -11409,7 +11420,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Mixed"
+         "t": "Competing PROs"
         }
        ]
       ],
@@ -11474,7 +11485,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: Ministry of Environment and Physical Planning"
+         "t": "register: Environmental Administration, Ministry of Environment and Physical Planning… · not yet confirmed from an official source"
         }
        ]
       ]
@@ -11628,7 +11639,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "Geri Kazanim Katilim Payi (GEKAP), recovery contribution paid to the…"
+         "t": "Ambalaj Bilgi Sistemi (Packaging Information System), Ministry of…; Geri Kazanım Katılım Payı (GEKAP), paid to the tax office"
         }
        ]
       ],
@@ -11642,7 +11653,7 @@ export const TRANSIT: DeepDive = {
       [
        [
         {
-         "t": "register: Packaging Information System (Ministry of Environment, Urbanization and…"
+         "t": "register: Ambalaj Bilgi Sistemi (Ministry); GEKAP to the tax office"
         }
        ]
       ]

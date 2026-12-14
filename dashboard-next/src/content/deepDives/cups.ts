@@ -13708,7 +13708,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "Competing PROs"
+         "t": "One PRO"
         }
        ]
       ],
@@ -13741,21 +13741,25 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "One PRO"
+         "t": "Competing PROs"
         }
        ]
       ],
       [
        [
         {
-         "t": "Dansk Producentansvar (DPA) (packaging EPR and single-use plastics incl. cups (annual…); Dansk Producentansvar (DPA) - single-use plastic cups: litter… (single-use plastic cups: litter clean-up costs)"
+         "t": "VANA A/S (Packaging, single-use plastic, fishing gear, electronics…); Emballageretur (Packaging, single-use plastic, fishing gear); Emballage Indberetning ApS (Packaging, single-use plastic, fishing gear, electronics…); ERP Denmark ApS (Electronics, batteries, packaging, single-use plastic…); RLG RENE GmbH (Electronics, batteries, packaging, single-use plastic); Shenzhen Jixin Technology Co., Ltd (Packaging)"
         }
        ]
       ],
       [
        [
         {
-         "t": "register: DPA registration"
+         "t": "register: Dansk Producentansvar (DPA) producer register (BEK on packaging, par. 20: DPA… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/"
         }
        ]
       ]
@@ -13847,14 +13851,18 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "Rinkiin (SPT) (consumer packaging incl. cups; also empty single-use…); Rinkiin (SPT) SUP fee (single-use plastic cups: litter clean-up costs)"
+         "t": "Suomen Pakkaustuottajat Oy (Finnish Packaging Producers Ltd… (Consumer packaging; Rinki eco take-back points accept…); Sumi Oy (Packaging (consumer and business classes in its price list)); Rinkiin (SPT) SUP fee (single-use plastic cups: litter clean-up costs)"
         }
        ]
       ],
       [
        [
         {
-         "t": "—"
+         "t": "register: Producer register, kept by the Finnish Supervisory Agency (Lupa- ja… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://lvv.fi/en/environment/how-to-manage-extended-producer-responsibility"
         }
        ]
       ]
@@ -13943,21 +13951,25 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "One PRO"
+         "t": "Competing PROs"
         }
        ]
       ],
       [
        [
         {
-         "t": "HERRCo (EEAA)"
+         "t": "Ελληνική Εταιρεία Αξιοποίησης Ανακύκλωσης Α.Ε. (Ε.Ε.Α.Α Α.Ε.) / HERRCo (Licensed packaging system; blue bin and blue dome…); ΑΝΤΑΠΟΔΟΤΙΚΗ ΑΝΑΚΥΚΛΩΣΗ Α.Ε. (Collective packaging system; earlier public documents…)"
         }
        ]
       ],
       [
        [
         {
-         "t": "—"
+         "t": "register: EOAN (National Organisation for Alternative Management of Packaging and Other… · "
+        },
+        {
+         "t": "official list",
+         "href": "https://www.eoan.gr/foreis-sistimaton-enallaktikis-diaxeirisis"
         }
        ]
       ]
@@ -14461,14 +14473,15 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "FTI (Forpacknings- och tidningsinsamlingen) (household packaging; Swedish system under reform to…); Naturvardsverket (single-use plastic cups and lids: litter clean-up costs…)"
+         "t": "NPA (Naringslivets Producentansvar i Sverige AB) (packaging, household and business); TMResponsibility AB (TMR) (packaging, household and business); Naturvardsverket (single-use plastic cups and lids: litter clean-up costs…)"
         }
        ]
       ],
       [
        [
         {
-         "t": "—"
+         "t": "official list",
+         "href": "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-forpackningar/producentansvarsorganisationer-for-forpackningar/"
         }
        ]
       ]
@@ -14563,21 +14576,21 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "One PRO"
+         "t": "Mixed"
         }
        ]
       ],
       [
        [
         {
-         "t": "Ekopak d.o.o. (packaging incl. plastic and paper cups (FBiH)); Federation of BiH Environmental Fund (packaging fee for obligors with no contract with a…)"
+         "t": "Ekopak d.o.o. (Authorised packaging and packaging waste system operator…); Eko život d.o.o. (Authorised packaging and packaging waste system operator…); Federation of BiH Environmental Fund (Packaging fee from obligors not included in an operator's…)"
         }
        ]
       ],
       [
        [
         {
-         "t": "—"
+         "t": "register: Federal Ministry of Environment and Tourism (operators report to it and to the…"
         }
        ]
       ]
@@ -14669,7 +14682,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "Fundația Eco Save; AO Reciclare; AO EcoRep; AP Moldcontrol; APIAM"
+         "t": "A.P. \"Moldcontrol\" (packaging (ADA, AM22120101) plus WEEE, batteries, oils…); Fundația \"ECO SAVE\" (packaging (ADA, AM-0005/2026) plus WEEE, batteries, oils); A.O. \"Smart Green Group\" (packaging (ADA, AM22112504 / AM250207028)); A.O. \"REGREEN MOLDOVA\" (packaging (ADA, AM250314001) plus other streams); A.O. \"PRO REP UP\" (packaging (ADA, AM250416001) plus WEEE, batteries); A.O. \"Reciclare\" (packaging (ADA, AM22121206))"
         }
        ]
       ],
@@ -14680,7 +14693,7 @@ export const CUPS: DeepDive = {
         },
         {
          "t": "official list",
-         "href": "https://am.gov.md/sites/default/files/document/attachments/Raport%20Narativ_REP_2023.pdf"
+         "href": "https://am.gov.md/ro"
         }
        ]
       ]
@@ -14699,7 +14712,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "One PRO"
+         "t": "Competing PROs"
         }
        ]
       ],
@@ -14713,7 +14726,7 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "—"
+         "t": "register: Environmental Administration (Управа за животна средина) within the Ministry… · not yet confirmed from an official source"
         }
        ]
       ]
@@ -14908,14 +14921,14 @@ export const CUPS: DeepDive = {
       [
        [
         {
-         "t": "Türkiye Çevre Ajansı (Turkish Environment Agency)"
+         "t": "Ambalaj Bilgi Sistemi (Packaging Information System), Ministry of… (Registration and reporting of packaging placed on the market); Geri Kazanım Katılım Payı (GEKAP), paid to the tax office (Recovery contribution on packaging placed on market from…)"
         }
        ]
       ],
       [
        [
         {
-         "t": "register: Ambalaj Bilgi Sistemi (packaging information system) and the Türkiye Çevre…"
+         "t": "register: Ambalaj Bilgi Sistemi (Ministry); GEKAP declared to the tax office"
         }
        ]
       ]

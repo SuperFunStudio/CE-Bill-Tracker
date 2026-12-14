@@ -9,6 +9,8 @@ Flags what a reader would see or what would mislead, without changing anything:
 
   python scripts/deep_dive_lint.py --dive transit
   python scripts/deep_dive_lint.py --dive transit --compare cups bags
+Reviewed cross-dive differences that are right (household vs B2B route, label-only) live in
+data/deep_dives/lint_accepted.json with their reason, and aren't flagged again.
 Exit code 1 when anything is flagged, so it can gate a build.
 """
 import argparse, json, re, sys, unicodedata
@@ -72,11 +74,14 @@ def main():
             for t in e.get("targets") or []:
                 if not t.get("basis") and len(EU_NUMS.findall(str(t.get("value")))) >= 2 and "national" not in str(t).lower():
                     out.append((k, "EU baseline restated?", str(t.get("value"))[:100]))
+    accepted_path = SAVED / "lint_accepted.json"   # reviewed cross-dive differences, with the reason each is right
+    accepted = json.loads(accepted_path.read_text(encoding="utf-8")) if accepted_path.exists() else {}
     for other in a.compare:
         o = load(other)
+        ok = {**accepted.get(f"{a.dive}|{other}", {}), **accepted.get(f"{other}|{a.dive}", {})}
         for k, r in sorted(recs.items()):
             r1, r2 = (r.get("route") or {}), ((o.get(k) or {}).get("route") or {})
-            if not r1 or not r2 or "low" in (r1.get("confidence"), r2.get("confidence")):
+            if not r1 or not r2 or "low" in (r1.get("confidence"), r2.get("confidence")) or k.split("-")[0] in ok:
                 continue
             n1 = {norm(p.get("name")) for p in r1.get("pros") or []} - {""}
             n2 = {norm(p.get("name")) for p in r2.get("pros") or []} - {""}

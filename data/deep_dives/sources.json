@@ -43,6 +43,13 @@
     "examples": [
      "https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/Waste-managements/3-Circulars/Recycling-of-Waste-Electronics-and-Electrical-Equipment-WEEE-in-the-Emirate-of-Abu-Dhabi.pdf"
     ]
+   },
+   "www.tadweer.ae": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste"
+    ]
    }
   },
   "feeds": [
@@ -67,7 +74,17 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Guide%20English_EPR%20Law_0.pdf",
+    "what": "route source read by hand: Ligj nr. 74/2025 (Fletorja Zyrtare nr. 245, 29 Dec 2025)"
+   },
+   {
+    "url": "https://faolex.fao.org/docs/pdf/alb242132.pdf",
+    "what": "route source read by hand: Law No. 74/2025, Arts. 6(3), 8(1)-(2), 11(2)-(6), 18(1)(a), 19(1), 20(1), 27"
+   }
+  ]
  },
  "AR": {
   "hosts": {
@@ -104,6 +121,12 @@
   "feeds": [
    "https://boletinoficial.buenosaires.gob.ar",
    "https://normas.gba.gob.ar"
+  ],
+  "registers": [
+   {
+    "url": "https://www.argentina.gob.ar/ambiente/control/fitosanitarios",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "AT": {
@@ -138,6 +161,16 @@
    "RIS OGD API (data.bka.gv.at / ris.bka.gv.at/Ogd)",
    "https://www.ris.bka.gv.at/",
    "https://data.bka.gv.at/ris/api/v2.6/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.bmluk.gv.at/themen/klima-und-umwelt/abfall-und-kreislaufwirtschaft/kreislaufwirtschaft/verpackungen/sammeln_verwerten/verlosung28.html",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.bmluk.gv.at/themen/abfall-und-kreislaufwirtschaft/abfallsammlung-behandlung-und-verbringung/elektroaltgeraete/systeme/liste-eag.html",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "AU": {
@@ -196,6 +229,12 @@
   },
   "feeds": [
    "https://www.legislation.act.gov.au"
+  ],
+  "registers": [
+   {
+    "url": "https://www.legislation.act.gov.au/DownloadFile/di/2020-256/current/PDF/2020-256.PDF",
+    "what": "route source read by hand: Waste Management and Resource Recovery (Environment Protection—Used Packaging Materials) Code of Practice 2020, DI2020-256 (made unde"
+   }
   ]
  },
  "AU-NSW": {
@@ -222,6 +261,16 @@
   "feeds": [
    "https://legislation.nsw.gov.au/view/whole/xml/",
    "legislation.nsw.gov.au (blocks automated fetches)"
+  ],
+  "registers": [
+   {
+    "url": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/Packaging",
+    "what": "eol source read by hand: NSW EPA 'Packaging stewardship' page: 'Packaging materials'; 'Mandatory obligations'; Pathway 1 'Requirement to meet NSW packaging targ"
+   },
+   {
+    "url": "https://www.epa.nsw.gov.au/Your-environment/Recycling-and-reuse/warr-strategy/product-stewardship-schemes/batteries",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "AU-NT": {
@@ -243,6 +292,12 @@
   },
   "feeds": [
    "https://legislation.nt.gov.au"
+  ],
+  "registers": [
+   {
+    "url": "https://www.darwin.nt.gov.au/resident-services/waste-recycling/recycling/plastic-wise",
+    "what": "eol source read by hand: City of Darwin 'Plastic Wise' page: 'What are the changes?', product guide, 'Compostable or reusable?'"
+   }
   ]
  },
  "AU-QLD": {
@@ -299,6 +354,12 @@
   },
   "feeds": [
    "https://www.legislation.sa.gov.au"
+  ],
+  "registers": [
+   {
+    "url": "https://www.nationalepa.gov.au/node/269",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "AU-TAS": {
@@ -327,6 +388,12 @@
   },
   "feeds": [
    "https://www.legislation.tas.gov.au"
+  ],
+  "registers": [
+   {
+    "url": "https://www.hobartcity.com.au/files/assets/public/public-health/food/single-use-plastics-by-law.pdf",
+    "what": "eol source read by hand: City of Hobart Single-Use Plastics By-law (No. 1 of 2020, commenced 8 Apr 2020), cl. 4 and 11"
+   }
   ]
  },
  "AU-VIC": {
@@ -350,6 +417,12 @@
   },
   "feeds": [
    "https://www.legislation.vic.gov.au"
+  ],
+  "registers": [
+   {
+    "url": "https://www.nationalepa.gov.au/node/269",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "AU-WA": {
@@ -386,6 +459,12 @@
   },
   "feeds": [
    "https://www.legislation.wa.gov.au"
+  ],
+  "registers": [
+   {
+    "url": "https://www.nationalepa.gov.au/node/269",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "BA": {
@@ -407,7 +486,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.ekopak.ba/files/admin/docs/c69fc4f7a3cee8d7be565883ef6f9ca4.pdf",
+    "what": "eol source read by hand: Službene novine FBiH 27/2023 (14.4.2023), Pravilnik o upravljanju ambalažom i ambalažnim otpadom: Art. 6(1)(a) tertiary packaging defin"
+   }
+  ]
  },
  "BB": {
   "hosts": {
@@ -440,6 +525,20 @@
   },
   "feeds": [
    "http://bdlaws.minlaw.gov.bd/"
+  ],
+  "registers": [
+   {
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-moef/2026/7/08053d1b-d63d-4841-9316-bb6291ac1ea6.pdf",
+    "what": "route source read by hand: Bangladesh Gazette (extraordinary) 13 Aug 2026, S.R.O. 293-Ain/2026, Plastic Waste Management EPR Guidelines 2026 (MoEFCC): paras 2(1"
+   },
+   {
+    "url": "https://www.dpp.gov.bd/bgpress/index.php/document/get_extraordinary/62642",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "http://www.dpp.gov.bd/upload_file/gazettes/62642_41454.pdf",
+    "what": "route source read by hand: Bangladesh Gazette Extraordinary 13 Aug 2026, S.R.O. No. 293-Ain/2026 (EPR Guidelines for Plastic Waste Management 2026), paras. 1(2)"
+   }
   ]
  },
  "BE": {
@@ -540,6 +639,12 @@
   },
   "feeds": [
    "ejustice.just.fgov.be JUSTEL / ELI (no bulk API)"
+  ],
+  "registers": [
+   {
+    "url": "https://www.recupel.be/en/place-appliances-market/what-recupel-contribution",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "BG": {
@@ -565,10 +670,27 @@
     "examples": [
      "https://www.moew.government.bg/"
     ]
+   },
+   "strategy.bg": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://strategy.bg/bg/public-consultations/12303"
+    ]
    }
   },
   "feeds": [
    "dv.parliament.bg State Gazette (no bulk API)"
+  ],
+  "registers": [
+   {
+    "url": "https://www.moew.government.bg/bg/otpaduci/specifichni-otpaduchni-potoci/otpaduci-ot-opakovki/organizacii-po-opolzotvoryavane/",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.moew.government.bg/static/media/ups/tiny/%D0%A3%D0%9E%D0%9E%D0%9F/%D0%97%D0%90%D0%9A%D0%9E%D0%9D%D0%9E%D0%94%D0%90%D0%A2%D0%95%D0%9B%D0%A1%D0%A2%D0%92%D0%9E%202021/Naredba_opakovki.pdf",
+    "what": "eol source read by hand: Наредба за опаковките и отпадъците от опаковки (ПМС 271/2012, consolidated to ДВ бр. 2/2021): чл. 4(1)6, 4а, 9(1)-(2) with § 3а, 20, 35"
+   }
   ]
  },
  "BH": {
@@ -586,9 +708,32 @@
     "examples": [
      "https://moic.gov.bh/sites/default/files/2024-02/Guideline%20for%20the%20Ministerial%20order%20to%20ban%20plastic%20bags%20with%20a%20thickness%20of%20less%20than%2035%20microns.pdf"
     ]
+   },
+   "www.sce.gov.bh": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://www.sce.gov.bh"
+    ]
    }
   },
-  "feeds": []
+  "feeds": [
+   "https://www.lloc.gov.bh"
+  ]
+ },
+ "BO": {
+  "hosts": {
+   "elaw.org": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://elaw.org/system/files/attachments/publicresource/BO_Ley755.pdf"
+    ]
+   }
+  },
+  "feeds": [
+   "https://www.gacetaoficialdebolivia.gob.bo/"
+  ]
  },
  "BR": {
   "hosts": {
@@ -621,6 +766,12 @@
    "https://dadosabertos.camara.leg.br/api/v2/proposicoes",
    "https://legislacao.prefeitura.sp.gov.br",
    "https://www.in.gov.br/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm",
+    "what": "route source read by hand: Decreto 12.688/2025: arts 4(I), 6, 7, 8, 20, 21, 23, 39"
+   }
   ]
  },
  "BS": {
@@ -780,6 +931,12 @@
   "feeds": [
    "https://www.bclaws.gov.bc.ca/civix/search/complete/fullsearch?q=",
    "https://knowledge.werecycle.ca/@api/deki/files/6703/2027-Circular-Materials-National-Provincial-Material-FeeRate_v2s.xlsx"
+  ],
+  "registers": [
+   {
+    "url": "https://www2.gov.bc.ca/gov/content/environment/waste-management/recycling/epr-plans-and-reports",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "CA-MB": {
@@ -916,7 +1073,21 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://rpra.ca/programs/blue-box/",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.ontario.ca/laws/regulation/210391",
+    "what": "eol source read by hand: O. Reg. 391/21 (Blue Box), consolidated 21 Sep 2026 (last amendment O. Reg. 313/26): s. 1 definitions, s. 3(1)7 and 3(9), s. 5, s. 39(3"
+   },
+   {
+    "url": "https://rpra.ca/programs/ittav/pros/",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "CA-PE": {
   "hosts": {
@@ -924,7 +1095,8 @@
     "kind": "law",
     "format": "pdf",
     "examples": [
-     "https://www.princeedwardisland.ca/sites/default/files/legislation/p-09-2-plastic_bag_reduction_act.pdf"
+     "https://www.princeedwardisland.ca/sites/default/files/legislation/p-09-2-plastic_bag_reduction_act.pdf",
+     "https://www.princeedwardisland.ca/sites/default/files/legislation/e09-10-environmental_protection_act_materials_stewardship_and_recycling_regulations.pdf"
     ]
    },
    "www.recyclemy-assets.com": {
@@ -976,7 +1148,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.recyc-quebec.gouv.qc.ca/sites/default/files/documents/fiche-vue-ensemble-produits-rep.pdf",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "CA-SK": {
   "hosts": {
@@ -1006,6 +1184,13 @@
     "format": "html",
     "examples": [
      "https://recyclemyelectronics.ca/sk/product-definitions-and-ehf"
+    ]
+   },
+   "publications.saskatchewan.ca": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://publications.saskatchewan.ca/api/v1/products/127046/formats/149688/download"
     ]
    }
   },
@@ -1122,6 +1307,16 @@
    "https://www.bcn.cl/leychile (Ley Chile; per-norm XML/JSON export)",
    "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma={id} (now needs API key)",
    "https://www.bcn.cl/leychile/"
+  ],
+  "registers": [
+   {
+    "url": "http://datosretc.mma.gob.cl/dataset/sistemas-de-gestion-aprobados",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1157019",
+    "what": "eol source read by hand: DS 12/2020 art. 23 table (embedded image 1910141-3.jpeg in the LeyChile XML)"
+   }
   ]
  },
  "CM": {
@@ -1141,7 +1336,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://faolex.fao.org/docs/pdf/cmr205197.pdf",
+    "what": "route source read by hand: Arrêté conjoint N°004/MINEPDED/MINCOMMERCE of 24 Oct 2012 (signed 15 Oct 2012): arts 3(1), 4(1)-(2), 5(1)-(3), 6, 7(2)"
+   }
+  ]
  },
  "CN": {
   "hosts": {
@@ -1150,7 +1351,8 @@
     "format": "html",
     "examples": [
      "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm",
-     "https://www.gov.cn/zhengce/zhengceku/2021-09/16/content_5637606.htm"
+     "https://www.gov.cn/zhengce/zhengceku/2021-09/16/content_5637606.htm",
+     "https://www.gov.cn/gongbao/content/2016/content_5065677.htm"
     ]
    },
    "www.ndrc.gov.cn": {
@@ -1230,6 +1432,20 @@
   "feeds": [
    "https://www.datos.gov.co/resource/fiev-nid6.json",
    "https://normograma.dian.gov.co/dian/ (DIAN normograma)"
+  ],
+  "registers": [
+   {
+    "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_1407_2018.htm",
+    "what": "route source read by hand: Resolución 1407/2018 as compiled with Res. 1342/2020 and Res. 803/2024: arts 2, 4, 5, 6, 8 (parágrafo), 11"
+   },
+   {
+    "url": "https://www.anla.gov.co/metarep/documentos-rep",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.anla.gov.co/tramites-y-servicios/permisos-tramites-ambientales/raee-electricos-y-electronicos",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "CR": {
@@ -1283,7 +1499,21 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.cylaw.org/nomoi/enop/non-ind/2011_1_185/full.html",
+    "what": "eol source read by hand: Waste Law 185(I)/2011 consolidated to 7(I)/2026: arts 12(4), 13(3), 22(1)(β), 36Θ(1),(10); Annex VIA Parts B(9), E(I)(4)"
+   },
+   {
+    "url": "https://www.cylaw.org/KDP/data/2003_1_747.pdf",
+    "what": "route source read by hand: Κ.Δ.Π. 747/2003 (Packaging and Packaging Waste (Economic Operators' Responsibility) Regulations), Regs. 4, 5, 6(1), 6(4); Eurostat me"
+   },
+   {
+    "url": "https://www.moa.gov.cy/moa/environment/environmentnew.nsf/All/B1AFADC1D4C1F89FC22587DB0024CCA3/$file/20211220%20-%20OFFICIAL%20-%20MWMP%20Greek.pdf",
+    "what": "eol source read by hand: Department of Environment, Municipal Waste Management Strategy 2021-2027 (Dec 2021), Table 1 row 2 (doc pp. 26-27); row 7 (p. 31); also"
+   }
+  ]
  },
  "CZ": {
   "hosts": {
@@ -1305,6 +1535,12 @@
   },
   "feeds": [
    "e-Sbírka (e-sbirka.gov.cz) open data"
+  ],
+  "registers": [
+   {
+    "url": "https://mzp.gov.cz/system/files/2025-06/OCEO-kolektivni_systemy_seznam-20250630.pdf",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "DE": {
@@ -1331,6 +1567,12 @@
   "feeds": [
    "gesetze-im-internet.de XML (Bundesrecht bulk download)",
    "https://www.gesetze-im-internet.de/gii-toc.xml"
+  ],
+  "registers": [
+   {
+    "url": "https://www.verpackungsregister.org/en/system-participation-data-reporting/overview-of-system-operators",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "DK": {
@@ -1364,6 +1606,16 @@
   "feeds": [
    "retsinformation.dk API / ELI",
    "https://www.retsinformation.dk/api"
+  ],
+  "registers": [
+   {
+    "url": "https://www.retsinformation.dk/eli/lta/2026/810",
+    "what": "eol source read by hand: Affaldsbekendtgørelsen, BEK nr 810 af 22/09/2026 (in force 8 Nov 2026): § 2 nr. 20, § 19 stk. 7, § 48 stk. 1-2, § 49, § 63 stk. 1-5"
+   },
+   {
+    "url": "https://producentansvar.dk/en/organising-your-producer-responsibility/compliance-schemes/",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "DO": {
@@ -1426,7 +1678,8 @@
     "kind": "law",
     "format": "pdf",
     "examples": [
-     "https://faolex.fao.org/docs/pdf/ecu200078.pdf"
+     "https://faolex.fao.org/docs/pdf/ecu200078.pdf",
+     "https://faolex.fao.org/docs/pdf/ecu139959.pdf"
     ]
    },
    "www.ambiente.gob.ec": {
@@ -1448,6 +1701,12 @@
   "feeds": [
    "https://www.sri.gob.ec (resolutions); Registro Oficial",
    "https://www.registroficial.gob.ec/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gob.ec/mae/tramites/emision-aprobacion-programa-gestion-integral-residuos-desechos-peligrosos-especiales-sujetos-responsabilidad-extendida-productor",
+    "what": "route source read by hand: gob.ec procedure page, Ministerio de Ambiente y Energía: approval of integrated management programmes under EPR, citing Código Orgáni"
+   }
   ]
  },
  "EE": {
@@ -1533,6 +1792,16 @@
    "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-6651/texto",
    "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2022-5809/texto",
    "https://www.boe.es/datosabiertos/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/flujos/responsabilidad-ampliada.html",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.miteco.gob.es/en/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/flujos/responsabilidad-ampliada.html",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "ET": {
@@ -1543,9 +1812,22 @@
     "examples": [
      "https://faolex.fao.org/docs/pdf/eth240593.pdf"
     ]
+   },
+   "dfp.gov.et": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf"
+    ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://faolex.fao.org/docs/pdf/eth240593.pdf",
+    "what": "route source read by hand: Solid Waste Management and Disposal Proclamation No. 1383/2025 (Federal Negarit Gazette, 31st Year No. 58, 31 July 2025), Arts. 2(12)"
+   }
+  ]
  },
  "EU": {
   "hosts": {
@@ -1592,7 +1874,8 @@
     "examples": [
      "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/513",
      "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/512",
-     "https://www.finlex.fi/fi/lainsaadanto/2011/646"
+     "https://www.finlex.fi/fi/lainsaadanto/2011/646",
+     "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/188"
     ]
    },
    "opendata.finlex.fi": {
@@ -1604,7 +1887,14 @@
    }
   },
   "feeds": [
-   "Finlex open data API (opendata.finlex.fi)"
+   "Finlex open data API (opendata.finlex.fi)",
+   "https://opendata.finlex.fi/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.ely-keskus.fi/en/web/tuottajavastuu/tuottajayhteisolle",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "FJ": {
@@ -1672,6 +1962,16 @@
   "feeds": [
    "https://piste.gouv.fr",
    "Légifrance PISTE API"
+  ],
+  "registers": [
+   {
+    "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006188454/",
+    "what": "eol source read by hand: Code de l'environnement L541-21-1 I, L541-21-2-1, L541-21-2-2 (version in force 1 Jan 2021); L541-15-10 (version in force 13 Dec 2026)"
+   },
+   {
+    "url": "https://www.ecologie.gouv.fr/politiques-publiques/emballages-professionnels",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "GE": {
@@ -1709,7 +2009,8 @@
     "format": "pdf",
     "examples": [
      "https://faolex.fao.org/docs/pdf/gha205550.pdf",
-     "https://faolex.fao.org/docs/pdf/gha206927.pdf"
+     "https://faolex.fao.org/docs/pdf/gha206927.pdf",
+     "https://faolex.fao.org/docs/pdf/gha232276.pdf"
     ]
    }
   },
@@ -1743,6 +2044,20 @@
   "feeds": [
    "et.gr (Εθνικό Τυπογραφείο) FEK search; no bulk API",
    "et.gr FEK search"
+  ],
+  "registers": [
+   {
+    "url": "https://istrikala.gr/wp-content/uploads/2021/10/4514b-21.pdf",
+    "what": "eol source read by hand: KYA ΥΠΕΝ/ΔΔΑ/90439/1846 (FEK B' 4514/30.09.2021) art. 5(1)(στ), 5(5), 5(6); L. 4819/2021 art. 38"
+   },
+   {
+    "url": "https://www.eoan.gr/foreis-sistimaton-enallaktikis-diaxeirisis",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.eoan.gr/sistimata-enallaktikis-diaxeirisis-aiie",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "HR": {
@@ -1771,6 +2086,12 @@
    "Narodne novine ELI (narodne-novine.nn.hr/eli)",
    "Narodne novine ELI",
    "https://narodne-novine.nn.hr/"
+  ],
+  "registers": [
+   {
+    "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html",
+    "what": "eol source read by hand: Pravilnik o ambalaži i otpadnoj ambalaži, plastičnim proizvodima za jednokratnu uporabu i ribolovnom alatu koji sadržava plastiku (NN 1"
+   }
   ]
  },
  "HU": {
@@ -1865,6 +2186,16 @@
   "feeds": [
    "irishstatutebook.ie ELI (no bulk API)",
    "irishstatutebook.ie ELI"
+  ],
+  "registers": [
+   {
+    "url": "https://www.irishstatutebook.ie/eli/2014/si/282/made/en/print",
+    "what": "eol source read by hand: S.I. 282/2014 regs 10(1)(d), 11, 17; targets inserted by S.I. 322/2020 (https://www.irishstatutebook.ie/eli/2020/si/322/made/en/print);"
+   },
+   {
+    "url": "https://www.epa.ie/our-services/compliance--enforcement/waste/weee/information-for-eee-producers/",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "IL": {
@@ -1894,6 +2225,20 @@
   },
   "feeds": [
    "https://main.knesset.gov.il/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.jdsupra.com/legalnews/israel-increased-enforcement-of-3071229",
+    "what": "eol source read by hand: Packaging Law 5771-2011, First Schedule"
+   },
+   {
+    "url": "https://fs.knesset.gov.il/18/law/18_lsr_301233.pdf",
+    "what": "eol source read by hand: Packaging Law 5771-2011 (Sefer HaChukim 2275, p. 278, 31.1.2011), ss. 2, 6, 9, 10, 17, 26, 27"
+   },
+   {
+    "url": "https://www.gov.il/en/departments/units/producers_responsibility_law_dept",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "IN": {
@@ -1946,6 +2291,13 @@
     "examples": [
      "https://andamannicobar.gov.in/admin-pannel/pressupload/1780374771_The E-Waste(Management) Rules-2022.pdf"
     ]
+   },
+   "eprewaste.cpcb.gov.in": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://eprewaste.cpcb.gov.in/assets/PDF/EC-Guidelines-under-E-Waste-Management-Rules-2022-25.08.25.pdf.pdf"
+    ]
    }
   },
   "feeds": [
@@ -1970,9 +2322,22 @@
      "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2021/07/02/Bann-vid-einnota-plastvorum-tekur-gildi/",
      "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2019-05-07-Althingi-samthykkir-log-sem-banna-plastburdarpoka-"
     ]
+   },
+   "www.skatturinn.is": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://www.skatturinn.is/fagadilar/tollamal/hugbunadarhus/tilkynningar-til-hugbunadarhusa/breytingar-a-tollskra-adflutningsgjoldum-og-fleira-sem-tekur-gildi-1.-januar-2026"
+    ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://island.is/reglugerdir/nr/0880-2025",
+    "what": "eol source read by hand: Reglugerð 880/2025 amending reglugerð 609/1996: 6. gr. (new paragraphs in 8. gr.), 9. gr. (Annex I, 3(c)-(d)); in force 8 Aug 2025"
+   }
+  ]
  },
  "IT": {
   "hosts": {
@@ -1996,7 +2361,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.registroaee.it/RicercaSCF",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "JM": {
   "hosts": {
@@ -2021,7 +2392,21 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://pt1.petra.gov.jo/en/news/jordan-launches-national-packaging-recycling-system-under-epr-program",
+    "what": "route source read by hand: Instructions implementing the national EPR mechanism for packaging, 2022 (Official Gazette 16 Aug 2022), arts. 4-5; Petra news 16 Dec"
+   },
+   {
+    "url": "https://leap.unep.org/en/countries/jo/national-legislation/instructions-implementing-national-mechanism-principle-extended",
+    "what": "eol source read by hand: Instructions implementing the national EPR mechanism for packaging, 2022"
+   },
+   {
+    "url": "https://moenv.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82_%D8%A7%D9%84%D8%A2%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9_%D9%84%D9%85%D8%A8%D8%AF%D8%A3_%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC_%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%AF%D8%A9_%D9%84%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9_%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1_%D8%A7%D9%84%D8%B3%D9%84%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%86%D8%A7%D8%AA%D8%AC%D8%A9_%D8%B9%D9%86_%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA_%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%BA%D9%84%D9%8A%D9%81_%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%D9%87%D8%A7_%D9%84%D8%B3%D9%86%D8%A9_2022.pdf",
+    "what": "route source read by hand: Instructions for the National EPR Mechanism for Packaging Waste 2022 (as amended): Arts. 2, 3, 4(a),(d)(3), 5(b),(d), 7, 8(b)(1), 8(d"
+   }
+  ]
  },
  "JP": {
   "hosts": {
@@ -2058,6 +2443,12 @@
    "https://laws.e-gov.go.jp/api/1/lawdata/410CO0000000378",
    "https://laws.e-gov.go.jp/api/1/lawdata/403CO0000000327",
    "https://laws.e-gov.go.jp/api/1/lawdata/425CO0000000045"
+  ],
+  "registers": [
+   {
+    "url": "https://www.meti.go.jp/policy/recycle/main/english/law/home.html",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "KE": {
@@ -2081,6 +2472,16 @@
   },
   "feeds": [
    "https://new.kenyalaw.org"
+  ],
+  "registers": [
+   {
+    "url": "https://nema.go.ke/wp-content/uploads/2026/11/Frequently-Asked-Questions-on-EPR-2026.pdf",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://nema.go.ke/extended-producer-responsibility-epr/",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "KH": {
@@ -2141,6 +2542,12 @@
   "feeds": [
    "https://adilet.zan.kz/",
    "https://adilet.zan.kz"
+  ],
+  "registers": [
+   {
+    "url": "https://recycle.kz/en",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "LK": {
@@ -2175,7 +2582,8 @@
     "format": "html",
     "examples": [
      "https://e-seimas.lrs.lt/",
-     "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.241701/asr"
+     "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.241701/asr",
+     "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.2493/asr"
     ]
    },
    "technical-regulation-information-system.ec.europa.eu": {
@@ -2188,6 +2596,20 @@
   },
   "feeds": [
    "https://e-seimas.lrs.lt/"
+  ],
+  "registers": [
+   {
+    "url": "https://aaa.lrv.lt/lt/veiklos-sritys/atliekos/licencijuotos-gamintoju-ir-importuotoju-organizacijos/",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.150891/asr",
+    "what": "eol source read by hand: Pakuočių ir pakuočių atliekų tvarkymo įstatymas IX-517, consolidated from 2026-09-01: art. 4-2(2)-(3); Annex 1 (single-use plastic prod"
+   },
+   {
+    "url": "https://aaa.lrv.lt/en/extended-producer-responsibility/",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "LU": {
@@ -2218,6 +2640,20 @@
   },
   "feeds": [
    "https://legilux.public.lu/"
+  ],
+  "registers": [
+   {
+    "url": "https://guichet.public.lu/en/entreprises/urbanisme-environnement/dechets-subst-dangereuses/recyclage-valorisation-dechets/dechets-emballage.html",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://legilux.public.lu/eli/etat/leg/loi/2017/03/21/a330/consolide/20220614",
+    "what": "eol source read by hand: Loi du 21 mars 2017 relative aux emballages et aux déchets d'emballages, consolidated 14/06/2022: arts 6(1), 7(1)-(4), 8(1); Annex I"
+   },
+   {
+    "url": "https://environnement.public.lu/content/dam/environnement/documents/emweltprozeduren/autorisations/agrment-rep-n-1-ag-embal-non-menager-24.pdf",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "LV": {
@@ -2235,6 +2671,16 @@
   },
   "feeds": [
    "https://likumi.lv/"
+  ],
+  "registers": [
+   {
+    "url": "https://registri.vvd.gov.lv/izsniegtas-atlaujas-un-licences/razotaju-atbildibas-sistema-ras-/ras-apsaimniekotaji/",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://registri.vvd.gov.lv/public/fs/CKFinderJava/files/IP_apsaimn_sistema_2022_12_28.pdf",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "MA": {
@@ -2245,9 +2691,18 @@
     "examples": [
      "https://faolex.fao.org/docs/pdf/mor178274.pdf"
     ]
+   },
+   "www.finances.gov.ma": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://www.finances.gov.ma/Publication/db/2012/1043_np_fr.pdf"
+    ]
    }
   },
-  "feeds": []
+  "feeds": [
+   "https://www.sgg.gov.ma/BulletinOfficiel.aspx"
+  ]
  },
  "MD": {
   "hosts": {
@@ -2256,7 +2711,8 @@
     "format": "pdf",
     "examples": [
      "https://faolex.fao.org/docs/pdf/mol221178.pdf",
-     "https://faolex.fao.org/docs/pdf/mol178565.pdf"
+     "https://faolex.fao.org/docs/pdf/mol178565.pdf",
+     "https://faolex.fao.org/docs/pdf/mol204743.pdf"
     ]
    },
    "particip.gov.md": {
@@ -2282,7 +2738,21 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://am.gov.md/sites/default/files/document/attachments/Raport%20Narativ_REP_2023.pdf",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://monitorul.fisc.md/editorial/gestionarea-deseurilor-si-ambalajelor.html",
+    "what": "eol source read by hand: HG 561/2020 Annex 2; Law LP247/2023"
+   },
+   {
+    "url": "https://am.gov.md/ro",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "ME": {
   "hosts": {
@@ -2333,10 +2803,23 @@
     "examples": [
      "https://faolex.fao.org/docs/pdf/mon214991.pdf"
     ]
+   },
+   "leap.unep.org": {
+    "kind": "law",
+    "format": null,
+    "examples": [
+     "https://leap.unep.org/en/countries/mn/national-legislation/joint-order-no-429257-minister-nature-environment-and-tourism-and"
+    ]
    }
   },
   "feeds": [
    "https://legalinfo.mn/"
+  ],
+  "registers": [
+   {
+    "url": "https://faolex.fao.org/docs/pdf/mon186338.pdf",
+    "what": "route source read by hand: Joint Order No. A-429/257 of the Minister of Nature, Environment and Tourism and the Minister of Finance, 13 Nov 2018 (under Law on W"
+   }
   ]
  },
  "MT": {
@@ -2352,7 +2835,17 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://legislation.mt/eli/sl/549.43/eng/pdf",
+    "what": "eol source read by hand: S.L. 549.43 Waste Management (Packaging and Packaging Waste) Regulations (header lists L.N. 331 of 2024): regs 8, 13(1)-(5), 16(3), 19;"
+   },
+   {
+    "url": "https://era.org.mt/topic/extended-producer-responsibility-2/",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "MU": {
   "hosts": {
@@ -2531,6 +3024,20 @@
     "examples": [
      "https://pardocs.sinarproject.org/documents/2020-november-december-parliamentary-session/oral-questions-soalan-lisan/2020-11-30-parliamentary-replies/20201130-p14m3p2-soalan-lisan-21.pdf"
     ]
+   },
+   "www.doe.gov.my": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://www.doe.gov.my/wp-content/uploads/2021/08/Environmental_Quality_Scheduled_Wastes_Regulations_2005_-_P.U.A_294-2005.pdf"
+    ]
+   },
+   "ewaste.doe.gov.my": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://ewaste.doe.gov.my/faq/"
+    ]
    }
   },
   "feeds": []
@@ -2577,7 +3084,17 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://faolex.fao.org/docs/pdf/nig208747.pdf",
+    "what": "eol source read by hand: National Environmental (Domestic and Industrial Plastic, Rubber and Foam Sector) Regulations 2011, S.I. 17 of 2011: reg. 11(1)-(2), Sch"
+   },
+   {
+    "url": "https://faolex.fao.org/docs/pdf/nig246632.pdf",
+    "what": "route source read by hand: National Environmental (Plastic Waste Control) Regulations 2026, S.I. No. 20 of 2026 (Official Gazette No. 66, 9 April 2026): Regs. 5"
+   }
+  ]
  },
  "NL": {
   "hosts": {
@@ -2629,6 +3146,12 @@
   "feeds": [
    "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0037392/manifest.xml",
    "https://repository.overheid.nl/sru"
+  ],
+  "registers": [
+   {
+    "url": "https://www.stichting-open.org",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "NO": {
@@ -2654,6 +3177,16 @@
   },
   "feeds": [
    "https://api.lovdata.no/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.miljodirektoratet.no/ansvarsomrader/avfall/Returordninger-avfall/utvidet-produsentansvar/",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.miljodirektoratet.no/ansvarsomrader/avfall/Returordninger-avfall/emballasje/produsentanvarsselskap/",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "NZ": {
@@ -2685,6 +3218,12 @@
    "https://www.legislation.govt.nz (API: api.legislation.govt.nz)",
    "https://www.legislation.govt.nz",
    "https://gazette.govt.nz"
+  ],
+  "registers": [
+   {
+    "url": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2025/153/en/latest/",
+    "what": "eol source read by hand: Imports and Exports (Restrictions) Prohibition Order (No 2) 2004, as amended 2020 (in force 1 Jan 2021) and 2025"
+   }
   ]
  },
  "OM": {
@@ -2756,6 +3295,12 @@
   },
   "feeds": [
    "https://busquedas.elperuano.pe/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gob.pe/institucion/minam/informes-publicaciones/1503643-regimen-especial-de-gestion-y-manejo-de-residuos-de-aparatos-electricos-y-electronicos",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "PH": {
@@ -2774,9 +3319,34 @@
      "https://quezoncity.gov.ph/qc-to-resume-ban-on-plastic-bags-single-use-plastics/",
      "https://quezoncity.gov.ph/public-notice/sp-2876-s-2019an-ordinance-prohibiting-the-distribution-and-or-use-of-single-use-plastics-disposable-materials-including-cutlery-for-dine-in-purposes-in-all-hotels-and-restaurants-in-quezon-city/"
     ]
+   },
+   "www.emb.gov.ph": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://www.emb.gov.ph/wp-content/uploads/2018/06/dao-2013-22.pdf"
+    ]
    }
   },
   "feeds": []
+ },
+ "PK": {
+  "hosts": {
+   "faolex.fao.org": {
+    "kind": "law",
+    "format": null,
+    "examples": [
+     "https://faolex.fao.org/docs/pdf/pak168042.pdf"
+    ]
+   }
+  },
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://faolex.fao.org/docs/pdf/pak168042.pdf",
+    "what": "route source read by hand: Prohibition of Non-degradable Plastic Products (Manufacturing, Sale and Usage) Regulations 2013, S.R.O. (I)/2013 (Islamabad Capital T"
+   }
+  ]
  },
  "PL": {
   "hosts": {
@@ -2803,6 +3373,16 @@
    "https://api.sejm.gov.pl/eli",
    "https://api.sejm.gov.pl/eli/acts/DU/2025/870",
    "https://api.sejm.gov.pl/eli/acts/DU/2023/2686"
+  ],
+  "registers": [
+   {
+    "url": "https://ios.edu.pl/wp-content/uploads/2024/09/gospodarka-opakowaniami-i-odpadami-opakowaniowymi-w-polsce-w-2022-r.pdf",
+    "what": "route source read by hand: IOŚ-PIB report on packaging in 2022, p. 22, Table 1; Packaging Act of 13 June 2013 (Dz. U. 2024 poz. 927)"
+   },
+   {
+    "url": "https://bdo.mos.gov.pl",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "PT": {
@@ -2846,7 +3426,17 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://apambiente.pt/sites/default/files/_Residuos/FluxosEspecificosResiduos/Circulares/circular1_2025.pdf",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/102-d-2020-150908012",
+    "what": "eol source read by hand: DL 102-D/2020 as published: Annex I (RGGR) art. 30(3), art. 36(9); Annex II (landfill regime) arts. 6(e), 7(1)-(2), 9; art. 5 amending "
+   }
+  ]
  },
  "PY": {
   "hosts": {
@@ -2862,6 +3452,13 @@
     "format": "pdf",
     "examples": [
      "https://intn.gov.py/wp-content/uploads/2026/06/ONC-RE-012-Reglamento-Especifico-para-Certificacion-de-Bolsas-de-Polietileno-Rev.11.pdf"
+    ]
+   },
+   "www.importlicensing.wto.org": {
+    "kind": "law",
+    "format": null,
+    "examples": [
+     "https://www.importlicensing.wto.org/sites/default/files/members/115/Ley%20No.3742_09%20-%20Productos%20fitosanitarios%20de%20uso%20agr%C3%ADcola_10.12.2009.pdf"
     ]
    }
   },
@@ -2897,9 +3494,31 @@
      "https://mmediu.ro/storage/2025/06/Analiza-art.4_PUF_Rev.3-1.pdf",
      "https://mmediu.ro/storage/2025/10/Lege_aprobare_OG_6-2021.pdf"
     ]
+   },
+   "eur-lex.europa.eu": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:32012L0019"
+    ]
+   },
+   "www.ecotic.ro": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://www.ecotic.ro/wp-content/uploads/2026/06/OUG-196.pdf"
+    ]
    }
   },
-  "feeds": []
+  "feeds": [
+   "https://legislatie.just.ro/"
+  ],
+  "registers": [
+   {
+    "url": "https://ecoteca.ro/oirep",
+    "what": "route source read by hand: Legea 249/2015; Ecoteca OIREP list (updated 20.07.2026, links licence PDFs on mmediu.ro); Ziarul Financiar 10 June 2026"
+   }
+  ]
  },
  "RS": {
   "hosts": {
@@ -2908,11 +3527,22 @@
     "format": "pdf",
     "examples": [
      "https://www.paragraf.rs/propisi_download/zakon_o_ambalazi_i_ambalaznom_otpadu.pdf",
-     "https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara.html"
+     "https://www.paragraf.rs/propisi/zakon-o-naknadama-za-koriscenje-javnih-dobara.html",
+     "https://www.paragraf.rs/propisi/zakon_o_upravljanju_otpadom.html"
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://balkangreenenergynews.com/rs/usvojeni-novi-ciljevi-za-smanjenje-komunalnog-ambalaznog-otpada-u-srbiji/",
+    "what": "route source read by hand: Zakon o ambalaži i ambalažnom otpadu; register rulebook art. 2"
+   },
+   {
+    "url": "https://www.ekologija.gov.rs/servisni-hub/javni-registri/",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "RU": {
   "hosts": {
@@ -2924,7 +3554,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_493607/019ebc50f427b74af86803302c47c75a7dc3c0ed/",
+    "what": "route source read by hand: 89-FZ art. 24.2-1 as amended by 451-FZ (from 1 Jan 2024); Government Resolutions 1041 of 01.08.2024 and 1990 of 30.12.2024"
+   }
+  ]
  },
  "RW": {
   "hosts": {
@@ -2940,6 +3576,13 @@
     "format": "pdf",
     "examples": [
      "https://www.rura.rw/fileadmin/Documents/ICT/Laws/Draft_regulation_for_the_management_of_waste_from_electrical_and_electronic_equipment_.pdf"
+    ]
+   },
+   "rwandalii.org": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://rwandalii.org/akn/rw/officialGazette/government-gazette/2018-07-30/31/mul@2018-07-30"
     ]
    }
   },
@@ -2983,7 +3626,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.gazette.sc/sites/default/files/2026-11/SI%2074%202026%20-%20Customs%20Management%20%28Import%20Permit%29%20Regulations%202026.pdf",
+    "what": "eol source read by hand: Customs Management (Import Permit) Regulations 2026, S.I. 74 of 2026: regs 3(1), 4(1)-(2), 5; Schedule I (plastic utensils incl. cups),"
+   }
+  ]
  },
  "SE": {
   "hosts": {
@@ -3007,6 +3656,16 @@
   },
   "feeds": [
    "https://data.riksdagen.se/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-forpackningar/producentansvarsorganisationer-for-forpackningar/",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-elutrustning/producentansvarsorganisation-for-elutrustning/",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "SG": {
@@ -3023,7 +3682,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/e-waste-management/extended-producer-responsibility-(epr)-system-for-e-waste-management-system",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "SI": {
   "hosts": {
@@ -3066,6 +3731,20 @@
   },
   "feeds": [
    "https://pisrs.si/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gov.si/assets/ministrstva/MOPE/Okolje/Odpadki/Podatki/Odpadna-embalaza.pdf",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://pisrs.si/pregledPredpisa?id=URED8057",
+    "what": "eol source read by hand: Uredba o embalaži in odpadni embalaži (Uradni list RS 54/21, 208/21, 120/22; NPB 2): arts 25, 26(7), 27(1)-(5), 29, 37(1)"
+   },
+   {
+    "url": "https://www.gov.si/assets/ministrstva/MOP/Okolje/Odpadki/Podatki/Evidenca-nacrtov-ravnanja-z-OEEO.pdf",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "SK": {
@@ -3088,6 +3767,16 @@
   "feeds": [
    "https://static.slov-lex.sk/static/SK/ZZ/2015/79/20260101.html",
    "https://www.slov-lex.sk/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.isoh.gov.sk/uvod/registre/zoznam-ozv-pre-obaly/",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.isoh.gov.sk/en/uvod/registre/zoznam-ozv-pre-obaly.html",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "SN": {
@@ -3167,6 +3856,12 @@
   },
   "feeds": [
    "https://www.resmigazete.gov.tr/"
+  ],
+  "registers": [
+   {
+    "url": "https://www.lexpera.com.tr/resmi-gazete/metin/ambalaj-atiklarinin-kontrolu-yonetmeligi-31523",
+    "what": "route source read by hand: Ambalaj Atıklarının Kontrolü Yönetmeliği (RG 31523, 26 Jun 2021) arts. 10, 11, 16, Geçici 1 and 4; Çevre Kanunu Ek Madde 11"
+   }
   ]
  },
  "TT": {
@@ -3229,6 +3924,13 @@
      "https://faolex.fao.org/docs/pdf/tan215725.pdf",
      "https://faolex.fao.org/docs/pdf/tan215574.pdf"
     ]
+   },
+   "tanzlii.org": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://tanzlii.org/en/akn/tz/act/gn/2024/886/eng@2024-11-01"
+    ]
    }
   },
   "feeds": [
@@ -3268,6 +3970,12 @@
   },
   "feeds": [
    "https://ulii.org"
+  ],
+  "registers": [
+   {
+    "url": "https://faolex.fao.org/docs/pdf/uga203454.pdf",
+    "what": "route source read by hand: National Environment (Waste Management) Regulations 2020, S.I. 49 of 2020: regs 35(1)(c), 35(2)-(3), 39(5), 39(7)-(8)"
+   }
   ]
  },
  "UK": {
@@ -3296,6 +4004,16 @@
   "feeds": [
    "https://www.legislation.gov.uk/developer/feeds",
    "https://www.legislation.gov.uk/developer"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://assets.publishing.service.gov.uk/media/6ae20a3039d29f3f9b9b3f53/WEEE_approved_compliance_schemes_public_register.ods",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "UK-ENGLAND": {
@@ -3322,6 +4040,12 @@
   },
   "feeds": [
    "https://www.legislation.gov.uk/developer/feeds"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "UK-NI": {
@@ -3345,6 +4069,12 @@
   },
   "feeds": [
    "https://www.legislation.gov.uk/developer/feeds"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "UK-SCOTLAND": {
@@ -3369,6 +4099,12 @@
   },
   "feeds": [
    "https://www.legislation.gov.uk/developer/feeds"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "UK-WALES": {
@@ -3394,6 +4130,12 @@
   },
   "feeds": [
    "https://www.legislation.gov.uk/developer/feeds"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "US": {
@@ -3414,7 +4156,8 @@
     "kind": "law",
     "format": "other",
     "examples": [
-     "https://arkleg.state.ar.us/Bills/Detail?id=HB1704&ddBienniumSession=2021%2F2021R"
+     "https://arkleg.state.ar.us/Bills/Detail?id=HB1704&ddBienniumSession=2021%2F2021R",
+     "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2F&file=676.pdf&ddBienniumSession=2023%2F2023R"
     ]
    }
   },
@@ -3478,6 +4221,12 @@
   },
   "feeds": [
    "https://downloads.leginfo.legislature.ca.gov/"
+  ],
+  "registers": [
+   {
+    "url": "https://calrecycle.ca.gov/packaging/packaging-epr/",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "US-CO": {
@@ -3503,6 +4252,13 @@
     "examples": [
      "https://content.leg.colorado.gov/sites/default/files/documents/2021A/bills/2021a_1162_enr.pdf"
     ]
+   },
+   "cdphe.colorado.gov": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://cdphe.colorado.gov/hm/info-landfill-operators-waste-haulers-electronic-waste"
+    ]
    }
   },
   "feeds": []
@@ -3517,7 +4273,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://portal.ct.gov/deep/reduce-reuse-recycle/electronics/requirements-for-manufacturers",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-DC": {
   "hosts": {
@@ -3533,7 +4295,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://doee.dc.gov/ecycle",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-DE": {
   "hosts": {
@@ -3708,7 +4476,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://mde.maryland.gov/eCycling",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-ME": {
   "hosts": {
@@ -3723,7 +4497,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.maine.gov/dep/waste/ewaste/documents/2025 Approved consolidators.pdf",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-MI": {
   "hosts": {
@@ -3737,7 +4517,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.michigan.gov/egle/about/organization/materials-management/ewaste/manufacturer-takeback-list",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-MN": {
   "hosts": {
@@ -3753,7 +4539,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.pca.state.mn.us/news-and-stories/mpca-confirms-registration-of-minnesotas-initial-packaging-producer-responsibility-organization",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-MO": {
   "hosts": {
@@ -3766,7 +4558,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://dnr.mo.gov/waste-recycling/reduce-reuse-recycle/what-to-do-with-specific/electronics/registered-computer-equipment-manufacturers-list",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-MS": {
   "hosts": {
@@ -3933,6 +4731,12 @@
   },
   "feeds": [
    "https://legislation.nysenate.gov/"
+  ],
+  "registers": [
+   {
+    "url": "https://dec.ny.gov/environmental-protection/recycling-composting/electronic-waste-recycling/covered-electronic-equipment-manufacturer-requirements",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "US-OH": {
@@ -3994,7 +4798,17 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://apps.oregon.gov/oregon-newsroom/OR/DEQ/Posts/Post/DEQ-approves-Producer-Responsibility-Organization-program-plan-advances-Plastic-Pollution-and-Recycling-Modernization-Act",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.oregon.gov/deq/ecycles/Documents/ecListProPROs.pdf",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-PA": {
   "hosts": {
@@ -4025,6 +4839,13 @@
      "https://webserver.rilegislature.gov/Statutes/TITLE23/23-19.18/23-19.18-3.htm",
      "https://webserver.rilegislature.gov/Statutes/TITLE23/23-19.18/23-19.18-2.htm",
      "https://webserver.rilegislature.gov/Statutes/TITLE23/23-24.10/23-24.10-3.htm"
+    ]
+   },
+   "rules.sos.ri.gov": {
+    "kind": "law",
+    "format": null,
+    "examples": [
+     "https://rules.sos.ri.gov/Regulations/part/250-140-20-1"
     ]
    }
   },
@@ -4088,7 +4909,9 @@
     "format": "html",
     "examples": [
      "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB03229F.htm",
-     "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB02963F.htm"
+     "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB02963F.htm",
+     "https://capitol.texas.gov/tlodocs/80R/billtext/html/HB02714F.htm",
+     "https://capitol.texas.gov/tlodocs/82R/billtext/html/SB00329F.htm"
     ]
    }
   },
@@ -4135,7 +4958,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://www.deq.virginia.gov/land-waste/waste-management/recycling/statewide-recycling-programs/computer-electronics-recycling",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-VT": {
   "hosts": {
@@ -4151,7 +4980,13 @@
     ]
    }
   },
-  "feeds": []
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://anrweb.vt.gov/DEC/EWaste/eWasteP1.aspx",
+    "what": "official list of approved schemes"
+   }
+  ]
  },
  "US-WA": {
   "hosts": {
@@ -4185,6 +5020,12 @@
   },
   "feeds": [
    "https://app.leg.wa.gov/"
+  ],
+  "registers": [
+   {
+    "url": "https://fortress.wa.gov/ecy/ecyclepublic/UILists/manufacturer.aspx",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "US-WI": {
@@ -4196,7 +5037,8 @@
      "https://docs.legis.wisconsin.gov/statutes/statutes/66/vi/0419",
      "https://docs.legis.wisconsin.gov/document/statutes/66.0419",
      "https://docs.legis.wisconsin.gov/statutes/statutes/287/ii/17",
-     "https://docs.legis.wisconsin.gov/statutes/statutes/287"
+     "https://docs.legis.wisconsin.gov/statutes/statutes/287",
+     "https://docs.legis.wisconsin.gov/statutes/statutes/287/ii/07/4"
     ]
    }
   },
@@ -4237,6 +5079,48 @@
    "https://www.impo.com.uy (IMPO legal database)",
    "https://www.impo.com.uy/resources/basesIMPO.json (append ?json=true to a norm URL)",
    "https://www.impo.com.uy/bases"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/planes-gestion-envases",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/gestion-residuos-derivados-del-uso-productos-quimicos-biologicos-actividad",
+    "what": "official list of approved schemes"
+   },
+   {
+    "url": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/preguntas-frecuentes-raee",
+    "what": "official list of approved schemes"
+   }
+  ]
+ },
+ "UZ": {
+  "hosts": {},
+  "feeds": [],
+  "registers": [
+   {
+    "url": "https://lex.uz/ru/docs/6479136",
+    "what": "route source read by hand: Presidential Resolution PP-171 of 31 May 2023, para. 4(g) (as amended), Annex 6 item 6 (HS 3923 except 3923 40), Annex 7"
+   }
+  ]
+ },
+ "VE": {
+  "hosts": {
+   "www.traviesoevans.com": {
+    "kind": "law",
+    "format": null,
+    "examples": [
+     "http://www.traviesoevans.com/memos/Gaceta-Oficial-42011-NORMAS-RESPONSABILIDAD%20PRODUCTOR-ENVASES-NEUMATICOS.pdf"
+    ]
+   }
+  },
+  "feeds": [],
+  "registers": [
+   {
+    "url": "http://www.traviesoevans.com/memos/Gaceta-Oficial-42011-NORMAS-RESPONSABILIDAD%20PRODUCTOR-ENVASES-NEUMATICOS.pdf",
+    "what": "route source read by hand: Gaceta Oficial No. 42.011 (19 Nov 2020), Resolución No. 0191 (27 Oct 2020), Ministerio del Poder Popular para el Ecosocialismo: arts."
+   }
   ]
  },
  "VN": {
@@ -4331,6 +5215,12 @@
   },
   "feeds": [
    "https://www.gpwonline.co.za"
+  ],
+  "registers": [
+   {
+    "url": "https://www.gov.za/sites/default/files/gcis_document/202611/55679gon8145.pdf",
+    "what": "official list of approved schemes"
+   }
   ]
  },
  "ZM": {

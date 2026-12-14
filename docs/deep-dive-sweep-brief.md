@@ -1,6 +1,12 @@
 # Deep-dive coverage sweep: research brief
 
-> **Blocked site? Use the repo's law-API clients first.** Légifrance (PISTE), retsinformation, Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more are reachable through `app/ingestion/foreign.py`. See `docs/deep-dive-law-apis.md` for how to call them. Don't mark a row unverifiable until you've tried the client for that country. A table printed as an image is readable too: save the image and open it with the Read tool (same doc).
+> **Before you search the web, read "Sources and checks for every pass" in `docs/deep-dive-process.md`.** In short:
+> (1) start from other dives' records and `data/deep_dives/sources.json` (law hosts and official scheme registers);
+> (2) search our own corpus (`https://api.atlascircular.com/bills/search?q=…&regions=XX`, full text at `/bills/{id}/text`);
+> (3) use the repo's law-API clients for blocked portals (`docs/deep-dive-law-apis.md`: Légifrance, retsinformation, AU/CA states, FAOLEX…);
+> (4) save PDFs and extract them locally; a table printed as an image is readable: save it and open it with the Read tool;
+> (5) confirm the text is the current consolidated version, not a repealed or replaced one.
+> Don't mark a row unverifiable until you've tried these. In your reply, list any client that failed or lacked the law you needed.
 
 You are one of nine research agents. Each covers one group of jurisdictions for TWO product deep dives
 at once. The goal is a verdict for **every** jurisdiction in your slice, for **both** products. Today

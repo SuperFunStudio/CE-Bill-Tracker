@@ -5,6 +5,56 @@ Adopted 2026-12-09. Transit packaging and cups are the first two dives run this 
 A deep dive answers one question for one product: which rules hit it, where, from when, and at what
 cost. Each step below has a script or a file, and a dive is done only when every step's check passes.
 
+## Sources and checks for every pass
+
+Every agent brief (sweep, verify, route, end of life) points here. These rules come from the cups and transit
+redos, where agents marked rows "not yet confirmed" although we already held the text, a client for the
+portal, or the same fact from an earlier dive.
+
+**Source order.** For each jurisdiction, try these in order and stop as soon as one answers:
+1. **Earlier dives.** `data/deep_dives/<other dive>/research.json` (`rules`, `route`, `eol`) and
+   `data/deep_dives/sources.json` (law hosts, feeds and `registers`, the official lists of approved schemes).
+   Cups, bags and transit share most packaging laws, schemes and registers. Start from what's recorded and
+   check only where this product differs: household vs B2B route, product-specific bans and targets. Slices
+   should carry the other dives' records for the same key.
+2. **Our own corpus.** Prod holds the full text of the laws we've ingested.
+   `GET https://api.atlascircular.com/bills/search?q=<terms>&regions=<CODE>&limit=20` returns each matching
+   law with snippets; `GET /bills/{id}/text` returns its full text. Search in the law's own language.
+3. **The repo's law-API clients** (`docs/deep-dive-law-apis.md`): Légifrance (PISTE), retsinformation,
+   Legilux, e-seimas, the Australian and Canadian state portals, FAOLEX and about 60 more. Several are seed-only:
+   if the law you need isn't among a client's seeds, note it for the adapter backlog
+   (`docs/ingestion-backlog-from-deep-dives.md`).
+4. **The web:** official gazette, ministry, regulator, then the scheme's own page.
+5. **Claude in Chrome** (step 8) for whatever still blocks: bot walls, JavaScript-only sites, scans.
+
+**Reading what you fetch.**
+- **PDFs:** save the file and extract its text locally (`pdftotext`, or PyMuPDF if installed). A web fetch
+  often returns a PDF as unreadable binary.
+- **Images and scans are readable.** A table printed as an image (LeyChile, scanned gazettes) is read by
+  saving the image and opening it with the Read tool. Render a scanned PDF page to PNG first. Never stop at
+  "the table is an image".
+- **Is the text current?** Before you rely on a text, check that it is the consolidated version in force today
+  and that no later act has repealed or replaced it. Record the version date in the locator. Denmark's row
+  was once read from a replaced order (BEK 323/2025 instead of BEK 851/2026).
+
+**Keeping what you find.**
+- A route pass or a hand check that reaches an official list of approved schemes records it in
+  `route.official_list_url` or `manual_check.primary_url`. `deep_dive_refresh.py save` copies these into
+  `sources.json` under `registers`, so the next dive starts there. The law clients don't cover registers.
+- A client that failed, or a law missing from a client's seeds, goes in the agent's reply. The main
+  session adds it to `docs/ingestion-backlog-from-deep-dives.md`.
+
+**Lint before the page build.** Run `python scripts/deep_dive_lint.py --dive <dive> --compare <other packaging
+dives>`. It flags:
+- working notes in text that reaches the page;
+- route or end-of-life rows rated medium or high on a secondary source alone;
+- rules verified "wrong" that are still live;
+- EU members restating the EU baseline;
+- routes or schemes that disagree with another dive for the same jurisdiction.
+
+A difference can be right: a B2B route really can differ from the household one. Review each flag, fix or
+explain it, then build.
+
 ## 1. Read prod first
 
 `scripts/deep_dive_inventory.py --dive <name>` (read-only) lists what prod already holds for every

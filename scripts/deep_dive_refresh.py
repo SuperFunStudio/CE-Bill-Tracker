@@ -264,6 +264,24 @@ def update_source_registry(records) -> int:
             feed = rule.get("official_feed")
             if feed and feed not in entry["feeds"]:
                 entry["feeds"].append(feed)
+        # Official lists of approved schemes (PRO registers) and pages a hand check read: a route pass and a
+        # Claude-in-Chrome check find these, and the law clients don't cover them, so keep them for the next dive.
+        regs = []
+        rt = r.get("route") or {}
+        if rt.get("official_list_url") and rt.get("confidence") != "low":
+            regs.append({"url": rt["official_list_url"], "what": "official list of approved schemes"})
+        for fld in ("route", "eol"):
+            for chk in ("manual_check", "image_check"):
+                c = (r.get(fld) or {}).get(chk) or {}
+                if c.get("status") in ("confirmed", "corrected") and c.get("primary_url"):
+                    regs.append({"url": c["primary_url"], "what": f"{fld} source read by hand: {c.get('locator') or ''}"[:160]})
+        if regs:
+            entry = reg.setdefault(r["key"], {"hosts": {}, "feeds": []})
+            have = {x["url"] for x in entry.setdefault("registers", [])}
+            for x in regs:
+                if x["url"] not in have:
+                    entry["registers"].append(x)
+                    have.add(x["url"])
     path.write_text(json.dumps(dict(sorted(reg.items())), indent=1, ensure_ascii=False), encoding="utf-8")
     return len(reg)
 

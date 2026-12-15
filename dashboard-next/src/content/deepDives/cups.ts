@@ -17,7 +17,15 @@ export const CUPS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "A cup's legal exposure now runs two ways. Single-use rules decide which materials you can still sell and what each cup costs. Reuse rules decide what you must offer alongside it: a reusable cup, a fill of the customer's own cup, or reusable-only service at the table and at events. Foam is banned in most markets we checked. PE-coated paper is still the safe single-use default almost everywhere except India. The reuse duties are where the next costs and the operational changes are."
+     "t": "Oregon's producer fees on a cup: about 1 to 1.8¢. A German city's cup tax: €0.50. The material barely moves the cost. Per-cup charges and reuse duties do."
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Reuse rules decide what an outlet must offer next to the single-use cup: a reusable cup, a fill of the customer's own cup, or reusable-only service at the table and at events. PE-coated paper is still legal for takeaway in most markets. India's task force reads its plastic-cup ban as covering it, and Hungary, Sweden and France cap the plastic in it."
     }
    ]
   },
@@ -28,22 +36,22 @@ export const CUPS: DeepDive = {
     [
      [
       {
-       "t": "Reuse duties already bind in much of Europe.",
+       "t": "Nine EU states already require a reusable option.",
        "b": 1
       },
       {
-       "t": " Germany and Sweden require an outlet that sells drinks in single-use cups to offer a reusable cup too. Greece, Croatia, Lithuania, Slovenia, Poland, Romania and Latvia require a reusable or plastic-free alternative. The EU makes both the own-cup fill (Feb 12, 2027) and the reusable offer (Feb 12, 2028) law for every takeaway outlet."
+       "t": " Germany and Sweden require an outlet that sells drinks in single-use cups to offer a reusable cup too. Greece, Croatia, Lithuania, Slovenia, Poland, Romania and Latvia require a reusable or plastic-free alternative. From Feb 12, 2027, every EU takeaway outlet must fill a customer's own cup, and from Feb 12, 2028 it must offer a reusable one."
       }
      ]
     ],
     [
      [
       {
-       "t": "Dine-in is moving to reusable cups.",
+       "t": "Dine-in drinks must come in reusable cups in France and Luxembourg.",
        "b": 1
       },
       {
-       "t": " France and Luxembourg have required reusable cups for drinks served on the premises since Jan 1, 2023. Croatia requires it in catering, Chile bans plastic single-use cups for on-site drinks, and Korea bans plastic cups in store. The EU bans single-use plastic packaging for dine-in from Jan 1, 2030."
+       "t": " Both have required it since Jan 1, 2023. Croatia requires it in catering, Chile bans plastic single-use cups for on-site drinks, and Korea bans plastic cups in store. The EU bans single-use plastic packaging for dine-in from Jan 1, 2030."
       }
      ]
     ],
@@ -61,33 +69,33 @@ export const CUPS: DeepDive = {
     [
      [
       {
-       "t": "Per-cup charges outweigh material fees.",
+       "t": "Six more European markets force a price on the cup.",
        "b": 1
       },
       {
-       "t": " Producer fees on the material come to about 1 to 1.8¢ a cup in Oregon. German city cup taxes are €0.50 a cup. Greece charges €0.04 plus VAT, Poland PLN 0.20, and Bulgaria's minimum rises from BGN 0.20 to 0.25 on Jan 1, 2027. Croatia, Romania and Lithuania bar free plastic cups but don't set the price."
+       "t": " Greece charges €0.04 plus VAT, Poland PLN 0.20, and Bulgaria's minimum rises from BGN 0.20 to 0.25 on Jan 1, 2027. Croatia, Romania and Lithuania bar free plastic cups but don't set the price."
       }
      ]
     ],
     [
      [
       {
-       "t": "Foam (EPS) cups are on the way out.",
+       "t": "Foam (EPS) cups are banned across the EU.",
        "b": 1
       },
       {
-       "t": " They have been banned in the EU since Jul 3, 2021, and the ban extends to extruded polystyrene (XPS) on Feb 12, 2029. Twelve US states and DC ban them, as do England, Scotland, Canada, New South Wales, New Zealand, Peru, Ecuador, the UAE and China."
+       "t": " The ban has applied since Jul 3, 2021, and reaches extruded polystyrene (XPS) on Feb 12, 2029. Twelve US states and DC ban them, as do England, Scotland, Canada, New South Wales, New Zealand, Peru, Ecuador, the UAE and China."
       }
      ]
     ],
     [
      [
       {
-       "t": "Plastic-lined paper is under pressure in a few places.",
+       "t": "Three markets cap the plastic in a paper cup.",
        "b": 1
       },
       {
-       "t": " India's national task force reads its 2022 cups ban as covering coated paper. Hungary has banned cups with more than 10% plastic since Jul 1, 2026, Sweden bans more than 15%, and France caps plastic at 8% now and requires plastic-free cups from Jan 1, 2030."
+       "t": " Hungary has banned cups with more than 10% plastic since Jul 1, 2026, Sweden bans more than 15%, and France caps plastic at 8% now and requires plastic-free cups from Jan 1, 2030. India's national task force reads its 2022 cups ban as covering coated paper."
       }
      ]
     ]
@@ -97,7 +105,7 @@ export const CUPS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "We checked 200 jurisdictions: countries, US states, Canadian provinces, Australian states, the EU and several cities. Rules on cups apply in 88 and partly in 47. We found none in 61 and couldn't confirm 4. On reuse alone, rules apply in 18 and partly in 34. Rates change every year, so check current rates with the scheme or the law before you price. The rules are set out region by region below."
+     "t": "Of the 200 jurisdictions we checked, 88 have cup rules and 47 have them in part. We found none in 61 and couldn't confirm 4. On reuse alone, rules apply in 18 and partly in 34. Rates change every year, so check current rates with the scheme or the law before you price."
     }
    ]
   },
@@ -931,7 +939,7 @@ export const CUPS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Bans hit cups by material, not by format. Foam is banned almost everywhere we checked. Plastic and plastic-lined cups are banned in India, in Hungary above 10% plastic, in France above 8%, and in parts of Europe for dine-in use. Italy is the one market that pushes cups toward PLA."
+     "t": "Bans hit cups by material, not by format. Foam is banned most widely: across the EU, in 12 US states and DC, Canada, England, Scotland, Wales, India and China. Plastic and plastic-lined cups are banned in India, in Hungary above 10% plastic, in France above 8%, and in parts of Europe for dine-in use. Italy is the one market that pushes cups toward PLA."
     }
    ]
   },
@@ -13819,7 +13827,7 @@ export const CUPS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Per-cup charges cost far more than fees on the material. A 12 g paper cup pays well under a cent in producer fees in any market reviewed. A German city tax is €0.50 a cup. Rates change every year: check current rates with the scheme or the law before you price."
+     "t": "A 12 g PE-coated paper cup pays about 1.3¢ in producer fees in Oregon and 0.5¢ in Colorado. A German city tax is €0.50 a cup. Rates change every year: check current rates with the scheme or the law before you price."
     }
    ]
   },
@@ -23302,7 +23310,7 @@ export const CUPS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Something that reaches cups changes every year from 2025 to 2032. 2027 has the most steps: new cup charges and taxes in Europe, California's fee plan, and the EU's own-cup rule. 2028 brings the EU reusable-cup offer."
+     "t": "2027 has the most cup deadlines: new cup charges and taxes in Europe, California's fee plan, and the EU's own-cup rule. 2028 brings the EU reusable-cup offer. Something changes every year from 2025 to 2032."
     }
    ]
   },

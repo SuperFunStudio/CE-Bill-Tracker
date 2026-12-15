@@ -12,13 +12,21 @@ export const ELECTRONICS: DeepDive = {
    "text": "Summary"
   },
   {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Sell a phone in London and it's regulated e-waste. Sell it in most US states and it isn't. The difference is how each law draws its scope."
+    }
+   ]
+  },
+  {
    "k": "list",
    "ordered": false,
    "items": [
     [
      [
       {
-       "t": "There are three ways a law decides what's covered, and which one a market uses matters more than any single product.",
+       "t": "There are three ways a law draws its scope.",
        "b": 1
       }
      ]
@@ -30,7 +38,7 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": everything that runs on a plug or a battery, minus named exclusions. This is the EU model (since 2018-08-15), and it's spreading. The UK, Norway, Türkiye (since 2024-01-01), South Korea (since 2026-01-01), Chile, Uruguay, the Dominican Republic, South Africa, Israel and the Western Balkans all use it."
+       "t": ": everything that runs on a plug or a battery, minus named exclusions. This is the EU model (since Aug 15, 2018), and it's spreading. The UK, Norway, Türkiye (since Jan 1, 2024), South Korea (since Jan 1, 2026), Chile, Uruguay, the Dominican Republic, South Africa, Israel and the Western Balkans all use it."
       }
      ]
     ],
@@ -101,7 +109,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "California is the outlier. Consumers pay an advance fee at sale ($4 to $6 per screen device), and since 2026-01-01 a second fee covers products with batteries the user can't easily remove (1.5% of price, capped at $15). Texas charges TV makers a $2,500 yearly registration fee unless they run a group take-back program."
+     "t": "California is the outlier. Consumers pay an advance fee at sale ($4 to $6 per screen device), and since Jan 1, 2026 a second fee covers products with batteries the user can't easily remove (1.5% of price, capped at $15). Texas charges TV makers a $2,500 yearly registration fee unless they run a group take-back program."
     }
    ]
   },
@@ -112,7 +120,7 @@ export const ELECTRONICS: DeepDive = {
     [
      [
       {
-       "t": "Canada's lists are widening fast.",
+       "t": "Alberta went from IT and AV only to 500+ product types on Apr 1, 2025.",
        "b": 1
       },
       {
@@ -144,14 +152,14 @@ export const ELECTRONICS: DeepDive = {
     [
      [
       {
-       "t": "decorations and signs, accessories and battery-containing products (vapes included) in BC: plans due 2026-12-15, approved plans required from 2027-08-01 and 2027-10-01;"
+       "t": "decorations and signs, accessories and battery-containing products (vapes included) in BC: plans due Dec 15, 2026, approved plans required from Aug 1, 2027 and Oct 1, 2027;"
       }
      ]
     ],
     [
      [
       {
-       "t": "a wider list in PEI from 2027-08-01."
+       "t": "a wider list in PEI from Aug 1, 2027."
       }
      ]
     ]
@@ -161,7 +169,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Alberta went from IT and AV only to 500+ product types on 2025-04-01, and Saskatchewan replaced its regulation on 2025-09-04."
+     "t": "Saskatchewan replaced its regulation on Sep 4, 2025."
     }
    ]
   },
@@ -217,7 +225,7 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": ": a separate UK category since 2025-08-12; banned single-use in France and Belgium; take-back by every seller in Germany since 2026; out in India and Australia's scheme;"
+       "t": ": a separate UK category since Aug 12, 2025; banned single-use in France and Belgium; take-back by every seller in Germany since 2026; out in India and Australia's scheme;"
       }
      ]
     ],
@@ -301,7 +309,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2026-12-15 | BC | Producer plans due for the new categories |"
+     "t": "| Jan 1, 2027 | Taiwan | New fees: laptops NT$39 → 91 (123 by 2029); monitors and TVs of 27 in. or less NT$127 → 210 |"
     }
    ]
   },
@@ -309,7 +317,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2027-01-01 | Taiwan | New fees: laptops NT$39 → 91 (123 by 2029); monitors and TVs of 27 in. or less NT$127 → 210 |"
+     "t": "| Jan 1, 2027 | Netherlands | Businesses must hand e-waste only to approved channels |"
     }
    ]
   },
@@ -317,7 +325,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2027-01-01 | Netherlands | Businesses must hand e-waste only to approved channels |"
+     "t": "| Jul 1, 2027 | Kansas | Repair law applies |"
     }
    ]
   },
@@ -325,7 +333,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2027-08-01 | BC; PEI | Approved plans for BC's new categories; PEI's wider list applies |"
+     "t": "| Aug 1, 2027 | BC; PEI | Approved plans for BC's new categories; PEI's wider list applies |"
     }
    ]
   },
@@ -333,7 +341,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2027-08-01 | China | Updated hazardous-substance compliance catalogue applies |"
+     "t": "| Aug 1, 2027 | China | Updated hazardous-substance compliance catalogue applies |"
     }
    ]
   },
@@ -341,7 +349,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2027-09-30 | California | Cell Phone Recycling Act becomes inoperative (repealed 2028-01-01) |"
+     "t": "| Sep 30, 2027 | California | Cell Phone Recycling Act becomes inoperative (repealed Jan 1, 2028) |"
     }
    ]
   },
@@ -349,7 +357,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2027-07-01 | Kansas | Repair law applies |"
+     "t": "| Oct 1, 2027 | Michigan; BC | Michigan's $3,000 registration fee ends; BC battery-product plans must be approved |"
     }
    ]
   },
@@ -357,7 +365,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2027-10-01 | Michigan; BC | Michigan's $3,000 registration fee ends; BC battery-product plans must be approved |"
+     "t": "| Jan 1, 2028 | South Korea | Hazardous-substance scope widens |"
     }
    ]
   },
@@ -365,7 +373,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2028-01-01 | South Korea | Hazardous-substance scope widens |"
+     "t": "| May 7, 2028 | Chile | Targets and retailer take-back for stores over 400 m² |"
     }
    ]
   },
@@ -373,7 +381,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2028-05-07 | Chile | Targets and retailer take-back for stores over 400 m² |"
+     "t": "| Jul 1, 2029 | Utah | Program sunsets |"
     }
    ]
   },
@@ -381,7 +389,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2029-07-01 | Utah | Program sunsets |"
+     "t": "| Dec 31, 2029 | South Carolina | Program sunsets |"
     }
    ]
   },
@@ -389,15 +397,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "| 2029-12-31 | South Carolina | Program sunsets |"
-    }
-   ]
-  },
-  {
-   "k": "p",
-   "runs": [
-    {
-     "t": "| 2030-01-31 | Washington | Solar panel plans due |"
+     "t": "| Jan 31, 2030 | Washington | Solar panel plans due |"
     }
    ]
   },
@@ -479,7 +479,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Directive (EU) 2024/884 changed who pays for older products. Producers pay for solar panels only if placed on the market from 2012-08-13, and for open-scope products only from 2018-08-15. Member states had to transpose it by 2025-10-09; those that have include Denmark, Finland, the Netherlands, Austria and Slovenia. The Commission must report on a WEEE revision by 2026-12-31."
+     "t": "Directive (EU) 2024/884 changed who pays for older products. Producers pay for solar panels only if placed on the market from Aug 13, 2012, and for open-scope products only from Aug 15, 2018. Member states had to transpose it by Oct 9, 2025; those that have include Denmark, Finland, the Netherlands, Austria and Slovenia. The Commission must report on a WEEE revision by Dec 31, 2026."
     }
    ]
   },
@@ -529,7 +529,7 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": " peripherals, AV players and boxes, game consoles, audio, small servers and routers. Oregon from 2026-01-01; Hawaii from 2023 and 2025; Illinois, New York and DC."
+       "t": " peripherals, AV players and boxes, game consoles, audio, small servers and routers. Oregon from Jan 1, 2026; Hawaii from 2023 and 2025; Illinois, New York and DC."
       }
      ]
     ],
@@ -584,7 +584,7 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": " A 14-product treatment catalog (2014 edition), with tablets counted as computers. Producers have paid no levy since 2024-01-01; a central special fund (Cai Zi Huan [2024] No. 119) now pays recyclers for 2024–27."
+       "t": " A 14-product treatment catalog (2014 edition), with tablets counted as computers. Producers have paid no levy since Jan 1, 2024; a central special fund (Cai Zi Huan [2024] No. 119) now pays recyclers for 2024–27."
       }
      ]
     ],
@@ -674,7 +674,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "Open-scope markets; India; Japan (designated product since 2026-04-01); Korea; Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador, PEI; California via the battery-product fee"
+         "t": "Open-scope markets; India; Japan (designated product since Apr 1, 2026); Korea; Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador, PEI; California via the battery-product fee"
         }
        ]
       ],
@@ -804,7 +804,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "EU open scope; UK category 7.1 (from 2025-08-12); Germany (every seller takes back, from mid-2026); BC battery-containing category; Latvia €2/piece tax from 2026-07-15; single-use bans in FR (2025-02-26) and BE (2025-01-01)"
+         "t": "EU open scope; UK category 7.1 (from Aug 12, 2025); Germany (every seller takes back, from mid-2026); BC battery-containing category; Latvia €2/piece tax from Jul 15, 2026; single-use bans in FR (Feb 26, 2025) and BE (Jan 1, 2025)"
         }
        ]
       ],
@@ -830,7 +830,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "EU (non-type-approved two-wheelers); UK; Korea (from 2026); Singapore; Newfoundland and Labrador (2026-06-01) and PEI (2024-10-01)"
+         "t": "EU (non-type-approved two-wheelers); UK; Korea (from 2026); Singapore; Newfoundland and Labrador (Jun 1, 2026) and PEI (Oct 1, 2024)"
         }
        ]
       ],
@@ -964,7 +964,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "MIIT Order 32 of 2016; the compliance-management catalogue was replaced by MIIT Announcement 2026 No. 11, applying from 2027-08-01"
+         "t": "MIIT Order 32 of 2016; the compliance-management catalogue was replaced by MIIT Announcement 2026 No. 11, applying from Aug 1, 2027"
         }
        ]
       ]
@@ -983,7 +983,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "Widens to open scope 2028-01-01"
+         "t": "Widens to open scope Jan 1, 2028"
         }
        ]
       ]
@@ -1002,7 +1002,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "Cabinet Resolution 10/2017 (in force 2017-04-28): limits for most products from 2018-01-01, medical and monitoring equipment from 2020, phthalates phased 2020–22"
+         "t": "Cabinet Resolution 10/2017 (in force Apr 28, 2017): limits for most products from Jan 1, 2018, medical and monitoring equipment from 2020, phthalates phased 2020–22"
         }
        ]
       ]
@@ -1040,7 +1040,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "L.I. 2250 (in force 2017-01-06; kept in force by the Environmental Protection Act 2025)"
+         "t": "L.I. 2250 (in force Jan 6, 2017; kept in force by the Environmental Protection Act 2025)"
         }
        ]
       ]
@@ -1078,7 +1078,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "GN 388/2021 (substance limits from 2027-05-14)"
+         "t": "GN 388/2021 (substance limits from May 14, 2027)"
         }
        ]
       ]
@@ -1090,7 +1090,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Labelling (the crossed-out wheeled bin) comes with most open-scope laws, and Georgia's decree spells it out. France adds a repairability index (2021) and a durability index (Décret 2024-316). The EU adds:"
+     "t": "Labeling (the crossed-out wheeled bin) comes with most open-scope laws, and Georgia's decree spells it out. France adds a repairability index (2021) and a durability index (Décret 2024-316). The EU adds:"
     }
    ]
   },
@@ -1101,7 +1101,7 @@ export const ELECTRONICS: DeepDive = {
     [
      [
       {
-       "t": "the Right to Repair Directive (EU) 2024/1799 (transposition 2026-07-31);"
+       "t": "the Right to Repair Directive (EU) 2024/1799 (transposition Jul 31, 2026);"
       }
      ]
     ],
@@ -1164,14 +1164,14 @@ export const ELECTRONICS: DeepDive = {
     [
      [
       {
-       "t": "Oregon (applies 2027-07-01);"
+       "t": "Oregon (applies Jul 1, 2027);"
       }
      ]
     ],
     [
      [
       {
-       "t": "Texas (from 2026-09-01, $50+ wholesale; excludes game consoles and large appliances);"
+       "t": "Texas (from Sep 1, 2026, $50+ wholesale; excludes game consoles and large appliances);"
       }
      ]
     ],
@@ -1185,7 +1185,7 @@ export const ELECTRONICS: DeepDive = {
     [
      [
       {
-       "t": "Kansas (from 2027-07-01)."
+       "t": "Kansas (from Jul 1, 2027)."
       }
      ]
     ]
@@ -1640,7 +1640,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "manufacturers fully fund collection, transport and recycling under annual plans (since 2023-01-01) plus…"
+         "t": "manufacturers fully fund collection, transport and recycling under annual plans (since Jan 1, 2023) plus…"
         }
        ]
       ],
@@ -2710,7 +2710,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "manufacturers through electronics producer responsibility organizations (EPROs) from 2026-01-01"
+         "t": "manufacturers through electronics producer responsibility organizations (EPROs) from Jan 1, 2026"
         }
        ]
       ],
@@ -3468,7 +3468,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Federal Canada regulates cross-border movement of hazardous waste (SOR/2021-25), not take-back; the programs are provincial. Saskatchewan's new regulation took effect 2025-09-04, PEI's wider list applies from 2027-08-01, and BC adds decorations, accessories and battery-containing products in 2026–27. Mexico's scope is NOM-161's list of technological waste and appliances; the 2026 Circular Economy Law (LGEC) creates producer responsibility, but sector duties start only when rules are issued."
+     "t": "Federal Canada regulates cross-border movement of hazardous waste (SOR/2021-25), not take-back; the programs are provincial. Saskatchewan's new regulation took effect Sep 4, 2025, PEI's wider list applies from Aug 1, 2027, and BC adds decorations, accessories and battery-containing products in 2026–27. Mexico's scope is NOM-161's list of technological waste and appliances; the 2026 Circular Economy Law (LGEC) creates producer responsibility, but sector duties start only when rules are issued."
     }
    ]
   },
@@ -4658,7 +4658,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "Anhang 1a categories from 2018-08-15 (as WEEE); 0:1 take-back for very small devices (<=25 cm) at shops >=25 m2"
+         "t": "Anhang 1a categories from Aug 15, 2018 (as WEEE); 0:1 take-back for very small devices (<=25 cm) at shops >=25 m2"
         }
        ]
       ],
@@ -4796,7 +4796,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since Aug 15, 2018"
         }
        ]
       ],
@@ -4872,7 +4872,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since Aug 15, 2018"
         }
        ]
       ],
@@ -5017,7 +5017,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since Aug 15, 2018"
         }
        ]
       ],
@@ -5231,7 +5231,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since Aug 15, 2018"
         }
        ]
       ],
@@ -5300,7 +5300,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15; retail 0:1 for…"
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since Aug 15, 2018; retail 0:1 for…"
         }
        ]
       ],
@@ -5452,7 +5452,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "producers (individually or collectively); historical household WEEE (placed on market <=2005-08-13) shared…"
+         "t": "producers (individually or collectively); historical household WEEE (placed on market by Aug 13, 2005) shared…"
         }
        ]
       ],
@@ -5514,7 +5514,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since Aug 15, 2018"
         }
        ]
       ],
@@ -5735,7 +5735,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15"
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since Aug 15, 2018"
         }
        ]
       ],
@@ -5804,7 +5804,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since 2018-08-15; 0:1 for <=25 cm at…"
+         "t": "WEEE 6 categories (screens >100 cm2; large >50 cm; small/IT <=50 cm); open scope since Aug 15, 2018; 0:1 for <=25 cm at…"
         }
        ]
       ],
@@ -7378,7 +7378,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "open scope over 6 EK-2/A categories from 2024-01-01 (closed 10-category EK-1/A scope until then); 0:1 purple bins for…"
+         "t": "open scope over 6 EK-2/A categories from Jan 1, 2024 (closed 10-category EK-1/A scope until then); 0:1 purple bins for…"
         }
        ]
       ],
@@ -7508,7 +7508,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Taiwan's fees rise each year from 2027 to 2029 under the Ministry of Environment's announcement of 2026-08-05. Vietnam moved producer recycling duties to Decree 110/2026; the earlier Decree 08/2022 chapter now covers only obligation years up to 2025. India's EPR certificate prices sit in a band of 30–100% of environmental compensation, with floors of Rs 22/kg for consumer electronics and Rs 34/kg for IT equipment."
+     "t": "Taiwan's fees rise each year from 2027 to 2029 under the Ministry of Environment's announcement of Aug 5, 2026. Vietnam moved producer recycling duties to Decree 110/2026; the earlier Decree 08/2022 chapter now covers only obligation years up to 2025. India's EPR certificate prices sit in a band of 30–100% of environmental compensation, with floors of Rs 22/kg for consumer electronics and Rs 34/kg for IT equipment."
     }
    ]
   },
@@ -7707,7 +7707,7 @@ export const ELECTRONICS: DeepDive = {
       [
        [
         {
-         "t": "central government special fund ('以奖代补', 2024-2027); producer/importer fund levy stopped 2024-01-01"
+         "t": "central government special fund ('以奖代补', 2024-2027); producer/importer fund levy stopped Jan 1, 2024"
         }
        ]
       ],
@@ -17355,7 +17355,7 @@ export const ELECTRONICS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "The third part of each regime: what must happen to products once collected. \"Who may treat it\" says whether recyclers need a third-party certification (R2, e-Stewards, WEEELABEX or the EN 50625 standards), a government licence or only registration. \"Export\" says whether collected e-waste may leave the country. Targets are as the law sets them. EU members apply the directive's baseline (first table) and their rows show what they add."
+     "t": "The third part of each regime: what must happen to products once collected. \"Who may treat it\" says whether recyclers need a third-party certification (R2, e-Stewards, WEEELABEX or the EN 50625 standards), a government license or only registration. \"Export\" says whether collected e-waste may leave the country. Targets are as the law sets them. EU members apply the directive's baseline (first table) and their rows show what they add."
     }
    ]
   },
@@ -25206,11 +25206,11 @@ export const ELECTRONICS: DeepDive = {
     [
      [
       {
-       "t": "Ask your PRO or recycler where the e-waste goes.",
+       "t": "Check the scope model first, then the product.",
        "b": 1
       },
       {
-       "t": " Several markets require certified or licensed recyclers and restrict exports, so check that the recyclers behind your PRO or your own plan qualify in each market."
+       "t": " In an open-scope market such as the EU or the UK, assume anything with a plug or battery is in unless an exclusion names it. In a list market, check the exact definition: US screen-size floors run from 4 to 9 inches, and most programs cover household waste only."
       }
      ]
     ],
@@ -25228,22 +25228,11 @@ export const ELECTRONICS: DeepDive = {
     [
      [
       {
-       "t": "Check the scope model first, then the product.",
-       "b": 1
-      },
-      {
-       "t": " In an open-scope market, assume anything with a plug or battery is in unless an exclusion names it. In a list market, check the exact definition, including screen-size floors, and whether the law covers household waste only."
-      }
-     ]
-    ],
-    [
-     [
-      {
        "t": "Battery-containing products are the moving edge.",
        "b": 1
       },
       {
-       "t": " California's battery-embedded product fee, BC's new category, Germany's seller take-back of e-cigarettes and Latvia's per-piece tax all reach products that older lists left out."
+       "t": " California's battery-embedded product fee (1.5% of price, capped at $15), BC's new category, Germany's seller take-back of e-cigarettes and Latvia's €2 per-piece tax all reach products that older lists left out."
       }
      ]
     ],
@@ -25254,7 +25243,7 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": " PRO fees by weight or category (most of Europe), consumer fees at sale (California, several Canadian provinces), state fees and taxes (Hungary, Latvia, Türkiye, Russia), and per-item import levies (Ghana, Tanzania, the Bahamas). Budget each market on its own model."
+       "t": " PRO fees by weight or category (most of Europe), consumer fees at sale (California's $4 to $6 per screen device, several Canadian provinces), state fees and taxes (Hungary, Latvia, Türkiye, Russia), and per-item import levies (Ghana; Tanzania, US$1.50 for computers and phones; the Bahamas, US$5 to US$15). Budget each market on its own model."
       }
      ]
     ],
@@ -25265,7 +25254,18 @@ export const ELECTRONICS: DeepDive = {
        "b": 1
       },
       {
-       "t": " A product outside a take-back list can still fall under RoHS-type limits, and China's updated compliance catalogue applies from 2027-08-01."
+       "t": " A product outside a take-back list can still fall under RoHS-type limits, and China's updated compliance catalogue applies from Aug 1, 2027."
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Ask your PRO or recycler where the e-waste goes.",
+       "b": 1
+      },
+      {
+       "t": " Several markets require certified or licensed recyclers and restrict exports, so check that the recyclers behind your PRO or your own plan qualify in each market."
       }
      ]
     ]

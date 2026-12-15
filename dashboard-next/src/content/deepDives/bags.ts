@@ -17,7 +17,7 @@ export const BAGS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "A rule governs carryout bags in 155 of the 200 jurisdictions we checked. Outside North America, banning plastic bags is the norm. Recycled kraft paper is the one material legal for takeout almost everywhere, and the Gulf is the exception."
+     "t": "155 of the 200 markets we checked regulate carryout bags. The US is the outlier: 18 of 50 states. Recycled kraft paper is legal for takeout almost everywhere; the UAE and Quezon City ban single-use paper bags too."
     }
    ]
   },
@@ -28,11 +28,11 @@ export const BAGS: DeepDive = {
     [
      [
       {
-       "t": "Bans are global, not Western.",
+       "t": "Every African market we tracked has a bag rule on the books, full or partial.",
        "b": 1
       },
       {
-       "t": " All 23 African markets checked have a bag rule, and Kenya, Rwanda, Tanzania, Ethiopia and Morocco ban plastic bags at any thickness. Most of the Gulf, the Pacific and three Australian states do too."
+       "t": " All 23 do, and Kenya, Rwanda, Tanzania, Ethiopia and Morocco ban plastic bags at any thickness. The UAE and three Australian states ban them at any thickness too."
       }
      ]
     ],
@@ -50,7 +50,7 @@ export const BAGS: DeepDive = {
     [
      [
       {
-       "t": "Thick \"reusable\" film is on its way out.",
+       "t": "Thick \"reusable\" film is now banned too.",
        "b": 1
       },
       {
@@ -422,15 +422,7 @@ export const BAGS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "Outside North America, a bag ban is the norm, not the exception. Most of Africa, the Gulf and the Pacific ban plastic carrier bags at any thickness. Europe and the rich Asian markets mostly charge for them instead. The US is split: 11 states ban bags, 21 stop their cities from doing so."
-    }
-   ]
-  },
-  {
-   "k": "p",
-   "runs": [
-    {
-     "t": "Each table lists the rule that hits a carryout bag today and any dated change. \"Takeout\" says whether it reaches restaurants, takeout and delivery. Charges and taxes are in the next section."
+     "t": "Bans at any thickness reach 9 of 23 African markets, the UAE and three Australian states. Europe and the richer Asian markets mostly charge for bags instead. The US is the outlier: 11 states ban bags and 21 stop their cities from acting."
     }
    ]
   },
@@ -3800,7 +3792,7 @@ export const BAGS: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "EU law caps lightweight bags at 40 per person a year and leaves the method to each country. Half of the 27 ban thin plastic bags outright; the rest make customers pay for them. The next EU-wide step is Jan 1, 2030, when very lightweight bags go except for hygiene and loose food."
+     "t": "EU law caps lightweight bags at 40 per person a year and leaves the method to each country. 15 of the 27 ban thin plastic bags outright, nationally or by region; the other 12 make customers pay for them. The next EU-wide step is Jan 1, 2030, when very lightweight bags go except for hygiene and loose food."
     }
    ]
   },

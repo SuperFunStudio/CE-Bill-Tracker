@@ -18,7 +18,7 @@ export const TRANSIT: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "In Europe, pallets, drums and stretch film are moving from a cheap per-tonne fee to a reuse mandate. From Jan 1, 2030, at least 40% of transit packaging used in the EU must be reusable, and 100% for moves inside one company or one country. In most of North America, laws still exempt this packaging because it never reaches a household. The rules are set out region by region below."
+     "t": "From Jan 1, 2027, plastic transit packaging pays €281.84 a tonne in France under Citeo Pro. Wood pays €9.00. From Jan 1, 2030, at least 40% of the transit packaging used in the EU must be reusable, and 100% for moves inside one company or one country. Most of North America still exempts this packaging because it never reaches a household."
     }
    ]
   },
@@ -66,7 +66,7 @@ export const TRANSIT: DeepDive = {
        "b": 1
       },
       {
-       "t": " Spain taxes non-recycled plastic at €0.45/kg, film on imported pallets included. Most EU schemes charge 3 to 30 times as much for film as for wood. Recycled content of 35% is due in 2030, and India (10%) and Brazil (22%) already require it."
+       "t": " Spain taxes non-recycled plastic at €0.45/kg, film on imported pallets included. Most EU schemes charge 3 to 33 times as much for film as for wood. Recycled content of 35% is due in 2030, and India (10%) and Brazil (22%) already require it."
       }
      ]
     ],
@@ -9005,7 +9005,7 @@ export const TRANSIT: DeepDive = {
      "b": 1
     },
     {
-     "t": " France approved three pallet poolers as individual EPR systems through Dec 31, 2031: La Palette Rouge, IPP Logipal and a third whose name is behind a paywall ("
+     "t": " France approved three pallet poolers as individual EPR systems through Dec 31, 2031: La Palette Rouge, IPP Logipal and one more approved pooler ("
     },
     {
      "t": "arrêté of Jul 6, 2026",
@@ -9058,7 +9058,7 @@ export const TRANSIT: DeepDive = {
    "k": "p",
    "runs": [
     {
-     "t": "For B2B packaging, wood fees in euro schemes run €6–26 per tonne and steel €5–77. In most of these schemes, plastic film costs 3 to 30 times as much as wood: France's Citeo Pro charges €282 per tonne for plastic and €9 for wood. The Czech, Danish and Swedish schemes are the exception, charging as much for single-use wood as for film, or more. Reusable pallets and drums pay nothing, or pay once on first supply. Commercial tariffs sit far below household ones: Dutch flexible plastic is €1,320/t on the standard tariff and €250/t on the B2B-only tariff."
+     "t": "For B2B packaging, wood fees in euro schemes run €6–26 per tonne and steel €5–77. In most of these schemes, plastic film costs 3 to 33 times as much as wood: France's Citeo Pro charges €282 per tonne for plastic and €9 for wood. The Czech, Danish and Swedish schemes are the exception, charging as much for single-use wood as for film, or more. Reusable pallets and drums pay nothing, or pay once on first supply. Commercial tariffs sit far below household ones: Dutch flexible plastic is €1,320/t on the standard tariff and €250/t on the B2B-only tariff."
     }
    ]
   },
@@ -19988,7 +19988,7 @@ export const TRANSIT: DeepDive = {
        "b": 1
       },
       {
-       "t": " In most European B2B schemes film costs several times as much per tonne as wood or steel, and Spain taxes non-recycled film at €0.45/kg, film on imported pallets included."
+       "t": " Under Citeo Pro's 2027 rates, plastic pays 31 times what wood pays per tonne, and Spain taxes non-recycled film at €0.45/kg, film on imported pallets included."
       }
      ]
     ],

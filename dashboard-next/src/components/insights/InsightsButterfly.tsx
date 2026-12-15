@@ -5,7 +5,7 @@ import { fetchButterfly } from '@/lib/api';
 import { useBills } from '@/hooks/useBills';
 import type { ButterflyCounts, ButterflyStatus } from '@/lib/types';
 import { RegionFilter, REGION_CODES, regionLabel } from './RegionFilter';
-import { BUTTERFLY_NODES, ButterflyDiagram } from './ButterflyDiagram';
+import { BOX_STEPS, BUTTERFLY_NODES, ButterflyDiagram } from './ButterflyDiagram';
 import { ButterflyExplorer } from './ButterflyExplorer';
 import { CountrySummary } from './CountrySummary';
 import { track } from '@/lib/analytics';
@@ -73,7 +73,7 @@ function RegionSelect({ id, value, onChange, label }: { id: string; value: strin
 }
 
 const STEP_ROWS = BUTTERFLY_NODES.filter(n => !n.noSource);
-const BOX_ROWS: Array<[string, string]> = [['parts', 'Parts manufacturer · chemical restrictions'], ['service', 'Service provider · labeling']];
+const BOX_ROWS: Array<[string, string]> = BOX_STEPS.map(s => [s.id, s.long]);
 
 export function InsightsButterfly() {
   const [mode, setMode] = useState<'one' | 'compare'>('one');
@@ -156,7 +156,7 @@ export function InsightsButterfly() {
 }
 
 /** Step-by-step counts for the two jurisdictions, with the one-sided gaps called out. */
-function CompareTable({ aName, bName, a, b }: { aName: string; bName: string; a: ButterflyCounts | null; b: ButterflyCounts | null }) {
+export function CompareTable({ aName, bName, a, b }: { aName: string; bName: string; a: ButterflyCounts | null; b: ButterflyCounts | null }) {
   if (!a || !b) return null;
   const rows: Array<[string, string]> = [...STEP_ROWS.map(n => [n.id, n.name] as [string, string]), ...BOX_ROWS];
   const onlyA = rows.filter(([id]) => (a.steps[id] ?? 0) > 0 && !(b.steps[id] ?? 0)).map(([, n]) => n);

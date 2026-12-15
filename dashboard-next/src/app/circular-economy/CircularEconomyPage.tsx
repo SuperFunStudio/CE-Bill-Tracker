@@ -1,17 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { placeName } from '@/lib/billCopy';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { RefObject } from 'react';
 import { useBills } from '@/hooks/useBills';
 import { useReferralShare } from '@/hooks/useReferralShare';
 import type { BillSummary } from '@/lib/types';
-import { BillModal } from '@/components/ui/BillModal';
+import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { CheckIcon } from '@/components/ui/icons';
 import { MATERIAL_CATEGORIES, categoryMatchValues } from '@/components/bills/BillFilters';
-import { BUTTERFLY_NODES, ButterflyDiagram } from '@/components/insights/ButterflyDiagram';
-import { sgroup, tallyButterfly } from '@/components/insights/ButterflyExplorer';
+import {
+  BOX_STEPS, BUTTERFLY_NODES, ButterflyDiagram, UNPLACED_LABELS,
+  type ButterflyStepId, type ButterflyUnplacedId,
+} from '@/components/insights/ButterflyDiagram';
+import { ButterflyExplorer, sgroup, tallyButterfly } from '@/components/insights/ButterflyExplorer';
+import { CompareTable } from '@/components/insights/InsightsButterfly';
 import { RegionFilter, REGION_CODES, regionLabel } from '@/components/insights/RegionFilter';
 import { buildShareLink, captureShareLanding, trackShare } from '@/lib/ceShare';
 import { renderShareCard } from '@/lib/svgImage';
@@ -19,26 +21,29 @@ import { track } from '@/lib/analytics';
 import { formatCount } from '@/lib/format';
 
 /**
- * /circular-economy: the butterfly as a single-screen, shareable explorer. One region (or the world) on
- * the full diagram, or two regions as fingerprints with their one-sided gaps ringed in gold; a material
- * row re-scopes both. Click a step for its laws in a side panel (a bottom sheet on phones). The page
- * itself never scrolls: only the panel and the material row do.
+ * /circular-economy: the butterfly as a shareable explorer. It works like the Insights country view
+ * (the same ButterflyExplorer: select a stage to zoom into its laws by region, then by country or state,
+ * then a dot to read the law; the breadcrumb or "Zoom out" steps back), and adds what a share needs:
+ * a material filter, a one-line headline, a Reset, and the view kept in the URL.
  *
- * Everything is tallied in the browser from the CDN bill snapshot (it carries butterfly_steps and
- * material_categories), so every filter is instant and the counts match the Insights explorer exactly.
- * The view lives in the URL, which is what makes a share land on the same picture. See lib/ceShare for
- * how shares are tagged so the loop's viral coefficient can be read in GA.
+ * Compare mode is the Insights comparison too: two fingerprints, with each one-sided step ringed, and
+ * the step table under them.
+ *
+ * Counts are tallied in the browser from the CDN bill snapshot (it carries butterfly_steps and
+ * material_categories), so every filter is instant and the counts match Insights exactly. See
+ * lib/ceShare for how shares are tagged so the loop's viral coefficient can be read in GA.
  */
 
 type Mode = 'one' | 'compare';
 type Status = 'enacted' | 'all';
+type StepId = ButterflyStepId | ButterflyUnplacedId;
 
-// The 14 steps a law can sit on (Share has no law anywhere and Biogas is out of scope by design).
+// The steps a law can sit on (Share has no law anywhere and Biogas is out of scope by design).
 const COUNTED: Array<[string, string]> = [
   ...BUTTERFLY_NODES.filter(n => !n.noSource).map(n => [n.id, n.name] as [string, string]),
-  ['parts', 'Chemical restrictions'],
-  ['service', 'Labeling'],
+  ...BOX_STEPS.map(s => [s.id, s.name] as [string, string]),
 ];
+const OPENABLE = new Set<string>([...COUNTED.map(([k]) => k), ...Object.keys(UNPLACED_LABELS)]);
 const stepName = (id: string) => COUNTED.find(([k]) => k === id)?.[1] ?? id;
 const materialLabel = (m: string) => {
   const s = m.replace(/_/g, ' ');
@@ -50,17 +55,8 @@ const scopeName = (codes: string[]) =>
   !codes.length ? 'Every region' : codes.length <= 2 ? codes.map(regionLabel).join(' + ') : `${codes.length} regions`;
 const isMobile = () => typeof navigator !== 'undefined' && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
 
-function useSize(ref: RefObject<HTMLElement>) {
-  const [size, setSize] = useState({ w: 1000, h: 600 });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setSize({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) }));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return size;
-}
+const DEFAULT_A = 'FR';
+const DEFAULT_B = 'US';
 
 function Seg<T extends string>({ value, options, onChange, label }: {
   value: T; options: Array<[T, string]>; onChange: (v: T) => void; label: string;
@@ -80,8 +76,8 @@ function Seg<T extends string>({ value, options, onChange, label }: {
 
 function RegionSelect({ id, value, onChange, label }: { id: string; value: string; onChange: (v: string) => void; label: string }) {
   return (
-    <label htmlFor={id} className="flex items-center">
-      <span className="sr-only">{label}</span>
+    <label htmlFor={id} className="flex items-center gap-2 text-sm">
+      <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">{label}</span>
       <select id={id} value={value} onChange={e => onChange(e.target.value)}
         className="h-8 max-w-[11rem] rounded-md border border-rule bg-raised px-2 text-sm text-ink">
         {REGION_CODES.map(c => <option key={c} value={c}>{regionLabel(c)}</option>)}
@@ -93,21 +89,22 @@ function RegionSelect({ id, value, onChange, label }: { id: string; value: strin
 export default function CircularEconomyPage() {
   const [mode, setMode] = useState<Mode>('one');
   const [regions, setRegions] = useState<string[]>([]);
-  const [a, setA] = useState('FR');
-  const [b, setB] = useState('US');
+  const [a, setA] = useState(DEFAULT_A);
+  const [b, setB] = useState(DEFAULT_B);
   const [material, setMaterial] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('enacted');
-  const [step, setStep] = useState<string | null>(null);
-  const [open, setOpen] = useState<BillSummary | null>(null);
+  // The explorer's open step, mirrored here only so the URL (and a share) carries it.
+  const [step, setStep] = useState<StepId | null>(null);
+  const [initialStep, setInitialStep] = useState<StepId | null>(null);
+  // Bumped by Reset: remounts the explorer, which drops its zoom, in-stage status and search.
+  const [explorerKey, setExplorerKey] = useState(0);
   const [urlReady, setUrlReady] = useState(false);
   const [copied, setCopied] = useState(false);
   const [busyImage, setBusyImage] = useState(false);
 
-  const stageRef = useRef<HTMLDivElement>(null);
   const oneRef = useRef<HTMLDivElement>(null);
   const aRef = useRef<HTMLDivElement>(null);
   const bRef = useRef<HTMLDivElement>(null);
-  const stage = useSize(stageRef as RefObject<HTMLElement>);
 
   const { link: refLink } = useReferralShare('ce_map');
   const refCode = useMemo(() => {
@@ -120,8 +117,8 @@ export default function CircularEconomyPage() {
     const known = (c: string | null) => (c && REGION_CODES.includes(c.toUpperCase()) ? c.toUpperCase() : null);
     if (p.get('a') || p.get('b')) {
       setMode('compare');
-      setA(known(p.get('a')) ?? 'FR');
-      setB(known(p.get('b')) ?? 'US');
+      setA(known(p.get('a')) ?? DEFAULT_A);
+      setB(known(p.get('b')) ?? DEFAULT_B);
     } else if (p.get('r')) {
       setRegions(p.get('r')!.split(',').map(known).filter((c): c is string => !!c));
     }
@@ -129,7 +126,11 @@ export default function CircularEconomyPage() {
     if (m && MATERIAL_CATEGORIES.includes(m)) setMaterial(m);
     if (p.get('s') === 'all') setStatus('all');
     const st = p.get('step');
-    if (st && COUNTED.some(([k]) => k === st)) setStep(st);
+    if (st && OPENABLE.has(st) && !p.get('a') && !p.get('b')) {
+      setStep(st as StepId);
+      setInitialStep(st as StepId);
+      setExplorerKey(k => k + 1);  // the explorer reads initialStep on mount
+    }
     captureShareLanding();
     setUrlReady(true);
   }, []);
@@ -140,7 +141,7 @@ export default function CircularEconomyPage() {
     else if (regions.length) p.set('r', regions.join(','));
     if (material) p.set('m', material);
     if (status === 'all') p.set('s', 'all');
-    if (step) p.set('step', step);
+    if (step && mode === 'one') p.set('step', step);
     return p;
   };
 
@@ -156,9 +157,17 @@ export default function CircularEconomyPage() {
 
   const { data: all } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
 
-  const statusOk = (x: BillSummary) => status === 'all' || sgroup(x) === 'enacted';
   const matSet = useMemo(() => (material ? new Set(categoryMatchValues(material)) : null), [material]);
   const matOk = (x: BillSummary) => !matSet || (x.material_categories ?? []).some(m => matSet.has(m as string));
+  const statusOk = (x: BillSummary) => status === 'all' || sgroup(x) === 'enacted';
+
+  // Region + material scope, every status: the explorer applies the status itself (baseStatus), so its
+  // in-stage status chips can still narrow within it.
+  const oneBills = useMemo(() => {
+    if (!all) return null;
+    return all.filter(x => (!regions.length || regions.includes(x.region)) && matOk(x));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [all, regions, matSet]);
 
   // Status + region scope before the material filter: the material row counts against it.
   const base = useMemo(() => {
@@ -190,6 +199,7 @@ export default function CircularEconomyPage() {
   const gaps = (c: ReturnType<typeof tallyButterfly> | null) => COUNTED.filter(([id]) => !(c?.steps[id] ?? 0)).map(([id]) => id);
   const onlyA = useMemo(() => covered(aCounts).filter(id => !(bCounts?.steps[id] ?? 0)), [aCounts, bCounts]);
   const onlyB = useMemo(() => covered(bCounts).filter(id => !(aCounts?.steps[id] ?? 0)), [aCounts, bCounts]);
+  const highlight = useMemo(() => new Set([...onlyA, ...onlyB]), [onlyA, onlyB]);
 
   const noun = status === 'enacted' ? 'laws in force' : 'laws and bills';
   const on = material ? ` on ${materialLabel(material).toLowerCase()}` : '';
@@ -204,14 +214,24 @@ export default function CircularEconomyPage() {
         ? `${formatCount(counts.total)} ${noun}${on} cover ${covered(counts).length} of ${COUNTED.length} circular-economy categories.`
         : `No ${noun}${on} yet: every category is a gap.`;
 
+  // What Reset would undo: every filter, plus an open stage.
+  const changed = (mode !== 'one' ? 1 : 0) + (regions.length ? 1 : 0) + (material ? 1 : 0) + (status !== 'enacted' ? 1 : 0)
+    + (mode === 'compare' && (a !== DEFAULT_A || b !== DEFAULT_B) ? 1 : 0);
+  const canReset = changed > 0 || !!step;
+
   // ── actions ──
   const pick = <T,>(set: (v: T) => void, kind: string, value: T, label?: string) => {
     set(value);
     track('ce_map_filter', { filter_kind: kind, filter_value: label ?? String(value ?? 'all') });
   };
-  const clickStep = (id: string) => {
-    setStep(s => (s === id ? null : id));
-    track('ce_map_step', { step: id, view_mode: mode });
+  const reset = () => {
+    setMode('one'); setRegions([]); setA(DEFAULT_A); setB(DEFAULT_B); setMaterial(null); setStatus('enacted');
+    setStep(null); setInitialStep(null); setExplorerKey(k => k + 1);
+    track('ce_map_reset', { filters: changed, had_step: !!step });
+  };
+  const onStepChange = (id: StepId | null) => {
+    setStep(id);
+    if (id) track('ce_map_step', { step: id, view_mode: mode });
   };
   const shareCtx = () => ({ view_mode: mode, material: material ?? 'all', status, has_step: !!step });
 
@@ -271,69 +291,47 @@ export default function CircularEconomyPage() {
     }
   }
 
-  // ── step panel ──
-  const panelGroups = useMemo(() => {
-    if (!step || !scoped) return [];
-    const at = (xs: BillSummary[]) => xs.filter(x => x.butterfly_steps?.includes(step))
-      .sort((x, y) => (sgroup(x) === 'enacted' ? 0 : 1) - (sgroup(y) === 'enacted' ? 0 : 1)
-        || (y.last_action_date ?? y.status_date ?? '').localeCompare(x.last_action_date ?? x.status_date ?? ''));
-    return mode === 'compare'
-      ? [{ name: regionLabel(a), bills: at(aBills) }, { name: regionLabel(b), bills: at(bBills) }]
-      : [{ name: '', bills: at(scoped) }];
-  }, [step, scoped, mode, a, b, aBills, bBills]);
-  const places = useMemo(() => {
-    if (mode === 'compare' || !panelGroups[0]) return [];
-    const m = new Map<string, number>();
-    for (const x of panelGroups[0].bills) {
-      const k = x.region === 'US' && regions.length === 1 && regions[0] === 'US' ? (x.state?.split('-')[0] || 'US') : regionLabel(x.region);
-      m.set(k, (m.get(k) ?? 0) + 1);
-    }
-    return [...m].sort((x, y) => y[1] - x[1]).slice(0, 6);
-  }, [panelGroups, mode, regions]);
-
-  const narrow = stage.w < 640;
-  const highlight = useMemo(() => new Set([...onlyA, ...onlyB]), [onlyA, onlyB]);
-
   return (
-    <div className="flex h-[100dvh] flex-col overflow-hidden bg-bg text-ink">
-      {/* Slim header: the brand, the page, and the two share actions. */}
-      <header className="flex items-center gap-2 border-b border-rule px-4 py-2">
-        <Link href="/" className="shrink-0 font-serif text-base font-semibold text-ink hover:text-[rgb(var(--green-accent))]">Atlas Circular</Link>
-        <span className="hidden text-ink-subtle sm:inline" aria-hidden>/</span>
-        {/* Phones: the headline row names the scope; the title stays for assistive tech. */}
-        <h1 className="sr-only min-w-0 truncate font-serif text-base sm:not-sr-only sm:text-lg">Circular Economy Policies</h1>
+    <div className="page py-10 space-y-6">
+      <GazetteHeader
+        title="Circular Economy Policies"
+        subtitle="Where each region's law sits on the circular economy, by material. Select a stage to see its laws, or compare two regions."
+      />
+
+      {/* Scope: mode, status, region(s). Same controls, same order, as the Insights country view. */}
+      <div className="flex flex-wrap items-center gap-3">
+        <Seg label="View" value={mode} onChange={v => pick(setMode, 'mode', v)} options={[['one', 'One region'], ['compare', 'Compare two']]} />
+        <Seg label="Status" value={status} onChange={v => pick(setStatus, 'status', v)} options={[['enacted', 'In force'], ['all', 'All bills']]} />
+        {mode === 'one' ? (
+          <RegionFilter selected={regions} variant="toolbar" onChange={v => pick(setRegions, 'regions', v, v.join(',') || 'all')} />
+        ) : (
+          <div className="flex items-center gap-2">
+            <RegionSelect id="ce-a" label="A" value={a} onChange={v => pick(setA, 'region_a', v)} />
+            <button type="button" aria-label="Swap the two regions" onClick={() => { setA(b); setB(a); track('ce_map_filter', { filter_kind: 'swap', filter_value: '' }); }}
+              className="h-8 rounded-md px-1.5 text-ink-subtle hover:bg-surface hover:text-ink">⇄</button>
+            <RegionSelect id="ce-b" label="B" value={b} onChange={v => pick(setB, 'region_b', v)} />
+          </div>
+        )}
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          <button type="button" onClick={onShare}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-ink px-3 text-sm font-medium text-bg hover:opacity-90">
-            {copied ? <CheckIcon /> : null}{copied ? 'Link copied' : 'Share this view'}
+          {/* Reset, as on Explore: one click back to the whole world, in force, every material, zoomed out. */}
+          <button type="button" onClick={reset} disabled={!canReset}
+            className="rounded border border-rule px-3 py-1 text-meta text-ink-muted transition-colors hover:border-ink hover:text-ink disabled:opacity-40 disabled:hover:border-rule disabled:hover:text-ink-muted">
+            Reset{changed ? ` (${changed})` : ''}
           </button>
           <button type="button" onClick={onImage} disabled={busyImage} aria-label="Download this view as an image"
             className="hidden h-8 items-center rounded-md border border-rule px-3 text-sm text-ink-muted hover:text-ink disabled:opacity-50 sm:inline-flex">
             {busyImage ? 'Rendering…' : 'Image'}
           </button>
-          <Link href="/" onClick={() => track('ce_map_exit', { target: 'explore' })}
-            className="hidden text-sm text-[rgb(var(--green-accent))] hover:underline lg:inline">Explore every law →</Link>
+          <button type="button" onClick={onShare}
+            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-action px-3 text-sm font-semibold text-on-action hover:bg-action-hover">
+            {copied ? <CheckIcon /> : null}{copied ? 'Link copied' : 'Share this view'}
+          </button>
         </div>
-      </header>
-
-      {/* Scope: mode, region(s), status. */}
-      <div className="flex flex-wrap items-center gap-2 px-4 pt-2">
-        <Seg label="View" value={mode} onChange={v => pick(setMode, 'mode', v)} options={[['one', 'Explore'], ['compare', 'Compare two']]} />
-        {mode === 'one' ? (
-          <RegionFilter selected={regions} variant="toolbar" onChange={v => pick(setRegions, 'regions', v, v.join(',') || 'all')} />
-        ) : (
-          <div className="flex items-center gap-1">
-            <RegionSelect id="ce-a" label="First region" value={a} onChange={v => pick(setA, 'region_a', v)} />
-            <button type="button" aria-label="Swap the two regions" onClick={() => { setA(b); setB(a); track('ce_map_filter', { filter_kind: 'swap', filter_value: '' }); }}
-              className="h-8 rounded-md px-1.5 text-ink-subtle hover:bg-surface hover:text-ink">⇄</button>
-            <RegionSelect id="ce-b" label="Second region" value={b} onChange={v => pick(setB, 'region_b', v)} />
-          </div>
-        )}
-        <Seg label="Status" value={status} onChange={v => pick(setStatus, 'status', v)} options={[['enacted', 'In force'], ['all', 'Incl. bills']]} />
       </div>
 
-      {/* Material row: one at a time, so the diagram answers "what about plastics?" cleanly. */}
-      <div role="group" aria-label="Material" className="flex shrink-0 gap-1.5 overflow-x-auto px-4 py-2 [scrollbar-width:none]">
+      {/* Material row: one at a time, so the diagram answers "what about plastics?" cleanly. One row
+          that scrolls sideways, busiest first, so the 30-odd materials don't push the diagram down. */}
+      <div role="group" aria-label="Material" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]">
         {[{ m: null as string | null, n: base?.length ?? 0 }, ...materials].map(({ m, n }) => {
           const active = material === m;
           return (
@@ -347,110 +345,60 @@ export default function CircularEconomyPage() {
       </div>
 
       {/* The headline: the sentence a share carries. */}
-      <div className="px-4 pb-1">
-        <p className="font-serif text-lg leading-snug sm:text-xl">
+      <div>
+        <p className="font-serif text-lg leading-snug text-ink sm:text-xl">
           <span className="text-ink-subtle">{title}: </span>{headline}
         </p>
-        <p className="mt-0.5 truncate text-xs text-ink-muted">
-          {mode === 'compare'
-            ? <>Only {regionLabel(a)}: {onlyA.length ? listNames(onlyA) : 'none'} · Only {regionLabel(b)}: {onlyB.length ? listNames(onlyB) : 'none'} {highlight.size > 0 && <span className="text-ink-subtle">(ringed in gold)</span>}</>
-            : counts && <>Gaps: {gaps(counts).length ? listNames(gaps(counts), 4) : 'none'}. Select a category to see its laws.</>}
-        </p>
-      </div>
-
-      {/* Stage: fills what's left of the screen. */}
-      <div className="relative flex min-h-0 flex-1 gap-3 px-4 pb-2">
-        <div ref={stageRef} className="min-h-0 min-w-0 flex-1">
-          {mode === 'one' ? (
-            <div ref={oneRef} className="h-full">
-              <ButterflyDiagram counts={counts} fit compact={narrow} unit={noun} selected={step} onStepClick={id => clickStep(id)}
-                haloColor="var(--bg-primary)" ariaLabel={`Circular economy policies: ${title}`} />
-            </div>
-          ) : (
-            <div className="grid h-full grid-rows-2 gap-2 md:grid-cols-2 md:grid-rows-1">
-              {([[a, aCounts, aRef, aBills], [b, bCounts, bRef, bBills]] as const).map(([code, c, ref, xs], i) => (
-                <div key={i} className="flex min-h-0 flex-col rounded-lg border border-rule p-2">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h2 className="truncate font-serif text-base">{regionLabel(code)}</h2>
-                    <span className="shrink-0 text-xs text-ink-subtle">
-                      <span className="font-mono text-ink">{covered(c).length}/{COUNTED.length}</span> steps · <span className="font-mono">{formatCount(xs.length)}</span> {noun}
-                    </span>
-                  </div>
-                  <div ref={ref} className="min-h-0 flex-1">
-                    <ButterflyDiagram counts={c} fit compact unit={noun} selected={step} highlight={highlight}
-                      onStepClick={id => clickStep(id)} haloColor="var(--bg-primary)" ariaLabel={`Coverage fingerprint for ${regionLabel(code)}`} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {step && (
-          <aside aria-label={`${stepName(step)}: laws`}
-            className="absolute inset-x-0 bottom-0 z-20 flex max-h-[62%] flex-col rounded-t-xl border border-rule bg-raised shadow-pop md:static md:z-auto md:max-h-none md:w-80 md:shrink-0 md:rounded-lg md:shadow-none">
-            <div className="flex items-start justify-between gap-2 border-b border-rule px-3 py-2">
-              <div>
-                <h2 className="font-serif text-lg leading-tight">{stepName(step)}</h2>
-                <p className="text-xs text-ink-subtle">
-                  {panelGroups.map(g => `${g.name ? `${g.name} ` : ''}${formatCount(g.bills.length)}`).join(' · ')} {noun}{on}
-                </p>
-              </div>
-              <button type="button" onClick={() => setStep(null)} aria-label="Close" className="rounded px-2 text-lg text-ink-subtle hover:text-ink">×</button>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2">
-              {places.length > 1 && (
-                <ul className="mb-3 space-y-1">
-                  {places.map(([name, n]) => (
-                    <li key={name} className="flex items-center gap-2 text-xs">
-                      <span className="w-24 shrink-0 truncate text-ink-muted">{name}</span>
-                      <span className="h-2 rounded-sm bg-rose" style={{ width: `${(n / places[0][1]) * 100}%`, maxWidth: '9rem' }} />
-                      <span className="font-mono text-ink-subtle">{n}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {panelGroups.map(g => (
-                <div key={g.name} className="mb-3">
-                  {g.name && <h3 className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">{g.name}</h3>}
-                  {!g.bills.length && <p className="text-sm text-ink-subtle">None: a gap.</p>}
-                  <ul className="divide-y divide-rule">
-                    {g.bills.slice(0, 60).map(x => (
-                      <li key={x.id}>
-                        <button type="button" onClick={() => { setOpen(x); track('ce_map_bill_open', { step }); }}
-                          className="w-full py-1.5 text-left text-sm hover:text-[rgb(var(--green-accent))]">
-                          <span className="line-clamp-2">{x.title}</span>
-                          <span className="block font-mono text-xs text-ink-subtle">
-                            {placeName(x.region, x.state)} · {x.bill_number} · {sgroup(x) === 'enacted' ? 'In force' : sgroup(x) === 'ended' ? 'Ended' : 'Pending'}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  {g.bills.length > 60 && (
-                    <Link href="/" className="mt-1 block text-xs text-[rgb(var(--green-accent))] hover:underline">
-                      {formatCount(g.bills.length - 60)} more in the full explorer →
-                    </Link>
-                  )}
-                </div>
-              ))}
-            </div>
-          </aside>
+        {mode === 'one' && counts && (
+          <p className="mt-1 text-sm text-ink-muted">Gaps: {gaps(counts).length ? listNames(gaps(counts), 4) : 'none'}.</p>
         )}
       </div>
 
-      {/* Legend + credit. */}
-      <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-rule px-4 py-1.5 text-xs text-ink-subtle">
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-technical" />Technical cycle</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-biological" />Biological cycle</span>
-        <span>Number = laws on that step · Hatched = no law</span>
-        <span className="ml-auto hidden sm:inline">
-          After the <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer" className="hover:underline">Ellen MacArthur Foundation butterfly</a>
-          {' · '}<Link href="/methodology/" className="hover:underline">How categories are assigned</Link>
-        </span>
-      </footer>
+      {mode === 'one' ? (
+        <div ref={oneRef}>
+          <ButterflyExplorer
+            key={explorerKey}
+            bills={oneBills}
+            groupByCountry={regions.length > 0}
+            baseStatus={status === 'enacted' ? 'enacted' : 'all'}
+            haloColor="var(--bg-secondary)"
+            unit={noun}
+            initialStep={initialStep}
+            onStepChange={onStepChange}
+          />
+        </div>
+      ) : (
+        <div className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-2">
+            {([[a, aCounts, aRef, aBills], [b, bCounts, bRef, bBills]] as const).map(([code, c, ref, xs], i) => (
+              <div key={i} className="rounded-lg border border-rule bg-bg p-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-serif text-lg text-ink">{regionLabel(code)}</h3>
+                  <span className="text-xs text-ink-subtle">
+                    <span className="font-mono text-ink">{covered(c).length}/{COUNTED.length}</span> categories · <span className="font-mono">{formatCount(xs.length)}</span> {noun}
+                  </span>
+                </div>
+                <div ref={ref}>
+                  <ButterflyDiagram counts={c} compact unit={noun} highlight={highlight} ariaLabel={`Coverage fingerprint for ${regionLabel(code)}`} />
+                </div>
+              </div>
+            ))}
+          </div>
+          {highlight.size > 0 && (
+            <p className="text-xs text-ink-subtle">Dashed rings mark the categories only one of the two covers.</p>
+          )}
+          <CompareTable aName={regionLabel(a)} bName={regionLabel(b)} a={aCounts} b={bCounts} />
+        </div>
+      )}
 
-      <BillModal bill={open} onClose={() => setOpen(null)} />
+      <p className="text-xs leading-relaxed text-ink-subtle">
+        Mapped to the{' '}
+        <a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener noreferrer"
+          className="text-action hover:underline">Ellen MacArthur Foundation&apos;s butterfly diagram</a>: technical cycle on the
+        right, biological cycle on the left. The number on each stage is its count; hatched or dashed means none found. One law
+        can sit on several stages. <Link href="/methodology/" className="text-action hover:underline">How stages are assigned</Link>
+        {' · '}<Link href="/" onClick={() => track('ce_map_exit', { target: 'explore' })} className="text-action hover:underline">Explore every law</Link>
+      </p>
     </div>
   );
 }

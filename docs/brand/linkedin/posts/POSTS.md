@@ -2,7 +2,9 @@
 
 Voice: docs/brand/copywriting-guide.md v2 (Ogilvy × Trott, 4-beat posts, Skeptic Test).
 One image per post (card-*.png, 4:5 portrait). Facts match the live dive pages as of Dec 14, 2026.
-Rebuild the images with `python docs/brand/linkedin/posts/build_cards.py`.
+Every card comes in dark (card-<name>.png) and light (card-<name>-light.png). Pick one per post; keep a
+run of posts in the same theme so the page grid reads as a set.
+Rebuild the images with `python docs/brand/linkedin/posts/build_cards.py` (or name cards: `... butterfly`).
 
 Order: intro first (pin it), then one dive a week: cups, bags, transit, electronics.
 LinkedIn has no bold, so every proof line starts with its date or country.
@@ -123,3 +125,28 @@ Packaging and electronics deep dives: up to 200 jurisdictions, every row sourced
 Comment DESIGN for the password.
 
 #CircularEconomyAct #EPR #PPWR #Ecodesign
+
+---
+
+## 7. The butterfly · card-butterfly.png / card-butterfly-light.png
+
+**Before posting:** rebuild the card (`build_cards.py butterfly`). It reads live counts from the prod API,
+so the numbers below can move; update the post text to match what the card prints. Once the new
+Product manufacturer step (`design`) is deployed, the card also prints its count. Until then the box
+reads "design rules" with no number. Counts are measures in force, amendments included (Methodology's
+1,064 counts distinct laws), so the post says "measures", never "laws". Counts as of Dec 15, 2026.
+
+872 measures in force cover take-back. 97 cover repair.
+
+Most circular-economy law starts when a product is thrown away.
+Very little keeps it in use. Nothing covers sharing.
+
+→ Take-back (EPR collection): 872 measures in force
+→ Recycled content: 251. Recycling targets: 237.
+→ Repair: 97. Reuse: 74.
+→ Sharing: 0. Not one measure we track covers it.
+
+1,420 measures in force, mapped to the Ellen MacArthur Foundation's butterfly.
+atlascircular.com/methodology
+
+#CircularEconomy #EPR #RightToRepair #Reuse

@@ -27,9 +27,10 @@ import Link from 'next/link';
 // '/insights' hosts the Regions selector inside its Momentum panel — the only tab whose charts read it.
 // Site-wide, it hovered above a dozen visualizations and changed three of them.
 // '/estimate' is a client deliverable: a standalone document with its own wordmark header that prints
-// cleanly, so it gets none of the site chrome either.
-const FOCUS_ROUTES = ['/circular-economy', '/estimate'];
-const REGION_BAR_HIDDEN = ['/', '/compliance', '/federal', '/studio', '/ask', '/work-with-us', '/pricing', '/methodology', '/insights'];
+// cleanly, so it gets none of the site chrome either. ('/circular-economy' was bare too, as a single
+// screen; 2026-12-15 it moved into the site chrome, branded like Insights, and has its own region picker.)
+const FOCUS_ROUTES = ['/estimate'];
+const REGION_BAR_HIDDEN = ['/', '/compliance', '/federal', '/studio', '/ask', '/work-with-us', '/pricing', '/methodology', '/insights', '/circular-economy'];
 
 /** What a non-admin sees on an archived page in the doors layout (lib/doors ARCHIVED_PREFIXES). */
 function ArchivedNotice() {

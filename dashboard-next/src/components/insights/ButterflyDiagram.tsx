@@ -21,7 +21,7 @@ import { BUTTERFLY_ICONS } from './butterflyIcons';
 
 export type ButterflyStepId =
   | 'maintain' | 'share' | 'reuse' | 'refurb' | 'recycle' | 'content' | 'collect' | 'leak'
-  | 'parts' | 'service' | 'compost' | 'extract' | 'cascade' | 'regen' | 'farm' | 'biogas';
+  | 'parts' | 'design' | 'service' | 'compost' | 'extract' | 'cascade' | 'regen' | 'farm' | 'biogas';
 
 type Wing = 'tech' | 'bio' | 'out';
 type Side = 'right' | 'left' | 'above' | 'below';
@@ -61,8 +61,16 @@ export const BUTTERFLY_NODES: NodeSpec[] = [
 
 const BOXES: Array<{ y: number; title: string; step: ButterflyStepId | null; caption: string; icon: string }> = [
   { y: 46, title: 'Parts manufacturer', step: 'parts', caption: ' chemical restrictions', icon: 'factory' },
-  { y: 136, title: 'Product manufacturer', step: null, caption: 'eco-modulated fees · inside EPR', icon: 'package' },
+  { y: 136, title: 'Product manufacturer', step: 'design', caption: ' design rules · eco-modulated fees', icon: 'package' },
   { y: 226, title: 'Service provider', step: 'service', caption: ' labeling rules', icon: 'store' },
+];
+
+/** The three centre-column boxes as steps: short names (panels, breadcrumbs) and the box-qualified
+ *  names (compare tables). One list, so every surface that names them agrees. */
+export const BOX_STEPS: Array<{ id: ButterflyStepId; name: string; long: string }> = [
+  { id: 'parts', name: 'Chemical restrictions', long: 'Parts manufacturer · chemical restrictions' },
+  { id: 'design', name: 'Product design', long: 'Product manufacturer · design rules' },
+  { id: 'service', name: 'Labeling', long: 'Service provider · labeling' },
 ];
 
 // Colours (DESIGN.md §7.2): the technical cycle is the quiet slate --atlas-cycle-technical, never the
@@ -170,7 +178,7 @@ export function ButterflyDiagram({
 
   return (
     <svg
-      viewBox={compact ? '90 20 1080 745' : '0 0 1300 760'}
+      viewBox={compact ? '90 20 1080 745' : '0 0 1320 760'}
       className={className}
       role="img"
       aria-label={ariaLabel ?? 'Circular economy butterfly diagram with law counts per stage'}
@@ -215,12 +223,14 @@ export function ButterflyDiagram({
       {/* The centre column: three boxes and the flows between them. */}
       {BOXES.map((b, i) => {
         const n = b.step ? get(b.step) : 0;
+        // A box with no law in scope reads as a gap, like a hatched node: dashed and not clickable.
+        const empty = !!b.step && n === 0 && !!counts;
         return (
           <g key={b.title} {...(b.step && onStepClick && n > 0 ? stepHandlers(b.step) : {})}>
             <rect x={BOX.x} y={b.y} width={BOX.w} height={BOX.h} rx={27} fill="var(--bg-primary)"
-              stroke={b.step && selected === b.step ? 'var(--text-primary)' : b.step && highlight?.has(b.step) ? RING : 'var(--border-default)'}
-              strokeWidth={b.step && (selected === b.step || highlight?.has(b.step)) ? 3.5 : 1}
-              strokeDasharray={b.step && selected !== b.step && highlight?.has(b.step) ? '7 4' : undefined} />
+              stroke={b.step && selected === b.step ? 'var(--text-primary)' : b.step && highlight?.has(b.step) ? RING : empty ? 'var(--atlas-border-control)' : 'var(--border-default)'}
+              strokeWidth={b.step && (selected === b.step || highlight?.has(b.step)) ? 3.5 : empty ? 1.5 : 1}
+              strokeDasharray={b.step && selected !== b.step && highlight?.has(b.step) ? '7 4' : empty ? '4 4' : undefined} />
             {b.step && <title>{`${b.title}: ${fmt(n)} ${unit}${b.caption}`}</title>}
             {compact ? (
               <>

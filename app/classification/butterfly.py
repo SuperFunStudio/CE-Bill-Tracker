@@ -21,6 +21,9 @@ Decisions baked in (Kenny, 2026-10-23; see docs/METHODOLOGY_CE_DIAGRAM_PLAN.md):
     decommissioning law.
   * Waste-to-energy is the out-of-scope energy_recovery bucket, never a step.
   * Share has no source: no sharing / product-as-a-service law was found in or out of scope.
+  * Product manufacturer (`design`, added 2026-12-15): rules on how a product is designed. Placed by an
+    eco-modulated fee or a digital product passport in the extraction, or by an ecodesign /
+    repairability-index / recyclability-standard keyword. Before this the box was drawn with no count.
 """
 from __future__ import annotations
 
@@ -55,6 +58,9 @@ KEYWORD_STEPS: dict[str, re.Pattern] = {k: re.compile(v, re.I) for k, v in {
     "refurb": r"refurbish|remanufactur|recondition|repurpos|upcycl|second[- ]life",
     "share": r"shar(e|ing) (economy|platform|scheme)|product[- ]as[- ]a[- ]service|lending librar|tool librar",
     "compost": r"compost|anaerobic digest|biomethane|food scraps?|organic waste",
+    "design": r"eco-?design|écoconception|eco-?modulat|design for (recycl|repair|disassembl|reuse)"
+              r"|recyclab(le|ility) (design|criteria|requirement|standard)|digital product passport"
+              r"|repairability index|indice de réparabilité|durability index|indice de durabilité",
 }.items()}
 _NOT_FARM = re.compile(r"(wind|solar|energy|server) farm", re.I)
 _REPAIR = re.compile(r"repair", re.I)
@@ -96,6 +102,9 @@ def remanufacturing_evidence(details: Mapping | None) -> str | None:
 
 def _extraction_steps(details: Mapping | None) -> dict[str, str]:
     out: dict[str, str] = {}
+    # Product design: fees that vary with design, or a passport the manufacturer must issue.
+    if _present(_env(details, "eco_modulation")) or _present(_env(details, "digital_product_passport")):
+        out["design"] = "extraction"
     if remanufacturing_evidence(details):
         out["refurb"] = "extraction"
     if _present(_env(details, "recycled_content")):

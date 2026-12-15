@@ -6,7 +6,7 @@ import type { BillSummary, ButterflyCounts } from '@/lib/types';
 import { BillModal } from '@/components/ui/BillModal';
 import { regionLabel } from './RegionFilter';
 import {
-  BUTTERFLY_NODES, ButterflyDiagram, ButterflyUnplaced, UNPLACED_LABELS,
+  BOX_STEPS, BUTTERFLY_NODES, ButterflyDiagram, ButterflyUnplaced, UNPLACED_LABELS,
   type ButterflyStepId, type ButterflyUnplacedId,
 } from './ButterflyDiagram';
 import { track } from '@/lib/analytics';
@@ -128,6 +128,9 @@ export function ButterflyExplorer({
   groupByCountry = false,
   baseStatus = 'all',
   haloColor = 'var(--bg-secondary)',
+  unit = 'laws and bills',
+  initialStep = null,
+  onStepChange,
 }: {
   /** The in-scope bills to draw (already region-filtered by the caller). null while loading. */
   bills: BillSummary[] | null;
@@ -136,8 +139,15 @@ export function ButterflyExplorer({
   /** The caller's status scope for the diagram counts ('enacted' on Insights by default). */
   baseStatus?: Status;
   haloColor?: string;
+  /** Noun for the diagram's tooltips. */
+  unit?: string;
+  /** Open on this step (a shared link). Read on mount only. */
+  initialStep?: ButterflyStepId | ButterflyUnplacedId | null;
+  /** Told whenever the open step changes (null = zoomed all the way out), so a caller can keep it in the URL. */
+  onStepChange?: (id: ButterflyStepId | ButterflyUnplacedId | null) => void;
 }) {
-  const [step, setStep] = useState<ButterflyStepId | ButterflyUnplacedId | null>(null);
+  const [step, setStepState] = useState<ButterflyStepId | ButterflyUnplacedId | null>(initialStep);
+  const setStep = (id: ButterflyStepId | ButterflyUnplacedId | null) => { setStepState(id); onStepChange?.(id); };
   const catColor = categoryColor(step);
   const [fam, setFam] = useState<string | null>(null);
   const [jur, setJur] = useState<string | null>(null);
@@ -192,7 +202,7 @@ export function ButterflyExplorer({
   const dot = level === 1 ? 4.8 : 6.4;
   const stepName = !step ? ''
     : isUnplaced(step) ? UNPLACED_LABELS[step]
-    : BUTTERFLY_NODES.find(n => n.id === step)?.name ?? (step === 'parts' ? 'Chemical restrictions' : 'Labeling');
+    : BUTTERFLY_NODES.find(n => n.id === step)?.name ?? BOX_STEPS.find(s => s.id === step)?.name ?? step;
 
   const zoomFrom = (el: Element | null) => {
     const host = stageRef.current;
@@ -254,8 +264,13 @@ export function ButterflyExplorer({
       <div ref={stageRef} className="relative overflow-hidden">
         {level === 0 ? (
           <div key="bf" className="bf-stage" style={{ transformOrigin: origin }}>
-            {/* Phones get the compact fingerprint: at that width the full diagram's labels can't be read. */}
-            <ButterflyDiagram counts={counts} compact={width < 640} unit="laws and bills" haloColor={haloColor} onStepClick={openStep} />
+            {/* Phones get the compact fingerprint: at that width the full diagram's labels can't be read.
+                On a wide screen the full diagram is capped to fit the viewport's height (1320×760 viewBox,
+                with room left for the nav, the breadcrumb and the chips below), so it never needs a scroll
+                to see whole. */}
+            <div className="mx-auto" style={width < 640 ? undefined : { maxWidth: 'min(100%, 1100px, calc((100dvh - 19rem) * 1320 / 760))' }}>
+              <ButterflyDiagram counts={counts} compact={width < 640} unit={unit} haloColor={haloColor} onStepClick={openStep} />
+            </div>
             <p className="mt-2 text-xs text-ink-subtle">
               {width < 640 ? 'Tap a stage to see its laws and bills. Rotate your phone for stage names.' : 'Select a stage to see its laws and bills.'}
             </p>

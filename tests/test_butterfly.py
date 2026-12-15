@@ -56,6 +56,15 @@ def test_farm_equipment_repair_is_not_farming():
     assert butterfly_steps(_bill(material_categories=["agriculture"]))["farm"] == "material"
 
 
+def test_product_design_lands_on_manufacturer():
+    eco = {"eco_modulation": {"status": "present", "criteria": ["recyclability"]}}
+    assert butterfly_steps(_bill(compliance_details=eco))["design"] == "extraction"
+    dpp = {"digital_product_passport": {"status": "present"}}
+    assert butterfly_steps(_bill(compliance_details=dpp))["design"] == "extraction"
+    assert butterfly_steps(_bill(title="Décret 2020-1757 — indice de réparabilité"))["design"] == "keyword"
+    assert "design" not in butterfly_steps(_bill(compliance_details={"eco_modulation": {"status": "absent"}}))
+
+
 def test_by_products_land_on_cascades():
     assert butterfly_steps(_bill(adjacency="by_products"))["cascade"] == "by_products"
     assert butterfly_steps(_bill(title="Tax credit for food donation"))["cascade"] == "keyword"

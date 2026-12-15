@@ -18,9 +18,10 @@ export function MethodologyButterfly() {
   const { data: bills } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
 
   return (
-    // Breaks out of the 3xl text column on wide screens: at 768px the full diagram's labels would
-    // render around 7px.
-    <figure className="space-y-3 rounded-lg border border-rule bg-raised p-4 sm:p-5 lg:-mx-24 xl:-mx-40">
+    // Spans the page's full width (the measure only narrows paragraphs); the explorer caps the diagram
+    // to the viewport's height, so on a desktop it is never taller than the screen. It used to break
+    // out with negative margins, which ran it to the window's edge.
+    <figure className="space-y-3 rounded-lg border border-rule bg-raised p-4 sm:p-5">
       <ButterflyExplorer bills={bills ?? null} haloColor="var(--bg-secondary)" />
       <figcaption className="text-xs text-ink-subtle leading-relaxed">
         {bills?.length ? `All ${formatCount(bills.length)} tracked laws and bills` : 'Every tracked law and bill'}, mapped to the{' '}

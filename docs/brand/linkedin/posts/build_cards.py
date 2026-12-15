@@ -27,18 +27,21 @@ CSS = f"""
 .kick span{{color:{SUBTLE}}}
 h1{{font-family:'Roboto Serif',serif;font-weight:300;font-size:70px;line-height:1.08;letter-spacing:-.01em;margin:26px 0 0}}
 .sub{{font-size:29px;line-height:1.38;color:{MUTED};margin-top:24px;max-width:880px}}
-.foot{{position:absolute;left:80px;right:80px;bottom:0;height:118px;border-top:1.5px solid {RULE};
-  display:flex;align-items:center;justify-content:space-between}}
-.foot .wm svg{{height:30px;width:auto;display:block}}
-.foot .tag{{font-size:21px;color:{SUBTLE};letter-spacing:.02em}}
+.brand{{display:flex;align-items:center;gap:18px}}
+.brand .wm svg{{height:34px;width:auto;display:block}}
+.brand .kick{{padding-top:4px}}
+.badge{{display:inline-block;font-size:18px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:{ROSE};
+  border:1.5px solid {ROSE};border-radius:999px;padding:5px 14px;margin-left:14px;vertical-align:3px}}
 .serif{{font-family:'Roboto Serif',serif}}
 """
 
 
-def page(body: str, extra_css: str = "", tag: str = "atlascircular.com") -> str:
+def page(body: str, extra_css: str = "", tag: str = "") -> str:
+    """No footer (too small to read in the feed): the wordmark leads the kicker line instead."""
+    i, j = body.index("<div class='kick'>"), body.index("</div>") + len("</div>")
+    body = f"<div class='brand'><div class='wm'>{WORDMARK}</div>{body[i:j]}</div>" + body[j:]
     return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}{extra_css}</style></head><body>"
-            f"<div class='card'>{body}<div class='foot'><div class='wm'>{WORDMARK}</div>"
-            f"<div class='tag'>{tag}</div></div></div></body></html>")
+            f"<div class='card'>{body}</div></body></html>")
 
 
 # ---------------------------------------------------------------- 1. cups: the cup calendar
@@ -67,7 +70,7 @@ def card_cups() -> str:
     today = 3 * step + 2
     rows.append(f"<div class='today' style='top:{today}px'><span>Today</span></div>")
     css = f"""
-    .tl{{position:absolute;left:80px;right:80px;top:400px;height:800px}}
+    .tl{{position:absolute;left:80px;right:80px;top:450px;height:800px}}
     .line{{position:absolute;left:262px;top:10px;bottom:56px;width:2px;background:{RULE}}}
     .dot{{position:absolute;left:254px;width:18px;height:18px;border-radius:50%;border:2px solid}}
     .d{{position:absolute;left:0;width:228px;text-align:right;font-family:'Roboto Serif',serif;font-size:29px;font-weight:400}}
@@ -237,7 +240,42 @@ def card_intro() -> str:
     return page(body, css, "atlascircular.com/deep-dives")
 
 
-CARDS = {"intro": card_intro, "cups": card_cups, "bags": card_bags, "transit": card_transit, "electronics": card_electronics}
+# ---------------------------------------------------------------- 6. EU Circular Economy Act explainer
+# UK: PackUK 2026/27 confirmed fees (red = 1.2x amber), schedule 1.2 -> 1.6 -> 2.0 by 2028/29; PackUK's Nov 2026
+# draft would bring 2.0x forward to 2027/28. EU: PPWR grade C (70%) floor from 2030; fees follow grades ~18 months
+# after they're set in 2028. The Act is a DRAFT (reported for the College on Dec 15, 2026): re-check before posting.
+def card_cea() -> str:
+    rows = [("UK", "1.2× → 2×", "Red-rated packaging vs the amber fee, 2026/27 to 2028/29"),
+            ("EU", "Fees by grade", "Packaging fees must follow recyclability grades, about 18 months after they're set in 2028 (PPWR)"),
+            ("EU", "Grade C", "Packaging below 70% recyclable can't be sold from 2030 (PPWR)")]
+    adds = [("Beyond packaging", "Design-based fees for textiles, electronics and batteries"),
+            ("Fee powers", "New Commission powers over producer fees"),
+            ("Scrap exports", "New Commission powers over scrap metal exports")]
+    tbl = "".join(f"<div class='r'><div class='rp'>{a}</div><div class='rv serif'>{b}</div><div class='rt'>{c}</div></div>" for a, b, c in rows)
+    cols = "".join(f"<div class='c'><div class='ch serif'>{a}</div><div class='ct'>{b}</div></div>" for a, b in adds)
+    css = f"""
+    .hero{{display:flex;align-items:center;gap:34px;margin-top:48px}}
+    .big{{font-family:'Roboto Serif',serif;font-weight:200;font-size:230px;line-height:.9;color:{BLUE}}}
+    .bigt{{font-size:28px;line-height:1.34;color:{INK}}} .bigt b{{font-weight:600}}
+    .bign{{font-size:20px;color:{SUBTLE};margin-top:10px;line-height:1.35}}
+    .sec{{margin-top:64px;font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:{SUBTLE};font-weight:600}}
+    .r{{display:grid;grid-template-columns:70px 250px 1fr;gap:18px;align-items:baseline;padding:22px 0;border-bottom:1.5px solid {RULE}}}
+    .rp{{font-size:22px;color:{MUTED}}} .rv{{font-size:32px}} .rt{{font-size:21px;color:{MUTED};line-height:1.32}}
+    .cs{{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}}
+    .c{{border-top:3px solid {ROSE};padding-top:14px}}
+    .ch{{font-size:27px}} .ct{{font-size:21px;color:{MUTED};margin-top:6px;line-height:1.3}}
+    """
+    body = (f"<div class='kick'>Explains <span>·</span> EU Circular Economy Act</div>"
+            f"<h1 style='font-size:64px'>Bad design already costs more.</h1>"
+            f"<div class='hero'><div class='big'>2×</div><div><div class='bigt'>the amber fee for <b>red-rated</b> packaging in the UK by 2028/29. It's 1.2× in 2026/27.</div>"
+            f"<div class='bign'>PackUK's draft would bring 2× forward to 2027/28.</div></div></div>"
+            f"<div class='sec'>Already law</div>{tbl}"
+            f"<div class='sec' style='margin-top:70px'>What the draft Act would add<span class='badge'>Draft · not adopted</span></div>"
+            f"<div class='cs'>{cols}</div>")
+    return page(body, css)
+
+
+CARDS = {"intro": card_intro, "cups": card_cups, "bags": card_bags, "transit": card_transit, "electronics": card_electronics, "cea": card_cea}
 
 if __name__ == "__main__":
     for name, fn in CARDS.items():

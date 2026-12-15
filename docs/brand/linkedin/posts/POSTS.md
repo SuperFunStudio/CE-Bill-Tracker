@@ -102,3 +102,24 @@ India lists 106 items. China's catalog lists 14.
 Comment ELECTRONICS for the password. www.atlascircular.com/deep-dives/electronics/
 
 #EWaste #WEEE #EPR #Electronics
+
+---
+
+## 6. EU Circular Economy Act · card-cea.png
+
+**Before posting:** the Act is a draft. It was reported (Agence Europe, Dec 4) to reach the College of Commissioners on Dec 15, 2026. If it's adopted, swap "draft… reported for adoption" for the adoption date and COM number. Then re-check the three "would add" items against the adopted text.
+
+Red-rated packaging in the UK pays 1.2× the amber fee this year. By 2028/29, it pays 2×.
+
+Bad design already costs more. The EU wants every producer fee to work that way.
+The Commission's draft Circular Economy Act would tie EPR fees to design for textiles, electronics and batteries, not just packaging.
+
+→ UK, 2026/27: red-rated packaging pays 1.2× the amber rate. PackUK's draft would bring 2× forward to 2027/28.
+→ EU, 2028: packaging gets recyclability grades. Fees must follow them about 18 months later (PPWR).
+→ EU, 2030: packaging below grade C (70% recyclable) can't be sold (PPWR).
+→ Draft Act: design-based fees beyond packaging, and new Commission powers over producer fees.
+
+Packaging and electronics deep dives: up to 200 jurisdictions, every row sourced.
+Comment DESIGN for the password.
+
+#CircularEconomyAct #EPR #PPWR #Ecodesign

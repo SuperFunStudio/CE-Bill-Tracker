@@ -85,6 +85,9 @@ COUNTRIES: dict[str, tuple[str, str, list[str]]] = {
     "PH": ("Philippines", "country", ["Philippines", "Philippine", "Filipino"]),
     "VN": ("Vietnam", "country", ["Vietnam", "Viet Nam", "Vietnamese"]),
     "TH": ("Thailand", "country", ["Thailand", "Thai"]),
+    "UA": ("Ukraine", "country", ["Ukraine", "Ukrainian"]),
+    "SG": ("Singapore", "country", ["Singapore", "Singaporean"]),
+    "RS": ("Serbia", "country", ["Serbia", "Serbian"]),
     "ZM": ("Zambia", "country", ["Zambia", "Zambian"]),
 }
 

@@ -5748,6 +5748,218 @@ class RussiaIpsClient(ForeignSourceClient):
         )
 
 
+# --------------------------------------------------------------------------------------------------
+# Ukraine — Verkhovna Rada "Legislation of Ukraine" (zakon.rada.gov.ua). Open, no key. The card page
+# (/laws/show/{id}) carries only chrome; the print view (/laws/show/{id}/print) serves the full
+# consolidated text inside <div id="article">. The <title> carries "від DD.MM.YYYY № N" (status_date).
+# Seed-only: the site's search results are JS-rendered. Ukrainian text; the classifier is multilingual.
+#
+# Known gaps (ids not yet verified, not seeded): the WEEE law, the batteries & accumulators law and the
+# packaging & packaging-waste law (EU-approximation EPR framework under 2320-IX), and the successor to the
+# lapsed National Waste Management Plan (CMU order 117-r of 2019, no longer in force). Find each id in a browser
+# (zakon.rada.gov.ua search) and add a seed row.
+# --------------------------------------------------------------------------------------------------
+
+UA_BASE = "https://zakon.rada.gov.ua/laws/show/{id}"
+UA_SEED_LAWS: list[dict] = [
+    {"id": "2320-20", "en": "Law No. 2320-IX of 20 June 2022 on Waste Management — framework waste law, "
+                            "waste hierarchy and extended producer responsibility"},
+    {"id": "1489-20", "en": "Law No. 1489-IX of 1 June 2021 on limiting the circulation of plastic bags"},
+    {"id": "820-2017-р", "en": "Cabinet of Ministers Order No. 820-r of 8 November 2017 approving the "
+                                "National Waste Management Strategy to 2030"},
+]
+_UA_DATE_RE = re.compile(r"від (\d{2})\.(\d{2})\.(\d{4})")
+_UA_TITLE_RE = re.compile(r"<title>([^<]*)</title>", re.S)
+
+
+def ua_status_date(title: str) -> datetime.date | None:
+    m = _UA_DATE_RE.search(title or "")
+    if not m:
+        return None
+    try:
+        return datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+    except ValueError:
+        return None
+
+
+class UkraineRadaClient(ForeignSourceClient):
+    """Verkhovna Rada adapter: Ukrainian consolidated law via the /print view (HTML), curated seeds."""
+
+    region = "UA"
+    source = "rada"
+
+    async def discover(self) -> list[tuple[str, str]]:
+        log.info("ua_discovered", total=len(UA_SEED_LAWS))
+        return [(s["id"], s["en"]) for s in UA_SEED_LAWS]
+
+    async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
+        page = UA_BASE.format(id=source_id)
+        try:
+            r = await self.http.get(page + "/print")
+            r.raise_for_status()
+        except httpx.HTTPError as e:
+            log.warning("ua_fetch_failed", id=source_id, error=str(e))
+            return None
+        html_text = r.text
+        start = html_text.find('id="article"')
+        if start < 0:
+            log.warning("ua_no_article", id=source_id)
+            return None
+        end = html_text.find('id="stats"', start)
+        body = html_text[start: end if end > 0 else None]
+        full_text = _strip_tags(_HTML_COMMENT_RE.sub(" ", _SCRIPT_STYLE_RE.sub(" ", "<div " + body)))
+        if len(full_text) < 200:
+            log.warning("ua_thin_text", id=source_id, chars=len(full_text))
+            return None
+        m = _UA_TITLE_RE.search(html_text)
+        title = _strip_tags(m.group(1)).replace(" (Текст для друку)", "").strip() if m else source_id
+        date_from_title = ua_status_date(title)
+        if "..." in title:  # the <title> truncates long names; the English label is the readable one
+            title = english_label or title
+        return ForeignLaw(
+            source_id=source_id, region=self.region, source=self.source, title=title,
+            full_text=full_text, source_url=page, english_label=english_label,
+            status_date=date_from_title,
+        )
+
+
+# --------------------------------------------------------------------------------------------------
+# Singapore — Singapore Statutes Online (sso.agc.gov.sg, Attorney-General's Chambers). Open, no key.
+# The HTML view lazy-loads the body in fragments; the PDF view (?ViewType=Pdf) is ONE request for the
+# current informal consolidation, so that's the rung. SSO sits behind a WAF that answers bursts with an
+# empty 202 after the first 1-2 requests, even at 30 s spacing (a token challenge, not a plain rate
+# limit; it clears in ~10 min). A 202 is skipped, so run `--only-new` repeatedly to fill the seeds in.
+# SG is NOT in foreign_seed_refresh_regions for that reason.
+# Status date: SL PDFs say "Made on <d Month yyyy>"; the Act falls back to its first commencement date.
+# Seed-only. All of Singapore's EPR sits under the Resource Sustainability Act 2019 (e-waste EPR,
+# mandatory packaging reporting, carrier bag charge, beverage container return scheme, food waste);
+# exemption orders and the composition-of-offences rules are deliberately not seeded.
+# --------------------------------------------------------------------------------------------------
+
+SG_BASE = "https://sso.agc.gov.sg/{path}"
+SG_DELAY_S = 4.0
+SG_SEED_LAWS: list[dict] = [
+    {"path": "Act/RSA2019", "en": "Resource Sustainability Act 2019 — e-waste EPR, mandatory packaging "
+                                  "reporting, carrier bag charge, beverage container return, food waste"},
+    {"path": "SL/RSA2019-RG1", "en": "Resource Sustainability (Prescribed Regulated Products) Regulations 2019"},
+    {"path": "SL/RSA2019-RG3", "en": "Resource Sustainability (Packaging Reporting) Regulations 2020"},
+    {"path": "SL/RSA2019-RG4", "en": "Resource Sustainability (Producer Responsibility Schemes) Regulations 2021"},
+    {"path": "SL/RSA2019-RG5", "en": "Resource Sustainability (In-store Collection of E-waste) Regulations 2021"},
+    {"path": "SL/RSA2019-RG6", "en": "Resource Sustainability (E-waste Recyclers) Regulations 2021"},
+    {"path": "SL/RSA2019-S291-2023", "en": "Resource Sustainability (Disposable Carrier Bag Charge) Regulations 2023"},
+    {"path": "SL/RSA2019-S194-2024",
+     "en": "Resource Sustainability (Food Waste Segregation, Treatment and Reporting) Regulations 2024"},
+    {"path": "SL/RSA2019-S123-2026",
+     "en": "Resource Sustainability (Beverage Container Return Scheme) Regulations 2026"},
+]
+_SG_MADE_RE = re.compile(r"Made (?:on|this) (\d{1,2})(?:st|nd|rd|th)? (?:day of )?([A-Z][a-z]+),? (\d{4})")
+_SG_COMMENCE_RE = re.compile(r"\[(\d{1,2}) ([A-Z][a-z]+) (\d{4})")
+_MONTHS = {m: i for i, m in enumerate(
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+     "November", "December"], start=1)}
+
+
+def sg_status_date(text: str) -> datetime.date | None:
+    for rx in (_SG_MADE_RE, _SG_COMMENCE_RE):
+        m = rx.search(text or "")
+        if m and m.group(2) in _MONTHS:
+            try:
+                return datetime.date(int(m.group(3)), _MONTHS[m.group(2)], int(m.group(1)))
+            except ValueError:
+                pass
+    return None
+
+
+class SingaporeSsoClient(ForeignSourceClient):
+    """Singapore Statutes Online adapter: current consolidation via the PDF view, curated seeds."""
+
+    region = "SG"
+    source = "sso"
+
+    async def discover(self) -> list[tuple[str, str]]:
+        log.info("sg_discovered", total=len(SG_SEED_LAWS))
+        return [(s["path"], s["en"]) for s in SG_SEED_LAWS]
+
+    async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
+        page = SG_BASE.format(path=source_id)
+        await asyncio.sleep(SG_DELAY_S)  # SSO's WAF answers bursts with an empty 202
+        try:
+            r = await self.http.get(page, params={"ViewType": "Pdf"})
+            r.raise_for_status()
+        except httpx.HTTPError as e:
+            log.warning("sg_fetch_failed", path=source_id, error=str(e))
+            return None
+        if r.status_code == 202 or not r.content.startswith(b"%PDF"):
+            log.warning("sg_waf_challenge", path=source_id, status=r.status_code)
+            return None
+        full_text = _pdf_to_text(r.content)
+        if len(full_text) < 200:
+            log.warning("sg_thin_text", path=source_id, chars=len(full_text))
+            return None
+        return ForeignLaw(
+            source_id=source_id, region=self.region, source=self.source,
+            title=english_label or source_id, full_text=full_text, source_url=page,
+            english_label=english_label, status_date=sg_status_date(full_text),
+        )
+
+
+# --------------------------------------------------------------------------------------------------
+# Serbia — paragraf.rs free consolidated texts (Latin script). The official portal
+# (pravno-informacioni-sistem.rs) is a JS app; paragraf.rs is a commercial publisher's FREE tier, server-
+# rendered, one page per law at /propisi/{slug}.html (slugs are not uniform: some use hyphens). The text
+# runs from the "ZAKON O ..." heading. No status_date: the page gives gazette numbers ("br. 36/2009"), not
+# days. Seed-only. Serbia's EPR money sits in the public-goods fees law (product + packaging fees).
+# --------------------------------------------------------------------------------------------------
+
+RS_BASE = "https://www.paragraf.rs/propisi/{slug}.html"
+RS_SEED_LAWS: list[dict] = [
+    {"slug": "zakon_o_ambalazi_i_ambalaznom_otpadu",
+     "en": "Law on Packaging and Packaging Waste (Official Gazette 36/2009, as amended) — producer and "
+           "importer take-back targets, packaging-waste operators"},
+    {"slug": "zakon_o_upravljanju_otpadom",
+     "en": "Law on Waste Management (Official Gazette 109/2025) — framework waste law, special waste streams"},
+    {"slug": "zakon-o-naknadama-za-koriscenje-javnih-dobara",
+     "en": "Law on Fees for the Use of Public Goods — environmental fees on products that become special "
+           "waste and on packaging"},
+    {"slug": "zakon_o_zastiti_zivotne_sredine", "en": "Law on Environmental Protection"},
+]
+
+
+class SerbiaParagrafClient(ForeignSourceClient):
+    """paragraf.rs adapter: Serbian consolidated law (free tier HTML), curated seeds."""
+
+    region = "RS"
+    source = "paragraf"
+
+    async def discover(self) -> list[tuple[str, str]]:
+        log.info("rs_discovered", total=len(RS_SEED_LAWS))
+        return [(s["slug"], s["en"]) for s in RS_SEED_LAWS]
+
+    async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
+        url = RS_BASE.format(slug=source_id)
+        try:
+            r = await self.http.get(url)
+            r.raise_for_status()
+        except httpx.HTTPError as e:
+            log.warning("rs_fetch_failed", slug=source_id, error=str(e))
+            return None
+        text = _strip_tags(_HTML_COMMENT_RE.sub(" ", _SCRIPT_STYLE_RE.sub(" ", r.text)))
+        head = re.search(r"ZAKON\s+O\s", text)  # _strip_tags keeps the heading's line break
+        if not head:
+            log.warning("rs_no_heading", slug=source_id)
+            return None
+        full_text = text[head.start():]
+        if len(full_text) < 200:
+            log.warning("rs_thin_text", slug=source_id, chars=len(full_text))
+            return None
+        m = re.search(r"<title>([^<]*)</title>", r.text)
+        return ForeignLaw(
+            source_id=source_id, region=self.region, source=self.source,
+            title=(m.group(1).strip() if m else english_label) or source_id, full_text=full_text,
+            source_url=url, english_label=english_label,
+        )
+
+
 # Registry of available foreign adapters, by region code. New countries: add the subclass + register.
 # Note: a registry key is just a lookup handle (e.g. "FR_CODE"); the client's own `.region` drives the
 # row's region (LegifranceCodeClient writes region="FR"), so JORF + codified FR data co-exist.
@@ -5828,6 +6040,9 @@ FOREIGN_CLIENTS: dict[str, type[ForeignSourceClient]] = {
     "TR": TurkiyeMevzuatClient,
     "TW": TaiwanLawMojClient,
     "RU": RussiaIpsClient,
+    "UA": UkraineRadaClient,
+    "SG": SingaporeSsoClient,
+    "RS": SerbiaParagrafClient,
     # Ecuador / Malaysia: FAOLEX PDF mirror (national portals gated / encrypted). Indonesia: BPK JDIH.
     "EC": EcuadorFaolexClient,
     "MY": MalaysiaFaolexClient,

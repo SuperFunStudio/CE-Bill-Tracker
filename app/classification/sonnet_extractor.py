@@ -34,7 +34,7 @@ REGION_LABELS = {
     "TR": "Türkiye", "MX": "Mexico", "CO": "Colombia", "PE": "Peru", "UY": "Uruguay",
     "EC": "Ecuador", "MY": "Malaysia", "ID": "Indonesia", "PH": "Philippines", "VN": "Vietnam",
     "TH": "Thailand", "RO": "Romania", "HU": "Hungary", "GR": "Greece", "HR": "Croatia", "MT": "Malta",
-    "BG": "Bulgaria", "CY": "Cyprus",
+    "BG": "Bulgaria", "CY": "Cyprus", "UA": "Ukraine", "SG": "Singapore", "RS": "Serbia",
 }
 
 
@@ -116,7 +116,7 @@ _REGION_LANG = {
     "FR": "fr", "DE": "de", "AT": "de", "ES": "es", "CL": "es", "NL": "nl", "SE": "sv",
     "PL": "pl", "BR": "pt", "IT": "it", "CZ": "cs", "JP": "ja", "CN": "zh", "KR": "ko", "TW": "zh-Hant", "RU": "ru",
     "NO": "no", "TR": "tr", "MX": "es", "CO": "es", "PE": "es", "UY": "es", "EC": "es", "ID": "id",
-    "VN": "vi", "TH": "th",
+    "VN": "vi", "TH": "th", "UA": "uk", "RS": "sr",
 }
 
 

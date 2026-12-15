@@ -1784,6 +1784,32 @@ async def run_eurlex_cycle() -> None:
     )
     log.info("eurlex_cycle_complete", **summary)
 
+    # Pending EU law: new Commission proposals in scope (status "introduced"). A failure here must not
+    # undo or mask the enacted-law run above.
+    if settings.enable_eurlex_proposals:
+        from app.ingestion.eurlex import sync_eurlex_proposals
+
+        try:
+            psum = await sync_eurlex_proposals(
+                since_days=settings.eurlex_proposals_since_days,
+                classify=True,
+                only_new=True,
+                max_acts=settings.max_eurlex_acts_per_run,
+            )
+            log.info("eurlex_proposals_cycle_complete",
+                     **{k: v for k, v in psum.items() if k not in ("items", "results")})
+        except Exception as e:  # noqa: BLE001 — keep the weekly job alive
+            log.error("eurlex_proposals_cycle_failed", error=str(e))
+
+        # Proposals the Parliament and Council have since adopted: link each to its act and hide it.
+        from app.ingestion.eurlex import link_eu_proposals
+
+        try:
+            lsum = await link_eu_proposals()
+            log.info("eurlex_links_cycle_complete", **{k: v for k, v in lsum.items() if k != "pairs"})
+        except Exception as e:  # noqa: BLE001
+            log.error("eurlex_links_cycle_failed", error=str(e))
+
 
 FOREIGN_CURSOR_SOURCE = "foreign"
 

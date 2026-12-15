@@ -136,6 +136,13 @@ class Bill(Base):
     # the total (and inflates the UK/EU hardest, since they legislate by amendment). Classified by
     # app/ingestion/act_role.py, populated by scripts/backfill_act_role.py.
     is_amending: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    # EU only (migration 061): the interinstitutional procedure ("2022/0396"), set on a Commission
+    # proposal and on the act it became; and, on the proposal, the act's row. A linked proposal is hidden
+    # (ce_relevant=false) so the law shows once. See app.ingestion.eurlex.link_eu_proposals.
+    eu_procedure: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    adopted_as_bill_id: Mapped[int | None] = mapped_column(
+        ForeignKey("bills.id", ondelete="SET NULL"), nullable=True
+    )
 
     @property
     def date_precision(self) -> str:

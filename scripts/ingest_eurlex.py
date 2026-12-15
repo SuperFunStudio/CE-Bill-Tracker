@@ -18,6 +18,10 @@ Run against the DEV database (do NOT point at prod during the spike):
     venv/Scripts/python scripts/ingest_eurlex.py --bulk --all   # incl. repealed/historical
     venv/Scripts/python scripts/ingest_eurlex.py --bulk --only-new   # weekly-refresh behavior
 
+    venv/Scripts/python scripts/ingest_eurlex.py --proposals --dry-run   # list in-scope COM proposals
+    venv/Scripts/python scripts/ingest_eurlex.py --proposals             # ingest them as "introduced"
+    venv/Scripts/python scripts/ingest_eurlex.py --proposals --celex 52026PC1234   # one proposal, same day
+
 --dsn defaults to the app's DATABASE_URL. Classification needs ANTHROPIC_API_KEY (from .env).
 """
 import argparse
@@ -27,6 +31,21 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+
+
+async def _run_proposals(since_days: int, celex: list[str] | None, classify: bool, max_acts: int | None,
+                         dry_run: bool, only_new: bool) -> None:
+    from app.ingestion.eurlex import sync_eurlex_proposals
+
+    s = await sync_eurlex_proposals(since_days=since_days, celex=celex, classify=classify,
+                                    only_new=only_new, max_acts=max_acts, dry_run=dry_run)
+    print(f"{s['candidates']} candidate proposal(s){' (dry run)' if dry_run else ''}:")
+    for c, d, t in s["items"]:
+        print(f"  {c}  {d}  {t}")
+    if not dry_run:
+        print(f"fetched={s['fetched']} skipped={s['skipped']} classified={s['classified']} relevant={s['relevant']}")
+        for n, rel in s.get("results", []):
+            print(f"  {n}: {'relevant' if rel else 'not relevant'}")
 
 
 async def _run(bulk: bool, in_force_only: bool, only_new: bool, classify: bool, max_acts: int | None,
@@ -94,7 +113,15 @@ def main() -> None:
     ap.add_argument("--no-classify", action="store_true", help="Ingest only; skip LLM classification.")
     ap.add_argument("--max", type=int, default=None, help="Cap acts processed this run.")
     ap.add_argument("--celex", action="append", default=None,
-                    help="Seed mode only: ingest just this SEED_ACTS CELEX (repeatable).")
+                    help="Seed mode: ingest just this SEED_ACTS CELEX. With --proposals: this proposal CELEX "
+                         "(e.g. 52026PC1234), skipping discovery. Repeatable.")
+    ap.add_argument("--proposals", action="store_true",
+                    help="Commission legislative proposals (pending EU law) instead of adopted acts.")
+    ap.add_argument("--since-days", type=int, default=120, help="With --proposals: look-back window.")
+    ap.add_argument("--dry-run", action="store_true", help="With --proposals: list candidates, write nothing.")
+    ap.add_argument("--refetch", action="store_true", help="With --proposals: re-ingest proposals already stored.")
+    ap.add_argument("--link", action="store_true",
+                    help="Link stored proposals to the acts they became (hides adopted proposals).")
     args = ap.parse_args()
 
     if args.dsn:
@@ -103,6 +130,19 @@ def main() -> None:
         os.environ["ENABLE_LLM_CLASSIFICATION"] = "true"
         os.environ["ENABLE_SONNET_EXTRACTION"] = "true"
 
+    if args.link:
+        from app.ingestion.eurlex import link_eu_proposals
+
+        s = asyncio.run(link_eu_proposals(classify=not args.no_classify))
+        print(f"proposals={s['proposals']} procedures_set={s['procedures']} linked={s['linked']} "
+              f"acts_added={s['acts_added']}")
+        for com, act in s["pairs"]:
+            print(f"  {com} -> {act}")
+        return
+    if args.proposals:
+        asyncio.run(_run_proposals(args.since_days, args.celex, not args.no_classify, args.max,
+                                   args.dry_run, only_new=not args.refetch))
+        return
     asyncio.run(
         _run(
             bulk=args.bulk,

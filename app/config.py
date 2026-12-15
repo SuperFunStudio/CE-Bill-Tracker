@@ -287,6 +287,11 @@ class Settings(BaseSettings):
     eurlex_in_force_only: bool = True
     # Bound the weekly cycle (only_new mode finds few, but cap a first/backfill run via the script's --max).
     max_eurlex_acts_per_run: int = 400
+    # Pending EU law: Commission legislative proposals (COM documents), stored as status "introduced".
+    # Rides the same weekly EUR-Lex cycle (only when enable_eurlex_ingestion is on). Look-back window
+    # in days; only proposals not yet stored are fetched, so a wider window costs little.
+    enable_eurlex_proposals: bool = True
+    eurlex_proposals_since_days: int = 120
 
     # LegiScan — DORMANT. Free tier returns WV session-1 data for every state queried,
     # so all LegiScan rows were purged (alembic migration 004). Kept flag-gated in case a

@@ -30,6 +30,7 @@ from app.models import (
 )
 from app.schemas import (
     BillDetail,
+    ProposalRef,
     BillFullText,
     BillOutcomeSummary,
     BillSearchHit,
@@ -841,6 +842,16 @@ async def get_bill(
     d = BillDetail.model_validate(row.Bill)
     d.litigation_case_count = row.case_count
     d.max_preemption_risk = row.max_risk
+    if row.Bill.region == "EU":
+        # The Commission proposal(s) this act adopted (hidden rows, linked by link_eu_proposals).
+        props = (
+            await db.execute(
+                select(Bill.bill_number, Bill.celex_id, Bill.source_url, Bill.status_date)
+                .where(Bill.adopted_as_bill_id == bill_id)
+                .order_by(Bill.status_date)
+            )
+        ).all()
+        d.proposed_as = [ProposalRef(**p._mapping) for p in props]
     # compliance_details rides along in full, for everyone. The gate is on BREADTH, not depth: one
     # bill's record is free (it's a reading of statute text we already serve free at /bills/{id}/text
     # and publish as HTML on /bill/{id}/{slug}), while every CROSS-bill view stays paid — the list

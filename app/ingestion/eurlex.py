@@ -19,6 +19,7 @@ driver is scripts/ingest_eurlex.py. The pluggable multi-source refactor is defer
 """
 from __future__ import annotations
 
+import datetime
 import io
 import re
 from dataclasses import dataclass
@@ -108,6 +109,30 @@ EUROVOC_CONCEPTS = [
 # Y (other), H (recommendations), G — none of which are producer-facing compliance instruments.
 ACT_TYPES = "RLD"
 
+# Commission legislative proposals (COM documents: CELEX sector 5, type "PC", e.g. 52026PC0183 =
+# COM(2026) 183). Pending EU law, stored with status "introduced" until the act is adopted. Only ~400
+# are published a year, and few touch our scope, so candidates are picked by English title keywords OR
+# the EUROVOC_CONCEPTS tags (CELLAR tags them within days), then Haiku judges relevance as usual.
+# Checked live 2026-12-15: 479 proposals since Nov 2025; tags were present even on 2-day-old ones.
+PROPOSAL_TITLE_RE = re.compile(
+    r"waste|packaging|circular|recycl|producer responsibility|eco-?design|sustainable products|"
+    r"batter|electrical and electronic|textile|plastic|end-of-life|landfill|raw material|"
+    r"deposit|re-?use|repair|single-use|microplastic|pellet|"
+    # Amendments often name the act only by number: PPWR, WEEE, Batteries, SUP, Packaging Dir., ELV,
+    # Waste Framework, ESPR, CPR, Waste Shipments, Critical Raw Materials.
+    r"\b(2025/40|2012/19|2023/1542|2019/904|94/62|2000/53|2008/98|2024/1781|2024/3110|2024/1157|2024/1252)\b",
+    re.I,
+)
+# Proposal types worth tracking: regulations, directives and decisions, Council ones included (e.g. the
+# EU position at the Basel Convention). Leaves out recommendations, which create no duties.
+_PROPOSAL_KIND_RE = re.compile(r"^Proposal for an? (COUNCIL )?(REGULATION|DIRECTIVE|DECISION)\b", re.I)
+
+
+def com_number(celex: str) -> str:
+    """52026PC0183 -> "COM(2026) 183" (the citation the Commission and press use)."""
+    m = re.fullmatch(r"5(\d{4})PC0*(\d+)", celex)
+    return f"COM({m.group(1)}) {m.group(2)}" if m else celex
+
 
 @dataclass
 class EurLexAct:
@@ -196,6 +221,20 @@ class EurLexClient:
             log.warning("eurlex_pdf_failed", celex=celex, error=str(e))
             return ""
 
+    async def _cellar_parts(self, listing: str, celex: str, max_parts: int = 8) -> str:
+        """Join the parts named in a CELLAR 300 Multiple-Choice listing (links to .../DOC_n, listed in
+        stream order). Best-effort: a part that fails is skipped."""
+        links = re.findall(r'href="(https?://publications\.europa\.eu/resource/cellar/[^"]+/DOC_\d+)"', listing)
+        texts: list[str] = []
+        for url in list(dict.fromkeys(links))[:max_parts]:
+            try:
+                r = await self._client.get(url, headers=_CELLAR_HEADERS)
+                r.raise_for_status()
+                texts.append(_strip_html(r.text))
+            except httpx.HTTPError as e:
+                log.warning("cellar_part_failed", celex=celex, url=url, error=str(e))
+        return "\n\n".join(t for t in texts if t)
+
     async def fetch_act(self, celex: str, fallback_name: str = "") -> EurLexAct | None:
         """Fetch one act's title + full text by CELEX. Tries the HTML rendering first, then falls back
         to extracting the PDF original (recovers older/annex-heavy acts EUR-Lex has no HTML for).
@@ -215,8 +254,13 @@ class EurLexClient:
             # same XHTML without the challenge.
             try:
                 resp = await self._client.get(CELLAR_RESOURCE.format(celex=celex), headers=_CELLAR_HEADERS)
-                resp.raise_for_status()
-                cellar_text = _strip_html(resp.text)
+                if resp.status_code == 300:
+                    # A multi-part document (e.g. a COM proposal: act + annexes) answers 300 with a list
+                    # of its parts. Fetch them in stream order and join them.
+                    cellar_text = await self._cellar_parts(resp.text, celex)
+                else:
+                    resp.raise_for_status()
+                    cellar_text = _strip_html(resp.text)
                 if len(cellar_text) > len(full_text):
                     full_text = cellar_text
             except httpx.HTTPError as e:
@@ -300,6 +344,57 @@ LIMIT {limit}
             if celex and len(celex) > 5 and celex[5] in types:
                 out.append(celex)
         log.info("eurlex_discovered", count=len(out), in_force_only=in_force_only)
+        return out
+
+    async def discover_proposals(self, since: "datetime.date", limit: int = 3000) -> list[dict]:
+        """Commission legislative proposals published on or after `since` that look in scope.
+
+        Returns [{"celex", "date", "title"}], newest first: proposals for a regulation, directive or
+        decision whose English title matches PROPOSAL_TITLE_RE or that carry one of EUROVOC_CONCEPTS.
+        Best-effort like discover_celex: an endpoint failure returns [] and logs.
+        """
+        assert self._client is not None
+        ours = ",".join(f"<http://eurovoc.europa.eu/{c}>" for c in EUROVOC_CONCEPTS)
+        query = f"""
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT ?celex ?date (SAMPLE(?t) AS ?title) (SUM(IF(?c IN ({ours}), 1, 0)) AS ?tagged) WHERE {{
+  ?w cdm:resource_legal_id_celex ?celex .
+  FILTER(STRSTARTS(STR(?celex), "5") && CONTAINS(STR(?celex), "PC") && !CONTAINS(STR(?celex), "("))
+  ?w cdm:work_date_document ?date .
+  FILTER(?date >= "{since.isoformat()}"^^<http://www.w3.org/2001/XMLSchema#date>)
+  OPTIONAL {{
+    ?e cdm:expression_belongs_to_work ?w ;
+       cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> ;
+       cdm:expression_title ?t .
+  }}
+  OPTIONAL {{ ?w cdm:work_is_about_concept_eurovoc ?c . }}
+}}
+GROUP BY ?celex ?date
+ORDER BY DESC(?date)
+LIMIT {limit}
+"""
+        try:
+            resp = await self._client.get(
+                SPARQL_ENDPOINT,
+                params={"query": query},
+                headers={"Accept": "application/sparql-results+json"},
+                timeout=180.0,
+            )
+            resp.raise_for_status()
+            rows = resp.json().get("results", {}).get("bindings", [])
+        except (httpx.HTTPError, ValueError) as e:
+            log.warning("eurlex_proposal_sparql_failed", error=str(e))
+            return []
+        out: list[dict] = []
+        for b in rows:
+            celex = b.get("celex", {}).get("value", "")
+            title = _WS_RE.sub(" ", b.get("title", {}).get("value", "")).strip()
+            tagged = int(b.get("tagged", {}).get("value", "0") or 0) > 0
+            if not re.fullmatch(r"5\d{4}PC\d+", celex) or not _PROPOSAL_KIND_RE.match(title):
+                continue
+            if tagged or PROPOSAL_TITLE_RE.search(title):
+                out.append({"celex": celex, "date": b["date"]["value"][:10], "title": title[:500]})
+        log.info("eurlex_proposals_discovered", total=len(rows), candidates=len(out), since=str(since))
         return out
 
 
@@ -426,4 +521,232 @@ async def sync_eurlex(
             ).scalar_one()
 
     log.info("eurlex_sync_done", **summary)
+    return summary
+
+
+async def sync_eurlex_proposals(
+    *,
+    since_days: int = 120,
+    celex: list[str] | None = None,
+    classify: bool = True,
+    only_new: bool = True,
+    max_acts: int | None = None,
+    dry_run: bool = False,
+) -> dict:
+    """Ingest pending EU law: Commission legislative proposals (COM documents).
+
+    Each proposal becomes a region='EU', state='EU' bill with status "introduced", keyed on its CELEX
+    (52026PC0183), numbered as its COM citation and dated by publication. Then the region-aware
+    pipeline classifies it like any other EU act (Haiku decides ce_relevant).
+
+    - since_days: look back this far for new proposals (the weekly run uses the default).
+    - celex: ingest just these proposal CELEX ids, skipping discovery (the same-day manual path).
+    - only_new: skip proposals already stored. A stored proposal isn't refetched: the adopted act
+      arrives later as its own sector-3 row. Linking the two is not done yet.
+    - dry_run: discover and report the candidates; no fetch, no writes.
+    """
+    from sqlalchemy import select
+
+    from app.classification.pipeline import ClassificationPipeline
+    from app.config import settings
+    from app.database import AsyncSessionLocal
+    from app.models import Bill, BillText
+
+    async with EurLexClient() as client:
+        if celex:
+            cands = [{"celex": c, "date": "", "title": ""} for c in celex]
+        else:
+            since = datetime.date.today() - datetime.timedelta(days=since_days)
+            cands = await client.discover_proposals(since)
+
+        if only_new and cands:
+            async with AsyncSessionLocal() as db:
+                have = set((await db.execute(
+                    select(Bill.celex_id).where(Bill.celex_id.in_([c["celex"] for c in cands]))
+                )).scalars().all())
+            cands = [c for c in cands if c["celex"] not in have]
+        if max_acts is not None:
+            cands = cands[:max_acts]
+
+        summary = {"candidates": len(cands), "fetched": 0, "skipped": 0, "classified": 0,
+                   "relevant": 0, "items": [(c["celex"], c["date"], c["title"][:120]) for c in cands]}
+        if dry_run or not cands:
+            log.info("eurlex_proposals_done", dry_run=dry_run, **{k: v for k, v in summary.items() if k != "items"})
+            return summary
+
+        ingested: list[int] = []
+        async with AsyncSessionLocal() as db:
+            for c in cands:
+                act = await client.fetch_act(c["celex"], fallback_name=c["title"])
+                if act is None or len(act.full_text) < _MIN_BODY_CHARS:
+                    # Title-only classification misjudges proposals (COM(2025) 986 read as out of
+                    # scope). Not storing it means the next run tries again.
+                    log.warning("eurlex_proposal_no_text", celex=c["celex"])
+                    summary["skipped"] += 1
+                    continue
+                summary["fetched"] += 1
+                bill = (await db.execute(select(Bill).where(Bill.celex_id == act.celex))).scalar_one_or_none()
+                if bill is None:
+                    bill = Bill(celex_id=act.celex, region="EU", state="EU")
+                    db.add(bill)
+                # The CELLAR title is the clean "Proposal for a REGULATION … on …"; the body parse can
+                # land on the explanatory memorandum instead.
+                title = c["title"] or act.title
+                bill.region, bill.state = "EU", "EU"
+                bill.bill_number = com_number(act.celex)
+                bill.title = title
+                bill.description = (title + "\n\n" + act.full_text[:1200]).strip()
+                bill.status = "introduced"
+                bill.source_url = act.source_url
+                if c["date"]:
+                    bill.status_date = datetime.date.fromisoformat(c["date"])
+                elif m := re.search(r"Brussels,\s*(\d{1,2})\.(\d{1,2})\.(\d{4})", act.full_text[:600]):
+                    # The --celex path has no SPARQL date; a COM document opens "Brussels, 30.11.2022".
+                    bill.status_date = datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+                await db.flush()
+                bt = (await db.execute(select(BillText).where(BillText.bill_id == bill.id))).scalar_one_or_none()
+                if bt is None:
+                    bt = BillText(bill_id=bill.id)
+                    db.add(bt)
+                bt.text, bt.char_len = act.full_text, len(act.full_text)
+                ingested.append(bill.id)
+            await db.commit()
+
+        if classify and ingested:
+            chunk = max(1, settings.max_haiku_calls_per_run)
+            for i in range(0, len(ingested), chunk):
+                async with AsyncSessionLocal() as db:
+                    bills = list((await db.execute(
+                        select(Bill).where(Bill.id.in_(ingested[i : i + chunk]))
+                    )).scalars().all())
+                    res = await ClassificationPipeline().run(db, bills, skip_keyword_filter=True)
+                    summary["classified"] += res.classified_haiku
+            async with AsyncSessionLocal() as db:
+                rows = (await db.execute(
+                    select(Bill.bill_number, Bill.ce_relevant).where(Bill.id.in_(ingested))
+                )).all()
+            summary["relevant"] = sum(1 for _, rel in rows if rel)
+            summary["results"] = [(n, bool(rel)) for n, rel in rows]
+
+    log.info("eurlex_proposals_done", **{k: v for k, v in summary.items() if k not in ("items", "results")})
+    return summary
+
+
+_ADOPTED_CELEX_RE = re.compile(r"3\d{4}[RLD]\d{4}")
+
+
+def _procedure_number(uri: str) -> str | None:
+    """CELLAR procedure URI ".../procedure/2022_396" -> "2022/0396" (the form EUR-Lex prints)."""
+    m = re.search(r"/procedure/(\d{4})_(\d+)$", uri)
+    return f"{m.group(1)}/{int(m.group(2)):04d}" if m else None
+
+
+async def link_eu_proposals(*, classify: bool = True, batch: int = 40) -> dict:
+    """Connect stored Commission proposals to the acts they became.
+
+    A proposal and its adopted act share one CELLAR dossier (the interinstitutional procedure), or the act
+    names the proposal through cdm:resource_legal_adopts_resource_legal (some acts aren't filed in the
+    dossier: the 2023 Batteries Regulation isn't). For each
+    proposal not yet linked: record the procedure number, and if the dossier holds an adopted regulation,
+    directive or decision, make sure that act is stored (fetching and classifying it if not), point the
+    proposal at it and hide the proposal (ce_relevant=false, with a `_linked` note), so lists and counts
+    show the law once. Idempotent; a linked proposal is never revisited.
+    """
+    from sqlalchemy import select
+
+    from app.classification.pipeline import ClassificationPipeline
+    from app.database import AsyncSessionLocal
+    from app.ingestion.law_dates import derive_status_date
+    from app.models import Bill, BillText
+
+    summary = {"proposals": 0, "procedures": 0, "linked": 0, "acts_added": 0, "pairs": []}
+    async with AsyncSessionLocal() as db:
+        props = list((await db.execute(
+            select(Bill).where(Bill.celex_id.like("5%PC%"), Bill.adopted_as_bill_id.is_(None))
+        )).scalars().all())
+    summary["proposals"] = len(props)
+    if not props:
+        return summary
+
+    found: dict[str, tuple[str | None, str | None]] = {}  # proposal celex -> (procedure, adopted celex)
+    async with EurLexClient() as client:
+        for i in range(0, len(props), batch):
+            values = " ".join(
+                f'"{p.celex_id}"^^<http://www.w3.org/2001/XMLSchema#string>' for p in props[i : i + batch]
+            )
+            query = f"""
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?pcelex ?proc ?acelex ?acelex2 WHERE {{
+  VALUES ?pcelex {{ {values} }}
+  ?p cdm:resource_legal_id_celex ?pcelex .
+  OPTIONAL {{
+    ?p cdm:work_part_of_dossier ?d .
+    OPTIONAL {{ ?d owl:sameAs ?proc . FILTER(CONTAINS(STR(?proc), "/resource/procedure/")) }}
+    OPTIONAL {{ ?a cdm:work_part_of_dossier ?d ; cdm:resource_legal_id_celex ?acelex .
+               FILTER(STRSTARTS(STR(?acelex), "3")) }}
+  }}
+  # Some adopted acts (e.g. the 2023 Batteries Regulation) aren't filed in the dossier but name the
+  # proposal they adopt directly.
+  OPTIONAL {{ ?a2 cdm:resource_legal_adopts_resource_legal ?p ; cdm:resource_legal_id_celex ?acelex2 .
+             FILTER(STRSTARTS(STR(?acelex2), "3")) }}
+}}"""
+            try:
+                resp = await client._client.get(
+                    SPARQL_ENDPOINT, params={"query": query},
+                    headers={"Accept": "application/sparql-results+json"}, timeout=180.0,
+                )
+                resp.raise_for_status()
+                rows = resp.json().get("results", {}).get("bindings", [])
+            except (httpx.HTTPError, ValueError) as e:
+                log.warning("eurlex_link_sparql_failed", error=str(e))
+                continue
+            for b in rows:
+                pc = b["pcelex"]["value"]
+                proc = _procedure_number(b.get("proc", {}).get("value", ""))
+                ac = next((v for v in (b.get("acelex", {}).get("value"), b.get("acelex2", {}).get("value"))
+                           if v and _ADOPTED_CELEX_RE.fullmatch(v)), None)
+                prev = found.get(pc, (None, None))
+                found[pc] = (proc or prev[0], ac or prev[1])
+
+        to_classify: list[int] = []
+        async with AsyncSessionLocal() as db:
+            for p in props:
+                p = await db.get(Bill, p.id)
+                proc, ac = found.get(p.celex_id, (None, None))
+                if proc and p.eu_procedure != proc:
+                    p.eu_procedure = proc
+                    summary["procedures"] += 1
+                if not ac:
+                    continue
+                act = (await db.execute(select(Bill).where(Bill.celex_id == ac))).scalar_one_or_none()
+                if act is None:
+                    fetched = await client.fetch_act(ac)
+                    if fetched is None or len(fetched.full_text) < _MIN_BODY_CHARS:
+                        log.warning("eurlex_link_act_no_text", proposal=p.celex_id, act=ac)
+                        continue
+                    act = Bill(celex_id=ac, region="EU", state="EU", bill_number=fetched.bill_number,
+                               title=fetched.title, description=fetched.summary, status="enacted",
+                               source_url=fetched.source_url,
+                               status_date=derive_status_date(ac, fetched.title))
+                    db.add(act)
+                    await db.flush()
+                    db.add(BillText(bill_id=act.id, text=fetched.full_text, char_len=len(fetched.full_text)))
+                    to_classify.append(act.id)
+                    summary["acts_added"] += 1
+                act.eu_procedure = act.eu_procedure or proc
+                p.adopted_as_bill_id = act.id
+                p.ce_relevant = False
+                note = f"adopted as {ac} (procedure {proc or 'unknown'}); proposal hidden {datetime.date.today()}"
+                p.compliance_details = {**(p.compliance_details or {}), "_linked": note}
+                summary["linked"] += 1
+                summary["pairs"].append((p.bill_number, ac))
+            await db.commit()
+
+        if classify and to_classify:
+            async with AsyncSessionLocal() as db:
+                acts = list((await db.execute(select(Bill).where(Bill.id.in_(to_classify)))).scalars().all())
+                await ClassificationPipeline().run(db, acts, skip_keyword_filter=True)
+
+    log.info("eurlex_links_done", **{k: v for k, v in summary.items() if k != "pairs"})
     return summary

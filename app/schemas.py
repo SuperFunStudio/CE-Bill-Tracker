@@ -57,8 +57,21 @@ class BillSummary(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class ProposalRef(BaseModel):
+    """A Commission proposal that an EU act adopted (the hidden row behind the link)."""
+    bill_number: str | None  # "COM(2022) 677"
+    celex_id: str | None
+    source_url: str | None
+    status_date: date | None
+
+
 class BillDetail(BillSummary):
     description: str | None
+    # EU only: the interinstitutional procedure ("2022/0396"); on a proposal, the act it became; on an
+    # act, the proposal(s) it adopted. See app.ingestion.eurlex.link_eu_proposals.
+    eu_procedure: str | None = None
+    adopted_as_bill_id: int | None = None
+    proposed_as: list[ProposalRef] = []
     # compliance_details (the paid Sonnet extraction) is intentionally absent from BillSummary so the
     # bulk list endpoint can't be harvested for the whole compliance dataset in one call — it lives
     # here, on the per-bill detail, only.

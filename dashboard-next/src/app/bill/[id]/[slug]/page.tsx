@@ -246,6 +246,24 @@ export default async function BillPage({ params }: { params: { id: string; slug:
             <dt className="inline">Last action: </dt>
             <dd className="inline text-ink-muted"><LiveLastAction billId={bill.id} status={bill.status} lastAction={bill.last_action_date || bill.status_date} /></dd>
           </div>
+          {/* EU: the Commission proposal this act adopted (the proposal row itself is hidden once linked). */}
+          {bill.proposed_as?.map(p => (
+            <div key={p.celex_id ?? p.bill_number}>
+              <dt className="inline">Proposed by the Commission: </dt>
+              <dd className="inline text-ink-muted">
+                {p.source_url
+                  ? <a href={p.source_url} className="text-action hover:underline" rel="noopener noreferrer">{p.bill_number}</a>
+                  : p.bill_number}
+                {p.status_date && `, ${new Date(`${p.status_date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`}
+              </dd>
+            </div>
+          ))}
+          {bill.eu_procedure && (
+            <div>
+              <dt className="inline">EU procedure: </dt>
+              <dd className="inline text-ink-muted">{bill.eu_procedure}</dd>
+            </div>
+          )}
         </dl>
 
         {/* Material category pills */}

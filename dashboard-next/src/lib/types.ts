@@ -140,6 +140,12 @@ export interface BillDetail extends BillSummary {
   compliance_details: ComplianceDetails | null;
   created_at: string;
   updated_at: string;
+  /** EU only: the interinstitutional procedure ("2022/0396"). */
+  eu_procedure?: string | null;
+  /** On an EU proposal: the bill id of the act it became. */
+  adopted_as_bill_id?: number | null;
+  /** On an EU act: the Commission proposal(s) it adopted. */
+  proposed_as?: { bill_number: string | null; celex_id: string | null; source_url: string | null; status_date: string | null }[];
 }
 
 /** One bill's persisted full statute text (GET /bills/{id}/text). `text` is null when we haven't

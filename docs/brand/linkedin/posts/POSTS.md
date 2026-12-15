@@ -131,9 +131,7 @@ Comment DESIGN for the password.
 ## 7. The butterfly · card-butterfly.png / card-butterfly-light.png
 
 **Before posting:** rebuild the card (`build_cards.py butterfly`). It reads live counts from the prod API,
-so the numbers below can move; update the post text to match what the card prints. Once the new
-Product manufacturer step (`design`) is deployed, the card also prints its count. Until then the box
-reads "design rules" with no number. Counts are measures in force, amendments included (Methodology's
+so the numbers below can move; update the post text to match what the card prints. Product manufacturer (`design`) is live since Dec 15, 2026 (188 in force).
 1,064 counts distinct laws), so the post says "measures", never "laws". Counts as of Dec 15, 2026.
 
 872 measures in force cover take-back. 97 cover repair.

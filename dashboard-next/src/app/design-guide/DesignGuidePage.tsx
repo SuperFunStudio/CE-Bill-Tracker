@@ -25,7 +25,7 @@ import { US_PACKAGING_FEE_STATUS } from '@/data/designGuideFees';
 // Members (design_guide capability) get the live guide: every packaging design obligation, filterable
 // by material, format and market, split into general vs. specific (components/design-guide/
 // FilterableGuide). Everyone else gets the free teaser deck: the headline imperative per lever with
-// three grounded examples and the source bills. The SKU-scoped version is an Exposure Estimate.
+// three grounded examples and the source bills. The SKU-scoped version is the bespoke SKU analysis.
 
 // Deck geometry: cards pin at DECK_TOP + i·HEADER_H so each header stacks below the previous one.
 // HEADER_H must equal PrincipleCard's header-bar height for the collapsed strip to be exactly the header.
@@ -260,12 +260,12 @@ export default function DesignGuidePage() {
 
       <BillModal bill={selectedBill} onClose={() => setSelectedBillId(null)} />
 
-      {/* Engagement line: the SKU-level version of this guide is an Exposure Estimate. Opens the same
+      {/* Engagement line: the SKU-level version of this guide is the bespoke SKU analysis. Opens the same
           inquiry as the home page's SKU door instead of a bare calendar link. */}
       <section className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-ink-muted text-body leading-relaxed max-w-2xl">
-          Applied to your SKUs: obligations, fees and design levers for your products, region by
-          region.
+          Applied to your SKUs: the material and format swaps that move each one out of a high-fee
+          tier or restricted category, ranked by savings, with sources on every row.
         </p>
         <button
           type="button"
@@ -275,16 +275,16 @@ export default function DesignGuidePage() {
           }}
           className="shrink-0 font-serif text-action font-medium hover:opacity-90 transition-opacity"
         >
-          Get an Exposure Estimate →
+          Book a scoping call →
         </button>
       </section>
       {snapshotOpen && (
         <RequestAccessModal
-          plan="snapshot"
-          planLabel="an Exposure Estimate"
-          heading="Discuss an Exposure Estimate"
+          plan="bespoke"
+          planLabel="a SKU analysis"
+          heading="Book a scoping call"
           source="design_guide_snapshot"
-          intro="Obligations, fees and design levers for your products in one region, with sources. We reply personally to set up a short scoping call; a written scope comes before any commitment."
+          intro="Producer status, fees per SKU, upcoming restrictions and design levers ranked by savings, with sources. We reply personally to set up a short scoping call; a written scope and fixed fee come before any commitment."
           messagePlaceholder="Your products and materials, where you sell, and rough annual volumes."
           submitLabel="Get in touch"
           onClose={() => setSnapshotOpen(false)}

@@ -35,8 +35,9 @@ export interface Door {
   landingLabel: string;
   /** The scope questions the door asks; product is optional where `productOptional`. */
   productOptional: boolean;
-  /** The engagement this door leads to. */
-  offer: { plan: 'snapshot' | 'outlook'; label: string; pitch: string; cta: string };
+  /** The engagement this door leads to. Since 2026-12-15 every door sells the one offer, the bespoke SKU
+   *  analysis (lib/tiers BESPOKE_OFFER); the pitch leads with the part that reader cares about. */
+  offer: { plan: 'bespoke'; label: string; pitch: string; cta: string };
 }
 
 /** The site's pages, in nav order. One flat list for every reader (founder, 2026-12-07: a per-door nav
@@ -63,10 +64,10 @@ export const DOORS: Record<DoorId, Door> = {
     landingLabel: 'my dashboard',
     productOptional: false,
     offer: {
-      plan: 'snapshot',
-      label: 'an Exposure Estimate',
-      pitch: "Confirm whether you're the obligated producer in one market, and estimate fees for your volumes.",
-      cta: 'Get an Exposure Estimate',
+      plan: 'bespoke',
+      label: 'a SKU analysis',
+      pitch: 'What each SKU costs you in EPR fees and taxes today, in every market you sell in, and the rate increases already on the calendar.',
+      cta: 'Book a scoping call',
     },
   },
   policy: {
@@ -80,10 +81,10 @@ export const DOORS: Record<DoorId, Door> = {
     landingLabel: 'my dashboard',
     productOptional: true,
     offer: {
-      plan: 'outlook',
-      label: 'a country deep dive',
-      pitch: 'A country deep dive: where the rules stand today, what is pending, and three scenarios for the next 3–5 years.',
-      cta: 'Plan a country deep dive',
+      plan: 'bespoke',
+      label: 'a SKU analysis',
+      pitch: 'Whether you are the obligated producer in each market, and every ban and reuse deadline hitting your portfolio next, each linked to the statute.',
+      cta: 'Book a scoping call',
     },
   },
   design: {
@@ -97,10 +98,10 @@ export const DOORS: Record<DoorId, Door> = {
     landingLabel: 'my dashboard',
     productOptional: false,
     offer: {
-      plan: 'snapshot',
-      label: 'an Exposure Estimate for design',
-      pitch: 'The design levers for your product in one market, and a product deep dive like our cups review: bans, fees and thresholds by material.',
-      cta: 'Get an Exposure Estimate',
+      plan: 'bespoke',
+      label: 'a SKU analysis',
+      pitch: 'The material and format swaps that move each SKU out of a high-fee tier or restricted category, ranked by savings, with sources on every row.',
+      cta: 'Book a scoping call',
     },
   },
 };

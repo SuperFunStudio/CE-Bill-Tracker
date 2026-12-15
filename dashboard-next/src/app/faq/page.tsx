@@ -149,10 +149,10 @@ const GROUPS: Group[] = [
         q: 'How do I work with Atlas?',
         a: (
           <>
-            Most clients start with an <strong>Exposure Estimate</strong>: one country or product
-            category, applied to your products, in about two weeks. A{' '}
-            <strong>Priority Markets Outlook</strong> covers up to five countries with 3–5 year
-            scenarios, exposure ranges and design implications. Both start with a short scoping call.{' '}
+            Through a <strong>bespoke SKU analysis</strong>, scoped to the markets you sell in and the
+            packaging or product decisions on your desk. You get producer status by market, SKU-level fee
+            exposure, the bans and reuse deadlines coming next, and design changes ranked by savings. It
+            starts with a short scoping call.{' '}
             <Link href="/work-with-us" className="text-action hover:underline">
               Work with us →
             </Link>
@@ -174,7 +174,7 @@ const GROUPS: Group[] = [
         q: 'How much does it cost?',
         a: (
           <>
-            Engagements are scoped to the regions and products involved, with a written scope and fee
+            Engagements are scoped to the markets and SKUs involved, with a written scope and fixed fee
             before any commitment. Data licensing is priced per use. Explore, region pages and email
             updates are free.{' '}
             <Link href="/work-with-us" className="text-action hover:underline">
@@ -214,9 +214,9 @@ const GROUPS: Group[] = [
         q: 'Can you estimate our exposure?',
         a: (
           <>
-            Yes, through an Exposure Estimate or Priority Markets Outlook: how the rules in each region
-            apply to your materials, formats and volumes, today and in 3–5 years. Every figure is labeled
-            sourced, estimated from public data or illustrative. Figures are ranges for prioritizing
+            Yes, down to the SKU: current EPR fees and per-unit taxes for your actual materials, weights
+            and volumes, plus published rate increases already on the calendar. Every figure is cited and
+            labeled sourced, estimated from public data or illustrative. Figures are for prioritizing
             decisions, not precise liability.{' '}
             <Link href="/work-with-us" className="text-action hover:underline">
               Work with us →

@@ -1,9 +1,9 @@
 'use client';
-// "What's coming": the short briefing a reader planning 2–5 years ahead sees above the Outlook offer.
+// "What's coming": the short briefing a reader planning 2–5 years ahead sees above the engagement offer.
 // Built from the same receipts as the fee bills: each program's next dated step, the EU-wide deadlines
 // (with which of the reader's EU markets already charge and which don't), fees scheduled to start, and
-// the bills moving. Dated items first, soonest first, within five years. It is a brief by design: the
-// full picture (scenarios, exposure ranges, design responses) is what an Outlook scopes.
+// the bills moving. Dated items first, soonest first, within five years. It is a brief by design: what
+// is on record, not a forecast. Scenarios are not offered on the site (founder, 2026-12-15).
 import type { Scope } from '@/lib/scope';
 import { CATEGORY_LABEL, type FeeProgram, type Receipt } from '@/lib/producerCharges';
 import { useFeeBills } from './FeeBills';
@@ -26,8 +26,8 @@ export function WhatsComing({ scope, enabled = true }: { scope: Scope; enabled?:
   if (!items.length) {
     return (
       <p className="text-sm text-ink-muted">
-        No dated changes on record in your markets for the next {HORIZON_YEARS} years. That can change quickly;
-        an Outlook tracks the proposals that haven&apos;t been dated yet.
+        No dated changes on record in your markets for the next {HORIZON_YEARS} years. That can change
+        quickly.
       </p>
     );
   }

@@ -38,7 +38,7 @@ export function ObligatedByMarket({
           {draft.role === 'recycler'
             ? 'recyclers and waste operators'
             : draft.streams.map(streamLabel).join(', ').toLowerCase()}
-          , an Exposure Estimate determines the obligated producer market by market. Your answers still
+          , a SKU analysis determines the obligated producer market by market. Your answers still
           filter Atlas to the laws that apply.
         </p>
       </div>
@@ -138,30 +138,23 @@ export interface Offer {
   cta: string;
 }
 
-export const SNAPSHOT_OFFER: Offer = {
-  plan: 'snapshot',
-  label: 'an Exposure Estimate',
-  heading: 'Discuss an Exposure Estimate',
+/** The one engagement (lib/tiers BESPOKE_OFFER, founder 2026-12-15). The Exposure Estimate / Outlook
+ *  pair it replaced is gone: scenario modeling is raised on the call, not offered here. */
+export const SKU_OFFER: Offer = {
+  plan: 'bespoke',
+  label: 'a SKU analysis',
+  heading: 'Book a scoping call',
   pitch:
-    'Exposure Estimate: the obligated producer in one market, current obligations, the next deadline ' +
-    'and packaging fee estimates by SKU. About two weeks; credited toward an Outlook.',
-  cta: 'Discuss an Exposure Estimate',
+    'A bespoke SKU analysis confirms the obligated producer in each of your markets, prices fees for ' +
+    'each SKU at your volumes, lists the bans and reuse deadlines coming next, and ranks the design ' +
+    'changes that lower your bill.',
+  cta: 'Book a scoping call',
 };
 
-export const OUTLOOK_OFFER: Offer = {
-  plan: 'outlook',
-  label: 'a Priority Markets Outlook',
-  heading: 'Plan a Priority Markets Outlook',
-  pitch:
-    'Priority Markets Outlook: up to five markets, 3–5 years ahead. Three scenarios per country, ' +
-    'exposure ranges by who pays, and the design changes that respond.',
-  cta: 'Plan an Outlook',
-};
-
-/** The horizon routes the offer: this year's compliance fits an Exposure Estimate, a multi-year view is an
- *  Outlook. Exploring (or no answer) gets no hard sell. */
+/** A stated horizon (this year's compliance or a multi-year plan) gets the offer. Exploring (or no
+ *  answer) gets no hard sell. */
 export function offerFor(draft: Scope): Offer | null {
-  return draft.horizon === 'strategy' ? OUTLOOK_OFFER : draft.horizon === 'compliance' ? SNAPSHOT_OFFER : null;
+  return draft.horizon === 'strategy' || draft.horizon === 'compliance' ? SKU_OFFER : null;
 }
 
 /** The answers, as a plain-text note to prefill the contact form. */

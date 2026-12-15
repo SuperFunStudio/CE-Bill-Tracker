@@ -21,7 +21,7 @@ import { coverageOf, useProducerResult } from '@/components/producer/useProducer
 import { FeeBills } from '@/components/producer/FeeBills';
 import { WhatsComing } from '@/components/producer/WhatsComing';
 import {
-  ObligatedByMarket, SNAPSHOT_OFFER, answersSummary, offerFor, type Offer,
+  ObligatedByMarket, SKU_OFFER, answersSummary, offerFor, type Offer,
 } from '@/components/producer/ObligatedByMarket';
 
 // Re-exported so existing importers (ScopeBar, ScopedDeadlineBanner) keep working.
@@ -302,7 +302,7 @@ export function ScopeOnboarding() {
               result={result}
               open={open}
               onChange={step => { setReturnToResult(true); go(step); }}
-              onOffer={() => openOffer(SNAPSHOT_OFFER)}
+              onOffer={() => openOffer(SKU_OFFER)}
             />
           ) : (
             <div className="space-y-5">
@@ -334,7 +334,7 @@ export function ScopeOnboarding() {
                 ))}
               </dl>
 
-              {/* Planning 2–5 years out: a short dated briefing, then the Outlook that gives the full picture. */}
+              {/* Planning 2–5 years out: a short dated briefing of what is on record, then the offer. */}
               {result.hasMarkets && d.draft.horizon === 'strategy' && (
                 <section aria-label="What's coming" className="space-y-2">
                   <h3 className="font-serif text-lg text-ink">What&apos;s coming in the next 5 years</h3>
@@ -347,7 +347,7 @@ export function ScopeOnboarding() {
                 primaryOffer ? (
                   <div className="rounded-lg border border-rule bg-surface p-4 space-y-3">
                     {d.draft.horizon === 'strategy' && (
-                      <p className="text-sm text-ink">That&apos;s the brief. For the full picture, market by market:</p>
+                      <p className="text-sm text-ink">That&apos;s what is on record. Applied to your SKUs, market by market:</p>
                     )}
                     <p className="text-sm leading-relaxed text-ink-muted">{primaryOffer.pitch}</p>
                     <button
@@ -360,9 +360,9 @@ export function ScopeOnboarding() {
                   </div>
                 ) : (
                   <p className="text-sm text-ink-muted">
-                    Confirm this for your products, with packaging fee estimates by SKU, in an{' '}
-                    <button type="button" onClick={() => openOffer(SNAPSHOT_OFFER)} className="text-action hover:underline">
-                      Exposure Estimate
+                    Confirm this for your products, with fees priced for each SKU, in a{' '}
+                    <button type="button" onClick={() => openOffer(SKU_OFFER)} className="text-action hover:underline">
+                      SKU analysis
                     </button>
                     .
                   </p>
@@ -458,7 +458,7 @@ export function ScopeOnboarding() {
  * The onboarding's result in the doors layout. It leads with what Atlas knows for these answers, from
  * the same sources the dashboard and Producer Check read (so the three agree): the producer
  * responsibility laws in force, the next deadline, and the fees, published or stated in law. Then who
- * the obligated producer is where Atlas holds a cited rule (packaging), and the Exposure Estimate that
+ * the obligated producer is where Atlas holds a cited rule (packaging), and the SKU analysis that
  * confirms it. Sections with nothing to show are left out.
  */
 function DoorsResult({
@@ -524,15 +524,15 @@ function DoorsResult({
         <div className="space-y-3 rounded-lg border border-rule bg-surface p-4">
           <p className="text-sm leading-relaxed text-ink-muted">
             {result.packagingInPlay
-              ? 'An Exposure Estimate confirms the obligated producer in each market and estimates your fees by SKU.'
-              : `Atlas cites producer rules for packaging so far. For ${what}, an Exposure Estimate confirms who the obligated producer is in each market and what it owes.`}
+              ? 'A SKU analysis confirms the obligated producer in each market, prices your fees for each SKU, and ranks the design changes that lower them.'
+              : `Atlas cites producer rules for packaging so far. For ${what}, a SKU analysis confirms who the obligated producer is in each market and what it owes.`}
           </p>
           <button
             type="button"
             onClick={onOffer}
             className="rounded-md border border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg"
           >
-            Discuss an Exposure Estimate →
+            Book a scoping call →
           </button>
         </div>
       )}

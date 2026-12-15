@@ -9,7 +9,7 @@
 // came from: a rate read from law text is labelled as such and never presented as a verified tariff.
 //
 // With units and an item weight, each bill also shows a rough year of fees, and the bills add up to a
-// total per currency (no FX). Typical weights are a starting point; an Exposure Estimate uses the client's specs.
+// total per currency (no FX). Typical weights are a starting point; a SKU analysis uses the client's specs.
 import { useEffect, useState } from 'react';
 import { SubscribeForm } from '@/components/about/SubscribeForm';
 import { useQueries, useQuery } from '@tanstack/react-query';
@@ -192,8 +192,8 @@ export function FeeBills({ scope, compact = false, collapsible = false, enabled 
               Rough total: <span className="font-mono tabular-nums">{[...totals.values()].map(formatRange).join(' + ')}</span> a year
               <span className="block text-xs text-ink-subtle mt-0.5">
                 From published tariffs and schedules, at {estCats.length > 1 ? 'these items’' : 'this item’s'} weight. Fees in
-                force today only; rates read from law text and fees you collect from customers aren&apos;t included. An
-                Exposure Estimate does this for every SKU.
+                force today only; rates read from law text and fees you collect from customers aren&apos;t included. A SKU
+                analysis does this for every SKU, from your actual specs and volumes.
               </span>
             </p>
           ) : (

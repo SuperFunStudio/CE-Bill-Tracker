@@ -6,14 +6,14 @@ import WorkWithUsPage from './WorkWithUsPage';
 export const metadata: Metadata = {
   title: 'Work with us | Atlas Circular',
   description:
-    'Know where circular-economy and EPR rules are heading, and what to design for. Exposure ' +
-    'Estimates and Priority Markets Outlooks with 3–5 year scenarios, built on a primary-source ' +
-    'corpus you can explore free.',
+    'Atlas Circular data, applied to your SKUs: producer status by market, SKU-level EPR fee ' +
+    'exposure, upcoming bans and reuse deadlines, and design changes ranked by savings. Built on ' +
+    'primary-source law across 200 jurisdictions.',
   alternates: { canonical: '/work-with-us/' },
   openGraph: { images: [OG_IMAGE],
     title: 'Work with us | Atlas Circular',
     description:
-      'Which rules apply in each market, what they cost you, and which design changes lower that cost.',
+      'What each SKU costs you today, what gets restricted next, and which material changes lower your bill.',
     url: '/work-with-us/',
   },
 };

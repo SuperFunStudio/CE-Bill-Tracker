@@ -931,8 +931,8 @@ def render_account_welcome_html() -> str:
     </ul>
     {cta_button(f"{_DASHBOARD_URL}/producer-check", "Run the Producer Check →")}
     <p style="font:14px {_SERIF};color:{_MUTED};line-height:1.6;margin:18px 0 0;">
-      For an answer specific to your products, an <strong>Exposure Estimate</strong> covers one market in
-      about two weeks; a <strong>Priority Markets Outlook</strong> reads up to five regions 3–5 years ahead.
+      For an answer specific to your products, a <strong>bespoke SKU analysis</strong> shows what each
+      SKU costs you today, what gets restricted next, and which material changes lower your bill.
       <a href="{_DASHBOARD_URL}/work-with-us" style="color:{_ACCENT};">Work with us →</a></p>"""
     return render_shell(
         inner,

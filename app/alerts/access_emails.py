@@ -21,8 +21,9 @@ PLAN_LABELS = {
     "company_impact": "Portfolio Exposure",
     "research": "Researcher",
     "student": "Students",
-    "bespoke": "Bespoke",
-    # Engagements (the "Work with us" ladder, /work-with-us, formerly /pricing, 2026-11).
+    # The one engagement offered since 2026-12-15 (/work-with-us "Bespoke SKU analysis").
+    "bespoke": "SKU analysis",
+    # Retired engagement slugs (2026-11 ladder), kept so older leads still read correctly.
     "snapshot": "Exposure Estimate",
     "outlook": "Priority Markets Outlook",
     "design": "Design work",

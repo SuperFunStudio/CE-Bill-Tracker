@@ -93,8 +93,8 @@ export const SOURCING: Record<Sourcing, string> = {
 };
 
 /**
- * What the answer is for. This is the routing question: this year's compliance is an Exposure Estimate-sized
- * need, a multi-year market strategy is an Outlook. 'exploring' is a real answer, not a skip.
+ * What the answer is for. Either compliance or strategy gets the SKU analysis offer (strategy also sees
+ * the dated "What's coming" brief); 'exploring' is a real answer, not a skip, and gets no hard sell.
  */
 export const HORIZONS = {
   compliance: "Meeting this year's obligations",

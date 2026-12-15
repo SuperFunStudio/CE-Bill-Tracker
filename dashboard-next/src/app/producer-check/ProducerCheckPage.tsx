@@ -1,6 +1,6 @@
 'use client';
-// /producer-check — the free front door of the consultancy ladder (Producer Check → Exposure
-// Exposure Estimate → Priority Markets Outlook), and the citations view for it.
+// /producer-check — the free front door to the engagement (Producer Check → bespoke SKU analysis),
+// and the citations view for it.
 //
 // The questions are asked one at a time in the Producer Check modal (components/scope/
 // ScopeOnboarding), which saves the answers as the reader's scope. This page shows the answer for the
@@ -12,7 +12,7 @@ import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { AttributionCard } from '@/components/compliance/ProducerAttributionPanel';
 import { FollowUp, draftEventParams } from '@/components/producer/ProducerQuestions';
 import {
-  ObligatedByMarket, SNAPSHOT_OFFER, answersSummary, offerFor, type Offer,
+  ObligatedByMarket, SKU_OFFER, answersSummary, offerFor, type Offer,
 } from '@/components/producer/ObligatedByMarket';
 import { ruleCardId, useProducerResult } from '@/components/producer/useProducerResult';
 import { FeeBills } from '@/components/producer/FeeBills';
@@ -176,7 +176,7 @@ export default function ProducerCheckPage() {
             {primary ? (
               <>
                 {scope.horizon === 'strategy' && (
-                  <p className="text-sm text-ink">That&apos;s the brief. For the full picture, market by market:</p>
+                  <p className="text-sm text-ink">That&apos;s what is on record. Applied to your SKUs, market by market:</p>
                 )}
                 <p className="text-sm text-ink-muted">{primary.pitch}</p>
                 <button
@@ -189,9 +189,9 @@ export default function ProducerCheckPage() {
               </>
             ) : (
               <p className="text-sm text-ink-muted">
-                Confirm this for your products, with packaging fee estimates by SKU, in an{' '}
-                <button type="button" onClick={() => openOffer(SNAPSHOT_OFFER)} className="text-action hover:underline">
-                  Exposure Estimate
+                Confirm this for your products, with fees priced for each SKU, in a{' '}
+                <button type="button" onClick={() => openOffer(SKU_OFFER)} className="text-action hover:underline">
+                  SKU analysis
                 </button>
                 .
               </p>

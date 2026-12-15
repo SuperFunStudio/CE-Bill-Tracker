@@ -81,8 +81,8 @@ export default function TermsPage() {
 
       <Section n={4} title="Fees & engagements">
         <p>
-          The data on the Service is free to use. Paid engagements, such as an Exposure Estimate or a
-          Priority Markets Outlook, are agreed in writing before work begins, and that written
+          The data on the Service is free to use. Paid engagements, such as a bespoke SKU analysis,
+          are agreed in writing before work begins, and that written
           agreement governs their scope, fees and payment.
         </p>
         <p>

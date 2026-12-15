@@ -12,8 +12,8 @@ import { regionLabel } from './RegionFilter';
 
 /**
  * The free country summary under the Insights butterfly (website revision D, Nov 2026): when one
- * country is picked, a few figures from the corpus, a link to its full profile, and the Outlook offer
- * ("Want this for your priority markets?"). Everything here is computed from the public bill list the
+ * country is picked, a few figures from the corpus, a link to its full profile, and the SKU analysis
+ * offer ("Want this applied to your SKUs?"). Everything here is computed from the public bill list the
  * butterfly already loads, so it adds no request and nothing gated.
  *
  * "In force" matches the butterfly's own definition (enacted or active), so the two numbers agree.
@@ -109,9 +109,9 @@ export function CountrySummary({ code, bills }: { code: string; bills: BillSumma
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
         <p className="text-sm text-ink-muted max-w-xl">
-          <span className="text-ink font-medium">Want this for your priority markets?</span> A Priority Markets
-          Outlook covers up to five countries: what applies to your products, what it costs you today, and
-          three scenarios for the next 3–5 years.
+          <span className="text-ink font-medium">Want this applied to your SKUs?</span> A bespoke SKU analysis
+          shows what each SKU costs you in {name} and your other markets today, what gets restricted next,
+          and which material changes lower your bill.
         </p>
         <button
           type="button"
@@ -121,17 +121,17 @@ export function CountrySummary({ code, bills }: { code: string; bills: BillSumma
           }}
           className="rounded-md bg-action px-4 py-2 text-sm font-medium text-bg hover:opacity-90"
         >
-          Plan an Outlook
+          Book a scoping call
         </button>
       </div>
 
       {inquiryOpen && (
         <RequestAccessModal
-          plan="outlook"
-          planLabel="a Priority Markets Outlook"
-          heading="Plan a Priority Markets Outlook"
+          plan="bespoke"
+          planLabel="a SKU analysis"
+          heading="Book a scoping call"
           source="insights_country_outlook"
-          intro="Obligations, fees and where the rules are heading, for the countries you sell in. We reply personally to set up a short scoping call; a written scope comes before any commitment."
+          intro="Producer status, fees per SKU, upcoming bans and reuse deadlines, and design levers, for the countries you sell in. We reply personally to set up a short scoping call; a written scope and fixed fee come before any commitment."
           messagePlaceholder="Your products and materials, and the countries you sell in."
           defaultMessage={`Markets: ${name}, `}
           submitLabel="Get in touch"

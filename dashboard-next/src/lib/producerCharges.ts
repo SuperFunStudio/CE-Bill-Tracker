@@ -260,7 +260,7 @@ export function compactOrder(lines: ChargeLine[]): ChargeLine[] {
 // ── A rough yearly estimate for one item ───────────────────────────────────────────────────────────
 
 /** A typical item: what it's made of and roughly what it weighs. Weights are typical figures for the
- *  format, to be replaced with the reader's own; an Exposure Estimate uses their actual specs. */
+ *  format, to be replaced with the reader's own; a SKU analysis uses their actual specs. */
 export interface EstimateItem {
   id: string;
   label: string;

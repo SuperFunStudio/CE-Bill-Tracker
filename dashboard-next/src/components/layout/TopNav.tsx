@@ -55,7 +55,7 @@ const NAV_ITEMS: NavItem[] = [
   // walkthrough) each get their own top-level entry — they used to share one "Guides" item, which hid
   // both names from a desktop reader. The in-page GuidesTabs still links the two pages.
   { href: '/design-guide', label: 'Design Guide', Icon: CompassIcon },
-  // The free front door of the consultancy ladder (Producer Check → Exposure Estimate → Outlook). wideOnly so
+  // The free front door of the consultancy ladder (Producer Check → bespoke SKU analysis). wideOnly so
   // the inline bar still fits at laptop widths; below xl it sits under "More".
   { href: '/producer-check', label: 'Producer Check', Icon: ScaleIcon, wideOnly: true },
   // Admin-only until it's ready for release (the route itself stays reachable by URL).

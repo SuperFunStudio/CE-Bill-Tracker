@@ -93,9 +93,9 @@ export default function AboutPage() {
         <SectionTitle>Free data and engagements</SectionTitle>
         <p className="text-ink-muted leading-relaxed mb-4">
           Explore and region pages are free, with no account required: every law and bill, its status
-          and a link to its source document. Engagements apply the research to specific products: an Exposure Estimate covers
-          one country or product category, and a Priority Markets Outlook covers up to
-          five countries.
+          and a link to its source document. Engagements apply the same research to your SKUs: what
+          each one costs you today, what gets restricted next, and which material changes lower your
+          bill.
         </p>
         <Link
           href="/work-with-us"

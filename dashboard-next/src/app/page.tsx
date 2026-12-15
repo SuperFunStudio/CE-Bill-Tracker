@@ -153,10 +153,10 @@ export default function HomePage() {
   const variant = DOORS_LAYOUT ? 'a' : abVariant;
   const door = useDoor();
 
-  // Engagement capture from the home page's next-step card (Exposure Estimate or Outlook, by the reader's
-  // horizon). Opens the shared request-access form, tagged source="home_engagement".
+  // Engagement capture from the home page's next-step card (the bespoke SKU analysis, the one offer since
+  // 2026-12-15). Opens the shared request-access form, tagged source="home_engagement".
   const [engageOpen, setEngageOpen] = useState(false);
-  // The first screen's primary button opens the Exposure Estimate inquiry (which carries SKU fee estimates).
+  // The first screen's primary button opens the SKU analysis inquiry.
   const [doorOpen, setDoorOpen] = useState(false);
 
   // A visitor who lands with a filter or search in the URL (a shared link, ?state=CA, a session) came
@@ -585,11 +585,11 @@ export default function HomePage() {
       )}
       {doorOpen && (
         <RequestAccessModal
-          plan="snapshot"
-          planLabel="an Exposure Estimate"
-          heading="Discuss an Exposure Estimate"
+          plan="bespoke"
+          planLabel="a SKU analysis"
+          heading="Book a scoping call"
           source="home_snapshot"
-          intro="Who the obligated producer is in each market you sell in, the obligations and deadlines that apply, and fee estimates for each packaging SKU from your product specs and the published fee schedules. We reply personally to set up a short scoping call; a written scope comes before any commitment."
+          intro="Whether you are the obligated producer in each market you sell in, what each SKU costs you in fees today, what gets restricted next, and which material changes lower your bill. We reply personally to set up a short scoping call; a written scope and fixed fee come before any commitment."
           messagePlaceholder="Your packaging SKUs (format, material, weight), where you sell, and rough annual volumes."
           submitLabel="Get in touch"
           onClose={() => setDoorOpen(false)}
@@ -893,7 +893,7 @@ export default function HomePage() {
             no scope → the free Producer Check; a stated horizon → the engagement that fits it. */}
         <section className="border-t border-rule pt-8">
           {DOORS_LAYOUT ? (
-            // The offer follows the reader's door: A → Exposure Estimate, B → country deep dive, C → design Estimate.
+            // One offer (the SKU analysis); its pitch follows the reader's door (lib/doors).
             <DoorOfferCard
               door={door}
               onEngage={() => { track('cta_click', { entry_source: `home_engagement_${door ?? 'none'}` }); setEngageOpen(true); }}
@@ -916,7 +916,7 @@ export default function HomePage() {
           <RequestAccessModal
             plan={DOORS[door ?? 'ops'].offer.plan}
             planLabel={DOORS[door ?? 'ops'].offer.label}
-            heading={`Discuss ${DOORS[door ?? 'ops'].offer.label}`}
+            heading="Book a scoping call"
             source={`home_engagement_${door ?? 'none'}`}
             intro="We reply personally to set up a short scoping call. A written scope comes before any commitment."
             messagePlaceholder="What you make, where you sell, and what decision this is for."
@@ -926,9 +926,9 @@ export default function HomePage() {
         )}
         {engageOpen && !DOORS_LAYOUT && (
           <RequestAccessModal
-            plan={scope.horizon === 'strategy' ? 'outlook' : 'snapshot'}
-            planLabel={scope.horizon === 'strategy' ? 'a Priority Markets Outlook' : 'an Exposure Estimate'}
-            heading={scope.horizon === 'strategy' ? 'Plan a Priority Markets Outlook' : 'Discuss an Exposure Estimate'}
+            plan="bespoke"
+            planLabel="a SKU analysis"
+            heading="Book a scoping call"
             source="home_engagement"
             intro="We reply personally to set up a short scoping call. A written scope comes before any commitment."
             messagePlaceholder="What you make, where you sell, and what decision this is for."
@@ -952,10 +952,11 @@ export default function HomePage() {
 }
 
 /**
- * The home page's one offer, chosen by the reader's answers. Unearned offers are left out: nothing
- * about design work or retainers, and nobody is pitched an Outlook who said they're just exploring.
+ * The home page's one offer, chosen by the reader's answers. Unearned offers are left out: nobody is
+ * pitched an engagement who said they're just exploring, and scenario modeling is never on the menu
+ * (founder, 2026-12-15: it is raised in the conversation).
  */
-/** The engagement for the reader's door (lib/doors). With no door chosen, the Exposure Estimate. */
+/** The SKU analysis, pitched for the reader's door (lib/doors). With no door chosen, the ops pitch. */
 function DoorOfferCard({ door, onEngage }: { door: ReturnType<typeof useDoor>; onEngage: () => void }) {
   const offer = DOORS[door ?? 'ops'].offer;
   return (
@@ -995,14 +996,12 @@ function NextStepCard({
   let action: React.ReactNode;
   const button = 'shrink-0 rounded-md border border-ink px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg';
 
-  if (scopeActive && scope.horizon === 'strategy') {
-    title = 'Priority Markets Outlook';
-    body = `${where || 'Up to five regions'}, 3–5 years ahead${what ? `, for ${what}` : ''}. Three scenarios per country, exposure by who pays, and the design changes that respond.`;
-    action = <button onClick={onEngage} className={button}>Plan an Outlook</button>;
-  } else if (scopeActive && scope.horizon === 'compliance') {
-    title = 'Exposure Estimate';
-    body = `The obligated producer${where ? ` in ${where}` : ''}${what ? ` for ${what}` : ''}, current obligations, the next deadline and packaging fee estimates by SKU. About two weeks.`;
-    action = <button onClick={onEngage} className={button}>Discuss an Exposure Estimate</button>;
+  // Either stated horizon gets the same offer: the SKU analysis. Strategy readers are not pitched
+  // scenarios; those come up on the call.
+  if (scopeActive && (scope.horizon === 'strategy' || scope.horizon === 'compliance')) {
+    title = 'Know your exposure down to the SKU';
+    body = `Producer status${where ? ` in ${where}` : ' by market'}${what ? ` for ${what}` : ''}, fees per SKU at your volumes, the bans and reuse deadlines coming next, and design changes ranked by savings.`;
+    action = <button onClick={onEngage} className={button}>Book a scoping call</button>;
   } else {
     title = "Who's the obligated producer?";
     body = where

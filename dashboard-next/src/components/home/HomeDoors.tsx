@@ -13,10 +13,10 @@ import { FEE_MARKETS_FALLBACK, fetchChargeCoverage } from '@/lib/producerCharges
  *     Explore). N is the markets with a current, priced fee line (GET /compliance/producer-charges/coverage).
  *  2. Explore the atlas → the Explore view below.
  *
- * The primary button is the Exposure Estimate, which is also where SKU fee estimates live: Atlas has
- * no public fee calculator (2026-12-02: cited rate tables exist for packaging only, in a handful of
- * markets), so "estimate fees by SKU" is an Exposure Estimate deliverable, said as such, not a separate door
- * that implied a calculator and opened the same form.
+ * The primary button is the bespoke SKU analysis (the one engagement since 2026-12-15), which is also
+ * where SKU fee estimates live: Atlas has no public fee calculator (2026-12-02: cited rate tables exist
+ * for packaging only, in a handful of markets), so "fees by SKU" is an engagement deliverable, said as
+ * such, not a separate door that implied a calculator and opened the same form.
  */
 export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnapshot: () => void }) {
   const { data: coverage } = useQuery({
@@ -80,10 +80,10 @@ export function HomeDoors({ onCheck, onSnapshot }: { onCheck: () => void; onSnap
             onClick={() => { track('cta_click', { entry_source: 'home_primary_snapshot' }); onSnapshot(); }}
             className="inline-flex min-h-[44px] shrink-0 items-center self-start rounded-md bg-action px-[18px] py-3 font-sans text-[0.9375rem] font-semibold text-on-action transition-colors duration-[160ms] hover:bg-action-hover active:bg-action-press"
           >
-            Get an Exposure Estimate →
+            Book a scoping call →
           </button>
           <p className="text-[0.9375rem] leading-snug text-ink-muted">
-            Packaging fee estimates by SKU, from your product specs.
+            Your fees, restrictions and design levers, SKU by SKU.
           </p>
         </div>
       </div>

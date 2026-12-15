@@ -5,8 +5,7 @@ import { CheckIcon } from '@/components/ui/icons';
 import { GazetteHeader } from '@/components/ui/GazetteHeader';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import {
-  WORK_HEADER, ENGAGEMENTS, ENGAGEMENT_STEPS, ENGAGEMENT_MESSAGE_PROMPT, DATA_LICENSING,
-  featureText, featureEmphasis, type Feature,
+  WORK_HEADER, BESPOKE_OFFER, ENGAGEMENT_STEPS, ENGAGEMENT_MESSAGE_PROMPT, DATA_LICENSING,
 } from '@/lib/tiers';
 import { track } from '@/lib/analytics';
 import type { PlanInterest } from '@/lib/api';
@@ -20,7 +19,7 @@ function FounderNote() {
     <span className="text-sm leading-tight">
       with <Link href="/about" className="font-semibold text-ink hover:underline">Kenny Arnold</Link>
       <span className="block text-xs text-ink-subtle">
-        Circular economy strategist. Read more about his expertise on{' '}
+        Circular economy strategist ·{' '}
         <Link href="/about" className="text-action hover:underline">About</Link>
       </span>
     </span>
@@ -45,20 +44,7 @@ export default function WorkWithUsPage() {
 
   const chip = 'font-mono text-xs uppercase tracking-[0.08em] text-ink-muted border border-rule rounded px-2 py-0.5';
   const primaryBtn = 'w-full rounded-md bg-action text-on-action px-[18px] py-3 font-semibold text-[0.9375rem] transition-colors hover:bg-action-hover active:bg-action-press';
-  const secondaryBtn = 'block w-full text-center rounded-md border border-action bg-transparent px-[18px] py-3 font-semibold text-[0.9375rem] text-action no-underline transition-colors hover:border-action-hover hover:text-action-hover';
-  const feat = (f: Feature) => {
-    const text = featureText(f);
-    return (
-      <li
-        key={text}
-        className={`flex items-start gap-2 text-sm ${
-          featureEmphasis(f) ? 'text-ink font-medium' : 'text-ink-muted'
-        }`}
-      >
-        <CheckIcon className="text-ink-muted text-xs mt-1 shrink-0" /><span>{text}</span>
-      </li>
-    );
-  };
+  const offer = BESPOKE_OFFER;
 
   return (
     <div className="page py-6 space-y-8">
@@ -83,43 +69,53 @@ export default function WorkWithUsPage() {
           <Link href="/producer-check" className="text-action hover:underline">
             Run the free Producer Check
           </Link>{' '}
-          to see who the obligated producer is in each market.
+          to see where you are the obligated producer.
         </p>
       </section>
 
-      {/* ── Engagements ── */}
-      <section aria-label="Engagements" className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-        {ENGAGEMENTS.map(e => (
-          <div
-            key={e.interest}
-            className={`flex flex-col rounded-xl border p-5 ${
-              e.lead ? 'border-ink bg-raised' : 'border-rule bg-raised'
-            }`}
-          >
-            <span className={`self-start mb-3 ${chip}`}>{e.label}</span>
-            <h2 className="font-serif text-lg leading-snug text-ink">{e.title}</h2>
-            <p className="text-meta text-ink-subtle mt-1 mb-3">{e.shape}</p>
-            <p className="text-sm text-ink-muted mb-4">{e.who}</p>
-            <ul className="space-y-2 mb-4 flex-1">{e.features.map(feat)}</ul>
-            {/* A sample deliverable beside each offer: the published cups deep dive. */}
+      {/* ── The offer: one card, deliverables left, proof + CTA right (founder, 2026-12-15). Scenario
+          modeling is not listed; it is raised in the conversation, not sold off the page. ── */}
+      <section
+        aria-label={offer.label}
+        className="rounded-xl border border-ink bg-raised p-5 md:p-6 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_16rem] gap-6 md:gap-8"
+      >
+        <div>
+          <span className={`inline-block mb-3 ${chip}`}>{offer.label}</span>
+          <h2 className="font-serif text-xl leading-snug text-ink">{offer.title}</h2>
+          <p className="text-sm text-ink-muted mt-2 mb-4 max-w-[60ch]">{offer.intro}</p>
+          <ul className="space-y-3">
+            {offer.items.map(item => (
+              <li key={item.title} className="flex items-start gap-2 text-sm">
+                <CheckIcon className="text-ink-muted text-xs mt-1 shrink-0" />
+                <span className="text-ink-muted">
+                  <span className="font-medium text-ink">{item.title}:</span> {item.body}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col justify-end gap-4 md:border-l md:border-rule md:pl-8">
+          {/* Proof of method: the published cups deep dive. */}
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-subtle mb-1">{offer.proofLabel}</p>
             <Link
               href={sampleDeepDiveHref('work_with_us')}
-              onClick={() => track('cta_click', { entry_source: `work_sample_${e.interest}`, slug: SAMPLE_DEEP_DIVE.slug })}
-              className="mb-4 text-sm text-action hover:underline"
+              onClick={() => track('cta_click', { entry_source: 'work_sample_bespoke', slug: SAMPLE_DEEP_DIVE.slug })}
+              className="text-sm text-action hover:underline"
             >
-              See a sample deliverable: the {SAMPLE_DEEP_DIVE.short.toLowerCase()} deep dive →
+              {offer.proofLink} →
             </Link>
-            <button
-              onClick={() => open({
-                plan: e.interest, label: e.label, heading: e.cta,
-                source: `pricing_${e.interest}`, engagement: true,
-              })}
-              className={e.lead ? primaryBtn : secondaryBtn}
-            >
-              {e.cta} →
-            </button>
           </div>
-        ))}
+          <button
+            onClick={() => open({
+              plan: offer.interest, label: offer.label, heading: offer.cta,
+              source: 'pricing_bespoke', engagement: true,
+            })}
+            className={primaryBtn}
+          >
+            {offer.cta} →
+          </button>
+        </div>
       </section>
 
       {/* ── How it starts ── */}

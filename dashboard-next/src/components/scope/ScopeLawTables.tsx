@@ -223,7 +223,7 @@ export function ProducerLawsByMarket({ mine, loading, title }: { mine: BillSumma
       </div>
       <p className="text-xs text-ink-subtle">
         Counts laws in force that set up producer responsibility or a deposit. Who the obligated producer is in
-        each market, and what it costs, is what an Exposure Estimate confirms.
+        each market, and what it costs per SKU, is what a SKU analysis confirms.
       </p>
     </div>
   );
@@ -466,7 +466,7 @@ export function ScopeFees({ mine, loading, title, onResult, scope: scopeProp, ex
       {total === 0 ? (
         <p className="rounded-lg border border-rule bg-raised p-4 text-sm text-ink-muted">
           None of the laws for your products and markets states a fee rate. In most EPR programs the producer
-          responsibility organization sets its tariffs in its plan, not in the law; an Exposure Estimate reads
+          responsibility organization sets its tariffs in its plan, not in the law; a SKU analysis reads
           those for your products.
         </p>
       ) : (
@@ -599,7 +599,7 @@ export function FeesForScope({
       {none && (
         <p className="text-sm text-ink-muted">
           No fee is published or stated in law for your products and markets yet. In most programs the
-          producer responsibility organization sets its fees in its plan; an Exposure Estimate reads those for you.
+          producer responsibility organization sets its fees in its plan; a SKU analysis reads those for you.
         </p>
       )}
     </div>

@@ -5,16 +5,10 @@
 // productised outputs, and the data platform is the engine and shop window rather than the revenue
 // line. So the public site no longer quotes prices: /work-with-us ("Work with us"; /pricing redirects
 // there) lists the engagements and the data-access options, and every paid path is a conversation.
-// Prices come back once the Exposure Estimate/Outlook rates are settled.
+// Each engagement is priced as a fixed fee in its written scope.
 //
 // What did NOT change: existing subscribers, Stripe checkout and the in-app Pro gates all still work.
 // Only the public price copy is gone.
-
-/** A feature bullet. Usually a plain string; the object form marks the one bullet in a list that is the
- *  reason to buy, and renders at full text weight against its muted neighbours. One per list. */
-export type Feature = string | { text: string; emphasis: true };
-export const featureText = (f: Feature) => (typeof f === 'string' ? f : f.text);
-export const featureEmphasis = (f: Feature) => typeof f !== 'string';
 
 // First-paint fallback for pages that render the live region count from corpus data.
 // 56 = distinct Bill.region values with law in force in the 2026-12-01 snapshot (bills.json).
@@ -27,71 +21,75 @@ export const RESEARCH = { label: 'Researcher' };
 
 export const WORK_HEADER = {
   title: 'Work with us',
-  tagline: 'Regulatory outlooks and design guidance for brands',
+  tagline: 'Atlas Circular data, applied to your SKUs.',
   lede:
-    'Which rules apply in each market, what they cost you, and which design changes lower that cost. ' +
-    'Built on the same primary-source corpus that is free to explore on this site.',
+    'Our public site maps packaging and e-waste laws across 200 jurisdictions. In a custom engagement, we ' +
+    'apply those same primary-source statutes, fee schedules and deadlines to your bill of materials, so ' +
+    'you know what each SKU costs you today, what gets restricted next, and which material changes lower ' +
+    'your bill.',
 };
 
-/** The engagement ladder shown to prospects. `interest` is the access-request plan slug
- *  (app/api/access.py _VALID_PLANS), so each lead arrives tagged with the engagement that prompted it.
- *
- *  Only the two first-contact rungs are listed. Design work and the refresh retainer are follow-ons,
- *  raised in the conversation after an Exposure Estimate/Outlook scoping, not advertised to cold visitors: we
- *  don't yet have the trust or pipeline to sell them off a page, and every extra card is noise to a
- *  prospect deciding whether Atlas is relevant to them. (Their plan slugs stay valid in the backend.) */
-export type EngagementInterest = 'snapshot' | 'outlook';
-export interface Engagement {
-  interest: EngagementInterest;
-  label: string;
+/** The one offer shown to prospects (founder, 2026-12-15). It replaced the Exposure Estimate / Priority
+ *  Markets Outlook pair: the Outlook's 3–5 year scenarios are unproven, and scenario modeling is better
+ *  raised in a conversation than sold off a menu. What's listed is what we can deliver today. Leads arrive
+ *  tagged 'bespoke' (app/api/access.py _VALID_PLANS); the snapshot/outlook/design/retainer slugs stay
+ *  valid in the backend for old links and existing leads. */
+export interface OfferItem {
+  /** Bold lead-in. */
   title: string;
-  /** One-line shape of the work: scope, duration, format. */
-  shape: string;
-  who: string;
-  features: Feature[];
-  cta: string;
-  /** The lead card is drawn with the accent border. */
-  lead?: boolean;
+  body: string;
 }
 
-export const ENGAGEMENTS: Engagement[] = [
-  {
-    interest: 'snapshot',
-    label: 'Exposure Estimate',
-    title: 'One region, applied to your products',
-    shape: 'One country or product category · about two weeks · credited toward an Outlook',
-    who: 'For teams that need a defensible answer before a wider study.',
-    features: [
-      { text: 'Whether you are the obligated producer, and why', emphasis: true },
-      'Current obligations and the next deadline',
-      'Fee estimate, as a range for your volumes',
-      'Top three risks and one design lever, with sources',
-    ],
-    cta: 'Discuss an Exposure Estimate',
-  },
-  {
-    interest: 'outlook',
-    label: 'Priority Markets Outlook',
-    title: 'Where the rules are heading in the markets you sell in',
-    shape: 'Up to five countries · today vs. a 3–5 year view',
-    who: 'For strategy, sustainability and packaging leads planning redesigns ahead of the rules.',
-    features: [
-      'Everything in the Exposure Estimate, for each market',
-      { text: 'Three scenarios per country, each tied to a pending decision we name (a bill, rulemaking or fee schedule)', emphasis: true },
-      'Fee exposure today and in 3–5 years, split by who pays',
-      'Design implications for your SKUs, ranked by savings',
-      'Dated signals to watch, and what triggers a refresh',
-    ],
-    cta: 'Plan an Outlook',
-    lead: true,
-  },
-];
+export const BESPOKE_OFFER = {
+  interest: 'bespoke' as const,
+  label: 'Bespoke SKU analysis',
+  title: 'Know your exposure down to the SKU',
+  intro:
+    'Every engagement is scoped around the markets you sell in and the packaging or product decisions on ' +
+    'your desk. You get:',
+  items: [
+    {
+      title: 'Producer status by market',
+      body: 'Whether you are the legally obligated producer in each jurisdiction, with a link to the exact statute.',
+    },
+    {
+      title: 'SKU-level fee exposure',
+      body:
+        'Current EPR fees and per-unit taxes calculated for your actual materials, weights and volumes, ' +
+        'plus published rate increases already on the calendar.',
+    },
+    {
+      title: 'Bans and reuse deadlines',
+      body:
+        'Every restriction hitting your portfolio next, from single-use bans to mandatory reuse quotas, ' +
+        'with effective dates.',
+    },
+    {
+      title: 'Design levers ranked by savings',
+      body:
+        'Concrete material or format swaps that move a SKU out of a high-fee tier or restricted category, ' +
+        'with sources on every row.',
+    },
+  ] as OfferItem[],
+  proofLabel: 'Proof of method',
+  /** Names the sample dive (SAMPLE_DEEP_DIVE in content/deepDives/meta.ts): change both together. */
+  proofLink: 'See a sample deep dive: cups across 200 jurisdictions',
+  cta: 'Book a scoping call',
+};
 
 /** How an engagement starts. Three steps, stated plainly, so "get in touch" has a known next step. */
 export const ENGAGEMENT_STEPS = [
-  { title: 'A scoping call', body: 'What you make, where you sell, and the decision you are facing.' },
-  { title: 'A written scope', body: 'Regions, deliverables, timeline and fee, before any commitment.' },
-  { title: 'The work', body: 'Primary-source research, with every figure labeled by how it was derived.' },
+  { title: 'A scoping call', body: 'Tell us what you make, where you sell, and the decision you are facing.' },
+  {
+    title: 'A written scope',
+    body: 'Exact markets, SKUs, deliverables, timeline and fixed fee, before you commit to anything.',
+  },
+  {
+    title: 'The work',
+    body:
+      'Primary-source research built on our 200-jurisdiction corpus, with every figure cited and labeled ' +
+      'by how it was derived.',
+  },
 ];
 
 /** Prompt for the request form's message box when the lead came from an engagement CTA: the three
@@ -107,8 +105,9 @@ export const ENGAGEMENT_MESSAGE_PROMPT =
 export const DATA_LICENSING = {
   title: 'Data licensing',
   blurb:
-    'The full corpus as a licensed feed (bills, statuses, deadlines, fee schedules and classifications) ' +
-    'for compliance platforms, ESG tools and research teams that need it inside their own systems.',
+    'The full Atlas Circular corpus as a structured feed (statutes, statuses, deadlines, fee schedules ' +
+    'and classifications across 200 jurisdictions) for compliance platforms, ESG tools and research ' +
+    'teams that need it inside their own systems.',
   cta: 'Discuss licensing',
 };
 
@@ -135,8 +134,8 @@ export const FAIR_QUESTIONS = {
       q: 'How is a client engagement different from the free data?',
       a:
         'The free data shows which rules exist. An engagement applies them to specific products: who the ' +
-        "obligated producer is, the cost at the client's volumes, where the rules are heading and which " +
-        'design changes respond. Each figure is labeled sourced, estimated or illustrative.',
+        "obligated producer is, the cost per SKU at the client's volumes, which restrictions come next and " +
+        'which design changes lower the bill. Each figure is labeled sourced, estimated or illustrative.',
     },
     {
       q: "What if a region I need isn't covered?",

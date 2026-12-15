@@ -267,7 +267,7 @@ export default function InsightsPage() {
 
         {/* The circular-economy profile opens the page for everyone (website revision D): it reads
             the public bill list and /bills/butterfly, so nothing here bends the /insights/* gate.
-            Picking one country adds its free summary and the Outlook offer. */}
+            Picking one country adds its free summary and the SKU analysis offer. */}
         <Section kicker="Country profiles" title="Where each country's law sits on the circular economy">
           <p className="text-ink-muted text-body">
             Tracked laws mapped to the Ellen MacArthur Foundation&apos;s butterfly diagram. Pick a country for its summary, or compare two.

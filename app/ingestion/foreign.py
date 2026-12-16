@@ -111,6 +111,130 @@ _DOCX_PARA_RE = re.compile(r"</w:p>", re.I)
 _DOCX_BREAK_RE = re.compile(r"<w:(?:br|tab)\b[^>]*/?>", re.I)
 
 
+_OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+_CFB_END, _CFB_FREE = 0xFFFFFFFE, 0xFFFFFFFF
+
+
+def _cfb_streams(data: bytes) -> dict[str, bytes]:
+    """Read the streams of an OLE compound file (the container of a legacy .doc), stdlib only.
+
+    Header -> FAT (from the DIFAT) -> directory chain -> each stream, from the regular FAT or, below the
+    mini-stream cutoff, from the mini FAT inside the root entry's stream. Returns {name: bytes}."""
+    import struct
+
+    ssize = 1 << struct.unpack_from("<H", data, 0x1E)[0]
+    msize = 1 << struct.unpack_from("<H", data, 0x20)[0]
+    n_fat, dir_start = struct.unpack_from("<II", data, 0x2C)
+    cutoff, mfat_start, n_mfat, difat_start, n_difat = struct.unpack_from("<IIIII", data, 0x38)
+
+    def sector(n):
+        off = (n + 1) * ssize
+        return data[off:off + ssize]
+
+    difat = list(struct.unpack_from("<109I", data, 0x4C))
+    nxt = difat_start
+    for _ in range(n_difat):
+        if nxt in (_CFB_END, _CFB_FREE):
+            break
+        ints = struct.unpack(f"<{ssize // 4}I", sector(nxt))
+        difat += ints[:-1]
+        nxt = ints[-1]
+    fat = []
+    for s in difat[:n_fat]:
+        fat += struct.unpack(f"<{ssize // 4}I", sector(s))
+
+    def chain(start):
+        out, n, seen = [], start, set()
+        while n not in (_CFB_END, _CFB_FREE) and n < len(fat) and n not in seen:
+            seen.add(n)
+            out.append(sector(n))
+            n = fat[n]
+        return b"".join(out)
+
+    dirs = chain(dir_start)
+    entries = []
+    for i in range(0, len(dirs) - 127, 128):
+        e = dirs[i:i + 128]
+        nlen = struct.unpack_from("<H", e, 64)[0]
+        name = e[:max(nlen - 2, 0)].decode("utf-16le", "replace")
+        etype = e[66]
+        start, size = struct.unpack_from("<II", e, 116)
+        entries.append((name, etype, start, size))
+    if not entries:
+        return {}
+    root_stream = chain(entries[0][2])
+    mfat = []
+    if n_mfat and mfat_start not in (_CFB_END, _CFB_FREE):
+        raw = chain(mfat_start)
+        mfat = list(struct.unpack(f"<{len(raw) // 4}I", raw))
+
+    def mini_chain(start):
+        out, n, seen = [], start, set()
+        while n not in (_CFB_END, _CFB_FREE) and n < len(mfat) and n not in seen:
+            seen.add(n)
+            out.append(root_stream[n * msize:(n + 1) * msize])
+            n = mfat[n]
+        return b"".join(out)
+
+    streams = {}
+    for name, etype, start, size in entries[1:]:
+        if etype == 2:  # stream
+            streams[name] = (mini_chain(start) if size < cutoff else chain(start))[:size]
+    return streams
+
+
+_DOC_FIELD_CODE_RE = re.compile(r"\x13[^\x13\x14\x15]*\x14")  # a field's instruction text, up to its separator
+_DOC_CONTROL_RE = re.compile(r"[\x00-\x08\x0e-\x1f]")
+
+
+def doc_to_text(data: bytes) -> str:
+    """Extract the main text of a legacy Word 97-2003 .doc (OLE compound file), stdlib only.
+
+    The text lives in the WordDocument stream as pieces listed in the piece table (the Clx, located by
+    fcClx/lcbClx in the FIB, stored in the 0Table or 1Table stream). A piece is either 8-bit cp1252
+    ("compressed", bit 30 of its fc) or UTF-16LE: Chinese text is always the latter. flk serves older
+    local regulations this way (2026-12-16: 6 of 55 China discovery hits were .doc)."""
+    import struct
+
+    try:
+        streams = _cfb_streams(data)
+        wd = streams["WordDocument"]
+        flags = struct.unpack_from("<H", wd, 0x0A)[0]
+        table = streams["1Table" if flags & 0x0200 else "0Table"]
+        fc_clx, lcb_clx = struct.unpack_from("<II", wd, 0x01A2)
+        clx = table[fc_clx:fc_clx + lcb_clx]
+        i = 0
+        while i < len(clx) and clx[i] == 0x01:  # skip Prc (property) blocks
+            i += 3 + struct.unpack_from("<h", clx, i + 1)[0]
+        if i >= len(clx) or clx[i] != 0x02:
+            raise ValueError("no piece table")
+        lcb = struct.unpack_from("<I", clx, i + 1)[0]
+        plc = clx[i + 5:i + 5 + lcb]
+        n = (lcb - 4) // 12
+        cps = struct.unpack_from(f"<{n + 1}I", plc, 0)
+        parts = []
+        for k in range(n):
+            fc = struct.unpack_from("<I", plc, 4 * (n + 1) + 8 * k + 2)[0]
+            length = cps[k + 1] - cps[k]
+            if fc & 0x40000000:
+                off = (fc & 0x3FFFFFFF) // 2
+                parts.append(wd[off:off + length].decode("cp1252", "replace"))
+            else:
+                parts.append(wd[fc:fc + 2 * length].decode("utf-16le", "replace"))
+    except (KeyError, ValueError, IndexError, struct.error) as e:
+        log.warning("doc_parse_failed", error=str(e))
+        return ""
+    text = "".join(parts)
+    text = _DOC_FIELD_CODE_RE.sub("", text).replace("\x15", "").replace("\x13", "").replace("\x14", "")
+    text = text.replace("\r", "\n").replace("\x07", "\t").replace("\x0b", "\n").replace("\x0c", "\n")
+    return re.sub(r"\n{3,}", "\n\n", _DOC_CONTROL_RE.sub("", text)).strip()
+
+
+def word_to_text(data: bytes) -> str:
+    """DOCX or legacy .doc, by the file's magic bytes."""
+    return doc_to_text(data) if data[:8] == _OLE_MAGIC else docx_to_text(data)
+
+
 def docx_to_text(data: bytes) -> str:
     """Extract plain text from DOCX bytes (word/document.xml only; ignores headers/footnotes)."""
     try:
@@ -3707,10 +3831,13 @@ class ChinaFlkClient(ForeignSourceClient):
         except httpx.HTTPError as e:
             log.warning("cn_docx_fetch_failed", bbbs=source_id, error=str(e))
             return None
-        full_text = docx_to_text(r.content)
+        full_text = word_to_text(r.content)  # flk serves older local regulations as legacy .doc
         if len(full_text) < 100:
             log.warning("cn_thin_text", bbbs=source_id, chars=len(full_text))
             return None
+        if not title:  # flfgDetails can come back without lsyg; a regulation's first line is its title
+            first = next((ln.strip() for ln in full_text.splitlines() if ln.strip()), "")
+            title = first[:120] if first and not first.startswith("（") else ""
         return ForeignLaw(
             source_id=source_id, region=self.region, source=self.source,
             title=title or english_label or source_id, full_text=full_text,

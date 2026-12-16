@@ -3895,7 +3895,10 @@ class ChinaGovCnClient(ForeignSourceClient):
 #             SI/97-5 — commercial reuse permitted.
 # ==================================================================================================
 
-CA_JUSTICE_BASE = "https://laws-lois.justice.gc.ca/eng/XML"
+# laws-lois.justice.gc.ca now answers scripts with a security-check page (403, Dec 2026), so the
+# catalog and XML come from Justice Canada's own open-data mirror on GitHub, same XML and ids.
+CA_JUSTICE_MIRROR = "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main"
+CA_JUSTICE_LOOKUP = CA_JUSTICE_MIRROR + "/lookup/lookup.xml"
 CA_JUSTICE_PAGE = "https://laws-lois.justice.gc.ca/eng/{kind}/{id}/"
 CA_FED_SEED: list[dict] = [
     {"id": "C-15.31", "en": "Canadian Environmental Protection Act, 1999 (CEPA)"},
@@ -3908,6 +3911,19 @@ _CA_FED_KEYWORDS_BASE = re.compile(
     r"deposit|single-use|end-of-life|circular economy)", re.I
 )
 CA_FED_KEYWORDS = re.compile(_CA_FED_KEYWORDS_BASE.pattern + "|" + scope_keep("CA").pattern, re.I)
+# "deposit" (for deposit-return) also hits banking law; drop those and other title noise.
+CA_FED_DROP = re.compile(
+    r"(deposit insurance|depositor|depository|\bdeposits\b|deposit-type|deposit refunds|legal deposit|"
+    r"receipt and deposit|by-law|remission order|order transferring|tobacco|vaping|alcohol containers)", re.I
+)
+
+
+def _ca_fed_id(number: str) -> str:
+    return number.strip().replace("/", "-").replace(" ", "_")
+
+
+def _ca_fed_is_reg(source_id: str) -> bool:
+    return source_id.startswith(("SOR-", "SI-", "C.R.C."))
 
 
 class CanadaJusticeClient(ForeignSourceClient):
@@ -3922,30 +3938,34 @@ class CanadaJusticeClient(ForeignSourceClient):
     async def discover(self) -> list[tuple[str, str]]:
         out: dict[str, str] = {seed["id"]: seed["en"] for seed in CA_FED_SEED}
         try:
-            r = await self.http.get(f"{CA_JUSTICE_BASE}/Legis.xml")
+            r = await self.http.get(CA_JUSTICE_LOOKUP)
             r.raise_for_status()
             catalog = r.text
         except httpx.HTTPError as e:
             log.warning("ca_fed_catalog_failed", error=str(e))
             return list(out.items())
-        # Each <UniqueId>…</UniqueId> block holds this entry's own LinkToXML + Title; the EN + FR
-        # mirrors are separate blocks with the same id (the FR LinkToXML points at /fra/XML/).
-        for chunk in catalog.split("<UniqueId>")[1:]:
-            uid = chunk[: chunk.find("</UniqueId>")].strip()
-            if not uid or uid in out:
+        # English entries only. Acts are keyed by ChapterNumber (C-15.31); regulations by their
+        # AlphaNumber with "/" and spaces made file-safe (SOR/2022-138 -> SOR-2022-138,
+        # C.R.C., c. 870 -> C.R.C.,_c._870), which is also the mirror's file name.
+        for m in re.finditer(r"<(Statute|Regulation)\b[^>]*>(.*?)</\1>", catalog, re.S):
+            body = m.group(2)
+            if "<Language>en</Language>" not in body:
                 continue
-            link_m = re.search(r"<LinkToXML>([^<]+)</LinkToXML>", chunk)
-            title_m = re.search(r"<Title>([^<]+)</Title>", chunk)
-            if not link_m or not title_m or "/eng/XML/" not in link_m.group(1):
-                continue  # skip the FR mirror block (and malformed rows)
-            if CA_FED_KEYWORDS.search(title_m.group(1)):
-                out.setdefault(uid, "")
+            num_m = re.search(r"<(?:ChapterNumber|AlphaNumber)>([^<]+)<", body)
+            title_m = re.search(r"<ShortTitle>([^<]+)</ShortTitle>", body)
+            if not num_m or not title_m:
+                continue
+            uid = _ca_fed_id(num_m.group(1))
+            title = html.unescape(title_m.group(1))
+            if uid not in out and CA_FED_KEYWORDS.search(title) and not CA_FED_DROP.search(title):
+                out[uid] = ""
         log.info("ca_fed_discovered", total=len(out), seeded=sum(1 for v in out.values() if v))
         return list(out.items())
 
     async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
+        kind = "regulations" if _ca_fed_is_reg(source_id) else "acts"
         try:
-            r = await self.http.get(f"{CA_JUSTICE_BASE}/{source_id}.xml")
+            r = await self.http.get(f"{CA_JUSTICE_MIRROR}/eng/{kind}/{source_id}.xml")
             r.raise_for_status()
         except httpx.HTTPError as e:
             log.warning("ca_fed_fetch_failed", id=source_id, error=str(e))

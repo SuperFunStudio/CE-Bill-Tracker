@@ -8,6 +8,10 @@ from app.ingestion.foreign_subnational import (
 )
 
 
+# Official hosts that serve no HTTPS at all (checked 2026-12-16). Every other seed must use HTTPS.
+HTTP_ONLY_HOSTS = ("http://compilacion.ordenjuridico.gob.mx/",)
+
+
 def test_wave2_clients_are_registered():
     for key, cls in WAVE2_CLIENTS.items():
         assert foreign.FOREIGN_CLIENTS[key] is cls
@@ -24,7 +28,7 @@ def test_state_seeds_land_on_a_state_node(key):
         assert sub in SUBNATIONAL and sub.startswith(cls.region + "-"), (key, seed["id"])
         assert tier_of(cls.region, sub) == "state"
         assert jurisdiction_code(cls.region, sub) == sub
-        assert seed["url"].startswith("https://") and seed["en"]
+        assert seed["url"].startswith(("https://", *HTTP_ONLY_HOSTS)) and seed["en"]
         if seed.get("kind") == "html":
             assert seed.get("start"), (key, seed["id"])
 
@@ -59,3 +63,20 @@ def test_lexwork_text_walks_the_document_tree():
     title, text, decided = lexwork_text(doc)
     assert title == "Umweltschutzgesetz" and decided == "1991-03-13"
     assert "§ 20a Sauberkeit" in text and "Mehrweggeschirr ist Pflicht." in text
+
+
+def test_word97_reader_refuses_non_ole_bytes():
+    from app.ingestion.foreign_subnational import _cfb_streams, word97_to_text
+    assert _cfb_streams(b"%PDF-1.7 not a compound file", {"WordDocument"}) == {}
+    assert word97_to_text(b"<html>not a doc</html>") == ""
+
+
+def test_import_order_does_not_matter():
+    import importlib
+    import subprocess
+    import sys
+    for first in ("app.ingestion.foreign_subnational", "app.ingestion.foreign"):
+        code = (f"import importlib; importlib.import_module('{first}'); "
+                "from app.ingestion import foreign as F; assert 'AU_SA' in F.FOREIGN_CLIENTS")
+        assert subprocess.run([sys.executable, "-c", code]).returncode == 0, first
+    assert importlib.import_module("app.ingestion.foreign_subnational").WAVE2_CLIENTS

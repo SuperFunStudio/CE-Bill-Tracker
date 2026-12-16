@@ -6365,10 +6365,9 @@ FOREIGN_CLIENTS: dict[str, type[ForeignSourceClient]] = {
 }
 
 # State, province and emirate clients (sub-national plan, Wave 2) live in their own module, which
-# imports from this one; merged here once every name it needs is defined.
-from app.ingestion.foreign_subnational import WAVE2_CLIENTS  # noqa: E402
-
-FOREIGN_CLIENTS.update(WAVE2_CLIENTS)
+# imports from this one and adds its clients to FOREIGN_CLIENTS itself. A plain module import (no
+# names taken from it) keeps this working whichever of the two modules is imported first.
+import app.ingestion.foreign_subnational  # noqa: E402,F401
 
 EXTRA_SEEDS_DIR = Path(__file__).resolve().parents[2] / "data" / "foreign_seeds"
 

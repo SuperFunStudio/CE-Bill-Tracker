@@ -5,5 +5,35 @@
   "from": [
    "bags"
   ]
+ },
+ {
+  "id": "1229890",
+  "en": "Ley 21.847 (2026) amending Ley 21.368: replaces art. 3 dine-in single-use ban, delays the regulation's entry into force",
+  "from": [
+   "cups",
+   "wraps_dips"
+  ]
+ },
+ {
+  "id": "1220676",
+  "en": "Ley 21.794 (2026) amending Ley 21.368: allows single-use products made from recycled materials",
+  "from": [
+   "cups"
+  ]
+ },
+ {
+  "id": "1220112",
+  "en": "Decreto 30/2024 MMA: regulation of Ley 21.368 (certified plastics marking and certificates)",
+  "from": [
+   "cups",
+   "wraps_dips"
+  ]
+ },
+ {
+  "id": "1223902",
+  "en": "Decreto 22/2025 MMA: collection and recovery targets for batteries and electrical and electronic equipment (Ley REP)",
+  "from": [
+   "electronics"
+  ]
  }
 ]

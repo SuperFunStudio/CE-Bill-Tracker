@@ -33,6 +33,7 @@ REGION_LABELS = {
     "PT": "Portugal", "CA": "Canada", "AU": "Australia", "CN": "China", "IN": "India",
     "TR": "Türkiye", "MX": "Mexico", "CO": "Colombia", "PE": "Peru", "UY": "Uruguay",
     "EC": "Ecuador", "MY": "Malaysia", "ID": "Indonesia", "PH": "Philippines", "VN": "Vietnam",
+    "NZ": "New Zealand", "WS": "Samoa", "MK": "North Macedonia", "BA": "Bosnia and Herzegovina", "AL": "Albania",
     "TH": "Thailand", "RO": "Romania", "HU": "Hungary", "GR": "Greece", "HR": "Croatia", "MT": "Malta",
     "BG": "Bulgaria", "CY": "Cyprus", "UA": "Ukraine", "SG": "Singapore", "RS": "Serbia",
 }

@@ -5131,6 +5131,78 @@ class ThailandFaolexClient(FaolexSeedClient):
     seeds = TH_SEED_LAWS
 
 
+# --------------------------------------------------------------------------------------------------
+# FAOLEX seed adapters found via the 2026-12-16 Chrome id-lookup pass (UNEP LEAP record pages carry
+# the LEX-FAOC id; the FAOLEX PDF mirror itself is script-reachable). National portals: NZ and SG-style
+# WAFs (legislation.govt.nz), Balkan gazettes without a stable text route.
+# --------------------------------------------------------------------------------------------------
+NZ_SEED_LAWS: list[dict] = [
+    {"id": "208678", "en": "Waste Minimisation (Plastic and Related Products) Regulations 2022 (SL 2022/69)"},
+    {"id": "210217", "en": "Waste Minimisation (Information Requirements) Regulations 2021"},
+]
+
+WS_SEED_LAWS: list[dict] = [
+    {"id": "110362", "en": "Waste Management Act 2010 (Samoa)"},
+    {"id": "84075", "en": "Plastic Bag Prohibition on Importation Regulations 2006 (Samoa)"},
+]
+
+MK_SEED_LAWS: list[dict] = [
+    {"id": "203622", "en": "Law on packaging management and packaging waste (North Macedonia)"},
+]
+
+BA_SEED_LAWS: list[dict] = [
+    {"id": "204263", "en": "Regulation on the management of packaging and packaging waste (Bosnia and Herzegovina)"},
+    {"id": "204264", "en": "Regulation amending and supplementing the Regulation on the management of packaging and packaging waste"},
+    {"id": "204265", "en": "Regulation amending and supplementing the Regulation on the management of packaging and packaging waste (second amendment)"},
+    {"id": "222475", "en": "Waste management strategy for the period 2017-2026 (Bosnia and Herzegovina)"},
+]
+
+AL_SEED_LAWS: list[dict] = [
+    {"id": "204067", "en": "National Integrated Waste Management Plan 2020-2035 (Albania)"},
+]
+
+
+class NewZealandFaolexClient(FaolexSeedClient):
+    """FAOLEX adapter for New Zealand's waste-minimisation regulations (legislation.govt.nz is WAF-walled)."""
+
+    region = "NZ"
+    prefix = "nze"
+    seeds = NZ_SEED_LAWS
+
+
+class SamoaFaolexClient(FaolexSeedClient):
+    """FAOLEX adapter for Samoa's Waste Management Act and plastic bag import ban."""
+
+    region = "WS"
+    prefix = "sam"
+    seeds = WS_SEED_LAWS
+
+
+class NorthMacedoniaFaolexClient(FaolexSeedClient):
+    """FAOLEX adapter for North Macedonia's packaging and packaging waste law."""
+
+    region = "MK"
+    prefix = "mac"
+    seeds = MK_SEED_LAWS
+
+
+class BosniaFaolexClient(FaolexSeedClient):
+    """FAOLEX adapter for Bosnia and Herzegovina's packaging-waste regulation and waste strategy."""
+
+    region = "BA"
+    prefix = "bih"
+    seeds = BA_SEED_LAWS
+
+
+class AlbaniaFaolexClient(FaolexSeedClient):
+    """FAOLEX adapter for Albania's national waste plan. Region "AL" is ISO Albania; US Alabama is
+    region="US", state="AL" (same precedent as India vs Indiana)."""
+
+    region = "AL"
+    prefix = "alb"
+    seeds = AL_SEED_LAWS
+
+
 class PhilippinesFaolexClient(FaolexSeedClient):
     """FAOLEX adapter for the Philippines' EPR Act 2022 + Ecological Solid Waste Management Act and IRRs."""
 
@@ -6210,6 +6282,11 @@ FOREIGN_CLIENTS: dict[str, type[ForeignSourceClient]] = {
     "PH": PhilippinesFaolexClient,
     "VN": VietnamFaolexClient,
     "TH": ThailandFaolexClient,
+    "NZ": NewZealandFaolexClient,
+    "WS": SamoaFaolexClient,
+    "MK": NorthMacedoniaFaolexClient,
+    "BA": BosniaFaolexClient,
+    "AL": AlbaniaFaolexClient,
     # The nine EU member states added 2026-10-24 (FAOLEX mirror; Belgium by region).
     "RO": RomaniaFaolexClient,
     "PT": PortugalFaolexClient,

@@ -89,6 +89,11 @@ COUNTRIES: dict[str, tuple[str, str, list[str]]] = {
     "SG": ("Singapore", "country", ["Singapore", "Singaporean"]),
     "RS": ("Serbia", "country", ["Serbia", "Serbian"]),
     "ZM": ("Zambia", "country", ["Zambia", "Zambian"]),
+    "NZ": ("New Zealand", "country", ["New Zealand", "Aotearoa"]),
+    "WS": ("Samoa", "country", ["Samoa", "Samoan"]),
+    "MK": ("North Macedonia", "country", ["North Macedonia", "Macedonia", "Macedonian"]),
+    "BA": ("Bosnia and Herzegovina", "country", ["Bosnia and Herzegovina", "Bosnia", "Bosnian"]),
+    "AL": ("Albania", "country", ["Albania", "Albanian"]),
 }
 
 # US sub-jurisdictions. Federal (state == "US") maps to the US country node itself, not a child.

@@ -15,6 +15,8 @@ def test_resolves_national_portal_urls():
         ("CA_BC", "254_2023")
     assert S.resolve("CA-QC", "https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1") == \
         ("CA_QC", "cr/Q-2, r. 40.1")
+    assert S.resolve("BR", "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm") == \
+        ("BR", "_ato2023-2026/2025/decreto/D12688.htm")
 
 
 def test_italy_drops_version_and_article_suffixes():

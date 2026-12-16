@@ -74,6 +74,7 @@ RESOLVERS = [
     ("sso.agc.gov.sg", "SG", lambda u: _m(r"sso\.agc\.gov\.sg/((?:Act|SL)/[^/?#]+)", u)),
     ("riigiteataja.ee", "EE", lambda u: _m(r"/akt/(\d+)", u)),
     ("wetten.overheid.nl", "NL", lambda u: _m(r"(BWBR\d+)", u)),
+    ("planalto.gov.br", "BR", lambda u: _m(r"/ccivil_03/(.+?\.html?)", u)),
 ]
 FAOLEX_PREFIX = {c.prefix: k for k, c in F.FOREIGN_CLIENTS.items()
                  if isinstance(c, type) and issubclass(c, F.FaolexSeedClient) and c.prefix}

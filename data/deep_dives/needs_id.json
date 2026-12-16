@@ -859,14 +859,6 @@
   "jurisdiction": "BR",
   "adapter": "BR",
   "dive": "cups",
-  "name": "Decree 12.688/2025: plastic packaging reverse logistics, 'equiparáveis'",
-  "citation": "Decreto nº 12.688/2025, art. 1 §1, art. 4 I, art. 31, Annex I",
-  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
- },
- {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "cups",
   "name": "São Paulo city ban on disposable plastic cups, plates and cutlery",
   "citation": "Lei Municipal nº 17.261/2020 (São Paulo), arts. 1-2, 5",
   "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020"
@@ -878,14 +870,6 @@
   "name": "São Paulo Lei 17.261/2020 art. 1 §2: children's party venues must offer reusable cups",
   "citation": "Lei Municipal nº 17.261/2020 (São Paulo), art. 1 §2",
   "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020"
- },
- {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "cups",
-  "name": "Decree 12.688/2025 art. 32: returnable plastic packaging reporting and future targets",
-  "citation": "Decreto nº 12.688/2025, art. 32",
-  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
  },
  {
   "jurisdiction": "CA",
@@ -1600,22 +1584,6 @@
   "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47040.pdf/$FILE/Waste%20Avoidance%20and%20Resource%20Recovery%20(e-waste)%20Regulations%202024%20-%20%5B00-00-00%5D.pdf"
  },
  {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "electronics",
-  "name": "Logística reversa de produtos eletroeletrônicos de uso doméstico",
-  "citation": "Decreto 10.240/2020 (2020-02-12, DOU 2020-02-13) under Lei 12.305/2010 Art. 33 VI",
-  "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10240.htm"
- },
- {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "electronics",
-  "name": "Decreto 10.240/2020 retailer duties",
-  "citation": "Decreto 10.240/2020 Art. 36",
-  "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10240.htm"
- },
- {
   "jurisdiction": "CL",
   "adapter": "CL",
   "dive": "electronics",
@@ -2128,30 +2096,6 @@
   "url": "https://strategy.bg/bg/public-consultations/12303"
  },
  {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "transit",
-  "name": "Decree 12.688/2025: reverse logistics system for plastic packaging",
-  "citation": "Decreto nº 12.688, de 21 de outubro de 2025, art. 1 §1, arts. 32-34, Annexes I-II",
-  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
- },
- {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "transit",
-  "name": "Decree 12.688/2025 recycled-content index (Annex II)",
-  "citation": "Decreto nº 12.688/2025, arts. 33-34, Annex II",
-  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
- },
- {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "transit",
-  "name": "Agrochemical empty-container reverse logistics",
-  "citation": "Lei nº 9.974/2000 (amending Lei 7.802/1989)",
-  "url": "https://www.planalto.gov.br/ccivil_03/leis/l9974.htm"
- },
- {
   "jurisdiction": "CA",
   "adapter": "CA",
   "dive": "transit",
@@ -2406,14 +2350,6 @@
   "name": "City of Hobart Single-Use Plastics By-law",
   "citation": "Single-Use Plastics By-law (By-law No. 1 of 2019), City of Hobart, cl. 12",
   "url": "https://www.hobartcity.com.au/files/assets/public/public-health/food/single-use-plastics-by-law.pdf"
- },
- {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "wraps_dips",
-  "name": "Decreto 12.688/2025: plastic packaging reverse logistics",
-  "citation": "Decreto nº 12.688/2025 (DOU 2025-10-21) arts. 1 §1, 4 I, 16, 31, Anexo I",
-  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
  },
  {
   "jurisdiction": "BR",

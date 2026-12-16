@@ -396,7 +396,14 @@ tier, not in laws in force). Every examined city gets a verdict (rules found / s
 found / no official source). Deferred: seeding the 2-3 biggest cities per state. Search results land in
 `tmp/subnational/ce_search_<region>.json` for review before any row is added.
 
-**Built locally 2026-12-16, awaiting yes for prod.** Search: 107 cities in 3 regions (merged in
+**Applied on prod 2026-12-16 as data (code b4a1110, not deployed):** tree 217 nodes; the 23 instruments
+synced (bills 130433-130475, all in scope; the four German packaging-tax Satzungen 130435-130438 forced in
+scope with a note, backup tmp/wave3_force_backup_20261216_134044.json); 128163 folded into 130452;
+62 empty legal forms filled; 33 mislabelled rows corrected by `scripts/relabel_legal_form.py` (old
+labels in tmp/relabel_legal_form_backup_20261216_134122.json). Not yet done: link the German packaging-tax
+fee rows in producer_charge to bills 130435-130438.
+
+Search: 107 cities in 3 regions (merged in
 `tmp/subnational/ce_search_merged.json`, review list `tmp/subnational/CITY_REVIEW.md`); each fetched
 text read before seeding. 23 instruments seeded in `WAVE3_CITY_CLIENTS` (app/ingestion/foreign_subnational.py):
 Toronto ch. 702, Victoria 23-013, the four German packaging-tax Satzungen (Tübingen, Konstanz, Freiburg,

@@ -1,0 +1,2556 @@
+{
+ "AE": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "AL": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "AR": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "AT": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "AU": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  }
+ },
+ "AU-ACT": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "AU-NSW": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108643
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "AU-NT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-QLD": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "AU-SA": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "AU-TAS": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "AU-VIC": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "AU-WA": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "BA": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "BD": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "BE": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    114748
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "BG": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "BO": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "BR": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 5
+  },
+  "verified": "2026-12-15"
+ },
+ "BS": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "BW": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "BZ": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CA": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CA-AB": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CA-BC": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108587,
+    129525
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 6
+  },
+  "verified": "2026-12-15"
+ },
+ "CA-MB": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CA-NB": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CA-NL": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-NS": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CA-ON": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108593
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "CA-PE": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CA-QC": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CA-SK": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CH": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "CI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "CL": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 7
+  },
+  "verified": "2026-12-15"
+ },
+ "CM": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CN": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 19
+  },
+  "verified": "2026-12-15"
+ },
+ "CO": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "CR": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "CY": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  },
+  "verified": "2026-12-15"
+ },
+ "CZ": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "EKO-KOM 2027 fee, aluminium foil, per kg",
+    "EKO-KOM fee, aluminium foil, per kg"
+   ],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "DE": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "EWKFondsV 2024 single-use plastics fund levy, takeaway food bags and film wrappers (not carrier bags), per kg"
+   ],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "DK": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108400,
+    129515,
+    129516
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "DO": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "EC": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    113987
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  },
+  "verified": "2026-12-15"
+ },
+ "EE": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    118089
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "EG": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "ES": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108268
+   ],
+   "specific_charge_labels": [
+    "Ley 7/2022 art. 55.2 itemised price on single-use plastic cups and food containers (no statutory amount)",
+    "Ley 7/2022 special tax on non-reusable plastic packaging, per kg non-recycled plastic"
+   ],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "ET": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "EU": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    107258,
+    107261,
+    107287,
+    107308,
+    107333
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 59
+  },
+  "verified": "2026-12-15"
+ },
+ "FI": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  },
+  "verified": "2026-12-15"
+ },
+ "FJ": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "FR": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 43
+  },
+  "verified": "2026-12-15"
+ },
+ "GE": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "GH": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "GR": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    114721
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "GT": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "HN": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "HR": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "FZOEU 2026 draft SUP fee decision, very lightweight plastic bags, per kg"
+   ],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "HU": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "ID": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "IE": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Repak 2026 Regular Member fee, recycled aluminium (non-DRS), per tonne",
+    "Repak 2026 Regular Member fee, recycled composite, per tonne"
+   ],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "IL": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "IN": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    117593,
+    118187,
+    125675
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "IS": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "IT": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    117594
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "JM": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "JO": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "JP": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    107871,
+    107916,
+    107917,
+    107931,
+    107957
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 41
+  },
+  "verified": "2026-12-15"
+ },
+ "KE": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Kenya Plastic Packaging Regs 2024 (L.N. 181): licence application fee, plastic bags/film up to 500,000 kg/yr"
+   ],
+   "general_law_count": 3
+  }
+ },
+ "KH": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "KR": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    115775
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 6
+  },
+  "verified": "2026-12-15"
+ },
+ "KZ": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "LK": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "LT": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "LU": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "LV": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "MA": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "MD": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "ME": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "MK": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "MT": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "MU": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "MW": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "MX": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "MY": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "MZ": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "NA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "NG": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "NL": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108232,
+    108260,
+    108262,
+    108263
+   ],
+   "specific_charge_labels": [
+    "Regeling kunststofproducten voor eenmalig gebruik art. 3.1 SUP litter contribution, per item"
+   ],
+   "general_law_count": 8
+  },
+  "verified": "2026-12-15"
+ },
+ "NO": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "NP": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "NZ": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "OM": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "PA": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "PE": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    111349
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "PG": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "PH": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "PK": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "PL": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    117409
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 20
+  },
+  "verified": "2026-12-15"
+ },
+ "PT": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    128194
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "PY": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "QA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "RO": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "RS": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "RU": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    115885
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 15
+  }
+ },
+ "RW": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "SA": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "SC": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "SE": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108289,
+    108299
+   ],
+   "specific_charge_labels": [
+    "Förordning (2021:1002) littering product fee - flexible wrapper (NFS 2025:2)",
+    "Förordning (2021:1002) littering product fee - flexible wrapper (NFS 2026:16)",
+    "Littering annual fee, per category per year"
+   ],
+   "general_law_count": 11
+  },
+  "verified": "2026-12-15"
+ },
+ "SG": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "SI": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "SK": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  }
+ },
+ "SN": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "SV": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "TH": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "TN": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "TR": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "TT": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "TW": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 7
+  },
+  "verified": "2026-12-15"
+ },
+ "TZ": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "UA": {
+  "verdict": "unknown",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  }
+ },
+ "UG": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "UK": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [],
+   "specific_charge_labels": [
+    "Plastic packaging tax, per tonne"
+   ],
+   "general_law_count": 19
+  },
+  "verified": "2026-12-15"
+ },
+ "UK-ENGLAND": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "UK-NI": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "UK-SCOTLAND": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    108176
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "UK-WALES": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "US": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    112284,
+    112352
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-AK": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-AL": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-AR": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-AZ": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-CA": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    80097,
+    81693,
+    81917,
+    81924,
+    82101,
+    83063,
+    113091,
+    113093
+   ],
+   "specific_charge_labels": [
+    "CAA California 2027 fee, LDPE (#4) other flexible and film items (25_P16P), per tonne",
+    "CAA California 2027 fee, PP (#5) clear non-bag film (25_P21P), per lb",
+    "CAA California 2027 fee, aluminum foil molded containers, no plastic component (25_M3N), per lb",
+    "CAA California 2027 fee, aluminum foil molded containers, with plastic component (25_M3P), per lb",
+    "CAA California 2027 fee, aluminum foil sheets, no plastic component (25_M2N), per lb",
+    "CAA California 2027 fee, aluminum foil sheets, with plastic component (25_M2P), per lb",
+    "CAA California 2027 fee, kraft paper all forms, no plastic component (25_PF1N), per lb",
+    "CAA California 2027 fee, kraft paper all forms, with plastic component (25_PF1P), per lb",
+    "CAA California 2027 fee, paper/fiber multi-material laminate other forms, with plastic (25_PF7P), per lb"
+   ],
+   "general_law_count": 11
+  },
+  "verified": "2026-12-15"
+ },
+ "US-CO": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    80222
+   ],
+   "specific_charge_labels": [
+    "CAA Colorado 2027 dues, aluminum foil and molded containers, per lb",
+    "CAA Colorado 2027 dues, other paper laminates, per lb",
+    "Colorado HB21-1162 (C.R.S. 25-17-505) carryout bag fee, per bag",
+    "Colorado PRO (Circular Action Alliance): Aluminium foil & molded containers",
+    "Colorado PRO (Circular Action Alliance): Kraft paper (bags, wraps)"
+   ],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "US-CT": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    129533
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 4
+  },
+  "verified": "2026-12-15"
+ },
+ "US-DC": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-DE": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-FL": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-GA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-HI": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    79920,
+    80325,
+    80590
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "US-IA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "US-ID": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-IL": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "US-IN": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-KS": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-KY": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-LA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-MA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    79881,
+    82346,
+    104255
+   ],
+   "specific_charge_labels": [
+    "Single-use serviceware fee, per transaction"
+   ],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "US-MD": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    129534
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "US-ME": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    129535
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 7
+  },
+  "verified": "2026-12-15"
+ },
+ "US-MI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    81045
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "US-MN": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    82543,
+    82786,
+    83395,
+    129536
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "US-MO": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-MS": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-MT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NC": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-ND": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NE": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NH": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    1422,
+    129531
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "US-NJ": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    80063,
+    80612,
+    81277,
+    81556,
+    129539
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "US-NM": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    129532
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "US-NV": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-NY": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    80813,
+    81921,
+    82166,
+    129538
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "US-OH": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-OK": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-OR": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    72452,
+    82814,
+    83275
+   ],
+   "specific_charge_labels": [
+    "CAA Oregon 2027 fee, aluminum foil and molded containers, per lb",
+    "CAA Oregon 2027 fee, other paper laminates, per lb",
+    "Circular Action Alliance 2027 fee, HDPE/LDPE pallet wrap, non-consumer, per tonne",
+    "Oregon RMA (Circular Action Alliance): Aluminium foil & molded containers",
+    "Oregon RMA (Circular Action Alliance): HDPE/LDPE pallet wrap — non-consumer",
+    "Oregon RMA (Circular Action Alliance): Kraft paper (bags, wraps)"
+   ],
+   "general_law_count": 4
+  },
+  "verified": "2026-12-15"
+ },
+ "US-PA": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-RI": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    79855,
+    80317,
+    82031,
+    82989
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "US-SC": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-SD": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-TN": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-TX": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-UT": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-VA": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  }
+ },
+ "US-VT": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    72405,
+    81835
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "US-WA": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    125679,
+    129537
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "US-WI": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-WV": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "US-WY": {
+  "verdict": "no_rule",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": true,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  }
+ },
+ "UY": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "specific",
+   "specific_law_ids": [
+    111334,
+    111336
+   ],
+   "specific_charge_labels": [],
+   "general_law_count": 2
+  },
+  "verified": "2026-12-15"
+ },
+ "VN": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "high",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 3
+  },
+  "verified": "2026-12-15"
+ },
+ "VU": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "WS": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "ZA": {
+  "verdict": "applies",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ },
+ "ZM": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "medium",
+  "in_prod": true,
+  "prod": {
+   "tier": "general",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 1
+  },
+  "verified": "2026-12-15"
+ },
+ "ZW": {
+  "verdict": "partial",
+  "as_of": "2026-12-15",
+  "confidence": "low",
+  "in_prod": false,
+  "prod": {
+   "tier": "none",
+   "specific_law_ids": [],
+   "specific_charge_labels": [],
+   "general_law_count": 0
+  },
+  "verified": "2026-12-15"
+ }
+}

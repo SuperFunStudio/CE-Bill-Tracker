@@ -33,5 +33,11 @@
   "PL": "Same system: recovery organisations (organizacje odzysku opakowań) under Packaging Act art. 17; transit names two examples, bags the first of 21 alphabetically. Label only.",
   "RU": "Same route under 89-FZ arts. 24.2-24.5: meet the recycling norm yourself or pay the eco-fee administered by Rosprirodnadzor; labelled mixed in bags and cups, state_run in transit. Label only.",
   "RS": "Same law (Packaging Act 36/2009 arts. 24-26): transfer duties to a licensed operator or self-manage under an own permit; bags labels it competing operators, transit mixed. Label only."
+ },
+ "wraps_dips|cups": {
+  "FR": "Household packaging: Citeo. Restaurant takeaway and delivery packaging: also the professional and catering packaging stream (Citeo Pro, Léko Pro, Twiice), obligations from Jan 1, 2027; cups/bags record the household scheme only."
+ },
+ "wraps_dips|bags": {
+  "FR": "Household packaging: Citeo. Restaurant takeaway and delivery packaging: also the professional and catering packaging stream (Citeo Pro, Léko Pro, Twiice), obligations from Jan 1, 2027; cups/bags record the household scheme only."
  }
 }

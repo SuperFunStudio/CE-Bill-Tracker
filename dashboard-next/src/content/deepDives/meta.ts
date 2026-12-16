@@ -34,8 +34,16 @@ export const ELECTRONICS_META: DeepDiveMeta = {
  "published": "2026-12-12"
 };
 
+export const WRAPS_META: DeepDiveMeta = {
+ "slug": "wraps-and-dip-cups",
+ "title": "Wraps and dip cups: product and material deep dive",
+ "short": "Wraps, dip cups, lids and sachets",
+ "description": "How laws define grease-proof food wraps, dip cups, lids and sauce sachets, and which PFAS limits, single-use bans, per-item charges, producer fees and reuse duties reach them in 188 jurisdictions, region by region, with how producers comply, end-of-life rules, and dates to 2032.",
+ "published": "2026-12-15"
+};
+
 /** Every published product deep dive, newest first. */
-export const DEEP_DIVES: DeepDiveMeta[] = [ELECTRONICS_META, CUPS_META, TRANSIT_META, BAGS_META];
+export const DEEP_DIVES: DeepDiveMeta[] = [WRAPS_META, ELECTRONICS_META, CUPS_META, TRANSIT_META, BAGS_META];
 
 export const deepDiveHref = (d: Pick<DeepDiveMeta, 'slug'>) => `/deep-dives/${d.slug}/`;
 

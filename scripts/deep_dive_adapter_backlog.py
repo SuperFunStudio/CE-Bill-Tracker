@@ -25,8 +25,20 @@ OUT = ROOT / "docs" / "deep-dive-adapter-backlog.md"
 
 # Clients a pass tried and that failed (keep this current; the reason goes in the table).
 KNOWN_FAILURES = {
-    "AU-ACT": "AustraliaActClient: legislation.act.gov.au answers HTTP 999 to scripts (transit, 2026-12-14)",
-    "AU-NSW": "AustraliaNswClient has no seed for the POEO (Waste) Regulation 2014 Part 8 (transit, 2026-12-14)",
+    "AU-ACT": "AustraliaActClient: legislation.act.gov.au answers HTTP 999 to scripts (transit, 2026-12-14); "
+              "also lacks a/2021-4 Plastic Reduction Act and its 2023 Circular Economy successor (wraps_dips, 2026-12-15)",
+    "AU-NSW": "AustraliaNswClient has no seed for the POEO (Waste) Regulation 2014 Part 8 (transit, 2026-12-14); "
+              "returned 403 on the Plastic Reduction and Circular Economy Act 2021 (wraps_dips, 2026-12-15)",
+    "FR": "Legifrance PISTE client returned 429 twice on D.541-342 and L541-15-10 (wraps_dips, 2026-12-15)",
+    "NL": "wetten.overheid.nl client failed on the SUP Regeling (real id BWBR0046477) (wraps_dips, 2026-12-15)",
+    "SI": "uradni-list.si client fails on an expired TLS certificate; PISRS not wired (wraps_dips, 2026-12-15)",
+    "CL": "LeyChile client got HTTP 401 on Ley 21.847 (wraps_dips, 2026-12-15)",
+    "LU": "Legilux client lacks the loi du 21 mars 2012 on waste (wraps_dips, 2026-12-15)",
+    "CA-QC": "CA_QC client works but r. 46.01 (ICI packaging regulation) is not seeded (wraps_dips, 2026-12-15)",
+    "TH": "FAOLEX has no copy of TIS 2948-2562 or the food-contact PFAS draft; ratchakitcha not wired (wraps_dips, 2026-12-15)",
+    "IN": "FAOLEX lacks the FSSAI PFAS draft and Tamil Nadu G.O. 84 (wraps_dips, 2026-12-15)",
+    "WS": "FAOLEX id sam84075 is the wrong Samoa law (wraps_dips, 2026-12-15)",
+    "CN": "FAOLEX chn142868 is Hainan's 2008 predecessor, not the current plastics regulation (wraps_dips, 2026-12-15)",
     "CY": "Cyprus FAOLEX client: packaging law 32(I)/2002 (FAOLEX 52418) came back empty; cylaw.org behind Cloudflare (transit, 2026-12-14)",
     "RO": "legislatie.just.ro geo-blocks non-RO IPs; FAOLEX copy predates later amendments (transit, 2026-12-14)",
     "KR": "KoreaLawGoKrClient runs on the public OC=test id; prod has no OC of its own",

@@ -50,6 +50,13 @@
     "examples": [
      "https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste"
     ]
+   },
+   "www.dm.gov.ae": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.dm.gov.ae/dubai-to-enforce-final-phase-of-single-use-plastic-ban-from-2026/"
+    ]
    }
   },
   "feeds": [
@@ -348,7 +355,8 @@
     "kind": "regulator",
     "format": "html",
     "examples": [
-     "https://www.replacethewaste.sa.gov.au/guideline-beverage-containers"
+     "https://www.replacethewaste.sa.gov.au/guideline-beverage-containers",
+     "https://www.replacethewaste.sa.gov.au/guideline-condiment-containers"
     ]
    }
   },
@@ -837,7 +845,8 @@
     "format": "html",
     "examples": [
      "https://gazette.gc.ca/rp-pr/p1/2024/2024-04-20/html/notice-avis-eng.html",
-     "https://gazette.gc.ca/rp-pr/p1/2025/2025-12-20/html/reg1-eng.html"
+     "https://gazette.gc.ca/rp-pr/p1/2025/2025-12-20/html/reg1-eng.html",
+     "https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors270-eng.html"
     ]
    },
    "laws-lois.justice.gc.ca": {
@@ -852,12 +861,15 @@
     "format": "html",
     "examples": [
      "https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/reduce-plastic-waste/single-use-plastic-overview.html",
-     "https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/cross-border-regulations/cross-border.html"
+     "https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/cross-border-regulations/cross-border.html",
+     "https://www.canada.ca/en/environment-climate-change/services/evaluating-existing-substances/risk-management-approach-per-polyfluoroalkyl-substances.html"
     ]
    }
   },
   "feeds": [
-   "https://github.com/justicecanada/laws-lois-xml"
+   "https://github.com/justicecanada/laws-lois-xml",
+   "Justice Laws website XML/HTML; Canada Gazette Part II",
+   "Canada Gazette RSS; Justice Laws"
   ]
  },
  "CA-AB": {
@@ -873,7 +885,8 @@
     "kind": "regulator",
     "format": "html",
     "examples": [
-     "https://www.edmonton.ca/programs_services/garbage_waste/single-use-items-business-resources"
+     "https://www.edmonton.ca/programs_services/garbage_waste/single-use-items-business-resources",
+     "https://www.edmonton.ca/sites/default/files/public-files/assets/PDF/SingleUseBylawGuide.pdf"
     ]
    },
    "www.gov.edmonton.ab.ca": {
@@ -889,10 +902,25 @@
     "examples": [
      "https://www.albertarecycling.ca/wp-content/uploads/2025/03/Electronic-Products-Definitions-and-Fees.pdf"
     ]
+   },
+   "kings-printer.alberta.ca": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://kings-printer.alberta.ca/documents/Regs/2022_194.pdf"
+    ]
+   },
+   "calgary.ca": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://calgary.ca/singleuse"
+    ]
    }
   },
   "feeds": [
-   "https://knowledge.werecycle.ca/@api/deki/files/6703/2027-Circular-Materials-National-Provincial-Material-FeeRate_v2s.xlsx"
+   "https://knowledge.werecycle.ca/@api/deki/files/6703/2027-Circular-Materials-National-Provincial-Material-FeeRate_v2s.xlsx",
+   "Alberta King's Printer (kings-printer.alberta.ca)"
   ]
  },
  "CA-BC": {
@@ -924,13 +952,16 @@
     "kind": "regulator",
     "format": "pdf",
     "examples": [
-     "https://vancouver.ca/files/cov/2023-03-28-information-bulletin-vancouvers-single-use-cup-by-law-repealed.pdf"
+     "https://vancouver.ca/files/cov/2023-03-28-information-bulletin-vancouvers-single-use-cup-by-law-repealed.pdf",
+     "https://vancouver.ca/green-vancouver/single-use-items.aspx"
     ]
    }
   },
   "feeds": [
    "https://www.bclaws.gov.bc.ca/civix/search/complete/fullsearch?q=",
-   "https://knowledge.werecycle.ca/@api/deki/files/6703/2027-Circular-Materials-National-Provincial-Material-FeeRate_v2s.xlsx"
+   "https://knowledge.werecycle.ca/@api/deki/files/6703/2027-Circular-Materials-National-Provincial-Material-FeeRate_v2s.xlsx",
+   "BC Laws API",
+   "BC Laws API (bclaws.gov.bc.ca)"
   ],
   "registers": [
    {
@@ -954,10 +985,18 @@
     "examples": [
      "https://www.recyclemy-assets.com/1780319839-epra-mb-obligated-products-definitions-june-2026.pdf"
     ]
+   },
+   "web2.gov.mb.ca": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://web2.gov.mb.ca/laws/regs/current/195-2008.php?lang=en"
+    ]
    }
   },
   "feeds": [
-   "https://knowledge.werecycle.ca/@api/deki/files/6703/2027-Circular-Materials-National-Provincial-Material-FeeRate_v2s.xlsx"
+   "https://knowledge.werecycle.ca/@api/deki/files/6703/2027-Circular-Materials-National-Provincial-Material-FeeRate_v2s.xlsx",
+   "Manitoba laws (web2.gov.mb.ca/laws)"
   ]
  },
  "CA-NB": {
@@ -1022,6 +1061,13 @@
     "examples": [
      "https://www.recyclemy-assets.com/1780319839-epra-ns-obligated-products-definitions-june-2026.pdf"
     ]
+   },
+   "novascotia.ca": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://novascotia.ca/just/regulations/regs/envpppextproducer.htm"
+    ]
    }
   },
   "feeds": [
@@ -1073,7 +1119,9 @@
     ]
    }
   },
-  "feeds": [],
+  "feeds": [
+   "e-Laws Ontario (ontario.ca/laws); RPRA Registry"
+  ],
   "registers": [
    {
     "url": "https://rpra.ca/programs/blue-box/",
@@ -1144,11 +1192,14 @@
     "kind": "law",
     "format": "html",
     "examples": [
-     "https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1"
+     "https://www.legisquebec.gouv.qc.ca/en/document/cr/Q-2,%20r.%2040.1",
+     "https://www.legisquebec.gouv.qc.ca/fr/document/rc/Q-2,%20r.%2046.01?langCont=en"
     ]
    }
   },
-  "feeds": [],
+  "feeds": [
+   "LegisQuébec (blocked to plain fetch; repo CA_QC client works)"
+  ],
   "registers": [
    {
     "url": "https://www.recyc-quebec.gouv.qc.ca/sites/default/files/documents/fiche-vue-ensemble-produits-rep.pdf",
@@ -1190,7 +1241,8 @@
     "kind": "law",
     "format": "html",
     "examples": [
-     "https://publications.saskatchewan.ca/api/v1/products/127046/formats/149688/download"
+     "https://publications.saskatchewan.ca/api/v1/products/127046/formats/149688/download",
+     "https://publications.saskatchewan.ca/api/v1/products/120606/formats/139460/download"
     ]
    }
   },
@@ -1254,6 +1306,13 @@
     "examples": [
      "https://www.newsd.admin.ch/newsd/message/attachments/68588.pdf"
     ]
+   },
+   "www.bafu.admin.ch": {
+    "kind": "regulator",
+    "format": "pdf",
+    "examples": [
+     "https://www.bafu.admin.ch/dam/de/sd-web/JKcN2YvPsgUI/Erl%C3%A4uterungen%2Bzur%2B%C3%84nderung%2Bder%2BChemikalien-Risikoreduktions-Verordnung_ChemRRV.pdf"
+    ]
    }
   },
   "feeds": [
@@ -1300,13 +1359,22 @@
     "examples": [
      "https://economiacircular.mma.gob.cl/wp-content/uploads/2026/01/Reglamento-PUSU.pdf"
     ]
+   },
+   "leydeplasticos.mma.gob.cl": {
+    "kind": "regulator",
+    "format": "pdf",
+    "examples": [
+     "https://leydeplasticos.mma.gob.cl/storage/recursos/GUIA_PUSU.pdf"
+    ]
    }
   },
   "feeds": [
    "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma={id}",
    "https://www.bcn.cl/leychile (Ley Chile; per-norm XML/JSON export)",
    "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma={id} (now needs API key)",
-   "https://www.bcn.cl/leychile/"
+   "https://www.bcn.cl/leychile/",
+   "LeyChile (BCN) API https://www.bcn.cl/leychile/ (law-API client exists)",
+   "LeyChile (BCN)"
   ],
   "registers": [
    {
@@ -1425,7 +1493,8 @@
     "kind": "law",
     "format": "html",
     "examples": [
-     "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_0851_2022.htm"
+     "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_0851_2022.htm",
+     "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_1407_2018.htm"
     ]
    }
   },
@@ -1819,6 +1888,13 @@
     "examples": [
      "https://dfp.gov.et/sites/default/files/images/resource/E-waste%20Managment%20Plan%29__Final_published_23.pdf"
     ]
+   },
+   "leap.unep.org": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://leap.unep.org/en/countries/et/national-legislation/solid-waste-management-and-disposal-proclamation-no-13832025"
+    ]
    }
   },
   "feeds": [],
@@ -1848,6 +1924,13 @@
     "examples": [
      "http://publications.europa.eu/resource/celex/32025R0040",
      "http://publications.europa.eu/resource/celex/32015L0720"
+    ]
+   },
+   "www.miteco.gob.es": {
+    "kind": "regulator",
+    "format": "pdf",
+    "examples": [
+     "https://www.miteco.gob.es/content/dam/miteco/es/calidad-y-evaluacion-ambiental/publicaciones/c20213762finalguidelines_single-use_plastics_products_tcm30-527113.pdf"
     ]
    }
   },
@@ -1940,7 +2023,8 @@
     "kind": "law",
     "format": "html",
     "examples": [
-     "https://aida.ineris.fr/node/39200"
+     "https://aida.ineris.fr/node/39200",
+     "https://aida.ineris.fr/node/40039"
     ]
    },
    "www.legifrance.gouv.fr": {
@@ -1960,6 +2044,13 @@
     "examples": [
      "https://www.ecologie.gouv.fr/politiques-publiques/fin-sacs-plastique",
      "https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite"
+    ]
+   },
+   "ecd-bo.citeo.com": {
+    "kind": "pro",
+    "format": "pdf",
+    "examples": [
+     "https://ecd-bo.citeo.com/ecd2/medias/citeo/public/fr/guide-du-tarif-des-emballages-menagers-2026.pdf"
     ]
    }
   },
@@ -2225,6 +2316,13 @@
     "examples": [
      "https://he.wikisource.org/wiki/חוק_לטיפול_סביבתי_בציוד_חשמלי_ואלקטרוני_ובסוללות"
     ]
+   },
+   "fs.knesset.gov.il": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://fs.knesset.gov.il/18/law/18_lsr_301233.pdf"
+    ]
    }
   },
   "feeds": [
@@ -2301,6 +2399,13 @@
     "format": "pdf",
     "examples": [
      "https://eprewaste.cpcb.gov.in/assets/PDF/EC-Guidelines-under-E-Waste-Management-Rules-2022-25.08.25.pdf.pdf"
+    ]
+   },
+   "www.fssai.gov.in": {
+    "kind": "regulator",
+    "format": "pdf",
+    "examples": [
+     "https://www.fssai.gov.in/upload/uploadfiles/files/Draft%20FSS_Packaging_Amendment%20regulations2025.pdf"
     ]
    }
   },
@@ -2438,6 +2543,13 @@
     "examples": [
      "https://www.env.go.jp/content/000389920.pdf"
     ]
+   },
+   "www.caa.go.jp": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new"
+    ]
    }
   },
   "feeds": [
@@ -2446,7 +2558,9 @@
    "https://laws.e-gov.go.jp/api/ (e-Gov law API)",
    "https://laws.e-gov.go.jp/api/1/lawdata/410CO0000000378",
    "https://laws.e-gov.go.jp/api/1/lawdata/403CO0000000327",
-   "https://laws.e-gov.go.jp/api/1/lawdata/425CO0000000045"
+   "https://laws.e-gov.go.jp/api/1/lawdata/425CO0000000045",
+   "https://laws.e-gov.go.jp/ (e-Gov law API v2)",
+   "https://laws.e-gov.go.jp/"
   ],
   "registers": [
    {
@@ -2471,6 +2585,13 @@
     "format": "pdf",
     "examples": [
      "https://faolex.fao.org/docs/pdf/ken165294.pdf"
+    ]
+   },
+   "new.kenyalaw.org": {
+    "kind": "law",
+    "format": "html",
+    "examples": [
+     "https://new.kenyalaw.org/akn/ke/act/ln/2024/181/eng@2024-12-06"
     ]
    }
   },
@@ -2526,11 +2647,19 @@
     "examples": [
      "https://www.korea.kr/news/policyNewsView.do?newsId=156619045"
     ]
+   },
+   "www.mfds.go.kr": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.mfds.go.kr/brd/m_580/view.do?seq=129"
+    ]
    }
   },
   "feeds": [
    "https://open.law.go.kr/",
-   "https://open.law.go.kr (National Law Information Center Open API)"
+   "https://open.law.go.kr (National Law Information Center Open API)",
+   "https://www.law.go.kr/ (open API)"
   ]
  },
  "KZ": {
@@ -3007,6 +3136,13 @@
     "examples": [
      "https://www.gob.mx/cms/uploads/attachment/file/774044/Criterios_SEMARNAT-07-029_y_RAEE_07.10.22.pdf"
     ]
+   },
+   "www.diputados.gob.mx": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://www.diputados.gob.mx/LeyesBiblio/iniclave/66/CD-LXVI-II-1P-063/01_minuta_063_11nov25.pdf"
+    ]
    }
   },
   "feeds": [
@@ -3177,6 +3313,14 @@
     "examples": [
      "https://www.grontpunkt.no/medlemskap/vederlagssatser"
     ]
+   },
+   "www.miljodirektoratet.no": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.miljodirektoratet.no/aktuelt/nyheter/2026/september-2026/forbyr-pfas-stoff-i-vanlege-produkt/",
+     "https://www.miljodirektoratet.no/ansvarsomrader/kjemikalier/reach/restriksjoner-under-reach/forbud-mot-pfas/"
+    ]
    }
   },
   "feeds": [
@@ -3215,6 +3359,13 @@
     "format": "html",
     "examples": [
      "https://gazette.govt.nz/notice/id/2020-go3343"
+    ]
+   },
+   "environment.govt.nz": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://environment.govt.nz/what-government-is-doing/areas-of-work/waste/plastic-phase-out/"
     ]
    }
   },
@@ -3376,7 +3527,8 @@
   "feeds": [
    "https://api.sejm.gov.pl/eli",
    "https://api.sejm.gov.pl/eli/acts/DU/2025/870",
-   "https://api.sejm.gov.pl/eli/acts/DU/2023/2686"
+   "https://api.sejm.gov.pl/eli/acts/DU/2023/2686",
+   "https://api.sejm.gov.pl/"
   ],
   "registers": [
    {
@@ -3656,6 +3808,13 @@
      "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-202032-om-skatt-pa-plastbarkassar_sfs-2020-32/",
      "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20221276-om-producentansvar-for_sfs-2022-1276/"
     ]
+   },
+   "www.naturvardsverket.se": {
+    "kind": "regulator",
+    "format": "pdf",
+    "examples": [
+     "https://www.naturvardsverket.se/globalassets/nfs/2026/nfs-2026-16.pdf"
+    ]
    }
   },
   "feeds": [
@@ -3911,6 +4070,20 @@
     "examples": [
      "https://www.rootlaw.com.tw/Attach/L-Doc/A040300061024100-1150805-1000-001.pdf"
     ]
+   },
+   "recycle.ntpc.gov.tw": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://recycle.ntpc.gov.tw/Article/Content/3f024a368e354173ba31e54c4018bb01"
+    ]
+   },
+   "www.fda.gov.tw": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.fda.gov.tw/Tc/newsContent.aspx?cid=3&id=31357"
+    ]
    }
   },
   "feeds": [
@@ -4069,6 +4242,13 @@
      "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax",
      "https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027"
     ]
+   },
+   "www.daera-ni.gov.uk": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.daera-ni.gov.uk/articles/single-use-plastic-directive"
+    ]
    }
   },
   "feeds": [
@@ -4089,7 +4269,8 @@
     "examples": [
      "https://www.legislation.gov.uk/uksi/2024/1332/contents",
      "https://www.legislation.gov.uk/ssi/2021/410/contents",
-     "https://www.legislation.gov.uk/ssi/2014/161/regulation/6"
+     "https://www.legislation.gov.uk/ssi/2014/161/regulation/6",
+     "https://www.legislation.gov.uk/ssi/2021/410/made"
     ]
    },
    "www.gov.uk": {
@@ -4120,7 +4301,8 @@
      "https://www.legislation.gov.uk/uksi/2024/1332/contents",
      "https://www.legislation.gov.uk/asc/2023/2/contents",
      "https://www.legislation.gov.uk/wsi/2010/2880/regulation/6",
-     "https://www.legislation.gov.uk/wsi/2023/1149/article/2/made"
+     "https://www.legislation.gov.uk/wsi/2023/1149/article/2/made",
+     "https://www.legislation.gov.uk/asc/2023/2/schedule"
     ]
    },
    "www.gov.uk": {
@@ -4149,6 +4331,21 @@
     "format": "html",
     "examples": [
      "https://www.acquisition.gov/far/part-23"
+    ]
+   },
+   "www.fda.gov": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.fda.gov/food/process-contaminants-food/authorized-uses-pfas-food-contact-applications"
+    ]
+   },
+   "doee.dc.gov": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://doee.dc.gov/node/1544271",
+     "https://doee.dc.gov/node/1264906"
     ]
    }
   },
@@ -4221,6 +4418,13 @@
     "examples": [
      "https://cdtfa.ca.gov/taxes-and-fees/covered-electronic-waste-recycling-fee/"
     ]
+   },
+   "sanitation.lacity.gov": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://sanitation.lacity.gov/programs/disposable-foodware-accessories-request"
+    ]
    }
   },
   "feeds": [
@@ -4240,7 +4444,9 @@
     "format": "html",
     "examples": [
      "https://leg.colorado.gov/bills/hb21-1162",
-     "https://leg.colorado.gov/bills/hb24-1121"
+     "https://leg.colorado.gov/bills/hb24-1121",
+     "https://leg.colorado.gov/bill_files/101769/download",
+     "https://leg.colorado.gov/bill_files/52930/download"
     ]
    },
    "circularactionalliance.org": {
@@ -4273,7 +4479,8 @@
     "kind": "law",
     "format": "html",
     "examples": [
-     "https://www.cga.ct.gov/current/pub/chap_446n.htm"
+     "https://www.cga.ct.gov/current/pub/chap_446n.htm",
+     "https://www.cga.ct.gov/2021/ACT/PA/PDF/2021PA-00191-R00SB-00837-PA.PDF"
     ]
    }
   },
@@ -4320,7 +4527,8 @@
     "kind": "law",
     "format": "html",
     "examples": [
-     "https://delcode.delaware.gov/title7/c060/sc09/index.html"
+     "https://delcode.delaware.gov/title7/c060/sc09/index.html",
+     "https://delcode.delaware.gov/title16/c030Q/"
     ]
    }
   },
@@ -4353,7 +4561,8 @@
     "kind": "law",
     "format": "html",
     "examples": [
-     "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0339D/HRS_0339D-0022.htm"
+     "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0339D/HRS_0339D-0022.htm",
+     "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0321/HRS_0321-0602.htm"
     ]
    }
   },
@@ -4390,7 +4599,8 @@
     "format": "html",
     "examples": [
      "https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-5.htm",
-     "https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-83.htm"
+     "https://ilga.gov/Documents/legislation/ilcs/documents/041501510K1-83.htm",
+     "https://ilga.gov/ftp/Public%20Acts/104/104-0231.htm"
     ]
    }
   },
@@ -4462,7 +4672,8 @@
      "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0109?ys=2019RS",
      "https://mgaleg.maryland.gov/2025RS/bills/sb/sb0901T.pdf",
      "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_431_sb0901e.pdf",
-     "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gen&section=9-1728&enactments=false"
+     "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gen&section=9-1728&enactments=false",
+     "https://mgaleg.maryland.gov/2022rs/Chapters_noln/CH_138_hb0275e.pdf"
     ]
    },
    "montgomerycountymd.gov": {
@@ -4497,7 +4708,8 @@
      "https://legislature.maine.gov/statutes/38/title38sec2146.html",
      "https://legislature.maine.gov/statutes/38/title38sec1572.html",
      "https://legislature.maine.gov/statutes/38/title38sec1611.html",
-     "https://legislature.maine.gov/statutes/38/title38sec1610.html"
+     "https://legislature.maine.gov/statutes/38/title38sec1610.html",
+     "https://legislature.maine.gov/legis/statutes/38/title38sec1614.html"
     ]
    }
   },
@@ -4660,7 +4872,8 @@
     "kind": "law",
     "format": "html",
     "examples": [
-     "https://gc.nh.gov/rsa/html/X/149-M/149-M-27.htm"
+     "https://gc.nh.gov/rsa/html/X/149-M/149-M-27.htm",
+     "https://gc.nh.gov/rsa/html/X/149-M/149-M-64.htm"
     ]
    }
   },
@@ -4681,7 +4894,8 @@
     "format": "html",
     "examples": [
      "https://pub.njleg.gov/bills/2016/PL16/87_.HTM",
-     "https://pub.njleg.gov/Bills/2024/AL25/211_.HTM"
+     "https://pub.njleg.gov/Bills/2024/AL25/211_.HTM",
+     "https://pub.njleg.gov/Bills/2024/S1500/1042_R1.HTM"
     ]
    },
    "www.nj.gov": {
@@ -4701,6 +4915,13 @@
     "format": "html",
     "examples": [
      "https://www.santafenm.gov/reusable_bag_ordinance"
+    ]
+   },
+   "www.nmlegis.gov": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://www.nmlegis.gov/Sessions/25%20Regular/final/HB0212.pdf"
     ]
    }
   },
@@ -4722,7 +4943,8 @@
     "kind": "regulator",
     "format": "html",
     "examples": [
-     "https://dec.ny.gov/environmental-protection/recycling-composting/bag-waste-reduction-law"
+     "https://dec.ny.gov/environmental-protection/recycling-composting/bag-waste-reduction-law",
+     "https://dec.ny.gov/environmental-protection/pollution-prevention/pfas-in-food-packaging"
     ]
    },
    "www.tax.ny.gov": {
@@ -4730,6 +4952,20 @@
     "format": "pdf",
     "examples": [
      "https://www.tax.ny.gov/pdf/publications/sales/pub718b.pdf"
+    ]
+   },
+   "www.nyc.gov": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.nyc.gov/site/dsny/businesses/materials-handling/utensils-condiments-napkins.page"
+    ]
+   },
+   "legislation.nysenate.gov": {
+    "kind": "law",
+    "format": "pdf",
+    "examples": [
+     "https://legislation.nysenate.gov/pdf/bills/2025/S1464A"
     ]
    }
   },
@@ -4800,6 +5036,13 @@
     "examples": [
      "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB551/Enrolled"
     ]
+   },
+   "www.portland.gov": {
+    "kind": "regulator",
+    "format": "html",
+    "examples": [
+     "https://www.portland.gov/bps/garbage-recycling/business-garbage-policies/single-use-plastics"
+    ]
    }
   },
   "feeds": [],
@@ -4842,7 +5085,8 @@
      "https://webserver.rilegislature.gov/",
      "https://webserver.rilegislature.gov/Statutes/TITLE23/23-19.18/23-19.18-3.htm",
      "https://webserver.rilegislature.gov/Statutes/TITLE23/23-19.18/23-19.18-2.htm",
-     "https://webserver.rilegislature.gov/Statutes/TITLE23/23-24.10/23-24.10-3.htm"
+     "https://webserver.rilegislature.gov/Statutes/TITLE23/23-24.10/23-24.10-3.htm",
+     "https://webserver.rilegislature.gov/Statutes/TITLE23/23-18.13/23-18.13-4.htm"
     ]
    },
    "rules.sos.ri.gov": {
@@ -5010,7 +5254,9 @@
     "format": "html",
     "examples": [
      "https://ecology.wa.gov/waste-toxics/reducing-recycling-waste/our-recycling-programs/recycling-reform-act",
-     "https://ecology.wa.gov/bag-ban"
+     "https://ecology.wa.gov/bag-ban",
+     "https://ecology.wa.gov/waste-toxics/reducing-toxic-chemicals/addressing-priority-toxic-chemicals/pfas/food-packaging",
+     "https://ecology.wa.gov/waste-toxics/reducing-recycling-waste/recycling-reform-act"
     ]
    },
    "lawfilesext.leg.wa.gov": {
@@ -5019,6 +5265,13 @@
     "examples": [
      "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5284-S2.SL.pdf",
      "https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bill%20Reports/House/1483-S.E%20HBR%20FBR%2025.htm"
+    ]
+   },
+   "www.seattle.gov": {
+    "kind": "regulator",
+    "format": "pdf",
+    "examples": [
+     "https://www.seattle.gov/documents/Departments/SPU/Documents/Policies/SW-500TemporaryExceptions-FoodServiceWare.pdf"
     ]
    }
   },

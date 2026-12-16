@@ -1,0 +1,516 @@
+[
+ {
+  "dive": "wraps_dips",
+  "key": "AU-NSW",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "The NSW EPA states Parliament passed the Environment Legislation Amendment (Plastic Reduction and Container Recycling) Bill 2026 on 22 Oct 2026; the Act itself adds the reusable-cup duty (Jan 2028), a helium balloon ban, record keeping and an enabling power for later regulations, and the recyclability rules for cups, food containers and lids are staged for 2028 regulations.",
+  "evidence": [
+   {
+    "claim": "Bill passed 22 Oct 2026; gives effect to helium balloon ban and reusable cup acceptance from January 2028, record keeping, and 'enables the development of regulations needed to deliver further actions under the NSW Plastics Plan 2.0'",
+    "source_url": "https://www.epa.nsw.gov.au/node/37611",
+    "locator": "Plastics Plan 2.0 page, 'Update: Implementation of the Plastics Plan 2.0'"
+   },
+   {
+    "claim": "Regulations requiring single-use plastic cups, food containers and lids to be recyclable are scheduled for 2028; single-serve plastic condiment packages recyclable and labelled, and tethered lids, for 2030; none made yet",
+    "source_url": "https://www.epa.nsw.gov.au/node/37611",
+    "locator": "same page, 2028 and 2030 timeline"
+   },
+   {
+    "claim": "Assent on 28 Oct 2026 (secondary report only; not an official record)",
+    "source_url": "https://enviliance.com/regions/oceania/au/report_18128",
+    "locator": "report text"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://www.parliament.nsw.gov.au/bills/Pages/bill-details.aspx?pk=18819",
+    "settles": "official assent date and the enacted section giving the regulation-making power for recyclability (parliament.nsw.gov.au and the Bill PDF return 403; the AU_NSW client also 403s; legislation.nsw.gov.au is a JS shell)"
+   }
+  ],
+  "_group": "w_recheck_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "JP",
+  "kind": "missing",
+  "verdict": "unverified",
+  "summary": "Cabinet Office Notice 91 of 2025 (partial amendment of the food standards, new-substance safety review and Class I specified chemicals) is dated 28 Apr 2025 on the Consumer Affairs Agency's own PDF, but that copy gives no Kanpo issue or publication date.",
+  "evidence": [
+   {
+    "claim": "Notice dated Reiwa 7 (2025) April 28, issued under Food Sanitation Act art. 18(1)",
+    "source_url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/assets/standards_cms101_250613_007.pdf",
+    "locator": "p. 1"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://www.kanpo.go.jp",
+    "settles": "Kanpo issue and publication date of 令和7年内閣府告示第91号 (likely 28 Apr 2025, unconfirmed)"
+   }
+  ],
+  "_group": "w_recheck_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "IN",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "TNPCB's own (Wayback-archived) page confirms G.O.(Ms) 84 of 25.06.2018 banning fourteen use-and-throwaway plastic items from 01.01.2019, plus G.O.(Ms) 37 of 05.06.2020 extending it to primary packaging; the Supreme Court judgment of 20 Oct 2023 in our corpus (bill 125675) quotes the order. G.O. 116 of 27.11.2021 is, per its abstract in search results, a 'People's Campaign against throwaway Plastics' order that cites G.O. 84, not an amendment of its ban list; its PDF was not opened.",
+  "evidence": [
+   {
+    "claim": "G.O.(Ms) 84 Environment and Forests (EC.2) dated 25.06.2018 bans fourteen types of use-and-throwaway plastic irrespective of thickness, in effect 01.01.2019; G.O.(Ms) 37 dated 05.06.2020 bans use of plastic in primary packaging",
+    "source_url": "https://tnpcb.gov.in/plasticWaste.php",
+    "locator": "'Ban on one time Use and Throwaway Plastics' section (web.archive.org capture of 2025-12-12)"
+   },
+   {
+    "claim": "Explanation 2 of G.O. 84 covers plastic sheets used for food wrapping, plastic plates, plastic-coated teacups, tumblers, water pouches and packets regardless of thickness; later amendments incl. 05.06.2020 removed the sealed-packaging exemption",
+    "source_url": "https://api.atlascircular.com/bills/125675/text",
+    "locator": "Supreme Court judgment 2023 INSC 952, paras 2-3 and fn 4"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://tnpcb.gov.in/PDF/About_Us/Announcementgos/GoNo116_271121.pdf",
+    "settles": "G.O. 116 operative text (host refuses connection; no Wayback copy)"
+   },
+   {
+    "url": "https://tnpcb.gov.in/plasticWaste.php",
+    "settles": "official G.O.(Ms) 84 PDF, if linked"
+   }
+  ],
+  "_group": "w_recheck_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "IN",
+  "kind": "missing",
+  "verdict": "unverified",
+  "summary": "No final notification of the FSSAI PFAS clause found: the FSSAI Aug 2026 final Packaging Amendment Regulations (7 Aug 2026) are reported as pan masala packaging only, and the 28 Apr 2026 FSSAI draft gazette copy read has no PFAS text; the 6 Oct 2025 draft stays a draft.",
+  "evidence": [
+   {
+    "claim": "FSSAI draft packaging amendment gazette of 28 Apr 2026 contains no perfluoro/PFAS provision",
+    "source_url": "https://fssai.gov.in/upload/uploadfiles/files/272132.pdf",
+    "locator": "full text searched"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://fssai.gov.in/notifications.php",
+    "settles": "whether the 7 Aug 2026 Packaging Amendment Regulations or any later notification finalised the PFAS clause (page is JS-rendered)"
+   }
+  ],
+  "_group": "w_recheck_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "TH",
+  "kind": "missing",
+  "verdict": "unverified",
+  "summary": "Neither the Royal Gazette notice nor the TISI deadline was reachable; only Thai news quoting TISI (no PFAS limits seen).",
+  "evidence": [],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://www.ratchakitcha.soc.go.th",
+    "settles": "Ministry of Industry notice making TIS 2948-2562 mandatory, its date and PFAS limits (HTTP 403)"
+   },
+   {
+    "url": "https://www.tisi.go.th",
+    "settles": "TISI licensing deadline 2026-06-22 vs 2027-06-22 (JS shell only)"
+   }
+  ],
+  "_group": "w_recheck_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "FR",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "D.541-342 read verbatim (Code de l'environnement, added by Décret 2020-1724 art. 5): on-site restaurants able to seat at least 20 people at once must serve in reusable tableware and cutlery under L.541-15-10 III, 18th paragraph; PISTE returned 429 on three retries so the text comes from the AIDA/INERIS copy of the décret.",
+  "evidence": [
+   {
+    "claim": "Art. D. 541-342: « Sont soumises à l'obligation de servir les repas et boissons dans de la vaisselle réemployable ainsi qu'avec des couverts réemployables, conformément au dix-huitième alinéa du III de l'article L. 541-15-10, les personnes ayant une activité professionnelle de restauration sur place, qu'elle soit leur activité principale ou non, qu'elle soit en intérieur ou en extérieur, dès lors qu'elle permet de restaurer simultanément au moins 20 personnes. »",
+    "source_url": "https://aida.ineris.fr/node/26345",
+    "locator": "Décret 2020-1724 du 28/12/2020, article 5 II"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042763493",
+    "settles": "current consolidated wording of D.541-342 and L.541-15-10 III (PISTE 429; Légifrance behind Cloudflare; Wayback has no copy); the 2020 text is confirmed but later amendments are unchecked"
+   }
+  ],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "IT",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "CONAI Guida 2026 read from the 2026-02-05 web.archive.org copy: 2026 contribution table (p. 39) gives paper EUR 45/t mono-material (Fascia 1), 45 (composite A), 55 (B1), 70 (B2), 115 (CPL), 110 (C1), 155 (C2), 285 (D), unchanged 1 Jan and 1 Jul 2026; which fascia prod line 38317 represents is not shown, so the spec uses Fascia 1 (mono-material paper, the plain wrap case).",
+  "evidence": [
+   {
+    "claim": "Carta Fascia 1 - Monomateriale 45,00 EUR/t from 1.1 and from 1.7.2026",
+    "source_url": "https://www.conai.org/download/guida-al-contributo-ambientale-2026/",
+    "locator": "p. 39 'Entità del contributo ambientale per l'anno 2026' (also summary table p. 3)"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "update",
+     "id": 38317,
+     "jurisdiction": "IT",
+     "region": "IT",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CONAI environmental contribution 2026: paper, Fascia 1 mono-material",
+     "materials": [
+      "paper"
+     ],
+     "product_scope": "paper packaging, mono-material (Fascia 1)",
+     "payer": "producer",
+     "payee_name": "CONAI",
+     "basis": "per_tonne",
+     "amount": 45.0,
+     "currency": "EUR",
+     "effective_from": "2026-01-01",
+     "effective_to": null,
+     "status": "in_force",
+     "source_label": "CONAI Guida al contributo ambientale 2026 (aggiornamento a dicembre 2025)",
+     "source_url": "https://www.conai.org/download/guida-al-contributo-ambientale-2026/",
+     "conditions": "Composite paper fasce differ: A 45, B1 55, B2 70, CPL 115, C1 110, C2 155, D 285 EUR/t",
+     "locator": "p. 39 table 'Entità del contributo ambientale per l'anno 2026', Carta Fascia 1"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://www.conai.org/download/guida-al-contributo-ambientale-2026/",
+    "settles": "confirm that prod line 38317 is Fascia 1 and not a composite fascia before applying the update"
+   }
+  ],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "LT",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Enacted Law XIV-2951 of 18 July 2024 (e-seimas TAD 71e100b3450c11efb121d2fe3a0eff27) adds art. 8-3 to IX-517, in force 1 May 2025: catering outlets may not give away free the Annex 1-1 points 1 and 4 single-use plastic items when filled at sale; mass events and beaches have a parallel ban unless a deposit applies. The listed e-seimas URL (66819de0...) is a different act (XIV-596 of 2021).",
+  "evidence": [
+   {
+    "claim": "Art. 8-3(1): « draudžiama neatlygintinai vartotojams dalyti šio įstatymo 1 1 priedo 1 ir 4 punktuose nurodytus vienkartinius plastikinius gaminius, kai jie pardavimo metu pripildomi maisto produktų ar gėrimų viešojo maitinimo vietose »",
+    "source_url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/71e100b3450c11efb121d2fe3a0eff27",
+    "locator": "2 straipsnis, 8-3 str. 1 d."
+   },
+   {
+    "claim": "« Šis įstatymas įsigalioja 2025 m. gegužės 1 d. »",
+    "source_url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/71e100b3450c11efb121d2fe3a0eff27",
+    "locator": "3 straipsnis"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 117401,
+     "fields": {
+      "status": "enacted",
+      "status_date": "2024-07-18",
+      "effective_date": "2025-05-01",
+      "bill_number": "XIV-2951"
+     },
+     "note": "prod 117401 holds the TRIS draft text; enacted wording differs slightly (art. 8-3(2) no longer fixes alternative price parity)"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "NL",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "The right BWB id is BWBR0046477 (Regeling kunststofproducten voor eenmalig gebruik; BWBR0047101 returns nothing). Read via the NL client: art. 2.1 bans plastic cups and food packaging for dine-in unless 75/80/85/90% is collected for recycling (2024/25/26/27+), art. 3.1 makes producers pay a litter contribution for Annex E items incl. 'zakjes en wikkels' (flexible food wraps), but the per-item amount is set yearly by the Minister before 1 June, not in the Regeling.",
+  "evidence": [
+   {
+    "claim": "Art. 2.1(1): « Het aanbieden van kunststof drinkbekers voor eenmalig gebruik of kunststof voedselverpakkingen voor eenmalig gebruik ... voor consumptie binnen die voedseluitgiftelocatie, is verboden. »",
+    "source_url": "https://wetten.overheid.nl/BWBR0046477",
+    "locator": "art. 2.1 lid 1-2"
+   },
+   {
+    "claim": "Bijlage list includes « Zakjes en wikkels gemaakt van flexibel materiaal die voedingsmiddelen bevatten ... als bedoeld in art 15f van BBV »",
+    "source_url": "https://wetten.overheid.nl/BWBR0046477",
+    "locator": "art. 3.1 and bijlage"
+   },
+   {
+    "claim": "Besluit kunststofproducten voor eenmalig gebruik (trade ban list: cutlery, plates, straws, etc.)",
+    "source_url": "https://wetten.overheid.nl/BWBR0045257",
+    "locator": "art. 2"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://www.afvalfonds.nl",
+    "settles": "the Minister's annual per-category bijdrage (zakjes en wikkels vs bakjes), set under art. 3.1(4) by 1 June each year; not in the legal text"
+   }
+  ],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "LU",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "Loi du 9 juin 2022 (SUP law) read through the Legilux client: art. 12 makes a food container a SUP product with small, litter-prone volume and size, 'en particulier dans le cas des portions individuelles', so individual portions are pulled in; the loi du 21 mars 2012 consolidated text (art. 12(3), (9), Annexe VI(i)) was not reachable (guessed ELI paths returned 404).",
+  "evidence": [
+   {
+    "claim": "Art. 12: criterion of tendency to become litter 'en raison de son volume ou de sa taille, en particulier dans le cas des portions individuelles'",
+    "source_url": "https://legilux.public.lu/eli/etat/leg/loi/2022/06/09/a269/jo/fr",
+    "locator": "art. 12"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://legilux.public.lu/eli/etat/leg/loi/2012/03/21/n1/consolide",
+    "settles": "current consolidated loi du 21 mars 2012 art. 12(3), 12(9) and Annexe VI(i) (ELI path not confirmed; use the Legilux search)"
+   }
+  ],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "SI",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Read through a web.archive.org copy of uradni-list.si (no certificate bypass): art. 9(1) makes producers of Annex 1 part C section I items pay awareness, collection and clean-up costs; in Priloga 1 part C section I the flexible-material wrappers (point 2) sit in section I alongside food containers (1), beverage containers (3), cups (4) and light bags (5), so the earlier 'sections II-III (wrappers)' reading is wrong: II is wet wipes and balloons, III tobacco filters. Priloga 3 is only the litter-cost methodology; no per-item fee amounts appear.",
+  "evidence": [
+   {
+    "claim": "Art. 9(1): producers of single-use plastic products from section I of part C of Priloga 1 pay awareness, collection and litter clean-up costs",
+    "source_url": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2022-01-3198",
+    "locator": "art. 9 (1)"
+   },
+   {
+    "claim": "Priloga 1 part C section I (2): 'Zavitki in ovoji, izdelani iz prožnega materiala, ki vsebujejo živila za takojšnje zauživanje iz zavitka ali ovoja brez kakršne koli dodatne priprave' (PDF text extracted without diacritics)",
+    "source_url": "https://www.uradni-list.si/files/RS_-2022-132-03198-OB~P001-0000.PDF",
+    "locator": "Priloga 1, del C, oddelek I, točka 2"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "PT",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "Lei 82/2023 (AT copy, 201 pp.) art. 278 adds arts. 49-A to 49-R to Lei 82-D/2014; art. 49-J(1) sets the single-use packaging contribution at EUR 0.10 per package, passed on to the buyer as the packaging price plus no less than EUR 0.20; art. 317(j) repeals Portaria 331-E/2021 and the whole law is in force 1 Jan 2024 (art. 320). Materials and NC codes are left to a portaria (arts. 49-A(4), 49-P), which was not found, so the official text alone does not fix a start date for charging: no charge spec given.",
+  "evidence": [
+   {
+    "claim": "Art. 49.º-J n.º 1: « A contribuição sobre as embalagens de uso único é de 0,10 € por embalagem. »",
+    "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82_2023.pdf",
+    "locator": "art. 278 (adds art. 49.º-J), p. 167/201"
+   },
+   {
+    "claim": "Art. 317 alínea j): repeals Portaria n.º 331-E/2021; art. 320: in force 1 Jan 2024",
+    "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82_2023.pdf",
+    "locator": "arts. 317, 320"
+   },
+   {
+    "claim": "Art. 49.º-P: materials and NC codes of the packaging in scope set by portaria of finance, economy and environment ministers",
+    "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82_2023.pdf",
+    "locator": "art. 49.º-P, p. 169/201"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+    "settles": "whether a portaria under art. 49-P has been published and when charging started; DL 78/2021 EPS wording (prod 128194) still unchecked. Prod charge for Portaria 331-E (EUR 0.30) should be expired once the successor start date is known"
+   }
+  ],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "UY",
+  "kind": "missing",
+  "verdict": "unverified",
+  "summary": "Statute confirmed (Ley 19.829 art. 42, Título 11 TO 1996 art. 1 bis: envases fixed amount up to 10 UI/kg; trays/boxes and tableware up to 180%; plastic film up to 20%; Executive sets actual rates), and from 1 Jan 2025 for 10 years the amount/rate is fixed at 0 for entities adhered to an approved national plan (Ley 20.212 art. 576); the Executive decree fixing actual rates was not found on IMPO (one search, decretos 3/2019, 120/2025 irrelevant).",
+  "evidence": [
+   {
+    "claim": "Art. 1 bis: maxima 10 UI/kg (A), 180% trays and tableware, 20% film (B); Executive fixes rates",
+    "source_url": "https://www.impo.com.uy/bases/todgi1996/338-1996/1_BIS-T11",
+    "locator": "art. 1 bis"
+   },
+   {
+    "claim": "From 1 Jan 2025 for 10 years: $0 / 0% for plan-adherent taxpayers meeting recovery goals (Ley 20.212 art. 576)",
+    "source_url": "https://www.impo.com.uy/bases/todgi1996/338-1996/1_BIS-T11",
+    "locator": "final paragraphs"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://www.impo.com.uy/bases/decretos/",
+    "settles": "the Executive decree setting IMESI rates under art. 1 bis literals A and B (browse decretos MEF 2019-2020)"
+   }
+  ],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "UY",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "RM of 28 Apr 2021 (IMPO SN20210506001-2021) read: num. 3 sets plan recovery targets, num. 7 obliges makers and importers of disposable cups ('vasos descartables'), trays, boxes and films to join a packaging-waste plan (filing by 31 Jul 2021, operating by 31 Dec 2021). The 12 Dec 2024 resolution (IMPO SN20250117001-2024, published 17 Jan 2025; titled 'Resolución MA S/N', not numbered 1391/024 in IMPO) resets the targets: nationwide operations by 31 Dec 2025, 30% recovery by 31 Dec 2026, 50% by 31 Dec 2027.",
+  "evidence": [
+   {
+    "claim": "Num. 7: « Los fabricantes e importadores de vasos descartables, bandejas, cajas, films y demás materiales de envasado ... deberán contar o adherir a un plan de gestión de residuos de envases »",
+    "source_url": "https://www.impo.com.uy/bases/resoluciones-ma/SN20210506001-2021",
+    "locator": "numeral 7"
+   },
+   {
+    "claim": "New deadlines 31 Dec 2025 / 2026 (30%) / 2027 (50%)",
+    "source_url": "https://www.impo.com.uy/bases/resoluciones-ma/SN20250117001-2024",
+    "locator": "numeral 1"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "EC",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "Decreto Ejecutivo 1342 (RO 6th suppl. 459, 26 May 2021) art. 10 sets recycled-content floors (post-consumer): vasos/tarrinas 10% / 25% / 30% at 18 / 36 / 48 months, EPS containers 8 / 12 / 18%, fundas 50 / 55 / 60% (table read from the page image); art. 9 limits the free-provision ban to bags; art. 10 also aligns hospitality disposable tableware with art. 11 of the Ley. It contains no dip-cup or lid definition ('tarrinas' appears only in the table, with no definition). The month counts' start date and Acuerdos MPCEIP-2022-0015 / -0071-A were not checked.",
+  "evidence": [
+   {
+    "claim": "Art. 10 table: Vasos / Tarrinas 10% (18 meses), 25% (36 meses), 30% (48 meses); Recipientes de poliestireno expandido 8/12/18%",
+    "source_url": "https://nicholasinstitute.duke.edu/sites/default/files/plastics-policies/12036_N_2021_Decreto_N_1342_Reglamento.pdf",
+    "locator": "art. 10, p. 8 of the PDF (RO p. 29)"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://www.produccion.gob.ec",
+    "settles": "Acuerdos MPCEIP-2022-0015 and -0071-A (the instructivo giving the start of the 18/36/48-month clock)"
+   }
+  ],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "BR",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Lei 17.261 of 13 Jan 2020 (São Paulo city; read from a web.archive.org copy of the city's legislation page) bans supplying disposable plastic cups, plates, cutlery, stirrers and balloon sticks to customers of hotels, restaurants, bars and bakeries; in force 1 Jan 2021; fines BRL 1,000 to 8,000 plus closure; plastic is defined broadly and oxo-degradables are included, compostable or reusable alternatives allowed. Wraps, lids and sachets are not named; dip cups fit only as 'copos'. No regulating decree was checked.",
+  "evidence": [
+   {
+    "claim": "Art. 1: « Fica proibido o fornecimento de copos, pratos, talheres, agitadores para bebidas e varas para balões de plásticos descartáveis aos clientes de hotéis, restaurantes, bares e padarias »",
+    "source_url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020",
+    "locator": "art. 1"
+   },
+   {
+    "claim": "Art. 7: « Esta Lei entra em vigor a partir de 1º de janeiro de 2021. »",
+    "source_url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020",
+    "locator": "art. 7"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://legislacao.prefeitura.sp.gov.br/",
+    "settles": "whether any regulating decree for Lei 17.261/2020 exists (search the city's decree list)"
+   }
+  ],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "CA-BC",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "City of Vancouver page (archived 2026-02-28) says its single-use by-laws are removed in two phases: 9 April 2024 (plastic shopping bags, foam containers, plastic straws, utensils) and 15 July 2024 (paper and reusable shopping bags); provincial rules began 20 Dec 2023.",
+  "evidence": [
+   {
+    "claim": "« April 9, 2024: plastic shopping bags, foam containers, plastic straws, and utensils; July 15, 2024: paper and reusable shopping bags »",
+    "source_url": "https://vancouver.ca/green-vancouver/single-use-items.aspx",
+    "locator": "'Plan for phasing out our single-use by-laws'"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "CA-BC",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "BC Laws consolidation (current to 1 Dec 2026) header: B.C. Reg. 254/2023, O.C. 642/2023, deposited 1 Dec 2023, effective 20 Dec 2023 except Parts 2 and 3 and section 11, effective 15 July 2024. So ss. 10, 12-14 (accessories on request) started 20 Dec 2023, while s. 11 (food service ware) and s. 3 (oxo-degradable packaging, Part 2) started 15 July 2024.",
+  "evidence": [
+   {
+    "claim": "« Deposited December 1, 2023 effective December 20, 2023, except Parts 2 and 3 and section 11 effective July 15, 2024 »",
+    "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/254_2023",
+    "locator": "header of consolidation"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "CL",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Ley 21.847 (promulgated 23 Oct 2026, D.O. 9 Nov 2026 per the BCN consolidated Ley 21.368 annotations; read from a web.archive.org copy of the BCN page, since leychile returns 401) replaces art. 3 of Ley 21.368: dine-in delivery of single-use products is banned unless made of wood, paper or cardboard; reglamento deadline moves from six months to two years; art. tercero transitorio lets test reports prove certification until the certification is exigible.",
+  "evidence": [
+   {
+    "claim": "Art. 3 (new): « se prohíbe la entrega, a cualquier título, por parte de los establecimientos, de productos de un solo uso, salvo que dichos productos estén elaborados de madera, papel y/o cartón. »",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1229890",
+    "locator": "artículo único N° 1"
+   },
+   {
+    "claim": "Promulgation 'Santiago, 23 de octubre de 2026'; annotation 'Ley 21847 Art. único N° 1) D.O. 09.11.2026'",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1163603",
+    "locator": "art. 3 annotation"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [],
+  "_group": "w_recheck_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "CL",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "The BCN consolidated Ley 21.368 (archived copy of 2026-11-10) includes Ley 21.847 (D.O. 09.11.2026) and Ley 21.691 (D.O. 12.08.2024); art. 2 l) defines 'productos de un solo uso' as including pocillos, sachets, cajas o envases de comida preparada and tapas that are not bottle caps, when not reusable.",
+  "evidence": [
+   {
+    "claim": "Art. 2 l): « Productos de un solo uso: Vasos, tazas, tazones, cubiertos ..., palillos, pocillos, mezcladores, bombillas, platos, copas, cajas o envases de comida preparada, bandejas, sachets, individuales y tapas que no sean de botellas, en tanto no sean reutilizables. »",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1163603",
+    "locator": "art. 2 l)"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [],
+  "_group": "w_recheck_b"
+ }
+]

@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "jurisdiction": "KE",
+  "line_type": "government_epr_fee",
+  "label": "Sustainable Waste Management (EPR) Regulations 2024 - EPR import fee, EEE (First Schedule item 3)",
+  "payer": "importer",
+  "basis": "per_unit",
+  "amount": 150.0,
+  "currency": "KES",
+  "effective_from": "2024-11-04",
+  "effective_to": null,
+  "conditions": "Paid per item at the point of import for an EPR certificate (reg 6); a 2025 court stay and a 2026 NEMA fee review are reported only in secondary sources and not confirmed.",
+  "product_scope": "Electrical and electronic equipment, mercury auto switches, thermostats, batteries and accumulators",
+  "source_label": "Kenya Gazette Supplement 196, L.N. 176/2024",
+  "source_url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf",
+  "region": "KE",
+  "category": "electronics",
+  "payee": "National Environment Management Authority (NEMA)",
+  "materials": [],
+  "status": "in_force",
+  "locator": "reg 6(1)-(2); First Schedule item 3, p.3066",
+  "batch": "2026-12-12-electronics-retry",
+  "dive": "electronics",
+  "dup_of": null
+ }
+]

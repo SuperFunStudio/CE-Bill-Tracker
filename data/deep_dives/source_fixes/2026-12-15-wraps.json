@@ -1,0 +1,145 @@
+[
+ {
+  "id": 38224,
+  "origin": "curated_reference",
+  "label": "Citeo household fee, aluminium, per kg",
+  "jurisdiction": "FR",
+  "action": "update",
+  "fields": {},
+  "tag": "deep dive wraps_dips FR (2026-12-15-wraps)"
+ },
+ {
+  "id": 38221,
+  "origin": "curated_reference",
+  "label": "Citeo household fee, flexible PP, per kg",
+  "jurisdiction": "FR",
+  "action": "update",
+  "fields": {},
+  "tag": "deep dive wraps_dips FR (2026-12-15-wraps)"
+ },
+ {
+  "id": 38338,
+  "origin": "curated_reference",
+  "label": "Potsdam packaging tax, per cup or dish",
+  "jurisdiction": "DE-POTSDAM",
+  "action": "update",
+  "fields": {
+   "label": "Potsdam packaging tax 2026, single-use food packaging and tableware, per item",
+   "product_scope": "Single-use tableware and other food packaging incl. fast-food packaging, boxes, sandwich packaging (s. 1, s. 4 no. 2)"
+  },
+  "tag": "deep dive wraps_dips DE (2026-12-15-wraps)"
+ },
+ {
+  "id": 38274,
+  "origin": "curated_reference",
+  "label": "Plastic packaging tax, non-recycled plastic, per kg",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "materials": [
+    "plastic"
+   ],
+   "effective_to": null,
+   "status": "in_force",
+   "line_type": "product_tax",
+   "label": "Ley 7/2022 special tax on non-reusable plastic packaging, per kg non-recycled plastic",
+   "product_scope": "Non-reusable plastic packaging incl. wraps, dip cups, lids, sachets (non-recycled plastic only)",
+   "basis": "per_kg",
+   "amount": 0.45,
+   "currency": "EUR",
+   "effective_from": "2023-01-01",
+   "source_label": "Ley 7/2022",
+   "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809",
+   "conditions": "Amount already in prod; only product_scope wording is added",
+   "locator": "title VII"
+  },
+  "tag": "deep dive wraps_dips ES (2026-12-15-wraps)"
+ },
+ {
+  "id": 38275,
+  "origin": "curated_reference",
+  "label": "Itemized charge for single-use cups and food containers",
+  "jurisdiction": "ES",
+  "action": "update",
+  "fields": {
+   "materials": [
+    "plastic"
+   ],
+   "effective_to": null,
+   "status": "in_force",
+   "line_type": "collected_charge",
+   "label": "Ley 7/2022 art. 55.2 itemised price on single-use plastic cups and food containers (no statutory amount)",
+   "product_scope": "Annex IV part A items; wrappers and sachets are outside A.2",
+   "basis": "per_unit",
+   "amount": null,
+   "currency": "EUR",
+   "effective_from": "2023-01-01",
+   "source_label": "Ley 7/2022",
+   "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809",
+   "locator": "art. 55.2"
+  },
+  "tag": "deep dive wraps_dips ES (2026-12-15-wraps)"
+ },
+ {
+  "id": 38261,
+  "origin": "curated_reference",
+  "label": "Single-use plastics litter charge (SUP-opslag), per item",
+  "jurisdiction": "NL",
+  "action": "update",
+  "fields": {
+   "line_type": "government_epr_fee",
+   "label": "Regeling kunststofproducten voor eenmalig gebruik art. 3.1 SUP litter contribution, per item",
+   "product_scope": "Plastic food containers (bakjes) and zakjes en wikkels with food (SUPD Annex part E)",
+   "basis": "per_unit",
+   "amount": 0.0021,
+   "currency": "EUR",
+   "source_url": "https://zoek.officielebekendmakingen.nl/stcrt-2022-8376.html",
+   "conditions": "Amount as already in prod; the per-category rate for wrappers vs containers was not verified from a primary source",
+   "locator": "art. 3.1"
+  },
+  "tag": "deep dive wraps_dips NL (2026-12-15-wraps)"
+ },
+ {
+  "id": 38343,
+  "origin": "deep_dive",
+  "label": "Dz.U. 2023 poz. 2686 SUP waste-cost fee, lightweight plastic carrier bags, per kg",
+  "jurisdiction": "PL",
+  "action": "update",
+  "fields": {
+   "line_type": "government_epr_fee",
+   "label": "Dz.U. 2023 poz. 2686 SUP waste-cost fee, food containers, wraps, cups and bags, per kg",
+   "materials": [
+    "plastic"
+   ],
+   "product_scope": "Food containers; packs and wraps of flexible material containing food; beverage containers up to 3 L; beverage cups incl. lids; lightweight plastic carrier bags",
+   "payer": "producer",
+   "basis": "per_kg",
+   "amount": 0.1,
+   "currency": "PLN",
+   "effective_from": "2024-01-01",
+   "status": "in_force",
+   "source_label": "Rozp. MKiŚ 9.12.2023 (Dz.U. 2023 poz. 2686)",
+   "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2686/text.html",
+   "locator": "par. 1 ust. 1 pkt 1"
+  }
+ },
+ {
+  "id": 38342,
+  "origin": "deep_dive",
+  "label": "Single-use plastic food container charge, per container",
+  "jurisdiction": "PL",
+  "action": "update",
+  "fields": {
+   "line_type": "government_epr_fee",
+   "label": "Dz.U. 2023 poz. 2679 per-item charge, plastic food container (excl. wraps and packs)",
+   "basis": "per_unit",
+   "amount": 0.25,
+   "currency": "PLN",
+   "effective_from": "2024-01-01",
+   "status": "in_force",
+   "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2679/text.html",
+   "locator": "par. 1 pkt 2",
+   "conditions": "Excludes beverage containers, plates, and packs and wraps containing food; a dip cup counts only if it meets the food-container test"
+  }
+ }
+]

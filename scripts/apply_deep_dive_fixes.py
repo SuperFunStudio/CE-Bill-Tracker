@@ -37,16 +37,19 @@ SOURCE_FIXES = ROOT / "data" / "deep_dives" / "source_fixes"
 LINE_TYPES = {"pro_fee", "government_epr_fee", "product_tax", "shortfall_levy", "collected_charge", "registration_admin",
               "deposit", "penalty", "municipal_tax", "other_party_cost"}
 PAYERS = {"producer", "importer", "retailer_or_outlet", "consumer", "pro_or_scheme", "public_body", "waste_operator", "unclear"}
-BASES = {"per_tonne", "per_kg", "per_unit", "flat_annual", "percent_value", "percent_revenue", "per_order", "per_violation", "other"}
+BASES = {"per_tonne", "per_kg", "per_lb", "per_short_ton", "per_unit", "flat_annual", "percent_value", "percent_revenue", "per_order", "per_violation", "other"}
 STATUSES = {"in_force", "scheduled", "proposed", "expired", "deferred"}
-BILL_FIELDS = {"status", "status_date", "effective_date", "title", "state", "instrument_type", "source_url", "bill_number"}
+# ce_relevant: a `fix.scope` item (wraps_dips, 2026-12-15) brings a held-but-out-of-scope law into scope.
+BILL_FIELDS = {"status", "status_date", "effective_date", "title", "state", "instrument_type", "source_url", "bill_number",
+               "ce_relevant"}
 CHARGE_FIELDS = {"label", "line_type", "payer", "payee_name", "basis", "amount", "currency", "effective_from", "effective_to",
                  "status", "conditions", "product_scope", "source_label", "source_url", "materials"}
 DATE_FIELDS = {"status_date", "effective_date", "effective_from", "effective_to", "deadline_date"}
 MATERIALS_BY_DIVE = {"cups": ["plastic_packaging", "paper_packaging"],
                      "bags": ["plastic_packaging", "paper_packaging"],
                      "transit": ["plastic_packaging", "paper_packaging", "metals"],
-                     "electronics": ["electronics"]}
+                     "electronics": ["electronics"],
+                     "wraps_dips": ["plastic_packaging", "paper_packaging", "metals"]}
 TODAY = datetime.date.today()
 
 
@@ -173,14 +176,18 @@ async def run(batch, dsn, do_apply):
             plan["skipped_items"].append(f"{it['dive']} {it['key']}: rejected")
             continue
         if it["verdict"] in ("already_in_prod", "unverified"):
-            n = sum(len(fx.get(k) or []) for k in ("bills", "deadlines", "charges", "details"))
+            n = sum(len(fx.get(k) or []) for k in ("bills", "deadlines", "charges", "details", "scope"))
             plan["skipped_items"].append(f"{it['dive']} {it['key']}: {it['verdict']}"
                                          + (f", but carries {n} confirmed fix(es) that apply" if n else ", nothing to apply"))
         tag = f"deep dive {it['dive']} {it['key']} ({batch})"
         adds = []
-        for b in fx.get("bills") or []:
+        # `fix.scope` = [{bill_id, ce_relevant: true, instrument_type?, note}] becomes an ordinary bill update.
+        scope_updates = [{"action": "update", "bill_id": s["bill_id"], "note": "scope: " + s.get("note", ""),
+                          "fields": {k: s[k] for k in ("ce_relevant", "instrument_type") if k in s}}
+                         for s in fx.get("scope") or []]
+        for b in (fx.get("bills") or []) + scope_updates:
             if b.get("action") == "update":
-                row = await conn.fetchrow("select id, region, state, title, status, status_date, effective_date, instrument_type, source_url, bill_number "
+                row = await conn.fetchrow("select id, region, state, title, status, status_date, effective_date, instrument_type, source_url, bill_number, ce_relevant "
                                           "from bills where id=$1", b["bill_id"])
                 if not row:
                     plan["rejected"].append(f"bill {b['bill_id']} not found ({tag})"); continue
@@ -267,9 +274,10 @@ async def run(batch, dsn, do_apply):
                 # give several material lines one rate (CAA Colorado 2027 compostables are all USD 595.25/t).
                 dup = None if c["label"] in own_labels else await conn.fetchrow(
                     "select id, label, amount from producer_charge where jurisdiction=$1 and status not in ('expired','illustrative') and "
-                    "(label=$2 or (not $7 and amount=$3 and currency=$4 and basis=$5 and effective_from is not distinct from $6)) limit 1",
+                    "(label=$2 or (not $7 and amount=$3 and currency=$4 and basis=$5 and effective_from is not distinct from $6 "
+                    "and category=$8)) limit 1",
                     c["jurisdiction"], c["label"], c["amount"], c["currency"], c["basis"], d(c.get("effective_from")),
-                    bool(c.get("not_duplicate")))
+                    bool(c.get("not_duplicate")), c.get("category") or "packaging")
                 row = {k: c.get(k) for k in ("jurisdiction", "line_type", "label", "payer", "basis", "amount", "currency",
                                              "effective_from", "effective_to", "conditions", "product_scope", "source_label", "source_url")}
                 row.update(region=c.get("region") or c["jurisdiction"].split("-")[0][:2], category=c.get("category") or "packaging",
@@ -289,7 +297,11 @@ async def run(batch, dsn, do_apply):
         # Edits to curated_reference rows (new primary source, locator, label, dates, expiry): applied by
         # producer_charges_curated.py on load, matched on (jurisdiction, label). encoded_schedule rows are
         # edited in feeSchedule.ts by hand, so they are left out.
-        edits = [e for e in plan["charge_source_edits"] if e["origin"] == "curated_reference"]
+        # A curated row an earlier batch re-sourced reports origin deep_dive; it still lives in the curated file,
+        # so its edit goes here too. deep_dive rows from a batch charges file are edited in that file instead.
+        batch_labels = {r["label"] for f in CHARGES.glob("*.json") for r in json.loads(f.read_text(encoding="utf-8"))}
+        edits = [e for e in plan["charge_source_edits"]
+                 if e["origin"] == "curated_reference" or (e["origin"] == "deep_dive" and e["label"] not in batch_labels)]
         if edits:
             SOURCE_FIXES.mkdir(parents=True, exist_ok=True)
             (SOURCE_FIXES / f"{batch}.json").write_text(json.dumps(edits, indent=1, ensure_ascii=False, default=str),

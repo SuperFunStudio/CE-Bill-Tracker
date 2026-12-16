@@ -42,7 +42,8 @@ async def run(dsn, dive, groups):
     for r in ranked["rules"]:
         rules_by_key.setdefault(r["key"], []).append({k: r.get(k) for k in (
             "side", "kind", "name", "citation", "status", "what", "money", "next_date", "date_meaning", "reach",
-            "reach_note", "source_url", "source_kind", "score")})
+            "reach_note", "source_url", "source_kind", "score", "products", "materials", "definition_quote",
+            "definition_gloss", "pfas_limit", "takeout") if k in r})
     gaps = [g for g in ranked["gaps"] if g["blocking"]]
     conn = await asyncpg.connect(dsn, ssl=False)
     items = []

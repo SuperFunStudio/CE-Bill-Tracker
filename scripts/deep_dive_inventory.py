@@ -120,6 +120,55 @@ DIVES = {
             "RW": "Rwanda", "KE": "Kenya", "ZM": "Zambia", "BH": "Bahrain", "KW": "Kuwait",
         },
     },
+    "wraps_dips": {
+        # 2026-12-15: quick-service food wraps with an oil/grease barrier (coated, waxed, fluorinated or
+        # foil-laminated paper; film) and dip/portion cups (sauce and condiment pots, souffle cups, lids).
+        # Two match levels: "pattern" names the product or its barrier chemistry; "umbrella_pattern" only
+        # names the takeaway/foodware category the product falls under. PFAS alone is not a match (it hits
+        # firefighting foam, cosmetics): it needs a food-packaging term in the same text ("pairs").
+        "name": "Wraps with an oil barrier and dip cups (quick-service takeaway packaging)",
+        "pattern": (
+            r"\mwraps?\M|\mwrappers?\M|wrapping (paper|film|material)|sandwich (wrap|paper|bag)|deli (paper|sheet|wrap)|"
+            r"food wrap|cling (film|wrap)|grease[- ]?(proof|resistant|resistance|barrier)|oil[- ]?(proof|resistant|barrier)|"
+            r"glassine|parchment|wax(ed)? paper|butcher paper|foil wrap|alumin(i)?um foil|"
+            r"portion (cups?|pots?|containers?|packs?|packag)|souffl[eé] cups?|sauce (cups?|pots?|containers?|packets?)|"
+            r"\mdip (cups?|pots?|containers?)|condiment|ramekin|individual portions?|single[- ]serv(e|ing) (portion|packag|condiment)|"
+            r"papier sulfuris|ingraissable|emballages? (alimentaire|individuel)s?|portions? individuelles?|"
+            r"Butterbrotpapier|Einschlagpapier|Einwickel|fettdicht|Portionsverpackung|Einzelportion|"
+            r"papel (antigrasa|parafinado|encerado|de envolver)|envoltori|envoltura|porciones individuales|"
+            r"embrulh|papel manteiga|por[cç][oõ]es individuais|carta (oleata|da forno|antigrasso)|monoporzion|"
+            r"vetvrij|inpakpapier|wikkel|papier pergamin|pojedyncz\w* porcj|"
+            r"防油纸|耐油紙|包装紙|小分け|调味|調味料|소스|일회용 (용기|포장)"
+        ),
+        "pairs": [(r"\mPFAS\M|perfluor|polyfluor|fluorinated|fluorochemical|\mPFOA\M|\mPFOS\M|per- and polyfluoro|"
+                   r"PFAS|フッ素|全氟|과불화",
+                   r"food (packaging|contact|service|ware)|foodware|food packag|packaging|emballage|Verpackung|"
+                   r"envase|embalagem|imballagg|verpakking|opakowa|包装|포장")],
+        "umbrella_pattern": (
+            r"food (containers?|service ware|serviceware|ware|packaging)|foodware|food service|take-?away|takeout|"
+            r"to-go|carry-?out food|prepared food|quick[- ]service|fast food|restaurant|clamshell|"
+            r"single[- ]use plastic|\mSUP\M|disposable|"
+            r"r[eé]cipients? alimentaires?|vente [aà] emporter|Lebensmittelverpackung|Speisen zum Mitnehmen|"
+            r"Einweg|recipientes? (para|de) alimentos|comida para llevar|desechable|recipientes? alimentares|"
+            r"descart[aá]ve|contenitori per alimenti|asporto|usa e getta|wegwerp|jednorazow|"
+            r"外卖|一次性|テイクアウト|使い捨て|일회용|배달"
+        ),
+        # PFAS-in-food-packaging laws are mostly US state law; every state gets a verdict, like electronics.
+        "extra_additions": {
+            **{f"US-{s}": n for s, n in {
+                "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+                "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia",
+                "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
+                "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+                "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+                "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+                "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+                "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
+                "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+                "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+                "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}.items()},
+        },
+    },
 }
 
 # Only the extracted-detail fields that describe what a law covers or charges. Matching the whole
@@ -166,17 +215,25 @@ async def run(dsn: str, dive: str, out: Path):
     conn = await asyncpg.connect(dsn, ssl=False)
     today = datetime.date.today()
 
+    # Optional (wraps_dips): "pairs" of patterns that must both match count as naming the product;
+    # "umbrella_pattern" marks laws that only name the product's wider category.
+    pairs = spec.get("pairs", [])
+    umbrella = spec.get("umbrella_pattern") or "(?!x)x"
+    pair_sql = "".join(f" or (t ~* ${4 + 2 * i} and t ~* ${5 + 2 * i})" for i in range(len(pairs)))
+    pair_args = [p for pr in pairs for p in pr]
     bills = await conn.fetch(
-        """
+        f"""
         select id, region, state, title, status, status_date, effective_date, instrument_type,
-               material_categories,
-               (coalesce(title,'') || ' ' || coalesce(description,'') || ' ' || coalesce(ai_summary,'') || ' '
+               material_categories, (t ~* $1{pair_sql}) as names_product, (t ~* $3) as names_umbrella
+        from (
+          select *, (coalesce(title,'') || ' ' || coalesce(description,'') || ' ' || coalesce(ai_summary,'') || ' '
                 || coalesce((select string_agg(v::text, ' ') from jsonb_each(
-                       case when jsonb_typeof(compliance_details) = 'object' then compliance_details else '{}'::jsonb end) e(k, v)
-                     where k = any($2::text[])), '')) ~* $1 as names_product
-        from bills where ce_relevant
+                       case when jsonb_typeof(compliance_details) = 'object' then compliance_details else '{{}}'::jsonb end) e(k, v)
+                     where k = any($2::text[])), '')) as t
+          from bills where ce_relevant
+        ) b
         """,
-        pat, PRODUCT_KEYS,
+        pat, PRODUCT_KEYS, umbrella, *pair_args,
     )
     charges = await conn.fetch(
         """
@@ -203,7 +260,8 @@ async def run(dsn: str, dive: str, out: Path):
         if key not in recs:
             recs[key] = {"key": key, "name": additions.get(key, key), "continent": continent(key),
                          "in_prod": False, "specific_laws": [], "general_law_count": 0, "general_laws": [],
-                         "specific_charges": [], "packaging_charge_count": 0, "upcoming_deadlines": []}
+                         "specific_charges": [], "packaging_charge_count": 0, "upcoming_deadlines": [],
+                         "umbrella_laws": []}
         return recs[key]
 
     for b in bills:
@@ -220,6 +278,8 @@ async def run(dsn: str, dive: str, out: Path):
                         and b["instrument_type"] in gen_instr)
         if b["names_product"] or (spec_mat and spec_mat in mats):
             r["specific_laws"].append(row)
+        elif b["names_umbrella"] and (is_packaging or b["instrument_type"] in gen_instr):
+            r["umbrella_laws"].append(row)
         elif is_packaging and b["status"] == "enacted":
             r["general_law_count"] += 1
             if len(r["general_laws"]) < 6:
@@ -265,12 +325,12 @@ async def run(dsn: str, dive: str, out: Path):
     for cont, cnt in sorted(by_cont.items()):
         total = cnt["specific"] + cnt["general"] + cnt["none"]
         lines.append(f"| {cont} | {total} | {cnt['in_prod']} | {cnt['added']} | {cnt['specific']} | {cnt['general']} | {cnt['none']} |")
-    lines += ["", "| Jurisdiction | Continent | Tier | Laws naming the product | Packaging laws | Charges naming the product | Next deadline |",
-              "|---|---|---|---|---|---|---|"]
+    lines += ["", "| Jurisdiction | Continent | Tier | Laws naming the product | Umbrella laws | Packaging laws | Charges naming the product | Next deadline |",
+              "|---|---|---|---|---|---|---|---|"]
     for r in ordered:
         nd = r["upcoming_deadlines"][0]["date"] if r["upcoming_deadlines"] else ""
         lines.append(f"| {r['key']} {'' if r['name'] == r['key'] else r['name']} | {r['continent']} | {r['tier']} | "
-                     f"{len(r['specific_laws'])} | {r['general_law_count']} | {len(r['specific_charges'])} | {nd} |")
+                     f"{len(r['specific_laws'])} | {len(r['umbrella_laws'])} | {r['general_law_count']} | {len(r['specific_charges'])} | {nd} |")
     (out / f"{dive}_inventory.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:4 + 2 + len(by_cont) + 1]))
 

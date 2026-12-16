@@ -1,0 +1,3630 @@
+[
+ {
+  "dive": "wraps_dips",
+  "key": "CZ",
+  "kind": "error",
+  "verdict": "already_in_prod",
+  "summary": "Prod already holds EKO-KOM 2026 lines: paper 7.152 (38709), flexible plastics 15.546 (38715), foil 18.032 (38720), rigid aluminium 5.220 (38719), and the 2027 set (38883-38895, foil 23.410 = 38894); the sweep's 'missing' claim was a keyword miss.",
+  "evidence": [
+   {
+    "claim": "2026 list: Composite material 24 066 CZK/t, Paper 7 152 CZK/t, PP 15 546, Al foil 18 032",
+    "source_url": "https://www.ekokom.cz/wp-content/uploads/2025/11/Price_list_valid_from_1_1_2026.pdf",
+    "locator": "price list 2026, sales one-way packaging table"
+   },
+   {
+    "claim": "Prod 2027 foil 23.41 present (38894); 2027 list not re-read",
+    "source_url": "https://www.ekokom.cz/wp-content/uploads/2026/11/Cenik_od_1_1_2027.pdf",
+    "locator": "prod id 38894"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "FI",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Decree 512/2026 shares confirmed (in force 2026-06-22): collection shares food packaging 15.3%, flexible packets and wrappers 5.6%, drink cups 13.2%; clean-up shares 4.2%, 9.6%, 4.9%. They are cost shares, not per-unit fees, so no charge row. SPT 2027 consumer lines already in prod (38851-38856 etc.); definition quote verbatim.",
+  "evidence": [
+   {
+    "claim": "3 § collection shares 15.3% / 5.6% / 13.2%; 4 § clean-up 4.2% / 9.6% / 4.9%; fixed cost EUR 4.67 per inhabitant 2026, 4.77 from 2027",
+    "source_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/512",
+    "locator": "2 §, 3 §, 4 §, voimaantulo (22 Jun 2026)"
+   },
+   {
+    "claim": "SPT 2027 consumer: plastic A 0.2350, plastic B 0.3830, paper A 0.1030, aluminium mono 0.0310",
+    "source_url": "https://rinkiin.fi/app/uploads/2026/10/FI-2027-Hinnasto-SPT.pdf",
+    "locator": "price list tables"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "FR",
+  "kind": "error",
+  "verdict": "already_in_prod",
+  "summary": "Citeo 2026 lines already in prod: paper-carton 0.2581 (38449), aluminium 0.2434 (38224), PS 0.8051 (38220), flexible PE 0.7701 (38454), PP 0.8401 (38221), complex 1.4001 (38455). Values re-read in the guide. Legifrance PISTE retried once via LegifranceCodeClient: HTTP 429 again, so D.541-342 text unread. The rule quote 'dans de la vaisselle, ou avec des couverts, qui ne soient pas reemployables' is from the penalty article R.541-343 II 3, not D.541-342, and reaches on-site dining tableware, not wraps or dip cups held in takeaway.",
+  "evidence": [
+   {
+    "claim": "TARIF 2 Aluminium 24,34 ct/kg; Papier-carton 25,81; Emballage rigide PS 80,51; souple PE 77,01; souple PP 84,01",
+    "source_url": "https://ecd-bo.citeo.com/ecd2/medias/citeo/public/fr/guide-du-tarif-des-emballages-menagers-2026.pdf",
+    "locator": "tariff page (guide pp. 26-27)"
+   },
+   {
+    "claim": "R.541-343 II 3: 'de servir des repas ou boissons dans de la vaisselle, ou avec des couverts, qui ne soient pas reemployables en meconnaissance de cet article'",
+    "source_url": "https://aida.ineris.fr/node/40039",
+    "locator": "Decree 2022-507 art. 1, new R.541-343"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "update",
+     "id": 38224,
+     "note": "set effective_from 2026-01-01 (blank in prod)"
+    },
+    {
+     "action": "update",
+     "id": 38221,
+     "note": "set effective_from 2026-01-01 (blank in prod)"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042763493",
+    "settles": "verbatim D.541-342 (PISTE 429; article id unconfirmed)"
+   }
+  ],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "IT",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "DL 143 of 2026-08-07 (GU 182, in force 2026-08-08, converted by L. 173 of 2026-10-05) adds art. 226-quinquies: single-use plastic packaging of food and drink consumed on HORECA premises (lett. b, covers dine-in dip cups and lids) and individual condiment/sauce portions (lett. c, sachets, dip cups) must be certified compostable (UNI EN 13432); lett. c excludes packaging supplied with take-away food for immediate consumption. Fines EUR 2,500-25,000 (art. 261 c. 4-quinquies) apply from 2030-01-01. Quote verbatim. MACSI 0.45 EUR/kg and CONAI lines already in prod (128181, 38304-38320); CONAI paper line (38317) has no amount.",
+  "evidence": [
+   {
+    "claim": "art. 226-quinquies c.1 lett. b and c",
+    "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026-08-07;143!vig=2026-12-04",
+    "locator": "art. 1 c.1 a)"
+   },
+   {
+    "claim": "Sanction applies from 1 January 2030",
+    "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026-08-07;143!vig=2026-12-04",
+    "locator": "art. 1, art. 261 c.4-quinquies last sentence"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 117594,
+     "fields": {
+      "title": "Decree-law 143/2026 on mandatory compostability of certain packaging (D.Lgs. 152/2006 art. 226-quinquies), converted by Law 173 of 5 Oct 2026"
+     },
+     "note": "compostability is not an organics-diversion rule"
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": 117594,
+     "deadline_type": "penalties",
+     "deadline_date": "2030-01-01",
+     "description": "Fines EUR 2,500-25,000 for breaching art. 226-quinquies compostability duty apply (art. 261 c.4-quinquies)",
+     "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026-08-07;143!vig=2026-12-04"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://www.conai.org/download/guida-al-contributo-ambientale-2026/",
+    "settles": "CONAI 2026 contribution values (site returns 403); paper line 38317 needs an amount"
+   }
+  ],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "BG",
+  "kind": "error",
+  "verdict": "already_in_prod",
+  "summary": "Food-container charge (Annex 1 Part A pt 2) BGN 0.35 in 2026 and 0.40 from 2027-01-01 is already in prod (1490, 1492, 38352, 38353); amounts re-read in PMS 354/2021 para 5 (cups 0.20/0.25). Ecopack 2026/2027 lines also in prod. Annex Cyrillic text did not extract from the FAOLEX PDF, so the quote is not confirmed verbatim.",
+  "evidence": [
+   {
+    "claim": "§ 5 items 4-5: 2026 cups 0.20, food containers 0.35; from 1 Jan 2027 cups 0.25, food containers 0.40",
+    "source_url": "https://faolex.fao.org/docs/pdf/bul207012.pdf",
+    "locator": "§ 5 (amounting to PMS 354/2021 art. 5)"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "EE",
+  "kind": "error",
+  "verdict": "already_in_prod",
+  "summary": "ETO 2026 lines already in prod (38566-38574: paper 86.25, paper composite 97.5, plastic mono 230, plastic composite 285, aluminium 145). Figures match the ETO page (final cost column, excl. 24% VAT).",
+  "evidence": [
+   {
+    "claim": "ETO teenustasud 2026 table",
+    "source_url": "https://www.eto.ee/pakendiettevotjale/teenustasud/",
+    "locator": "Muugipakend table"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "GR",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Art. 4(3) levy (4 cents + VAT, lid separate item) and art. 4(6) catering ban cover all Part A items, and Part A item 2 is food containers; prod charge 242 already says 'cups and food containers'. HERRCo 2026 lines are in prod (38782-38789), match Annex B1. Quote in the rule is stitched: the 4-cent text is 4(3)(d) and the lid sentence is 4(3)(b). Ban start in the text read is 2022-07-01, not 2026-12-31.",
+  "evidence": [
+   {
+    "claim": "4(3)(b) lid is a distinct product; 4(3)(d) levy EUR 0.04 plus VAT; 4(6) from 1 July 2022 catering may not use Part A items",
+    "source_url": "https://www.e-nomothesia.gr/kat-periballon/nomos-4736-2020-phek-200a-20-10-2020.html",
+    "locator": "art. 4(3)(b),(d), 4(6); Annex I Part A item 2"
+   },
+   {
+    "claim": "HERRCo: paper 55.50, plastics 70.50, composites 70.50, aluminium 10.50, fixed 0.0004 per unit",
+    "source_url": "https://www.herrco.gr/wp-content/uploads/2026/05/%CE%A3%CE%A5%CE%9C%CE%92%CE%91%CE%A3%CE%97-%CE%A3%CE%A5%CE%9D%CE%95%CE%A1%CE%93%CE%91%CE%A3%CE%99%CE%91%CE%A3-V-25.1.doc",
+    "locator": "Annex B1"
+   }
+  ],
+  "fix": {
+   "details": [
+    {
+     "bill_id": 114721,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "use_restriction",
+        "target": "Catering businesses may not use single-use plastic Part A products, including food containers (dip cups), from 2022-07-01 (art. 4(6)); 4-cent levy per item incl. each lid on Part A items sold by catering and food retail from 2022-01-01 (art. 4(3))",
+        "effective_date": "2022-07-01"
+       }
+      ]
+     },
+     "note": "Law 4736/2020 art. 4(3), 4(6); Annex I Part A item 2. Check amendment by Law 4819/2021 arts. 106-108 (not read)."
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "EU",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "PPWR Art. 5(5) PFAS limits verified verbatim (25 ppb / 250 ppb / 50 ppm, from 2026-08-12, 50 mg/kg total fluorine proof); prod 107258 has the PFAS item dated only '2026' with no limits and no Annex V pt 4 takeaway carve-out. Art. 25(1) applies Annex V from 2030-01-01; Art. 32 (2027-02-12) and Art. 33 (2028-02-12) confirmed, 2028 already in prod. SUPD quotes verified verbatim (Annex Part A pt 2, Part B pt 7, Part E pt 2, Art. 12); 107261 instrument should be disposal_ban. 107287 and 107333 (WRAP UK schemes) are false positives, no fix. C(2021) 3762 guideline quote not re-read (MITECO copy).",
+  "evidence": [
+   {
+    "claim": "Art. 5(5)(a)-(c)",
+    "source_url": "https://api.atlascircular.com/bills/107258/text",
+    "locator": "Art. 5(5)"
+   },
+   {
+    "claim": "Annex V pt 3 and 4 incl. exception (a) take-away ready-prepared food",
+    "source_url": "https://api.atlascircular.com/bills/107258/text",
+    "locator": "Annex V pts 3-4; Art. 25(1)"
+   },
+   {
+    "claim": "Art. 12, Annex Part A(2), Part B(7), Part E",
+    "source_url": "https://api.atlascircular.com/bills/107261/text",
+    "locator": "Art. 12; Annex"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 107261,
+     "fields": {
+      "instrument_type": "disposal_ban"
+     },
+     "note": "product bans and EPR directive, not a chemical restriction"
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": 107258,
+     "deadline_type": "compliance",
+     "deadline_date": "2026-08-12",
+     "description": "food-contact packaging may not contain PFAS at or above 25 ppb (any PFAS), 250 ppb (sum) or 50 ppm (total) (Art. 5(5))",
+     "source_url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng"
+    },
+    {
+     "bill_id": 107258,
+     "deadline_type": "compliance",
+     "deadline_date": "2027-02-12",
+     "description": "HORECA final distributors selling takeaway ready-prepared food must let customers bring their own container (Art. 32)",
+     "source_url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng"
+    },
+    {
+     "bill_id": 107258,
+     "deadline_type": "compliance",
+     "deadline_date": "2030-01-01",
+     "description": "Annex V packaging formats banned (Art. 25(1)), incl. pt 3 single-use plastic for on-premises HORECA food and pt 4 individual condiment/sauce portions in HORECA (takeaway exception)",
+     "source_url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 107258,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "PFAS in food-contact packaging: 25 ppb any PFAS, 250 ppb sum of PFAS, 50 ppm total PFAS (Art. 5(5))",
+        "effective_date": "2026-08-12"
+       }
+      ]
+     },
+     "ban_edits": [
+      {
+       "match": "PFAS in food-contact packaging above",
+       "set": {
+        "effective_date": "2026-08-12"
+       }
+      },
+      {
+       "match": "Single-use plastic packaging for individual portions of condiments",
+       "set": {
+        "target": "Single-use plastic packaging for individual portions of condiments, preserves, sauces, coffee creamer, sugar and seasoning in HORECA (Annex V pt 4); not banned when provided with take-away ready-prepared food for immediate consumption or required for hygiene in hospitals",
+        "effective_date": "2030-01-01"
+       }
+      },
+      {
+       "match": "filled and consumed within HORECA premises",
+       "set": {
+        "effective_date": "2030-01-01"
+       }
+      }
+     ],
+     "note": "PPWR Art. 5(5), Art. 25(1), Annex V pts 3-4"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "HU",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Decree 349/2021 s. 4 verbatim (ban on free single-use plastic items of Annex 1 pt 1.2), and pt 1.2 is the Part A food container definition, so dip cups meeting its criteria are reached. KGF 2026 EPR lines already in prod (38792-38817, plastic 219, composite 191, paper 173, SUP 113 HUF/kg); Annex 2 fee-code mapping not read.",
+  "evidence": [
+   {
+    "claim": "4 § and Annex 1 pt 1.2 verbatim",
+    "source_url": "https://net.jogtar.hu/jogszabaly?docid=A2100349.KOR",
+    "locator": "4 §; 1. melleklet 1.2"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "LV",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Art. 5(1)(3) and 5(2)(2) verified: producers may not hand out plastic-containing food packaging for fast food free, so dip cups are reached; art. 5(3) exempts packets and wrappers and line-packed food. Prod natural-resource-tax lines for packaging exist (1872-1881, 1875 plastic 1250/t). Rule quote is stitched from art. 5(1)(3) and 5(2)(2).",
+  "evidence": [
+   {
+    "claim": "5. pants (1)3), (2)2), (3)",
+    "source_url": "https://likumi.lv/ta/id/323733",
+    "locator": "5. pants"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "HR",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Pravilnik NN 137/2023 art. 47(1)-(3) verified verbatim: simple-service catering selling food in single-use plastic food containers must offer reusable or non-plastic single-use alternatives. Art. 49 charge is cups only, as sweep says. Art. 50 fee is by FZOEU decision (draft).",
+  "evidence": [
+   {
+    "claim": "art. 47(1)-(3); art. 49 cups only",
+    "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html",
+    "locator": "arts. 47-50"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "LT",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Law XIV-2951 of 18 Jul 2024 (art. 8-3) is enacted but the rule quote comes from the TRIS draft summary, and prod 117401 holds that draft text. Enacted wording not retrieved; ban on free distribution reaches Annex 1 points 1 and 4 items (cups, food containers).",
+  "evidence": [
+   {
+    "claim": "TRIS 2024/0088/LT summary (draft)",
+    "source_url": "https://technical-regulation-information-system.ec.europa.eu/en/notification/25555",
+    "locator": "points 1)-5)"
+   }
+  ],
+  "needs_manual_download": [
+   {
+    "url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/66819de03e2711ec99bbc1b08701c7f8",
+    "settles": "enacted art. 8-3 wording and in-force date of XIV-2951"
+   }
+  ],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "AT",
+  "kind": "missing",
+  "verdict": "already_in_prod",
+  "summary": "ARA lines already in prod for 2026 and 2027 (paper 0.208, aluminium 0.480, plastic 1.040, composite 1.140: 38513-38519, 38909-38915); values match the ARA 2027 tariff sheet.",
+  "evidence": [
+   {
+    "claim": "Household: paper 0.208, aluminium 0.480, plastic 1.040, other composites 1.140",
+    "source_url": "https://www.ara.at/uploads/Dokumente/Tarifbl%C3%A4tter/ARA-tariff-rates-2027.pdf",
+    "locator": "tariff list 2027"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "BE",
+  "kind": "missing",
+  "verdict": "already_in_prod",
+  "summary": "Fost Plus 2026 and 2027 lines already in prod, incl. paper 0.1503 (38806), thin aluminium 0.4862 (38918), PE film 1.2721 (38803), PP film 2.1425 (38924), rigid PP 1.1409 (38800).",
+  "evidence": [
+   {
+    "claim": "2027 rates per material",
+    "source_url": "https://www.fostplus.be/en/media/2246/download",
+    "locator": "rates table"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "DK",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "BEK 1104 of 2026-11-30 s. 12 (in force 2027-01-01, repeals BEK 681/2020) and BEK 681/2020 s. 8 (in force 2020-07-01) verified verbatim; s. 12(2) exempts packaging covered by Reg. 2025/40 and PFAS with a functional barrier. Neither act is in prod. BEK 852/2026 s. 1 nos. 1-2 covers food containers and packets/wrappers (s. 2 nos. 9, 11), fee quarterly to Energistyrelsen (s. 13). DPA admin fees already in prod (1432, 38818, 38819, 38859). Tax s. 2 c has no definition of engangsservice in the text; dip-cup coverage unconfirmed.",
+  "evidence": [
+   {
+    "claim": "s. 12 stk. 1-2 verbatim; s. 16 ikrafttraeden 1 Jan 2027",
+    "source_url": "https://www.retsinformation.dk/eli/lta/2026/1104",
+    "locator": "s. 12, s. 16"
+   },
+   {
+    "claim": "s. 8 stk. 1-2",
+    "source_url": "https://www.retsinformation.dk/eli/lta/2020/681",
+    "locator": "s. 8"
+   },
+   {
+    "claim": "s. 1, s. 2 nos. 9 and 11, s. 13",
+    "source_url": "https://www.retsinformation.dk/eli/lta/2026/852",
+    "locator": "ss. 1, 2, 13"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "DK",
+     "state": "DK",
+     "title": "Executive Order No. 1104 of 30 November 2026 on food contact materials and penalties for breach of related EU acts (PFAS ban in paper and board food-contact materials, s. 12)",
+     "bill_number": "BEK nr. 1104 af 30/11/2026",
+     "status": "enacted",
+     "status_date": "2026-11-30",
+     "effective_date": "2027-01-01",
+     "source_url": "https://www.retsinformation.dk/eli/lta/2026/1104",
+     "instrument_type": "chemical_restriction",
+     "note": "Published Lovtidende 2026-12-02; repeals BEK 681/2020"
+    },
+    {
+     "action": "add",
+     "region": "DK",
+     "state": "DK",
+     "title": "Executive Order No. 681 of 25 May 2020 on food contact materials (PFAS ban in paper and board, s. 8)",
+     "bill_number": "BEK nr. 681 af 25/05/2020",
+     "status": "enacted",
+     "status_date": "2020-05-25",
+     "effective_date": "2020-07-01",
+     "source_url": "https://www.retsinformation.dk/eli/lta/2020/681",
+     "instrument_type": "chemical_restriction",
+     "note": "Marked Historic on retsinformation from the 2027 repeal; PFAS ban in force since 2020-07-01"
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": "BEK nr. 1104 af 30/11/2026",
+     "deadline_type": "effective",
+     "deadline_date": "2027-01-01",
+     "description": "PFAS ban in paper/board food-contact materials continues under s. 12; packaging covered by Regulation 2025/40 excluded",
+     "source_url": "https://www.retsinformation.dk/eli/lta/2026/1104"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": "BEK nr. 681 af 25/05/2020",
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Paper and board food-contact materials treated with PFAS may not be marketed; allowed with a functional barrier (s. 8)",
+        "effective_date": "2020-07-01"
+       }
+      ]
+     },
+     "note": "BEK 681/2020 s. 8, s. 25"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "CY",
+  "kind": "missing",
+  "verdict": "already_in_prod",
+  "summary": "Green Dot Cyprus fee table already in prod (38808-38816: paper/board 44.78, PE/PP/PS 124.50, aluminium 20.31 per tonne, non-recoverable 149.41). The 2026 Detailed Statement form carries the same fee values (header still labelled 2015); prod rows start 2017-01-01 with no end date, which is acceptable.",
+  "evidence": [
+   {
+    "claim": "Material sheet: Paper/Cardboard 44.78, Aluminium 20.31, Others Recoverable PE/PP/PS 124.5, Non Recoverable 149.41",
+    "source_url": "https://greendot.com.cy/wp-content/uploads/DETAILED-STATEMENT-2026.xls",
+    "locator": "sheet Material; declaration year 2026"
+   }
+  ],
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "DE",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "EWKFondsV s. 2 verified: food containers EUR 0.177/kg (prod 38332, 1674) and Tueten und Folienverpackungen 0.876/kg (38333). Potsdam tax (s. 4 no. 2: EUR 0.50 per single-use food packaging item, in force 2026-10-01) is in prod (38338) but labelled for cups and dishes only. The EWKFondsV exclusion wording in the sweep quote is from EWKFondsG Anlage 1, not s. 2 text. No public dual-system tariff. VerpackDG s. 60 text not retrieved.",
+  "evidence": [
+   {
+    "claim": "0,177 Lebensmittelbehaelter; 0,876 Tueten und Folienverpackungen",
+    "source_url": "https://www.gesetze-im-internet.de/ewkfondsv/__2.html",
+    "locator": "s. 2 nos. 1-2"
+   },
+   {
+    "claim": "0.50 per Einweggeschirrteil und sonstige Einweglebensmittelverpackung; in force 01.10.2026",
+    "source_url": "https://www.potsdam.de/system/files/document/Lesefassung%20Verpackungssteuersatzung%20-%20%C3%84nderung%201%20%28K000186890%29_0.PDF",
+    "locator": "s. 4 no. 2, s. 9"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "update",
+     "id": 38338,
+     "label": "Potsdam packaging tax 2026, single-use food packaging and tableware, per item",
+     "product_scope": "Single-use tableware and other food packaging incl. fast-food packaging, boxes, sandwich packaging (s. 1, s. 4 no. 2)",
+     "note": "extend scope beyond cups"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "IE",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Repak 2026 fee sheet (total per tonne): paper/board 45.60 (in prod 38324), recycled aluminium 9.14 (missing), recycled rigid and flexible plastic 169.70 (38322), recycled composite 169.70 (missing), non-recycled plastic 620.22 (38321). Add aluminium and composite.",
+  "evidence": [
+   {
+    "claim": "Total per tonne column: Recycled Alum 9.14; Recycled Composite 169.70",
+    "source_url": "https://repak.ie/images/uploads/downloads/Repak_Regular_Member_2026_Fees_Sheet.pdf",
+    "locator": "fee table H1/H2 2026"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "IE",
+     "region": "IE",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "Repak 2026 Regular Member fee, recycled aluminium (non-DRS), per tonne",
+     "materials": [
+      "aluminium"
+     ],
+     "product_scope": "foil wraps",
+     "payer": "producer",
+     "payee_name": "Repak",
+     "basis": "per_tonne",
+     "amount": 9.14,
+     "currency": "EUR",
+     "effective_from": "2026-01-01",
+     "effective_to": "2026-12-31",
+     "status": "in_force",
+     "source_label": "Repak Regular Member 2026 Fees Sheet",
+     "source_url": "https://repak.ie/images/uploads/downloads/Repak_Regular_Member_2026_Fees_Sheet.pdf",
+     "conditions": "total across all stages",
+     "locator": "fee table, Recycled Alum (Non DRS), Total per tonne"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "IE",
+     "region": "IE",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "Repak 2026 Regular Member fee, recycled composite, per tonne",
+     "materials": [
+      "composite"
+     ],
+     "product_scope": "foil-laminated and plastic-laminated wraps, sachets",
+     "payer": "producer",
+     "payee_name": "Repak",
+     "basis": "per_tonne",
+     "amount": 169.7,
+     "currency": "EUR",
+     "effective_from": "2026-01-01",
+     "effective_to": "2026-12-31",
+     "status": "in_force",
+     "source_label": "Repak Regular Member 2026 Fees Sheet",
+     "source_url": "https://repak.ie/images/uploads/downloads/Repak_Regular_Member_2026_Fees_Sheet.pdf",
+     "conditions": "total across all stages",
+     "locator": "fee table, Recycled Composite, Total per tonne"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_a"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "SE",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Prod charge 1703 (law bill 108289) 'Littering product fee, per unit' has a null amount; per-item rates are in NFS 2025:2 (from 2025-07-01) and NFS 2026:16 (from 2027-01-01).",
+  "evidence": [
+   {
+    "claim": "NFS 2026:16 (decided 2026-12-03, published 2026-12-08, in force 2027-01-01): 0,0123 kronor för varje flexibelt omslag; 0,00424 kronor för varje matlåda som är en engångsplastprodukt; 0,00201 för varje engångsplastlock till en mugg; 0,000830 för varje mugg",
+    "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2026/nfs-2026-16.pdf",
+    "locator": "3 §, points 1-4; ikraftträdande para 1"
+   },
+   {
+    "claim": "NFS 2025:2 (in force 2025-07-01): 0,0119 kr per flexibelt omslag; 0,00404 kr per matlåda; 0,00273 per lock till mugg; 0,000642 per mugg. Repealed by NFS 2026:16 from 2027-01-01 but still applies to products placed on the market before then",
+    "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2025/nfs-2025-2.pdf",
+    "locator": "3 §, points 1-4; ikraftträdande para 1-3"
+   },
+   {
+    "claim": "The lid fee covers only 'engångsplastlock till en mugg' (cup lids), not dip-cup lids; a sachet is a flexibelt omslag; a dip cup is a matlåda only if it meets the SUPD food-container test",
+    "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2026/nfs-2026-16.pdf",
+    "locator": "3 § p.1-3"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "update",
+     "id": 1703,
+     "category": "packaging",
+     "materials": [
+      "plastic"
+     ],
+     "effective_to": "2026-12-31",
+     "status": "in_force",
+     "jurisdiction": "SE",
+     "region": "SE",
+     "line_type": "government_epr_fee",
+     "payer": "producer",
+     "payee_name": "Naturvardsverket",
+     "basis": "per_unit",
+     "currency": "SEK",
+     "label": "Förordning (2021:1002) littering product fee - flexible wrapper (NFS 2025:2)",
+     "product_scope": "Flexible wrappers (flexibelt omslag) holding ready-to-eat food",
+     "amount": 0.0119,
+     "effective_from": "2025-07-01",
+     "source_label": "NFS 2025:2",
+     "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2025/nfs-2025-2.pdf",
+     "locator": "3 § p.2"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "category": "packaging",
+     "materials": [
+      "plastic"
+     ],
+     "effective_to": "2026-12-31",
+     "status": "in_force",
+     "jurisdiction": "SE",
+     "region": "SE",
+     "line_type": "government_epr_fee",
+     "payer": "producer",
+     "payee_name": "Naturvardsverket",
+     "basis": "per_unit",
+     "currency": "SEK",
+     "label": "Förordning (2021:1002) littering product fee - plastic food container (NFS 2025:2)",
+     "product_scope": "Single-use plastic food containers (matlåda)",
+     "amount": 0.00404,
+     "effective_from": "2025-07-01",
+     "source_label": "NFS 2025:2",
+     "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2025/nfs-2025-2.pdf",
+     "locator": "3 § p.3"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "category": "packaging",
+     "materials": [
+      "plastic"
+     ],
+     "effective_to": null,
+     "status": "scheduled",
+     "jurisdiction": "SE",
+     "region": "SE",
+     "line_type": "government_epr_fee",
+     "payer": "producer",
+     "payee_name": "Naturvardsverket",
+     "basis": "per_unit",
+     "currency": "SEK",
+     "label": "Förordning (2021:1002) littering product fee - flexible wrapper (NFS 2026:16)",
+     "product_scope": "Flexible wrappers (flexibelt omslag)",
+     "amount": 0.0123,
+     "effective_from": "2027-01-01",
+     "source_label": "NFS 2026:16",
+     "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2026/nfs-2026-16.pdf",
+     "locator": "3 § p.2"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "category": "packaging",
+     "materials": [
+      "plastic"
+     ],
+     "effective_to": null,
+     "status": "scheduled",
+     "jurisdiction": "SE",
+     "region": "SE",
+     "line_type": "government_epr_fee",
+     "payer": "producer",
+     "payee_name": "Naturvardsverket",
+     "basis": "per_unit",
+     "currency": "SEK",
+     "label": "Förordning (2021:1002) littering product fee - plastic food container (NFS 2026:16)",
+     "product_scope": "Single-use plastic food containers (matlåda)",
+     "amount": 0.00424,
+     "effective_from": "2027-01-01",
+     "source_label": "NFS 2026:16",
+     "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2026/nfs-2026-16.pdf",
+     "locator": "3 § p.3"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "category": "packaging",
+     "materials": [
+      "plastic"
+     ],
+     "effective_to": null,
+     "status": "scheduled",
+     "jurisdiction": "SE",
+     "region": "SE",
+     "line_type": "government_epr_fee",
+     "payer": "producer",
+     "payee_name": "Naturvardsverket",
+     "basis": "per_unit",
+     "currency": "SEK",
+     "label": "Förordning (2021:1002) littering product fee - plastic cup lid (NFS 2026:16)",
+     "product_scope": "Plastic lids for cups only",
+     "amount": 0.00201,
+     "effective_from": "2027-01-01",
+     "source_label": "NFS 2026:16",
+     "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2026/nfs-2026-16.pdf",
+     "locator": "3 § p.1",
+     "conditions": "Was 0.00273 under NFS 2025:2"
+    }
+   ],
+   "bills": [
+    {
+     "action": "add",
+     "region": "SE",
+     "state": "SE",
+     "title": "Naturvårdsverkets föreskrifter om produktavgiftens storlek (NFS 2026:16)",
+     "bill_number": "NFS 2026:16",
+     "status": "enacted",
+     "status_date": "2026-12-08",
+     "effective_date": "2027-01-01",
+     "source_url": "https://www.naturvardsverket.se/globalassets/nfs/2026/nfs-2026-16.pdf",
+     "instrument_type": "epr",
+     "note": "Per-item littering fees from 2027-01-01; repeals NFS 2025:2"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "ES",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Error claim confirmed: Ley 7/2022 has no PFAS or perfluoro text (0 hits in the BOE consolidated text) and no PFAS rule was found in RD 1055/2022. Missing claim confirmed: art. 55.3-55.4 and the EUR 0.45/kg plastic tax exist; the tax is already in prod (38274, 1345) but not tied to these products.",
+  "evidence": [
+   {
+    "claim": "Art. 55.3: 'Los recipientes para alimentos tendrán la consideración de producto de plástico de un solo uso cuando, además de cumplir con los criterios enumerados en su definición, su tendencia a convertirse en basura dispersa, debido a su volumen o tamaño, en particular las porciones individuales, desempeñe un papel decisivo.'",
+    "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809",
+    "locator": "Ley 7/2022 art. 55.3"
+   },
+   {
+    "claim": "Art. 55.4: 'En relación con las bandejas de plástico que sean envases y no estén afectadas por el anexo IV y con productos monodosis de plástico ... los agentes implicados en su comercialización avanzarán en una reducción de su consumo' (no binding calendar)",
+    "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809",
+    "locator": "art. 55.4"
+   },
+   {
+    "claim": "Art. 55.2: price per Annex IV part A item from 2023-01-01, itemised on the ticket. Annex IV A.2: food containers 'excepto los recipientes para bebidas, los platos y los envases y envoltorios que contienen alimentos'. Art. 56 + Annex IV B.7 ban EPS food containers",
+    "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809",
+    "locator": "arts. 55-56; Anexo IV A.2, B.7"
+   },
+   {
+    "claim": "'El tipo impositivo es de 0,45 euros por kilogramo' on non-recycled plastic in packaging; title VII in force 2023-01-01",
+    "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809",
+    "locator": "title VII, tipo impositivo; preamble XVI"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "update",
+     "id": 38274,
+     "category": "packaging",
+     "materials": [
+      "plastic"
+     ],
+     "effective_to": null,
+     "status": "in_force",
+     "jurisdiction": "ES",
+     "region": "ES",
+     "line_type": "product_tax",
+     "label": "Ley 7/2022 special tax on non-reusable plastic packaging, per kg non-recycled plastic",
+     "product_scope": "Non-reusable plastic packaging incl. wraps, dip cups, lids, sachets (non-recycled plastic only)",
+     "basis": "per_kg",
+     "amount": 0.45,
+     "currency": "EUR",
+     "effective_from": "2023-01-01",
+     "source_label": "Ley 7/2022",
+     "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809",
+     "locator": "title VII",
+     "conditions": "Amount already in prod; only product_scope wording is added"
+    },
+    {
+     "action": "update",
+     "id": 38275,
+     "category": "packaging",
+     "materials": [
+      "plastic"
+     ],
+     "effective_to": null,
+     "status": "in_force",
+     "jurisdiction": "ES",
+     "region": "ES",
+     "line_type": "collected_charge",
+     "label": "Ley 7/2022 art. 55.2 itemised price on single-use plastic cups and food containers (no statutory amount)",
+     "product_scope": "Annex IV part A items; wrappers and sachets are outside A.2",
+     "basis": "per_unit",
+     "amount": null,
+     "currency": "EUR",
+     "effective_from": "2023-01-01",
+     "source_label": "Ley 7/2022",
+     "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5809",
+     "locator": "art. 55.2"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "NL",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Wrappers and sachets (zakjes en wikkels) are outside the Regeling's reduction and ban measures but inside the producer litter contribution (SUPD Annex part E); the takeaway meerprijs is planned for removal in 2027 but not yet definitive.",
+  "evidence": [
+   {
+    "claim": "Toelichting: 'De reductiemaatregelen hebben conform richtlijn 2019/904 geen betrekking op drankverpakkingen, borden, zakjes en wikkels die voedingsmiddelen bevatten.'",
+    "source_url": "https://zoek.officielebekendmakingen.nl/stcrt-2022-8376.html",
+    "locator": "Stcrt. 2022, 8376, nota van toelichting"
+   },
+   {
+    "claim": "Art. 3.1(1): producer pays a bijdrage 'voor elk door hem in het peiljaar in de handel gebrachte kunststofproduct, genoemd in de bijlage, deel E, bij de EU-richtlijn kunststofproducten voor eenmalig gebruik'; the toelichting lists zakjes en wikkels among the producer-pays products",
+    "source_url": "https://zoek.officielebekendmakingen.nl/stcrt-2022-8376.html",
+    "locator": "Regeling art. 3.1 lid 1-2"
+   },
+   {
+    "claim": "'Het kabinet wil de Regeling kunststofproducten voor eenmalig gebruik in 2027 wijzigen.' 'De wijziging is nog niet definitief.' 'Herbruikbaar alternatief blijft verplicht.' ILT stopped enforcing the surcharge in 2026",
+    "source_url": "https://ondernemersplein.overheid.nl/wetswijzigingen/meerprijs-wegwerpbekers-en-bakjes-verdwijnt/",
+    "locator": "page text"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "update",
+     "id": 38261,
+     "jurisdiction": "NL",
+     "region": "NL",
+     "category": "packaging",
+     "line_type": "government_epr_fee",
+     "label": "Regeling kunststofproducten voor eenmalig gebruik art. 3.1 SUP litter contribution, per item",
+     "product_scope": "Plastic food containers (bakjes) and zakjes en wikkels with food (SUPD Annex part E)",
+     "basis": "per_unit",
+     "amount": 0.0021,
+     "currency": "EUR",
+     "source_url": "https://zoek.officielebekendmakingen.nl/stcrt-2022-8376.html",
+     "locator": "art. 3.1",
+     "conditions": "Amount as already in prod; the per-category rate for wrappers vs containers was not verified from a primary source"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://wetten.overheid.nl/BWBR0047101/",
+    "settles": "consolidated Regeling text and the Minister's per-category bijdrage for zakjes en wikkels vs bakjes (wetten.overheid.nl blocked by security check)"
+   }
+  ],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "PL",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Two instruments: Dz.U. 2023 poz. 2686 sets PLN 0.10 per kg (waste-collection cost fee, weight basis) for food containers, flexible food packs and wraps, beverage containers up to 3 L, beverage cups with lids and light carrier bags; poz. 2679 sets per-piece charges of PLN 0.20 (beverage cups incl. lids) and PLN 0.25 (food containers, excluding wraps and packs).",
+  "evidence": [
+   {
+    "claim": "Poz. 2686 par. 1 ust. 1 pkt 1: '0,10 zł za 1 kg' for 'pojemników na żywność', 'paczek i owijek wykonanych z elastycznych materiałów zawierających żywność', 'pojemników na napoje o pojemności do trzech litrów', 'kubków na napoje, w tym ich pokrywek i wieczek', 'lekkich toreb na zakupy z tworzywa sztucznego'; par. 2: 'wchodzi w życie z dniem 1 stycznia 2024 r.' Title: 'w sprawie stawek opłaty na pokrycie kosztów zagospodarowania odpadów powstałych z produktów jednorazowego użytku z tworzyw sztucznych'",
+    "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2686/text.html",
+    "locator": "Rozp. 9.12.2023 par. 1 ust. 1 pkt 1, par. 2"
+   },
+   {
+    "claim": "Poz. 2679 par. 1 pkt 2: '0,25 zł - w przypadku pojemników na żywność, w tym pojemników takich jak pudełka, z pokrywką lub bez, ... z wyjątkiem pojemników na napoje, talerzy oraz paczek i owijek zawierających żywność.' pkt 1: '0,20 zł - w przypadku kubków na napoje, w tym ich pokrywek i wieczek'. Title: 'w sprawie stawek opłaty za produkty jednorazowego użytku z tworzyw sztucznych będące opakowaniami'; par. 2: in force 1 Jan 2024",
+    "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2679/text.html",
+    "locator": "Rozp. 7.12.2023 par. 1 pkt 1-2, par. 2"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "update",
+     "id": 38343,
+     "jurisdiction": "PL",
+     "region": "PL",
+     "category": "packaging",
+     "line_type": "government_epr_fee",
+     "label": "Dz.U. 2023 poz. 2686 SUP waste-cost fee, food containers, wraps, cups and bags, per kg",
+     "materials": [
+      "plastic"
+     ],
+     "product_scope": "Food containers; packs and wraps of flexible material containing food; beverage containers up to 3 L; beverage cups incl. lids; lightweight plastic carrier bags",
+     "payer": "producer",
+     "basis": "per_kg",
+     "amount": 0.1,
+     "currency": "PLN",
+     "effective_from": "2024-01-01",
+     "status": "in_force",
+     "source_label": "Rozp. MKiŚ 9.12.2023 (Dz.U. 2023 poz. 2686)",
+     "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2686/text.html",
+     "locator": "par. 1 ust. 1 pkt 1"
+    },
+    {
+     "action": "update",
+     "id": 38342,
+     "jurisdiction": "PL",
+     "region": "PL",
+     "category": "packaging",
+     "line_type": "government_epr_fee",
+     "label": "Dz.U. 2023 poz. 2679 per-item charge, plastic food container (excl. wraps and packs)",
+     "basis": "per_unit",
+     "amount": 0.25,
+     "currency": "PLN",
+     "effective_from": "2024-01-01",
+     "status": "in_force",
+     "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2679/text.html",
+     "locator": "par. 1 pkt 2",
+     "conditions": "Excludes beverage containers, plates, and packs and wraps containing food; a dip cup counts only if it meets the food-container test"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "UK",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "UK-wide PackUK fees and PPT confirmed from GOV.UK; the only law under key UK is the Scotland SSI and should move to UK-SCOTLAND. The England SI is 2023/982 (not 2023/1206).",
+  "evidence": [
+   {
+    "claim": "PackUK confirmed 2026-27 base (amber) fees GBP/t: plastic 505, paper and card 215, aluminium 290, fibre-based composite 518 (green/red: plastic 467/606, paper 199/258, aluminium 269/349, FBC 480/622); one UK-wide table, no per-nation fees; page updated 2026-11-25",
+    "source_url": "https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027",
+    "locator": "fee table, rows by material"
+   },
+   {
+    "claim": "'£228.82 per tonne from 1 April 2026' (previous GBP 223.69 from 1 April 2025): prod's 228.82 is correct",
+    "source_url": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax",
+    "locator": "Rates section"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 108176,
+     "fields": {
+      "state": "UK-SCOTLAND"
+     },
+     "note": "Move Scotland SSI 2021/410 from key UK to UK-SCOTLAND"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "UK-ENGLAND",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "SI 2023/982 confirmed: EPS food containers and cups banned with no packaging exemption; plastic plates/trays/bowls banned except where they are packaging (reg 3(2)). Non-EPS dip cups and lids are not covered.",
+  "evidence": [
+   {
+    "claim": "PackUK confirmed 2026-27 base (amber) fees GBP/t: plastic 505, paper and card 215, aluminium 290, fibre-based composite 518 (green/red: plastic 467/606, paper 199/258, aluminium 269/349, FBC 480/622); one UK-wide table, no per-nation fees; page updated 2026-11-25",
+    "source_url": "https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027",
+    "locator": "fee table, rows by material"
+   },
+   {
+    "claim": "'£228.82 per tonne from 1 April 2026' (previous GBP 223.69 from 1 April 2025): prod's 228.82 is correct",
+    "source_url": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax",
+    "locator": "Rates section"
+   },
+   {
+    "claim": "Reg. 3(2): 'Paragraph (1) does not apply to the supply of a single-use plastic plate, tray or bowl that is packaging.' Reg. 5(1): offence to supply 'a single-use polystyrene food or drink container' or 'a single-use polystyrene cup', with no packaging exemption; definition: 'a receptacle such as a box, with or without a lid or cover, that is (a) made wholly or partly from expanded or foamed extruded polystyrene, (b) not designed or intended to be re-used; and (c) used to contain food or drink that is ready to be consumed without further preparation'. Made 7 Sep 2023, in force 1 Oct 2023",
+    "source_url": "https://www.legislation.gov.uk/uksi/2023/982/made",
+    "locator": "regs. 1(2), 2, 3(2), 5(1)"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "UK",
+     "state": "UK-ENGLAND",
+     "title": "The Environmental Protection (Plastic Plates etc. and Polystyrene Containers etc.) (England) Regulations 2023",
+     "bill_number": "SI 2023/982",
+     "status": "enacted",
+     "status_date": "2023-09-07",
+     "effective_date": "2023-10-01",
+     "source_url": "https://www.legislation.gov.uk/uksi/2023/982/made",
+     "instrument_type": "disposal_ban",
+     "note": "Bans plastic plates/trays/bowls (except where packaging) and all polystyrene food/drink containers and cups"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "UK-SCOTLAND",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "SSI 2021/410 names EPS food containers (not only cups) and plastic plates; no packaging exemption for them; non-EPS dip cups and lids are not covered.",
+  "evidence": [
+   {
+    "claim": "PackUK confirmed 2026-27 base (amber) fees GBP/t: plastic 505, paper and card 215, aluminium 290, fibre-based composite 518 (green/red: plastic 467/606, paper 199/258, aluminium 269/349, FBC 480/622); one UK-wide table, no per-nation fees; page updated 2026-11-25",
+    "source_url": "https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027",
+    "locator": "fee table, rows by material"
+   },
+   {
+    "claim": "'£228.82 per tonne from 1 April 2026' (previous GBP 223.69 from 1 April 2025): prod's 228.82 is correct",
+    "source_url": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax",
+    "locator": "Rates section"
+   },
+   {
+    "claim": "Reg. 3 offences cover single-use EPS food containers, EPS beverage containers and cups, plastic plates; the food-container definition excludes beverage containers, plates, and packets and wrappers containing food; reg. 11(1) packaging exemption covers only plastic straws; in force 1 June 2022",
+    "source_url": "https://www.legislation.gov.uk/ssi/2021/410/made",
+    "locator": "regs. 1(1), 2, 3, 11(1) (paraphrased: legislation.gov.uk timed out for a verbatim quote)"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 108176,
+     "fields": {
+      "state": "UK-SCOTLAND"
+     },
+     "note": "Re-key to Scotland"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "UK-WALES",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Wales Act 2023 bans only EPS takeaway food containers, EPS cups, polystyrene lids and plates; non-EPS dip cups and lids are exempt via column 2; no packaging carve-out. SI 2025/716 amendments to the Schedule are flagged on legislation.gov.uk but were not read.",
+  "evidence": [
+   {
+    "claim": "PackUK confirmed 2026-27 base (amber) fees GBP/t: plastic 505, paper and card 215, aluminium 290, fibre-based composite 518 (green/red: plastic 467/606, paper 199/258, aluminium 269/349, FBC 480/622); one UK-wide table, no per-nation fees; page updated 2026-11-25",
+    "source_url": "https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027",
+    "locator": "fee table, rows by material"
+   },
+   {
+    "claim": "'£228.82 per tonne from 1 April 2026' (previous GBP 223.69 from 1 April 2025): prod's 228.82 is correct",
+    "source_url": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax",
+    "locator": "Rates section"
+   },
+   {
+    "claim": "Sch. para. 1 Table: 'Takeaway food containers - A takeaway food container that is not made of expanded or foamed extruded polystyrene' (column 2 exemption, so non-EPS containers are exempt); 'Cups - A cup that is not made of expanded or foamed extruded polystyrene'; 'Lids for cups or takeaway food containers - A lid that is not made of polystyrene'; 'Plates' have no exemption. No packaging exemption appears. Para. 2: 'takeaway food container' means a receptacle other than a plate",
+    "source_url": "https://www.legislation.gov.uk/asc/2023/2/schedule",
+    "locator": "Sch. para. 1 Table and para. 2"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "UK",
+     "state": "UK-WALES",
+     "title": "Environmental Protection (Single-use Plastic Products) (Wales) Act 2023",
+     "bill_number": "2023 asc 2",
+     "status": "enacted",
+     "status_date": null,
+     "effective_date": "2023-10-30",
+     "source_url": "https://www.legislation.gov.uk/asc/2023/2/schedule",
+     "instrument_type": "disposal_ban",
+     "note": "Commenced 2023-10-30 by SI 2023/1149 art. 2(r); Royal Assent date not verified"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "UK-NI",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "No NI SUP law is in force; DAERA expects regulations from 1 April 2027 and they are not yet made. Whether PPWR PFAS limits apply in NI under the Windsor Framework was not verified.",
+  "evidence": [
+   {
+    "claim": "PackUK confirmed 2026-27 base (amber) fees GBP/t: plastic 505, paper and card 215, aluminium 290, fibre-based composite 518 (green/red: plastic 467/606, paper 199/258, aluminium 269/349, FBC 480/622); one UK-wide table, no per-nation fees; page updated 2026-11-25",
+    "source_url": "https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027",
+    "locator": "fee table, rows by material"
+   },
+   {
+    "claim": "'£228.82 per tonne from 1 April 2026' (previous GBP 223.69 from 1 April 2025): prod's 228.82 is correct",
+    "source_url": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-plastic-packaging-tax",
+    "locator": "Rates section"
+   },
+   {
+    "claim": "Single-use Plastic (NI) Regulations: status 'In progress', 'expected to apply from 1 April 2027'; not yet made; product list not named; no packaging exemption mentioned",
+    "source_url": "https://www.daera-ni.gov.uk/articles/single-use-plastic-directive",
+    "locator": "DAERA page"
+   }
+  ],
+  "fix": {
+   "bills": []
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "LU",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "In-force law has art. 12(9) (reusable takeaway containers with take-back from 2025-01-01) and Annex VI(i) (plastic food containers banned at public events since 2023-01-01); bill 8482 (govt amendments of 2026-07-31) repeals art. 12(9)-(10) and re-implements PPWR takeaway reuse from 2027.",
+  "evidence": [
+   {
+    "claim": "Art. 12(9): 'À compter du 1er janvier 2025, les récipients, barquettes, assiettes et couverts utilisés dans le cadre d'un service de livraison de repas à domicile ou en cas d'un service de repas à emporter sont réemployables et font l'objet d'une reprise.'",
+    "source_url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf",
+    "locator": "loi du 21 mars 2012 art. 12(9), as reproduced in the bill 8482 consolidated text"
+   },
+   {
+    "claim": "Annexe VI(i): 'Produits à usage unique en plastique interdits à partir du 1er janvier 2023 sur les fêtes et évènements ouverts au public: 1. Barquettes et autres récipients pour aliments'",
+    "source_url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf",
+    "locator": "Annexe VI(i); art. 12(3)"
+   },
+   {
+    "claim": "Bill 8482 art. 32(3): 'Les paragraphes 9 et 10 sont abrogés.' New packaging-law text: from 1 Jan 2027 Horeca must accept customers' own containers; from 1 Jan 2028 offer reuse-system packaging; 10% reusable takeaway packaging from 2030, 20% 2035, 40% 2040; microenterprises exempt",
+    "source_url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf",
+    "locator": "bill art. 32(3); packaging-law art. 24 text"
+   },
+   {
+    "claim": "The 'individual portions in the food-container definition' rule (rule 3) was not found in this document",
+    "source_url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf",
+    "locator": "searched 'portion'"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 117372,
+     "fields": {
+      "title": "Draft Law amending the amended Law of 21 March 2012 on waste (bill 8482)"
+     },
+     "note": "Repeals art. 12(9)-(10) and Annex VI(ii); ties takeaway reuse to PPWR from 2027"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 108414,
+     "reuse_refill": {
+      "targets": [
+       {
+        "scope": "Takeaway/delivery meal containers, trays, plates and cutlery must be reusable with take-back (loi du 21 mars 2012 art. 12(9)); to be repealed by bill 8482",
+        "by_year": "2025",
+        "percent": null
+       }
+      ],
+      "source_excerpt": "À compter du 1er janvier 2025, les récipients, barquettes, assiettes et couverts utilisés dans le cadre d'un service de livraison de repas à domicile ou en cas d'un service de repas à emporter sont réemployables et font l'objet d'une reprise."
+     },
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "use_restriction",
+        "target": "Single-use plastic food containers (barquettes et autres récipients pour aliments) at events open to the public (Annexe VI(i))",
+        "effective_date": "2023-01-01"
+       }
+      ]
+     },
+     "note": "Confirm 108414 is the loi du 9 juin 2022 SUP law; art. 12 sits in the 2012 waste law"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://legilux.public.lu",
+    "settles": "current consolidated loi du 21 mars 2012 and loi du 9 juin 2022 (individual-portions definition)"
+   }
+  ],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "SI",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Uredba UL RS 132/22 (as amended 49/24) confirmed on art. 9 (producers cover clean-up costs for food containers, Priloga 1 part C section I) and art. 4(1) (20% reduction by 1 Jan 2026 vs 2022); wrapper coverage and fee amounts could not be read because uradni-list.si has an expired certificate.",
+  "evidence": [
+   {
+    "claim": "Art. 9(1)(3): 'stroške čiščenja okolja zaradi odvrženih smeti, ki izvirajo iz teh proizvodov' (food containers, Priloga 1 part C section I); art. 4(1): target 'do 1. januarja 2026' of at least 20% reduction vs 2022 for part A products",
+    "source_url": "https://www.tax-fin-lex.si/Dokument/Podrobnosti/bd0d287d-35d6-4494-8b30-c5f3d3809538",
+    "locator": "consolidated 3.7.2024, arts. 4(1), 9(1)-(3) (secondary host of the official text)"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 108436,
+     "fields": {
+      "title": "Decree on reduction of the impact of certain plastic products on the environment (UL RS 132/22, 49/24)"
+     },
+     "note": "Prod 108436 is titled 'Decree banning certain single-use plastic products'; confirm it is this decree, which also carries the EPR litter-cost duties (art. 9) and the 20% cut (art. 4)"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2022-01-3198",
+    "settles": "verbatim art. 9, Priloga 1 part C sections II-III (wrappers) and Priloga 3 cost methodology (site certificate expired; not bypassed)"
+   }
+  ],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "TR",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "The Tek Kullanımlık Plastiklere İlişkin Yönetmelik was published in Resmî Gazete 33451 on 2026-12-05; the EPS food-container ban applies from 2029-07-01 (art. 15(1)(a) for art. 5(2)(g)).",
+  "evidence": [
+   {
+    "claim": "Art. 5(2)(g): 'genleştirilmiş polistirenden (EPS) yapılmış kapaklı veya kapaksız gıda kapları'; art. 15(1)(a): '... (d), (e), (f), (g) ve (ğ) bentleri 1/7/2029 tarihinde' (ban from 2029-07-01)",
+    "source_url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm",
+    "locator": "RG 5 Dec 2026 no. 33451, arts. 5(2)(g), 15(1)(a)"
+   },
+   {
+    "claim": "Art. 2(1)(c): 'Fast-food veya derhal tüketime hazır gıdalar için kullanılan gıda kapları dahil'; art. 6(1)(b): 'yerinde tüketim veya paket servis kapsamında hemen tüketime yönelik olan' (consumption reduction); art. 9(1)(b): 'Başka bir hazırlık gerektirmeden ambalaj veya sargıdan hemen tüketilmeye yönelik gıda içeren' (flexible wraps: awareness). Art. 4 does not define 'gıda kabı' or flexible wraps",
+    "source_url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm",
+    "locator": "arts. 2, 4, 6, 9 (page text lost some diacritics; restored by the fetch tool)"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "TR",
+     "state": "TR",
+     "title": "Tek Kullanımlık Plastiklere İlişkin Yönetmelik (Single-Use Plastics Regulation)",
+     "bill_number": "Resmî Gazete 33451",
+     "status": "enacted",
+     "status_date": "2026-12-05",
+     "effective_date": null,
+     "source_url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm",
+     "instrument_type": "disposal_ban",
+     "note": "EPS food containers banned from 2029-07-01; consumption reduction for food containers; awareness for flexible wraps. The general yürürlük article was not read"
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": "Resmî Gazete 33451",
+     "deadline_type": "effective",
+     "deadline_date": "2029-07-01",
+     "description": "EPS food container ban (art. 5(2)(g) via art. 15(1)(a))",
+     "source_url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "NO",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Avfallsforskriften kap. 7A covers plastic food containers and flexible food packaging, producers must join an approved PRO, cost coverage starts 2027-01-01; the PFHxA ban from 2026-10-10 includes paper and board in food contact.",
+  "evidence": [
+   {
+    "claim": "§ 7A-2 item a: 'matbeholdere, med eller uten lokk, til mat'; item b: flexible packaging 'som er fylt før salgsstedet og inneholder mat' and (b ii) filled at point of sale. § 7A-7: producer joins an approved produsentansvarsselskap. § 7A-4: cost coverage 'fra og med 1. januar 2027'; first payment to municipalities by 1 Oct 2028. Forskriften in force 12.11.2025",
+    "source_url": "https://lovdata.no/dokument/LTI/forskrift/2025-11-12-2278",
+    "locator": "§§ 7A-2, 7A-4, 7A-7; ikrafttredelse"
+   },
+   {
+    "claim": "'Frå 10. oktober 2026 blir det forbode å omsetje eller bruke PFHxA, salta og dei relaterte stoffa i:' ... 'papir og papp som kjem i kontakt med mat'; follows REACH Annex XVII entry 79 via Reach-forskrifta",
+    "source_url": "https://www.miljodirektoratet.no/aktuelt/nyheter/2026/september-2026/forbyr-pfas-stoff-i-vanlege-produkt/",
+    "locator": "news item, lead-in and list"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "NO",
+     "state": "NO",
+     "title": "REACH Annex XVII entry 79 (PFHxA restriction) as implemented in Reach-forskriften",
+     "bill_number": "REACH Annex XVII entry 79",
+     "status": "enacted",
+     "status_date": null,
+     "effective_date": "2026-10-10",
+     "source_url": "https://www.miljodirektoratet.no/aktuelt/nyheter/2026/september-2026/forbyr-pfas-stoff-i-vanlege-produkt/",
+     "instrument_type": "chemical_restriction",
+     "note": "Paper and board food-contact articles; the Norwegian forskrift number was not looked up"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 111438,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "PFHxA, salts and related substances in paper and board in contact with food (REACH Annex XVII entry 79, Reach-forskriften)",
+        "effective_date": "2026-10-10"
+       }
+      ]
+     },
+     "note": "Kap. 7A (FOR-2025-11-12-2278) scope: matbeholdere and flexible food packaging, PRO membership (7A-7), cost coverage from 2027-01-01 (7A-4)"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "PT",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "The EUR 0.30 figure and Portaria 331-E/2021 are superseded: the portaria is revoked by Lei 82/2023; the contribution now sits in Lei 82-D/2014 chapter VI (arts. 49-A to 49-P) at EUR 0.10 per package, materials are left to a ministerial portaria (art. 49-P), and application is reported as not yet started.",
+  "evidence": [
+   {
+    "claim": "'Portaria n.º 331-E/2021, de 31 de dezembro (Revogada pela Lei n.º 82/2023, de 29 de dezembro)'; Estado: Revogada; it regulated art. 320 of Lei 75-B/2020. AT FAQ (historical): 'A contribuição tem o valor de 0,30 (euro) por embalagem'",
+    "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_331_E_2021.pdf",
+    "locator": "header and Estado line"
+   },
+   {
+    "claim": "Lei 82-D/2014 art. 49.º-J: 'A contribuição sobre as embalagens de uso único é de 0,10 (euro) por embalagem.' (retail pass-through at least EUR 0.20); art. 49.º-A scope: ready meals for takeaway, delivery or packed at point of sale; art. 49.º-I exempts mono-material fully recyclable packaging with at least 25% recycled content; art. 49.º-P: materials and CN codes by portaria of the finance, economy and environment ministers",
+    "source_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2253&tabela=leis&ficha=1&pagina=1&so_miolo=S",
+    "locator": "Lei 82-D/2014 Capítulo VI (aditado pela Lei 82/2023), arts. 49-A, 49-I, 49-J, 49-P"
+   },
+   {
+    "claim": "Secondary, not a primary source: contribution 'foi sendo adiada e continua por aplicar'; minister said a legal act is needed to operationalise it (ECO, 2025-10-10)",
+    "source_url": "https://eco.sapo.pt/2025/10/10/sacos-de-plastico-ultraleves-ja-nao-serao-taxados-governo-quer-solucao-mais-sustentavel/",
+    "locator": "article text"
+   },
+   {
+    "claim": "Old portaria scope: 'embalagens primárias, incluindo embalagens de serviço, de utilização única ... de plástico, de alumínio ou multimaterial'; contribution applies to the container itself, not a separately sold lid",
+    "source_url": "https://apambiente.pt/sites/default/files/_Residuos/FAQ_Portaria331_v2.pdf",
+    "locator": "FAQ A1, C1-C3"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "PT",
+     "state": "PT",
+     "title": "Lei n.º 82/2023 (OE 2024) - Contribuição sobre as embalagens de utilização única (Lei 82-D/2014, cap. VI, arts. 49-A a 49-P)",
+     "bill_number": "Lei 82/2023 de 29 de dezembro",
+     "status": "enacted",
+     "status_date": "2023-12-29",
+     "effective_date": null,
+     "source_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2253&tabela=leis&ficha=1&pagina=1&so_miolo=S",
+     "instrument_type": "other",
+     "note": "Application date and implementing portaria not found; reported not yet applied. Portaria 331-E/2021 revoked"
+    }
+   ],
+   "charges": [
+    {
+     "action": "add",
+     "id": null,
+     "category": "packaging",
+     "materials": [
+      "plastic"
+     ],
+     "effective_to": null,
+     "status": "scheduled",
+     "jurisdiction": "PT",
+     "region": "PT",
+     "line_type": "product_tax",
+     "label": "Lei 82-D/2014 art. 49-J contribution on single-use packaging for ready-to-eat takeaway/delivery meals",
+     "product_scope": "Single-use packaging of ready meals packed at point of sale (materials set by portaria under art. 49-P)",
+     "payer": "producer",
+     "basis": "per_unit",
+     "amount": 0.1,
+     "currency": "EUR",
+     "effective_from": null,
+     "source_label": "Lei 82-D/2014 as amended by Lei 82/2023",
+     "source_url": "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2253&tabela=leis&ficha=1&pagina=1&so_miolo=S",
+     "locator": "art. 49-J",
+     "conditions": "Not yet applied per secondary press; do not use EUR 0.30. Pass-through to buyer at least EUR 0.20",
+     "hold": "Lei 82/2023 sets EUR 0.10, but no implementing portaria was found and the start of charging rests on a secondary source; read the Diário da República text first"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://diariodarepublica.pt/dr/detalhe/lei/82-2023-835864042",
+    "settles": "Lei 82/2023 application date of chapter VI and any current portaria under art. 49-P; DL 78/2021 EPS wording (prod 128194) was not checked"
+   }
+  ],
+  "_group": "w_eu_b"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "AU-NSW",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "The EPS food-service ban (Act Sch 1 s 4, from 2022-11-01) is confirmed and already in prod 108643; Plastics Plan 2.0 (Nov 2025) does commit to recyclability regulations for cups, food containers, lids and single-serve condiment packages, but only as a plan; PFAS phase-out is a national IChEMS commitment, not a rule.",
+  "evidence": [
+   {
+    "claim": "EPS food service item = plastic item made wholly or partly of EPS used to serve food or beverages; prohibited (examples: bowl, cup, clam shell, plate); Sch 1 ss 3-5 commence 1 Nov 2022",
+    "source_url": "https://api.atlascircular.com/bills/108643/text (prod copy of https://legislation.nsw.gov.au/view/html/inforce/current/act-2021-031/lh; NSW client and site returned 403)",
+    "locator": "Act 2021 No 31 s 2(3); Sch 1 s 4(1)-(2)"
+   },
+   {
+    "claim": "Plan action: require single-use plastic cups, food containers, plastic lids and single-serve plastic condiment packages to be designed for recycling; regulations made in 2026, commence by Dec 2028 (cups, food containers) and Jan 2030 (condiment packages)",
+    "source_url": "https://www.epa.nsw.gov.au/sites/default/files/2025-11/25p4639-nsw-plastics-plan-2.0.pdf",
+    "locator": "Table 3 Actions to design for recycling"
+   },
+   {
+    "claim": "Plan on PFAS: government will work with Commonwealth/states to phase out chemicals of concern under IChEMS starting with food and beverage packaging; no NSW limit",
+    "source_url": "https://www.epa.nsw.gov.au/sites/default/files/2025-11/25p4639-nsw-plastics-plan-2.0.pdf",
+    "locator": "Designing out harmful chemicals"
+   }
+  ],
+  "fix": {
+   "details": [
+    {
+     "bill_id": 108643,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "sales_ban",
+        "target": "Expanded polystyrene food service items: any plastic item made wholly or partly of EPS used to serve food or beverages (includes EPS dip cups and lids)",
+        "effective_date": "2022-11-01"
+       }
+      ]
+     },
+     "ban_edits": [
+      {
+       "match": "Expanded polystyrene food service items (bowls, cups, clam shells, plates)",
+       "set": {
+        "effective_date": "2022-11-01"
+       }
+      }
+     ],
+     "note": "Sch 1 ss 3-5 commence 1 Nov 2022 (s 2(3)); definition is broader than the four examples."
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://www.parliament.nsw.gov.au/bills/Pages/bill-details.aspx?pk=18819",
+    "settles": "assent date and whether the 2026 Act itself contains the recyclability power; no regulation seen"
+   }
+  ],
+  "_group": "w_rest_aao"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "ZM",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "S.I. 65/2018 reg 8(3) exempts plastic packaging films from the plastic identification code duty in reg 8(1); prod 114004 details should record it.",
+  "evidence": [
+   {
+    "claim": "Reg 8(1): within 24 months of commencement, whoever makes/imports/trades recyclable plastic packaging must ensure a PIC inside a three-chasing-arrow symbol; reg 8(3): 'Sub-regulation (1) does not apply to plastic packaging films.'",
+    "source_url": "https://faolex.fao.org/docs/pdf/zam228997.pdf",
+    "locator": "reg 8(1)-(4)"
+   }
+  ],
+  "fix": {
+   "details": [
+    {
+     "bill_id": 114004,
+     "note": "Add to covered_products/exclusions: plastic packaging films (wraps, sachet film) are exempt from the PIC marking duty (reg 8(3)); rigid dip cups and lids are not exempt. Source excerpt: 'Sub-regulation (1) does not apply to plastic packaging films.'"
+    }
+   ]
+  },
+  "_group": "w_rest_aao"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "JP",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Cabinet Office Notice 91 of 2025 (dated 2025-04-28) adds item A.10 to the Food Sanitation Act standards: Class I specified chemicals (CSCL; includes PFOS, PFOA, PFHxS) may not be used as raw materials of any food utensil or container-package, any material; 6-month grace for stock; CAA circular 消食基第284号 explains it. The positive list for synthetic resin applied fully from 2025-06-01.",
+  "evidence": [
+   {
+    "claim": "Item 10: 器具又は容器包装には、第一種特定化学物質…を原材料として用いてはならない。 Notice dated 令和7年4月28日, in force on date of notice; item 10 not applied to stock sold/made/imported/used within 6 months of that",
+    "source_url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/assets/standards_cms101_250613_007.pdf",
+    "locator": "内閣府告示第91号, 第3 A 10 and 附則第2条"
+   },
+   {
+    "claim": "Circular 消食基第284号 of 令和7年4月28日: item 10 also applies to non-synthetic-resin materials (paper); unintended by-product contamination is not a breach; positive list in force from 2020-06-01 with transition to 2025-05-31",
+    "source_url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/consultation/assets/cms_standards101_250509_03.pdf",
+    "locator": "sections 1-3"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "JP",
+     "state": "JP",
+     "title": "Cabinet Office Notice No. 91 of 2025 amending the Standards for Food, Additives etc. (Class I specified chemicals barred from food utensils and container-packaging; new-substance safety review)",
+     "bill_number": "内閣府告示第91号",
+     "status": "enacted",
+     "status_date": "2025-04-28",
+     "effective_date": "2025-04-28",
+     "source_url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/assets/standards_cms101_250613_007.pdf",
+     "instrument_type": "material_restriction",
+     "note": "item A.10 bites on stock from 2025-10-28 (six months). PFAS reach: PFOS, PFOA, PFHxS only as listed Class I chemicals; other fluorotelomers unrestricted. Date of publication in Kanpo not read."
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://www.kanpo.go.jp",
+    "settles": "Kanpo publication date of Notice 91 (dated 2025-04-28)"
+   }
+  ],
+  "_group": "w_rest_aao"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "IN",
+  "kind": "missing",
+  "verdict": "partly",
+  "summary": "The FSSAI PFAS clause is still a draft: no final notification found (the 2026 FSSAI packaging gazettes read, 28 Apr 2026, concern pan masala not PFAS). Tamil Nadu G.O. 84 wording is only available second-hand via the Supreme Court judgment of 20 Oct 2023; the official G.O. text could not be fetched.",
+  "evidence": [
+   {
+    "claim": "Gazette of India 28 Apr 2026 No. 294 is a separate FSS (Packaging) Amendment draft (pan masala, Sch IV); contains no PFAS provision",
+    "source_url": "https://fssai.gov.in/upload/uploadfiles/files/272132.pdf",
+    "locator": "draft regs 2(1)"
+   },
+   {
+    "claim": "G.O. banned 'plastic sheets used for food wrapping, spreading on dining table, etc. plastic plates, plastic coated teacups and plastic tumbler, water pouches and packets, and plastic straws, regardless of thickness' from 01.01.2019",
+    "source_url": "https://api.sci.gov.in/supremecourt/2019/25774/25774_2019_8_1501_47917_Judgement_20-Oct-2023.pdf",
+    "locator": "para 2 (court's paraphrase of Explanation 2)"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://tnpcb.gov.in/plasticWaste.php",
+    "settles": "official G.O.(Ms) 84 text and G.O. 116 of 27.11.2021 amendments (host refused connection)"
+   },
+   {
+    "url": "https://fssai.gov.in/notifications.php",
+    "settles": "whether the PFAS clause of the 6 Oct 2025 draft was finalised"
+   }
+  ],
+  "_group": "w_rest_aao"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "TH",
+  "kind": "missing",
+  "verdict": "unverified",
+  "summary": "Only news pages found for TIS 2948-2562 becoming mandatory; no ministerial regulation or Royal Gazette notice reached.",
+  "evidence": [],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://www.ratchakitcha.soc.go.th",
+    "settles": "Ministry of Industry notice making TIS 2948-2562 mandatory, its date and the PFAS limits"
+   },
+   {
+    "url": "https://www.tisi.go.th",
+    "settles": "TISI licensing deadline (2026-06-22 vs 2027-06-22)"
+   }
+  ],
+  "_group": "w_rest_aao"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "VN",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Decree 110/2026/ND-CP Appendix II item 6.1 is VND 1,500 per kg of plastic used for single-use plastic food trays, boxes, bowls, cups, cutlery, straws and food wrapping film; decree in force 2026-05-25; Appendix I lines A.1.1 paper 20%, A.1.2 multilayer paper 15%, A.2.1 aluminium 22% confirmed.",
+  "evidence": [
+   {
+    "claim": "6.1 Single-use plastic products ... food wrapping film: 1.500 dong/01 kg plastic used",
+    "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf",
+    "locator": "Appendix II item 6.1 (Gazette no. 229, 19-04-2026, p. 39-40)"
+   },
+   {
+    "claim": "In force from 25 May 2026; producers with revenue from Appendix II products under VND 30 billion/year exempt",
+    "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf",
+    "locator": "Art 24(1); Art 9(3)(b)"
+   }
+  ],
+  "fix": {
+   "charges": [
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "VN",
+     "region": "VN",
+     "category": "packaging",
+     "line_type": "government_epr_fee",
+     "label": "Decree 110/2026 waste-treatment contribution: single-use plastic food trays, boxes, cups, bowls, cutlery, straws and food wrapping film (App. II item 6.1)",
+     "materials": [
+      "plastic"
+     ],
+     "product_scope": "Single-use plastic products: food trays and boxes, bowls, chopsticks, cups, knives, spoons, forks, straws, other eating utensils; food wrapping film",
+     "payer": "producer",
+     "payee_name": "Vietnam Environment Protection Fund",
+     "basis": "per_kg",
+     "amount": 1500.0,
+     "currency": "VND",
+     "effective_from": "2026-05-25",
+     "effective_to": null,
+     "status": "in_force",
+     "source_label": "Decree 110/2026/ND-CP Appendix II",
+     "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf",
+     "conditions": "Per kg of plastic used; producers/importers with revenue from Appendix II products below VND 30 billion/year exempt (Art 9(3)(b)); sachets not named",
+     "locator": "Appendix II item 6.1",
+     "not_duplicate": "prod 41617 is the bag line (App. II item 6.8) at the same VND 1,500/kg; this is item 6.1, food packaging"
+    }
+   ]
+  },
+  "_group": "w_rest_aao"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "CO",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Ley 2232 art. 6 num. 2 sets the 2030-07-08 ban for art. 5 nums. 4, 5, 8, 9, 10, 12-14 and prod already holds that deadline plus a 2026 tax charge that checks out; the gaps are year-only ban dates in details and the missing DIAN Res. 000005/2026 and Decreto 509/2026.",
+  "evidence": [
+   {
+    "claim": "Art. 5 num. 9 (food containers) and num. 10 (sheets for serving, packing, wrapping food) are banned 8 years after entry into force (2022-07-08) = 2030-07-08; parágrafo 3 of art. 5 exempts animal-origin and wet foods needing hygiene packaging (num. 3), so loose dip cups and lids fall under num. 9, wraps under num. 10; prepackaged sachets are outside",
+    "source_url": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf",
+    "locator": "arts. 5 nums. 9-10, parágrafo nums. 3, 10; art. 6 num. 2 and parágrafo; art. 35"
+   },
+   {
+    "claim": "Definition quote for num. 10 is verbatim: 'Láminas para servir, empacar, envolver o separar alimentos de consumo inmediato, utilizados para llevar o para entrega a domicilio.'",
+    "source_url": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf",
+    "locator": "art. 5 num. 10"
+   },
+   {
+    "claim": "Tax rate 0.00005 UVT per gram of the plastic envase, embalaje or empaque; payer is the producer or importer; quote is verbatim",
+    "source_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2277_2022_pr001.html",
+    "locator": "Ley 2277/2022 art. 51"
+   },
+   {
+    "claim": "2026 UVT is COP 52,374 (certified by DIAN oficio 100152176-0707); 0.05 UVT/kg x 52,374 = COP 2,618.70/kg, which equals prod charge 38951",
+    "source_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0238_2025.htm",
+    "locator": "Resolución DIAN 000238 de 2025-12-15, considerandos and art. 1"
+   },
+   {
+    "claim": "Resolución DIAN 000005 (2026-02-09, D.O. 53.394 of 2026-02-10) sets how IPUSUI is declared, assessed and paid on imports",
+    "source_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0005_2026.htm",
+    "locator": "title and considerandos"
+   },
+   {
+    "claim": "Decreto 509 of 2026-05-19 (D.O. 53.496 of 2026-05-20) regulates art. 52 (non-causation) and adds Chapter 4 to Title 6, Part 5, Book 1 of Decreto 1625/2016",
+    "source_url": "https://normograma.dian.gov.co/dian/compilacion/docs/decreto_0509_2026.htm",
+    "locator": "title"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "CO",
+     "state": "CO",
+     "title": "DIAN Resolution 000005 of 2026: how the single-use plastic packaging tax (IPUSUI) is declared and paid on imports",
+     "bill_number": "Resolución DIAN 000005 de 2026",
+     "status": "enacted",
+     "status_date": "2026-02-09",
+     "effective_date": "2026-02-10",
+     "source_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0005_2026.htm",
+     "instrument_type": "tax",
+     "note": "effective_date is the Diario Oficial date; no separate commencement clause read"
+    },
+    {
+     "action": "add",
+     "region": "CO",
+     "state": "CO",
+     "title": "Decree 509 of 2026: non-causation of the single-use plastic packaging tax (Ley 2277/2022 art. 52)",
+     "bill_number": "Decreto 509 de 2026",
+     "status": "enacted",
+     "status_date": "2026-05-19",
+     "effective_date": "2026-05-20",
+     "source_url": "https://normograma.dian.gov.co/dian/compilacion/docs/decreto_0509_2026.htm",
+     "instrument_type": "tax",
+     "note": "effective_date is the Diario Oficial date; Certificación de Economía Circular detail not read"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 111338,
+     "ban_edits": [
+      {
+       "match": "Containers and packaging for non-pre-packaged food for immediate consumption",
+       "set": {
+        "effective_date": "2030-07-08"
+       }
+      },
+      {
+       "match": "Sheets for serving, packaging, wrapping or separating food",
+       "set": {
+        "effective_date": "2030-07-08"
+       }
+      },
+      {
+       "match": "Plates, trays, knives, forks, spoons, cups and gloves",
+       "set": {
+        "effective_date": "2030-07-08"
+       }
+      },
+      {
+       "match": "Containers, packaging and bags for non-pre-packaged liquids",
+       "set": {
+        "effective_date": "2030-07-08"
+       }
+      },
+      {
+       "match": "Single-use plastic bags at point of sale",
+       "set": {
+        "effective_date": "2024-07-08"
+       }
+      },
+      {
+       "match": "Stirrers and straws for beverages",
+       "set": {
+        "effective_date": "2024-07-08"
+       }
+      }
+     ],
+     "note": "Ley 2232 art. 6 nums. 1-2: two years (2024-07-08) for nums. 1, 2, 3, 6, 7, 11 and eight years (2030-07-08) for nums. 4, 5, 8, 9, 10, 12-14; prod items carry only the year while deadline rows already carry the full dates. Entry into force is promulgation (art. 35), 2022-07-08."
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_rest_am"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "UY",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "IMESI on disposable goods is real (Ley 19.829 art. 42) with statutory maxima of 10 UI/kg for envases, 180% for disposable trays, boxes and tableware and 20% for plastic film, but the rates actually fixed by decree were not found and the tax is 0 for entities in an approved plan from 2025.",
+  "evidence": [
+   {
+    "claim": "Max 10 UI per kg for envases (literal A); max 180% for disposable trays and boxes (B1), 20% plastic film (B2), 180% for 'vasos, platos, cubiertos, sorbetes y demás vajilla o utensilios de mesa descartables' (B3), 180% single-use bags (B4); the Executive fixes the actual rates",
+    "source_url": "https://www.impo.com.uy/bases/todgi/11-1996",
+    "locator": "T.O. 1996 Título 11 art. 1 bis literals A and B (added by Ley 19.829 art. 42, D.O. 2019-09-30)"
+   },
+   {
+    "claim": "From 2024-01-01 (Ley 20.212 art. 576, D.O. 2023-11-17) for 10 years the amount is 0 and the rate 0% for an entity adhered to a Ley 17.849 national plan that proves 50% recovery by 2025-12-31, 60% by 2027-12-31 and 85% by 2032-12-31; non-compliance means retroactive payment",
+    "source_url": "https://www.impo.com.uy/bases/todgi/11-1996",
+    "locator": "closing paragraphs of art. 1 bis, note on Ley 20.212 art. 576"
+   },
+   {
+    "claim": "T.O. 1996 is superseded by T.O. 2023 (Decreto 101/024 of 2024-04-04), so cite the 2023 numbering",
+    "source_url": "https://www.impo.com.uy/bases/todgi2023/101-2024/19_T11",
+    "locator": "T.O. 2023 Título 11 header"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 111336,
+     "fields": {
+      "status_date": "2019-09-18",
+      "effective_date": "2019-09-30"
+     },
+     "note": "Ley 19.829 dated 2019-09-18, D.O. 2019-09-30 (art. 42 note); entry-into-force clause not read"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 111336,
+     "bans_restrictions": {
+      "items": []
+     },
+     "note": "Add as a tax duty: IMESI on envases (max 10 UI/kg) and on disposable trays, boxes, plastic film and tableware (max 180%, film 20%); 0 for plan-adherent entities from 2024-01-01 if the plan meets 50% (2025), 60% (2027), 85% (2032). Prod's RM 271/021 targets (30% 2026, 50% 2027) differ from the law's plan conditions and were not re-read."
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://www.impo.com.uy/bases/decretos/",
+    "settles": "the Executive decree fixing the actual IMESI rates under art. 1 bis literals A and B; not found by search (checked decretos 3/2019, 342/2025, 356/2024: beverages, fats, bags only)"
+   },
+   {
+    "url": "https://www.impo.com.uy/bases/resoluciones-ma/SN20210506001-2021",
+    "settles": "RM 271/021 nums. 3 and 7 and RM 1391/024 targets"
+   }
+  ],
+  "_group": "w_rest_am"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "EC",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "Prod's three deadline rows already match the law's phases, but the sweep overstates art. 9: tarrinas and tapas appear only in the definition list, and the art. 9 bans cover EPS containers and cups lacking recycled content, envoltorios and bags lacking recycled content, and non-recyclable plates, cups and tableware; art. 12 bans plastic tableware in hospitality since 2021-12-21.",
+  "evidence": [
+   {
+    "claim": "Definition of 'plásticos de un solo uso' lists 'Sorbetes, agitadores, cubiertos, tarrinas, vasos, tapas y platos, de cualquier tamaño, desechables y de material plástico' and plastic EPS containers",
+    "source_url": "https://faolex.fao.org/docs/pdf/ecu200078.pdf",
+    "locator": "RO 354 Tercer Suplemento 2020-12-21, definitions (Art. 3 glossary), p. 11"
+   },
+   {
+    "claim": "24 months (2022-12-21): ban on EPS recipientes/envases/vasos for food and drink without the minimum post-consumer recycled content. 36 months (2023-12-21): ban on bolsas and envoltorios de plástico de un solo uso lacking recycled content, and on platos, vasos and other utensils and vajillas that are neither recyclable nor reusable and lack recycled content",
+    "source_url": "https://faolex.fao.org/docs/pdf/ecu200078.pdf",
+    "locator": "art. 9, second and third phase lists, pp. 13-14"
+   },
+   {
+    "claim": "Transition rule: no free single-use plastic items and customer must be asked first (art. 9 closing paragraphs); art. 12 lit. a num. 2 bans 'Vajillas y utensilios plásticos desechables para el consumo de alimentos en establecimientos de hostelería' 12 months after entry into force (2021-12-21); art. 10 exempts primary packaging of bulk or animal-origin food and aseptic wet food; art. 16 label duty",
+    "source_url": "https://faolex.fao.org/docs/pdf/ecu200078.pdf",
+    "locator": "arts. 9, 10, 12, 16"
+   }
+  ],
+  "fix": {
+   "details": [
+    {
+     "bill_id": 113987,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Single-use plastic bags and envoltorios (wraps) whose manufacture lacks the minimum post-consumer recycled content (art. 9, 36-month phase)",
+        "effective_date": "2023-12-21"
+       },
+       {
+        "type": "material_restriction",
+        "target": "Single-use plastic plates, cups and other utensils and tableware that are neither recyclable nor reusable and lack the minimum post-consumer recycled content (art. 9, 36-month phase)",
+        "effective_date": "2023-12-21"
+       },
+       {
+        "type": "material_restriction",
+        "target": "EPS/XPS/foam food and drink containers and cups lacking the minimum post-consumer recycled content (art. 9, 24-month phase)",
+        "effective_date": "2022-12-21"
+       },
+       {
+        "type": "use_restriction",
+        "target": "Disposable plastic tableware and utensils for eating in hospitality establishments (art. 12 lit. a num. 2)",
+        "effective_date": "2021-12-21"
+       }
+      ]
+     },
+     "note": "tarrinas and tapas are named only in the single-use plastics definition, not in an art. 9 ban; the recycled-content percentages sit in art. 11 and the Acuerdos, not checked"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://nicholasinstitute.duke.edu/sites/default/files/plastics-policies/12036_N_2021_Decreto_N_1342_Reglamento.pdf",
+    "settles": "Decreto Ejecutivo 1342 (2021-05-26) regulation: whether it sets recycled-content or a dip-cup/lid definition; not read. Acuerdos MPCEIP-2022-0015 / -0071-A also unchecked"
+   }
+  ],
+  "_group": "w_rest_am"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "PE",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Ley 30884 (El Peruano 2018-12-19) bans EPS food containers and cups after 36 months and non-recyclable plastic plates, cups, utensils and tableware at the same time; prod's phase dates are two days early and the bill's effective date should be the day after publication.",
+  "evidence": [
+   {
+    "claim": "Art. 3.3: 36 months from vigencia, ban on (b) platos, vasos y otros utensilios y vajillas de base polimérica that are not recyclable, and (c) 'recipientes o envases y vasos de poliestireno expandido (tecnopor) para alimentos y bebidas de consumo humano' (quote verbatim, with 'La fabricación ... uso de' before it); art. 3.2 (12 months) straws and small bags; art. 3.1 (120 days) protected areas",
+    "source_url": "https://leyes.congreso.gob.pe/Documentos/2016_2021/ADLP/Texto_Consolidado/30884-TXM.pdf",
+    "locator": "art. 3.1-3.3; footer: published 2018-12-19 in El Peruano"
+   },
+   {
+    "claim": "Reglamento DS 006-2019-MINAM published 2019-08-23; art. 28 duty not to manufacture EPS containers for domestic use; Ministerio de la Producción enforces",
+    "source_url": "https://faolex.fao.org/docs/pdf/per189664.pdf",
+    "locator": "El Peruano 2019-08-23, arts. 3(d), 28.1(d)"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 111349,
+     "fields": {
+      "status_date": "2018-12-19",
+      "effective_date": "2018-12-20"
+     },
+     "note": "no commencement clause in the consolidated text; Peruvian laws take effect the day after publication (Constitution art. 109), so phases run from 2018-12-20: 120 days = 2019-04-19, 12 months = 2019-12-20, 36 months = 2021-12-20"
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": 111349,
+     "deadline_type": "compliance",
+     "deadline_date": "2021-12-20",
+     "description": "ban on manufacture for domestic use, import, distribution, delivery, sale and use of expanded polystyrene (tecnopor) food and drink containers and cups, and of non-recyclable plastic plates, cups, utensils and tableware (art. 3.3(b)-(c))",
+     "source_url": "https://leyes.congreso.gob.pe/Documentos/2016_2021/ADLP/Texto_Consolidado/30884-TXM.pdf"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 111349,
+     "ban_edits": [
+      {
+       "match": "Non-reusable polymeric plastic bags",
+       "set": {
+        "effective_date": "2021-12-20"
+       }
+      }
+     ],
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "sales_ban",
+        "target": "Expanded polystyrene (tecnopor) containers, envases and cups for food and drink for human consumption (art. 3.3(c))",
+        "effective_date": "2021-12-20"
+       },
+       {
+        "type": "sales_ban",
+        "target": "Plates, cups and other utensils and tableware of polymer base for food and drink that are not recyclable or whose degradation causes microplastic or hazardous substances (art. 3.3(b))",
+        "effective_date": "2021-12-20"
+       }
+      ]
+     },
+     "note": "prod deadlines dated 2021-12-18 and 2019-04-18 should read 2021-12-20 and 2019-04-19 on the same reading"
+    }
+   ]
+  },
+  "needs_manual_download": [],
+  "_group": "w_rest_am"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "BR",
+  "kind": "missing",
+  "verdict": "unverified",
+  "summary": "São Paulo's Lei 17.261/2020 could not be read (legislacao.prefeitura.sp.gov.br refused the connection), so its scope and the 'unenforced, no decree' claim stay a lead; PL 9152004 is only introduced and Decreto 12.688/2025 is already in prod (108335).",
+  "evidence": [
+   {
+    "claim": "Prod already holds Decreto 12.688/2025 (bill 108335, enacted 2025-10-21); PL 9152004 (129450) status introduced, so not pending by the dive rule",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm",
+    "locator": "prod bills 108335, 129450"
+   }
+  ],
+  "fix": {},
+  "needs_manual_download": [
+   {
+    "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020",
+    "settles": "text and entry into force of Lei 17.261/2020 (single-use plastic cups, plates, cutlery, stirrers in São Paulo city), plus whether any regulating decree exists"
+   }
+  ],
+  "_group": "w_rest_am"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "CA-BC",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "B.C. Reg. 254/2023 is missing from prod and applies: dip cups are 'cups', lidded containers and film wrap are food service ware, condiments are accessories handed out only on request; prod's 406/97 is a beverage-container false positive; the Vancouver foam by-law came out on 2024-04-09.",
+  "evidence": [
+   {
+    "claim": "s. 11(1) food service providers may not serve takeout, delivery or immediate-consumption food in food service ware wholly or partly of class A material (biodegradable or compostable plastic, polystyrene foam, PVC, PVDC); paper or plant fibre lined with compostable plastic is allowed; s. 11(3), (5) apply class B (no compostable plastic) to any business operator and to sellers of the ware; PVC film wrap exempt until 2028-07-01 (s. 11(7)); foam raw-meat trays exempt until 2030-07-01 (s. 11(8))",
+    "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/254_2023",
+    "locator": "ss. 9, 11"
+   },
+   {
+    "claim": "'food service ware' means (a) a bowl, (b) a box or carton, (c) a cup, (d) a hinged or lidded container, (e) a plate, (f) a platter, (g) a tray, (h) film wrap; 'food service accessory' includes (c) a condiment; s. 12 no single-use accessory unless the customer requests or accepts an offer, or self-service; s. 14 no bundled accessories; s. 10 packs of 20 or more exempt from ss. 12-14",
+    "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/254_2023",
+    "locator": "ss. 9, 10, 12, 14"
+   },
+   {
+    "claim": "s. 3(1) oxo-degradable packaging ban, quote verbatim",
+    "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/254_2023",
+    "locator": "s. 3(1)"
+   },
+   {
+    "claim": "Vancouver removes its single-use item by-laws in two phases: foam containers, plastic straws, utensils and plastic shopping bags on 2024-04-09, paper and reusable bags on 2024-07-15 (City page, via search result; page itself returned 403)",
+    "source_url": "https://vancouver.ca/green-vancouver/single-use-items.aspx",
+    "locator": "page summary"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "CA",
+     "state": "CA-BC",
+     "title": "Single-Use and Plastic Waste Prevention Regulation (B.C. Reg. 254/2023)",
+     "bill_number": "B.C. Reg. 254/2023",
+     "status": "enacted",
+     "status_date": "2023-12-20",
+     "effective_date": "2023-12-20",
+     "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/254_2023",
+     "instrument_type": "disposal_ban",
+     "note": "dates are the sweep's: ss. 12-14 in force 2023-12-20 (matches the City's 'provincial regulations began December 20, 2023'); s. 11 start (2024-07-15 per sweep) is not shown in the bclaws text"
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": "B.C. Reg. 254/2023",
+     "deadline_type": "effective",
+     "deadline_date": "2028-07-01",
+     "description": "PVC film-wrap exemptions in s. 11(2)(c), (4)(b), (6)(c) are repealed",
+     "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/254_2023"
+    },
+    {
+     "bill_id": "B.C. Reg. 254/2023",
+     "deadline_type": "effective",
+     "deadline_date": "2030-07-01",
+     "description": "foam raw-meat tray exemptions in s. 11(4)(c), (6)(d) are repealed",
+     "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/254_2023"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": "B.C. Reg. 254/2023",
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Takeout, delivery or on-site food in cups, lidded containers or film wrap of foam, PVC, PVDC, biodegradable or compostable plastic (class A); paper or fibre lined with compostable plastic allowed (s. 11)",
+        "effective_date": null
+       },
+       {
+        "type": "use_restriction",
+        "target": "Condiments and other single-use accessories only on request or self-serve; no bundling; packs of 20+ exempt (ss. 10, 12, 14)",
+        "effective_date": "2023-12-20"
+       }
+      ]
+     },
+     "note": "prod 406/97 beverage deposit rows are not a wraps or dip-cup rule"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://vancouver.ca/green-vancouver/single-use-items.aspx",
+    "settles": "Vancouver repeal dates (2024-04-09 and 2024-07-15) read from the City page; Cloudflare 403 on fetch, search snippet only"
+   },
+   {
+    "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/254_2023",
+    "settles": "commencement dates of ss. 11-14 (OIC); text page omits them"
+   }
+  ],
+  "_group": "w_rest_am"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "CL",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Ley 21.368 (D.O. 2021-08-13) defines 'productos de un solo uso' to include pocillos, sachets, tapas and cajas o envases de comida preparada; arts. 3-5 bind them from 2026-02-13, EPS since 2022-02-13; DS 30/2024 is in force 2028-01-07 after Ley 21.794 and Ley 21.847.",
+  "evidence": [
+   {
+    "claim": "Art. 2 letra l): 'Vasos, tazas, tazones, cubiertos (tenedor, cuchara y cuchillo), palillos, pocillos, mezcladores, bombillas, platos, copas, cajas o envases de comida preparada, bandejas, sachets, individuales y tapas que no sean de botellas, en tanto no sean reutilizables.' Art. 3: dine-in delivery banned except wood, paper and/or cardboard; art. 4: off-premises only non-plastic valorizable materials or certified plastic; items other than prepared-food containers only 'cuando el consumidor expresamente los solicite'",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1163603",
+    "locator": "arts. 2 l), 3, 4, primer transitorio (read through the CL client, version with Ley 21.691)"
+   },
+   {
+    "claim": "Arts. 3-5 apply 54 months after 2021-08-13 = 2026-02-13 to all single-use products except EPS (six months = 2022-02-13); Ley 21.691 (D.O. 2024-08-12) moved 3 years to 54 months; Ley 21.794 (D.O. 2026-01-24) added event spaces to off-premises consumption, an exception for certified biodegradable wood, paper or cardboard dine-in, and put the DS 30 start six months after 2026-01-07",
+    "source_url": "https://chiguayante.cl/Chgte/wp-content/uploads/2026/02/Oficio-01149_2026-Ministra-Entrada-vigencia-obligaciones-Ley-21.368.pdf",
+    "locator": "MMA Oficio Ord. 01149 (2026-02-18), sections I-III"
+   },
+   {
+    "claim": "DS 30/2024 MMA published D.O. 2026-01-07 (No. 44.342); art. 20 in force on publication; certification of plastics exigible 6 months after an aviso once the first technical entity is authorised; labelling 18 months after that aviso; considerandos 8-13 repeat art. 2 l) and the display of the certificate",
+    "source_url": "https://economiacircular.mma.gob.cl/wp-content/uploads/2026/01/Reglamento-PUSU.pdf",
+    "locator": "arts. 20-21, transitory articles primero and segundo"
+   },
+   {
+    "claim": "Ley 21.847 (published 2026-11-09, promulgated 2026-10-23) replaces art. 3, extends the reglamento start from six months to two years (2028-01-07), floors the supermarket returnable share at 30% and adds a third transitory article letting other technical evidence prove certification until art. 10 is enforceable; BCN page not loadable (401), read through a legal-news summary",
+    "source_url": "https://actualidadjuridica.doe.cl/ley-n-21-847-modifica-restricciones-a-plasticos-de-un-solo-uso/",
+    "locator": "summary of Ley 21.847 arts. 1-2 and transitory"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "CL",
+     "state": "CL",
+     "title": "Law 21.368 regulating the delivery of single-use plastics and plastic bottles",
+     "bill_number": "Ley 21.368",
+     "status": "enacted",
+     "status_date": "2021-08-13",
+     "effective_date": "2021-08-13",
+     "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1163603",
+     "instrument_type": "disposal_ban",
+     "note": "arts. 3-5 effective 2026-02-13 (EPS 2022-02-13); art. 4 inc. final bombillas, revolvedores, cubiertos, palillos of plastic banned from 2022-02-13"
+    },
+    {
+     "action": "add",
+     "region": "CL",
+     "state": "CL",
+     "title": "Law 21.691 amending Law 21.368 (timelines)",
+     "bill_number": "Ley 21.691",
+     "status": "enacted",
+     "status_date": "2024-08-12",
+     "effective_date": "2024-08-12",
+     "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1163603",
+     "instrument_type": "disposal_ban",
+     "note": "3 years to 54 months for arts. 3-5; reglamento deadline 40 months; BCN id of the amending law not read"
+    },
+    {
+     "action": "add",
+     "region": "CL",
+     "state": "CL",
+     "title": "Law 21.794 amending Law 21.368 (events, certified paper or cardboard dine-in, reglamento start)",
+     "bill_number": "Ley 21.794",
+     "status": "enacted",
+     "status_date": "2026-01-24",
+     "effective_date": "2026-01-24",
+     "source_url": "https://chiguayante.cl/Chgte/wp-content/uploads/2026/02/Oficio-01149_2026-Ministra-Entrada-vigencia-obligaciones-Ley-21.368.pdf",
+     "instrument_type": "disposal_ban",
+     "note": "as described in the MMA oficio; own text not read"
+    },
+    {
+     "action": "add",
+     "region": "CL",
+     "state": "CL",
+     "title": "Law 21.847 amending Law 21.368 (art. 3 replaced; reglamento start postponed two years)",
+     "bill_number": "Ley 21.847",
+     "status": "enacted",
+     "status_date": "2026-11-09",
+     "effective_date": "2026-11-09",
+     "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1229890&tipoVersion=0",
+     "instrument_type": "disposal_ban",
+     "note": "publication date from secondary legal news; BCN page not loadable"
+    },
+    {
+     "action": "add",
+     "region": "CL",
+     "state": "CL",
+     "title": "Decree 30/2024 MMA: regulation of Law 21.368 (certified plastic, recycled content, returnable bottles)",
+     "bill_number": "DS 30/2024 MMA",
+     "status": "enacted",
+     "status_date": "2026-01-07",
+     "effective_date": "2028-01-07",
+     "source_url": "https://economiacircular.mma.gob.cl/wp-content/uploads/2026/01/Reglamento-PUSU.pdf",
+     "instrument_type": "disposal_ban",
+     "note": "art. 20 says in force on publication; Ley 21.794 moved it to 2026-07-07 and Ley 21.847 to two years after publication (2028-01-07, secondary summary)"
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": "Ley 21.368",
+     "deadline_type": "effective",
+     "deadline_date": "2022-02-13",
+     "description": "takeout and dine-in ban on EPS single-use items, and plastic bombillas, revolvedores, cubiertos and palillos",
+     "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1163603"
+    },
+    {
+     "bill_id": "Ley 21.368",
+     "deadline_type": "effective",
+     "deadline_date": "2026-02-13",
+     "description": "arts. 3-5 start for all single-use products incl. sachets, pocillos, tapas and prepared-food containers: no dine-in delivery except wood, paper or cardboard; off-premises only non-plastic valorizable or certified plastic; items other than prepared-food containers only on express request",
+     "source_url": "https://chiguayante.cl/Chgte/wp-content/uploads/2026/02/Oficio-01149_2026-Ministra-Entrada-vigencia-obligaciones-Ley-21.368.pdf"
+    },
+    {
+     "bill_id": "DS 30/2024 MMA",
+     "deadline_type": "effective",
+     "deadline_date": "2028-01-07",
+     "description": "reglamento (certified plastic requirements, certificate display) in force after Ley 21.847; until then other technical evidence proves certification",
+     "source_url": "https://actualidadjuridica.doe.cl/ley-n-21-847-modifica-restricciones-a-plasticos-de-un-solo-uso/"
+    }
+   ],
+   "details": [
+    {
+     "bill_id": "Ley 21.368",
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "use_restriction",
+        "target": "Dine-in delivery of any single-use product (vasos, pocillos, sachets, tapas, cajas o envases de comida preparada) except of wood, paper and/or cardboard (art. 3)",
+        "effective_date": "2026-02-13"
+       },
+       {
+        "type": "sales_ban",
+        "target": "Off-premises delivery of single-use products of plastic unless certified plastic; non-plastic valorizable materials allowed (art. 4)",
+        "effective_date": "2026-02-13"
+       },
+       {
+        "type": "use_restriction",
+        "target": "Single-use products other than prepared-food containers (pocillos, sachets, tapas) only on the consumer's express request (art. 4 inc. 2)",
+        "effective_date": "2026-02-13"
+       },
+       {
+        "type": "sales_ban",
+        "target": "Expanded polystyrene single-use products",
+        "effective_date": "2022-02-13"
+       }
+      ]
+     },
+     "note": "Ley 21.368 arts. 2 l), 3, 4, primer transitorio; MMA Oficio 01149/2026"
+    }
+   ]
+  },
+  "needs_manual_download": [
+   {
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1229890&tipoVersion=0",
+    "settles": "official text and publication date of Ley 21.847 (leychile obtxml returns 401; BCN page is script-only)"
+   },
+   {
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1163603&tipoVersion=0",
+    "settles": "current consolidated Ley 21.368 incl. Leyes 21.794 and 21.847 (client returns the version through Ley 21.691)"
+   }
+  ],
+  "_group": "w_rest_am"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-CA",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "AB 1200 (Stats. 2021 ch. 503) is a binding PFAS food-packaging ban (plant-fibre packaging, from 2023-01-01) held out of scope; prod lacks twelve CAA 2027 fee lines for wraps and sachets.",
+  "evidence": [
+   {
+    "claim": "HSC 109000(b): from 2023-01-01 no person may distribute, sell or offer for sale food packaging containing regulated PFAS (intentionally added with functional/technical effect, or >=100 ppm total organic fluorine); food packaging = nondurable package/component/food service ware 'comprised, in substantial part, of paper, paperboard, or other materials originally derived from plant fibers'. Added by Stats. 2021 ch. 503 (AB 1200), approved 2021-10-05.",
+    "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=109000",
+    "locator": "HSC 109000(a)(1),(a)(3),(b)"
+   },
+   {
+    "claim": "No 50 ppm step in 2027 appears in section 109000; only the single 100 ppm total organic fluorine test.",
+    "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=109000",
+    "locator": "HSC 109000(a)(3)(B)"
+   },
+   {
+    "claim": "CAA 2027 CA schedule base fees $/lb: kraft 0.02 (PF1N/PF1P), foil sheets 0.17 (M2), foil molded 0.11 (M3), PP film 0.27 (P21P/P22P), small plastic 0.19 (P47P), small paper 0.04/0.26 (PF16), multi-material laminate 0.17 (PF7P). Prod already holds PF17P 0.07 (id 38739), P41P 0.12 (38741), P23P 0.14 (38742), PF14N (38745), P38P, P43P, P44P, P15P, P16P and the three plastic-component add-on rows (38731-38733); the groups listed are absent.",
+    "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+    "locator": "pp. 2-5 'Total Base Fees' column"
+   },
+   {
+    "claim": "LA Ord. 187030 (2021) requires condiment packets and lids only on request; the city page gives the ordinance year only, no operative day, so prod 113093 effective date stays unverified.",
+    "source_url": "https://sanitation.lacity.gov/programs/disposable-foodware-accessories-request",
+    "locator": "'What to know'"
+   }
+  ],
+  "fix": {
+   "details": [
+    {
+     "bill_id": 81693,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packaging (nondurable paper, paperboard or plant-fibre packaging, wraps, liners, take-out containers) containing regulated PFAS (intentionally added, or >=100 ppm total organic fluorine); plastic-only and foil-only items outside; HSC 109000(b)",
+        "effective_date": "2023-01-01"
+       }
+      ]
+     },
+     "note": "Add HSC 109000 ban with plant-fibre material scope and 2023-01-01 date; 100 ppm TOF is the only numeric limit."
+    }
+   ],
+   "scope": [
+    {
+     "bill_id": 81693,
+     "ce_relevant": true,
+     "instrument_type": "chemical_restriction",
+     "note": "AB 1200 Stats. 2021 ch. 503 added HSC 109000: binding sales ban on PFAS in plant-fibre food packaging from 2023-01-01; also art. 2 cookware disclosure."
+    }
+   ],
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 81693,
+     "fields": {
+      "effective_date": "2023-01-01",
+      "status": "enacted",
+      "status_date": "2021-10-05"
+     },
+     "note": "Effective 2022-01-01 as an act; operative prohibition 2023-01-01."
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": 81693,
+     "deadline_type": "effective",
+     "deadline_date": "2023-01-01",
+     "description": "PFAS prohibition on plant-fibre food packaging applies (HSC 109000(b))",
+     "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=109000"
+    }
+   ],
+   "charges": [
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, kraft paper all forms, no plastic component (25_PF1N), per lb",
+     "materials": [
+      "paper"
+     ],
+     "product_scope": "Kraft/greaseproof paper wraps without plastic",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.02,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Variant without plastic component: no reuse/PPMF add-ons.",
+     "locator": "p. 3, 'Total Base Fees' column, row 25_PF1N"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, kraft paper all forms, with plastic component (25_PF1P), per lb",
+     "materials": [
+      "paper",
+      "plastic"
+     ],
+     "product_scope": "Kraft paper wraps with plastic component",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.02,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Plus reuse investment fee $0.03/lb and PPMF weight fee $0.26/lb of plastic component and PPMF component fee $0.001 per unit of plastic component (existing prod rows 38731-38733).",
+     "locator": "p. 3, 'Total Base Fees' column, row 25_PF1P"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, aluminum foil sheets, no plastic component (25_M2N), per lb",
+     "materials": [
+      "aluminium"
+     ],
+     "product_scope": "Foil wrap sheets",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.17,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Variant without plastic component: no reuse/PPMF add-ons.",
+     "locator": "p. 2, 'Total Base Fees' column, row 25_M2N"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, aluminum foil sheets, with plastic component (25_M2P), per lb",
+     "materials": [
+      "aluminium",
+      "plastic"
+     ],
+     "product_scope": "Foil wrap sheets with plastic component",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.17,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Plus reuse investment fee $0.03/lb and PPMF weight fee $0.26/lb of plastic component and PPMF component fee $0.001 per unit of plastic component (existing prod rows 38731-38733).",
+     "locator": "p. 2, 'Total Base Fees' column, row 25_M2P"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, aluminum foil molded containers, no plastic component (25_M3N), per lb",
+     "materials": [
+      "aluminium"
+     ],
+     "product_scope": "Foil molded containers",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.11,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Variant without plastic component: no reuse/PPMF add-ons.",
+     "locator": "p. 2, 'Total Base Fees' column, row 25_M3N"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, aluminum foil molded containers, with plastic component (25_M3P), per lb",
+     "materials": [
+      "aluminium",
+      "plastic"
+     ],
+     "product_scope": "Foil molded containers with plastic component",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.11,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Plus reuse investment fee $0.03/lb and PPMF weight fee $0.26/lb of plastic component and PPMF component fee $0.001 per unit of plastic component (existing prod rows 38731-38733).",
+     "locator": "p. 2, 'Total Base Fees' column, row 25_M3P"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, PP (#5) clear non-bag film (25_P21P), per lb",
+     "materials": [
+      "plastic"
+     ],
+     "product_scope": "PP film wraps, sachets",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.27,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Plus reuse investment fee $0.03/lb and PPMF weight fee $0.26/lb of plastic component and PPMF component fee $0.001 per unit of plastic component (existing prod rows 38731-38733).",
+     "locator": "p. 4, 'Total Base Fees' column, row 25_P21P"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, PP (#5) other flexible and film items (25_P22P), per lb",
+     "materials": [
+      "plastic"
+     ],
+     "product_scope": "PP flexible film, sachets",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.27,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Plus reuse investment fee $0.03/lb and PPMF weight fee $0.26/lb of plastic component and PPMF component fee $0.001 per unit of plastic component (existing prod rows 38731-38733).",
+     "locator": "p. 4, 'Total Base Fees' column, row 25_P22P"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, plastic small, two or more sides 2 in. or less (25_P47P), per lb",
+     "materials": [
+      "plastic"
+     ],
+     "product_scope": "Small plastic items (sachet-size)",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.19,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Plus reuse investment fee $0.03/lb and PPMF weight fee $0.26/lb of plastic component and PPMF component fee $0.001 per unit of plastic component (existing prod rows 38731-38733).",
+     "locator": "p. 5, 'Total Base Fees' column, row 25_P47P"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, paper/fiber small, two or more sides 2 in. or less, no plastic (25_PF16N), per lb",
+     "materials": [
+      "paper"
+     ],
+     "product_scope": "Small paper items (paper sachets)",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.04,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Variant without plastic component: no reuse/PPMF add-ons.",
+     "locator": "p. 4, 'Total Base Fees' column, row 25_PF16N"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, paper/fiber small, two or more sides 2 in. or less, with plastic (25_PF16P), per lb",
+     "materials": [
+      "paper",
+      "plastic"
+     ],
+     "product_scope": "Small paper items with plastic component",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.26,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Plus reuse investment fee $0.03/lb and PPMF weight fee $0.26/lb of plastic component and PPMF component fee $0.001 per unit of plastic component (existing prod rows 38731-38733).",
+     "locator": "p. 4, 'Total Base Fees' column, row 25_PF16P"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CA",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA California 2027 fee, paper/fiber multi-material laminate other forms, with plastic (25_PF7P), per lb",
+     "materials": [
+      "paper",
+      "plastic"
+     ],
+     "product_scope": "Laminated paper wraps",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.17,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CA-2027FeeSchedule_1126-1.pdf",
+     "conditions": "per lb. Base fee rate per lb of covered packaging. Plus reuse investment fee $0.03/lb and PPMF weight fee $0.26/lb of plastic component and PPMF component fee $0.001 per unit of plastic component (existing prod rows 38731-38733).",
+     "locator": "p. 3, 'Total Base Fees' column, row 25_PF7P"
+    }
+   ]
+  },
+  "_group": "w_us"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-CO",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "HB22-1345 (80222) contains a binding food-packaging PFAS ban from 2024-01-01 and should be in scope; prod already holds CAA CO 2027 kraft, polycoated, PP film, plastic laminate lines, so only foil, other laminates and small-format lines are missing.",
+  "evidence": [
+   {
+    "claim": "C.R.S. 25-15-604(1)(c): from 2024-01-01 no person shall sell, offer for sale, distribute for sale or for use food packaging containing intentionally added PFAS; food packaging defined in 25-15-603(10) as paper/paperboard/plant fibre packaging.",
+    "source_url": "https://leg.colorado.gov/bill_files/101769/download",
+    "locator": "HB22-1345 sec. 1, 25-15-603(10), 25-15-604(1)(c)"
+   },
+   {
+    "claim": "Already in prod (per tonne): kraft 0.09/lb = 198.42 (38403); polycoated paperboard 0.25 = 551.15 (38746); PP flexible 0.69 = 1521.19 (38405); plastic laminates 0.78 = 1719.60 (38407); HDPE/LDPE flexible 0.62 (38404); molded pulp 0.35 (38752); PP cups/lids 0.21 (38749); PS foam 2.09 (38750). Missing: aluminum foil 0.39, other paper laminates 0.36, paper small format 0.21, plastic small format 0.66.",
+    "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CO-2027DuesSchedule_1126.pdf",
+    "locator": "pp. 2-3 'Final Dues' column"
+   }
+  ],
+  "fix": {
+   "scope": [
+    {
+     "bill_id": 80222,
+     "ce_relevant": true,
+     "instrument_type": "chemical_restriction",
+     "note": "HB22-1345 C.R.S. 25-15-604(1)(c): binding PFAS ban on plant-fibre food packaging from 2024-01-01 (also carpets, fabric treatments, juvenile, oil and gas products)."
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 80222,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packaging (package or packaging component in direct food contact, composed in substantial part of paper, paperboard or plant fibres) with intentionally added PFAS; plastic-only packaging outside; C.R.S. 25-15-604(1)(c)",
+        "effective_date": "2024-01-01"
+       }
+      ]
+     },
+     "note": "No currently-unavoidable-use clause for food packaging found in HB22-1345 text."
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": 80222,
+     "deadline_type": "effective",
+     "deadline_date": "2024-01-01",
+     "description": "Sales ban on food packaging with intentionally added PFAS (C.R.S. 25-15-604(1)(c))",
+     "source_url": "https://leg.colorado.gov/bill_files/101769/download"
+    }
+   ],
+   "charges": [
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CO",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Colorado 2027 dues, aluminum foil and molded containers, per lb",
+     "materials": [
+      "aluminium"
+     ],
+     "product_scope": "Foil wraps and foil molded containers",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.39,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CO-2027DuesSchedule_1126.pdf",
+     "conditions": "per lb. Final dues $/lb (base 0.39, no malus or bonus). Type AML.",
+     "locator": "p. 2, 'Final Dues' column, row 'aluminum foil and molded containers'"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CO",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Colorado 2027 dues, other paper laminates, per lb",
+     "materials": [
+      "paper",
+      "plastic"
+     ],
+     "product_scope": "Laminated paper wraps",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.36,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CO-2027DuesSchedule_1126.pdf",
+     "conditions": "per lb. Final dues $/lb (base 0.36, no malus or bonus). Type AML.",
+     "locator": "p. 2, 'Final Dues' column, row 'other paper laminates'"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CO",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Colorado 2027 dues, paper small format, per lb",
+     "materials": [
+      "paper"
+     ],
+     "product_scope": "Small paper items (paper sachets)",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.21,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CO-2027DuesSchedule_1126.pdf",
+     "conditions": "per lb. Final dues $/lb (base 0.21). Type AML.",
+     "locator": "p. 2, 'Final Dues' column, row 'paper small format'"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-CO",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Colorado 2027 dues, plastic small format, per lb",
+     "materials": [
+      "plastic"
+     ],
+     "product_scope": "Small plastic items (sachets)",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.66,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/CO-2027DuesSchedule_1126.pdf",
+     "conditions": "per lb. Final dues $/lb (base 0.63 + detriments malus 0.03). Type N/C.",
+     "locator": "p. 3, 'Final Dues' column, row 'plastic small format'"
+    }
+   ]
+  },
+  "_group": "w_us"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-OR",
+  "kind": "error",
+  "verdict": "partly",
+  "summary": "OK note confirmed: SB 543 (83275) is in scope with the PFAS foodware clause; the '(2025)' label is wrong (2023 act, operative 2025-01-01); prod already holds most CAA OR 2027 lines, only foil, other laminates and small-format lines are missing.",
+  "evidence": [
+   {
+    "claim": "SB 543 (2023 Regular Session) s.4: no person may sell, offer for sale or distribute in or into Oregon a foodware container containing intentionally added PFAS; s.1(2) foodware container includes bowls, plates, cups, lids, clamshells or other items for serving or containing prepared food; s.7 operative 2025-01-01; s.6 penalty up to $500/day.",
+    "source_url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB543/Enrolled",
+    "locator": "ss. 1(2), 4, 6, 7"
+   },
+   {
+    "claim": "Prod 2027 rows already match CAA final rates: kraft 0.02 (38393), molded pulp 0.43 (38761), polycoated 0.34 (38753), PET thermoformed 0.29 (38754), PET lids 0.39 (38755), PP cups/trays 0.40 (38756), PP lids 0.13 (38757), PS foam 0.74 (38758), PP flexible 0.56 (38395), plastic laminates 0.56 (38397), PLA rigid 0.44. Missing: aluminum foil 0.11, other paper laminates 0.32, paper small format 0.15, plastic small format 0.78, small caps/lids 0.41.",
+    "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/OR-2027FeeSchedule_1126.pdf",
+    "locator": "pp. 2-3 'Final Fee Rate' column"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 83275,
+     "fields": {
+      "effective_date": "2025-01-01"
+     },
+     "note": "Sections 1-4 operative 2025-01-01 (s.7); bill record effective_date is blank. Bill is SB 543 (2023), not 2025."
+    }
+   ],
+   "charges": [
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-OR",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Oregon 2027 fee, aluminum foil and molded containers, per lb",
+     "materials": [
+      "aluminium"
+     ],
+     "product_scope": "Foil wraps and foil molded containers",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.11,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/OR-2027FeeSchedule_1126.pdf",
+     "conditions": "per lb. Final fee rate $/lb (base 0.18, reserve drawdown -0.07). Prod holds only the 2026 row 39059.",
+     "locator": "p. 2, 'Final Fee Rate' column, row 'aluminum foil and molded containers'"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-OR",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Oregon 2027 fee, other paper laminates, per lb",
+     "materials": [
+      "paper",
+      "plastic"
+     ],
+     "product_scope": "Laminated paper wraps",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.32,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/OR-2027FeeSchedule_1126.pdf",
+     "conditions": "per lb. Final fee rate $/lb (base 0.49, reserve drawdown -0.17).",
+     "locator": "p. 2, 'Final Fee Rate' column, row 'other paper laminates'"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-OR",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Oregon 2027 fee, paper small format, per lb",
+     "materials": [
+      "paper"
+     ],
+     "product_scope": "Small paper items (paper sachets)",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.15,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/OR-2027FeeSchedule_1126.pdf",
+     "conditions": "per lb. Final fee rate $/lb (base 0.27, reserve drawdown -0.12).",
+     "locator": "p. 2, 'Final Fee Rate' column, row 'paper small format'"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-OR",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Oregon 2027 fee, plastic small format, per lb",
+     "materials": [
+      "plastic"
+     ],
+     "product_scope": "Small plastic items (sachets)",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.78,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/OR-2027FeeSchedule_1126.pdf",
+     "conditions": "per lb. Final fee rate $/lb (base 0.91, reserve drawdown -0.13).",
+     "locator": "p. 3, 'Final Fee Rate' column, row 'plastic small format'"
+    },
+    {
+     "action": "add",
+     "id": null,
+     "jurisdiction": "US-OR",
+     "region": "US",
+     "category": "packaging",
+     "line_type": "pro_fee",
+     "label": "CAA Oregon 2027 fee, plastic small format, PE and PP caps and lids, HDPE package handles, per lb",
+     "materials": [
+      "plastic"
+     ],
+     "product_scope": "Small PE/PP caps and lids",
+     "payer": "producer",
+     "payee_name": "Circular Action Alliance",
+     "basis": "per_lb",
+     "amount": 0.41,
+     "currency": "USD",
+     "effective_from": "2027-01-01",
+     "effective_to": "2027-12-31",
+     "status": "scheduled",
+     "source_label": "Circular Action Alliance 2027 schedule (published 2026-10-01)",
+     "source_url": "https://circularactionalliance.org/wp-content/uploads/2026/11/OR-2027FeeSchedule_1126.pdf",
+     "conditions": "per lb. Final fee rate $/lb (base 0.41, no drawdown). Applies to small caps/lids; reporting line is the producer's choice.",
+     "locator": "p. 3, 'Final Fee Rate' column, row 'plastic small format, PE and PP caps and lids, HDPE package handles'"
+    }
+   ]
+  },
+  "_group": "w_us"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-RI",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "RI Toxic Packaging Reduction Act food-package PFAS ban is binding and effective 2025-01-01 (not 2024-01-01); the four enacted RI rows are held ce_relevant=false.",
+  "evidence": [
+   {
+    "claim": "R.I. Gen. Laws 23-18.13-4(d): 'Effective January 1, 2025, no food package to which PFAS have been intentionally introduced ... in any amount shall be offered for sale or for promotional purposes by its manufacturer or distributor in the state.' History: P.L. 2022 ch. 293/294 (eff. 2022-06-29), P.L. 2023 ch. 257/258, P.L. 2024 ch. 120/121 (eff. 2024-06-17).",
+    "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-18.13/23-18.13-4.htm",
+    "locator": "23-18.13-4(d) and history"
+   },
+   {
+    "claim": "Food packaging = any package or packaging component applied to or in direct contact with any food or beverage (all materials).",
+    "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-18.13/23-18.13-3.htm",
+    "locator": "23-18.13-3(4)"
+   }
+  ],
+  "fix": {
+   "scope": [
+    {
+     "bill_id": 79855,
+     "ce_relevant": true,
+     "instrument_type": "chemical_restriction",
+     "note": "Toxic Packaging Reduction Act amendments: 23-18.13-4(d) binding ban on PFAS in any food package, effective 2025-01-01 after 2024 delay."
+    },
+    {
+     "bill_id": 82989,
+     "ce_relevant": true,
+     "instrument_type": "chemical_restriction",
+     "note": "Toxic Packaging Reduction Act amendments: 23-18.13-4(d) binding ban on PFAS in any food package, effective 2025-01-01 after 2024 delay."
+    },
+    {
+     "bill_id": 82031,
+     "ce_relevant": true,
+     "instrument_type": "chemical_restriction",
+     "note": "Toxic Packaging Reduction Act amendments: 23-18.13-4(d) binding ban on PFAS in any food package, effective 2025-01-01 after 2024 delay."
+    },
+    {
+     "bill_id": 80317,
+     "ce_relevant": true,
+     "instrument_type": "chemical_restriction",
+     "note": "Toxic Packaging Reduction Act amendments: 23-18.13-4(d) binding ban on PFAS in any food package, effective 2025-01-01 after 2024 delay."
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 79855,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packages (any package or packaging component applied to or in direct contact with food or beverage, all materials) with intentionally introduced PFAS in any amount; R.I. Gen. Laws 23-18.13-4(d)",
+        "effective_date": "2025-01-01"
+       }
+      ]
+     },
+     "note": "2024 delay act (P.L. 2024 ch. 120/121) moved date from 2024-01-01 to 2025-01-01."
+    },
+    {
+     "bill_id": 82031,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packages with intentionally introduced PFAS in any amount (original 2022 act date 2024-01-01 superseded; now 2025-01-01)",
+        "effective_date": "2025-01-01"
+       }
+      ]
+     },
+     "note": "Summary saying 2024-01-01 is outdated: 23-18.13-4(d) now reads 'Effective January 1, 2025'."
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": 79855,
+     "deadline_type": "effective",
+     "deadline_date": "2025-01-01",
+     "description": "PFAS ban on food packages (23-18.13-4(d))",
+     "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-18.13/23-18.13-4.htm"
+    }
+   ]
+  },
+  "_group": "w_us"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-VT",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "VT food-package PFAS ban now sits at 9 V.S.A. 2494x (eff. 2026-01-01, adding ortho-phthalates); the original 18 V.S.A. 1673 (Act 36 of 2021, eff. 2023-07-01) is repealed. Rows 72405 and 81835 should be in scope; 80623 not verified.",
+  "evidence": [
+   {
+    "claim": "9 V.S.A. 2494x(a): a manufacturer shall not manufacture, sell, offer for sale, distribute for sale or distribute for use in Vermont a food package to which PFAS have been intentionally added and are present in any amount; (c) same for ortho-phthalates; (Added 2023, No. 131 (Adj. Sess.), s.7, eff. Jan. 1, 2026).",
+    "source_url": "https://legislature.vermont.gov/statutes/section/09/063/02494x",
+    "locator": "2494x(a),(c)"
+   },
+   {
+    "claim": "18 V.S.A. 1673 repealed by 2023 No. 131 (Adj. Sess.) s.10 eff. 2026-01-01; it was added by 2021 No. 36 s.2 eff. 2023-07-01.",
+    "source_url": "https://legislature.vermont.gov/statutes/section/18/033A/01673",
+    "locator": "1673 note"
+   },
+   {
+    "claim": "Act 36 (S.20) food packaging section takes effect 2023-07-01; signed 2021-05-18.",
+    "source_url": "https://legislature.vermont.gov/Documents/2022/Docs/ACTS/ACT036/ACT036%20As%20Enacted.pdf",
+    "locator": "Sec. 6"
+   }
+  ],
+  "fix": {
+   "scope": [
+    {
+     "bill_id": 72405,
+     "ce_relevant": true,
+     "instrument_type": "chemical_restriction",
+     "note": "2023 No. 131 (Adj. Sess.) (S.25): 9 V.S.A. 2494w-2494x food-package PFAS and ortho-phthalate ban eff. 2026-01-01."
+    },
+    {
+     "bill_id": 81835,
+     "ce_relevant": true,
+     "instrument_type": "chemical_restriction",
+     "note": "2021 Act 36 (S.20): original food-package PFAS ban eff. 2023-07-01; 18 V.S.A. 1671-1673 repealed 2026-01-01 and replaced by 9 V.S.A. 2494w-x."
+    }
+   ],
+   "details": [
+    {
+     "bill_id": 72405,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packages (any package or packaging component intended for direct food contact, all materials) with intentionally added PFAS in any amount, or ortho-phthalates in inks, coatings, adhesives, plasticizers etc.; 9 V.S.A. 2494x(a),(c)",
+        "effective_date": "2026-01-01"
+       }
+      ]
+     },
+     "note": "Sale of used products exempt (2494x(d)). Bisphenols only by rule."
+    },
+    {
+     "bill_id": 81835,
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packages with intentionally added PFAS in any amount (18 V.S.A. 1673; repealed 2026-01-01, now 9 V.S.A. 2494x)",
+        "effective_date": "2023-07-01"
+       }
+      ]
+     },
+     "note": "Act 36 sec. 6 effective-date clause."
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": 72405,
+     "deadline_type": "effective",
+     "deadline_date": "2026-01-01",
+     "description": "9 V.S.A. 2494x PFAS and ortho-phthalate food-package ban",
+     "source_url": "https://legislature.vermont.gov/statutes/section/09/063/02494x"
+    }
+   ]
+  },
+  "_group": "w_us"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-MA",
+  "kind": "error",
+  "verdict": "confirmed",
+  "summary": "Prod 80099 (SD2403/S.1504) is wrongly passed_chamber: S.1504 was only referred to Public Health (2025-02-27); a new draft S.3034 was reported 2026-04-02 and sent to Senate Ways and Means; nothing has passed. S.3034 sec. 5T would ban PFAS in food packaging (all materials) but is pending.",
+  "evidence": [
+   {
+    "claim": "S.1504 history: 2/27/2025 referred to Public Health; 4/2/2026 accompanied a new draft, see S3034. No chamber passage.",
+    "source_url": "https://malegislature.gov/Bills/194/S1504",
+    "locator": "Bill History"
+   },
+   {
+    "claim": "S.3034: 4/2/2026 reported favorably, referred to Senate Ways and Means; section 5T 'Food packaging': no manufacturer, distributor, wholesaler or retailer shall sell food packaging with intentionally added PFAS in any amount.",
+    "source_url": "https://malegislature.gov/Bills/194/S3034",
+    "locator": "Bill History; text lines 381-417 sec. 5T"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 80099,
+     "fields": {
+      "status": "in_committee",
+      "status_date": "2026-04-02"
+     },
+     "note": "Not passed any chamber; successor draft S.3034 pending in Senate Ways and Means."
+    }
+   ]
+  },
+  "_group": "w_us"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-NH",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "RSA 149-M:64, IV(e) (HB 1649, 2024 ch. 349, eff. 2024-08-02) bans PFAS-added food packaging and containers from 2027-01-01; absent from prod (prod holds only the introduced HB 465-line bills and the ski-wax law).",
+  "evidence": [
+   {
+    "claim": "RSA 149-M:64, IV: On January 1, 2027 PFAS-added consumer products incl. '(e) Food packaging and containers' prohibited from sale/distribution; II(b)(1) exempts products with at least 85 percent recycled content. Source: 2024, 349:1, eff. Aug. 2, 2024; amended 2025, 19:1 (eff. 2025-07-13) and 2026, 298:3 (eff. 2026-07-10).",
+    "source_url": "https://gc.nh.gov/rsa/html/X/149-M/149-M-64.htm",
+    "locator": "149-M:64 I(i), II(b), IV(e), Source line"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "NH",
+     "title": "Consumer Products; Per- and Polyfluoroalkyl Substance Use Restricted (HB 1649, 2024)",
+     "bill_number": "HB 1649 (Laws 2024 ch. 349)",
+     "status": "enacted",
+     "status_date": "2024-08-02",
+     "effective_date": "2027-01-01",
+     "source_url": "https://gc.nh.gov/rsa/html/X/149-M/149-M-64.htm",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "RSA 149-M:64; food packaging ban IV(e) from 2027-01-01. 2024-08-02 is the chapter effective date from the Source line; signing date not retrieved; HB number comes from the sweep."
+    }
+   ],
+   "details": [
+    {
+     "bill_id": "HB 1649 (Laws 2024 ch. 349)",
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packaging and containers (container applied to or providing a means to market, protect, handle, deliver, serve, contain or store food or beverage, incl. cups, wrappers, bags, rigid foil trays; all materials) with intentionally added PFAS; exempt: >=85% recycled content, pre-ban stock",
+        "effective_date": "2027-01-01"
+       }
+      ]
+     },
+     "note": "RSA 149-M:64 IV(e), II(b)."
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": "HB 1649 (Laws 2024 ch. 349)",
+     "deadline_type": "effective",
+     "deadline_date": "2027-01-01",
+     "description": "Ban on sale of PFAS-added food packaging and containers (RSA 149-M:64, IV(e))",
+     "source_url": "https://gc.nh.gov/rsa/html/X/149-M/149-M-64.htm"
+    }
+   ]
+  },
+  "_group": "w_us"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-NM",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "NM HB 212 (PFAS Protection Act, 2025) bans manufacturers selling food packaging with intentionally added PFAS from 2027-01-01; absent from prod.",
+  "evidence": [
+   {
+    "claim": "HB 212 sec. 3(B)(2): beginning January 1, 2027 a manufacturer shall not sell, offer for sale, distribute or distribute for sale in this state food packaging containing intentionally added PFAS; sec. 2(M) food packaging definition; sec. 3(A) exemptions (16, incl. fluoropolymers, rule-designated currently unavoidable uses); sec. 7 civil penalty up to $15,000 (plus $25,000/day for non-compliance with an order).",
+    "source_url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/HB0212.pdf",
+    "locator": "ss. 2(M), 3(A),(B)(2), 7"
+   }
+  ],
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "NM",
+     "title": "Per- and Poly-Fluoroalkyl Substances Protection Act",
+     "bill_number": "HB 212 (2025)",
+     "status": "enacted",
+     "status_date": "2025-04-08",
+     "effective_date": "2027-01-01",
+     "source_url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/HB0212.pdf",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "Signing date 2025-04-08 from the sweep; not re-verified (final text carries none). Food packaging ban sec. 3(B)(2) from 2027-01-01."
+    }
+   ],
+   "details": [
+    {
+     "bill_id": "HB 212 (2025)",
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packaging (container, unit package, intermediate package or shipping container applied to or providing a means to market, protect, handle, deliver, serve, contain or store food or beverage; all materials) with intentionally added PFAS; fluoropolymer and rule-designated currently unavoidable uses exempt",
+        "effective_date": "2027-01-01"
+       }
+      ]
+     },
+     "note": "HB 212 sec. 3(B)(2)."
+    }
+   ],
+   "deadlines": [
+    {
+     "bill_id": "HB 212 (2025)",
+     "deadline_type": "effective",
+     "deadline_date": "2027-01-01",
+     "description": "Ban on sale of food packaging with intentionally added PFAS (HB 212 sec. 3(B)(2))",
+     "source_url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/HB0212.pdf"
+    }
+   ]
+  },
+  "_group": "w_us"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-CT",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "22a-255i(e): no food package with intentionally introduced PFAS in any amount offered for sale 'not later than December 31, 2023'.",
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "CT",
+     "title": "An Act Concerning the Use of Perfluoroalkyl or Polyfluoroalkyl Substances in Class B Firefighting Foam (Public Act 21-191, SB 837; also amends Toxics in Packaging for food packages)",
+     "bill_number": "Public Act 21-191 (Substitute SB 837)",
+     "status": "enacted",
+     "status_date": "2021-07-13",
+     "effective_date": "2021-10-01",
+     "source_url": "https://www.cga.ct.gov/2021/ACT/PA/PDF/2021PA-00191-R00SB-00837-PA.PDF",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "22a-255i(e): no food package with intentionally introduced PFAS in any amount offered for sale 'not later than December 31, 2023'."
+    }
+   ],
+   "deadlines": [
+    {
+     "deadline_type": "compliance",
+     "deadline_date": "2023-12-31",
+     "description": "PFAS ban on food packages (C.G.S. 22a-255i(e))",
+     "source_url": "https://www.cga.ct.gov/2021/ACT/PA/PDF/2021PA-00191-R00SB-00837-PA.PDF",
+     "bill_id": "Public Act 21-191 (Substitute SB 837)"
+    }
+   ],
+   "details": [
+    {
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packages (any package or packaging component applied to or in direct contact with any food or beverage; all materials) with intentionally introduced PFAS in any amount",
+        "effective_date": "2023-12-31"
+       }
+      ]
+     },
+     "bill_id": "Public Act 21-191 (Substitute SB 837)",
+     "note": "Definition quote verbatim (minus quotation marks around the term); act approved 2021-07-13; not in prod, so add it. The act's caption names firefighting foam only."
+    }
+   ]
+  },
+  "_group": "w_us_checks"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-MD",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Food package PFAS ban 9-1902(d) from 2024-01-01; plant-fibre packages only; also rugs/carpets and firefighting foam. Title paraphrased; confirm against the chapter caption.",
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "MD",
+     "title": "Environment - PFAS Chemicals - Prohibitions (HB 275, 2022 Ch. 138)",
+     "bill_number": "HB 275 (2022 Ch. 138)",
+     "status": "enacted",
+     "status_date": "2022-04-21",
+     "effective_date": "2024-01-01",
+     "source_url": "https://mgaleg.maryland.gov/2022rs/Chapters_noln/CH_138_hb0275e.pdf",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "Food package PFAS ban 9-1902(d) from 2024-01-01; plant-fibre packages only; also rugs/carpets and firefighting foam. Title paraphrased; confirm against the chapter caption."
+    }
+   ],
+   "deadlines": [
+    {
+     "deadline_type": "effective",
+     "deadline_date": "2024-01-01",
+     "description": "PFAS ban on plant-fibre food packages (Environment 9-1902(d))",
+     "source_url": "https://mgaleg.maryland.gov/2022rs/Chapters_noln/CH_138_hb0275e.pdf",
+     "bill_id": "HB 275 (2022 Ch. 138)"
+    }
+   ],
+   "details": [
+    {
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food package or food packaging component designed and intended for direct food contact, composed in substantial part of paper, paperboard or plant fibres (wrap, cup, tray, bag etc.), with intentionally added PFAS; plastic-only packaging outside",
+        "effective_date": "2024-01-01"
+       }
+      ]
+     },
+     "bill_id": "HB 275 (2022 Ch. 138)",
+     "note": "Quote was not verbatim (term quoted differently and the clause continues 'INCLUDING:'); date 2024-01-01 and plant-fibre scope confirmed; the 30-day certificate goes to the Department."
+    }
+   ]
+  },
+  "_group": "w_us_checks"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-ME",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Authorizes DEP rule banning PFAS in food packages; ch. 80 sec. 5 applies from 2026-05-25 (effective date here is that rule prohibition date).",
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "ME",
+     "title": "An Act To Protect the Environment and Public Health by Further Reducing Toxic Chemicals in Packaging (LD 1433, PL 2019 c. 277)",
+     "bill_number": "LD 1433 (PL 2019 c. 277)",
+     "status": "enacted",
+     "status_date": "2019-06-13",
+     "effective_date": "2026-05-25",
+     "source_url": "https://legislature.maine.gov/legis/bills/bills_129th/chapters/PUBLIC277.asp",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "Authorizes DEP rule banning PFAS in food packages; ch. 80 sec. 5 applies from 2026-05-25 (effective date here is that rule prohibition date)."
+    }
+   ],
+   "deadlines": [
+    {
+     "deadline_type": "effective",
+     "deadline_date": "2026-05-25",
+     "description": "PFAS ban on plant-fibre food packages listed in ch. 80 sec. 5",
+     "source_url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/096c080-2024-100-20-AMD-.docx",
+     "bill_id": "LD 1433 (PL 2019 c. 277)"
+    }
+   ],
+   "details": [
+    {
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Plant-fibre food packaging (wraps and liners, bowls incl. portion cups, open-top containers incl. cups, bags and sleeves, closed containers, flat serviceware, food boats, pizza boxes, plates) with PFAS intentionally introduced above incidental presence; food makers under $1B sales exempt",
+        "effective_date": "2026-05-25"
+       }
+      ]
+     },
+     "bill_id": "LD 1433 (PL 2019 c. 277)",
+     "note": "Primary rule text read (rule .docx on the SOS host with a browser user-agent; DEP page for the 2026-05-25 date); the covered-package list is settled and excludes lids and sachets as named items. maine.gov/dep pages 403 to the default fetcher but open with a browser user-agent."
+    }
+   ]
+  },
+  "_group": "w_us_checks"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-HI",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Prod 80590 is HB 1644 (2022) still 'introduced'; it is Act 152, approved 2022-06-27, effective 2022-07-01; the food packaging prohibition applies from 2024-12-31.",
+  "fix": {
+   "bills": [
+    {
+     "action": "update",
+     "bill_id": 80590,
+     "fields": {
+      "bill_number": "HB 1644 (2022) / Act 152",
+      "status": "enacted",
+      "status_date": "2022-06-27",
+      "effective_date": "2024-12-31",
+      "ce_relevant": true,
+      "instrument_type": "chemical_restriction"
+     },
+     "note": "Prod 80590 is HB 1644 (2022) still 'introduced'; it is Act 152, approved 2022-06-27, effective 2022-07-01; the food packaging prohibition applies from 2024-12-31."
+    }
+   ],
+   "deadlines": [
+    {
+     "deadline_type": "effective",
+     "deadline_date": "2024-12-31",
+     "description": "PFAS ban on wraps and liners, plates, food boats, pizza boxes (HRS 321-602)",
+     "source_url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0321/HRS_0321-0602.htm",
+     "bill_id": 80590
+    }
+   ],
+   "details": [
+    {
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Wraps and liners, plates, food boats and pizza boxes of paper, paperboard or plant-fibre food packaging with PFAS intentionally introduced in any amount (dip cups, lids, sachets not named)",
+        "effective_date": "2024-12-31"
+       }
+      ]
+     },
+     "bill_id": 80590,
+     "note": "Quote verbatim; material scope is plant fibre per 321-601; Act 152 = HB 1644 (prod 80590, wrongly 'introduced'); SB 3000/2427/683 rows are other bills and were not read."
+    }
+   ]
+  },
+  "_group": "w_us_checks"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-MN",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "Signed by the governor 2021-06-29 per the session law page; House file number not shown there. Section effective 2024-01-01.",
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "MN",
+     "title": "Food packaging; PFAS (Minn. Stat. 325F.075; 1st Special Session 2021 Ch. 6, art. 2, s. 105)",
+     "bill_number": "1Sp2021 c 6 art 2 s 105",
+     "status": "enacted",
+     "status_date": "2021-06-29",
+     "effective_date": "2024-01-01",
+     "source_url": "https://www.revisor.mn.gov/laws/2021/1/Session+Law/Chapter/6/",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "Signed by the governor 2021-06-29 per the session law page; House file number not shown there. Section effective 2024-01-01."
+    }
+   ],
+   "deadlines": [
+    {
+     "deadline_type": "effective",
+     "deadline_date": "2024-01-01",
+     "description": "PFAS ban on food packages (Minn. Stat. 325F.075)",
+     "source_url": "https://www.revisor.mn.gov/laws/2021/1/Session+Law/Chapter/6/",
+     "bill_id": "1Sp2021 c 6 art 2 s 105"
+    }
+   ],
+   "details": [
+    {
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food package (container applied to or providing a means to market, protect, handle, deliver, serve, contain or store food or beverage, incl. cups, plates, bowls, wrappers and wrapping films, bags, rigid foil trays, closures; all materials) containing intentionally added PFAS",
+        "effective_date": "2024-01-01"
+       }
+      ]
+     },
+     "bill_id": "1Sp2021 c 6 art 2 s 105",
+     "note": "Quote verbatim; the 2024-01-01 date is in the session law effective-date clause, not on the statute page."
+    }
+   ]
+  },
+  "_group": "w_us_checks"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-WA",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "RCW 70A.222.070: PFAS ban in plant-fibre food packaging effective on Ecology determinations: wraps, plates, food boats, pizza boxes 2023-02-01; bags/sleeves, bowls, flat serviceware, open-top and closed containers 2024-05-01.",
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "WA",
+     "title": "Food packaging, perfluorinated chemicals (ESHB 2658, Laws 2018 ch. 138)",
+     "bill_number": "ESHB 2658 (Laws of 2018 ch. 138)",
+     "status": "enacted",
+     "status_date": "2018-03-21",
+     "effective_date": "2018-06-07",
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2017-18/Pdf/Bills/Session%20Laws/House/2658-S.SL.pdf",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "RCW 70A.222.070: PFAS ban in plant-fibre food packaging effective on Ecology determinations: wraps, plates, food boats, pizza boxes 2023-02-01; bags/sleeves, bowls, flat serviceware, open-top and closed containers 2024-05-01."
+    }
+   ],
+   "deadlines": [
+    {
+     "deadline_type": "effective",
+     "deadline_date": "2023-02-01",
+     "description": "Phase 1 PFAS ban: wraps, plates, food boats, pizza boxes",
+     "source_url": "https://ecology.wa.gov/waste-toxics/reducing-toxic-chemicals/addressing-priority-toxic-chemicals/pfas/food-packaging",
+     "bill_id": "ESHB 2658 (Laws of 2018 ch. 138)"
+    }
+   ]
+  },
+  "_group": "w_us_checks"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-NY",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "ECL 37-0209; plant-fibre packaging only; Title 2 exemptions do not apply. Signing date read from the Senate actions list via a page summarizer: confirm.",
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "NY",
+     "title": "Prohibits the use of PFAS in food packaging (S8817, Chapter 307 of 2020)",
+     "bill_number": "S8817 (L.2020 ch. 307)",
+     "status": "enacted",
+     "status_date": "2020-12-02",
+     "effective_date": "2022-12-31",
+     "source_url": "https://www.nysenate.gov/legislation/bills/2019/S8817",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "ECL 37-0209; plant-fibre packaging only; Title 2 exemptions do not apply. Signing date read from the Senate actions list via a page summarizer: confirm."
+    }
+   ],
+   "deadlines": [
+    {
+     "deadline_type": "effective",
+     "deadline_date": "2022-12-31",
+     "description": "PFAS ban on plant-fibre food packaging (ECL 37-0209(1))",
+     "source_url": "https://www.nysenate.gov/legislation/bills/2019/S8817",
+     "bill_id": "S8817 (L.2020 ch. 307)"
+    }
+   ],
+   "details": [
+    {
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packaging (package or component intended for direct food contact, composed in substantial part of paper, paperboard or plant fibres, e.g. sandwich wrappers, soup cups) with intentionally added PFAS",
+        "effective_date": "2022-12-31"
+       }
+      ]
+     },
+     "bill_id": "S8817 (L.2020 ch. 307)",
+     "note": "Primary text is the bill (S8817); DEC's 'mainly' wording differs; date confirmed; not in prod."
+    }
+   ]
+  },
+  "_group": "w_us_checks"
+ },
+ {
+  "dive": "wraps_dips",
+  "key": "US-NJ",
+  "kind": "missing",
+  "verdict": "confirmed",
+  "summary": "s.6 food packaging ban two years after effective date (act effective immediately); trace-quantity carve-out s.6(b).",
+  "fix": {
+   "bills": [
+    {
+     "action": "add",
+     "region": "US",
+     "state": "NJ",
+     "title": "Protecting Against Forever Chemicals Act (P.L. 2025, c.202; S1042)",
+     "bill_number": "S1042 (P.L. 2025 c.202)",
+     "status": "enacted",
+     "status_date": "2026-01-12",
+     "effective_date": "2028-01-12",
+     "source_url": "https://pub.njleg.gov/bills/2024/PL25/202_.HTM",
+     "instrument_type": "chemical_restriction",
+     "ce_relevant": true,
+     "note": "s.6 food packaging ban two years after effective date (act effective immediately); trace-quantity carve-out s.6(b)."
+    }
+   ],
+   "deadlines": [
+    {
+     "deadline_type": "effective",
+     "deadline_date": "2028-01-12",
+     "description": "Ban on sale of plant-fibre food packaging with intentionally added PFAS (N.J.S.A. 56:3-58)",
+     "source_url": "https://pub.njleg.gov/bills/2024/PL25/202_.HTM",
+     "bill_id": "S1042 (P.L. 2025 c.202)"
+    }
+   ],
+   "details": [
+    {
+     "bans_restrictions": {
+      "items": [
+       {
+        "type": "material_restriction",
+        "target": "Food packaging (nondurable package, component or food service ware composed in substantial part of paper, paperboard or plant fibres; incl. wrappers, liners, take-out containers) with intentionally added PFAS; technically unavoidable trace quantities allowed",
+        "effective_date": "2028-01-12"
+       }
+      ]
+     },
+     "bill_id": "S1042 (P.L. 2025 c.202)",
+     "note": "Chaptered law found (the sweep read the committee reprint); approved 2026-01-12, ban 2028-01-12; quote now the full definition of the enacted text. Prod NJ row 80041 is only a study bill."
+    }
+   ]
+  },
+  "_group": "w_us_checks"
+ }
+]

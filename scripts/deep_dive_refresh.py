@@ -190,7 +190,11 @@ def stamp(dive: str, groups: str):
                     ru["source_url"], ru["source_kind"] = c["primary_url"], "law"
                 ru["verification"] = entry(c, group)
             elif kind == "scope":
-                sc = r.setdefault("scope", {}) or {}
+                sc = r.get("scope")
+                if not isinstance(sc, dict):   # sweep schemas use "scope": "v1" as a version marker
+                    if sc:
+                        r["scope_version"] = sc
+                    sc = {}
                 r["scope"] = sc
                 e = entry(c, group)
                 if status == "corrected":

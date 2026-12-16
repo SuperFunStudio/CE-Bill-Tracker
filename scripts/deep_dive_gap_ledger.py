@@ -148,7 +148,8 @@ add(Gap("transit", "error", "SE", "NPA household wood SEK 15.70 from Apr 1, 2026
         "select 1 from producer_charge where jurisdiction='SE' and label='NPA fee, wood, per kg' and effective_from='2026-04-01' "
         "and source_url like '%npa.se%'"))
 add(Gap("transit", "error", "ES", "Spain plastic tax line cites Ley 7/2022 (BOE-A-2022-5809), from Jan 1, 2023",
-        "select 1 from producer_charge where jurisdiction='ES' and label='Plastic packaging tax, non-recycled plastic, per kg' "
+        "select 1 from producer_charge where jurisdiction='ES' and label in ('Plastic packaging tax, non-recycled plastic, per kg', "
+        "'Ley 7/2022 special tax on non-reusable plastic packaging, per kg non-recycled plastic') "
         "and source_url like '%BOE-A-2022-5809%' and effective_from='2023-01-01'"))
 add(Gap("transit", "error", "UK", "UK Plastic Packaging Tax line dated 2026/27 (HMRC source)",
         "select 1 from producer_charge where jurisdiction='UK' and label='Plastic packaging tax, per tonne' and program_year=2026 "
@@ -204,7 +205,7 @@ def _sweep_items():
                         blocking=False))
                 continue
             # Either dive's tag counts: a bill fix shared by two dives is applied once, under the first item.
-            tag = f"deep dive [a-z]+ {it['key']} ({batch})".replace("(", "\\\\(").replace(")", "\\\\)")
+            tag = f"deep dive [a-z_]+ {it['key']} ({batch})".replace("(", "\\\\(").replace(")", "\\\\)")
             fx = it.get("fix") or {}
             # A verified item with no fix: the claim was false, only planned (NL 2027 changes), or its fix is
             # carried by another item (UK-WALES under UK). Nothing can be checked in prod, so it is closed.
@@ -218,13 +219,29 @@ def _sweep_items():
                       f"'$[*] ? (@.note like_regex \"{tag}\")'",
                       f"select 1 from producer_charge where jurisdiction='{jur}' and reviewed_by='deep_dive_fix_{batch}'"]
             if labels:
-                checks.append("select 1 from producer_charge where label in (" + ",".join(f"'{l}'" for l in labels[:40]) + ")")
+                # The loader cuts labels over 120 chars to 117 + "...", so match on a prefix.
+                checks.append("select 1 from producer_charge where " + " or ".join(
+                    f"label like '{l[:100].replace('%', '').replace('_', '#_')}%' escape '#'" for l in labels[:40]))
             # Charge updates: a later batch re-verifying the same row overwrites reviewed_by (GR 242: fixed by
             # 2026-12-09, re-checked by 2026-12-10-cups2), so any deep-dive review of the row closes the item.
             upd_ids = [int(c["id"]) for c in fx.get("charges") or [] if c.get("action") in ("update", "expire") and c.get("id")]
             if upd_ids:
                 checks.append(f"select 1 from producer_charge where id in ({','.join(map(str, upd_ids))}) "
                               f"and reviewed_by like 'deep\\_dive\\_fix\\_%'")
+            # The fee loader re-numbers rows, so a label edit is also closed by a row now carrying the new label.
+            for c in fx.get("charges") or []:
+                if c.get("action") == "update" and (c.get("label") or (c.get("fields") or {}).get("label")):
+                    lab = (c.get("label") or c["fields"]["label"])[:120].replace("'", "''")
+                    cj = (c.get("jurisdiction") or it["key"]).replace("'", "''")
+                    checks.append(f"select 1 from producer_charge where (jurisdiction='{cj}' or jurisdiction like '{cj}-%') "
+                                  f"and label='{lab}'")
+            # A bill update applied under another item of the batch (shared fix): closed once prod has the values.
+            for bu in fx.get("bills") or []:
+                if bu.get("action") == "update" and bu.get("fields"):
+                    conds = " and ".join(f"{k}::text='{str(v).lower() if isinstance(v, bool) else v}'"
+                                         for k, v in bu["fields"].items() if k in ("state", "status", "ce_relevant"))
+                    if conds:
+                        checks.append(f"select 1 from bills where id={int(bu['bill_id'])} and {conds}")
             # Source-citation items (dive "fees"): closed once the region's fee program cites a primary source.
             if it.get("fee_program"):
                 checks.append(f"select 1 from fee_program where jurisdiction='{jur}' and category='packaging' "

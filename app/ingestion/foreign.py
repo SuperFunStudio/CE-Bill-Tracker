@@ -32,6 +32,7 @@ import ssl
 import zipfile
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from pathlib import Path
 from urllib.parse import quote
 
 import httpx
@@ -6095,6 +6096,23 @@ FOREIGN_CLIENTS: dict[str, type[ForeignSourceClient]] = {
     "BE_WAL": BelgiumWalloniaFaolexClient,
 }
 
+EXTRA_SEEDS_DIR = Path(__file__).resolve().parents[2] / "data" / "foreign_seeds"
+
+
+def extra_seeds(key: str) -> list[dict]:
+    """Seeds for registry key `key` from data/foreign_seeds/<key>.json: [{"id", "en", "from"?}, ...].
+    Written by scripts/deep_dive_seed_candidates.py --write after each id test-fetched through the adapter."""
+    f = EXTRA_SEEDS_DIR / f"{key}.json"
+    if not f.exists():
+        return []
+    try:
+        rows = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError as e:
+        log.warning("extra_seeds_unreadable", key=key, error=str(e))
+        return []
+    return [r for r in rows if isinstance(r, dict) and r.get("id")]
+
+
 # Outcomes a tracked bill can't move on from, so the tracks_status refresh stops re-fetching it.
 # "failed" is NOT final: an archived Brazilian bill can be unarchived when a new legislature opens.
 FINAL_STATUSES = ("enacted", "vetoed", "repealed")
@@ -6139,6 +6157,10 @@ async def sync_foreign(
 
     async with client_cls() as client:
         candidates = await client.discover()
+        # Seeds verified from deep-dive citations (scripts/deep_dive_seed_candidates.py) live in a data file
+        # per registry key, so a dive can add laws without editing this module.
+        seen = {sid for sid, _ in candidates}
+        candidates += [(s["id"], s.get("en", "")) for s in extra_seeds(region) if s["id"] not in seen]
         # Before the only_new filter: zero here means discovery itself came back empty (source down
         # or changed shape), which a quiet week with nothing new can't be told apart from otherwise.
         found = len(candidates)

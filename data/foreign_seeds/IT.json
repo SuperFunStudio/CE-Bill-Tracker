@@ -1,0 +1,19 @@
+[
+ {
+  "id": "legge:2019-12-27;160",
+  "en": "Plastic tax on single-use plastic articles (MACSI)",
+  "from": [
+   "bags",
+   "cups",
+   "transit",
+   "wraps_dips"
+  ]
+ },
+ {
+  "id": "decreto.legge:2019-10-14;111",
+  "en": "Customers may use their own containers (bulk sale)",
+  "from": [
+   "cups"
+  ]
+ }
+]

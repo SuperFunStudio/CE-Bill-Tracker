@@ -46,6 +46,8 @@ portal, or the same fact from an earlier dive.
   dive reruns it (`venv/Scripts/python.exe scripts/deep_dive_adapter_backlog.py`). That regenerates
   `docs/deep-dive-adapter-backlog.md`: what to fix, which seeds to add and which adapters to build next, ranked by
   what the dives needed.
+- Seeds are not added by hand any more: once the page is approved, step 9 turns the dive's cited laws into
+  adapter seeds (`scripts/deep_dive_seed_candidates.py`).
 
 **Lint before the page build.** Run `python scripts/deep_dive_lint.py --dive <dive> --compare <other packaging
 dives>`. It flags:
@@ -237,5 +239,29 @@ law-API clients (`docs/deep-dive-law-apis.md`). Then hand what's left to the fou
    overflow and nav checks.
 4. Whatever is still unreachable goes on a short manual-search list for the founder
    (cups: `tmp/deep_dive/cups3/MANUAL_SEARCH.md`).
+
+## 9. Once the page is approved for the live site: turn the dive's laws into adapter seeds
+
+Run this after the founder approves the page to go live, so the laws the dive relied on keep refreshing
+through the law adapters instead of sitting in the research doc:
+
+```
+venv/Scripts/python.exe scripts/deep_dive_seed_candidates.py --dive <dive> --dsn <prod DSN>            # plan
+venv/Scripts/python.exe scripts/deep_dive_seed_candidates.py --dive <dive> --fetch --write --dsn <prod DSN>
+venv/Scripts/python.exe scripts/ingest_foreign.py --region <KEY> --only-new --dsn <prod DSN>          # per adapter
+```
+
+- It reads every law the dive cited, works out the adapter id from the URL, and skips what an adapter already
+  seeds or prod already holds. It also skips a law that prod holds under another id, matched on the source
+  URL: usually a row the dive's own fixes added (`dd:` id). Those are listed with "same law already in the DB";
+  merge one into the adapter's id only if it should refresh (as done for B.C. Reg. 254/2023 and Ley 21.368).
+- It test-fetches each new id through the real adapter. `--write` saves only the ones that fetched, to
+  `data/foreign_seeds/<KEY>.json`, which `sync_foreign` merges into discovery. No edit to `foreign.py`.
+- Citations it can't turn into an id go to `data/deep_dives/needs_id.json`: the work list for a
+  Claude-in-Chrome id lookup. Add a resolver to `RESOLVERS` in the script when a portal's URLs carry the id.
+- Then rerun `scripts/deep_dive_adapter_backlog.py` (step "Keeping what you find").
+
+Ordering with step 4: `apply_deep_dive_fixes.py` now matches a law already in prod (same region, same source
+URL or law number) before adding a `dd:` row, so running seeds first and fixes second doesn't duplicate either.
 
 This closed 41 cups rows and 20 of 24 transit rows.

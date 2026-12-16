@@ -1,0 +1,2922 @@
+[
+ {
+  "jurisdiction": "AU",
+  "adapter": "AU",
+  "dive": "bags",
+  "name": "Used Packaging Materials NEPM / Australian Packaging Covenant",
+  "citation": "F2011L02093",
+  "url": "https://legislation.gov.au/F2011L02093/asmade/2005-07-15/text/original/pdf"
+ },
+ {
+  "jurisdiction": "AU-ACT",
+  "adapter": "AU_ACT",
+  "dive": "bags",
+  "name": "ACT ban on plastic shopping bags (lightweight and heavyweight)",
+  "citation": "Circular Economy Regulation 2023 (SL2023-27) under the Circular Economy Act 2023; earlier Plastic Shopping Bags Ban Act 2010 / Plastic Reduction Act 2021",
+  "url": "https://legislation.act.gov.au/DownloadFile/sl/2023-27/current/PDF/2023-27.PDF"
+ },
+ {
+  "jurisdiction": "AU-ACT",
+  "adapter": "AU_ACT",
+  "dive": "bags",
+  "name": "ACT reusable bag fabric standard",
+  "citation": "Circular Economy Regulation 2023 (SL2023-27)",
+  "url": "https://legislation.act.gov.au/DownloadFile/sl/2023-27/current/PDF/2023-27.PDF"
+ },
+ {
+  "jurisdiction": "AU-QLD",
+  "adapter": "AU_QLD",
+  "dive": "bags",
+  "name": "Waste Reduction and Recycling Act 2011 Ch 3 Pt 3A: banned plastic shopping bags (lightweight)",
+  "citation": "Act 2011 No 31, ss 99B, 99D (ins 2017 No 31)",
+  "url": "https://www.legislation.qld.gov.au/view/whole/xml/inforce/current/act-2011-031"
+ },
+ {
+  "jurisdiction": "AU-QLD",
+  "adapter": "AU_QLD",
+  "dive": "bags",
+  "name": "Waste Reduction and Recycling Regulation 2023 s 28: thicker plastic carry bags",
+  "citation": "SL 2023 No 127, Part 5, s 28 (amd 2025 SL No 154)",
+  "url": "https://www.legislation.qld.gov.au/view/whole/xml/inforce/current/sl-2023-0127"
+ },
+ {
+  "jurisdiction": "AU-TAS",
+  "adapter": "AU_TAS",
+  "dive": "bags",
+  "name": "Plastic Shopping Bags Ban Act 2013 (Tas)",
+  "citation": "Act No 14 of 2013, ss 3-4",
+  "url": "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2013-014"
+ },
+ {
+  "jurisdiction": "AU-WA",
+  "adapter": "AU_WA",
+  "dive": "bags",
+  "name": "Environmental Protection (Prohibited Plastics and Balloons) Regulations 2018: prescribed plastic bags",
+  "citation": "r 3B, r 4 (SL 2022/64; SL 2023/13)",
+  "url": "https://faolex.fao.org/docs/pdf/wa212677.pdf"
+ },
+ {
+  "jurisdiction": "AU-WA",
+  "adapter": "AU_WA",
+  "dive": "bags",
+  "name": "WA Prohibited Plastics Regs: plastic produce (barrier) bags",
+  "citation": "r 3B(1)(b), r 4A",
+  "url": "https://faolex.fao.org/docs/pdf/wa212677.pdf"
+ },
+ {
+  "jurisdiction": "AU-WA",
+  "adapter": "AU_WA",
+  "dive": "bags",
+  "name": "WA reusable bag fabric standard",
+  "citation": "r 3B(3)(d)-(e)",
+  "url": "https://faolex.fao.org/docs/pdf/wa212677.pdf"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "bags",
+  "name": "São Paulo city Lei 15.374/2011 and Decreto 55.827/2015",
+  "citation": "Lei Municipal 15.374 (2011-05-18); Decreto 55.827 (2015-01-06); Res. SES/AMLURB 55/2015",
+  "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-15374-de-18-de-maio-de-2011"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "bags",
+  "name": "Rio de Janeiro state Lei 5.502/2009 as amended by Lei 8.006/2018",
+  "citation": "Lei Estadual 5.502 (2009-07-15), art. 2 and 2-A as amended by Lei 8.006/2018",
+  "url": "https://faolex.fao.org/docs/pdf/bra179221.pdf"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "bags",
+  "name": "Rio de Janeiro state reusable bag standard",
+  "citation": "Lei Estadual 5.502/2009 art. 2 §1 (Lei 8.006/2018)",
+  "url": "https://faolex.fao.org/docs/pdf/bra179221.pdf"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "bags",
+  "name": "Single-use Plastics Prohibition Regulations: checkout bags",
+  "citation": "SOR/2022-138, ss. 1, 6 (CEPA 1999)",
+  "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-138/FullText.html"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "bags",
+  "name": "Proposed Regulations Amending the Single-use Plastics Prohibition Regulations (export exemption)",
+  "citation": "Canada Gazette Part I, 2025-12-20 (reg1)",
+  "url": "https://gazette.gc.ca/rp-pr/p1/2025/2025-12-20/html/reg1-eng.html"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "bags",
+  "name": "Federal Plastics Registry (CEPA s. 46 notice)",
+  "citation": "Canada Gazette Part I, Vol. 158, No. 16 (2024-04-20); amended 2026-03-14",
+  "url": "https://gazette.gc.ca/rp-pr/p1/2024/2024-04-20/html/notice-avis-eng.html"
+ },
+ {
+  "jurisdiction": "CA-ON",
+  "adapter": "CA_ON",
+  "dive": "bags",
+  "name": "Blue Box Regulation: bags as packaging-like products",
+  "citation": "O. Reg. 391/21 under the Resource Recovery and Circular Economy Act, 2016",
+  "url": "https://www.ontario.ca/laws/regulation/r21391"
+ },
+ {
+  "jurisdiction": "CA-ON",
+  "adapter": "CA_ON",
+  "dive": "bags",
+  "name": "Toronto Municipal Code Ch. 702: paper shopping bags on request; incompatible paper bags banned",
+  "citation": "City of Toronto By-law 68-2024 (Ch. 702, s. 702-3), amended By-law 490-2024",
+  "url": "https://www.toronto.ca/legdocs/municode/toronto-code-702.pdf"
+ },
+ {
+  "jurisdiction": "CA-ON",
+  "adapter": "CA_ON",
+  "dive": "bags",
+  "name": "Toronto Municipal Code Ch. 702: accept customers' reusable bags",
+  "citation": "City of Toronto By-law 68-2024 (Ch. 702, s. 702-4)",
+  "url": "https://www.toronto.ca/legdocs/municode/toronto-code-702.pdf"
+ },
+ {
+  "jurisdiction": "CH",
+  "adapter": "CH",
+  "dive": "bags",
+  "name": "Geneva: no free plastic bags at checkout",
+  "citation": "Loi sur la gestion des déchets (LGD) L 1 20, art. 11A (amendment of 1 Mar 2019)",
+  "url": "https://silgeneve.ch/legis/data/rsg_l1_20.htm"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "bags",
+  "name": "Ultra-thin plastic shopping bag ban",
+  "citation": "发改环资〔2020〕80号 Sec. 2(4) (NDRC/MEE, 2020-01-16)",
+  "url": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "bags",
+  "name": "Non-degradable plastic bag ban by city tier",
+  "citation": "发改环资〔2020〕80号 Sec. 2(5)1; criteria in 发改环资〔2020〕1146号 annex",
+  "url": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "bags",
+  "name": "Paid use of plastic shopping bags at retail venues",
+  "citation": "商品零售场所塑料购物袋有偿使用管理办法 (MOFCOM/NDRC/SAIC Order 2008 No. 8), Arts. 2-7, 9",
+  "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/200805/t20080528_960713.html"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "bags",
+  "name": "Solid Waste Law single-use plastics duty",
+  "citation": "固体废物污染环境防治法 (2020) Art. 69",
+  "url": "https://flk.npc.gov.cn/detail2.html?ff808081729c65d801729d455fad04be"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "bags",
+  "name": "14th Five-Year Plastic Pollution Action Plan",
+  "citation": "发改环资〔2021〕1298号",
+  "url": "https://www.gov.cn/zhengce/zhengceku/2021-09/16/content_5637606.htm"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "bags",
+  "name": "Ley 2232 de 2022, art. 5 num. 1 (point-of-sale bag ban)",
+  "citation": "Ley 2232 de 2022 (2022-07-07), art. 5 num. 1-3",
+  "url": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf"
+ },
+ {
+  "jurisdiction": "CY",
+  "adapter": "CY",
+  "dive": "bags",
+  "name": "Ban on thin plastic carrier bags",
+  "citation": "KDP 68/2022 amending KDP 375/2017 (Reg. 5(a)), Packaging Law 32(I)/2002 arts 6A, 27",
+  "url": "https://www.cylaw.org/KDP/data/2022_1_68.pdf"
+ },
+ {
+  "jurisdiction": "CY",
+  "adapter": "CY",
+  "dive": "bags",
+  "name": "EUR 0.05 thin-bag charge (replaced)",
+  "citation": "KDP 375/2017 Reg. 5(b)",
+  "url": "https://www.cylaw.org/KDP/data/2017_1_375.pdf"
+ },
+ {
+  "jurisdiction": "CZ",
+  "adapter": "CZ",
+  "dive": "bags",
+  "name": "Packaging Act: no free plastic carrier bags",
+  "citation": "Act 477/2001 Sb., § 3(3) (inserted by Act 149/2017 Sb.)",
+  "url": "https://www.zakonyprolidi.cz/cs/2001-477"
+ },
+ {
+  "jurisdiction": "CZ",
+  "adapter": "CZ",
+  "dive": "bags",
+  "name": "SUP EPR: plastic carrier bags in Annex 4 Part C",
+  "citation": "Act 477/2001 Sb., Annex 4 Part C point 3",
+  "url": "https://www.zakonyprolidi.cz/cs/2001-477"
+ },
+ {
+  "jurisdiction": "EC",
+  "adapter": "EC",
+  "dive": "bags",
+  "name": "Ley Orgánica para la Racionalización, Reutilización y Reducción de Plásticos de Un Solo Uso, art. 11",
+  "citation": "Registro Oficial Suplemento 354, 2020-12-21",
+  "url": "https://www.guayaquil.gob.ec/wp-content/uploads/2022/11/ley-organica-racionalizacion.pdf"
+ },
+ {
+  "jurisdiction": "FI",
+  "adapter": "FI",
+  "dive": "bags",
+  "name": "Plastic carrier bag reporting",
+  "citation": "Government Decree 1029/2021 on packaging and packaging waste, § 19",
+  "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute/2021/1029/fin@"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "bags",
+  "name": "Ban on single-use plastic checkout bags",
+  "citation": "Code de l'environnement L.541-15-10 (ex L.541-10-5 II, LTECV art. 75); R.543-72-1 (Décret 2016-379, JORF 31.03.2016)",
+  "url": "https://www.legifrance.gouv.fr/eli/decret/2016/3/30/DEVP1521486D/jo/texte"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "bags",
+  "name": "Ban on other single-use plastic bags unless home-compostable and bio-based",
+  "citation": "Code de l'environnement L.541-15-10; R.543-72-1 and R.543-72-2 (Décret 2016-379)",
+  "url": "https://www.legifrance.gouv.fr/eli/decret/2016/3/30/DEVP1521486D/jo/texte"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "bags",
+  "name": "Plastic carrier bag environmental levy",
+  "citation": "Law 4819/2021 art. 79(2) (FEK A' 129/23.07.2021; replaces Law 2939/2001 art. 6A as inserted by Law 4496/2017 art. 6)",
+  "url": "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC211896/"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "bags",
+  "name": "30% recycled plastic in carrier bags",
+  "citation": "Law 4819/2021 art. 85(1)-(2)",
+  "url": "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC211896/"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "bags",
+  "name": "Producer marking on bags",
+  "citation": "Law 4819/2021 art. 79(1)",
+  "url": "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC211896/"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "bags",
+  "name": "Ban on lightweight plastic carrier bags",
+  "citation": "Zakon o gospodarenju otpadom (NN 84/21) čl. 17(2), čl. 192",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2021_07_84_1554.html"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "bags",
+  "name": "Waste-management fee on plastic carrier bags (statutory unit fee)",
+  "citation": "Uredba (NN 137/2024) čl. 10 st. 1 t. 7 podt. l)",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "bags",
+  "name": "Ban on lightweight plastic carrier bags 15-50 µm",
+  "citation": "Korm. rendelet 301/2021 (VI. 1.) § 4(2), § 6(1)",
+  "url": "https://net.jogtar.hu/jogszabaly?docid=A2100301.KOR"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "bags",
+  "name": "Environmental product fee on plastic carrier bags",
+  "citation": "2011. évi LXXXV. törvény (Ktdt.) 2. melléklet 2. pont 3-4 sor",
+  "url": "https://net.jogtar.hu/jogszabaly?docid=A1100085.TV"
+ },
+ {
+  "jurisdiction": "ID",
+  "adapter": "ID",
+  "dive": "bags",
+  "name": "Producer waste-reduction roadmap: plastic bag ban for F&B and retail",
+  "citation": "Permen LHK P.75/MENLHK/SETJEN/KUM.1/10/2019, Annex B.2 and B.3",
+  "url": "https://jdih.kemenkoinfra.go.id/dokumen/file/permen-lhk/p_75_2019_peta_jalan_sampah_menlhk.pdf"
+ },
+ {
+  "jurisdiction": "ID",
+  "adapter": "ID",
+  "dive": "bags",
+  "name": "Jakarta environmentally friendly shopping bag duty",
+  "citation": "Pergub DKI Jakarta 142/2019, Arts. 5-7, 22-29",
+  "url": "https://jdih.jakarta.go.id/link/download-fulltext/3851"
+ },
+ {
+  "jurisdiction": "ID",
+  "adapter": "ID",
+  "dive": "bags",
+  "name": "Jakarta reusable shopping bag definition",
+  "citation": "Pergub DKI Jakarta 142/2019 Art. 1(25)",
+  "url": "https://jdih.jakarta.go.id/link/download-fulltext/3851"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "bags",
+  "name": "PWM Rules Schedule II EPR guidelines (Category II flexible packaging; Category IV compostable)",
+  "citation": "G.S.R. 133(E), 16 Feb 2022, as amended by G.S.R. 237(E), 31 Mar 2026",
+  "url": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "bags",
+  "name": "Maharashtra Plastic and Thermocol Products Notification 2018",
+  "citation": "Maharashtra Government Gazette, 23 Mar 2018 (under Maharashtra Non-Biodegradable Garbage (Control) Act 2006)",
+  "url": "https://www.mpcb.gov.in/sites/default/files/plastic-waste/rules/plasticwasteenglish119102020.pdf"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "bags",
+  "name": "Tamil Nadu use-and-throw plastics ban",
+  "citation": "G.O.(Ms) No. 84, Environment and Forests, 25 Jun 2018",
+  "url": "https://api.sci.gov.in/supremecourt/2019/25774/25774_2019_8_1501_47917_Judgement_20-Oct-2023.pdf"
+ },
+ {
+  "jurisdiction": "JP",
+  "adapter": "JP",
+  "dive": "bags",
+  "name": "Mandatory charge for plastic shopping bags",
+  "citation": "Ministerial Ordinance 平成18年 財務省・厚労省・農水省・経産省令第1号 (as amended 2019, in force 2020-07-01); METI/MOE implementation guideline",
+  "url": "https://laws.e-gov.go.jp/law/418M60000740001"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "bags",
+  "name": "Ban on plastic carrier and flat bags (EMCA s.3 and 86)",
+  "citation": "Gazette Notice No. 2356 of 2017 (Kenya Gazette, 14 Mar 2017)",
+  "url": "https://faolex.fao.org/docs/pdf/ken165294.pdf"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "bags",
+  "name": "Management and Control of Plastic Packaging Materials Regulations, 2024 (authorisation regime)",
+  "citation": "Legal Notice 181 of 2024, regs 2, 6, 7, 24",
+  "url": "https://nema.go.ke/wp-content/uploads/2025/02/AIR-QUALITY-AND-PLASTICS-LN-180-181_.pdf"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "bags",
+  "name": "LN 181/2024 labelling and recycled content",
+  "citation": "Legal Notice 181 of 2024, regs 18 and 20",
+  "url": "https://nema.go.ke/wp-content/uploads/2025/02/AIR-QUALITY-AND-PLASTICS-LN-180-181_.pdf"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "bags",
+  "name": "Single-use bag ban at large stores and general retailers",
+  "citation": "Act on the Promotion of Saving and Recycling of Resources Art. 10; Enforcement Rule Art. 4 and Annex 2 items 4 and 6 (amended 2025-10-01)",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287435&efYd=20260622"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "bags",
+  "name": "No free single-use bags at restaurants, bakeries and other retail",
+  "citation": "Enforcement Rule Annex 2 items 1(자) and 6(가)",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287435&efYd=20260622"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "bags",
+  "name": "Bag refund or own-bag discount",
+  "citation": "Act Art. 10-2; Enforcement Rule Annex 2 note 3",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283445&efYd=20260820"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "bags",
+  "name": "EPR for synthetic-resin bags",
+  "citation": "Enforcement Decree of the Act Art. 18 / Annex (recycling-obligation products incl. 합성수지 1회용 봉투·쇼핑백)",
+  "url": "https://www.law.go.kr/법령/자원의절약과재활용촉진에관한법률시행령"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "bags",
+  "name": "No free bags of any material (2025 step)",
+  "citation": "Loi du 21 mars 2017 relative aux emballages, as amended by the 2022 law from bill no. 7654 (prevention article, para. 1 point 3°)",
+  "url": "https://wdocs-pub.chd.lu/docs/exped/0130/026/260269.pdf"
+ },
+ {
+  "jurisdiction": "MT",
+  "adapter": "MT",
+  "dive": "bags",
+  "name": "Restrictions on Placing on the Market of Plastic Carrier Bags Regulations",
+  "citation": "S.L. 117.40 (L.N. 480 of 2020), reg. 4",
+  "url": "https://legislation.mt/eli/sl/117.40/20210120/eng/pdf"
+ },
+ {
+  "jurisdiction": "MT",
+  "adapter": "MT",
+  "dive": "bags",
+  "name": "Compostable bag certification and labelling",
+  "citation": "S.L. 117.40 reg. 4(4)-(5)",
+  "url": "https://legislation.mt/eli/sl/117.40/20210120/eng/pdf"
+ },
+ {
+  "jurisdiction": "MT",
+  "adapter": "MT",
+  "dive": "bags",
+  "name": "Eco-contribution on plastic bags",
+  "citation": "Eco-Contribution Act Cap. 473, Part IIIA and First Schedule",
+  "url": "https://legislation.mt/eli/cap/473/eng/pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Ley General de Economía Circular (EPR dormant)",
+  "citation": "DOF 2026-01-19 (in force 2026-01-20)",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Ciudad de México: Ley de Residuos Sólidos, plastic bag ban",
+  "citation": "Art. 25 fr. XI BIS; Transitorio TERCERO of decree in GOCDMX 2019-06-25",
+  "url": "https://paot.org.mx/centro/leyes/df/pdf/2026/LEY%20DE%20RESIDUOS%20SOLIDOS%20DE%20LA%20CIUDAD%20DE%20MEXICO%2024_12_2025.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Ciudad de México: bag criteria and recovery programmes",
+  "citation": "Art. 26 Bis (with art. 6 fr. XI)",
+  "url": "https://paot.org.mx/centro/leyes/df/pdf/2026/LEY%20DE%20RESIDUOS%20SOLIDOS%20DE%20LA%20CIUDAD%20DE%20MEXICO%2024_12_2025.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Chiapas: Ley de Residuos Sólidos (Decreto 204), plastic bag ban",
+  "citation": "Art. 45 fr. XVI (and fr. XVIII single-use plastics incl. bags); PO No. 039 3a Secc., 2019-06-19",
+  "url": "https://www.semahn.chiapas.gob.mx/portal/descargas/residuos_solidos/reformaleyambientaldecreto204.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Chiapas: duty to facilitate own reusable bags",
+  "citation": "Art. 46, Ley de Residuos Sólidos (Decreto 204)",
+  "url": "https://www.semahn.chiapas.gob.mx/portal/descargas/residuos_solidos/reformaleyambientaldecreto204.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Colima: single-use plastics ban incl. bags (Decreto 114)",
+  "citation": "Ley de Residuos Sólidos, art. 25 fr. XIV, art. 3 fr. XXV Bis, art. 26 Bis; PO 2019-09-14; Transitorio Segundo",
+  "url": "https://congresocol.gob.mx/web/Sistema/uploads/Decretos/DECRETO%20114_59.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Durango: single-use plastic ban incl. bags",
+  "citation": "Ley de Gestión Ambiental Sustentable, arts. 108 Bis, 108 Ter fr. I, 108 Quáter (Decreto 183, PO 2019-11-17; reformed Decreto 234, PO 2025-11-16)",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20GESTION%20AMBIENTAL.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Durango: permitted bag types",
+  "citation": "Ley de Gestión Ambiental Sustentable, art. 108 Quinquies (reformed PO 2021-12-26)",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20GESTION%20AMBIENTAL.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Estado de México: ban on giving away single-use plastics",
+  "citation": "Código para la Biodiversidad, art. 4.45 fr. XVI and sanction article (reform Gaceta del Gobierno 2025-02-21)",
+  "url": "https://sanjosedelrincon.gob.mx/transparencia/hipervinculos/informacion/Ejercicio2025/Ecologia%20y%20MA/1erTrimestre/C%c3%93DIGO%20PARA%20LA%20BIODIVERSIDAD%20DEL%20ESTADO%20DE%20M%c3%89XICO.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Guerrero: Ley 593, disposable plastic bag ban",
+  "citation": "Ley Número 593 de Aprovechamiento y Gestión Integral de los Residuos, art. 49 Bis fr. I (2019 reform)",
+  "url": "https://congresogro.gob.mx/64/sesiones/intervenciones/2025-11-18-5-707d0.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Jalisco: NAE-SEMADET-010/2019 carry-bag production standard",
+  "citation": "Norma Ambiental Estatal NAE-SEMADET-010/2019, PO 'El Estado de Jalisco' 2019-10-12",
+  "url": "https://transparencia.info.jalisco.gob.mx/sites/default/files/NAE-SEMADET-010-2019.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Morelos: single-use plastics ban incl. bags",
+  "citation": "Ley de Residuos Sólidos y de Economía Circular, art. 22 fr. VI-VII, art. 2 fr. I Bis; Decreto 451, POTyL 5773 (2020-01-17); Transitorio Segundo",
+  "url": "https://marcojuridico.morelos.gob.mx/documentos/2759/download"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Nuevo León: checkout plastic bag ban",
+  "citation": "Ley Ambiental del Estado de Nuevo León, art. 168 Bis (Decreto 116, PO 2019-05-10), art. 168 Bis II (fines)",
+  "url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/pdf/LEY%20AMBIENTAL%20DEL%20ESTADO%20DE%20NUEVO%20LEON.doc"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Oaxaca: plastic bag ban",
+  "citation": "Ley para la Prevención y Gestión Integral de los Residuos Sólidos, art. 99 (Decreto 629, PO 2019-06-22)",
+  "url": "https://oaxaca.gob.mx/medioambiente/wp-content/uploads/sites/59/2024/05/LEY-PARA-LA-PREVENCION-Y-GESTION-INTEGRAL-DE-LOS-RESIDUOS-SOLIDOS-REF.-FEB-24.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Puebla: plastic bag ban incl. restaurants",
+  "citation": "Ley para la Prevención y Gestión Integral de los Residuos Sólidos Urbanos y de Manejo Especial, art. 40 Bis, 40 Quáter (PO 2019-07-12); Transitorios Segundo-Tercero",
+  "url": "https://ojp.puebla.gob.mx/legislacion-del-estado/item/download/7785_fb41e7c8ace3e63432f86e23572fc2e7"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Puebla: own bags and reusable bags on offer",
+  "citation": "Arts. 40 Bis para. 2, 40 Nonies",
+  "url": "https://ojp.puebla.gob.mx/legislacion-del-estado/item/download/7785_fb41e7c8ace3e63432f86e23572fc2e7"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Tabasco: no free non-biodegradable plastic bags",
+  "citation": "Ley para la Prevención y Gestión Integral de los Residuos, art. 101 fr. XII (PO 8000 Supl. 'D', 2019-05-08)",
+  "url": "https://congresotabasco.gob.mx/wp-content/uploads/2026/07/Ley-para-la-Prevencion-y-Gestion-Integral-de-los-Residuos-del-Estado-de-Tabasco.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Yucatán: single-use carry bag ban",
+  "citation": "Ley para la Gestión Integral de los Residuos, art. 31 fr. XII (Decreto 80, DO 2019-06-18); Transitorio Segundo",
+  "url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/fe08b7baef794de33e9c6d782981d2c9_2022-05-09.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Yucatán: food outlets must use biodegradable bags",
+  "citation": "Art. 31, final paragraph (DO 2019-06-18)",
+  "url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/fe08b7baef794de33e9c6d782981d2c9_2022-05-09.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Zacatecas: disposable plastic carry bag ban incl. delivery",
+  "citation": "Ley para el Control de la Contaminación Derivada del Uso de Productos Desechables, arts. 11, 14; PO Supl. No. 45, 2021-06-05; Transitorio Segundo",
+  "url": "https://www.congresozac.gob.mx/coz/images/uploads/20210607135139.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "bags",
+  "name": "Zapopan: Reglamento de Protección al Medio Ambiente, carry-bag and single-use plastics ban",
+  "citation": "Arts. 4 fr. VI Bis, LI Bis, 66 Quinquies-66 Septies (Acuerdo 2020-01-23, Gaceta Municipal Vol. XXVII No. 6)",
+  "url": "https://servicios.zapopan.gob.mx:8000/wwwportal/publicfiles/2020-02/Gaceta%20Vol.%20XXVII%20No.%206.pdf"
+ },
+ {
+  "jurisdiction": "NL",
+  "adapter": "NL",
+  "dive": "bags",
+  "name": "No free plastic carrier bags",
+  "citation": "Regeling beheer verpakkingen, arts. 2-3, with Besluit beheer verpakkingen 2014 art. 3(6)",
+  "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0037392/2024-01-01_0/xml/BWBR0037392_2024-01-01_0.xml"
+ },
+ {
+  "jurisdiction": "PE",
+  "adapter": "PE",
+  "dive": "bags",
+  "name": "Ley 30884 art. 3 (bans on bags)",
+  "citation": "Ley 30884 (El Peruano 2018-12-19) art. 3.2-3.3; D.S. 006-2019-MINAM",
+  "url": "https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/1122664-30884"
+ },
+ {
+  "jurisdiction": "PE",
+  "adapter": "PE",
+  "dive": "bags",
+  "name": "Ley 30884 art. 2.2 (charge for bags during the reduction phase)",
+  "citation": "Ley 30884 art. 2.2",
+  "url": "https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/1122664-30884"
+ },
+ {
+  "jurisdiction": "PE",
+  "adapter": "PE",
+  "dive": "bags",
+  "name": "Ley 30884 art. 2.1 (replace with reusable bags)",
+  "citation": "Ley 30884 art. 2.1; D.S. 006-2019-MINAM",
+  "url": "https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/1122664-30884"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "bags",
+  "name": "Recycling fee on plastic carrier bags (opłata recyklingowa)",
+  "citation": "Ustawa o gospodarce opakowaniami i odpadami opakowaniowymi, arts. 40a-40f (Dz.U. 2025 poz. 870); rate: Dz.U. 2019 poz. 1639",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/870/text.pdf"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "bags",
+  "name": "SUP waste-cost fee on lightweight bags",
+  "citation": "Rozporządzenie MKiŚ z 9 grudnia 2023 (Dz.U. 2023 poz. 2686), § 1 pkt 1 lit. e",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2686/text.html"
+ },
+ {
+  "jurisdiction": "PT",
+  "adapter": "PT",
+  "dive": "bags",
+  "name": "Contribution on light plastic bags",
+  "citation": "Lei 82-D/2014, arts. 30-44, as amended by Lei 82/2023",
+  "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf"
+ },
+ {
+  "jurisdiction": "PT",
+  "adapter": "PT",
+  "dive": "bags",
+  "name": "Contribution on very light plastic bags",
+  "citation": "Lei 82-D/2014, arts. 31(3) and 38(2), added by Lei 82/2023",
+  "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_82D_2014.pdf"
+ },
+ {
+  "jurisdiction": "RU",
+  "adapter": "RU",
+  "dive": "bags",
+  "name": "Eco-fee on polyethylene packaging articles (incl. carrier bags)",
+  "citation": "Government Resolution No. 1041 of 01.08.2024 (as amended to No. 258 of 11.03.2026), base-rate table groups 22 and 24; lists under Resolution No. 2414",
+  "url": "http://ips.pravo.gov.ru/api/ips/legislation/document?nd=1000000000607277700&target_format=html"
+ },
+ {
+  "jurisdiction": "RW",
+  "adapter": "RW",
+  "dive": "bags",
+  "name": "Law relating to the prohibition of manufacturing, importation, use and sale of plastic carry bags and single-use plastic items",
+  "citation": "Law N° 17/2019 of 10/08/2019 (Official Gazette n° 37 bis of 23/09/2019), arts. 3, 4, 9-15",
+  "url": "https://faolex.fao.org/docs/pdf/rwa201553.pdf"
+ },
+ {
+  "jurisdiction": "RW",
+  "adapter": "RW",
+  "dive": "bags",
+  "name": "Collection duty (Law 17/2019)",
+  "citation": "Law N° 17/2019, art. 6",
+  "url": "https://faolex.fao.org/docs/pdf/rwa201553.pdf"
+ },
+ {
+  "jurisdiction": "SI",
+  "adapter": "SI",
+  "dive": "bags",
+  "name": "No free plastic carrier bags",
+  "citation": "Uredba o embalaži in odpadni embalaži (Uradni list RS 2021-01-1053); earlier Uredba o ravnanju z embalažo, art. 10.e (from 2019-01-01)",
+  "url": "https://leap.unep.org/sites/default/files/legislation/SVN/2018-01-4120-2006-01-3703-npb10.pdf"
+ },
+ {
+  "jurisdiction": "SI",
+  "adapter": "SI",
+  "dive": "bags",
+  "name": "Optional free swap of worn bags",
+  "citation": "Uredba o ravnanju z embalažo, art. 10.e(3) (2018 consolidated text)",
+  "url": "https://leap.unep.org/sites/default/files/legislation/SVN/2018-01-4120-2006-01-3703-npb10.pdf"
+ },
+ {
+  "jurisdiction": "SI",
+  "adapter": "SI",
+  "dive": "bags",
+  "name": "Lightweight bag ceiling of 40 per person",
+  "citation": "Uredba o embalaži in odpadni embalaži (2021)",
+  "url": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2021-01-1053"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "bags",
+  "name": "GEKAP recovery participation share on plastic bags",
+  "citation": "Law 2872 Annex-1 / ek md. 11; GEKAP Tebliğ 2026/1 (RG 33123, 2025-12-30)",
+  "url": "https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "bags",
+  "name": "GEKAP on paper/board packaging",
+  "citation": "GEKAP Tebliğ 2026/1",
+  "url": "https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "bags",
+  "name": "Single-Use Plastics Regulation: lightweight bag awareness duty",
+  "citation": "Tek Kullanımlık Plastiklere İlişkin Yönetmelik (RG 33451, 2026-12-05) arts 2(1)(j), 9(1)(g)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "bags",
+  "name": "Single-Use Plastics Regulation: oxo-degradable ban",
+  "citation": "RG 33451 arts 5(1), 15(1)(a)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+ },
+ {
+  "jurisdiction": "TW",
+  "adapter": "TW",
+  "dive": "bags",
+  "name": "Restrictions on plastic shopping bags (no free bags)",
+  "citation": "購物用塑膠袋限制使用對象、實施方式及實施日期 (EPA notice 2006-06-09, amended 2017-08-15, in force 2018-01-01), item 二; basis Waste Disposal Act Art. 21 (now Resource Circulation Promotion Act Art. 18(2))",
+  "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032187/ch07/type3/gov60/num28/Eg.pdf"
+ },
+ {
+  "jurisdiction": "TW",
+  "adapter": "TW",
+  "dive": "bags",
+  "name": "Dual-use garbage bags in pay-per-bag cities",
+  "citation": "同公告 item 三",
+  "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032187/ch07/type3/gov60/num28/Eg.pdf"
+ },
+ {
+  "jurisdiction": "TW",
+  "adapter": "TW",
+  "dive": "bags",
+  "name": "Draft amendment re-basing the bag notice on the Resource Circulation Promotion Act",
+  "citation": "MOENV pre-announcement 環部循字第1156120562號 (2026-10-08)",
+  "url": "https://gazette.nat.gov.tw/egFront/detail.do?metaid=168796&log=detailLog"
+ },
+ {
+  "jurisdiction": "VN",
+  "adapter": "VN",
+  "dive": "bags",
+  "name": "Environmental protection tax on plastic bags",
+  "citation": "Law on Environmental Protection Tax 2010; NA Standing Committee Resolution 579/2018/UBTVQH14",
+  "url": "https://static.luatvietnam.vn/tai-file-van-ban-hop-nhat-01-vbhn-vpqh-229974-d5/uploaded/VIETLAWFILE/2022/9/01_VBHN-VPQH_2021_210922112216.pdf.aspx"
+ },
+ {
+  "jurisdiction": "VN",
+  "adapter": "VN",
+  "dive": "bags",
+  "name": "Waste-treatment contribution on non-biodegradable bags",
+  "citation": "Decree 110/2026/ND-CP Art. 9 and Appendix II item 6.8",
+  "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "bags",
+  "name": "Plastic Carrier Bags and Plastic Flat Bags Regulations (compulsory specification)",
+  "citation": "GN R.625 of 9 May 2003, reg 2(1) as substituted by GN R.317 of 7 Apr 2021",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202104/44421gon317.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "bags",
+  "name": "Post-consumer recyclate minimums for carrier and flat bags",
+  "citation": "GN R.317 of 2021, reg 2(2)-(4)",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202104/44421gon317.pdf"
+ },
+ {
+  "jurisdiction": "AT",
+  "adapter": "AT",
+  "dive": "cups",
+  "name": "Vienna: reusable-only drinks at events",
+  "citation": "Wiener Abfallwirtschaftsgesetz (Wr. AWG) § 10d, as amended LGBl. Nr. 23/2020",
+  "url": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20200415_23/LGBLA_WI_20200415_23.pdf"
+ },
+ {
+  "jurisdiction": "AU-ACT",
+  "adapter": "AU_ACT",
+  "dive": "cups",
+  "name": "ACT ban on EPS food and beverage containers",
+  "citation": "Plastic Reduction Act 2021 (A2021-4) Sch 1; Act repealed and powers carried into the Circular Economy Act 2023",
+  "url": "https://www.legislation.act.gov.au/DownloadFile/a/2021-4/current/PDF/2021-4.PDF"
+ },
+ {
+  "jurisdiction": "AU-NSW",
+  "adapter": "AU_NSW",
+  "dive": "cups",
+  "name": "Plastic Reduction and Circular Economy Act 2021 (NSW): EPS food service items",
+  "citation": "Act No 31 of 2021, Sch 1",
+  "url": "https://legislation.nsw.gov.au/view/html/inforce/current/act-2021-031/lh"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "cups",
+  "name": "Decree 12.688/2025: plastic packaging reverse logistics, 'equiparáveis'",
+  "citation": "Decreto nº 12.688/2025, art. 1 §1, art. 4 I, art. 31, Annex I",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "cups",
+  "name": "São Paulo city ban on disposable plastic cups, plates and cutlery",
+  "citation": "Lei Municipal nº 17.261/2020 (São Paulo), arts. 1-2, 5",
+  "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "cups",
+  "name": "São Paulo Lei 17.261/2020 art. 1 §2: children's party venues must offer reusable cups",
+  "citation": "Lei Municipal nº 17.261/2020 (São Paulo), art. 1 §2",
+  "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "cups",
+  "name": "Decree 12.688/2025 art. 32: returnable plastic packaging reporting and future targets",
+  "citation": "Decreto nº 12.688/2025, art. 32",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "cups",
+  "name": "Single-use Plastics Prohibition Regulations",
+  "citation": "SOR/2022-138, s. 6",
+  "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-138/FullText.html"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "cups",
+  "name": "Federal Plastics Registry (CEPA s. 46 notice)",
+  "citation": "Canada Gazette Part I, Vol. 158, No. 16 (2024-04-20), Notice re reporting of plastic products for 2024-2026; amended 2026-03-14",
+  "url": "https://gazette.gc.ca/rp-pr/p1/2024/2024-04-20/html/notice-avis-eng.html"
+ },
+ {
+  "jurisdiction": "CA-ON",
+  "adapter": "CA_ON",
+  "dive": "cups",
+  "name": "Toronto by-law: reusable-cup acceptance notice",
+  "citation": "By-law 490-2024, s. 2.d (adds s. 702-5.E to Municipal Code Chapter 702)",
+  "url": "https://www.toronto.ca/legdocs/bylaws/2024/law0490.pdf"
+ },
+ {
+  "jurisdiction": "CA-ON",
+  "adapter": "CA_ON",
+  "dive": "cups",
+  "name": "Toronto by-law: single-use accessories on request",
+  "citation": "Municipal Code Chapter 702, s. 702-2",
+  "url": "https://www.toronto.ca/legdocs/bylaws/2024/law0490.pdf"
+ },
+ {
+  "jurisdiction": "CA-QC",
+  "adapter": "CA_QC",
+  "dive": "cups",
+  "name": "Montréal by-law banning certain single-use items",
+  "citation": "Règlement 21-040 (Ville de Montréal), arts. 3-5",
+  "url": "https://guichetguta.ca/wp-content/uploads/2023/03/21-040.pdf"
+ },
+ {
+  "jurisdiction": "CL",
+  "adapter": "CL",
+  "dive": "cups",
+  "name": "Ley 21.368 art. 3: no single-use items for on-site consumption (as replaced by Ley 21.847)",
+  "citation": "Ley 21.368 art. 3 (D.O. 2021-08-13), in force via Ley 21.691 (54 months); art. 3 amended by Ley 21.794 (D.O. 2026-01-24) and replaced by Ley 21.847 (D.O. 2026-11-09)",
+  "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/09/44594/01/2899831.pdf"
+ },
+ {
+  "jurisdiction": "CL",
+  "adapter": "CL",
+  "dive": "cups",
+  "name": "Ley 21.368 art. 4: takeaway single-use limited to non-plastic or certified plastic",
+  "citation": "Ley 21.368 arts. 4, 6, 12; Ley 21.691 (D.O. 2024-08-12)",
+  "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2021/08/13/43027/01/1993947.pdf"
+ },
+ {
+  "jurisdiction": "CL",
+  "adapter": "CL",
+  "dive": "cups",
+  "name": "DS 30/2024 MMA reglamento: certified-plastic marking and certificate display",
+  "citation": "Decreto Supremo N° 30/2024 MMA (D.O. 2026-01-07); Ley 21.368 arts. 6, 10; entry into force set by Ley 21.794 then Ley 21.847",
+  "url": "https://economiacircular.mma.gob.cl/wp-content/uploads/2026/01/Reglamento-PUSU.pdf"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "cups",
+  "name": "Law 2232 of 2022: gradual ban on single-use plastics",
+  "citation": "Ley 2232 de 2022, arts. 5(5), 6(2)",
+  "url": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "cups",
+  "name": "Law 2232 art. 13: public entities may not contract for single-use plastics",
+  "citation": "Ley 2232 de 2022, art. 13",
+  "url": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "cups",
+  "name": "Law 2232 art. 11 single-use plastics labeling regulation",
+  "citation": "Ley 2232 de 2022, art. 11",
+  "url": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf"
+ },
+ {
+  "jurisdiction": "DE",
+  "adapter": "DE",
+  "dive": "cups",
+  "name": "Potsdam packaging tax on single-use cups",
+  "citation": "Potsdam Verpackungssteuersatzung vom 22.04.2026, as amended 03.07.2026, § 9",
+  "url": "https://www.potsdam.de/system/files/document/Lesefassung%20Verpackungssteuersatzung%20-%20%C3%84nderung%201%20%28K000186890%29_0.PDF"
+ },
+ {
+  "jurisdiction": "FI",
+  "adapter": "FI",
+  "dive": "cups",
+  "name": "Producer responsibility extended to empty single-use plastic cups",
+  "citation": "Jätelaki 646/2011, 48 § 1 mom. 7 kohta and transitional provisions",
+  "url": "https://www.finlex.fi/fi/lainsaadanto/2011/646"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "cups",
+  "name": "Maximum plastic content of single-use cups",
+  "citation": "Code de l'environnement L541-15-10 III 1° (plastic cups ban since 2020-01-01); D.541-330; arrêté du 24 septembre 2021 as amended by arrêté du 28 décembre 2025",
+  "url": "https://aida.ineris.fr/node/39200"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "cups",
+  "name": "Reusable cups for on-site dining",
+  "citation": "Code de l'environnement art. L541-15-10 III; art. D.541-342",
+  "url": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "cups",
+  "name": "Lower price for drinks in the customer's own cup",
+  "citation": "Code de l'environnement art. L541-15-10 III (AGEC law 2020-105, art. 77)",
+  "url": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "cups",
+  "name": "Collective catering takeaway: offer a reusable container",
+  "citation": "Code de l'environnement art. L541-15-10 III",
+  "url": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "cups",
+  "name": "National reuse trajectory for packaging",
+  "citation": "Code de l'environnement L541-1 (AGEC law 2020-105, art. 9)",
+  "url": "https://www.legifrance.gouv.fr/loda/article_lc/JORFARTI000041553842"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "cups",
+  "name": "Environmental protection levy on single-use cups (Law 4736/2020 art. 4(3))",
+  "citation": "Law 4736/2020 (FEK A 200/20.10.2020) art. 4 par. 3, as extended by Law 4876/2021 art. 77",
+  "url": "https://www.e-nomothesia.gr/kat-periballon/nomos-4736-2020-phek-200a-20-10-2020.html"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "cups",
+  "name": "Ban on single-use plastic cups for catering businesses (Law 4736/2020 art. 4(6))",
+  "citation": "Law 4736/2020 art. 4 par. 6",
+  "url": "https://www.e-nomothesia.gr/kat-periballon/nomos-4736-2020-phek-200a-20-10-2020.html"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "cups",
+  "name": "National consumption-reduction target for single-use plastic cups (Law 4736/2020 art. 4(2))",
+  "citation": "Law 4736/2020 art. 4 par. 2",
+  "url": "https://www.e-nomothesia.gr/kat-periballon/nomos-4736-2020-phek-200a-20-10-2020.html"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "cups",
+  "name": "Mandatory reusable alternative and own-cup discount (Law 4736/2020 art. 4(4)-(5))",
+  "citation": "Law 4736/2020 art. 4 par. 4-5",
+  "url": "https://www.e-nomothesia.gr/kat-periballon/nomos-4736-2020-phek-200a-20-10-2020.html"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "cups",
+  "name": "Mandatory charge for single-use plastic cups",
+  "citation": "Pravilnik o ambalaži i otpadnoj ambalaži, plastičnim proizvodima za jednokratnu uporabu i ribolovnom alatu, NN 137/2023, art. 49",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "cups",
+  "name": "No single-use plastic cups in on-premises vending machines",
+  "citation": "Pravilnik NN 137/2023, art. 45",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "cups",
+  "name": "Reusable cups required in catering",
+  "citation": "Pravilnik NN 137/2023, art. 46(2)",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "cups",
+  "name": "Simple-service outlets must offer reusable cups",
+  "citation": "Pravilnik NN 137/2023, art. 46(1)",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "cups",
+  "name": "Producer reduction targets for single-use plastics",
+  "citation": "Pravilnik NN 137/2023, art. 48",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "cups",
+  "name": "Ban on single-use beverage cups containing more than 10% plastic",
+  "citation": "Govt Decree 301/2021 (VI.1.) s. 4(3) and s. 6/A, as amended by 124/2024 (VI.14.) and 98/2026 (VI.29.) Korm. rendelet",
+  "url": "https://net.jogtar.hu/jogszabaly?docid=A2100301.KOR"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "cups",
+  "name": "EPR fee (KGF) on single-use plastic products and packaging, paid to MOHU",
+  "citation": "Govt Decree 80/2023 (III.14.) Annex 2 (SUP codes 40/41 'italtartó pohár'); EM Decree 33/2025 (XI.28.) Annex 4",
+  "url": "https://net.jogtar.hu/jogszabaly?docid=A2500033.ENM"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "cups",
+  "name": "Consumption-reduction scope (349/2021)",
+  "citation": "Govt Decree 349/2021 (VI.22.) Annex 1 point 1.1, s. 4",
+  "url": "https://net.jogtar.hu/jogszabaly?docid=A2100349.KOR"
+ },
+ {
+  "jurisdiction": "ID",
+  "adapter": "ID",
+  "dive": "cups",
+  "name": "Producer waste reduction roadmap",
+  "citation": "Permen LHK P.75/MENLHK/SETJEN/KUM.1/10/2019",
+  "url": "https://peraturan.bpk.go.id/Details/312182/permen-lhk-no-75-tahun-2019"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "cups",
+  "name": "Sustainable Waste Management (Extended Producer Responsibility) Regulations, 2024",
+  "citation": "Legal Notice 176 of 2024",
+  "url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "cups",
+  "name": "Disposable cup deposit (일회용컵 보증금제, 자원순환보증금)",
+  "citation": "Act on the Promotion of Saving and Recycling of Resources Art. 15-2(1)2 (Act No. 21370, in force 2026-08-20); Enforcement Decree Art. 17(3)-(4); Enforcement Rule Art. 12-2 and Annex 4",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283445&efYd=20260820"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "cups",
+  "name": "In-store single-use cup restriction (1회용품 사용억제)",
+  "citation": "Act Art. 10(1), 10(3), Art. 41(2)3; Enforcement Rule Art. 4 and Annex 2",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283445&efYd=20260820"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "cups",
+  "name": "Financial support for reusable-container washing businesses",
+  "citation": "Act Art. 10-3 (added 2023-03-28)",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283445&efYd=20260820"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "cups",
+  "name": "Single-use plastics law",
+  "citation": "Loi du 9 juin 2022 (SUP transposition)",
+  "url": "https://legilux.public.lu/"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "cups",
+  "name": "Single-use cups banned at public events",
+  "citation": "Loi modifiée du 21 mars 2012 relative aux déchets art. 12(3), Annexe VI",
+  "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "cups",
+  "name": "Reusable cups mandatory for on-site consumption",
+  "citation": "Loi modifiée du 21 mars 2012 relative aux déchets art. 12(8)",
+  "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "cups",
+  "name": "Reusable takeaway containers with take-back (to be repealed)",
+  "citation": "Loi modifiée du 21 mars 2012 relative aux déchets art. 12(9)",
+  "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "cups",
+  "name": "Bill 8482: BYO cup duty from 2027",
+  "citation": "Projet de loi 8482, art. 24 (new art. 5(3) loi du 21 mars 2017), government amendments 31 Jul 2026",
+  "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "cups",
+  "name": "Bill 8482: reuse offer and 10/20/40% reusable takeaway share",
+  "citation": "Projet de loi 8482, art. 24 (new art. 5(4) loi du 21 mars 2017)",
+  "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf"
+ },
+ {
+  "jurisdiction": "MT",
+  "adapter": "MT",
+  "dive": "cups",
+  "name": "SUP restrictions",
+  "citation": "Restrictions on Placing on the Market of Single-Use Plastic Products Regulations, 2020",
+  "url": "https://legislation.mt/"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "NOM-161-SEMARNAT-2011: EPS container management plans",
+  "citation": "NOM-161-SEMARNAT-2011, DOF 2013-02-01, Annex IV and VI",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Ley General de Economía Circular (EPR dormant)",
+  "citation": "DOF 2026-01-19",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Colima: Ley de Residuos Sólidos del Estado de Colima — single-use disposable plastics (Decreto 114)",
+  "citation": "Art. 25 fr. XIV with definition art. 3 fr. XXV Bis ('plásticos de un solo uso descartables': bolsas, popotes, vasos, charolas, cubiertos, platos, agitadores, tapas... incl. EPS); exceptions art. 26 Bis; Transitorio SEGUNDO; Decreto 114 approved 11 Jul 2019, published PO 'El Estado de Colima' 14 Sep 2019 (publication date per WRI)",
+  "url": "https://congresocol.gob.mx/web/Sistema/uploads/Decretos/DECRETO%20114_59.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Chiapas: Ley de Residuos Sólidos para el Estado de Chiapas y sus Municipios (Decreto 204)",
+  "citation": "Art. 45 fr. XVIII (statewide ban on use, sale, distribution, handout of single-use plastics) and fr. XVII (protected areas, beaches, museums, archaeological sites); definition art. 4 fr. XX ('plásticos de un solo uso' incl. tapas, vasos, charolas, cubiertos, platos, incl. EPS/unicel); Transitorios Séptimo–Décimo; PO No. 039 3a Sección, 19 Jun 2019",
+  "url": "https://www.semahn.chiapas.gob.mx/portal/descargas/residuos_solidos/reformaleyambientaldecreto204.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Ciudad de México: Ley de Residuos Sólidos de la Ciudad de México (formerly del Distrito Federal), single-use plastics prohibition",
+  "citation": "Art. 25 fr. XI BIS, second paragraph; Transitorio TERCERO of the decree published in the Gaceta Oficial de la CDMX 25 June 2019",
+  "url": "https://paot.org.mx/centro/leyes/df/pdf/2026/LEY%20DE%20RESIDUOS%20SOLIDOS%20DE%20LA%20CIUDAD%20DE%20MEXICO%2024_12_2025.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Ciudad de México: Precios de garantía for plastic products (take-back pricing)",
+  "citation": "Art. 6 (SEDEMA powers) fr. XI BIS — 'establecer precios de garantía a cargo de los fabricantes, distribuidores y comercializadores de productos elaborados con plásticos'",
+  "url": "https://paot.org.mx/centro/leyes/df/pdf/2026/LEY%20DE%20RESIDUOS%20SOLIDOS%20DE%20LA%20CIUDAD%20DE%20MEXICO%2024_12_2025.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Durango: Ley de Gestión Ambiental Sustentable para el Estado de Durango, Cap. IX 'De la prevención y control de la contaminación por el uso de plásticos'",
+  "citation": "Arts. 108 Bis (no giving away/charging for single-use plastic), 108 Ter fr. II (vasos de plástico) and fr. V (platos y vasos de unicel), 108 Quáter (no sale); added by Decreto 183, PO 92 Bis 17 Nov 2019; 108 Bis/Quáter reformed by Decreto 234, PO 92 Bis 16 Nov 2025 (biodegradable exception)",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20GESTION%20AMBIENTAL.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Morelos: Ley de Residuos Sólidos y de Economía Circular para el Estado de Morelos — single-use plastics",
+  "citation": "Art. 22 fr. VI (establishments and street vendors may not provide single-use plastics, free or paid) with definition art. 2 fr. XII bis ('plásticos de un solo uso' incl. desechables, popotes, recipientes de unicel, de plástico...); art. 27 bis 1 (substitution programme names 'popotes, vasos y platos de unicel'); Decreto 451, POTyL No. 5773, 17 Jan 2020 (in force 18 Jan 2020)",
+  "url": "https://marcojuridico.morelos.gob.mx/documentos/2759/download"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Morelos: Public-sector ban on single-use plastic containers",
+  "citation": "Art. 27 bis 2 (Decreto 451, 2020)",
+  "url": "https://marcojuridico.morelos.gob.mx/documentos/2759/download"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Oaxaca: Ley para la Prevención y Gestión Integral de los Residuos Sólidos (Oaxaca) — EPS single-use products ban",
+  "citation": "Art. 98 fr. XII (added by Decreto 629, PO 22 Jun 2019); invalidated with general effects by SCJN Declaratoria General de Inconstitucionalidad 8/2022 (Pleno, 14 Aug 2023)",
+  "url": "https://oaxaca.gob.mx/medioambiente/wp-content/uploads/sites/59/2024/05/LEY-PARA-LA-PREVENCION-Y-GESTION-INTEGRAL-DE-LOS-RESIDUOS-SOLIDOS-REF.-FEB-24.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Oaxaca: Public-sector procurement ban on PET/EPS/PE single-use packaging",
+  "citation": "Art. 68 bis (Decreto 629, PO 22 Jun 2019)",
+  "url": "https://oaxaca.gob.mx/medioambiente/wp-content/uploads/sites/59/2024/05/LEY-PARA-LA-PREVENCION-Y-GESTION-INTEGRAL-DE-LOS-RESIDUOS-SOLIDOS-REF.-FEB-24.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Tabasco: Ley para la Prevención y Gestión Integral de los Residuos del Estado de Tabasco — prohibited acts (bags, straws, unicel)",
+  "citation": "Art. 101 fr. XIV (food and drinks may not be served in EPS/unicel containers in commercial establishments), fr. XII (free non-biodegradable bags), fr. XIII (plastic straws at food/drink outlets); added P.O. 8000 Supl. 'D', 8 May 2019 (consolidated to Decreto 220, P.O. 8693 'B', 27 Dec 2025)",
+  "url": "https://congresotabasco.gob.mx/wp-content/uploads/2026/07/Ley-para-la-Prevencion-y-Gestion-Integral-de-los-Residuos-del-Estado-de-Tabasco.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Yucatán: Ley para la Gestión Integral de los Residuos en el Estado de Yucatán — bags, EPS containers, straws; biodegradable food/drink containers",
+  "citation": "Art. 31 fr. XII (no handing out single-use carry bags and/or EPS containers, free or paid, nor plastic straws) + final paragraph (food establishments, restaurants, bars must use biodegradable bags, straws and food and/or beverage containers); definition art. 4 fr. IX ('contenedores de poliestireno' for liquid or solid food); Transitorios Segundo–Tercero of decree DO 18 Jun 2019",
+  "url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/fe08b7baef794de33e9c6d782981d2c9_2022-05-09.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Zacatecas: Ley para el Control de la Contaminación Derivada del Uso de Productos Desechables en el Estado de Zacatecas",
+  "citation": "Art. 13 (restaurants/food outlets may not use disposable tableware or any disposable container — 'vajilla o cualquier contenedor desechable' — except biodegradable where reusables are impossible); arts. 11 (bags), 12 (straws); Transitorios Primero–Tercero; PO Suplemento al No. 45, 5 Jun 2021",
+  "url": "https://www.congresozac.gob.mx/coz/images/uploads/20210607135139.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Zapopan: Reglamento de Protección al Medio Ambiente y Equilibrio Ecológico, single-use plastics and unicel",
+  "citation": "Arts. 4 fr. LI Bis, 66 Quinquies-66 Septies (Acuerdo of 2020-01-23, Gaceta Municipal Vol. XXVII No. 6, Feb 2020)",
+  "url": "https://servicios.zapopan.gob.mx:8000/wwwportal/publicfiles/2020-02/Gaceta%20Vol.%20XXVII%20No.%206.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Zapopan: customers may bring their own containers",
+  "citation": "Same Acuerdo (Gaceta Vol. XXVII No. 6, 2020), closing paragraph",
+  "url": "https://servicios.zapopan.gob.mx:8000/wwwportal/publicfiles/2020-02/Gaceta%20Vol.%20XXVII%20No.%206.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "cups",
+  "name": "Durango: preference for returnable/reusable items",
+  "citation": "Ley de Gestión Ambiental Sustentable para el Estado de Durango, arts. 108 Quinquies-108 Sexies",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20GESTION%20AMBIENTAL.pdf"
+ },
+ {
+  "jurisdiction": "NO",
+  "adapter": "NO",
+  "dive": "cups",
+  "name": "EPR for single-use plastic products (avfallsforskriften kapittel 7A)",
+  "citation": "FOR-2025-11-12-2278, §§ 7A-2 (d), 7A-4, 7A-7",
+  "url": "https://lovdata.no/dokument/LTI/forskrift/2025-11-12-2278"
+ },
+ {
+  "jurisdiction": "NO",
+  "adapter": "NO",
+  "dive": "cups",
+  "name": "EPR for single-use plastic cups that are not packaging (avfallsforskriften § 7-5a)",
+  "citation": "FOR-2025-11-17-2282, §§ 7-2 second para., 7-5a",
+  "url": "https://lovdata.no/dokument/LTI/forskrift/2025-11-17-2282"
+ },
+ {
+  "jurisdiction": "NO",
+  "adapter": "NO",
+  "dive": "cups",
+  "name": "Annual regulator fee per approved SUP PRO",
+  "citation": "avfallsforskriften § 7A-28, as indexed by FOR-2026-12-08-2691",
+  "url": "https://lovdata.no/dokument/LTI/forskrift/2026-12-08-2691"
+ },
+ {
+  "jurisdiction": "PE",
+  "adapter": "PE",
+  "dive": "cups",
+  "name": "Law 30884 on single-use plastics and disposable containers",
+  "citation": "Ley 30884 (El Peruano 2018-12-19), art. 3.3(b)-(c); Reglamento D.S. 006-2019-MINAM (El Peruano 2019-08-23), Anexo",
+  "url": "https://faolex.fao.org/docs/pdf/per189664.pdf"
+ },
+ {
+  "jurisdiction": "PH",
+  "adapter": "PH",
+  "dive": "cups",
+  "name": "Quezon City dine-in single-use ban",
+  "citation": "Quezon City Ordinance SP-2876, S-2019 (signed 2019-10-15)",
+  "url": "https://quezoncity.gov.ph/public-notice/sp-2876-s-2019an-ordinance-prohibiting-the-distribution-and-or-use-of-single-use-plastics-disposable-materials-including-cutlery-for-dine-in-purposes-in-all-hotels-and-restaurants-in-quezon-city/"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "cups",
+  "name": "Single-use plastic cup charge",
+  "citation": "Ustawa z 11 maja 2001 o obowiązkach przedsiębiorców ... oraz o opłacie produktowej art. 3b-3d (Dz.U. 2024 poz. 433); Regulation of 7 Dec 2023 (Dz.U. 2023 poz. 2679)",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2679/text.html"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "cups",
+  "name": "Fines for cup-charge and alternative breaches",
+  "citation": "Ustawa z 11 maja 2001 art. 40a-40b (Dz.U. 2024 poz. 433)",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/433/text.pdf"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "cups",
+  "name": "Duty to make reusable or non-plastic cups available",
+  "citation": "Ustawa z 11 maja 2001 art. 3b ust. 3 (added by Dz.U. 2023 poz. 877)",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/433/text.pdf"
+ },
+ {
+  "jurisdiction": "PT",
+  "adapter": "PT",
+  "dive": "cups",
+  "name": "Single-use plastics decree",
+  "citation": "Decreto-Lei 78/2021",
+  "url": "https://data.dre.pt/eli/dec-lei/78/2021/08/24/p/dre/pt/html"
+ },
+ {
+  "jurisdiction": "RO",
+  "adapter": "RO",
+  "dive": "cups",
+  "name": "Packaging EPR",
+  "citation": "Legea 249/2015",
+  "url": "https://legislatie.just.ro/"
+ },
+ {
+  "jurisdiction": "RO",
+  "adapter": "RO",
+  "dive": "cups",
+  "name": "EPS cup ban (SUP transposition)",
+  "citation": "OG 6/2021",
+  "url": "https://mmediu.ro/storage/2025/10/Lege_aprobare_OG_6-2021.pdf"
+ },
+ {
+  "jurisdiction": "RS",
+  "adapter": "RS",
+  "dive": "cups",
+  "name": "Law on Packaging and Packaging Waste - packaging filled at point of sale",
+  "citation": "Zakon o ambalazi i ambalaznom otpadu, Sl. glasnik RS 36/2009, 95/2018, Arts. 5, 23-29",
+  "url": "https://www.paragraf.rs/propisi_download/zakon_o_ambalazi_i_ambalaznom_otpadu.pdf"
+ },
+ {
+  "jurisdiction": "RU",
+  "adapter": "RU",
+  "dive": "cups",
+  "name": "Eco-fee, plastic tableware incl. disposable cups (goods, group 7)",
+  "citation": "Government Resolution No. 1041 of 01.08.2024 (as amended by No. 1990/2024, No. 2116/2025, No. 258 of 11.03.2026), base-rate table 2025-2027 + coefficient tables; list No. 2414 group 7 'Изделия пластмассовые прочие' item 'Посуда столовая и кухонная пластмассовая' (22.29.23.110, HS 3924)",
+  "url": "http://ips.pravo.gov.ru/api/ips/legislation/document?nd=1000000000607277700&target_format=html"
+ },
+ {
+  "jurisdiction": "RW",
+  "adapter": "RW",
+  "dive": "cups",
+  "name": "Law N°17/2019 prohibiting plastic carry bags and single-use plastic items",
+  "citation": "Law N°17/2019 of 10/08/2019, Official Gazette n° 37 bis of 23/09/2019",
+  "url": "https://faolex.fao.org/docs/pdf/rwa201553.pdf"
+ },
+ {
+  "jurisdiction": "SI",
+  "adapter": "SI",
+  "dive": "cups",
+  "name": "Decree banning certain single-use plastic products",
+  "citation": "Uredba (Uradni list RS 131/21, 192/21)",
+  "url": "https://pisrs.si/"
+ },
+ {
+  "jurisdiction": "SK",
+  "adapter": "SK",
+  "dive": "cups",
+  "name": "Packaging EPR",
+  "citation": "Zákon 79/2015 o odpadoch",
+  "url": "https://www.slov-lex.sk/"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "cups",
+  "name": "Single-Use Plastics Regulation (Tek Kullanımlık Plastiklere İlişkin Yönetmelik)",
+  "citation": "Resmî Gazete 33451, 2026-12-05, Art. 5(2)(ğ), Art. 15(1)(a)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "cups",
+  "name": "Single-Use Plastics Regulation, marking",
+  "citation": "Resmî Gazete 33451, 2026-12-05, Art. 8(1)(ç), Annex-1; Art. 15(1)(c)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "cups",
+  "name": "Recovery Participation Share (GEKAP), plastic and composite packaging",
+  "citation": "Law 2872 Annex-1; GEKAP Tebliğ 2026/1, Resmî Gazete 33123 (2025-12-30)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251230-6-1.pdf"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "cups",
+  "name": "Single-Use Plastics Regulation, consumption reduction (reusable first, own cup)",
+  "citation": "Tek Kullanımlık Plastiklere İlişkin Yönetmelik, Resmî Gazete 33451 (2026-12-05), Art. 6(1)(a), 6(2)(a); Art. 15(1)(ç)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+ },
+ {
+  "jurisdiction": "UA",
+  "adapter": "UA",
+  "dive": "cups",
+  "name": "Draft Law 'On reducing the impact of plastic products on the environment' - cup consumption reduction",
+  "citation": "Проєкт Закону України «Про зменшення впливу пластикової продукції на довкілля», Art. 5 (Ministry of Economy and Environment draft, revised 2026-10-19)",
+  "url": "https://me.gov.ua/Documents/Print/c210033f-84a2-48e5-93cf-a43062a8bd2d?lang=uk-UA"
+ },
+ {
+  "jurisdiction": "UA",
+  "adapter": "UA",
+  "dive": "cups",
+  "name": "Draft Law 'On reducing the impact of plastic products on the environment' - EPS cup ban and marking",
+  "citation": "same draft, Art. 3(1)(1)-(2), Art. 4(1)(4); final provisions",
+  "url": "https://me.gov.ua/Documents/Print/c210033f-84a2-48e5-93cf-a43062a8bd2d?lang=uk-UA"
+ },
+ {
+  "jurisdiction": "UY",
+  "adapter": "UY",
+  "dive": "cups",
+  "name": "Resolución MA 271/021 num. 7: disposable-cup makers and importers must join a packaging waste plan",
+  "citation": "Resolución Ministerial 271/021 (2021-04-28), nums. 3 and 7; deadlines reset by Resolución Ministerial 1391/024 (2024-12-12)",
+  "url": "https://www.impo.com.uy/bases/resoluciones-ma/SN20210506001-2021"
+ },
+ {
+  "jurisdiction": "UY",
+  "adapter": "UY",
+  "dive": "cups",
+  "name": "Resolución MA 272/021: public bodies' plans to cut disposable tableware",
+  "citation": "Resolución Ministerial 272/021 (2021-04-28), nums. 6-7",
+  "url": "https://www.impo.com.uy/bases/resoluciones-ma/SN20210506002-2021"
+ },
+ {
+  "jurisdiction": "VN",
+  "adapter": "VN",
+  "dive": "cups",
+  "name": "Waste treatment support contribution on single-use plastic products",
+  "citation": "Decree 110/2026/ND-CP, Appendix II item 6.1",
+  "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+ },
+ {
+  "jurisdiction": "VN",
+  "adapter": "VN",
+  "dive": "cups",
+  "name": "Packaging recycling responsibility",
+  "citation": "Decree 110/2026/ND-CP Art. 5, Appendix I",
+  "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "cups",
+  "name": "EPR Scheme for Paper, Packaging and Some Single Use Products (Section 18 notice)",
+  "citation": "GN R.1187, Government Gazette 43882, 5 Nov 2020 (amended GN R.400 of 2021)",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202011/43882gon1187.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "cups",
+  "name": "Proposed Regulations regarding Extended Producer Responsibility, 2026",
+  "citation": "GN 8145, Government Gazette 55679, 5 Nov 2026 (draft)",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202611/55679gon8145.pdf"
+ },
+ {
+  "jurisdiction": "AU",
+  "adapter": "AU",
+  "dive": "electronics",
+  "name": "National Television and Computer Recycling Scheme (NTCRS)",
+  "citation": "Recycling and Waste Reduction (Product Stewardship—Televisions and Computers) Rules 2021 (F2021L00624), under Recycling and Waste Reduction Act 2020",
+  "url": "https://legislation.gov.au/F2021L00624/asmade/2021-05-25/text/original/epub/OEBPS/document_1/document_1.html"
+ },
+ {
+  "jurisdiction": "AU-WA",
+  "adapter": "AU_WA",
+  "dive": "electronics",
+  "name": "WA e-waste to landfill ban",
+  "citation": "Waste Avoidance and Resource Recovery (e-waste) Regulations 2024 (SL 2024/70) reg 8, Sch 1",
+  "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47040.pdf/$FILE/Waste%20Avoidance%20and%20Resource%20Recovery%20(e-waste)%20Regulations%202024%20-%20%5B00-00-00%5D.pdf"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "electronics",
+  "name": "Logística reversa de produtos eletroeletrônicos de uso doméstico",
+  "citation": "Decreto 10.240/2020 (2020-02-12, DOU 2020-02-13) under Lei 12.305/2010 Art. 33 VI",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10240.htm"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "electronics",
+  "name": "Decreto 10.240/2020 retailer duties",
+  "citation": "Decreto 10.240/2020 Art. 36",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10240.htm"
+ },
+ {
+  "jurisdiction": "CL",
+  "adapter": "CL",
+  "dive": "electronics",
+  "name": "DS 22/2025 metas de recolección y valorización de pilas y AEE",
+  "citation": "Decreto Supremo 22/2025 MMA (2025-07-17; DO 2026-05-07) under Ley 20.920",
+  "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/07/44443/01/2805526.pdf"
+ },
+ {
+  "jurisdiction": "CL",
+  "adapter": "CL",
+  "dive": "electronics",
+  "name": "DS 22/2025 Art. 29 retailer collection points",
+  "citation": "Decreto Supremo 22/2025 MMA Art. 29",
+  "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/07/44443/01/2805526.pdf"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "electronics",
+  "name": "China RoHS (Management Measures for Restriction of Hazardous Substances in EEE)",
+  "citation": "Administrative Measures for the Restriction of Hazardous Substances in EEE (MIIT, NDRC, MOST, MOF, MEP, MOFCOM, GAC, AQSIQ Order No. 32, 2016-01-06, in force 2016-07-01); compliance catalogue 2026 edition (MIIT Announcement 2026 No. 11, 2026-05-28) replaces the first batch (MIIT Announcement 2018 No. 15)",
+  "url": "https://www.gov.cn/gongbao/content/2016/content_5065677.htm"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "electronics",
+  "name": "Res. 0851/2022 sistemas de recolección y gestión de RAEE",
+  "citation": "Resolución MADS 0851 de 2022 (2022-08-05, DO 52.121 2022-08-09) under Ley 1672/2013 and Decreto 1076/2015 Title 7A",
+  "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_0851_2022.htm"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "electronics",
+  "name": "Retailer take-back (Decreto 1076/2015 art. 2.2.7A.2.2; Res. 0851/2022 Art. 23)",
+  "citation": "Res. 0851/2022 Art. 23",
+  "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_0851_2022.htm"
+ },
+ {
+  "jurisdiction": "CY",
+  "adapter": "CY",
+  "dive": "electronics",
+  "name": "WEEE Regulations 2015",
+  "citation": "ΚΔΠ 73/2015 as amended (ΚΔΠ 337/2017, 40/2020, 200/2021)",
+  "url": "https://www.cylaw.org/KDP/data/2015_1_73.pdf"
+ },
+ {
+  "jurisdiction": "CZ",
+  "adapter": "CZ",
+  "dive": "electronics",
+  "name": "End-of-Life Products Act",
+  "citation": "Act No. 542/2020 Coll. (consolidated 2025-07-01)",
+  "url": "https://www.zakonyprolidi.cz/cs/2020-542"
+ },
+ {
+  "jurisdiction": "EC",
+  "adapter": "EC",
+  "dive": "electronics",
+  "name": "Instructivo REP equipos celulares en desuso",
+  "citation": "Acuerdo Ministerial 191 (2013)",
+  "url": "http://suiadoc.ambiente.gob.ec/documents/10179/249439/AM+191+pdf_txt.pdf"
+ },
+ {
+  "jurisdiction": "EC",
+  "adapter": "EC",
+  "dive": "electronics",
+  "name": "Política Nacional Post Consumo de EEE (RAEE import ban)",
+  "citation": "Acuerdo Ministerial 190 (2013)",
+  "url": "https://www.ambiente.gob.ec/wp-content/uploads/downloads/2018/08/Acuerdo-190-2013-Post-Consumo-Equipos-Electricos-y-Electronicos.pdf"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "electronics",
+  "name": "DEEE EPR scheme",
+  "citation": "Code de l'environnement L541-10, R543-172 ff. (Décret 2014-928)",
+  "url": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "electronics",
+  "name": "Visible fee (éco-participation)",
+  "citation": "Code de l'environnement, visible-fee provision for household EEE (article number not verified; Légifrance blocked)",
+  "url": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "electronics",
+  "name": "Repairability index",
+  "citation": "Loi 2020-105 (AGEC) Art. 16; Décret 2020-1757",
+  "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041553759"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "electronics",
+  "name": "Repair bonus funds",
+  "citation": "Code de l'environnement L541-10-4; Décret 2024-123",
+  "url": "https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006074220/"
+ },
+ {
+  "jurisdiction": "FR",
+  "adapter": "FR",
+  "dive": "electronics",
+  "name": "Single-use vape ban",
+  "citation": "Loi 2025-175 of 2025-02-24; Code de la santé publique L3513-5-1",
+  "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000051244550"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "electronics",
+  "name": "Law 4819/2021 EPR framework",
+  "citation": "Law 4819/2021 (ΦΕΚ Α' 129/23.7.2021) Arts. 8-15 (EPR framework); WEEE-specific rules in JMD Η.Π. 23615/651/Ε.103/2014 (ΦΕΚ Β' 1184/09.05.2014), amended to transpose Directive (EU) 2024/884 by the JMD published in ΦΕΚ Β' 6206/19.11.2025",
+  "url": "https://www.e-nomothesia.gr/"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "electronics",
+  "name": "EEE management fee to FZOEU",
+  "citation": "NN 124/2023 Art. 15, 17, 20; fee level set by the Uredba on waste-management fees",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2023_10_124_1717.html"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "electronics",
+  "name": "Retailer take-back",
+  "citation": "NN 124/2023 Art. 25",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2023_10_124_1717.html"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "electronics",
+  "name": "EPR system decree",
+  "citation": "80/2023. (III. 14.) Korm. rendelet",
+  "url": "https://njt.jog.gov.hu/jogszabaly/2023-80-20-22"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "electronics",
+  "name": "EPR fee for EEE",
+  "citation": "8/2023. (VI. 2.) EM rendelet, Annex 1 (version 2024-01-01)",
+  "url": "https://njt.jog.gov.hu/jogszabaly/2023-8-20-8Y"
+ },
+ {
+  "jurisdiction": "IE",
+  "adapter": "IE",
+  "dive": "electronics",
+  "name": "EU (WEEE) Regulations 2014",
+  "citation": "S.I. No. 149 of 2014",
+  "url": "https://www.irishstatutebook.ie/"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "electronics",
+  "name": "E-Waste (Management) Rules 2022",
+  "citation": "G.S.R. 801(E), 2022-11-02, as amended by G.S.R. 534(E) 2023-07-24 and G.S.R. 164(E) 2024-03-08",
+  "url": "https://andamannicobar.gov.in/admin-pannel/pressupload/1780374771_The E-Waste(Management) Rules-2022.pdf"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "electronics",
+  "name": "EPR certificate price band (floor/ceiling)",
+  "citation": "E-Waste (Management) Amendment Rules 2024, G.S.R. 164(E) 2024-03-08, rule 15(9)-(10); figures from CPCB Environmental Compensation Guidelines under E-Waste (Management) Rules 2022 (notice 2024-09-09), Table 3",
+  "url": "https://eprewaste.cpcb.gov.in/assets/PDF/EC-Guidelines-under-E-Waste-Management-Rules-2022-25.08.25.pdf.pdf"
+ },
+ {
+  "jurisdiction": "JP",
+  "adapter": "JP",
+  "dive": "electronics",
+  "name": "Home Appliance Recycling Act (HARA)",
+  "citation": "Act No. 97 of 1998; Cabinet Order No. 378 of 1998, Art. 1",
+  "url": "https://laws.e-gov.go.jp/law/410CO0000000378"
+ },
+ {
+  "jurisdiction": "JP",
+  "adapter": "JP",
+  "dive": "electronics",
+  "name": "Effective Utilization of Resources Act - designated recovery products",
+  "citation": "Act No. 48 of 1991; Cabinet Order No. 327 of 1991, Annex Table 6",
+  "url": "https://laws.e-gov.go.jp/law/403CO0000000327"
+ },
+ {
+  "jurisdiction": "JP",
+  "adapter": "JP",
+  "dive": "electronics",
+  "name": "Small Appliance Recycling Act",
+  "citation": "Act No. 57 of 2012; Cabinet Order No. 45 of 2013, Art. 1 (28 categories)",
+  "url": "https://laws.e-gov.go.jp/law/425CO0000000045"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "electronics",
+  "name": "Sustainable Waste Management (Extended Producer Responsibility) Regulations, 2024",
+  "citation": "Legal Notice No. 176 of 2024, Kenya Gazette Supplement No. 196 (2024-11-04)",
+  "url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "electronics",
+  "name": "Act on Resource Circulation of EEE and Vehicles - producer recycling obligation (open scope)",
+  "citation": "Act No. 8405 (2007); Enforcement Decree Art. 14, 14-2 (Presidential Decree 35467, 2025-04-22)",
+  "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsNm=전기ㆍ전자제품및자동차의자원순환에관한법률시행령"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "electronics",
+  "name": "Retailer take-back (sales >= KRW 5 bn)",
+  "citation": "Enforcement Decree Art. 15-6",
+  "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsNm=전기ㆍ전자제품및자동차의자원순환에관한법률시행령"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "electronics",
+  "name": "Hazardous substance content limits (K-RoHS)",
+  "citation": "Enforcement Decree Art. 8-9, Annex 1 and 1-2",
+  "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsNm=전기ㆍ전자제품및자동차의자원순환에관한법률시행령"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "electronics",
+  "name": "Law on WEEE",
+  "citation": "Loi du 9 juin 2022 relative aux déchets d'équipements électriques et électroniques (ELI etat/leg/loi/2022/06/09/a266/jo); approved scheme Ecotrel asbl",
+  "url": "https://legilux.public.lu/"
+ },
+ {
+  "jurisdiction": "LV",
+  "adapter": "LV",
+  "dive": "electronics",
+  "name": "Cabinet Regulation on WEEE management",
+  "citation": "Cabinet Regulation (prod 108423); Waste Management Law",
+  "url": "https://likumi.lv/"
+ },
+ {
+  "jurisdiction": "MT",
+  "adapter": "MT",
+  "dive": "electronics",
+  "name": "Waste Management (Electrical and Electronic Equipment) Regulations",
+  "citation": "S.L. 549.89, L.N. 204 of 2014, amended L.N. 148/2021 and L.N. 163/2026",
+  "url": "https://legislation.mt/eli/ln/2026/163/eng"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "electronics",
+  "name": "NOM-161 special-handling waste management plans (technological waste)",
+  "citation": "NOM-161-SEMARNAT-2011, DOF 2013-02-01; LGPGIR arts. 19 fr. VIII, 27-28",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "electronics",
+  "name": "Ley General de Economia Circular - REP framework",
+  "citation": "LGEC, DOF 2026-01-19, arts. 36, 47",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026"
+ },
+ {
+  "jurisdiction": "MY",
+  "adapter": "MY",
+  "dive": "electronics",
+  "name": "Scheduled Wastes Regulations 2005 - SW110 e-waste",
+  "citation": "P.U.(A) 294/2005",
+  "url": "https://www.doe.gov.my/wp-content/uploads/2021/08/Environmental_Quality_Scheduled_Wastes_Regulations_2005_-_P.U.A_294-2005.pdf"
+ },
+ {
+  "jurisdiction": "MY",
+  "adapter": "MY",
+  "dive": "electronics",
+  "name": "Draft Environmental Quality (household E&E waste) regulations",
+  "citation": "draft, unnumbered",
+  "url": "https://ewaste.doe.gov.my/faq/"
+ },
+ {
+  "jurisdiction": "NL",
+  "adapter": "NL",
+  "dive": "electronics",
+  "name": "Regeling afgedankte elektrische en elektronische apparatuur",
+  "citation": "Regeling AEEA, BWBR0034782 (2014-02-14), last amended Stcrt. 2026, 23305",
+  "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-23305.html"
+ },
+ {
+  "jurisdiction": "NL",
+  "adapter": "NL",
+  "dive": "electronics",
+  "name": "Besluit AEEA-afgifteplicht (duty to hand over business WEEE)",
+  "citation": "Stb. 2026, 339",
+  "url": "https://zoek.officielebekendmakingen.nl/stb-2026-339.html"
+ },
+ {
+  "jurisdiction": "PH",
+  "adapter": "PH",
+  "dive": "electronics",
+  "name": "RA 6969 / DAO 2013-22 hazardous waste rules (WEEE)",
+  "citation": "DENR Administrative Order 2013-22",
+  "url": "https://www.emb.gov.ph/wp-content/uploads/2018/06/dao-2013-22.pdf"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "electronics",
+  "name": "Act of 11 September 2015 on WEEE",
+  "citation": "Dz.U. 2015 poz. 1688 (consolidated texts 2019-2024)",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2015/1688/text.pdf"
+ },
+ {
+  "jurisdiction": "PT",
+  "adapter": "PT",
+  "dive": "electronics",
+  "name": "UNILEX, EEE chapter",
+  "citation": "Decree-Law 152-D/2017, amended by DL 102-D/2020",
+  "url": "https://diariodarepublica.pt/"
+ },
+ {
+  "jurisdiction": "RO",
+  "adapter": "RO",
+  "dive": "electronics",
+  "name": "OUG 5/2015 on WEEE",
+  "citation": "OUG 5/2015 privind deșeurile de echipamente electrice și electronice (MO I nr. 253/16.04.2015), amended by OUG 44/2019 (MO I nr. 509/24.06.2019) and, per press reports only, Legea 220/2026 (MO I nr. 999/04.12.2026)",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:32012L0019"
+ },
+ {
+  "jurisdiction": "RO",
+  "adapter": "RO",
+  "dive": "electronics",
+  "name": "Environment Fund contribution for missed WEEE targets",
+  "citation": "OUG 196/2005 privind Fondul pentru mediu, Art. 9(1)(w) and Annex 5; Art. 9(1)(y) applies the same rates to authorised collective organisations",
+  "url": "https://www.ecotic.ro/wp-content/uploads/2026/06/OUG-196.pdf"
+ },
+ {
+  "jurisdiction": "RW",
+  "adapter": "RW",
+  "dive": "electronics",
+  "name": "Regulation Governing E-waste Management in Rwanda",
+  "citation": "RURA Regulation N°002 of 26/04/2018, Art. 24",
+  "url": "https://rwandalii.org/akn/rw/officialGazette/government-gazette/2018-07-30/31/mul@2018-07-30"
+ },
+ {
+  "jurisdiction": "SI",
+  "adapter": "SI",
+  "dive": "electronics",
+  "name": "Decree on waste electrical and electronic equipment (Uredba o OEEO)",
+  "citation": "Uradni list RS 2015 (item 2015-01-2350), amended UL 13/2026",
+  "url": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3096/sklep-o-dolocitvi-delezev-izpolnjevanja-obveznosti-za-katere-morajo-proizvajalci-elektricne-in-elektronske-opreme-za-leto-2025-zagotoviti-zbiranje-in-obdelavo-odpadne-elektricne-in-elektronske-opreme"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "electronics",
+  "name": "Regulation on Management of WEEE (AEEE Yönetmeliği)",
+  "citation": "Resmî Gazete 2022-12-26 No. 32055",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-1.htm"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "electronics",
+  "name": "Recycling participation fee (GEKAP) on EEE",
+  "citation": "Environment Law 2872 Additional Art. 11 and Annex (1); Communiqué 2026/1, RG 2025-12-30 No. 33123",
+  "url": "https://webdosya.csb.gov.tr/v2/cygm/2025/12/TBL-33123gekap-20261-2-20251230105416.pdf"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "electronics",
+  "name": "Distributor take-back, Art. 10(2)",
+  "citation": "RG 2022-12-26 No. 32055, Art. 10(2)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-1.htm"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "electronics",
+  "name": "Regulation on Restriction of Hazardous Substances in EEE",
+  "citation": "Resmî Gazete 2022-12-26 No. 32055 (second regulation)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2022/12/20221226-2.htm"
+ },
+ {
+  "jurisdiction": "TW",
+  "adapter": "TW",
+  "dive": "electronics",
+  "name": "Recycling, clearance and treatment fee (four-in-one program) - EEE and IT items",
+  "citation": "Waste Disposal Act Art. 15-16; fee rate table, Executive Yuan Gazette Vol. 32 No. 143 (2026-08-05)",
+  "url": "https://www.rootlaw.com.tw/Attach/L-Doc/A040300061024100-1150805-1000-001.pdf"
+ },
+ {
+  "jurisdiction": "TW",
+  "adapter": "TW",
+  "dive": "electronics",
+  "name": "Recycling fee - LCD TV over 27 in.",
+  "citation": "same fee table, item 2",
+  "url": "https://www.rootlaw.com.tw/Attach/L-Doc/A040300061024100-1150805-1000-001.pdf"
+ },
+ {
+  "jurisdiction": "UY",
+  "adapter": "UY",
+  "dive": "electronics",
+  "name": "Reglamento para la Gestión Integral de RAEE",
+  "citation": "Decreto 292/024 (2024-11-05, DO 2024-11-18) under Ley 19.829",
+  "url": "https://www.impo.com.uy/bases/decretos-reglamento/292-2024"
+ },
+ {
+  "jurisdiction": "UY",
+  "adapter": "UY",
+  "dive": "electronics",
+  "name": "Decreto 292/024 retailer take-back",
+  "citation": "Decreto 292/024 Art. 13",
+  "url": "https://www.impo.com.uy/bases/decretos-reglamento/292-2024"
+ },
+ {
+  "jurisdiction": "UY",
+  "adapter": "UY",
+  "dive": "electronics",
+  "name": "Decreto 292/024 prohibitions",
+  "citation": "Decreto 292/024 Art. 54",
+  "url": "https://www.impo.com.uy/bases/decretos-reglamento/292-2024"
+ },
+ {
+  "jurisdiction": "VN",
+  "adapter": "VN",
+  "dive": "electronics",
+  "name": "Decree 110/2026 - recycling responsibility of producers and importers",
+  "citation": "Decree No. 110/2026/ND-CP of 2026-04-01 (Official Gazette No. 229, 2026-04-19), Art. 4-7, Annex I group Đ",
+  "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "electronics",
+  "name": "Extended Producer Responsibility Scheme for the Electrical & Electronic Equipment Sector",
+  "citation": "GN 1185, Government Gazette 43880, 2020-11-05 (NEM:WA s.18)",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202011/43880gon1185.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "electronics",
+  "name": "Extended Producer Responsibility Scheme for the Lighting Sector",
+  "citation": "GN 1186, Government Gazette 43881, 2020-11-05",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202011/43881gon1186.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "electronics",
+  "name": "Extended Producer Responsibility Regulations, 2020",
+  "citation": "GN R.1184, Government Gazette 43879, 2020-11-05, as amended R.20 (2021-01-15), R.400 (2021-05-05), R.5520 (2024-11-06)",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202011/43879gon1184.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "electronics",
+  "name": "Proposed Regulations regarding Extended Producer Responsibility, 2026",
+  "citation": "GN 8145, Government Gazette 55679, 2026-11-05",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202611/55679gon8145.pdf"
+ },
+ {
+  "jurisdiction": "AT",
+  "adapter": "AT",
+  "dive": "transit",
+  "name": "Packaging Classification Ordinance amendment",
+  "citation": "BGBl. II Nr. 18/2026 (Verpackungsabgrenzungsverordnung)",
+  "url": "https://www.ris.bka.gv.at/"
+ },
+ {
+  "jurisdiction": "AU",
+  "adapter": "AU",
+  "dive": "transit",
+  "name": "Used Packaging Materials NEPM (co-regulatory)",
+  "citation": "National Environment Protection (Used Packaging Materials) Measure 2011, F2011L02093",
+  "url": "https://legislation.gov.au/F2011L02093/asmade/2005-07-15/text/original/pdf"
+ },
+ {
+  "jurisdiction": "AU-ACT",
+  "adapter": "AU_ACT",
+  "dive": "transit",
+  "name": "ACT implementation of UPM NEPM",
+  "citation": "Waste management code of practice, DI2020-256 (replaces earlier Waste Minimisation code)",
+  "url": "https://www.legislation.act.gov.au/DownloadFile/di/2020-256/current/PDF/2020-256.PDF"
+ },
+ {
+  "jurisdiction": "AU-QLD",
+  "adapter": "AU_QLD",
+  "dive": "transit",
+  "name": "Queensland implementation of UPM NEPM",
+  "citation": "Waste Reduction and Recycling Regulation 2023 (Qld), Part 13",
+  "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-07-01/sl-2023-0127"
+ },
+ {
+  "jurisdiction": "BG",
+  "adapter": "BG",
+  "dive": "transit",
+  "name": "Draft amendment lowering product-fee rates",
+  "citation": "Draft CoM Decree amending the Product Fee Ordinance (strategy.bg consultation 12303)",
+  "url": "https://strategy.bg/bg/public-consultations/12303"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "transit",
+  "name": "Decree 12.688/2025: reverse logistics system for plastic packaging",
+  "citation": "Decreto nº 12.688, de 21 de outubro de 2025, art. 1 §1, arts. 32-34, Annexes I-II",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "transit",
+  "name": "Decree 12.688/2025 recycled-content index (Annex II)",
+  "citation": "Decreto nº 12.688/2025, arts. 33-34, Annex II",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "transit",
+  "name": "Agrochemical empty-container reverse logistics",
+  "citation": "Lei nº 9.974/2000 (amending Lei 7.802/1989)",
+  "url": "https://www.planalto.gov.br/ccivil_03/leis/l9974.htm"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "transit",
+  "name": "Federal Plastics Registry (CEPA s. 46 notice)",
+  "citation": "Canada Gazette Part I, Vol. 158, No. 16 (2024-04-20); amended 2026-03-14; notice of intent for 2027-2029 reporting published 2026-03-14",
+  "url": "https://gazette.gc.ca/rp-pr/p1/2024/2024-04-20/html/notice-avis-eng.html"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "transit",
+  "name": "Express packaging plastic phase-out",
+  "citation": "发改环资〔2020〕80号 Sec. 2(5)(4)",
+  "url": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "transit",
+  "name": "National tax on single-use plastic products used to package goods",
+  "citation": "Ley 2277 de 2022, arts. 50-53",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2277_2022_pr001.html"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "transit",
+  "name": "Packaging EPR (envases y empaques)",
+  "citation": "Resolución 1407 de 2018, amended by Resolución 1342 de 2020 (MADS)",
+  "url": "https://www.minambiente.gov.co/wp-content/uploads/2021/08/resolucion-1407-de-2018.pdf"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "transit",
+  "name": "Waste management fee on packaging, paid to the Fund (FZOEU)",
+  "citation": "Uredba o naknadi gospodarenja otpadom i povratnoj naknadi, NN 137/2024, Annex VI and art. 10(1)(7)",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "transit",
+  "name": "Extended producer responsibility fee (KGF) on packaging, paid to MOHU",
+  "citation": "Act CLXXXV of 2012 (Ht.) s. 30/A; Govt Decree 80/2023 (III.14.) Annexes 1-2; EM Decree 33/2025 (XI.28.) Annex 4",
+  "url": "https://net.jogtar.hu/jogszabaly?docid=A2500033.ENM"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "transit",
+  "name": "Environmental product fee (környezetvédelmi termékdíj) no longer covers packaging",
+  "citation": "Act LXXXV of 2011, Annexes 1-2 as restated by Act LXXXIX of 2024 s. 153 (in force 2025-01-01)",
+  "url": "https://net.jogtar.hu/jogszabaly?docid=A1100085.TV"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "transit",
+  "name": "Mandatory recycled plastic in packaging (Schedule II para 7)",
+  "citation": "G.S.R. 237(E), 31 Mar 2026",
+  "url": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "transit",
+  "name": "Minimum obligation to reuse Category I rigid plastic packaging",
+  "citation": "G.S.R. 237(E), 31 Mar 2026 (substituting Sch. II para 7.4(b)(II))",
+  "url": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
+ },
+ {
+  "jurisdiction": "JP",
+  "adapter": "JP",
+  "dive": "transit",
+  "name": "Plastic Resource Circulation Act: business emitters",
+  "citation": "Act No. 60 of 2021, Ch. 7 (Arts. 44-53), Art. 46",
+  "url": "https://laws.e-gov.go.jp/law/503AC0000000060"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "transit",
+  "name": "Sustainable Waste Management (Extended Producer Responsibility) Regulations, 2024",
+  "citation": "Legal Notice 176 of 2024 (Kenya Gazette Supp. 196, 4 Nov 2024), amended LN 10/2025 and LN 62/2025",
+  "url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "transit",
+  "name": "Environmental Management and Co-ordination (Management and Control of Plastic Packaging Materials) Regulations, 2024",
+  "citation": "Legal Notice 181 of 2024",
+  "url": "https://nema.go.ke/wp-content/uploads/2025/02/AIR-QUALITY-AND-PLASTICS-LN-180-181_.pdf"
+ },
+ {
+  "jurisdiction": "LT",
+  "adapter": "LT",
+  "dive": "transit",
+  "name": "Packaging EPR incl. transport packaging",
+  "citation": "Law No IX-517 on management of packaging and packaging waste",
+  "url": "https://e-seimas.lrs.lt/"
+ },
+ {
+  "jurisdiction": "LT",
+  "adapter": "LT",
+  "dive": "transit",
+  "name": "Pollution tax on packaging",
+  "citation": "Law on Pollution Tax (Mokesčio už aplinkos teršimą įstatymas)",
+  "url": "https://e-seimas.lrs.lt/"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "transit",
+  "name": "Packaging law: industrial and commercial packaging",
+  "citation": "Loi du 21 mars 2017 relative aux emballages (as amended 2022)",
+  "url": "https://legilux.public.lu/"
+ },
+ {
+  "jurisdiction": "MT",
+  "adapter": "MT",
+  "dive": "transit",
+  "name": "Packaging waste regulations",
+  "citation": "L.N. 277 of 2006 as amended by L.N. 152 of 2021",
+  "url": "https://legislation.mt/"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "transit",
+  "name": "NOM-161-SEMARNAT-2011 (special-handling waste subject to management plans)",
+  "citation": "NOM-161-SEMARNAT-2011, DOF 2013-02-01, Annex sections IV and VI; LGPGIR art. 28",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=5286505&fecha=01/02/2013"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "transit",
+  "name": "Ley General de Economía Circular (EPR not yet operative)",
+  "citation": "DOF 2026-01-19, in force 2026-01-20",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "transit",
+  "name": "Tabasco: management plans for pallets and stretch film",
+  "citation": "Ley para la Prevención y Gestión Integral de los Residuos del Estado de Tabasco, art. 27",
+  "url": "https://congresotabasco.gob.mx/wp-content/uploads/2026/07/Ley-para-la-Prevencion-y-Gestion-Integral-de-los-Residuos-del-Estado-de-Tabasco.pdf"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "transit",
+  "name": "Product fee on missed packaging recycling targets",
+  "citation": "Act of 13 June 2013 on packaging; Regulation on product-fee rates (Dz.U. 2025 poz. 988)",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/988/text.pdf"
+ },
+ {
+  "jurisdiction": "PT",
+  "adapter": "PT",
+  "dive": "transit",
+  "name": "UNILEX: non-household packaging EPR",
+  "citation": "Decreto-Lei 152-D/2017 as amended by Decreto-Lei 102-D/2020",
+  "url": "https://diariodarepublica.pt/"
+ },
+ {
+  "jurisdiction": "RO",
+  "adapter": "RO",
+  "dive": "transit",
+  "name": "Packaging EPR",
+  "citation": "Legea 249/2015 privind gestionarea ambalajelor",
+  "url": "https://legislatie.just.ro/"
+ },
+ {
+  "jurisdiction": "RS",
+  "adapter": "RS",
+  "dive": "transit",
+  "name": "Law on Packaging and Packaging Waste - free take-back of secondary/tertiary packaging waste",
+  "citation": "Sl. glasnik RS 36/2009, Art. 18",
+  "url": "https://www.paragraf.rs/propisi_download/zakon_o_ambalazi_i_ambalaznom_otpadu.pdf"
+ },
+ {
+  "jurisdiction": "RW",
+  "adapter": "RW",
+  "dive": "transit",
+  "name": "Law N°17/2019 prohibiting plastic carry bags and single-use plastic items",
+  "citation": "Law N°17/2019, Official Gazette n° 37 bis of 23/09/2019",
+  "url": "https://faolex.fao.org/docs/pdf/rwa201553.pdf"
+ },
+ {
+  "jurisdiction": "RW",
+  "adapter": "RW",
+  "dive": "transit",
+  "name": "Environmental levy on imported goods packaged in plastic",
+  "citation": "Law N°17/2019 art. 5 (levy set 'in accordance with relevant laws')",
+  "url": "https://faolex.fao.org/docs/pdf/rwa201553.pdf"
+ },
+ {
+  "jurisdiction": "SK",
+  "adapter": "SK",
+  "dive": "transit",
+  "name": "Packaging EPR",
+  "citation": "Zákon 79/2015 o odpadoch; Decree on EPR (2023)",
+  "url": "https://www.slov-lex.sk/"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "transit",
+  "name": "Packaging Waste Control Regulation (Ambalaj Atıklarının Kontrolü Yönetmeliği)",
+  "citation": "Resmî Gazete 31523, 2021-06-26",
+  "url": "https://www.alomaliye.com/2021/06/26/yeni-ambalaj-atiklarinin-kontrolu-yonetmeligi/"
+ },
+ {
+  "jurisdiction": "VN",
+  "adapter": "VN",
+  "dive": "transit",
+  "name": "Packaging recycling responsibility",
+  "citation": "Decree 110/2026/ND-CP Art. 5(2), Appendix I",
+  "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+ },
+ {
+  "jurisdiction": "AU-ACT",
+  "adapter": "AU_ACT",
+  "dive": "wraps_dips",
+  "name": "ACT EPS food and beverage container ban",
+  "citation": "Circular Economy Act 2023 (A2023-39) s 13; Circular Economy Regulation 2023 (SL2023-27) s 4(1)(a); replaces Plastic Reduction Act 2021 (A2021-4), repealed by s 57",
+  "url": "https://www.legislation.act.gov.au/DownloadFile/sl/2023-27/current/PDF/2023-27.PDF"
+ },
+ {
+  "jurisdiction": "AU-NSW",
+  "adapter": "AU_NSW",
+  "dive": "wraps_dips",
+  "name": "NSW EPS food service items ban",
+  "citation": "Plastic Reduction and Circular Economy Act 2021 (NSW) Sch 1 (prod 108643)",
+  "url": "https://legislation.nsw.gov.au/view/html/inforce/current/act-2021-031/lh"
+ },
+ {
+  "jurisdiction": "AU-NSW",
+  "adapter": "AU_NSW",
+  "dive": "wraps_dips",
+  "name": "NSW Plastics Plan 2.0: recyclability regulation for cups, food containers and lids",
+  "citation": "Environmental Legislation Amendment (Plastic Reduction and Container Recycling) Act 2026 No 52 (introduced LA 24/03/2026; passed LA 03/06/2026; passed both Houses 22/10/2026; assent 28/10/2026)",
+  "url": "https://legislation.nsw.gov.au/view/html/bill/b5253207-9ae0-45b2-bf63-455c61fc1a4f"
+ },
+ {
+  "jurisdiction": "AU-TAS",
+  "adapter": "AU_TAS",
+  "dive": "wraps_dips",
+  "name": "City of Hobart Single-Use Plastics By-law",
+  "citation": "Single-Use Plastics By-law (By-law No. 1 of 2019), City of Hobart, cl. 12",
+  "url": "https://www.hobartcity.com.au/files/assets/public/public-health/food/single-use-plastics-by-law.pdf"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "wraps_dips",
+  "name": "Decreto 12.688/2025: plastic packaging reverse logistics",
+  "citation": "Decreto nº 12.688/2025 (DOU 2025-10-21) arts. 1 §1, 4 I, 16, 31, Anexo I",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12688.htm"
+ },
+ {
+  "jurisdiction": "BR",
+  "adapter": "BR",
+  "dive": "wraps_dips",
+  "name": "São Paulo city ban on disposable plastic cups, plates and cutlery",
+  "citation": "Lei Municipal nº 17.261, de 13 de janeiro de 2020 (São Paulo), em vigor a partir de 1º de janeiro de 2021 (art. 7); constitutionality upheld by TJSP Órgão Especial",
+  "url": "https://www.prefeitura.sp.gov.br/cidade/secretarias/upload/DOC 14_01_2020.doc"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "wraps_dips",
+  "name": "Single-use Plastics Prohibition Regulations (foodservice ware)",
+  "citation": "SOR/2022-138, ss. 1 (definition), 6(1)-(2)",
+  "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-138/FullText.html"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "wraps_dips",
+  "name": "Proposed amendment: export exemption for banned single-use plastics",
+  "citation": "Canada Gazette Part I, Vol. 159 No. 51 (2025-12-20), Regulations Amending the Single-use Plastics Prohibition Regulations (new s. 2(2))",
+  "url": "https://gazette.gc.ca/rp-pr/p1/2025/2025-12-20/html/reg1-eng.html"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "wraps_dips",
+  "name": "Prohibition of Certain Toxic Substances Regulations, 2025 (PFOS, PFOA, LC-PFCAs)",
+  "citation": "SOR/2025-270, s. 5(1), Schedule 1 items 18-20; in force 2026-06-30",
+  "url": "https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors270-eng.html"
+ },
+ {
+  "jurisdiction": "CA",
+  "adapter": "CA",
+  "dive": "wraps_dips",
+  "name": "Federal Plastics Registry reporting",
+  "citation": "Canada Gazette Part I, Vol. 158 No. 16 (2024-04-20) CEPA s. 46 notice, amended 2026-03-14",
+  "url": "https://gazette.gc.ca/rp-pr/p1/2024/2024-04-20/html/notice-avis-eng.html"
+ },
+ {
+  "jurisdiction": "CA-AB",
+  "adapter": "CA_AB",
+  "dive": "wraps_dips",
+  "name": "Circular Materials Alberta fees: single-use products, packaging and packaging-like products",
+  "citation": "Alta Reg 194/2022 (EPR Regulation), ss. 12-14, as amended AR 91/2026 (2026-05-07)",
+  "url": "https://kings-printer.alberta.ca/documents/Regs/2022_194.pdf"
+ },
+ {
+  "jurisdiction": "CA-MB",
+  "adapter": "CA_MB",
+  "dive": "wraps_dips",
+  "name": "MMSM packaging and printed paper fees (Recycle Manitoba from 2027, planned)",
+  "citation": "Packaging and Printed Paper Stewardship Regulation, Man. Reg. 195/2008, s. 1 'service packaging'",
+  "url": "https://web2.gov.mb.ca/laws/regs/current/195-2008.php?lang=en"
+ },
+ {
+  "jurisdiction": "CA-ON",
+  "adapter": "CA_ON",
+  "dive": "wraps_dips",
+  "name": "Blue Box Regulation (full producer responsibility): packaging supplied with food",
+  "citation": "O. Reg. 391/21, s. 1 'blue box packaging', ss. 9, 10, 12 (consolidated to O. Reg. 313/26)",
+  "url": "https://www.ontario.ca/laws/regulation/r21391"
+ },
+ {
+  "jurisdiction": "CA-ON",
+  "adapter": "CA_ON",
+  "dive": "wraps_dips",
+  "name": "Blue Box: packaging-like products (wrapping paper, aluminum foil) carve-out for food plastic",
+  "citation": "O. Reg. 391/21, s. 1 'packaging-like product'",
+  "url": "https://www.ontario.ca/laws/regulation/r21391"
+ },
+ {
+  "jurisdiction": "CA-ON",
+  "adapter": "CA_ON",
+  "dive": "wraps_dips",
+  "name": "Toronto Single-Use and Takeaway Items by-law: accessory food items on request",
+  "citation": "Toronto Municipal Code ch. 702, ss. 702-1 and 702-2.A (by-law 68-2024, in force 2024-03-01; amended by 490-2024)",
+  "url": "https://www.toronto.ca/legdocs/municode/toronto-code-702.pdf"
+ },
+ {
+  "jurisdiction": "CA-QC",
+  "adapter": "CA_QC",
+  "dive": "wraps_dips",
+  "name": "ÉEQ contributions (modernised selective collection): packaging and wrapping paper",
+  "citation": "Regulation respecting a selective collection system, RLRQ c Q-2, r 46.01, s. 2 'containers and packaging'; ÉEQ PFP 2026 rate grid",
+  "url": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/Q-2,%20r.%2046.01?langCont=en"
+ },
+ {
+  "jurisdiction": "CA-QC",
+  "adapter": "CA_QC",
+  "dive": "wraps_dips",
+  "name": "Montréal by-law banning certain single-use items",
+  "citation": "Règlement 21-040, arts. 2-5 (adopted 2021-09-27; arts. 3-5 effective 18 months later, about 2023-03-27)",
+  "url": "https://guichetguta.ca/wp-content/uploads/2023/03/21-040.pdf"
+ },
+ {
+  "jurisdiction": "CH",
+  "adapter": "CH",
+  "dive": "wraps_dips",
+  "name": "ChemRRV revision: 25 ppb per PFAS in food packaging incl. unfilled (Swiss finish)",
+  "citation": "ChemRRV revision, consultation closed April 2026",
+  "url": "https://www.bafu.admin.ch/de/pfas-chemrrv"
+ },
+ {
+  "jurisdiction": "CL",
+  "adapter": "CL",
+  "dive": "wraps_dips",
+  "name": "Ley 21.368 art. 3 (dine-in ban on single-use items, as replaced by Ley 21.847)",
+  "citation": "Ley 21.368 (D.O. 2021-08-13) arts. 2(j), 2(l), 3, 12; art. 3 replaced by Ley 21.847 (D.O. 2026-11-09); arts. 3-5 in force 54 months after publication (primer transitorio) = 2026-02-13",
+  "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2021/08/13/43027/01/1993947.pdf"
+ },
+ {
+  "jurisdiction": "CL",
+  "adapter": "CL",
+  "dive": "wraps_dips",
+  "name": "Ley 21.368 art. 4: takeaway and delivery limited to non-plastic or certified plastic",
+  "citation": "Ley 21.368 arts. 4, 6, 10; DS 30/2024 MMA (D.O. 2026-01-07); Ley 21.847 art. tercero transitorio",
+  "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2021/08/13/43027/01/1993947.pdf"
+ },
+ {
+  "jurisdiction": "CL",
+  "adapter": "CL",
+  "dive": "wraps_dips",
+  "name": "DS 30/2024 MMA reglamento: certified-plastic marking and certificate display",
+  "citation": "Decreto Supremo 30/2024 MMA (D.O. 2026-01-07), art. segundo transitorio; Ley 21.368 art. 6",
+  "url": "https://economiacircular.mma.gob.cl/wp-content/uploads/2026/01/Reglamento-PUSU.pdf"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "wraps_dips",
+  "name": "NDRC/MEE Opinions on Further Strengthening Plastic Pollution Control: foam tableware and dine-in tableware",
+  "citation": "发改环资〔2020〕80号 (16 Jan 2020), s.4(4) and s.5(2)",
+  "url": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "wraps_dips",
+  "name": "Takeaway catering plastic tableware reduction target",
+  "citation": "发改环资〔2020〕80号 s.5(2)",
+  "url": "https://www.gov.cn/zhengce/zhengceku/2020-01/20/content_5470895.htm"
+ },
+ {
+  "jurisdiction": "CN",
+  "adapter": "CN",
+  "dive": "wraps_dips",
+  "name": "Hainan ban on single-use non-biodegradable plastic products",
+  "citation": "海南经济特区禁止一次性不可降解塑料制品规定 (adopted 2019-12-31, promulgated 2020-02-10 as Standing Committee Notice No. 44, in force 2020-12-01), art. 2(2); 海南省禁止生产销售使用一次性不可降解塑料制品名录 (batch 1, batch 2 in force 2021-09-01, consolidated update published 2023-01-04)",
+  "url": "https://hnsthb.hainan.gov.cn/xxgk/0200/0202/hjywgl/trhjgl/202301/t20230104_3340486.html"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "wraps_dips",
+  "name": "Ley 2232 de 2022: gradual ban on single-use plastic food packaging and wrapping sheets",
+  "citation": "Ley 2232 de 2022 arts. 4, 5 nums. 4, 5, 9, 10, art. 6 num. 2 (8 years from entry into force 2022-07-08), parágrafo del art. 5",
+  "url": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "wraps_dips",
+  "name": "Impuesto nacional sobre productos plásticos de un solo uso para envasar, embalar o empacar bienes",
+  "citation": "Ley 2277 de 2022 arts. 50-53; C-506/2023 and C-099/2025; Resolución DIAN 000005 de 2026; Decreto 509 de 2026",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2277_2022_pr001.html"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "wraps_dips",
+  "name": "Resolución 1407 de 2018 (as amended by Res. 1342/2020 and 803/2024): packaging waste management plans",
+  "citation": "Res. 1407 de 2018 arts. 2, 4, 5, 6, 8, 11",
+  "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_1407_2018.htm"
+ },
+ {
+  "jurisdiction": "CO",
+  "adapter": "CO",
+  "dive": "wraps_dips",
+  "name": "Ley 2232 art. 11: single-use plastics labeling regulation",
+  "citation": "Ley 2232 de 2022 art. 11",
+  "url": "https://www.minambiente.gov.co/wp-content/uploads/2024/07/LEY-2232-DE-07-DE-JULIO-DE-2022.pdf"
+ },
+ {
+  "jurisdiction": "DE",
+  "adapter": "DE",
+  "dive": "wraps_dips",
+  "name": "Potsdam packaging tax on single-use food packaging",
+  "citation": "Verpackungssteuersatzung Landeshauptstadt Potsdam (22.04.2026, amended 03.07.2026) § 1, § 4 no. 2",
+  "url": "https://www.potsdam.de/system/files/document/Lesefassung%20Verpackungssteuersatzung%20-%20%C3%84nderung%201%20%28K000186890%29_0.PDF"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "wraps_dips",
+  "name": "GR environmental levy on single-use plastic Part A items sold by catering (cups and food containers)",
+  "citation": "Law 4736/2020 art. 4(3) (FEK A 200/20.10.2020)",
+  "url": "https://www.e-nomothesia.gr/kat-periballon/nomos-4736-2020-phek-200a-20-10-2020.html"
+ },
+ {
+  "jurisdiction": "GR",
+  "adapter": "GR",
+  "dive": "wraps_dips",
+  "name": "GR ban on Part A single-use plastics for catering",
+  "citation": "Law 4736/2020 art. 4(6)",
+  "url": "https://www.e-nomothesia.gr/kat-periballon/nomos-4736-2020-phek-200a-20-10-2020.html"
+ },
+ {
+  "jurisdiction": "HR",
+  "adapter": "HR",
+  "dive": "wraps_dips",
+  "name": "HR reusable or non-plastic food containers in catering",
+  "citation": "Pravilnik NN 137/2023 arts. 47(1)-(3)",
+  "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html"
+ },
+ {
+  "jurisdiction": "HU",
+  "adapter": "HU",
+  "dive": "wraps_dips",
+  "name": "HU ban on giving single-use plastic food containers free of charge",
+  "citation": "Government Decree 349/2021 (VI.22.) § 4, Annex 1 pt 1.2",
+  "url": "https://net.jogtar.hu/jogszabaly?docid=A2100349.KOR"
+ },
+ {
+  "jurisdiction": "ID",
+  "adapter": "ID",
+  "dive": "wraps_dips",
+  "name": "Producer waste-reduction roadmap: 2030 bans and 30% reduction",
+  "citation": "Permen LHK P.75/MENLHK/SETJEN/KUM.1/10/2019, Annex I B.1-B.3 and notes a-c",
+  "url": "https://peraturan.bpk.go.id/Details/312182/permen-lhk-no-75-tahun-2019"
+ },
+ {
+  "jurisdiction": "ID",
+  "adapter": "ID",
+  "dive": "wraps_dips",
+  "name": "BPOM Regulation 11 of 2026 on Food Packaging",
+  "citation": "Peraturan Badan Pengawas Obat dan Makanan Nomor 11 Tahun 2026 tentang Kemasan Pangan, disahkan 23 Juni 2026, diundangkan 30 Juni 2026, BN 2026 No. 433 (mencabut Peraturan BPOM 20/2019)",
+  "url": "https://peraturan.bpk.go.id/Read/421927/Per%20BPOM%20Nomor%2011%20Tahun%202026.pdf"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "wraps_dips",
+  "name": "PWM (Amendment) Rules 2021: identified single-use plastic items",
+  "citation": "G.S.R. 571(E) of 12 Aug 2021, Rule 4(2)(b) as inserted, in force 2022-07-01",
+  "url": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "wraps_dips",
+  "name": "PWM Rules Schedule II EPR guidelines (G.S.R. 133(E) of 2022, as amended by G.S.R. 237(E) of 2026)",
+  "citation": "G.S.R. 133(E), 16 Feb 2022; G.S.R. 237(E), 31 Mar 2026",
+  "url": "https://egazette.gov.in/WriteReadData/2026/271465.pdf"
+ },
+ {
+  "jurisdiction": "IN",
+  "adapter": "IN",
+  "dive": "wraps_dips",
+  "name": "Kerala High Court and Green Protocol single-use limits",
+  "citation": "Kerala High Court, W.P.(C) No. 7844/2023 (suo motu), order of 17 June 2025, operative from 2025-10-02; stayed by the Supreme Court on 4 Aug 2025 (CJI B.R. Gavai, K. Vinod Chandran JJ.) until further orders",
+  "url": "https://images.assettype.com/barandbench/2025-06-17/bwy1rrfc/Suo_Motu_v_State_of_Kerala___ors.pdf"
+ },
+ {
+  "jurisdiction": "JP",
+  "adapter": "JP",
+  "dive": "wraps_dips",
+  "name": "Plastic Resource Circulation Act: 12 specified single-use items",
+  "citation": "Act No. 60 of 2021; Enforcement Order Art. 5 (in force 2022-04-01)",
+  "url": "https://laws.e-gov.go.jp/law/503AC0000000060"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "wraps_dips",
+  "name": "Sustainable Waste Management (EPR) Regulations 2024",
+  "citation": "Legal Notice 176 of 2024, First Schedule item 1",
+  "url": "https://nema.go.ke/wp-content/uploads/2025/02/EPR-AND-WATER-QUALITY-REGULATIONS-L.N._176-177_.pdf"
+ },
+ {
+  "jurisdiction": "KE",
+  "adapter": "KE",
+  "dive": "wraps_dips",
+  "name": "Management and Control of Plastic Packaging Materials Regulations 2024",
+  "citation": "Legal Notice 181 of 2024 (gazetted 2024-12-06)",
+  "url": "https://new.kenyalaw.org/akn/ke/act/ln/2024/181/eng@2024-12-06"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "wraps_dips",
+  "name": "Packaging recycling obligation (EPR): Resource Recycling Act Art. 16 and Enforcement Decree Art. 18",
+  "citation": "Act on the Promotion of Saving and Recycling of Resources Art. 16; Enforcement Decree Art. 18(1)1 and 3-2 (article number inferred from the adjacent Art. 19 in the held text)",
+  "url": "https://www.law.go.kr/법령/자원의절약과재활용촉진에관한법률시행령"
+ },
+ {
+  "jurisdiction": "KR",
+  "adapter": "KR",
+  "dive": "wraps_dips",
+  "name": "In-store single-use item restriction",
+  "citation": "Act Art. 10(1), 10(3), 41(2)3; Enforcement Rule Art. 4 and Annex 2",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283445&efYd=20260820"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "wraps_dips",
+  "name": "Single-use plastic food containers banned at public events",
+  "citation": "Loi modifiee du 21 mars 2012 art. 12(3), Annexe VI(i)",
+  "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "wraps_dips",
+  "name": "Individual portions pulled into the food-container definition",
+  "citation": "Loi du 9 juin 2022, art. 12 (as in bill 8482 consolidated text)",
+  "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8482/20260731_AmendementGouvernemental.pdf"
+ },
+ {
+  "jurisdiction": "LU",
+  "adapter": "LU",
+  "dive": "wraps_dips",
+  "name": "Reusable takeaway containers with take-back (to be repealed)",
+  "citation": "Loi modifiée du 21 mars 2012 relative aux déchets, art. 12(3), art. 12(9) and Annexe VI (as amended by loi du 9 juin 2022)",
+  "url": "https://legilux.public.lu/eli/etat/leg/loi/2012/03/21/n1/consolide/20230101"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "wraps_dips",
+  "name": "Ciudad de México: Ley de Residuos Sólidos, single-use plastics prohibition",
+  "citation": "Art. 25 fr. XI BIS, 2nd para.; Transitorio TERCERO (in force 2021-01-01); fines art. 69 fr. III Bis (500-2,000 Unidad de Cuenta)",
+  "url": "https://paot.org.mx/centro/leyes/df/pdf/2026/LEY%20DE%20RESIDUOS%20SOLIDOS%20DE%20LA%20CIUDAD%20DE%20MEXICO%2024_12_2025.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "wraps_dips",
+  "name": "Colima: Ley de Residuos Sólidos, single-use disposable plastics for wrapping and food sales",
+  "citation": "Art. 25 fr. XIV; art. 3 fr. XXV Bis; art. 26 Bis; Decreto 114 (2019)",
+  "url": "https://congresocol.gob.mx/web/Sistema/uploads/Decretos/DECRETO%20114_59.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "wraps_dips",
+  "name": "Chiapas: Ley de Residuos Sólidos, statewide single-use plastics ban",
+  "citation": "Art. 45 fr. XVIII; art. 4 fr. XX; Decreto 204, PO 039 3a Sección 2019-06-19",
+  "url": "https://www.semahn.chiapas.gob.mx/portal/descargas/residuos_solidos/reformaleyambientaldecreto204.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "wraps_dips",
+  "name": "Aguascalientes: EPS single-use containers banned for take-away (art. 130)",
+  "citation": "Aguascalientes Ley de Protección Ambiental art. 130 (P.O. 2021-11-22 reform); 'arts. 77 Bis-Ter' are LGEEPA federal articles, not BCS state articles",
+  "url": "https://docs.mexico.justia.com/estatales/aguascalientes/ley-de-proteccion-ambiental-para-el-estado-de-aguascalientes.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "wraps_dips",
+  "name": "LGPGIR reform: plastic container and EPS waste in management plans (passed Chamber of Deputies)",
+  "citation": "Minuta CD-LXVI-II-1P-063 (exp. 2423), art. 28 fr. III LGPGIR, sent to Senate 2025-11-11",
+  "url": "https://www.diputados.gob.mx/LeyesBiblio/iniclave/66/CD-LXVI-II-1P-063/01_minuta_063_11nov25.pdf"
+ },
+ {
+  "jurisdiction": "MX",
+  "adapter": "MX",
+  "dive": "wraps_dips",
+  "name": "Ley General de Economía Circular (EPR dormant) and NOM-161-SEMARNAT-2011 EPS plans",
+  "citation": "DOF 2026-01-19 (in force 2026-01-20); NOM-161-SEMARNAT-2011 Annex IV and VI",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026"
+ },
+ {
+  "jurisdiction": "NO",
+  "adapter": "NO",
+  "dive": "wraps_dips",
+  "name": "SUP litter-cost EPR: food containers and flexible packaging",
+  "citation": "Avfallsforskriften kap. 7A (FOR-2025-11-12-2278) 7A-2 a-b, 7A-4, 7A-20",
+  "url": "https://lovdata.no/dokument/LTI/forskrift/2025-11-12-2278"
+ },
+ {
+  "jurisdiction": "PE",
+  "adapter": "PE",
+  "dive": "wraps_dips",
+  "name": "Ley 30884: EPS food containers and non-recyclable plastic tableware",
+  "citation": "Ley 30884 (El Peruano 2018-12-19) art. 3.3 (36 months); Reglamento DS 006-2019-MINAM",
+  "url": "https://faolex.fao.org/docs/pdf/per189664.pdf"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "wraps_dips",
+  "name": "SUP waste-management fee PLN 0.10 per kg: food containers, packets and wrappers, cups",
+  "citation": "Rozp. Min. Klimatu i Srodowiska z 9.12.2023 (Dz.U. 2023 poz. 2686) par.1 ust.1 pkt 1",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2686/text.html"
+ },
+ {
+  "jurisdiction": "PL",
+  "adapter": "PL",
+  "dive": "wraps_dips",
+  "name": "Per-item charge on single-use plastic food containers and cups",
+  "citation": "Rozp. z 7.12.2023 (Dz.U. 2023 poz. 2679)",
+  "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/2679/text.html"
+ },
+ {
+  "jurisdiction": "PT",
+  "adapter": "PT",
+  "dive": "wraps_dips",
+  "name": "Contribution on single-use packaging for takeaway and delivery meals (Lei 82-D/2014 art. 49-J)",
+  "citation": "Lei n.º 82-D/2014, arts. 49.º-A to 49.º-R (aditados pelo art. 278.º da Lei n.º 82/2023, em vigor a partir de 2024-01-01)",
+  "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-66624400"
+ },
+ {
+  "jurisdiction": "RU",
+  "adapter": "RU",
+  "dive": "wraps_dips",
+  "name": "Eco-fee on packaging by goods group",
+  "citation": "Government Resolution 1041 of 2024-08-01",
+  "url": "http://ips.pravo.gov.ru/api/ips/legislation/document?nd=1000000000607277700&target_format=html"
+ },
+ {
+  "jurisdiction": "RW",
+  "adapter": "RW",
+  "dive": "wraps_dips",
+  "name": "Law 17/2019 prohibiting plastic carry bags and single-use plastic items",
+  "citation": "Law N° 17/2019 of 10/08/2019, Official Gazette n° 37 bis of 23/09/2019, arts 2-4",
+  "url": "https://faolex.fao.org/docs/pdf/rwa201553.pdf"
+ },
+ {
+  "jurisdiction": "TH",
+  "adapter": "TH",
+  "dive": "wraps_dips",
+  "name": "Mandatory TIS standard for food-contact paper (TIS 2948-2562)",
+  "citation": "Ministerial Regulation Prescribing Industrial Products for Paper for Food Contact to Conform to the Standard B.E. 2568 (2025) (TIS 2948-2562); draft amendment notified as G/TBT/N/THA/604/Add.2",
+  "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%2FTBTN21%2FTHA604A2&notificationId=108284"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "wraps_dips",
+  "name": "Single-Use Plastics Regulation: EPS food containers ban",
+  "citation": "Resmi Gazete 33451 (2026-12-05) arts. 5(2)(g), 15(1)(a)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+ },
+ {
+  "jurisdiction": "TR",
+  "adapter": "TR",
+  "dive": "wraps_dips",
+  "name": "Consumption reduction duty for single-use plastic food containers; awareness for flexible wraps",
+  "citation": "Resmi Gazete 33451 arts. 2(1)(c), 6(1)(b), 9(1)(b)",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm"
+ },
+ {
+  "jurisdiction": "UY",
+  "adapter": "UY",
+  "dive": "wraps_dips",
+  "name": "IMESI on disposable goods and packaging (Ley 19.829 art. 42, Art. 1 bis Título 11 TO)",
+  "citation": "Título 11 T.O. 2023 (Decreto 101/024), art. 2 (former T.O. 1996 Título 11 art. 1 bis, added by Ley 19.829 art. 42)",
+  "url": "https://www.impo.com.uy/bases/todgi-2023/11-2024"
+ },
+ {
+  "jurisdiction": "UY",
+  "adapter": "UY",
+  "dive": "wraps_dips",
+  "name": "Resolución MA 271/021 num. 7 (reset by RM 1391/024): packaging plans for disposable cups, packaging",
+  "citation": "Resolución Ministerial 271/021 (2021-04-28) nums. 3 and 7; RM 1391/024 (2024-12-12); Ley 19.829 art. 41",
+  "url": "https://www.impo.com.uy/bases/resoluciones-ma/SN20210506001-2021"
+ },
+ {
+  "jurisdiction": "VN",
+  "adapter": "VN",
+  "dive": "wraps_dips",
+  "name": "Waste-treatment support contribution on single-use plastic products",
+  "citation": "Decree 110/2026/ND-CP of 1 Apr 2026, Appendix II item 6.1",
+  "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+ },
+ {
+  "jurisdiction": "VN",
+  "adapter": "VN",
+  "dive": "wraps_dips",
+  "name": "Packaging recycling responsibility rates",
+  "citation": "Decree 110/2026/ND-CP Art. 5 and Appendix I",
+  "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "wraps_dips",
+  "name": "Section 18 EPR scheme for paper, packaging and some single-use products",
+  "citation": "GN R.1187 GG 43882 (5 Nov 2020) reg 4(1)(a)(viii),(b),(d); amended GN R.400 of 2021",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202011/43882gon1187.pdf"
+ },
+ {
+  "jurisdiction": "ZA",
+  "adapter": "ZA",
+  "dive": "wraps_dips",
+  "name": "Draft Regulations regarding Extended Producer Responsibility, 2026",
+  "citation": "GN 8145, GG 55679 (5 Nov 2026)",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202611/55679gon8145.pdf"
+ }
+]

@@ -667,18 +667,29 @@
   "tried": "Reuse: searched ACT coffee cups/lids phase-out 2026 and read yoursayconversations.act.gov.au/plastics-next-steps (consultation closed; no reuse duties, no decision). legislation.act.gov.au and cityservices.act.gov.au return 403/999, so the Circular Economy Act 2023 text and the EPS ban date could not be re-read.",
   "confidence": "medium",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.legislation.act.gov.au/DownloadFile/a/2021-4/current/PDF/2021-4.PDF",
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.legislation.act.gov.au/di/2020-256/",
    "source_kind": "law",
-   "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners.",
    "confidence": "low",
-   "checked_on": "2026-12-13",
-   "pass": "p_asia_me_oceania_routes.json"
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including single-use cups and lids",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. Takeaway cups filled in store are consumer packaging; a QSR franchisor or franchisee at A$5m or more is a brand owner.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -776,18 +787,29 @@
   "tried": "NSW parliament, legislation.nsw.gov.au and the Legislation Review Digest all returned 403; Act number and assent date unconfirmed from a primary source. Bill provisions taken from the minister's second reading speech and the EPA Plastics Plan 2.0 page (updated 2026-10-28).",
   "confidence": "medium",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.epa.nsw.gov.au/Your-environment/Plastics/plastics-plan-20",
-   "source_kind": "regulator",
-   "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners. Reuse duties on outlets are not a producer route.",
-   "confidence": "low",
-   "checked_on": "2026-12-13",
-   "pass": "p_asia_me_oceania_routes.json"
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://legislation.nsw.gov.au/view/whole/html/inforce/current/sl-2014-0666",
+   "source_kind": "law",
+   "confidence": "high",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including single-use cups and lids",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. Takeaway cups filled in store are consumer packaging; a QSR franchisor or franchisee at A$5m or more is a brand owner.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners. Reuse duties on outlets are not a producer route."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -923,18 +945,29 @@
   "tried": "Reuse: read the Qld banned-items page (no BYO or reusable-cup provisions); no separate search spent. Ban commencement date 2021-09-01 from ARC tracker; the Qld page lists no dates.",
   "confidence": "medium",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.qld.gov.au/environment/circular-economy-waste-reduction/reduction/plastic-pollution/single-use-plastic-products-ban/banned-items",
-   "source_kind": "regulator",
-   "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners.",
-   "confidence": "low",
-   "checked_on": "2026-12-13",
-   "pass": "p_asia_me_oceania_routes.json"
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.legislation.qld.gov.au/view/html/inforce/current/sl-2023-0127",
+   "source_kind": "law",
+   "confidence": "high",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including single-use cups and lids",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. Takeaway cups filled in store are consumer packaging; a QSR franchisor or franchisee at A$5m or more is a brand owner.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -1064,18 +1097,29 @@
   "tried": "Reuse: Replace the Waste guideline and the Civil Liability Act read directly; no SA duty to accept or offer reusable cups found (the guideline only encourages reuse and says refusing an unclean BYO cup is reasonable).",
   "confidence": "high",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.replacethewaste.sa.gov.au/guideline-beverage-containers",
-   "source_kind": "regulator",
-   "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners.",
-   "confidence": "low",
-   "checked_on": "2026-12-13",
-   "pass": "p_asia_me_oceania_routes.json"
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-used-packaging-materials-policy-2012/current/2012.-.un.pdf",
+   "source_kind": "law",
+   "confidence": "medium",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including single-use cups and lids",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. Takeaway cups filled in store are consumer packaging; a QSR franchisor or franchisee at A$5m or more is a brand owner.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -1136,18 +1180,29 @@
   "tried": "Searched Tasmania single-use plastics bill 2026 and the Hobart by-law; nre.tas.gov.au single-use-plastics pages now 404; by-law PDF link not fetched (hobartcity PDF paths returned 404). Reuse: no duty found.",
   "confidence": "medium",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://ablis.business.gov.au/service/tas/single-use-plastics/41747",
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://epa.tas.gov.au/about-the-epa/policy-legislation-cooperative-arrangements/statutory-policies/national-environment-protection-measures-(nepms)/used-packaging-materials",
    "source_kind": "regulator",
-   "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners. Hobart by-law only.",
-   "confidence": "low",
-   "checked_on": "2026-12-13",
-   "pass": "p_asia_me_oceania_routes.json"
+   "confidence": "medium",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including single-use cups and lids",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. Takeaway cups filled in store are consumer packaging; a QSR franchisor or franchisee at A$5m or more is a brand owner.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners. Hobart by-law only."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -1213,18 +1268,29 @@
   "tried": "Reuse: read epa.vic.gov.au/single-use-plastics (only a 'reusable' definition; no BYO or reuse duty); no separate search spent.",
   "confidence": "medium",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.epa.vic.gov.au/single-use-plastics",
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.epa.vic.gov.au/for-business/find-a-topic/manage-industrial-waste/used-packaging-materials",
    "source_kind": "regulator",
-   "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners.",
-   "confidence": "low",
-   "checked_on": "2026-12-13",
-   "pass": "p_asia_me_oceania_routes.json"
+   "confidence": "medium",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including single-use cups and lids",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. Takeaway cups filled in store are consumer packaging; a QSR franchisor or franchisee at A$5m or more is a brand owner.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -1318,18 +1384,29 @@
   "tried": "Reuse: read the WA Plan for Plastics FAQ (Dec 2024) in full; no BYO, offer or events duty. No separate search spent.",
   "confidence": "high",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://wa.gov.au/system/files/2024-12/plan-for-plastics-faq-december-2024.pdf",
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.wa.gov.au/service/building-utilities-and-essential-services/waste-management/used-packaging-obligations-wa-businesses",
    "source_kind": "regulator",
-   "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners.",
-   "confidence": "low",
-   "checked_on": "2026-12-13",
-   "pass": "p_asia_me_oceania_routes.json"
+   "confidence": "medium",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including single-use cups and lids",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. Takeaway cups filled in store are consumer packaging; a QSR franchisor or franchisee at A$5m or more is a brand owner.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Ban-only; no packaging EPR route of its own. National APCO route (see AU row) applies to brand owners."
+   }
   },
   "eol": {
    "cup_collection": null,

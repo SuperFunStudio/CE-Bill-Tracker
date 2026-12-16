@@ -610,18 +610,29 @@
   "tried": "legislation.act.gov.au, act.gov.au, cityservices and climatechoices sites return 403/999 to automated fetches; details from two web searches (snippets of SL2023-27, its explanatory statement and ACT Government infosheet). Takeout coverage from ACT Government 'all businesses incl. restaurants, cafes and food outlets'. Planned plastic produce-bag ban suspended in 2023 pending a large-scale composting facility. Regulation PDF needs manual download: https://legislation.act.gov.au/DownloadFile/sl/2023-27/current/PDF/2023-27.PDF",
   "confidence": "medium",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.legislation.act.gov.au/DownloadFile/a/2021-4/current/PDF/2021-4.PDF",
-   "source_kind": "regulator",
-   "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route.",
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.legislation.act.gov.au/di/2020-256/",
+   "source_kind": "law",
    "confidence": "low",
-   "checked_on": "2026-12-14",
-   "pass": "p_asia_me_oceania_routes.json"
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including carrier bags supplied at the till",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. For carrier bags handed out at the till, the brand owner is usually the supplier of the bags to the retailer.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -706,18 +717,29 @@
   ],
   "verified_as_of": "2026-12-10",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.epa.nsw.gov.au/Your-environment/Plastics/plastics-plan-20",
-   "source_kind": "regulator",
-   "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route.",
-   "confidence": "low",
-   "checked_on": "2026-12-14",
-   "pass": "p_asia_me_oceania_routes.json"
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://legislation.nsw.gov.au/view/whole/html/inforce/current/sl-2014-0666",
+   "source_kind": "law",
+   "confidence": "high",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including carrier bags supplied at the till",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. For carrier bags handed out at the till, the brand owner is usually the supplier of the bags to the retailer.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -898,18 +920,29 @@
   ],
   "verified_as_of": "2026-12-10",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.qld.gov.au/environment/circular-economy-waste-reduction/reduction/plastic-pollution/single-use-plastic-products-ban/banned-items",
-   "source_kind": "regulator",
-   "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route.",
-   "confidence": "low",
-   "checked_on": "2026-12-14",
-   "pass": "p_asia_me_oceania_routes.json"
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.legislation.qld.gov.au/view/html/inforce/current/sl-2023-0127",
+   "source_kind": "law",
+   "confidence": "high",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including carrier bags supplied at the till",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. For carrier bags handed out at the till, the brand owner is usually the supplier of the bags to the retailer.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -1027,18 +1060,29 @@
   "tried": "Read current Regulations (version 1.3.2026) and Act RTF at legislation.sa.gov.au. Charity-shop exemption for donated bags expires 2027-08-31 (reg 10).",
   "confidence": "high",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.replacethewaste.sa.gov.au/guideline-beverage-containers",
-   "source_kind": "regulator",
-   "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route.",
-   "confidence": "low",
-   "checked_on": "2026-12-14",
-   "pass": "p_asia_me_oceania_routes.json"
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-used-packaging-materials-policy-2012/current/2012.-.un.pdf",
+   "source_kind": "law",
+   "confidence": "medium",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including carrier bags supplied at the till",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. For carrier bags handed out at the till, the brand owner is usually the supplier of the bags to the retailer.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -1096,18 +1140,29 @@
   "tried": "Act text read at legislation.tas.gov.au; EPA Tasmania page shows no planned thicker-bag changes. City of Hobart Single-Use Plastics By-law 2020 (from 2021-07-01) covers takeaway packaging; whether it reaches bags not checked.",
   "confidence": "high",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://ablis.business.gov.au/service/tas/single-use-plastics/41747",
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://epa.tas.gov.au/about-the-epa/policy-legislation-cooperative-arrangements/statutory-policies/national-environment-protection-measures-(nepms)/used-packaging-materials",
    "source_kind": "regulator",
-   "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route.",
-   "confidence": "low",
-   "checked_on": "2026-12-14",
-   "pass": "p_asia_me_oceania_routes.json"
+   "confidence": "medium",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including carrier bags supplied at the till",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. For carrier bags handed out at the till, the brand owner is usually the supplier of the bags to the retailer.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -1165,18 +1220,29 @@
   "tried": "legislation.vic.gov.au is JS-rendered; regulation section number not read. Start date from vic.gov.au single-use plastics FAQ (search result) plus EPA Victoria page (updated 2025-05-13), which announces no thicker-bag phase-out.",
   "confidence": "medium",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://www.epa.vic.gov.au/single-use-plastics",
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.epa.vic.gov.au/for-business/find-a-topic/manage-industrial-waste/used-packaging-materials",
    "source_kind": "regulator",
-   "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route.",
-   "confidence": "low",
-   "checked_on": "2026-12-14",
-   "pass": "p_asia_me_oceania_routes.json"
+   "confidence": "medium",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including carrier bags supplied at the till",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. For carrier bags handed out at the till, the brand owner is usually the supplier of the bags to the retailer.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route."
+   }
   },
   "eol": {
    "cup_collection": null,
@@ -1274,18 +1340,29 @@
   "tried": "Regulation text read from FAOLEX copy of the official WA version as at 2024-06-01; 2022-07-01 Stage 1 bag date from prior doc and SL 2022/64, not re-read in the gazette.",
   "confidence": "medium",
   "route": {
-   "system": "none",
-   "pros": [],
-   "pro_count": 0,
+   "system": "pro_single",
+   "pro_count": 1,
    "must_join": "no",
    "official_list_url": null,
-   "register": null,
-   "source_url": "https://wa.gov.au/system/files/2024-12/plan-for-plastics-faq-december-2024.pdf",
+   "register": "State or territory environment regulator for the direct route (not APCO); in WA and Tasmania only for brand owners headquartered there",
+   "source_url": "https://www.wa.gov.au/service/building-utilities-and-essential-services/waste-management/used-packaging-obligations-wa-businesses",
    "source_kind": "regulator",
-   "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route.",
-   "confidence": "low",
-   "checked_on": "2026-12-14",
-   "pass": "p_asia_me_oceania_routes.json"
+   "confidence": "medium",
+   "checked_on": "2026-12-15",
+   "pros": [
+    {
+     "name": "Australian Packaging Covenant Organisation (APCO)",
+     "role": "pro",
+     "products": "consumer packaging of brand owners, including carrier bags supplied at the till",
+     "url": "https://apco.org.au"
+    }
+   ],
+   "notes": "National co-regulatory route: the National Environment Protection (Used Packaging Materials) Measure 2011 obliges brand owners with gross turnover of A$5m or more to recover consumer packaging, and treats signatories of the Australian Packaging Covenant (APCO) as compliant. Joining APCO is optional: a liable brand owner either signs the Covenant or complies directly with the state regulator (action plan, recovery and records). A brand owner is the owner or licensee of the trade mark a product is sold under, a franchisee, or the first importer; for packaging added in store, the supplier of the packaging to the retailer. For carrier bags handed out at the till, the brand owner is usually the supplier of the bags to the retailer.",
+   "pass": "wraps_dips check 2026-12-15 (au_route_crossdive_2026_12_15.py)",
+   "sweep_values": {
+    "system": "none",
+    "notes": "Bag law is a ban on lightweight plastic bags (and a reusable-bag standard), not a producer scheme. Australia has no statutory packaging EPR; the voluntary APCO scheme covers packaging brand owners but is not a bag route."
+   }
   },
   "eol": {
    "cup_collection": null,

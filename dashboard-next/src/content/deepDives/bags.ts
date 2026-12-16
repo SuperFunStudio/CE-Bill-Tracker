@@ -23206,6 +23206,343 @@ export const BAGS: DeepDive = {
   },
   {
    "k": "h",
+   "level": 3,
+   "text": "Oceania"
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Jurisdiction"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "How producers comply"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Organizations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Register and official list"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Australian Capital Territory"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Australian Packaging Covenant Organisation (APCO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: State or territory environment regulator for the direct route (not APCO); in… · not yet confirmed from an official source"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.act.gov.au",
+         "href": "https://www.legislation.act.gov.au/di/2020-256/"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "New South Wales"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Australian Packaging Covenant Organisation (APCO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: State or territory environment regulator for the direct route (not APCO); in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.nsw.gov.au",
+         "href": "https://legislation.nsw.gov.au/view/whole/html/inforce/current/sl-2014-0666"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Queensland"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Australian Packaging Covenant Organisation (APCO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: State or territory environment regulator for the direct route (not APCO); in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.qld.gov.au",
+         "href": "https://www.legislation.qld.gov.au/view/html/inforce/current/sl-2023-0127"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "South Australia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Australian Packaging Covenant Organisation (APCO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: State or territory environment regulator for the direct route (not APCO); in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "legislation.sa.gov.au",
+         "href": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-used-packaging-materials-policy-2012/current/2012.-.un.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Tasmania"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Australian Packaging Covenant Organisation (APCO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: State or territory environment regulator for the direct route (not APCO); in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "epa.tas.gov.au",
+         "href": "https://epa.tas.gov.au/about-the-epa/policy-legislation-cooperative-arrangements/statutory-policies/national-environment-protection-measures-%28nepms%29/used-packaging-materials"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Victoria"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Australian Packaging Covenant Organisation (APCO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: State or territory environment regulator for the direct route (not APCO); in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "epa.vic.gov.au",
+         "href": "https://www.epa.vic.gov.au/for-business/find-a-topic/manage-industrial-waste/used-packaging-materials"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Western Australia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "One PRO"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Australian Packaging Covenant Organisation (APCO)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "register: State or territory environment regulator for the direct route (not APCO); in…"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "wa.gov.au",
+         "href": "https://www.wa.gov.au/service/building-utilities-and-essential-services/waste-management/used-packaging-obligations-wa-businesses"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "h",
    "level": 2,
    "text": "End of life"
   },

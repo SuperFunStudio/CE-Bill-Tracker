@@ -103,8 +103,8 @@ def test_legacy_codes_map_to_real_nodes():
 
 
 def test_country_codes_that_match_us_states_stay_apart():
-    # Albania (AL), Canada (CA), Colombia (CO), India (IN): same letters as a US state.
-    for cc in ("AL", "CA", "CO", "IN"):
+    # Albania (AL), Argentina (AR), Canada (CA), Colombia (CO), India (IN): same letters as a US state.
+    for cc in ("AL", "AR", "CA", "CO", "IN"):
         assert cc in US_STATES
         assert jurisdiction_code(cc, cc) == cc and tier_of(cc, cc) == "national"
         assert jurisdiction_code("US", cc) == f"US-{cc}" and tier_of("US", cc) == "state"

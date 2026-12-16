@@ -6364,6 +6364,12 @@ FOREIGN_CLIENTS: dict[str, type[ForeignSourceClient]] = {
     "BE_WAL": BelgiumWalloniaFaolexClient,
 }
 
+# State, province and emirate clients (sub-national plan, Wave 2) live in their own module, which
+# imports from this one; merged here once every name it needs is defined.
+from app.ingestion.foreign_subnational import WAVE2_CLIENTS  # noqa: E402
+
+FOREIGN_CLIENTS.update(WAVE2_CLIENTS)
+
 EXTRA_SEEDS_DIR = Path(__file__).resolve().parents[2] / "data" / "foreign_seeds"
 
 

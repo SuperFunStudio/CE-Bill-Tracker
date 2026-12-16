@@ -1,8 +1,7 @@
 # State, province and city law outside the US: plan
 
-Status: approved 2026-12-16. Wave 0 step 0 (classifier fix) is deployed and its prod restore applied.
-Wave 0 steps 1-5 are built locally (2026-12-16) and await review: the prod re-homing dry run is in
-`tmp/rehome_dryrun.txt`; nothing from steps 1-5 is deployed or written to prod.
+Status (2026-12-16): approved. Waves 0 and 1 are deployed and their prod steps applied. Wave 2 is
+built locally and awaits review; nothing from it is deployed or written to prod.
 Extends `docs/FEDERATED_EXPANSION_PLAN.md` (AU/CA/CN sources) and the US city layer
 (`data/seed/municipal_ordinances.json`, `scripts/import_municipal_ordinances.py`).
 
@@ -328,6 +327,41 @@ Wave 1 also adds the `bills.legal_form` column (approved) and backfills it: stat
 the source type, ordinance for city rows, directive for EU directives.
 
 ### Wave 2: new state/province clients, in score order
+
+**Built locally 2026-12-16, awaiting review.** New module `app/ingestion/foreign_subnational.py`
+(`StateSeedClient`: one fetch path for PDF, HTML with start/end markers, Swiss LexWork JSON and the
+Buenos Aires normas portal), merged into `FOREIGN_CLIENTS`. Every seed below was test-fetched through
+its client, lands on its state node, and contains the provision the dives cite:
+
+| Key | Place | Laws |
+|---|---|---|
+| `AU_SA` | AU-SA | Single-use Plastics Act 2020 and Regulations 2021; Environment Protection Regulations 2023 (container deposits); Waste to Resources EPP 2010; Used Packaging Materials EPP 2012 |
+| `CA_SK` | CA-SK | Household Packaging and Paper Stewardship Regs 2023; Electronic Equipment Stewardship Regs 2025 (gazette PDFs; host chain repaired) |
+| `CA_NB` | CA-NB | Designated Materials Regulation 2024-37 |
+| `MX_STATES` | MX-CMX, MX-COL, MX-CHP | Mexico City Ley de Residuos Sólidos (PAOT consolidation to 2025-12-24); Colima Decreto 114/2019; Chiapas Decreto 204/2019 |
+| `AR_PROVINCES` | AR-B, AR-C | Buenos Aires Province Ley 13.868 (bags) and Ley 14.321 (WEEE); Buenos Aires City Ley 3.147 (bags) |
+| `CH_CANTONS` | CH-BS, CH-GE | Basel-Stadt USG (§ 20a reusable tableware, LexWork); Geneva LGD (art. 11A bags) |
+| `AE`, `AE_EMIRATES` | AE, AE-AZ | UAE Ministerial Resolution 380/2022 (FAOLEX; Arabic text extracts poorly, the English label carries it); Abu Dhabi Circular 4/2022 (WEEE) |
+
+New tree nodes: countries AR (Argentina; no bare "AR" alias, Arkansas is US-AR) and AE; states AU-SA,
+CA-SK, CA-NB, MX-CMX, MX-COL, MX-CHP, MX-MEX, AR-B, AR-C, AR-H, CH-BS, CH-BE, CH-GE, AE-AZ, AE-DU,
+VN-HN; cities CH-GE-GENEVE and CH-BE-BERN (for the two city rows prod already holds).
+
+Prod steps, each after a yes: (1) deploy; (2) seed the tree (`scripts/backfill_jurisdictions.py`);
+(3) sync the eight new keys; (4) move the five deep-dive rows filed under their country
+(`scripts/move_rows_to_jurisdiction.py`: 128198 CH-BS, 128199 CH-BE, 128200 CH-GE-GENEVE,
+128201 CH-BE-BERN, 128188 MX-CMX; the fix file now carries these codes too); (5) fold 128188 into the
+Mexico City adapter row and 128198 into the Basel-Stadt one (`scripts/fold_duplicate_rows.py`).
+
+For the browser hand-off (no script can fetch an official text): Canton of Bern GGV
+(belex.sites.be.ch refuses connections), State of Mexico Código para la Biodiversidad
+(legislacion.edomex.gob.mx refuses connections; only unofficial copies reachable), Dubai Executive
+Council Resolution 124/2023 (dlp.dubai.gov.ae refuses connections), Chaco Ley 3700 (no official copy
+found; a law-firm PDF only), Hanoi Resolution 22/2025/NQ-HĐND (gazette link dead), consolidated
+Brudalex (ejustice bot wall; FAOLEX holds only the 2016 original, and prod already has both Brussels
+rules under BE-BRU). Not started: Vietnam beyond Hanoi, Korea `target=ordin` (waits on the KR key).
+
+Original order:
 
 1. **AU-SA** (13 rules, 5 dives): RTF path + curl_cffi for the WAF.
 2. **CA-SK** and **CA-NB** (11 and 9 rules): PDF and laws.gnb.ca.

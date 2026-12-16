@@ -458,7 +458,7 @@
     {
      "action": "add",
      "region": "MX",
-     "state": "MX",
+     "state": "MX-CMX",
      "title": "Ciudad de México: Ley de Residuos Sólidos, art. 25 fr. XI BIS single-use plastics ban (decree GOCDMX 25 June 2019)",
      "bill_number": "LRS-CDMX art. 25 XI BIS (GOCDMX 2019-06-25)",
      "status": "enacted",
@@ -2123,7 +2123,7 @@
     {
      "action": "add",
      "region": "CH",
-     "state": "CH",
+     "state": "CH-BS",
      "title": "Basel-Stadt Environmental Protection Act (USG BS) § 20a: reusable tableware duty for sales on public ground and public events (Basel)",
      "bill_number": "USG BS 780.100 § 20a",
      "status": "enacted",
@@ -2136,7 +2136,7 @@
     {
      "action": "add",
      "region": "CH",
-     "state": "CH",
+     "state": "CH-BE",
      "title": "Canton of Bern Hospitality Ordinance (GGV) Art. 17a: reusable cups and deposit at permitted events of 2,000+ people",
      "bill_number": "BSG 935.111 GGV Art. 17a",
      "status": "enacted",
@@ -2149,7 +2149,7 @@
     {
      "action": "add",
      "region": "CH",
-     "state": "CH",
+     "state": "CH-GE-GENEVE",
      "title": "City of Geneva: reusable tableware compulsory and single-use tableware banned on municipal public land (Conseil administratif decisions)",
      "bill_number": "Ville de Genève CA decisions (public domain single-use tableware)",
      "status": "enacted",
@@ -2162,7 +2162,7 @@
     {
      "action": "add",
      "region": "CH",
-     "state": "CH",
+     "state": "CH-BE-BERN",
      "title": "City of Bern (capital): reusable tableware with deposit at permit-requiring events on public ground",
      "bill_number": "Stadt Bern event permit condition (Mehrweg- und Pfandgeschirr)",
      "status": "enacted",

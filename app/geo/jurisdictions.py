@@ -97,6 +97,9 @@ COUNTRIES: dict[str, tuple[str, str, list[str]]] = {
     "BA": ("Bosnia and Herzegovina", "country", ["Bosnia and Herzegovina", "Bosnia", "Bosnian"]),
     "AL": ("Albania", "country", ["Albania", "Albanian"]),
     "PK": ("Pakistan", "country", ["Pakistan", "Pakistani"]),
+    # No bare "AR" alias: Arkansas. Argentina's rows are region "AR", Arkansas's are region "US".
+    "AR": ("Argentina", "country", ["Argentina", "Argentine", "Argentinian", "República Argentina"]),
+    "AE": ("United Arab Emirates", "country", ["United Arab Emirates", "UAE", "U.A.E.", "Emirati"]),
 }
 
 # US sub-jurisdictions. Federal (state == "US") maps to the US country node itself, not a child.
@@ -153,11 +156,19 @@ US_MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
 # their names on the UK node too, so "Scotland" still scopes to UK-wide law as well as Scotland's own.
 # See docs/SUBNATIONAL_CITY_EXPANSION_PLAN.md.
 SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
+    "AE-AZ": ("Abu Dhabi (emirate)", ["Emirate of Abu Dhabi"]),
+    "AE-DU": ("Dubai (emirate)", ["Emirate of Dubai"]),
+    "AR-B": ("Buenos Aires Province", ["Buenos Aires Province", "Province of Buenos Aires",
+                                       "Provincia de Buenos Aires"]),
+    "AR-C": ("Buenos Aires City", ["Autonomous City of Buenos Aires", "Ciudad Autónoma de Buenos Aires",
+                                   "CABA"]),
+    "AR-H": ("Chaco", ["Chaco Province", "Provincia del Chaco"]),
     "AT-4": ("Upper Austria", ["Upper Austria", "Oberösterreich"]),
     "AT-9": ("Vienna", ["Vienna", "Wien"]),
     "AU-ACT": ("Australian Capital Territory", ["Australian Capital Territory"]),
     "AU-NSW": ("New South Wales", ["New South Wales"]),
     "AU-QLD": ("Queensland", ["Queensland"]),
+    "AU-SA": ("South Australia", ["South Australia", "South Australian"]),
     "AU-TAS": ("Tasmania", ["Tasmania", "Tasmanian"]),
     "AU-WA": ("Western Australia", ["Western Australia"]),
     "BE-BRU": ("Brussels-Capital Region", ["Brussels-Capital Region", "Brussels Capital Region",
@@ -170,14 +181,24 @@ SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
     "CA-AB": ("Alberta", ["Alberta"]),
     "CA-BC": ("British Columbia", ["British Columbia"]),
     "CA-MB": ("Manitoba", ["Manitoba"]),
+    "CA-NB": ("New Brunswick", ["New Brunswick"]),
     "CA-ON": ("Ontario", ["Ontario"]),
     "CA-QC": ("Quebec", ["Quebec", "Québec"]),
+    "CA-SK": ("Saskatchewan", ["Saskatchewan"]),
+    "CH-BE": ("Canton of Bern", ["Canton of Bern", "Kanton Bern", "Canton de Berne"]),
+    "CH-BS": ("Basel-Stadt", ["Basel-Stadt", "Basel-City", "Canton of Basel-City"]),
+    "CH-GE": ("Canton of Geneva", ["Canton of Geneva", "République et canton de Genève",
+                                  "Canton de Genève"]),
     "CN-HI": ("Hainan", ["Hainan"]),
     "DE-BB": ("Brandenburg", ["Brandenburg"]),
     "DE-BW": ("Baden-Württemberg", ["Baden-Württemberg", "Baden-Wurttemberg"]),
     "ID-JK": ("Jakarta", ["Jakarta", "DKI Jakarta"]),
     "IN-MH": ("Maharashtra", ["Maharashtra"]),
+    "MX-CHP": ("Chiapas", ["Chiapas"]),
+    "MX-CMX": ("Mexico City", ["Mexico City", "Ciudad de México", "CDMX"]),
+    "MX-COL": ("Colima", ["State of Colima", "Estado de Colima"]),
     "MX-JAL": ("Jalisco", ["Jalisco"]),
+    "MX-MEX": ("State of Mexico", ["State of Mexico", "Estado de México", "Edomex"]),
     "MX-NLE": ("Nuevo León", ["Nuevo León", "Nuevo Leon"]),
     "MX-PUE": ("Puebla", ["State of Puebla", "Estado de Puebla"]),
     "MX-YUC": ("Yucatán", ["Yucatán", "Yucatan"]),
@@ -188,6 +209,7 @@ SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
     "UK-NIR": ("Northern Ireland", ["Northern Ireland"]),
     "UK-SCT": ("Scotland", ["Scotland", "Scottish"]),
     "UK-WLS": ("Wales", ["Wales", "Welsh"]),
+    "VN-HN": ("Hanoi", ["Hanoi", "Hà Nội", "Ha Noi"]),
 }
 
 # Cities outside the US, keyed "<subdivision code>-<CITY>" (letters only, no separator inside the city
@@ -195,6 +217,8 @@ SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
 MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
     "BE-BRU-BRUXELLES": ("City of Brussels", ["City of Brussels", "Ville de Bruxelles", "Stad Brussel"]),
     "BR-SP-SAOPAULO": ("São Paulo (city)", ["São Paulo city", "City of São Paulo", "Município de São Paulo"]),
+    "CH-BE-BERN": ("Bern (city)", ["City of Bern", "Stadt Bern"]),
+    "CH-GE-GENEVE": ("Geneva (city)", ["City of Geneva", "Ville de Genève"]),
     "CA-BC-VANCOUVER": ("Vancouver", ["Vancouver", "City of Vancouver"]),
     "DE-BB-POTSDAM": ("Potsdam", ["Potsdam"]),
     "DE-BW-FREIBURG": ("Freiburg im Breisgau", ["Freiburg", "Freiburg im Breisgau"]),

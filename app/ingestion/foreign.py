@@ -6386,6 +6386,27 @@ def extra_seeds(key: str) -> list[dict]:
     return [r for r in rows if isinstance(r, dict) and r.get("id")]
 
 
+# FAOLEX companions for countries whose own adapter reads a national portal by id. The LEAP topic pass
+# (scope_topics.LEAP_TOPIC_RE over UNEP LEAP, which indexes FAOLEX) finds laws those portals' seed
+# lists miss; their FAOLEX PDF copies are seeded in data/foreign_seeds/<CC>_FAOLEX.json by FAOLEX
+# record number, so each lands as <CC>:faolex:<n> beside the portal rows. Value: FAOLEX file prefix.
+FAOLEX_COMPANION_PREFIX: dict[str, str] = {
+    "AT": "aut", "BE": "bel", "CH": "swi", "CL": "chi", "CO": "col", "CZ": "cze", "DK": "den",
+    "EE": "est", "ES": "spa", "FI": "fin", "IE": "ire", "IT": "ita", "KE": "ken", "LT": "lit",
+    "LU": "lux", "LV": "lat", "MX": "mex", "NO": "nor", "PE": "per", "RS": "srb", "SG": "sin",
+    "SI": "slv", "SK": "slo", "TR": "tur", "UA": "ukr", "UY": "uru", "ZA": "saf",
+}
+
+
+def _faolex_companion(region: str, prefix: str) -> type[FaolexSeedClient]:
+    return type(f"{region}FaolexCompanionClient", (FaolexSeedClient,),
+                {"region": region, "prefix": prefix, "seeds": [], "__doc__": "FAOLEX companion (LEAP pass)."})
+
+
+for _cc, _prefix in FAOLEX_COMPANION_PREFIX.items():
+    FOREIGN_CLIENTS.setdefault(f"{_cc}_FAOLEX", _faolex_companion(_cc, _prefix))
+
+
 # Outcomes a tracked bill can't move on from, so the tracks_status refresh stops re-fetching it.
 # "failed" is NOT final: an archived Brazilian bill can be unarchived when a new legislature opens.
 FINAL_STATUSES = ("enacted", "vetoed", "repealed")

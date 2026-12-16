@@ -45,15 +45,11 @@ def setup_scheduler() -> AsyncIOScheduler:
         replace_existing=True,
     )
 
-    # Company impact scoring — daily at 3am UTC
-    scheduler.add_job(
-        run_scoring_cycle,
-        "cron",
-        hour=3,
-        minute=0,
-        id="daily_scoring",
-        replace_existing=True,
-    )
+    # Company impact scoring is NOT scheduled (removed 2026-12-16). It re-scored 84 seeded US companies
+    # against every in-scope law (~256k pairs, 43% of them non-US laws no company can match) every night
+    # in ONE transaction that held locks for 90+ minutes, for a feature shelved since 2026-08 whose costs
+    # are revenue-proxy estimates. Only the admin-only exposure-brief demo panel reads the scores; they
+    # stay as last computed. run_scoring_cycle remains callable through the pipeline API if it's revived.
 
     # Company data refresh — weekly Sunday at 4am UTC
     scheduler.add_job(

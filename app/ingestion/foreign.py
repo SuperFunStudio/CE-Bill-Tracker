@@ -592,6 +592,20 @@ class LegifranceClient(ForeignSourceClient):
         super().__init__(timeout)
         self._token: str | None = None
 
+    async def _piste_post(self, url: str, **kw) -> httpx.Response:
+        """POST to PISTE, backing off on 429. PISTE's free tier throttles bursts (the wraps_dips dive hit
+        429 twice on code articles); honour Retry-After, else wait 2/4/8 s, then return the last response
+        so the caller's raise_for_status reports it."""
+        for wait in (2.0, 4.0, 8.0, None):
+            r = await self.http.post(url, **kw)
+            if r.status_code != 429 or wait is None:
+                return r
+            ra = r.headers.get("Retry-After", "")
+            delay = float(ra) if ra.replace(".", "", 1).isdigit() else wait
+            log.info("legifrance_429_backoff", url=url, delay=min(delay, 30.0))
+            await asyncio.sleep(min(delay, 30.0))
+        return r
+
     async def _ensure_token(self) -> str | None:
         """Fetch (and cache) a PISTE bearer token. Returns None if credentials aren't configured."""
         from app.config import settings
@@ -648,7 +662,7 @@ class LegifranceClient(ForeignSourceClient):
             },
         }
         try:
-            resp = await self.http.post(
+            resp = await self._piste_post(
                 f"{LF_API_BASE}/search", json=body,
                 headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
             )
@@ -681,7 +695,7 @@ class LegifranceClient(ForeignSourceClient):
         if not token:
             return None
         try:
-            resp = await self.http.post(
+            resp = await self._piste_post(
                 f"{LF_API_BASE}/consult/jorf",
                 json={"textCid": source_id},
                 headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
@@ -909,7 +923,7 @@ class LegifranceCodeClient(LegifranceClient):
             },
         }
         try:
-            r = await self.http.post(
+            r = await self._piste_post(
                 f"{LF_API_BASE}/search", json=body,
                 headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
             )
@@ -939,7 +953,7 @@ class LegifranceCodeClient(LegifranceClient):
             },
         }
         try:
-            r = await self.http.post(
+            r = await self._piste_post(
                 f"{LF_API_BASE}/search", json=body,
                 headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
             )
@@ -985,7 +999,7 @@ class LegifranceCodeClient(LegifranceClient):
         if not token:
             return None
         try:
-            r = await self.http.post(
+            r = await self._piste_post(
                 f"{LF_API_BASE}/consult/getArticle", json={"id": aid},
                 headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
             )
@@ -1169,6 +1183,9 @@ NL_MAXREC = 30  # per discovery term
 
 NL_SEED_LAWS: list[dict] = [
     {"bwb": "BWBR0035711", "en": "Packaging Management Decree 2014 (Besluit beheer verpakkingen 2014)"},
+    # Found by the wraps_dips dive (2026-12-15): SRU discovery missed it, so it's seeded directly.
+    {"bwb": "BWBR0046477", "en": "Single-Use Plastic Products Regulation (Regeling kunststofproducten "
+                                 "voor eenmalig gebruik) — cups and food containers"},
 ]
 # Dutch title-search terms (the NL analog of UK_DISCOVERY_TERMS). EPR lives in AMvBs/regelingen under
 # the Wet milieubeheer; these compound terms keep the slice tight (Haiku judges the rest).
@@ -1322,6 +1339,11 @@ CL_SEED_LAWS: list[dict] = [
     {"id": "1223902", "en": "Decree 22/2025 establishing collection and recovery targets and other associated obligations for batteries and electrical and electronic equipment"},
     {"id": "1208163", "en": "Decree 47/2023 establishing collection and recovery targets and other associated obligations for lubricant oils"},
     {"id": "1109335", "en": "Decree 7/2017 approving the Recycling Fund Regulation (Reglamento del Fondo para el Reciclaje)"},
+    # Single-use plastics law (wraps_dips, 2026-12-15). Art. 3 was replaced by Ley 21.847 (D.O. 2026-11-09);
+    # as of 2026-12-15 LeyChile's consolidated 21.368 did not yet carry that amendment, and 21.847's own
+    # idNorma isn't known (the dive's lookup 401'd; LeyChile's search is now a JS app). Add it when found.
+    {"id": "1163603", "en": "Law No. 21.368 regulating the supply of single-use plastics and plastic bottles "
+                            "(dine-in ban on single-use tableware, takeaway rules)"},
 ]
 _CL_TITULO_RE = re.compile(r"<TituloNorma>(.*?)</TituloNorma>", re.S)
 _CL_DEROGADO_RE = re.compile(r'derogado="([^"]+)"')
@@ -3183,7 +3205,8 @@ LU_SEED_LAWS: list[dict] = [
     {"eli": "eli/etat/leg/loi/2017/03/21/a330/jo/fr", "en": "Law on packaging and packaging waste"},
     {"eli": "eli/etat/leg/loi/2022/06/09/a266/jo/fr", "en": "Law on waste electrical and electronic equipment (WEEE)"},
     {"eli": "eli/etat/leg/loi/2022/06/09/a269/jo/fr", "en": "Law on single-use plastic products"},
-    {"eli": "eli/etat/leg/loi/1994/06/17/n4/jo/fr", "en": "Law of 17 June 1994 on waste management"},
+    # The 2012 waste law repealed and replaced the law of 17 June 1994 (seeded here until 2026-12-15).
+    {"eli": "eli/etat/leg/loi/2012/03/21/n1/jo/fr", "en": "Law of 21 March 2012 on waste management"},
     {"eli": "eli/etat/leg/rgd/2018/07/02/a562/jo/fr", "en": "Grand-ducal regulation on end-of-life vehicles"},
 ]
 _LU_TITLE_RE = re.compile(r"<docTitle[^>]*>(.*?)</docTitle>", re.S)
@@ -3574,6 +3597,12 @@ CN_SEED_LAWS: list[dict] = [
      "en": "Cleaner Production Promotion Law"},
     {"bbbs": "ff8080816f3e9784016f424f1b4a04d9",
      "en": "Regulations on the Recycling & Disposal of Waste Electrical & Electronic Products"},
+    # Hainan's provincial plastics ban, current edition as amended 2026-09-30 (flk sxx=3). The wraps_dips
+    # dive's FAOLEX copy (chn142868) was the 2008 predecessor. Each amendment gets a NEW bbbs on flk;
+    # re-search the title after an amendment and swap the id.
+    {"bbbs": "ff8081819ff54a6401a13fd9d1617356",
+     "en": "Hainan Special Economic Zone Regulations Prohibiting Disposable Non-degradable Plastic Products "
+           "(as amended 2026)"},
 ]
 
 # Chinese CE/EPR search phrases — the CN analog of the EUR-Lex EuroVoc / FR discovery terms. Precise
@@ -3855,6 +3884,7 @@ CA_BC_BASE = "https://www.bclaws.gov.bc.ca/civix"
 CA_BC_DOC = CA_BC_BASE + "/document/id/complete/statreg/{id}"
 CA_BC_SEED: list[dict] = [
     {"id": "449_2004", "en": "Recycling Regulation (B.C. Reg. 449/2004)"},
+    {"id": "254_2023", "en": "Single-Use and Plastic Waste Prevention Regulation (B.C. Reg. 254/2023)"},
 ]
 CA_BC_TERMS = ["recycling regulation", "extended producer responsibility", "product stewardship"]
 _BC_DOC_ID_RE = re.compile(r"<CIVIX_DOCUMENT_ID>([^<]+)</CIVIX_DOCUMENT_ID>")
@@ -4071,6 +4101,8 @@ CA_QC_BASE = "https://www.legisquebec.gouv.qc.ca/en/document"
 CA_QC_SEED: list[dict] = [
     {"id": "cs/Q-2", "en": "Environment Quality Act (Québec)"},
     {"id": "cr/Q-2, r. 40.1", "en": "Regulation respecting the recovery and reclamation of products by enterprises (Québec REP)"},
+    {"id": "cr/Q-2, r. 46.01", "en": "Regulation respecting a system of selective collection of certain "
+                                     "residual materials (Québec packaging EPR, modernized curbside system)"},
 ]
 
 

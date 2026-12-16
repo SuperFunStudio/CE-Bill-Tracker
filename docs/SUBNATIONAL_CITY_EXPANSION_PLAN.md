@@ -1,7 +1,7 @@
 # State, province and city law outside the US: plan
 
-Status (2026-12-16): approved. Waves 0 and 1 are deployed and their prod steps applied. Wave 2 is
-built locally and awaits review; nothing from it is deployed or written to prod.
+Status (2026-12-16): approved. Waves 0 and 1 are deployed and their prod steps applied. Wave 2's prod
+steps are applied (data only, run from a workstation); its code (40e8168, ee57eed) rides the next deploy.
 Extends `docs/FEDERATED_EXPANSION_PLAN.md` (AU/CA/CN sources) and the US city layer
 (`data/seed/municipal_ordinances.json`, `scripts/import_municipal_ordinances.py`).
 
@@ -328,7 +328,11 @@ the source type, ordinance for city rows, directive for EU directives.
 
 ### Wave 2: new state/province clients, in score order
 
-**Built locally 2026-12-16, awaiting review.** New module `app/ingestion/foreign_subnational.py`
+**Applied on prod 2026-12-16, code not yet deployed (not needed: every step ran from a workstation;
+the tier filter reads code shape, the site reads names from the tree).** 18 laws synced, all in scope
+and attached (bills 130404-130421); tree 196 nodes; 701 empty legal forms filled; rows 128198,
+128199, 128200, 128201, 128188 moved (backup tmp/move_rows_backup_20261216_104559.json); 128188 and
+128198 folded into 130412 and 130418 (backup tmp/fold_backup_20261216_104618.json). New module `app/ingestion/foreign_subnational.py`
 (`StateSeedClient`: one fetch path for PDF, HTML with start/end markers, Swiss LexWork JSON and the
 Buenos Aires normas portal), merged into `FOREIGN_CLIENTS`. Every seed below was test-fetched through
 its client, lands on its state node, and contains the provision the dives cite:

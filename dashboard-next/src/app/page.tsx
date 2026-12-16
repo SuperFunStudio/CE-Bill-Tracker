@@ -29,6 +29,7 @@ import { track } from '@/lib/analytics';
 import { useHomeVariant } from '@/components/experiment/useHomeVariant';
 import { HomeVariantVote } from '@/components/experiment/HomeVariantVote';
 import { BillDotExplorer } from '@/components/explore/BillDotExplorer';
+import { isTier } from '@/lib/jurisdictionTier';
 import { CorpusJsonLd } from '@/components/seo/CorpusJsonLd';
 import { HeadlinesDeadlines } from '@/components/home/HeadlinesDeadlines';
 import { HomeDoors } from '@/components/home/HomeDoors';
@@ -249,8 +250,11 @@ export default function HomePage() {
 
   const stateFromUrl = useRef(false);
   useEffect(() => {
-    const st = new URLSearchParams(window.location.search).get('state')?.toUpperCase();
+    const p = new URLSearchParams(window.location.search);
+    const st = p.get('state')?.toUpperCase();
     if (st && st in STATE_NAMES) setBillFilters(prev => ({ ...prev, state: st }));
+    const tier = p.get('tier');
+    if (isTier(tier)) setBillFilters(prev => ({ ...prev, tier }));
     stateFromUrl.current = true;
   }, []);
   useEffect(() => {
@@ -258,12 +262,14 @@ export default function HomePage() {
     const params = new URLSearchParams(window.location.search);
     if (billFilters.state) params.set('state', billFilters.state);
     else params.delete('state');
+    if (billFilters.tier) params.set('tier', billFilters.tier);
+    else params.delete('tier');
     const qs = params.toString();
     const next = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
       window.history.replaceState(window.history.state, '', next);
     }
-  }, [billFilters.state]);
+  }, [billFilters.state, billFilters.tier]);
 
 
   // Resin filter options come from the full bill set, so the choices are stable regardless of the

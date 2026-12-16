@@ -133,7 +133,7 @@ async def get_state_cycles(state: str = Query(..., min_length=2, max_length=2), 
                func.count().filter(Bill.status == "enacted").label("enacted"))
         .where(Bill.ce_relevant == True)
         .where(Bill.policy_stance == "advances")
-        .where(Bill.state == st)
+        .where(Bill.region == "US", Bill.state == st)  # US states only: "AL" is also Albania
         .where(Bill.status_date.isnot(None))
         .group_by("yr")
     )

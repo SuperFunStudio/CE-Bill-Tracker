@@ -365,6 +365,7 @@ async def get_company_obligations(
         select(Bill).where(
             Bill.status.in_(ENACTED_STATUSES),
             Bill.ce_relevant.is_(True),
+            Bill.region == "US",  # presence is by US state; "CA"/"AL" are also Canada/Albania
             Bill.state.in_(list(presence_by_state.keys())),
         )
     )

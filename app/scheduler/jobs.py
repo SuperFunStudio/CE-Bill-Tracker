@@ -319,7 +319,22 @@ async def run_ingestion_cycle(state_filter: str | None = None) -> None:
             )
             log.info("openstates_cycle_complete", **os_summary)
 
+    await attach_unplaced_bills_job()
     await run_classification_cycle()
+
+
+async def attach_unplaced_bills_job() -> None:
+    """Attach the day's new rows to the jurisdiction tree (app/geo/jurisdictions.py)."""
+    from app.database import AsyncSessionLocal
+    from app.geo.jurisdictions import attach_unplaced_bills
+
+    try:
+        async with AsyncSessionLocal() as db:
+            attached, missing = await attach_unplaced_bills(db)
+            await db.commit()
+        log.info("jurisdictions_attached", attached=attached, codes_without_node=missing)
+    except Exception as e:  # never block classification on this
+        log.error("jurisdictions_attach_failed", error=str(e))
 
 
 async def run_seed() -> None:

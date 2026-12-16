@@ -29,6 +29,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.auth import get_optional_pro
 from app.database import get_db
+from app.geo.jurisdictions import US_STATES
 from app.models import Bill, ComplianceEntity, CompliancePathway
 from app.schemas import (
     ComplianceEntityRef,
@@ -556,6 +557,7 @@ async def list_pathways(
     # Region scoping: a `regions` CSV or a single `region` win; a bare caller (state-only, no region)
     # keeps the historical US default so existing state-page fetches are unaffected. "all" (or an
     # all-containing CSV) drops the filter entirely — every region's pathways (now that they exist).
+    codes = None
     if region is not None or regions is not None:
         codes = _resolve_regions(region, regions)
         if codes:
@@ -564,6 +566,10 @@ async def list_pathways(
         q = q.where(Bill.region == "US")
     if state:
         q = q.where(Bill.state == state.upper())
+        # A bare US state code stays a US state ("AL" is also Albania's, "CA" Canada's) unless the
+        # caller scoped to that one foreign region.
+        if state.upper() in US_STATES and list(codes or []) != [state.upper()]:
+            q = q.where(Bill.region == "US")
     rows = (await db.execute(q)).all()
     out: list[CompliancePathwaySummary] = []
     for p, bill, entity in rows:

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from collections import Counter
 
+from app.geo.jurisdictions import jurisdiction_code  # noqa: F401 (re-exported; the one copy of it)
 from app.synthesis.design_levers import LEVERS, PRINCIPLE_STATEMENTS
 from app.synthesis.design_scope import PACKAGING_FORMS, PACKAGING_MATERIALS
 
@@ -24,11 +25,6 @@ _OBLIGATION_RANK = {"banned": 0, "required": 1, "penalized": 2, "rewarded": 3, "
 _REVIEW_RANK = {"approved": 0, "corrected": 0, "unreviewed": 1}
 
 
-def jurisdiction_code(region: str | None, state: str | None) -> str:
-    """US rows are per state (US-CA); everything else is the region code (FR, EU, JP)."""
-    if region == "US" and state and state != "US":
-        return f"US-{state}"
-    return region or state or "?"
 
 
 def _applies(sig: dict, mats: set[str], forms: set[str]) -> bool:

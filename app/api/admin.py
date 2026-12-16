@@ -823,7 +823,7 @@ async def update_outcome(
         if bn and o.state:
             match = (
                 await db.execute(
-                    select(Bill.id).where(Bill.state == o.state, Bill.bill_number == bn).limit(1)
+                    select(Bill.id).where(Bill.region == "US", Bill.state == o.state, Bill.bill_number == bn).limit(1)
                 )
             ).scalar()
             o.remediated_by_bill_id = match

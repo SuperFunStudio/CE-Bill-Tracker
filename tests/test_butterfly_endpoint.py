@@ -3,13 +3,13 @@ import pytest
 
 from app.api import bills as bills_api
 
-# (region, status, wing, steps, unplaced): the shape _butterfly_rows caches.
+# (region, tier, status, wing, steps, unplaced): the shape _butterfly_rows caches.
 ROWS = [
-    ("FR", "enacted", "technical", frozenset({"collect", "recycle"}), frozenset()),
-    ("FR", "active", "both", frozenset({"maintain"}), frozenset({"incentives"})),
-    ("DE", "enacted", "technical", frozenset({"collect"}), frozenset()),
-    ("US", "introduced", "biological", frozenset({"compost"}), frozenset()),
-    ("US", "failed", "unclassified", frozenset(), frozenset({"other", "no_step"})),
+    ("FR", "national", "enacted", "technical", frozenset({"collect", "recycle"}), frozenset()),
+    ("FR", "national", "active", "both", frozenset({"maintain"}), frozenset({"incentives"})),
+    ("DE", "national", "enacted", "technical", frozenset({"collect"}), frozenset()),
+    ("US", "state", "introduced", "biological", frozenset({"compost"}), frozenset()),
+    ("US", "city", "failed", "unclassified", frozenset(), frozenset({"other", "no_step"})),
 ]
 
 
@@ -23,6 +23,7 @@ def _rows(monkeypatch):
 async def _call(**kw):
     kw.setdefault("regions", None)
     kw.setdefault("status", "all")
+    kw.setdefault("tier", "all")
     return await bills_api.get_butterfly(response=None, db=None, **kw)
 
 
@@ -44,3 +45,10 @@ async def test_pending_and_ended_split():
     assert (await _call(regions="US", status="pending")).total == 1
     assert (await _call(regions="US", status="ended")).total == 1
     assert (await _call(regions="FR,DE", status="enacted")).steps["collect"] == 2
+
+
+async def test_tier_narrows_to_one_level():
+    assert (await _call(tier="national")).total == 3
+    assert (await _call(tier="state")).total == 1
+    assert (await _call(regions="US", tier="city")).total == 1
+    assert (await _call(tier="bloc")).total == 0

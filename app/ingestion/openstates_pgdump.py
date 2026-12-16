@@ -193,7 +193,7 @@ async def mark_known_laws(db) -> int:
         if not st or not num:
             continue
         rows = (await db.execute(
-            select(Bill).where(Bill.state == st, Bill.bill_number == num)
+            select(Bill).where(Bill.region == "US", Bill.state == st, Bill.bill_number == num)
         )).scalars().all()
         if not rows:
             continue

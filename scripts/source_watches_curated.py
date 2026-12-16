@@ -76,7 +76,7 @@ WATCHES = [
     _page("UK:packaging:packuk-fees", "UK", "packaging",
           "https://www.gov.uk/government/publications/confirmed-fees-2026-to-2027-extended-producer-responsibility-for-packaging/extended-producer-responsibility-for-packaging-confirmed-fees-2026-to-2027",
           "PackUK confirmed fees 2026/27"),
-    _page("DE-POTSDAM:packaging:city", "DE-POTSDAM", "packaging",
+    _page("DE-POTSDAM:packaging:city", "DE-BB-POTSDAM", "packaging",
           "https://www.potsdam.de/de/wichtige-informationen-zur-verpackungssteuer", "Potsdam packaging tax"),
     _page("CZ:packaging:ekokom", "CZ", "packaging", "https://www.ekokom.cz/cz/klienti/poplatky/", "EKO-KOM fees"),
     _page("CL:packaging:resimple", "CL", "packaging", "https://resimple.cl/empresas/tarifas/", "ReSimple tarifas"),

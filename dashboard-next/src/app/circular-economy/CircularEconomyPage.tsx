@@ -19,6 +19,7 @@ import { buildShareLink, captureShareLanding, trackShare } from '@/lib/ceShare';
 import { renderShareCard } from '@/lib/svgImage';
 import { track } from '@/lib/analytics';
 import { formatCount } from '@/lib/format';
+import { TIER_OPTIONS, isTier, tierOf, type Tier } from '@/lib/jurisdictionTier';
 
 /**
  * /circular-economy: the butterfly as a shareable explorer. It works like the Insights country view
@@ -93,6 +94,8 @@ export default function CircularEconomyPage() {
   const [b, setB] = useState(DEFAULT_B);
   const [material, setMaterial] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('enacted');
+  // Jurisdiction tier: every level by default; narrows to regional bloc, national, state/province or city.
+  const [tier, setTier] = useState<'all' | Tier>('all');
   // The explorer's open step, mirrored here only so the URL (and a share) carries it.
   const [step, setStep] = useState<StepId | null>(null);
   const [initialStep, setInitialStep] = useState<StepId | null>(null);
@@ -125,6 +128,8 @@ export default function CircularEconomyPage() {
     const m = p.get('m');
     if (m && MATERIAL_CATEGORIES.includes(m)) setMaterial(m);
     if (p.get('s') === 'all') setStatus('all');
+    const t = p.get('t');
+    if (isTier(t)) setTier(t);
     const st = p.get('step');
     if (st && OPENABLE.has(st) && !p.get('a') && !p.get('b')) {
       setStep(st as StepId);
@@ -141,6 +146,7 @@ export default function CircularEconomyPage() {
     else if (regions.length) p.set('r', regions.join(','));
     if (material) p.set('m', material);
     if (status === 'all') p.set('s', 'all');
+    if (tier !== 'all') p.set('t', tier);
     if (step && mode === 'one') p.set('step', step);
     return p;
   };
@@ -153,21 +159,22 @@ export default function CircularEconomyPage() {
     const q = viewParams().toString();
     window.history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlReady, mode, regions, a, b, material, status, step]);
+  }, [urlReady, mode, regions, a, b, material, status, tier, step]);
 
   const { data: all } = useBills({ ce_relevant: true, limit: 5000, regions: 'all' });
 
   const matSet = useMemo(() => (material ? new Set(categoryMatchValues(material)) : null), [material]);
   const matOk = (x: BillSummary) => !matSet || (x.material_categories ?? []).some(m => matSet.has(m as string));
   const statusOk = (x: BillSummary) => status === 'all' || sgroup(x) === 'enacted';
+  const tierOk = (x: BillSummary) => tier === 'all' || tierOf(x.region, x.state) === tier;
 
   // Region + material scope, every status: the explorer applies the status itself (baseStatus), so its
   // in-stage status chips can still narrow within it.
   const oneBills = useMemo(() => {
     if (!all) return null;
-    return all.filter(x => (!regions.length || regions.includes(x.region)) && matOk(x));
+    return all.filter(x => (!regions.length || regions.includes(x.region)) && matOk(x) && tierOk(x));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [all, regions, matSet]);
+  }, [all, regions, matSet, tier]);
 
   // Status + region scope before the material filter: the material row counts against it.
   const base = useMemo(() => {
@@ -175,9 +182,9 @@ export default function CircularEconomyPage() {
     const inScope = mode === 'compare'
       ? (x: BillSummary) => x.region === a || x.region === b
       : (x: BillSummary) => !regions.length || regions.includes(x.region);
-    return all.filter(x => statusOk(x) && inScope(x));
+    return all.filter(x => statusOk(x) && tierOk(x) && inScope(x));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [all, mode, regions, a, b, status]);
+  }, [all, mode, regions, a, b, status, tier]);
   const scoped = useMemo(() => (base ? base.filter(matOk) : null), [base, matSet]); // eslint-disable-line react-hooks/exhaustive-deps
   const aBills = useMemo(() => (scoped ?? []).filter(x => x.region === a), [scoped, a]);
   const bBills = useMemo(() => (scoped ?? []).filter(x => x.region === b), [scoped, b]);
@@ -203,9 +210,24 @@ export default function CircularEconomyPage() {
 
   const noun = status === 'enacted' ? 'laws in force' : 'laws and bills';
   const on = material ? ` on ${materialLabel(material).toLowerCase()}` : '';
+  const tierLabel = tier === 'all' ? '' : ` · ${TIER_OPTIONS.find(([v]) => v === tier)?.[1] ?? tier}`;
   const title = mode === 'compare'
-    ? `${regionLabel(a)} vs ${regionLabel(b)}${material ? ` · ${materialLabel(material)}` : ''}`
-    : `${scopeName(regions)}${material ? ` · ${materialLabel(material)}` : ''}`;
+    ? `${regionLabel(a)} vs ${regionLabel(b)}${tierLabel}${material ? ` · ${materialLabel(material)}` : ''}`
+    : `${scopeName(regions)}${tierLabel}${material ? ` · ${materialLabel(material)}` : ''}`;
+
+  // How much state and city law the corpus holds outside the US, so a State or City view says it is a
+  // curated sample (most countries have none yet), not the full picture.
+  const curated = useMemo(() => {
+    if (!all) return null;
+    const states = new Set<string>(), cities = new Set<string>(), usCities = new Set<string>();
+    for (const x of all) {
+      const t = tierOf(x.region, x.state);
+      if (x.region === 'US') { if (t === 'city') usCities.add(x.state.toUpperCase()); continue; }
+      if (t === 'state') states.add(x.state.toUpperCase());
+      else if (t === 'city') cities.add(x.state.toUpperCase());
+    }
+    return { states: states.size, cities: cities.size, usCities: usCities.size };
+  }, [all]);
   const headline = !counts
     ? 'Loading the corpus…'
     : mode === 'compare'
@@ -216,6 +238,7 @@ export default function CircularEconomyPage() {
 
   // What Reset would undo: every filter, plus an open stage.
   const changed = (mode !== 'one' ? 1 : 0) + (regions.length ? 1 : 0) + (material ? 1 : 0) + (status !== 'enacted' ? 1 : 0)
+    + (tier !== 'all' ? 1 : 0)
     + (mode === 'compare' && (a !== DEFAULT_A || b !== DEFAULT_B) ? 1 : 0);
   const canReset = changed > 0 || !!step;
 
@@ -225,7 +248,7 @@ export default function CircularEconomyPage() {
     track('ce_map_filter', { filter_kind: kind, filter_value: label ?? String(value ?? 'all') });
   };
   const reset = () => {
-    setMode('one'); setRegions([]); setA(DEFAULT_A); setB(DEFAULT_B); setMaterial(null); setStatus('enacted');
+    setMode('one'); setRegions([]); setA(DEFAULT_A); setB(DEFAULT_B); setMaterial(null); setStatus('enacted'); setTier('all');
     setStep(null); setInitialStep(null); setExplorerKey(k => k + 1);
     track('ce_map_reset', { filters: changed, had_step: !!step });
   };
@@ -302,6 +325,8 @@ export default function CircularEconomyPage() {
       <div className="flex flex-wrap items-center gap-3">
         <Seg label="View" value={mode} onChange={v => pick(setMode, 'mode', v)} options={[['one', 'One region'], ['compare', 'Compare two']]} />
         <Seg label="Status" value={status} onChange={v => pick(setStatus, 'status', v)} options={[['enacted', 'In force'], ['all', 'All bills']]} />
+        <Seg label="Level" value={tier} onChange={v => pick(setTier, 'tier', v)}
+          options={TIER_OPTIONS.map(([v, text]) => [v || 'all', v ? text : 'All levels'] as ['all' | Tier, string])} />
         {mode === 'one' ? (
           <RegionFilter selected={regions} variant="toolbar" onChange={v => pick(setRegions, 'regions', v, v.join(',') || 'all')} />
         ) : (
@@ -328,6 +353,13 @@ export default function CircularEconomyPage() {
           </button>
         </div>
       </div>
+      {(tier === 'state' || tier === 'city') && curated && (
+        <p className="text-meta text-ink-subtle">
+          {tier === 'state'
+            ? `Every US state is covered. Outside the US, state and province law is curated, not complete: ${curated.states} so far.`
+            : `City law is curated, not complete: ${curated.usCities} US cities and ${curated.cities} elsewhere so far.`}
+        </p>
+      )}
 
       {/* Material row: one at a time, so the diagram answers "what about plastics?" cleanly. One row
           that scrolls sideways, busiest first, so the 30-odd materials don't push the diagram down. */}

@@ -6,7 +6,9 @@ module is the single source of truth for turning those into a real tree and, cru
 `aliases` that let a natural-language query ("examples from France") resolve to a jurisdiction node
 even when the word never appears in a bill's title or (foreign-language) body text.
 
-Levels: world -> bloc (EU) | country (US, FR, …) -> state (US-CA, provinces) -> municipality (future).
+Levels: world -> bloc (EU) | country (US, FR, …) -> state (US-CA, CA-BC, UK-SCT) -> municipality
+(US-OR-PORTLAND, CA-BC-VANCOUVER). Outside the US, states use ISO 3166-2 codes (SUBNATIONAL) and cities
+"<state code>-<CITY>" (MUNICIPALITIES).
 Codes are hierarchical + globally unique so the flat-column `CA` collision is resolved:
   US California = "US-CA"  vs  Canada = "CA".
 US municipalities are seeded only where curated ordinances exist (US_MUNICIPALITIES), e.g. "US-CA-SF".
@@ -133,16 +135,157 @@ US_MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
     "IL-CHICAGO": ("Chicago", ["Chicago"]),
     "NY-NYC": ("New York City", ["New York City", "NYC"]),
     "MA-BOSTON": ("Boston", ["Boston"]),
+    # Not "Santa Fe" alone: Argentina's Santa Fe province is on the sub-national roadmap.
+    "NM-SANTAFE": ("Santa Fe", ["Santa Fe, New Mexico", "Santa Fe NM", "City of Santa Fe"]),
 }
 
 
+# States, provinces and other first-level subdivisions outside the US, keyed by ISO 3166-2 code with
+# our country code as the prefix (so the UK nations are UK-ENG, not GB-ENG). A bill row carries the
+# full code in `state` ("CA-BC"), its `region` stays the country, and jurisdiction_code() returns the
+# state value as is. Seed a node here before ingesting a row with a new code: backfill_jurisdictions.py
+# lists any code without a node as UNMAPPED.
+#
+# Aliases are full names only. A short code would collide (BC, ON, SA, WA are words or US states), and
+# a name shared with a country or another place is left out, e.g. "Brussels" (the EU's seat; the
+# Brussels-Capital Region is named in full) or "São Paulo" (state and city alike). The UK nations keep
+# their names on the UK node too, so "Scotland" still scopes to UK-wide law as well as Scotland's own.
+# See docs/SUBNATIONAL_CITY_EXPANSION_PLAN.md.
+SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
+    "AU-ACT": ("Australian Capital Territory", ["Australian Capital Territory"]),
+    "AU-NSW": ("New South Wales", ["New South Wales"]),
+    "AU-QLD": ("Queensland", ["Queensland"]),
+    "AU-TAS": ("Tasmania", ["Tasmania", "Tasmanian"]),
+    "AU-WA": ("Western Australia", ["Western Australia"]),
+    "BE-BRU": ("Brussels-Capital Region", ["Brussels-Capital Region", "Brussels Capital Region",
+                                           "Région de Bruxelles-Capitale"]),
+    "BE-VLG": ("Flanders", ["Flanders", "Flemish Region", "Vlaanderen", "Vlaams Gewest"]),
+    "BE-WAL": ("Wallonia", ["Wallonia", "Walloon Region", "Wallonie", "Région wallonne"]),
+    "BR-SP": ("São Paulo (state)", ["São Paulo state", "State of São Paulo", "Estado de São Paulo"]),
+    "CA-AB": ("Alberta", ["Alberta"]),
+    "CA-BC": ("British Columbia", ["British Columbia"]),
+    "CA-MB": ("Manitoba", ["Manitoba"]),
+    "CA-ON": ("Ontario", ["Ontario"]),
+    "CA-QC": ("Quebec", ["Quebec", "Québec"]),
+    "DE-BB": ("Brandenburg", ["Brandenburg"]),
+    "DE-BW": ("Baden-Württemberg", ["Baden-Württemberg", "Baden-Wurttemberg"]),
+    "IN-MH": ("Maharashtra", ["Maharashtra"]),
+    "MX-JAL": ("Jalisco", ["Jalisco"]),
+    "MX-NLE": ("Nuevo León", ["Nuevo León", "Nuevo Leon"]),
+    "MX-PUE": ("Puebla", ["State of Puebla", "Estado de Puebla"]),
+    "MX-YUC": ("Yucatán", ["Yucatán", "Yucatan"]),
+    "MX-ZAC": ("Zacatecas", ["State of Zacatecas", "Estado de Zacatecas"]),
+    "UK-ENG": ("England", ["England", "English"]),
+    "UK-NIR": ("Northern Ireland", ["Northern Ireland"]),
+    "UK-SCT": ("Scotland", ["Scotland", "Scottish"]),
+    "UK-WLS": ("Wales", ["Wales", "Welsh"]),
+}
+
+# Cities outside the US, keyed "<subdivision code>-<CITY>" (letters only, no separator inside the city
+# name), so the parent is everything before the last hyphen. Same alias rule as SUBNATIONAL.
+MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
+    "BE-BRU-BRUXELLES": ("City of Brussels", ["City of Brussels", "Ville de Bruxelles", "Stad Brussel"]),
+    "BR-SP-SAOPAULO": ("São Paulo (city)", ["São Paulo city", "City of São Paulo", "Município de São Paulo"]),
+    "CA-BC-VANCOUVER": ("Vancouver", ["Vancouver", "City of Vancouver"]),
+    "DE-BB-POTSDAM": ("Potsdam", ["Potsdam"]),
+    "DE-BW-FREIBURG": ("Freiburg im Breisgau", ["Freiburg", "Freiburg im Breisgau"]),
+    "DE-BW-KONSTANZ": ("Konstanz", ["Konstanz", "Constance, Germany"]),
+    "DE-BW-TUEBINGEN": ("Tübingen", ["Tübingen", "Tuebingen", "Tubingen"]),
+}
+
+# Codes as first written, before the ISO scheme (2026-12-16). Rows and files still carrying one are
+# read through canonical_code(); scripts/rehome_subnational_rows.py rewrites the stored rows.
+LEGACY_CODES: dict[str, str] = {
+    "UK-ENGLAND": "UK-ENG",
+    "UK-SCOTLAND": "UK-SCT",
+    "UK-WALES": "UK-WLS",
+    "UK-NI": "UK-NIR",
+    "BR-SP-SAO_PAULO": "BR-SP-SAOPAULO",
+    "DE-TUEBINGEN": "DE-BW-TUEBINGEN",
+    "DE-KONSTANZ": "DE-BW-KONSTANZ",
+    "DE-FREIBURG": "DE-BW-FREIBURG",
+    "DE-POTSDAM": "DE-BB-POTSDAM",
+}
+
+
+def canonical_code(code: str | None) -> str | None:
+    """A state/jurisdiction code in the current scheme: legacy spellings mapped, everything else as is."""
+    if code is None:
+        return None
+    c = code.strip().upper()
+    return LEGACY_CODES.get(c, c)
+
+
 def jurisdiction_code(region: str, state: str) -> str:
-    """Map a bill's (region, state) to its jurisdiction code. The one place this logic lives."""
+    """Map a bill's (region, state) to its jurisdiction code. The one place this logic lives.
+
+    US: "US" for federal, "US-<ST>" for a state, "US-<ST>-<CITY>" for a city (state = "<ST>-<CITY>").
+    Elsewhere: the state value when it is a code under the region ("CA-BC", "BE-BRU-BRUXELLES"),
+    else the region itself (country or bloc). Legacy codes are mapped first (canonical_code)."""
     region = (region or "").strip().upper()
-    state = (state or "").strip().upper()
+    state = canonical_code(state or "") or ""
     if region == "US":
         return "US" if state in ("US", "") else f"US-{state}"
-    return region  # non-US: country code == region (incl. the EU bloc)
+    if state.startswith(region + "-"):
+        return state
+    return region
+
+
+# The jurisdiction tiers the site filters on (the tier control on Explore and /circular-economy, and the
+# `tier` API param). Same four meanings in every region; see docs/SUBNATIONAL_CITY_EXPANSION_PLAN.md.
+TIERS = ("bloc", "national", "state", "city")
+_LEVEL_TIER = {"bloc": "bloc", "country": "national", "state": "state", "municipality": "city"}
+
+
+def tier_of(region: str | None, state: str | None) -> str:
+    """The tier of a bill from its (region, state), by the shape of its jurisdiction code: a bloc
+    region, a country, one subdivision segment (US-CA, CA-BC), or a city below that. Mirrored in
+    dashboard-next/src/lib/jurisdictionTier.ts and as SQL in tier_clause(); a test keeps all three in
+    step with the node levels in seed_nodes()."""
+    region = (region or "").strip().upper()
+    if COUNTRIES.get(region, ("", ""))[1] == "bloc":
+        return "bloc"
+    code = jurisdiction_code(region, state or "")
+    depth = code.count("-")
+    return "national" if depth == 0 else "state" if depth == 1 else "city"
+
+
+def tier_of_level(level: str) -> str | None:
+    return _LEVEL_TIER.get(level)
+
+
+def tier_clause(tier: str, region_col, state_col):
+    """SQLAlchemy WHERE clause for one tier over bills' region/state columns, the SQL twin of tier_of().
+    Returns None for "all" or an unknown tier (no filter)."""
+    from sqlalchemy import and_, func, not_, or_
+
+    blocs = [c for c, (_n, lvl, _a) in COUNTRIES.items() if lvl == "bloc"]
+    is_bloc = region_col.in_(blocs)
+    st = func.upper(func.coalesce(state_col, ""))
+    hyphens = func.length(st) - func.length(func.replace(st, "-", ""))
+    # Legacy bill codes (UK-ENGLAND, BR-SP-SAO_PAULO) have the same depth as their new form. The legacy
+    # German city codes don't, but they exist only on producer_charge, never on bills.
+    under_region = st.like(func.concat(func.upper(region_col), "-%"))
+    is_us = region_col == "US"
+    national = or_(
+        and_(is_us, st.in_(["", "US"])),
+        and_(not_(is_us), not_(under_region)),
+    )
+    state_ = or_(
+        and_(is_us, not_(st.in_(["", "US"])), hyphens == 0),
+        and_(not_(is_us), under_region, hyphens == 1),
+    )
+    city = or_(
+        and_(is_us, hyphens >= 1),
+        and_(not_(is_us), under_region, hyphens >= 2),
+    )
+    clauses = {
+        "bloc": is_bloc,
+        "national": and_(not_(is_bloc), national),
+        "state": and_(not_(is_bloc), state_),
+        "city": and_(not_(is_bloc), city),
+    }
+    return clauses.get((tier or "").lower())
 
 
 def seed_nodes() -> list[dict]:
@@ -173,4 +316,44 @@ def seed_nodes() -> list[dict]:
             "code": code, "name": name, "level": "municipality", "parent_code": parent,
             "aliases": aliases, "path": f"{label(ROOT_CODE)}.us.{label(parent)}.{label(code)}",
         })
+    paths = {n["code"]: n["path"] for n in nodes}
+    for code, (name, aliases) in SUBNATIONAL.items():
+        parent = code.split("-", 1)[0]
+        paths[code] = f"{paths[parent]}.{label(code)}"
+        nodes.append({"code": code, "name": name, "level": "state", "parent_code": parent,
+                      "aliases": aliases, "path": paths[code]})
+    for code, (name, aliases) in MUNICIPALITIES.items():
+        parent = code.rsplit("-", 1)[0]
+        nodes.append({"code": code, "name": name, "level": "municipality", "parent_code": parent,
+                      "aliases": aliases, "path": f"{paths[parent]}.{label(code)}"})
     return nodes
+
+
+async def attach_unplaced_bills(db) -> tuple[int, list[str]]:
+    """Set jurisdiction_id on every bill that has none, from its (region, state) code. Ingestion paths
+    insert rows without it (OpenStates, city imports, most importers), and until backfill_jurisdictions.py
+    next ran those rows were invisible to place-scoped research and to the tier filter. Run nightly
+    after ingestion. Returns (rows attached, codes that have no node). Caller commits."""
+    from sqlalchemy import select, update
+
+    from app.models import Bill, Jurisdiction
+
+    pairs = (await db.execute(
+        select(Bill.region, Bill.state).where(Bill.jurisdiction_id.is_(None)).group_by(Bill.region, Bill.state)
+    )).all()
+    if not pairs:
+        return 0, []
+    ids = dict((await db.execute(select(Jurisdiction.code, Jurisdiction.id))).all())
+    attached, missing = 0, []
+    for region, state in pairs:
+        code = jurisdiction_code(region, state)
+        jid = ids.get(code)
+        if jid is None:
+            missing.append(code)
+            continue
+        cond = [Bill.jurisdiction_id.is_(None), Bill.region == region]
+        cond.append(Bill.state.is_(None) if state is None else Bill.state == state)
+        res = await db.execute(update(Bill).where(*cond).values(jurisdiction_id=jid))
+        attached += res.rowcount or 0
+    return attached, sorted(set(missing))
+

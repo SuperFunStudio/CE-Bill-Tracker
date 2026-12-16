@@ -15,6 +15,11 @@ Loaded by scripts/load_producer_charges.py (origin curated_reference or deep_div
 """
 
 import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.geo.jurisdictions import canonical_code  # noqa: E402
 
 REF = "scripts/pro_fee_reference.py"
 
@@ -86,6 +91,9 @@ def _r(jurisdiction, category, line_type, label, payer, basis, *, amount=None, a
        amount_max=None, currency=None, payee=None, conditions=None, product_scope=None,
        program_year=None, effective_from=None, effective_to=None, status="in_force",
        confidence="verified", origin="curated_reference", source_label=None, source_url=None):
+    # canonical_code: the deep-dive batch files (data/deep_dives/charges, source_fixes) predate the ISO
+    # scheme and still say "UK-ENGLAND" or "DE-FREIBURG"; every row is stored under its current code.
+    jurisdiction = canonical_code(jurisdiction)
     return {
         "jurisdiction": jurisdiction, "region": jurisdiction.split("-")[0][:2], "category": category,
         "line_type": line_type, "label": label, "payer": payer, "payee_name": payee, "basis": basis,
@@ -356,23 +364,23 @@ for scope, rate in [("single-use beverage cups", 1.236), ("light carrier bags", 
                      conditions="EWKFondsG; register in DIVID and report by 15 May. Rates unchanged since 2023.",
                      source_url=EWKFONDS))
 ROWS += [
-    _dd(DD_DE, "DE-TUEBINGEN", "packaging", "municipal_tax", "Tübingen packaging tax, per cup or dish",
+    _dd(DD_DE, "DE-BW-TUEBINGEN", "packaging", "municipal_tax", "Tübingen packaging tax, per cup or dish",
         "retailer_or_outlet", "per_unit", amount=0.50, currency="EUR", payee="City of Tübingen",
         effective_from="2022-01-01",
         conditions="Takeaway outlets in the city; €0.20 per cutlery set or straw."),
-    _dd(DD_DE, "DE-FREIBURG", "packaging", "municipal_tax", "Freiburg packaging tax, per cup or dish",
+    _dd(DD_DE, "DE-BW-FREIBURG", "packaging", "municipal_tax", "Freiburg packaging tax, per cup or dish",
         "retailer_or_outlet", "per_unit", amount=0.50, currency="EUR", payee="City of Freiburg",
         effective_from="2026-01-01",
         conditions="Charged per component, uncapped. In force since 1 Jan 2026 for cups, food containers (€0.50) "
                    "and cutlery (€0.20). The council voted on 20 Oct 2026 to limit it to single-use drink and "
                    "ice-cream cups from 2027."),
-    _r("DE-KONSTANZ", "packaging", "municipal_tax", "Konstanz packaging tax, per cup or dish", "retailer_or_outlet",
+    _r("DE-BW-KONSTANZ", "packaging", "municipal_tax", "Konstanz packaging tax, per cup or dish", "retailer_or_outlet",
        "per_unit", amount=0.50, currency="EUR", payee="City of Konstanz", effective_from="2025-01-01",
        conditions="Net, per single-use cup, plate, bowl or box sold for immediate consumption; €0.20 per "
                   "cutlery set or straw.",
        source_label="Konstanz Verpackungssteuersatzung (from 1 Jan 2025)",
        source_url="https://www.konstanz.de/leben+in+konstanz/umwelt/verpackungssteuer"),
-    _r("DE-POTSDAM", "packaging", "municipal_tax", "Potsdam packaging tax, per cup or dish", "retailer_or_outlet",
+    _r("DE-BB-POTSDAM", "packaging", "municipal_tax", "Potsdam packaging tax, per cup or dish", "retailer_or_outlet",
        "per_unit", amount=0.50, currency="EUR", payee="City of Potsdam", effective_from="2026-10-01",
        conditions="Owed by end sellers of food and drink, per single-use cup, can, bottle, dish or food "
                   "container; €0.20 per cutlery set. Filed quarterly.",
@@ -568,26 +576,26 @@ ROWS += [
                   "The act caps the fee at PLN 1.",
        source_label="Regulation on the recycling fee rate (Dz.U. 2019 poz. 1639)",
        source_url="https://api.sejm.gov.pl/eli/acts/DU/2019/1639"),
-    _r("UK-ENGLAND", "packaging", "collected_charge", "Single-use carrier bag charge (England), minimum per bag",
+    _r("UK-ENG", "packaging", "collected_charge", "Single-use carrier bag charge (England), minimum per bag",
        "consumer", "per_unit", amount=0.10, currency="GBP", payee="Seller (keeps it and reports the proceeds)",
        effective_from="2021-05-21", product_scope=_BAG, origin="deep_dive",
        conditions="Plastic bags with handles, 70 µm or thinner, from any seller. Bags holding only unwrapped food "
                   "are exempt.",
        source_label="Single Use Carrier Bags Charges (England) Order 2015 (SI 2015/776), as amended",
        source_url="https://www.legislation.gov.uk/uksi/2015/776"),
-    _r("UK-SCOTLAND", "packaging", "collected_charge", "Single-use carrier bag charge (Scotland), minimum per bag",
+    _r("UK-SCT", "packaging", "collected_charge", "Single-use carrier bag charge (Scotland), minimum per bag",
        "consumer", "per_unit", amount=0.10, currency="GBP", payee="Seller", effective_from="2021-04-01",
        product_scope=_BAG, origin="deep_dive",
        conditions="Plastic, paper and plant-based single-use bags. Bags for unpackaged food are exempt.",
        source_label="Single Use Carrier Bags Charge (Scotland) Regulations 2014 (SSI 2014/161), as amended",
        source_url="https://www.legislation.gov.uk/ssi/2014/161"),
-    _r("UK-WALES", "packaging", "collected_charge", "Single-use carrier bag charge (Wales), minimum per bag",
+    _r("UK-WLS", "packaging", "collected_charge", "Single-use carrier bag charge (Wales), minimum per bag",
        "consumer", "per_unit", amount=0.05, currency="GBP", payee="Seller", effective_from="2011-10-01",
        product_scope=_BAG, origin="deep_dive",
        conditions="Plastic, paper and plant-based single-use bags. Bags for unpackaged food are exempt.",
        source_label="Single Use Carrier Bags Charge (Wales) Regulations 2010 (WSI 2010/2880)",
        source_url="https://www.legislation.gov.uk/wsi/2010/2880"),
-    _r("UK-NI", "packaging", "collected_charge", "Carrier bag levy (Northern Ireland), per bag", "consumer",
+    _r("UK-NIR", "packaging", "collected_charge", "Carrier bag levy (Northern Ireland), per bag", "consumer",
        "per_unit", amount=0.25, currency="GBP", payee="DAERA (levy paid to the state)", effective_from="2022-04-01",
        product_scope=_BAG, origin="deep_dive",
        conditions="Bags of any material priced £5 or less. Bags for hot food eaten off the premises are exempt.",
@@ -1018,7 +1026,7 @@ from pathlib import Path as _Path  # noqa: E402
 # Matched on (jurisdiction, label as it stood in prod).
 for _f in sorted((_Path(__file__).parent.parent / "data" / "deep_dives" / "source_fixes").glob("*.json")):
     for _e in _json.loads(_f.read_text(encoding="utf-8")):
-        _hits = [r for r in ROWS if r["jurisdiction"] == _e["jurisdiction"] and r["label"] == _e["label"]]
+        _hits = [r for r in ROWS if r["jurisdiction"] == canonical_code(_e["jurisdiction"]) and r["label"] == _e["label"]]
         if not _hits:
             raise ValueError(f"source fix {_f.name}: no curated row {_e['jurisdiction']} '{_e['label']}'")
         _fx = dict(_e["fields"])

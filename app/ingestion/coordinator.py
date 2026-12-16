@@ -321,6 +321,7 @@ class IngestionCoordinator:
                 # Fetch stored change hashes for this state
                 result = await db.execute(
                     select(Bill.legiscan_bill_id, Bill.change_hash).where(
+                        Bill.region == "US",
                         Bill.state == state,
                         Bill.legiscan_bill_id.isnot(None),
                     )
@@ -454,6 +455,7 @@ class IngestionCoordinator:
             ref_date = func.coalesce(Bill.status_date, Bill.last_action_date)
             existing = (await db.execute(
                 select(Bill).where(
+                    Bill.region == "US",
                     Bill.state == state,
                     Bill.bill_number == bill_number,
                     Bill.legiscan_bill_id.is_(None),
@@ -539,6 +541,7 @@ class IngestionCoordinator:
                 )
                 existing = (await db.execute(
                     select(Bill).where(
+                        Bill.region == "US",
                         Bill.state == state,
                         Bill.bill_number == bill_number,
                         Bill.legiscan_bill_id.isnot(None),

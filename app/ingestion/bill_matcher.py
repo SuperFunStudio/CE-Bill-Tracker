@@ -169,6 +169,7 @@ async def match_case_to_bill(
     # Load candidate bills for this state (only EPR-relevant)
     result = await db.execute(
         select(Bill).where(
+            Bill.region == "US",  # litigation is matched to US state law; "AL" is also Albania
             Bill.state == state,
             Bill.ce_relevant == True,  # noqa: E712
         )

@@ -73,7 +73,7 @@ add(Gap("cups", "error", "ES", "Spain plastic tax stored per kg, not 0.45/t",
         "select 1 from bills b, jsonb_array_elements(b.compliance_details->'fee_amounts'->'rates') r where b.id=108267 "
         "and r->>'material' like 'Non-recycled plastic%' and (r->>'amount')::numeric=450"))
 add(Gap("cups", "error", "DE", "Freiburg tax dated 2026 with the cups-only change",
-        "select 1 from producer_charge where jurisdiction='DE-FREIBURG' and effective_from='2026-01-01'"))
+        "select 1 from producer_charge where jurisdiction in ('DE-FREIBURG','DE-BW-FREIBURG') and effective_from='2026-01-01'"))
 add(Gap("cups", "recheck", "IT", "Italy plastic tax: did the 2027 budget law move it to Jul 1, 2027? Update producer_charge 13047 and the page",
         "select 1 where false", due="2027-01-05"))
 

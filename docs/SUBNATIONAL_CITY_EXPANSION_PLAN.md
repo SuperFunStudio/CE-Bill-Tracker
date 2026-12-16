@@ -1,8 +1,8 @@
 # State, province and city law outside the US: plan
 
-Status: plan for review, 2026-12-15, revised 2026-12-16 after a read-only prod audit and your first
-decisions. Only the classifier fix (Wave 0 step 0) is built, locally. Nothing
-written to any database.
+Status: approved 2026-12-16. Wave 0 step 0 (classifier fix) is deployed and its prod restore applied.
+Wave 0 steps 1-5 are built locally (2026-12-16) and await review: the prod re-homing dry run is in
+`tmp/rehome_dryrun.txt`; nothing from steps 1-5 is deployed or written to prod.
 Extends `docs/FEDERATED_EXPANSION_PLAN.md` (AU/CA/CN sources) and the US city layer
 (`data/seed/municipal_ordinances.json`, `scripts/import_municipal_ordinances.py`).
 
@@ -243,6 +243,23 @@ never aliases (`AR-B`, `MY-10` mean nothing to a reader, and short ones collide)
 ## Build order
 
 ### Wave 0: plumbing and re-homing (no new sources, about 1 session)
+
+**Built locally 2026-12-16, awaiting review.** What landed, beyond the steps below:
+- England-only instruments are found by a "(England)" title first, then by an extent of England alone:
+  extent says where a law forms part of the law, not where it applies (the plates/polystyrene ban,
+  uksi/2023/982, extends to England and Wales).
+- Five UK duplicates, not two: the three bag-charge SIs were in prod twice too (dive row and leggov
+  row). The re-homing script folds each into the adapter row and takes the dive row out of scope.
+- The leggov adapter now stamps the nation itself (`uk_nation`), and a sync never moves a re-homed row
+  back to its country, so a refresh keeps the result.
+- No ingestion path set `jurisdiction_id` (9,420 prod rows were unattached, about 9,000 of them US
+  bills, invisible to place-scoped research). Foreign sync now sets it on write, and the nightly run
+  attaches any row still missing it (`attach_unplaced_bills`).
+- Bare two-letter state filters (bills, compliance, deadlines, Explore) keep US rows: Albania's rows
+  carry state "AL" and Canada's "CA", the same letters as Alabama and California.
+- Step 5 uses a sidecar (`data/deep_dives/rule_jurisdictions.json`, built by
+  `scripts/deep_dive_rule_jurisdictions.py`) instead of editing the published research.json files; the
+  adapter backlog ranks 52 non-US state and city places from it.
 
 0. **Stop the classifier hiding deep-dive rows. Code fixed locally 2026-12-16; prod data restore
    awaiting a yes.** The cause was the pipeline's Stage 1 keyword gate, not the stall guard: the

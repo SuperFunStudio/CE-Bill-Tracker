@@ -6,6 +6,7 @@ import { useRegion } from '@/components/layout/RegionContext';
 import { RegionFilter, regionLabel } from '@/components/insights/RegionFilter';
 import { DOORS_LAYOUT } from '@/lib/doors';
 import { ScopeControls } from '@/components/scope/SiteScopeBar';
+import { TIER_OPTIONS, tierOf, type TierFilter } from '@/lib/jurisdictionTier';
 
 export interface BillFilterState {
   state: string;
@@ -26,6 +27,8 @@ export interface BillFilterState {
   eprOnly: boolean;
   enactedOnly: boolean;
   hasLitigation: boolean;
+  /** Jurisdiction tier ('' = all): regional bloc, national, state/province or city. See lib/jurisdictionTier. */
+  tier?: TierFilter;
 }
 
 export const DEFAULT_FILTERS: BillFilterState = {
@@ -43,6 +46,7 @@ export const DEFAULT_FILTERS: BillFilterState = {
   eprOnly: true,
   enactedOnly: false,
   hasLitigation: false,
+  tier: '',
 };
 
 // The eight extracted compliance dimensions, filterable from the bills list. Keys mirror the envelope
@@ -384,6 +388,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
   // count on the button instead of auto-expanding a second row of controls above the table.
   const secondaryActiveCount = [
     filters.status,
+    filters.tier,
     filters.instrumentType,
     filters.materialCategories.length > 0,
     filters.dimensions.length > 0,
@@ -417,6 +422,7 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
   const activeCount = [
     showState && filters.state,
     filters.status,
+    filters.tier,
     filters.instrumentType,
     filters.materialCategories.length > 0,
     filters.polymers.length > 0,
@@ -440,6 +446,13 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
         onChange={v => set({ status: v })}
         options={STATUSES}
         placeholder="All statuses"
+      />
+      <Select
+        label="Level"
+        value={filters.tier ?? ''}
+        onChange={v => set({ tier: v as TierFilter })}
+        options={TIER_OPTIONS.filter(([v]) => v).map(([value, label]) => ({ value, label }))}
+        placeholder="All levels"
       />
       <Select
         label="Instrument"
@@ -579,11 +592,11 @@ export function BillFilters({ filters, onChange, hideState, hideSearch, showRegi
         </div>
       )}
 
-      {/* Filter row. Column count tracks how many controls render: State (US only) + Status +
+      {/* Filter row. Column count tracks how many controls render: State (US only) + Status + Level +
           Instrument + Materials, plus Resin when the polymer scan has data. */}
       <div className={`grid grid-cols-2 gap-3 ${
-        { 4: 'md:grid-cols-4', 5: 'md:grid-cols-5', 6: 'md:grid-cols-6' }[
-          (showState ? 5 : 4) + (showResin ? 1 : 0)
+        { 5: 'md:grid-cols-5', 6: 'md:grid-cols-6', 7: 'md:grid-cols-7' }[
+          (showState ? 6 : 5) + (showResin ? 1 : 0)
         ]
       }`}>
         {showState && (
@@ -678,7 +691,11 @@ export function applyBillFilters(bills: BillSummary[], f: BillFilterState): Bill
     if (f.eprOnly && !b.ce_relevant) return false;
     if (f.enactedOnly && b.status?.toLowerCase() !== 'enacted') return false;
     if (f.state && b.state !== f.state) return false;
+    // The state select lists US states only. Albania's rows carry state "AL" and Canada's "CA", the same
+    // letters as Alabama and California, so a state filter keeps US rows.
+    if (f.state && f.state in STATE_NAMES && b.region !== 'US') return false;
     if (f.status && b.status?.toLowerCase() !== f.status.toLowerCase()) return false;
+    if (f.tier && tierOf(b.region, b.state) !== f.tier) return false;
     // Match the instrument anywhere in the law's set (primary + secondary), not just the primary.
     if (f.instrumentType && !(b.instrument_types ?? (b.instrument_type ? [b.instrument_type] : [])).includes(f.instrumentType)) return false;
     if (f.urgency && b.urgency?.toLowerCase() !== f.urgency.toLowerCase()) return false;

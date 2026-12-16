@@ -27,9 +27,13 @@ import os
 import re
 from pathlib import Path
 
+import sys
+
 import asyncpg
 
 ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT))
+from app.geo.jurisdictions import canonical_code, jurisdiction_code  # noqa: E402
 FIXES = ROOT / "data" / "deep_dives" / "fixes"
 CHARGES = ROOT / "data" / "deep_dives" / "charges"
 SOURCE_FIXES = ROOT / "data" / "deep_dives" / "source_fixes"
@@ -154,6 +158,32 @@ def _norm_num(s):
     return re.sub(r"\W", "", (s or "").lower())
 
 
+_UK_TYPES = "ukpga|uksi|asp|ssi|asc|anaw|mwa|wsi|nia|nisr|nisi|apni"
+_UK_PATH_RE = re.compile(rf"\b({_UK_TYPES})\s*/\s*(\d{{4}})\s*/\s*(\d+)", re.I)   # uksi/2023/982, a URL
+_UK_CITE_RE = re.compile(rf"\b(\d{{4}})\s+({_UK_TYPES})\s+(\d+)\b", re.I)          # 2023 asc 2
+# SI 2023/982, SSI 2021/410, S.R. 2013 No. 4, SI 2023 No. 982
+_UK_SI_RE = re.compile(r"\b(S\.?S\.?I|W\.?S\.?I|S\.?R|S\.?I)\.?\s*(\d{4})\s*(?:/|No\.?)\s*(\d+)", re.I)
+_UK_SI_TYPE = {"si": "uksi", "ssi": "ssi", "wsi": "wsi", "sr": "nisr"}
+
+
+def uk_law_key(*texts):
+    """(type, year, number) of a UK instrument from any of its spellings, or None. The dives cite
+    "SI 2023/982" or "2023 asc 2" where the leggov adapter stores "uksi/2023/982" and "asc/2023/2", so
+    neither the number nor the URL matched and the same law went in twice (129518/128180, 129519/108172)."""
+    for t in texts:
+        t = t or ""
+        m = _UK_PATH_RE.search(t)
+        if m:
+            return (m.group(1).lower(), m.group(2), str(int(m.group(3))))
+        m = _UK_CITE_RE.search(t)
+        if m:
+            return (m.group(2).lower(), m.group(1), str(int(m.group(3))))
+        m = _UK_SI_RE.search(t)
+        if m:
+            return (_UK_SI_TYPE[re.sub(r"\W", "", m.group(1).lower())], m.group(2), str(int(m.group(3))))
+    return None
+
+
 async def find_existing_law(conn, b):
     """An existing prod row for the law a dive wants to add, or None.
 
@@ -163,9 +193,11 @@ async def find_existing_law(conn, b):
     rows = await conn.fetch("select id, foreign_id, source_url, bill_number from bills where region=$1",
                             b["region"])
     url, num = _norm_url(b.get("source_url")), _norm_num(b.get("bill_number"))
+    uk = uk_law_key(b.get("bill_number"), b.get("source_url")) if b["region"] == "UK" else None
     hits = [r for r in rows
             if (url and _norm_url(r["source_url"]) == url)
-            or (len(num) >= 4 and _norm_num(r["bill_number"]) == num)]
+            or (len(num) >= 4 and _norm_num(r["bill_number"]) == num)
+            or (uk and uk_law_key(r["foreign_id"], r["bill_number"], r["source_url"]) == uk)]
     if not hits:
         return None
     hits.sort(key=lambda r: (str(r["foreign_id"] or "").startswith("dd:"), r["id"]))
@@ -384,8 +416,13 @@ async def apply(conn, p, batch):
         for a in p["bill_adds"]:
             if a["exists"]:
                 new_ids[a["_fid"]] = a["exists"]; continue
-            jur = await conn.fetchval("select jurisdiction_id from bills where region=$1 and state=$2 and jurisdiction_id is not null "
-                                      "group by 1 order by count(*) desc limit 1", a["region"], a["state"])
+            # The node for the law's own code, from the tree. Copying a sibling row's jurisdiction_id (the old
+            # way) found none for every new state or city code, so those rows went in unattached.
+            a["state"] = canonical_code(a["state"]) or a["region"]
+            jur = await conn.fetchval("select id from jurisdictions where code=$1", jurisdiction_code(a["region"], a["state"]))
+            if jur is None:
+                print(f"  ! no jurisdiction node for {jurisdiction_code(a['region'], a['state'])}: "
+                      f"add it to app/geo/jurisdictions.py and run backfill_jurisdictions.py")
             new_ids[a["_fid"]] = await conn.fetchval(
                 "insert into bills (foreign_id, region, state, jurisdiction_id, bill_number, title, status, status_date, effective_date, "
                 "source_url, instrument_type, instrument_types, material_categories, ce_relevant, confidence_score, needs_review, "

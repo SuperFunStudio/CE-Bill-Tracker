@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import asyncpg  # noqa: E402
 
+from app.geo.jurisdictions import canonical_code, jurisdiction_code  # noqa: E402
 from app.synthesis import producer_charges as pc  # noqa: E402
 import producer_charges_curated as curated  # noqa: E402
 import fee_programs_curated as programs  # noqa: E402
@@ -51,11 +52,9 @@ PROGRAM_COLUMNS = ("jurisdiction", "category", "stage", "summary", "next_step", 
 # ── Row builders (pure, tested in tests/test_producer_charges.py) ────────────────────────────────────
 
 def market_of(region, state):
-    """Market code used across the site: country/bloc, "US-CA" for a state, "US-OR-PORTLAND" for a city."""
-    if region == "US":
-        st = state or "US"
-        return "US" if st == "US" else f"US-{st}"
-    return region
+    """Market code used across the site: country/bloc, "US-CA" or "CA-BC" for a state, "US-OR-PORTLAND"
+    for a city. The tree's jurisdiction_code(), so a charge and its law sit on the same node."""
+    return jurisdiction_code(region, state)
 
 
 def num(v):

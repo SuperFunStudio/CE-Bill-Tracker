@@ -20,6 +20,7 @@ from app.deadline_titles import (
     place_name,
 )
 from app.database import get_db
+from app.geo.jurisdictions import US_STATES, tier_clause, tier_of
 from app.models import (
     Bill,
     BillOutcome,
@@ -114,6 +115,9 @@ async def list_bills(
     # region filter passes this. Takes precedence over `region` when present. See _parse_regions.
     regions: str | None = None,
     status: str | None = None,
+    # Jurisdiction tier: all (default) | bloc | national | state | city. Same meaning in every region;
+    # see app/geo/jurisdictions.py tier_of / tier_clause.
+    tier: str = Query(default="all", pattern="^(all|bloc|national|state|city)$"),
     material_category: str | None = None,
     ce_relevant: bool | None = None,
     min_confidence: float = 0.0,
@@ -191,6 +195,17 @@ async def list_bills(
         q = q.where(Bill.region == region.upper())
     if state:
         q = q.where(Bill.state == state.upper())
+        # A bare state code means the US state ("AL" = Alabama, "CA" = California) unless the request is
+        # scoped to one foreign region (?region=AL&state=AL is Albania's national law).
+        # Full codes ("CA-BC", "UK-SCT") are unambiguous and need no region.
+        if regions is not None:
+            codes = _parse_regions(regions) or []
+            single = codes[0] if len(codes) == 1 else None
+        else:
+            single = region.upper() if region and region.lower() != "all" else "US"
+        if state.upper() in US_STATES and single != state.upper():
+            q = q.where(Bill.region == "US")
+    q = _with_tier(q, tier)
     if status:
         q = q.where(Bill.status == status)
     if ce_relevant is not None:
@@ -428,12 +443,21 @@ def _parse_regions(regions: str | None) -> list[str] | None:
     return codes
 
 
+def _with_tier(q, tier: str | None):
+    """Narrow a bills query to one jurisdiction tier; "all" (or None) leaves it alone."""
+    clause = tier_clause(tier or "all", Bill.region, Bill.state)
+    return q if clause is None else q.where(clause)
+
+
 @router.get("/timeline", response_model=list[BillTimelinePoint])
 async def get_bill_timeline(
     instrument_type: str | None = None,
     material_category: str | None = None,
     regions: str | None = None,
     include_amending: bool = False,
+    # Jurisdiction tier: all (default) | bloc | national | state | city. Same meaning in every region;
+    # see app/geo/jurisdictions.py tier_of / tier_clause.
+    tier: str = Query(default="all", pattern="^(all|bloc|national|state|city)$"),
     db: AsyncSession = Depends(get_db),
 ):
     """Per-year, per-status, per-region counts of EPR-relevant bills, bucketed by year of status_date.
@@ -466,6 +490,7 @@ async def get_bill_timeline(
         q = q.where(Bill.instrument_type == instrument_type)
     if material_category:
         q = q.where(Bill.material_categories.contains([material_category]))
+    q = _with_tier(q, tier)
     region_codes = _parse_regions(regions)
     if region_codes:
         q = q.where(Bill.region.in_(region_codes))
@@ -541,7 +566,7 @@ async def _butterfly_rows(db: AsyncSession) -> list[tuple]:
     if _butterfly_cache["rows"] is not None and now - _butterfly_cache["at"] < _BUTTERFLY_TTL:
         return _butterfly_cache["rows"]
     result = await db.execute(
-        select(Bill.id, Bill.region, Bill.status, Bill.title, Bill.ai_summary, Bill.instrument_type,
+        select(Bill.id, Bill.region, Bill.state, Bill.status, Bill.title, Bill.ai_summary, Bill.instrument_type,
                Bill.instrument_types, Bill.material_categories, Bill.adjacency, Bill.compliance_details)
         .where(Bill.ce_relevant == True)  # noqa: E712
     )
@@ -562,7 +587,7 @@ async def _butterfly_rows(db: AsyncSession) -> list[tuple]:
             unplaced.add("other")
         if not steps:
             unplaced.add("no_step")
-        rows.append((r.region, r.status, wing_of(r.material_categories, insts), frozenset(steps), frozenset(unplaced)))
+        rows.append((r.region, tier_of(r.region, r.state), r.status, wing_of(r.material_categories, insts), frozenset(steps), frozenset(unplaced)))
         by_id[r.id] = frozenset(steps)
     _butterfly_cache.update(at=now, rows=rows, by_id=by_id)
     return rows
@@ -578,6 +603,9 @@ async def _butterfly_steps_by_id(db: AsyncSession) -> dict[int, frozenset]:
 async def get_butterfly(
     regions: str | None = None,
     status: str = Query(default="all", pattern="^(all|enacted|pending|ended)$"),
+    # Jurisdiction tier: all (default) | bloc | national | state | city. Same meaning in every region;
+    # see app/geo/jurisdictions.py tier_of / tier_clause.
+    tier: str = Query(default="all", pattern="^(all|bloc|national|state|city)$"),
     response: Response = None,  # noqa: B008 — FastAPI injects; used only to set Cache-Control
     db: AsyncSession = Depends(get_db),
 ):
@@ -603,7 +631,9 @@ async def get_butterfly(
     wings = {"technical": 0, "biological": 0, "both": 0, "unclassified": 0}
     unplaced = {"incentives": 0, "waste_shipment": 0, "other": 0, "no_step": 0}
     total = 0
-    for region, st, wing, bill_steps, bill_unplaced in await _butterfly_rows(db):
+    for region, bill_tier, st, wing, bill_steps, bill_unplaced in await _butterfly_rows(db):
+        if tier != "all" and bill_tier != tier:
+            continue
         if not keep(region, st):
             continue
         total += 1
@@ -704,6 +734,7 @@ async def get_collection_target_basis(
 async def get_laws_in_force(
     regions: str | None = None,
     include_amending: bool = False,
+    tier: str = Query(default="all", pattern="^(all|bloc|national|state|city)$"),
     db: AsyncSession = Depends(get_db),
 ):
     """Per-year, per-region counts of enacted CE laws that came INTO FORCE that year.
@@ -736,17 +767,15 @@ async def get_laws_in_force(
         select(yr, Bill.region, func.count().label("count"))
         .where(Bill.ce_relevant == True)
         .where(Bill.status == "enacted")
-        # Municipal ordinances (scripts/import_municipal_ordinances.py, id "muni:<hash>") are city law,
-        # not national or state law — keep them out of the per-region totals that rank countries. Key
-        # on the id prefix, not a hyphenated state: non-US provinces ("AU-NSW") will be hyphenated too.
-        # openstates_id is nullable, and NOT LIKE on NULL is NULL, hence the explicit is_(None).
-        .where(or_(Bill.openstates_id.is_(None), Bill.openstates_id.not_like("muni:%")))
+        # Every tier counts toward its country by default (decided 2026-12-16): state, province and
+        # city law included, US city ordinances too, which this used to leave out. `tier` narrows it.
         .group_by("year", Bill.region)
         .having(yr.isnot(None))
         .order_by("year")
     )
     if not include_amending:
         q = q.where(Bill.is_amending.isnot(True))
+    q = _with_tier(q, tier)
     region_codes = _parse_regions(regions)
     if region_codes:
         q = q.where(Bill.region.in_(region_codes))
@@ -947,6 +976,10 @@ async def _merge_deadlines(
         if ddate is None or ddate < floor or ddate > horizon:
             return
         if state_u and (st or "").upper() != state_u:
+            return
+        # A bare state code is a US state unless the caller scoped to that one foreign region: Albania's
+        # rows carry state "AL" and Canada's "CA", the same letters as Alabama and California.
+        if state_u and (rg or "US") != "US" and region_u != (rg or "").upper():
             return
         key = (rg, st, ddate.isoformat(), dtype)
         if key in seen:

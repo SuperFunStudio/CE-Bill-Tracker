@@ -261,6 +261,7 @@ async def seed_coverage(db: AsyncSession = Depends(get_db)):
         existing = (
             await db.execute(
                 select(Bill.id, Bill.source_url, Bill.openstates_id).where(
+                    Bill.region == "US",
                     Bill.state == state,
                     Bill.bill_number.in_([normalized, raw_number]),
                 )

@@ -102,6 +102,8 @@ class FakeDB:
     async def execute(self, stmt):
         sql = str(stmt)
         params = stmt.compile().params
+        if "FROM jurisdictions" in sql:  # the node lookup on write: no tree in this fake
+            return _Result([])
         if "FROM bill_texts" in sql:
             await self.flush()
             bid = next(v for k, v in params.items() if k.startswith("bill_id"))

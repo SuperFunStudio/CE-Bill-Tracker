@@ -267,6 +267,10 @@ class ForeignLaw:
     # Date of the latest legislative step, for bill-tracking adapters (tracks_status). Enacted-law
     # adapters leave it None. Feeds the alert stale-action gate and the "recent activity" roundups.
     last_action_date: datetime.date | None = None
+    # Sub-national code for THIS law ("UK-SCT", "IN-MH"), for an adapter whose laws span tiers (UK
+    # devolved law, FAOLEX seeds for a state). Wins over the client's `subnational`. ISO 3166-2 form
+    # with our country prefix; see app/geo/jurisdictions.py SUBNATIONAL.
+    subnational: str | None = None
 
     @property
     def foreign_id(self) -> str:
@@ -897,6 +901,30 @@ _UK_ENTRY_RE = re.compile(r"<entry>(.*?)</entry>", re.S)
 _UK_ID_RE = re.compile(r"<id>https?://www\.legislation\.gov\.uk/id/([a-z]+/\d+/\d+)</id>")
 _UK_TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 _UK_DCTITLE_RE = re.compile(r"<dc:title>(.*?)</dc:title>", re.S)
+_UK_EXTENT_RE = re.compile(r'RestrictExtent="([^"]*)"')
+
+# legislation.gov.uk types made by a devolved legislature or minister apply in that nation only.
+UK_NATION_BY_TYPE = {"asp": "UK-SCT", "ssi": "UK-SCT",
+                     "asc": "UK-WLS", "anaw": "UK-WLS", "mwa": "UK-WLS", "wsi": "UK-WLS",
+                     "nia": "UK-NIR", "nisr": "UK-NIR", "nisi": "UK-NIR", "apni": "UK-NIR"}
+_UK_TITLE_NATION = (("(England)", "UK-ENG"), ("(Wales)", "UK-WLS"), ("(Scotland)", "UK-SCT"),
+                    ("(Northern Ireland)", "UK-NIR"))
+_UK_EXTENT_NATION = {"E": "UK-ENG", "W": "UK-WLS", "S": "UK-SCT", "N.I.": "UK-NIR"}
+
+
+def uk_nation(path: str, title: str = "", extent: str | None = None) -> str | None:
+    """The UK nation an instrument applies to, or None for UK-wide (or Great Britain, or England and
+    Wales) law. A devolved type decides it; a UK instrument counts as one nation's when its title says
+    so ("... (England) Regulations 2023") or its extent is that nation alone. The title test comes
+    first because extent is where a law forms part of the law, not where it applies: the England
+    single-use plastics ban (uksi/2023/982) extends to England and Wales but applies in England only."""
+    nation = UK_NATION_BY_TYPE.get((path or "").split("/")[0])
+    if nation:
+        return nation
+    for marker, code in _UK_TITLE_NATION:
+        if marker in (title or ""):
+            return code
+    return _UK_EXTENT_NATION.get((extent or "").strip())
 
 
 class UKLegislationClient(ForeignSourceClient):
@@ -966,6 +994,7 @@ class UKLegislationClient(ForeignSourceClient):
             log.warning("uk_thin_text", path=source_id, chars=len(full_text))
             return None
 
+        em = _UK_EXTENT_RE.search(raw[:8000])
         return ForeignLaw(
             source_id=source_id,
             region=self.region,
@@ -974,6 +1003,7 @@ class UKLegislationClient(ForeignSourceClient):
             full_text=full_text,
             source_url=f"{UK_BASE}/{source_id}",
             english_label=english_label,
+            subnational=uk_nation(source_id, title, em.group(1) if em else None),
         )
 
 
@@ -6353,7 +6383,8 @@ async def sync_foreign(
     from app.classification.pipeline import ClassificationPipeline
     from app.config import settings
     from app.database import AsyncSessionLocal
-    from app.models import Bill, BillChange, BillText
+    from app.geo.jurisdictions import canonical_code, jurisdiction_code
+    from app.models import Bill, BillChange, BillText, Jurisdiction
 
     client_cls = FOREIGN_CLIENTS.get(region)
     if client_cls is None:
@@ -6411,6 +6442,7 @@ async def sync_foreign(
         fetched = skipped = 0
         CHECKPOINT = 25
         total = len(candidates)
+        jur_ids: dict[str, int | None] = {}  # jurisdiction code -> node id, looked up once per code
         async with AsyncSessionLocal() as db:
             for idx, (source_id, english_label) in enumerate(candidates, 1):
                 law = await client.fetch(source_id, english_label)
@@ -6421,9 +6453,14 @@ async def sync_foreign(
                 bill = (
                     await db.execute(select(Bill).where(Bill.foreign_id == law.foreign_id))
                 ).scalar_one_or_none()
-                # National law → state == region; a sub-national client (BC, NSW, …) stamps its
-                # namespaced code ("CA-BC") so federations break out into the sub-national tier.
-                state_code = client.subnational or law.region
+                # National law → state == region; a sub-national client (BC, NSW, …) or law (UK
+                # devolved) stamps its code ("CA-BC", "UK-SCT") so it lands in the sub-national tier.
+                # A row already re-homed below the country (scripts/rehome_subnational_rows.py) keeps
+                # its code when the source can't tell: a refresh must not move it back to the country.
+                state_code = canonical_code(law.subnational or client.subnational) or law.region
+                if (bill is not None and state_code == law.region
+                        and (bill.state or "").upper().startswith(law.region + "-")):
+                    state_code = canonical_code(bill.state)
                 is_new = bill is None
                 old_status = None if is_new else bill.status
                 if is_new:
@@ -6431,6 +6468,14 @@ async def sync_foreign(
                     db.add(bill)
                 bill.region = law.region
                 bill.state = state_code
+                # Attach to the tree on write, so a new row is placed (and tiered) without waiting for
+                # backfill_jurisdictions.py. A code with no node stays NULL; the backfill lists it.
+                jcode = jurisdiction_code(law.region, state_code)
+                if jcode not in jur_ids:
+                    jur_ids[jcode] = (await db.execute(
+                        select(Jurisdiction.id).where(Jurisdiction.code == jcode))).scalar_one_or_none()
+                if jur_ids[jcode] is not None:
+                    bill.jurisdiction_id = jur_ids[jcode]
                 bill.bill_number = law.bill_number
                 # A row whose native title was moved to title_native and replaced by an English title
                 # (scripts/normalize_titles.py) keeps that English title while the source still

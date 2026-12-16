@@ -26,11 +26,14 @@ def setup_scheduler() -> AsyncIOScheduler:
         replace_existing=True,
     )
 
-    # Federal Register — every N hours
+    # Federal Register — daily 12:00 UTC. It publishes once per business day (~6am ET = 11:00 UTC), so
+    # the old every-6-hours interval re-polled the same issue three extra times a day (trimmed 2026-12-16;
+    # FEDERAL_REGISTER_POLL_INTERVAL_HOURS no longer drives the schedule).
     scheduler.add_job(
         run_federal_cycle,
-        "interval",
-        hours=settings.federal_register_poll_interval_hours,
+        "cron",
+        hour=12,
+        minute=0,
         id="federal_register_poll",
         replace_existing=True,
     )
@@ -51,26 +54,10 @@ def setup_scheduler() -> AsyncIOScheduler:
     # are revenue-proxy estimates. Only the admin-only exposure-brief demo panel reads the scores; they
     # stay as last computed. run_scoring_cycle remains callable through the pipeline API if it's revived.
 
-    # Company data refresh — weekly Sunday at 4am UTC
-    scheduler.add_job(
-        run_company_refresh,
-        "cron",
-        day_of_week="sun",
-        hour=4,
-        minute=0,
-        id="weekly_company_refresh",
-        replace_existing=True,
-    )
-
-    # Exposure brief generation — daily at 4am UTC (runs after scoring at 3am)
-    scheduler.add_job(
-        run_interpretation_cycle,
-        "cron",
-        hour=4,
-        minute=0,
-        id="daily_interpretation",
-        replace_existing=True,
-    )
+    # Also unscheduled with it (2026-12-16): the weekly company data refresh (SEC/EPA/state registries for
+    # the seeded companies) and the daily exposure-brief generation (up to 10 Sonnet calls a day over the
+    # impact scores). Both only served the company scoring. run_company_refresh and
+    # run_interpretation_cycle stay in this module for a revival.
 
     # CourtListener: weekly new case scan — Monday 6am UTC
     # Avoids CL maintenance window (Thu 21:00–23:59 PT = Fri 05:00–07:59 UTC)
@@ -84,21 +71,26 @@ def setup_scheduler() -> AsyncIOScheduler:
         replace_existing=True,
     )
 
-    # CourtListener: daily active case refresh — 7:30am UTC
+    # CourtListener: weekly active case refresh — Tuesday 7:30am UTC (was daily until 2026-12-16; active
+    # cases rarely move day to day). Tuesday follows Monday's new-case scan, so new cases get refreshed
+    # and matched in the same week, and stays clear of the Friday maintenance window.
     scheduler.add_job(
         refresh_active_cases,
         "cron",
+        day_of_week="tue",
         hour=7,
         minute=30,
         id="cl_refresh_cases",
         replace_existing=True,
     )
 
-    # Bill-to-litigation matching reconciliation — nightly at 8am UTC
-    # Catches cases that had no bill match at ingest time (bill added later, or confidence improved)
+    # Bill-to-litigation matching reconciliation — weekly Tuesday 8am UTC, after the refresh (was nightly
+    # until 2026-12-16). Catches cases that had no bill match at ingest time (bill added later, or
+    # confidence improved); bills and cases both change slowly.
     scheduler.add_job(
         reconcile_bill_matches,
         "cron",
+        day_of_week="tue",
         hour=8,
         minute=0,
         id="cl_bill_match_reconcile",

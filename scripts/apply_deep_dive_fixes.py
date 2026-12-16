@@ -143,6 +143,35 @@ def merge_details(cd, spec):
     return cd, changes
 
 
+def _norm_url(u):
+    """Compare URLs loosely: scheme, www., trailing slash and case don't make a different law."""
+    u = (u or "").strip().lower()
+    u = re.sub(r"^https?://(www\.)?", "", u)
+    return u.rstrip("/")
+
+
+def _norm_num(s):
+    return re.sub(r"\W", "", (s or "").lower())
+
+
+async def find_existing_law(conn, b):
+    """An existing prod row for the law a dive wants to add, or None.
+
+    Same region, then either the same source URL (normalised) or the same law number. A number match must
+    be at least 4 characters so "1" or "12" never matches. Prefers an adapter row (non-dd foreign_id),
+    since that's the one the monthly refresh keeps current."""
+    rows = await conn.fetch("select id, foreign_id, source_url, bill_number from bills where region=$1",
+                            b["region"])
+    url, num = _norm_url(b.get("source_url")), _norm_num(b.get("bill_number"))
+    hits = [r for r in rows
+            if (url and _norm_url(r["source_url"]) == url)
+            or (len(num) >= 4 and _norm_num(r["bill_number"]) == num)]
+    if not hits:
+        return None
+    hits.sort(key=lambda r: (str(r["foreign_id"] or "").startswith("dd:"), r["id"]))
+    return {"id": hits[0]["id"], "foreign_id": hits[0]["foreign_id"]}
+
+
 def deadline_target(dl, item_adds):
     """A deadline names its bill by id, or points at a bill added in the same item."""
     b = dl.get("bill_id")
@@ -212,7 +241,15 @@ async def run(batch, dsn, do_apply):
                     continue
                 seen_adds.add(fid)
                 exists = await conn.fetchval("select id from bills where foreign_id=$1", fid)
-                plan["bill_adds"].append({**b, "dive": it["dive"], "exists": exists, "tag": tag})
+                matched = None
+                if not exists:
+                    # The same law may already be in prod under an adapter's foreign_id (or an earlier dive's dd:
+                    # id with a different bill_number). Adding it again made duplicates (BC Reg. 254/2023 three
+                    # times, Chile Ley 21.368 twice, 2026-12-15). Match on source URL, then on the law number.
+                    matched = await find_existing_law(conn, b)
+                    exists = matched["id"] if matched else None
+                plan["bill_adds"].append({**b, "dive": it["dive"], "exists": exists, "tag": tag,
+                                          "matched": matched and matched["foreign_id"]})
         for spec in fx.get("details") or []:
             tgt = deadline_target(spec, adds)
             prev = None
@@ -315,7 +352,9 @@ def print_plan(p):
     for u in p["bill_updates"]:
         print(f"  ~ {u['id']}: " + "; ".join(f"{k} {u['before'][k]!r} -> {v!r}" for k, v in u["changes"].items()))
     for a in p["bill_adds"]:
-        print(f"  + {a['region']}/{a['state']} {a['bill_number']} [{a['status']}] {a['title'][:80]}{'  (exists)' if a['exists'] else ''}")
+        tail = (f"  (same law already in prod: {a['matched']}, id {a['exists']})" if a.get("matched")
+                else "  (exists)" if a["exists"] else "")
+        print(f"  + {a['region']}/{a['state']} {a['bill_number']} [{a['status']}] {a['title'][:80]}{tail}")
     print(f"Details: {len(p['details'])} bills get compliance_details fixes")
     for x in p["details"]:
         print(f"  * {x['target']}: " + "; ".join(x["changes"])[:400])

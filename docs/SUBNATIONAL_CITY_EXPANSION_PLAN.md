@@ -387,6 +387,30 @@ Original order:
 
 ### Wave 3: cities with official text (one `CitySeedClient` per country, `url` seeds)
 
+**City selection (decided 2026-12-16):** (1) the cities the dives cite; (2) a circular-economy search
+across every covered country, led by city networks (OECD circular cities programme, EU CCRI, Ellen
+MacArthur Foundation, C40, ICLEI, Circle Economy, Zero Waste Cities) and confirmed on each city's own
+site, so a city with an adopted CE or zero-waste strategy is found even without a packaging rule.
+City strategies the city itself publishes become rows with `legal_form` policy (counted in the city
+tier, not in laws in force). Every examined city gets a verdict (rules found / strategy only / nothing
+found / no official source). Deferred: seeding the 2-3 biggest cities per state. Search results land in
+`tmp/subnational/ce_search_<region>.json` for review before any row is added.
+
+**Built locally 2026-12-16, awaiting yes for prod.** Search: 107 cities in 3 regions (merged in
+`tmp/subnational/ce_search_merged.json`, review list `tmp/subnational/CITY_REVIEW.md`); each fetched
+text read before seeding. 23 instruments seeded in `WAVE3_CITY_CLIENTS` (app/ingestion/foreign_subnational.py):
+Toronto ch. 702, Victoria 23-013, the four German packaging-tax Satzungen (Tübingen, Konstanz, Freiburg,
+Potsdam), Berlin's AV Mehrweg, Zapopan, São Paulo Lei 15.374 and 17.261, Medellín Decreto 1720138728/2024,
+Guayaquil (Gaceta 91), Lima Ordenanzas 2362 and 2367, Kyoto (amending ordinance), Tokyo Plastic Reduction
+Programme, Madrid Ordenanza 12/2022, Paris PLPDMA, Sydney waste strategy, Oslo and Ljubljana CE strategies,
+Shanghai and Beijing household-waste regulations (via flk). Cities ISO lists as first-level subdivisions
+(Berlin, Lima, Tokyo, Oslo, Ljubljana, Beijing, Shanghai) use that code and sit in the state tier.
+Every examined city has a verdict in `data/subnational/city_verdicts.json` (127 cities). 50 instruments
+whose official page blocks scripts or is only a landing page are batches 3-5 of
+`tmp/subnational/CHROME_HANDOFF.md`; 6 US finds (Honolulu, Baltimore, DC, Minneapolis, San José) go to
+the US city layer. `legal_form`: city strategies are now policy; "Circular" no longer reads as a circular
+unless numbered; titles ending in "Regulations/Order <year>" are regulations (33 prod rows to correct).
+
 Canada first (score 28): Toronto ch. 702, Montréal 16-051 and 21-040, Edmonton Charter Bylaw 20117,
 Regina bag bylaw; Vancouver's by-law 4450 only for the provisions still in force. Then São Paulo
 (Lei 15.374; text for Lei 17.261, which prod holds without a jurisdiction), Zapopan, the four German

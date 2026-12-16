@@ -36,6 +36,28 @@ def test_swedish_titles_and_hyphenated_plan():
     assert lf("National Waste Plan") == "policy"
 
 
+def test_city_strategies_are_policy_and_other_city_acts_ordinances():
+    assert lf("Paris Local Household Waste Prevention Programme (PLPDMA) 2024-2030", "FR", "FR-IDF-PARIS") == "policy"
+    assert lf("City of Sydney Waste Strategy and Action Plan 2017-2030", "AU", "AU-NSW-SYDNEY") == "policy"
+    assert lf("Medellín Decreto 1720138728 de 2024 adopting the Circular Economy Public Policy",
+              "CO", "CO-ANT-MEDELLIN") == "ordinance"
+    assert lf("Toronto Municipal Code Chapter 702, Single-Use and Takeaway Items", "CA", "CA-ON-TORONTO") == "ordinance"
+
+
+def test_circular_economy_is_not_a_circular():
+    assert lf("Circular Economy Act 2023 (ACT)", "AU", "AU-ACT") == "statute"
+    assert lf("Ljubljana Circular Economy Strategy", "SI", "SI-061") == "policy"
+    assert lf("Abu Dhabi Circular No. 4 of 2022 on recycling of WEEE", "AE", "AE-AZ") == "regulation"
+    assert lf("Lima Ordenanza 2362-2021 on single-use plastic", "PE", "PE-LMA") == "regulation"
+    assert lf("Berlin Ausführungsvorschrift to § 23 KrW-/AbfG Bln", "DE", "DE-BE") == "regulation"
+
+
+def test_title_ending_in_an_instrument_names_it():
+    assert lf("The Circular Economy (Scotland) Act 2024 (Commencement No. 3) Regulations 2026", "UK", "UK-SCT") == "regulation"
+    assert lf("The Environment Act 2021 (Commencement No. 8) Order 2024", "UK", "UK") == "regulation"
+    assert lf("Circular Economy (Scotland) Act 2024", "UK", "UK-SCT") == "statute"
+
+
 def test_court_order_is_not_japans_criteria_for_judgment():
     assert lf("Ministerial Ordinance Establishing Criteria for Judgment by Manufacturers") == "regulation"
     assert lf("Kerala High Court order on single-use plastics") == "court_order"

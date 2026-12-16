@@ -1,0 +1,1646 @@
+{
+ "updated": "2026-12-16",
+ "about": "Every city examined for the sub-national plan (Wave 3) and its verdict. found_by: dive = cited by a deep dive; ce_search = the circular-economy search over city networks (tmp/subnational/ce_search_*.json). Instrument outcome: seeded (adapter in app/ingestion/foreign_subnational.py), chrome_handoff, draft, us_city_layer (goes through data/seed/municipal_ordinances.json), already_on_prod.",
+ "cities": [
+  {
+   "city": "Dubai",
+   "country": "AE",
+   "subdivision_iso": "AE-DU",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Dubai Executive Council Resolution 124 of 2023 on single-use products",
+     "official_url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2023/Executive%20Council%20Resolution%20No.%20%28124%29%20of%202023%20Regulating%20the%20Use%20of%20Single-use%20Products.html",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Dubai Executive Council Resolution 52 of 2022 (single-use bag charge)",
+     "official_url": "https://dlp.dubai.gov.ae/Legislation Reference/2022/Executive Council Resolution No. (52) of 2022 Concerning Reduction Use Bags.html",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Buenos Aires",
+   "country": "AR",
+   "subdivision_iso": "AR-C",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Law 1854, Integral Urban Solid Waste Management (Zero Waste Law)",
+     "official_url": "https://boletinoficial.buenosaires.gob.ar/normativaba/norma/81508",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Córdoba",
+   "country": "AR",
+   "subdivision_iso": "AR-X",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Rosario",
+   "country": "AR",
+   "subdivision_iso": "AR-S",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Graz",
+   "country": "AT",
+   "subdivision_iso": "AT-6",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Wien",
+   "country": "AT",
+   "subdivision_iso": "AT-9",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Circular Vienna: Circular Economy Strategy",
+     "official_url": "https://www.wien.gv.at/spezial/kreislaufwirtschaft-strategie/vorworte-und-mission-statement/mission-statement/",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Darwin",
+   "country": "AU",
+   "subdivision_iso": "AU-NT",
+   "code": "AU-NT-DARWIN",
+   "found_by": "dive",
+   "verdict": "no_official_source",
+   "note": "council conditions of hire, no instrument",
+   "instruments": []
+  },
+  {
+   "city": "Hobart",
+   "country": "AU",
+   "subdivision_iso": "AU-TAS",
+   "code": "AU-TAS-HOBART",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Single-Use Plastics By-law No. 1 of 2019 (site returns 403)",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Melbourne",
+   "country": "AU",
+   "subdivision_iso": "AU-VIC",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "City of Melbourne Waste and Resource Recovery Strategy 2030",
+     "official_url": "https://www.melbourne.vic.gov.au/about-melbourne/sustainability/Pages/waste-and-resource-recovery-strategy-2030.aspx",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Sydney",
+   "country": "AU",
+   "subdivision_iso": "AU-NSW",
+   "code": "AU-NSW-SYDNEY",
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "City of Sydney Waste Strategy and Action Plan 2017-2030 (Environment Committee adoption report)",
+     "foreign_id": "AU:city:sydney-waste-strategy-2017",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Brussels (City of)",
+   "country": "BE",
+   "subdivision_iso": "BE-BRU",
+   "code": "BE-BRU-BRUXELLES",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "2026 règlement on reusable containers at events (no text linked)",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Gent",
+   "country": "BE",
+   "subdivision_iso": "BE-VLG",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Ghent Climate Plan 2020-2025 (circular economy theme)",
+     "official_url": "https://www.gent.be/sites/default/files/media/documents/Klimaatplan%20Gent%202020-2025.pdf",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Sofia",
+   "country": "BG",
+   "subdivision_iso": "BG-22",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Belo Horizonte",
+   "country": "BR",
+   "subdivision_iso": "BR-MG",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Law 9,529/2008 - plastic bag ban in retail (first Brazilian capital)",
+     "official_url": "https://cmbh.mg.gov.br/print/comunica%C3%A7%C3%A3o/not%C3%ADcias/2008/02/bh-%C3%A9-primeira-capital-brasileira-proibir-sacolas-pl%C3%A1sticas",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Brasília (Distrito Federal)",
+   "country": "BR",
+   "subdivision_iso": "BR-DF",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Curitiba",
+   "country": "BR",
+   "subdivision_iso": "BR-PR",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Porto Alegre",
+   "country": "BR",
+   "subdivision_iso": "BR-RS",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Law 12,921/2021 - Porto Alegre Municipal Solid Waste Policy",
+     "official_url": "https://www.camarapoa.rs.gov.br/draco/processos/131878/Lei_12921.pdf",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Law 13,500/2023 - Composting bin creation policy",
+     "official_url": "https://www.camarapoa.rs.gov.br/draco/processos/137553/Lei_13500.pdf",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Recife",
+   "country": "BR",
+   "subdivision_iso": "BR-PE",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Rio de Janeiro",
+   "country": "BR",
+   "subdivision_iso": "BR-RJ",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "São Paulo",
+   "country": "BR",
+   "subdivision_iso": "BR-SP",
+   "code": "BR-SP-SAOPAULO",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "São Paulo (city) Lei 15.374/2011: plastic bags at commercial establishments",
+     "foreign_id": "BR:city:sp-lei-15374-2011",
+     "outcome": "seeded"
+    },
+    {
+     "title": "São Paulo (city) Lei 17.261/2020: single-use plastic cups, plates and cutlery ban",
+     "foreign_id": "BR:city:sp-lei-17261-2020",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Calgary",
+   "country": "CA",
+   "subdivision_iso": "CA-AB",
+   "code": "CA-AB-CALGARY",
+   "found_by": "dive",
+   "verdict": "repealed",
+   "note": "Single-Use Items Bylaw repealed 2024",
+   "instruments": []
+  },
+  {
+   "city": "Edmonton",
+   "country": "CA",
+   "subdivision_iso": "CA-AB",
+   "code": "CA-AB-EDMONTON",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Charter Bylaw 20117 (PDF moved behind the bylaw lookup)",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Guelph",
+   "country": "CA",
+   "subdivision_iso": "CA-ON",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Single-Use Items By-law (2024)-20938",
+     "official_url": "https://guelph.ca/wp-content/uploads/SUI_By-law_Number_28202429_-_20938_28office_consolidated29_2025.pdf",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Guelph circular economy framework and 2021 Solid Waste Management Master Plan",
+     "official_url": "https://guelph.ca/living/environment/garbage-and-recycling/circulareconomy/",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Halifax",
+   "country": "CA",
+   "subdivision_iso": "CA-NS",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Montréal",
+   "country": "CA",
+   "subdivision_iso": "CA-QC",
+   "code": "CA-QC-MONTREAL",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Règlements 16-051 and 21-040 (official text only on a third-party site)",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Ottawa",
+   "country": "CA",
+   "subdivision_iso": "CA-ON",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Solid Waste Services By-law (No. 2024-453)",
+     "official_url": "https://ottawa.ca/en/node/1009492",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Ottawa Solid Waste Master Plan including Zero Waste vision",
+     "official_url": "https://engage.ottawa.ca/solid-waste-master-plan",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Regina",
+   "country": "CA",
+   "subdivision_iso": "CA-SK",
+   "code": "CA-SK-REGINA",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Plastic Checkout Bag Ban Bylaw (not published online)",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Tofino",
+   "country": "CA",
+   "subdivision_iso": "CA-BC",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Single-Use Item Regulation Bylaw amendment banning sale of single-use plastic water bottles of 1 L or less",
+     "official_url": "https://tofino.ca/tofino-becomes-first-municipality-in-canada-to-ban-sale-of-single-use-plastic-water-bottles-1-litre-less/",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Toronto",
+   "country": "CA",
+   "subdivision_iso": "CA-ON",
+   "code": "CA-ON-TORONTO",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Toronto Municipal Code Chapter 702, Single-Use and Takeaway Items (By-law 68-2024, as amended by 490-2024)",
+     "foreign_id": "CA:city:toronto-ch702",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Vancouver",
+   "country": "CA",
+   "subdivision_iso": "CA-BC",
+   "code": "CA-BC-VANCOUVER",
+   "found_by": "dive",
+   "verdict": "repealed",
+   "note": "single-use provisions of License By-law 4450 repealed 2023-2024",
+   "instruments": []
+  },
+  {
+   "city": "Victoria",
+   "country": "CA",
+   "subdivision_iso": "CA-BC",
+   "code": "CA-BC-VICTORIA",
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Victoria (BC) Single-Use Items Reduction Bylaw No. 23-013",
+     "foreign_id": "CA:city:victoria-bylaw-23-013",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Basel",
+   "country": "CH",
+   "subdivision_iso": "CH-BS",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Bern (city)",
+   "country": "CH",
+   "subdivision_iso": "CH-BE",
+   "code": "CH-BE-BERN",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "note": "permit conditions with no published text; row on prod",
+   "instruments": []
+  },
+  {
+   "city": "Geneva (city)",
+   "country": "CH",
+   "subdivision_iso": "CH-GE",
+   "code": "CH-GE-GENEVE",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "note": "council decisions with no published text; row on prod",
+   "instruments": []
+  },
+  {
+   "city": "Zurich",
+   "country": "CH",
+   "subdivision_iso": "CH-ZH",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Circular Zurich Strategy",
+     "official_url": "https://www.stadt-zuerich.ch/de/aktuell/publikationen/2023/strategie-circular-zuerich",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Providencia (Santiago)",
+   "country": "CL",
+   "subdivision_iso": "CL-RM",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Santiago (commune)",
+   "country": "CL",
+   "subdivision_iso": "CL-RM",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Beijing",
+   "country": "CN",
+   "subdivision_iso": "CN-BJ",
+   "code": "CN-BJ",
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Beijing Municipal Household Waste Management Regulations (as amended 2020)",
+     "foreign_id": "CN:flk:ff80808177e75f88017857d1e40c7657",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Shanghai",
+   "country": "CN",
+   "subdivision_iso": "CN-SH",
+   "code": "CN-SH",
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Shanghai Municipal Household Waste Management Regulations (2019)",
+     "foreign_id": "CN:flk:2c90e5bb692e81550169b27b26176aeb",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Shenzhen",
+   "country": "CN",
+   "subdivision_iso": "CN-GD",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Shenzhen SEZ Regulations on Urban Appearance and Environmental Sanitation",
+     "official_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10571273.html",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Barranquilla",
+   "country": "CO",
+   "subdivision_iso": "CO-ATL",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Bogotá",
+   "country": "CO",
+   "subdivision_iso": "CO-DC",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Bogotá District Public Policy on Circular Economy 2023-2040 (CONPES D.C. 35)",
+     "official_url": "https://www.sdp.gov.co/sites/default/files/decretos-conpes/doc_conpes_dc_35_pp_ecircular.pdf",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Cali",
+   "country": "CO",
+   "subdivision_iso": "CO-VAC",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Cartagena",
+   "country": "CO",
+   "subdivision_iso": "CO-BOL",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Medellín",
+   "country": "CO",
+   "subdivision_iso": "CO-ANT",
+   "code": "CO-ANT-MEDELLIN",
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Medellín Decreto 1720138728 de 2024 adopting the Circular Economy Public Policy (under Acuerdo 043 de 2021)",
+     "foreign_id": "CO:city:medellin-decreto-1720138728-2024",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Praha",
+   "country": "CZ",
+   "subdivision_iso": "CZ-10",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Action Plan 2023-2025 for Circular Prague 2030",
+     "official_url": "https://praha.eu/documents/d/klima/akcni-plan-2023-2025-strategie-cirkularni-praha-2030",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Circular Prague 2030 strategy",
+     "official_url": "https://praha.eu/documents/d/climate/circular-prague-2030-eng",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Berlin",
+   "country": "DE",
+   "subdivision_iso": "DE-BE",
+   "code": "DE-BE",
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Berlin implementing rule (Ausführungsvorschrift) to § 23 KrW-/AbfG Bln on reusable options for food and drink in the administration (Amtsblatt Nr. 19, 8 May 2026)",
+     "foreign_id": "DE:city:berlin-av-mehrweg",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Bonn",
+   "country": "DE",
+   "subdivision_iso": "DE-NW",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Council resolution to introduce a municipal packaging tax",
+     "official_url": "https://bonn.de/pressemitteilungen/februar/bonner-rat-spricht-sich-fuer-verpackungssteuer-aus.php?loc=en",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Bremen",
+   "country": "DE",
+   "subdivision_iso": "DE-HB",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Freiburg im Breisgau",
+   "country": "DE",
+   "subdivision_iso": "DE-BW",
+   "code": "DE-BW-FREIBURG",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Freiburg im Breisgau packaging tax bylaw (Verpackungssteuersatzung) of 6 May 2025",
+     "foreign_id": "DE:city:freiburg-verpackungssteuer",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Heidelberg",
+   "country": "DE",
+   "subdivision_iso": "DE-BW",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Koeln",
+   "country": "DE",
+   "subdivision_iso": "DE-NW",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Konstanz",
+   "country": "DE",
+   "subdivision_iso": "DE-BW",
+   "code": "DE-BW-KONSTANZ",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Konstanz packaging tax bylaw (Verpackungssteuersatzung), adopted 16 May 2024, in force 1 Jan 2025",
+     "foreign_id": "DE:city:konstanz-verpackungssteuer",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Muenchen",
+   "country": "DE",
+   "subdivision_iso": "DE-BY",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Potsdam",
+   "country": "DE",
+   "subdivision_iso": "DE-BB",
+   "code": "DE-BB-POTSDAM",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Potsdam packaging tax bylaw (Verpackungssteuersatzung) of 22 Apr 2026, consolidated with the 1st amendment",
+     "foreign_id": "DE:city:potsdam-verpackungssteuer",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Tübingen",
+   "country": "DE",
+   "subdivision_iso": "DE-BW",
+   "code": "DE-BW-TUEBINGEN",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Tübingen packaging tax bylaw (Verpackungssteuersatzung) of 30 Jan 2020 as of 27 Jul 2020; § 4(2) and § 8 void since the city's notice of 7 Sep 2023",
+     "foreign_id": "DE:city:tuebingen-verpackungssteuer",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Copenhagen",
+   "country": "DK",
+   "subdivision_iso": "DK-84",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Copenhagen Resource and Waste Strategy 2030",
+     "official_url": "https://www.kk.dk/dagsordener-og-referater/Borgerrepr%C3%A6sentationen/m%C3%B8de-07112024/referat/punkt-11",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Guayaquil",
+   "country": "EC",
+   "subdivision_iso": "EC-G",
+   "code": "EC-G-GUAYAQUIL",
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Guayaquil ordinance regulating the use of single-use plastic products (Gaceta Oficial No. 91, 2018)",
+     "foreign_id": "EC:city:guayaquil-gaceta-91-2018",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Quito",
+   "country": "EC",
+   "subdivision_iso": "EC-P",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Tallinn",
+   "country": "EE",
+   "subdivision_iso": "EE-37",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Tallinn Circular Economy Development Plan 2035",
+     "official_url": "https://strateegia.tallinn.ee/en/circular-economy/",
+     "outcome": "draft"
+    }
+   ]
+  },
+  {
+   "city": "Barcelona",
+   "country": "ES",
+   "subdivision_iso": "ES-CT",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Barcelona Zero Waste Plan 2021-2027",
+     "official_url": "https://ajuntament.barcelona.cat/neteja-i-residus/ca/presentacio/residus/pla-residu-zero",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Madrid",
+   "country": "ES",
+   "subdivision_iso": "ES-MD",
+   "code": "ES-MD-MADRID",
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Madrid Ordenanza 12/2022 on public space cleaning, waste management and the circular economy",
+     "foreign_id": "ES:city:madrid-ordenanza-12-2022",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Helsinki",
+   "country": "FI",
+   "subdivision_iso": "FI-18",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "City of Helsinki Action Plan for the Circular and Sharing Economy",
+     "official_url": "https://julkaisut.hel.fi/en/reports/city-helsinkis-action-plan-circular-and-sharing-economy",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Paris",
+   "country": "FR",
+   "subdivision_iso": "FR-IDF",
+   "code": "FR-IDF-PARIS",
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Paris Local Household Waste Prevention Programme (PLPDMA) 2024-2030",
+     "foreign_id": "FR:city:paris-plpdma-2024-2030",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Zagreb",
+   "country": "HR",
+   "subdivision_iso": "HR-21",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Budapest",
+   "country": "HU",
+   "subdivision_iso": "HU-BU",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Jakarta",
+   "country": "ID",
+   "subdivision_iso": "ID-JK",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Jakarta Governor Regulation 142/2019 on mandatory eco-friendly shopping bags",
+     "official_url": "https://jdih.jakarta.go.id/link/download-fulltext/3851",
+     "outcome": "already_on_prod"
+    }
+   ]
+  },
+  {
+   "city": "Surabaya",
+   "country": "ID",
+   "subdivision_iso": "ID-JI",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Surabaya Mayor Regulation 16/2022 on reducing plastic bag use",
+     "official_url": "https://jdih.surabaya.go.id/peraturan/4103",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Dublin",
+   "country": "IE",
+   "subdivision_iso": "IE-L",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Dublin City Council Climate Action Plan 2024-2029 (circular economy chapter)",
+     "official_url": "https://www.dublincity.ie/ga/node/13759",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Bengaluru",
+   "country": "IN",
+   "subdivision_iso": "IN-KA",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Mumbai",
+   "country": "IN",
+   "subdivision_iso": "IN-MH",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "BMC Solid Waste Management Bye-laws (revised draft)",
+     "official_url": "https://portal.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/ChiefEngineerSolidWasteManagement/RTI%20Manuals/BMC-SWM-Byelaws2025-version%20English.pdf",
+     "outcome": "draft"
+    }
+   ]
+  },
+  {
+   "city": "Capannori",
+   "country": "IT",
+   "subdivision_iso": "IT-52",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Milano",
+   "country": "IT",
+   "subdivision_iso": "IT-25",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Roma",
+   "country": "IT",
+   "subdivision_iso": "IT-62",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Kamikatsu",
+   "country": "JP",
+   "subdivision_iso": "JP-36",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Kamikatsu Zero Waste Promotion Fund Ordinance",
+     "official_url": "https://www.kamikatsu.jp/reiki/reiki_honbun/o007RG00000360.html",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Kamikatsu Zero Waste Declaration",
+     "official_url": "https://www.kamikatsu.jp/zerowaste/",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Kyoto",
+   "country": "JP",
+   "subdivision_iso": "JP-26",
+   "code": "JP-26-KYOTO",
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Kyoto City ordinance amending the Ordinance on Waste Reduction and Proper Treatment (amended articles)",
+     "foreign_id": "JP:city:kyoto-haikibutsu-jorei-kaisei",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Tokyo",
+   "country": "JP",
+   "subdivision_iso": "JP-13",
+   "code": "JP-13",
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Tokyo Metropolitan Government Plastic Reduction Programme",
+     "foreign_id": "JP:city:tokyo-plastic-reduction-programme",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Nairobi",
+   "country": "KE",
+   "subdivision_iso": "KE-30",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Seoul",
+   "country": "KR",
+   "subdivision_iso": "KR-11",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Seoul Metropolitan Government Waste Management Ordinance",
+     "official_url": "https://www.law.go.kr/자치법규/서울특별시폐기물관리조례",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Vilnius",
+   "country": "LT",
+   "subdivision_iso": "LT-VL",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Riga",
+   "country": "LV",
+   "subdivision_iso": "LV-RIX",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Yangon",
+   "country": "MM",
+   "subdivision_iso": "MM-06",
+   "code": "MM-06-YANGON",
+   "found_by": "dive",
+   "verdict": "no_official_source",
+   "note": "press only; Myanmar not a covered country",
+   "instruments": []
+  },
+  {
+   "city": "Lilongwe",
+   "country": "MW",
+   "subdivision_iso": "MW-C",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": [
+    {
+     "title": "Lilongwe City Council Environment Management By-laws 2023 (draft)",
+     "official_url": "https://lcc.mw/wp-content/uploads/2023/11/Environment-Management-By-laws-2023-DRAFT.pdf",
+     "outcome": "draft"
+    }
+   ]
+  },
+  {
+   "city": "Ciudad de México",
+   "country": "MX",
+   "subdivision_iso": "MX-CMX",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Reform of the Mexico City Solid Waste Law banning single-use plastics (bags from 2020, other items from 2021)",
+     "official_url": "https://www.sedema.cdmx.gob.mx/storage/app/media/DGEIRA/GacetaDel25DeJunio2019.pdf",
+     "outcome": "already_on_prod"
+    }
+   ]
+  },
+  {
+   "city": "Guadalajara",
+   "country": "MX",
+   "subdivision_iso": "MX-JAL",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Monterrey",
+   "country": "MX",
+   "subdivision_iso": "MX-NLE",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Mérida",
+   "country": "MX",
+   "subdivision_iso": "MX-YUC",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Querétaro",
+   "country": "MX",
+   "subdivision_iso": "MX-QUE",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Tijuana",
+   "country": "MX",
+   "subdivision_iso": "MX-BCN",
+   "code": "MX-BCN-TIJUANA",
+   "found_by": "dive",
+   "verdict": "no_official_source",
+   "note": "press only",
+   "instruments": []
+  },
+  {
+   "city": "Zapopan",
+   "country": "MX",
+   "subdivision_iso": "MX-JAL",
+   "code": "MX-JAL-ZAPOPAN",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Zapopan: reform of the Reglamento de Protección al Medio Ambiente y Equilibrio Ecológico on single-use plastics and carry bags (Gaceta Municipal Vol. XXVII No. 6, 2020)",
+     "foreign_id": "MX:city:zapopan-gaceta-xxvii-6-2020",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Kuala Lumpur",
+   "country": "MY",
+   "subdivision_iso": "MY-14",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Amsterdam",
+   "country": "NL",
+   "subdivision_iso": "NL-NH",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Amsterdam Circular 2020-2025 Strategy",
+     "official_url": "https://www.amsterdam.nl/en/policy/sustainability/circular-economy/",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Rotterdam",
+   "country": "NL",
+   "subdivision_iso": "NL-ZH",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Utrecht",
+   "country": "NL",
+   "subdivision_iso": "NL-UT",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Utrecht Circular 2050 Vision",
+     "official_url": "https://utrecht.bestuurlijkeinformatie.nl/Agenda/Document/cef5f50b-34e6-42d5-a30f-f499437f3c72?documentId=daed56d2-1670-444d-bf2d-650fd1a83cab&agendaItemId=f0ee911c-a923-4da8-9be2-c79ea6a08ad8",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Utrecht Circular 2030 Policy Note",
+     "official_url": "https://utrecht.bestuurlijkeinformatie.nl/Agenda/Document/bc2899c1-70f1-412a-9464-8a01119f082d?documentId=bbccfad4-f9fe-4caf-a7e0-0ce493640287&agendaItemId=d3c99063-cec2-4f9c-961d-7de7431a31ee",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Oslo",
+   "country": "NO",
+   "subdivision_iso": "NO-03",
+   "code": "NO-03",
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Oslo Thematic Plan for the Circular Economy (Temaplan for sirkulær økonomi)",
+     "foreign_id": "NO:city:oslo-temaplan-sirkulaer-okonomi",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Auckland",
+   "country": "NZ",
+   "subdivision_iso": "NZ-AUK",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Auckland Waste Management and Minimisation Plan 2018 (amended 2022)",
+     "official_url": "https://www.aucklandcouncil.govt.nz/content/dam/ac/docs/plans-projects-policies-reports-bylaws/misc/auckland-waste-management-minimisation-plan.pdf",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Auckland Council Waste Management and Minimisation Bylaw 2019",
+     "official_url": "https://www.aucklandcouncil.govt.nz/content/dam/ac/docs/bylaws/waste-management-minimisation-bylaw-2019.pdf",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Wellington",
+   "country": "NZ",
+   "subdivision_iso": "NZ-WGN",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Wellington Region Waste Management and Minimisation Plan 2023-2029",
+     "official_url": "https://wellington.govt.nz/your-council/plans-policies-and-bylaws/policies/waste-management-and-minimisation-plan",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Wellington Solid Waste Management and Minimisation Bylaw 2020",
+     "official_url": "https://wellington.govt.nz/rubbish-recycling-and-waste/waste-bylaw/construction-and-demolition-waste-planning",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Lima",
+   "country": "PE",
+   "subdivision_iso": "PE-LMA",
+   "code": "PE-LMA",
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Lima Ordenanza 2362-2021 on the progressive reduction of single-use plastic and disposable containers",
+     "foreign_id": "PE:city:lima-ordenanza-2362-2021",
+     "outcome": "seeded"
+    },
+    {
+     "title": "Lima Ordenanza 2367-2021 incorporating circular economy principles into local management",
+     "foreign_id": "PE:city:lima-ordenanza-2367-2021",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Manila",
+   "country": "PH",
+   "subdivision_iso": "PH-00",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Quezon City",
+   "country": "PH",
+   "subdivision_iso": "PH-00",
+   "code": "PH-00-QUEZONCITY",
+   "found_by": "dive",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Ordinances SP-2868 and SP-2876, S-2019 (page shows no text)",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Islamabad",
+   "country": "PK",
+   "subdivision_iso": "PK-IS",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Warszawa",
+   "country": "PL",
+   "subdivision_iso": "PL-14",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Lisboa",
+   "country": "PT",
+   "subdivision_iso": "PT-11",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Porto",
+   "country": "PT",
+   "subdivision_iso": "PT-13",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Bucharest",
+   "country": "RO",
+   "subdivision_iso": "RO-B",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Kigali",
+   "country": "RW",
+   "subdivision_iso": "RW-01",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Goteborg",
+   "country": "SE",
+   "subdivision_iso": "SE-O",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Stockholm",
+   "country": "SE",
+   "subdivision_iso": "SE-AB",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Action Plan for Circular Construction 2021-2024",
+     "official_url": "https://miljobarometern.stockholm.se/content/handlingsplan-for-cirkulart-byggande-2021-2024.pdf",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Stockholm Waste Plan 2021-2024",
+     "official_url": "https://start.stockholm/globalassets/start/om-stockholms-stad/politik-och-demokrati/styrdokument/avfallsplan-for-stockholm-2021-2024.pdf",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Singapore",
+   "country": "SG",
+   "subdivision_iso": "SG",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Singapore Zero Waste Masterplan",
+     "official_url": "https://www.mse.gov.sg/latest-news/resource-sustainability-act/",
+     "outcome": "chrome_handoff"
+    },
+    {
+     "title": "Resource Sustainability Act 2019",
+     "official_url": "https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/food-waste-management",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Ljubljana",
+   "country": "SI",
+   "subdivision_iso": "SI-061",
+   "code": "SI-061",
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Ljubljana Circular Economy Strategy (Strategija krožnega gospodarstva)",
+     "foreign_id": "SI:city:ljubljana-strategija-krozno-gospodarstvo",
+     "outcome": "seeded"
+    }
+   ]
+  },
+  {
+   "city": "Bratislava",
+   "country": "SK",
+   "subdivision_iso": "SK-BL",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Circular Economy Development Strategy for Bratislava 2026-2031",
+     "official_url": "https://zastupitelstvo.bratislava.sk/data/att/6f3/115237.463e44.pdf",
+     "outcome": "draft"
+    }
+   ]
+  },
+  {
+   "city": "Freetown",
+   "country": "SL",
+   "subdivision_iso": "SL-W",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Freetown City Council Solid and Liquid Waste Collection Byelaws 2024",
+     "official_url": "https://fcc.gov.sl/2026/06/09/",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Bangkok",
+   "country": "TH",
+   "subdivision_iso": "TH-10",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Ankara",
+   "country": "TR",
+   "subdivision_iso": "TR-06",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Istanbul",
+   "country": "TR",
+   "subdivision_iso": "TR-34",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Taipei",
+   "country": "TW",
+   "subdivision_iso": "TW-TPE",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Taipei City Ordinance on Collection of General Waste Removal and Treatment Fees (pay-per-bag)",
+     "official_url": "https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL020222",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Glasgow",
+   "country": "UK",
+   "subdivision_iso": "GB-GLG",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Circular Economy Route Map for Glasgow 2025-2030",
+     "official_url": "https://www.glasgow.gov.uk/article/2392/Circular-Economy",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "subdivision_iso": "GB-LND",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "The London Plan 2021, Policy SI 7",
+     "official_url": "https://www.london.gov.uk/what-we-do/planning/implementing-london-plan/london-plan-guidance/circular-economy-statement-guidance",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Baltimore",
+   "country": "US",
+   "subdivision_iso": "US-MD",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Baltimore polystyrene foam ban",
+     "official_url": "https://codes.baltimorecity.gov/us/md/cities/baltimore/code/health/6-508",
+     "outcome": "us_city_layer"
+    }
+   ]
+  },
+  {
+   "city": "Honolulu",
+   "country": "US",
+   "subdivision_iso": "US-HI",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Ordinance 19-30 restricting polystyrene foam, disposable plastic food ware and service ware",
+     "official_url": "https://www.honolulu.gov/env/ref/ordinance-19-30-bill-40/",
+     "outcome": "us_city_layer"
+    }
+   ]
+  },
+  {
+   "city": "Minneapolis",
+   "country": "US",
+   "subdivision_iso": "US-MN",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Minneapolis Zero Waste Plan",
+     "official_url": "https://www.minneapolismn.gov/government/programs-initiatives/zero-waste/zero-waste-plan",
+     "outcome": "us_city_layer"
+    }
+   ]
+  },
+  {
+   "city": "San José",
+   "country": "US",
+   "subdivision_iso": "US-CA",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Zero Waste Element of Climate Smart San José",
+     "official_url": "https://www.sanjoseca.gov/your-government/departments-offices/environmental-services/recycling-garbage/zero-waste-element",
+     "outcome": "us_city_layer"
+    }
+   ]
+  },
+  {
+   "city": "Washington, DC",
+   "country": "US",
+   "subdivision_iso": "US-DC",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "rules_found",
+   "instruments": [
+    {
+     "title": "Zero Waste Omnibus Amendment Act of 2020",
+     "official_url": "https://code.dccouncil.us/dc/council/laws/23-211",
+     "outcome": "us_city_layer"
+    },
+    {
+     "title": "Sustainable DC Omnibus Amendment Act of 2014",
+     "official_url": "https://doee.dc.gov/sites/default/files/dc/sites/ddoe/service_content/attachments/Straw%20and%20Rec-Comp%20FAQs%20web2.pdf",
+     "outcome": "us_city_layer"
+    }
+   ]
+  },
+  {
+   "city": "Montevideo",
+   "country": "UY",
+   "subdivision_iso": "UY-MO",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "strategy_only",
+   "instruments": [
+    {
+     "title": "Montevideo Departmental Cleaning and Waste Management Plan 2026-2027",
+     "official_url": "https://montevideo.gub.uy/sites/default/files/2025-11/PDLGRM_Versi%C3%B3nFinal.pdf",
+     "outcome": "chrome_handoff"
+    }
+   ]
+  },
+  {
+   "city": "Ho Chi Minh City",
+   "country": "VN",
+   "subdivision_iso": "VN-SG",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  },
+  {
+   "city": "Apia",
+   "country": "WS",
+   "subdivision_iso": "WS-AA",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "nothing_found",
+   "instruments": []
+  },
+  {
+   "city": "Lusaka",
+   "country": "ZM",
+   "subdivision_iso": "ZM-09",
+   "code": null,
+   "found_by": "ce_search",
+   "verdict": "no_official_source",
+   "instruments": []
+  }
+ ]
+}

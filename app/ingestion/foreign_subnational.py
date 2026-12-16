@@ -4,8 +4,8 @@ Each client is a seed list: the dives name the laws, and every seed points at th
 government's own copy. One fetch path serves every portal shape met so far:
 
   * "pdf"     - a PDF (most gazettes and consolidations).
-  * "doc"     - a Word 97-2003 file (Mexico's federal compilation of state law serves these), read
-                with word97_to_text, standard library only.
+  * "doc"     - a Word file, legacy .doc or .docx (Mexico's federal compilation of state law serves
+                .doc), read with foreign.word_to_text.
   * "html"    - an HTML page; "start" (and optionally "end") mark where the law's text runs, so site
                 chrome stays out. "encoding" overrides a page that doesn't declare its charset.
   * "lexwork" - a Swiss LexWork collection (gesetzessammlung.bs.ch and others): its JSON API holds
@@ -34,12 +34,14 @@ import structlog
 
 from app.ingestion.foreign import (
     FOREIGN_CLIENTS,
+    ChinaFlkClient,
     FaolexSeedClient,
     ForeignLaw,
     _SCRIPT_STYLE_RE,
     _iso_to_date,
     _pdf_to_text,
     _strip_tags,
+    word_to_text,
 )
 
 log = structlog.get_logger()
@@ -55,90 +57,6 @@ def _find(text: str, marker: str, pos: int = 0) -> int:
     lines inside titles), or -1."""
     m = re.compile(r"\s+".join(map(re.escape, marker.split()))).search(text, max(pos, 0))
     return m.start() if m else -1
-
-
-def _cfb_streams(data: bytes, wanted: set[str]) -> dict[str, bytes]:
-    """The named streams of an OLE compound file (the container of legacy .doc), read from the regular
-    FAT. Streams under the mini-stream cutoff (4 KiB) are skipped: a Word body and its table stream are
-    larger in any law worth storing."""
-    import struct
-
-    if data[:8] != b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
-        return {}
-    ssz = 1 << struct.unpack_from("<H", data, 0x1E)[0]
-    n_fat, dir_start = struct.unpack_from("<I", data, 0x2C)[0], struct.unpack_from("<I", data, 0x30)[0]
-    cutoff = struct.unpack_from("<I", data, 0x38)[0]
-    difat_start, n_difat = struct.unpack_from("<I", data, 0x44)[0], struct.unpack_from("<I", data, 0x48)[0]
-
-    def sector(i: int) -> bytes:
-        return data[(i + 1) * ssz:(i + 2) * ssz]
-
-    fat_secs = list(struct.unpack_from("<109I", data, 0x4C))
-    nxt = difat_start
-    for _ in range(n_difat):
-        blk = sector(nxt)
-        fat_secs += struct.unpack_from(f"<{ssz // 4 - 1}I", blk)
-        nxt = struct.unpack_from("<I", blk, ssz - 4)[0]
-    fat: list[int] = []
-    for s in fat_secs[:n_fat]:
-        fat += struct.unpack_from(f"<{ssz // 4}I", sector(s))
-
-    def chain(start: int, size: int | None = None) -> bytes:
-        out, s, seen = bytearray(), start, set()
-        while s < 0xFFFFFFFA and s not in seen and s < len(fat):
-            seen.add(s)
-            out += sector(s)
-            s = fat[s]
-        return bytes(out if size is None else out[:size])
-
-    found: dict[str, bytes] = {}
-    dirs = chain(dir_start)
-    for off in range(0, len(dirs) - 127, 128):
-        name_len = struct.unpack_from("<H", dirs, off + 0x40)[0]
-        name = dirs[off:off + max(name_len - 2, 0)].decode("utf-16le", "ignore")
-        if name in wanted and dirs[off + 0x42] == 2:
-            start, size = struct.unpack_from("<I", dirs, off + 0x74)[0], struct.unpack_from("<I", dirs, off + 0x78)[0]
-            if size >= cutoff:
-                found[name] = chain(start, size)
-    return found
-
-
-def word97_to_text(data: bytes) -> str:
-    """Plain text of a Word 97-2003 .doc, read through its piece table (the CLX in the table stream).
-    Field instructions (HYPERLINK "...") are dropped and their displayed results kept."""
-    import struct
-
-    st = _cfb_streams(data, {"WordDocument", "0Table", "1Table"})
-    wd = st.get("WordDocument")
-    if not wd or len(wd) < 0x1AA:
-        return ""
-    table = st.get("1Table" if struct.unpack_from("<H", wd, 0x0A)[0] & 0x0200 else "0Table")
-    if not table:
-        return ""
-    fc_clx, lcb_clx = struct.unpack_from("<II", wd, 0x1A2)
-    clx, i = table[fc_clx:fc_clx + lcb_clx], 0
-    while i < len(clx) and clx[i] == 0x01:            # skip Prc (property modifiers)
-        i += 3 + struct.unpack_from("<H", clx, i + 1)[0]
-    if i >= len(clx) or clx[i] != 0x02:
-        return ""
-    lcb = struct.unpack_from("<I", clx, i + 1)[0]
-    plc = clx[i + 5:i + 5 + lcb]
-    n = (lcb - 4) // 12
-    cps = struct.unpack_from(f"<{n + 1}I", plc, 0)
-    parts: list[str] = []
-    for k in range(n):
-        fc = struct.unpack_from("<I", plc, 4 * (n + 1) + 8 * k + 2)[0]
-        count = cps[k + 1] - cps[k]
-        if fc & 0x40000000:                            # compressed: 8-bit cp1252
-            start = (fc & 0x3FFFFFFF) // 2
-            parts.append(wd[start:start + count].decode("cp1252", "replace"))
-        else:
-            parts.append(wd[fc:fc + 2 * count].decode("utf-16le", "replace"))
-    text = "".join(parts)
-    text = re.sub(r"\x13[^\x13\x14\x15]*\x14", "", text)   # field instruction, keep its result
-    text = re.sub(r"\x13[^\x13\x14\x15]*\x15", "", text)   # field with no result
-    text = text.replace("\r", "\n").replace("\x07", "\t")
-    return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)
 
 
 def lexwork_text(doc: dict) -> tuple[str, str, str | None]:
@@ -204,7 +122,7 @@ class StateSeedClient(FaolexSeedClient):
         if kind == "pdf":
             raw = self._pdf_or_none(resp, source_id)
         elif kind == "doc":
-            raw = word97_to_text(resp.content)
+            raw = word_to_text(resp.content)
         elif kind == "html":
             text = _html.unescape(_strip_tags(_SCRIPT_STYLE_RE.sub(" ", resp.text)))
             start = _find(text, seed["start"]) if seed.get("start") else 0
@@ -459,4 +377,214 @@ WAVE2_CLIENTS = {
     "AE_EMIRATES": UaeEmiratesClient,
 }
 
+
+# ==================================================================================================
+# Wave 3: city by-laws, one client per country, same fetch path. Seeds carry the city code in "sub"
+# ("CA-ON-TORONTO"); the tree makes it a city node under its state.
+# ==================================================================================================
+
+CA_CITIES_SEED: list[dict] = [
+    {"id": "toronto-ch702", "sub": "CA-ON-TORONTO", "kind": "pdf",
+     "url": "https://www.toronto.ca/legdocs/municode/toronto-code-702.pdf",
+     "en": "Toronto Municipal Code Chapter 702, Single-Use and Takeaway Items (By-law 68-2024, as amended by 490-2024)"},
+    {"id": "victoria-bylaw-23-013", "sub": "CA-BC-VICTORIA", "kind": "pdf", "date": "2024-09-05",
+     "url": "https://www.victoria.ca/media/3578",
+     "en": "Victoria (BC) Single-Use Items Reduction Bylaw No. 23-013"},
+]
+
+DE_CITIES_SEED: list[dict] = [
+    {"id": "tuebingen-verpackungssteuer", "sub": "DE-BW-TUEBINGEN", "kind": "pdf", "date": "2020-01-30",
+     "url": "https://www.tuebingen.de/verwaltung/formular/591.pdf",
+     "en": "Tübingen packaging tax bylaw (Verpackungssteuersatzung) of 30 Jan 2020 as of 27 Jul 2020; "
+           "§ 4(2) and § 8 void since the city's notice of 7 Sep 2023"},
+    {"id": "konstanz-verpackungssteuer", "sub": "DE-BW-KONSTANZ", "kind": "pdf", "date": "2024-05-16",
+     "url": ("https://konstanz.de/site/Konstanz/get/params_E1623710963_Dattachment/618852/"
+             "Satzung%20%C3%BCber%20die%20Erhebung%20der%20Verpackungssteuer.pdf"),
+     "en": "Konstanz packaging tax bylaw (Verpackungssteuersatzung), adopted 16 May 2024, in force 1 Jan 2025"},
+    {"id": "freiburg-verpackungssteuer", "sub": "DE-BW-FREIBURG", "kind": "pdf", "date": "2025-05-06",
+     "url": "https://www.freiburg.de/servicebw/Verpackungssteuersatzung.pdf",
+     "en": "Freiburg im Breisgau packaging tax bylaw (Verpackungssteuersatzung) of 6 May 2025"},
+    {"id": "potsdam-verpackungssteuer", "sub": "DE-BB-POTSDAM", "kind": "pdf", "date": "2026-04-22",
+     "url": ("https://www.potsdam.de/system/files/document/"
+             "Lesefassung%20Verpackungssteuersatzung%20-%20%C3%84nderung%201%20%28K000186890%29_0.PDF"),
+     "en": "Potsdam packaging tax bylaw (Verpackungssteuersatzung) of 22 Apr 2026, consolidated with the 1st amendment"},
+    # Berlin is a city-state (ISO DE-BE), so its rules sit in the state tier.
+    {"id": "berlin-av-mehrweg", "sub": "DE-BE", "kind": "pdf", "date": "2025-12-18",
+     "url": ("https://www.berlin.de/sen/uvk/_assets/umwelt/kreislaufwirtschaft/service/privathaushalte/"
+             "mehrwegangebot/260508_av-mehrweg_amtsblatt.pdf"),
+     "en": "Berlin implementing rule (Ausführungsvorschrift) to § 23 KrW-/AbfG Bln on reusable options for "
+           "food and drink in the administration (Amtsblatt Nr. 19, 8 May 2026)"},
+]
+
+MX_CITIES_SEED: list[dict] = [
+    {"id": "zapopan-gaceta-xxvii-6-2020", "sub": "MX-JAL-ZAPOPAN", "kind": "pdf", "date": "2020-01-23",
+     "url": ("https://servicios.zapopan.gob.mx:8000/wwwportal/publicfiles/2020-02/"
+             "Gaceta%20Vol.%20XXVII%20No.%206.pdf"),
+     "en": "Zapopan: reform of the Reglamento de Protección al Medio Ambiente y Equilibrio Ecológico on "
+           "single-use plastics and carry bags (Gaceta Municipal Vol. XXVII No. 6, 2020)"},
+]
+
+BR_CITIES_SEED: list[dict] = [
+    {"id": "sp-lei-15374-2011", "sub": "BR-SP-SAOPAULO", "kind": "html", "date": "2011-05-18",
+     "start": "Dispõe sobre", "end": "Este texto não substitui o original",
+     "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-15374-de-18-de-maio-de-2011",
+     "en": "São Paulo (city) Lei 15.374/2011: plastic bags at commercial establishments"},
+    {"id": "sp-lei-17261-2020", "sub": "BR-SP-SAOPAULO", "kind": "html", "date": "2020-01-13",
+     "start": "Dispõe sobre", "end": "Este texto não substitui o original",
+     "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020",
+     "en": "São Paulo (city) Lei 17.261/2020: single-use plastic cups, plates and cutlery ban"},
+]
+
+
+class CanadaCitiesClient(StateSeedClient):
+    region = "CA"
+    source = "city"
+    seeds = CA_CITIES_SEED
+
+
+class GermanyCitiesClient(StateSeedClient):
+    region = "DE"
+    source = "city"
+    seeds = DE_CITIES_SEED
+
+
+class MexicoCitiesClient(StateSeedClient):
+    region = "MX"
+    source = "city"
+    seeds = MX_CITIES_SEED
+
+
+class BrazilCitiesClient(StateSeedClient):
+    region = "BR"
+    source = "city"
+    seeds = BR_CITIES_SEED
+
+
+# Cities found by the circular-economy search (tmp/subnational/CITY_REVIEW.md), each text confirmed.
+# A city that ISO 3166-2 lists as a first-level subdivision (Lima PE-LMA, Tokyo JP-13, Oslo NO-03,
+# Ljubljana SI-061, Beijing CN-BJ, Shanghai CN-SH) is coded as that subdivision, so it sits in the
+# state tier, like Vienna (AT-9) and Berlin (DE-BE). Strategies and plans become "policy" rows.
+
+CO_CITIES_SEED: list[dict] = [
+    {"id": "medellin-decreto-1720138728-2024", "sub": "CO-ANT-MEDELLIN", "kind": "pdf", "date": "2024-12-20",
+     "url": "https://medellin.gov.co/es/wp-content/uploads/2024/12/decreto-0966-de-2024-version-final-firmado.pdf",
+     "en": "Medellín Decreto 1720138728 de 2024 adopting the Circular Economy Public Policy (under Acuerdo 043 de 2021)"},
+]
+
+EC_CITIES_SEED: list[dict] = [
+    {"id": "guayaquil-gaceta-91-2018", "sub": "EC-G-GUAYAQUIL", "kind": "pdf", "date": "2018-09-25",
+     "url": ("https://www.guayaquil.gob.ec/wp-content/uploads/Documentos/Gacetas/Periodo%202014-2019/"
+             "Gaceta%2091.pdf"),
+     "en": "Guayaquil ordinance regulating the use of single-use plastic products (Gaceta Oficial No. 91, 2018)"},
+]
+
+PE_CITIES_SEED: list[dict] = [
+    {"id": "lima-ordenanza-2362-2021", "sub": "PE-LMA", "kind": "html", "date": "2021-06-17",
+     "start": "ORDENANZA N", "end": "Buscador El Peruano",
+     "url": ("https://busquedas.elperuano.pe/normaslegales/ordenanza-que-promueve-la-disminucion-progresiva-"
+             "del-plastic-ordenanza-no-2362-2021-1964775-2/"),
+     "en": "Lima Ordenanza 2362-2021 on the progressive reduction of single-use plastic and disposable containers"},
+    {"id": "lima-ordenanza-2367-2021", "sub": "PE-LMA", "kind": "html", "date": "2021-07-16",
+     "start": "ORDENANZA N", "end": "Buscador El Peruano",
+     "url": "https://busquedas.elperuano.pe/dispositivo/NL/1975306-1",
+     "en": "Lima Ordenanza 2367-2021 incorporating circular economy principles into local management"},
+]
+
+JP_CITIES_SEED: list[dict] = [
+    {"id": "kyoto-haikibutsu-jorei-kaisei", "sub": "JP-26-KYOTO", "kind": "pdf",
+     "url": "https://www.city.kyoto.lg.jp/kankyo/cmsfiles/contents/0000180/180454/joubun.pdf",
+     "en": "Kyoto City ordinance amending the Ordinance on Waste Reduction and Proper Treatment (amended articles)"},
+    {"id": "tokyo-plastic-reduction-programme", "sub": "JP-13", "kind": "pdf", "date": "2019-12-01",
+     "url": ("https://www.kankyo.metro.tokyo.lg.jp/documents/d/kankyo/"
+             "zeroemission_tokyo-strategy-files-plastic_strategy"),
+     "en": "Tokyo Metropolitan Government Plastic Reduction Programme"},
+]
+
+ES_CITIES_SEED: list[dict] = [
+    {"id": "madrid-ordenanza-12-2022", "sub": "ES-MD-MADRID", "kind": "pdf", "date": "2022-12-20",
+     "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/12/31/BOCM-20221231-3.PDF",
+     "en": "Madrid Ordenanza 12/2022 on public space cleaning, waste management and the circular economy"},
+]
+
+FR_CITIES_SEED: list[dict] = [
+    {"id": "paris-plpdma-2024-2030", "sub": "FR-IDF-PARIS", "kind": "pdf", "date": "2024-12-01",
+     "url": "https://cdn.paris.fr/paris/2024/12/19/plpdma-paris-2024-2030-vvYy.pdf",
+     "en": "Paris Local Household Waste Prevention Programme (PLPDMA) 2024-2030"},
+]
+
+AU_CITIES_SEED: list[dict] = [
+    {"id": "sydney-waste-strategy-2017", "sub": "AU-NSW-SYDNEY", "kind": "pdf", "date": "2017-10-16",
+     "url": ("https://meetings.cityofsydney.nsw.gov.au/Data/Environment%20Committee/201710161401/Agenda/"
+             "171016_EC_ITEM02.pdf"),
+     "en": "City of Sydney Waste Strategy and Action Plan 2017-2030 (Environment Committee adoption report)"},
+]
+
+NO_CITIES_SEED: list[dict] = [
+    {"id": "oslo-temaplan-sirkulaer-okonomi", "sub": "NO-03", "kind": "pdf",
+     "url": ("https://einnsyn-fillager-api.api.oslo.kommune.no/fil?virksomhet=976819837&filnavn="
+             "30dba9abc9ea427bbc768cc7ac312717_bed93c8c029be62e0f73e90a668ddaa2.pdf"),
+     "en": "Oslo Thematic Plan for the Circular Economy (Temaplan for sirkulær økonomi)"},
+]
+
+SI_CITIES_SEED: list[dict] = [
+    {"id": "ljubljana-strategija-krozno-gospodarstvo", "sub": "SI-061", "kind": "pdf",
+     "url": "https://www.ljubljana.si/assets/Uploads/Strategija-kroznega-gospodarstva.pdf",
+     "en": "Ljubljana Circular Economy Strategy (Strategija krožnega gospodarstva)"},
+]
+
+
+def _city_client(name: str, region: str, seeds: list[dict]) -> type[StateSeedClient]:
+    return type(name, (StateSeedClient,), {"region": region, "source": "city", "seeds": seeds})
+
+
+ColombiaCitiesClient = _city_client("ColombiaCitiesClient", "CO", CO_CITIES_SEED)
+EcuadorCitiesClient = _city_client("EcuadorCitiesClient", "EC", EC_CITIES_SEED)
+PeruCitiesClient = _city_client("PeruCitiesClient", "PE", PE_CITIES_SEED)
+JapanCitiesClient = _city_client("JapanCitiesClient", "JP", JP_CITIES_SEED)
+SpainCitiesClient = _city_client("SpainCitiesClient", "ES", ES_CITIES_SEED)
+FranceCitiesClient = _city_client("FranceCitiesClient", "FR", FR_CITIES_SEED)
+AustraliaCitiesClient = _city_client("AustraliaCitiesClient", "AU", AU_CITIES_SEED)
+NorwayCitiesClient = _city_client("NorwayCitiesClient", "NO", NO_CITIES_SEED)
+SloveniaCitiesClient = _city_client("SloveniaCitiesClient", "SI", SI_CITIES_SEED)
+
+
+# Beijing and Shanghai: their household-waste regulations are in the national database (flk), which
+# the China client reads; this client fetches just these two and tags them with their municipality.
+CN_CITIES_SEED: list[dict] = [
+    {"bbbs": "2c90e5bb692e81550169b27b26176aeb", "sub": "CN-SH",
+     "en": "Shanghai Municipal Household Waste Management Regulations (2019)"},
+    {"bbbs": "ff80808177e75f88017857d1e40c7657", "sub": "CN-BJ",
+     "en": "Beijing Municipal Household Waste Management Regulations (as amended 2020)"},
+]
+
+
+class ChinaCitiesClient(ChinaFlkClient):
+    async def discover(self) -> list[tuple[str, str]]:
+        return [(s["bbbs"], s["en"]) for s in CN_CITIES_SEED]
+
+    async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
+        law = await super().fetch(source_id, english_label)
+        if law is not None:
+            law.subnational = next((s["sub"] for s in CN_CITIES_SEED if s["bbbs"] == source_id), None)
+        return law
+
+
+WAVE3_CITY_CLIENTS = {
+    "CA_CITIES": CanadaCitiesClient,
+    "DE_CITIES": GermanyCitiesClient,
+    "MX_CITIES": MexicoCitiesClient,
+    "BR_CITIES": BrazilCitiesClient,
+    "CO_CITIES": ColombiaCitiesClient,
+    "EC_CITIES": EcuadorCitiesClient,
+    "PE_CITIES": PeruCitiesClient,
+    "JP_CITIES": JapanCitiesClient,
+    "ES_CITIES": SpainCitiesClient,
+    "FR_CITIES": FranceCitiesClient,
+    "AU_CITIES": AustraliaCitiesClient,
+    "NO_CITIES": NorwayCitiesClient,
+    "SI_CITIES": SloveniaCitiesClient,
+    "CN_CITIES": ChinaCitiesClient,
+}
+
 FOREIGN_CLIENTS.update(WAVE2_CLIENTS)
+FOREIGN_CLIENTS.update(WAVE3_CITY_CLIENTS)

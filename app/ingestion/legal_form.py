@@ -41,10 +41,11 @@ _WORDS: list[tuple[str, re.Pattern]] = [
         r"Arrêté|Order|Orders|Besluit|Regeling|Reglamento|Regulamento|Rozporządzenie|Förordning|forskrift|"
         r"Notification|Notice|S\.?R\.?O\.?|G\.S\.R\.|S\.O\.\s*\d|Resolution|Resolución|Measures for|Standards for|"
         r"Enforcement Decree|Enforcement Rule|Executive Order|Ministerial Agreement|Uredba|Instruction|"
-        r"Circular|Pergub|Governor Regulation|Legal Notice|Gazette Notice|Statutory Instrument|"
+        r"Circular(?=\s+(?:No\b|Nr\b|Letter\b|\(|\d))|Pergub|Governor Regulation|Legal Notice|Gazette Notice|Statutory Instrument|"
         r"GB \d{4,5}|Technical Regulation|Royal Decree|Government Decree|Provisions|"
         r"Procedures and Principles|besluit|NAE-[A-Z]+|NOM-\d+|By-law|Bylaw|O\. Reg|G\.O|Arrete|"
-        r"Measure|Declaration|föreskrift\w*|Kungörelse|\w*förordning\w*)\b"
+        r"Measure|Declaration|föreskrift\w*|Kungörelse|\w*förordning\w*|Ordenanza|Ordonnance|"
+        r"Ausführungsvorschrift|Verwaltungsvorschrift)\b"
         # South Australia's Environment Protection Policies are binding instruments made under the
         # Environment Protection Act 1993 (s 28), not policy statements.
         r"|\bEnvironment Protection \([^)]*\) Policy\b")),
@@ -52,6 +53,7 @@ _WORDS: list[tuple[str, re.Pattern]] = [
         r"\b(Plan(?!-)|Plans|Strategy|Strategie|Stratégie|Estrategia|Roadmap|Programme|Program|Action Plan|"
         r"Guiding Opinions|Opinions|Guidelines|Guidance|White Paper|Framework Programme)\b")),
 ]
+_TRAILING_INSTRUMENT = re.compile(r"\b(Regulations|Regulation|Order|Rules|Scheme)( \(\w+\))? \d{4}\s*$")
 # Chinese titles end in the document word, with no word boundaries: 条例/规定/办法 are regulations, a
 # title ending in 法 a statute (中华人民共和国固体废物污染环境防治法).
 _CJK = [("regulation", re.compile(r"(条例|规定|办法|细则|决定)")), ("statute", re.compile(r"法$"))]
@@ -72,7 +74,10 @@ def legal_form_of(*, region: str | None, state: str | None, title: str | None, c
     """The legal form of one bill row, or None when the evidence doesn't say."""
     t = (title or "").strip()
     if tier_of(region, state) == "city":
-        return "ordinance"
+        # A city's own strategy or plan (Paris PLPDMA, Sydney waste strategy) is policy; anything else a
+        # city adopts is an ordinance (by-law, Satzung, ordenanza, decree), whatever its title calls it.
+        policy = _WORDS[2][1].search(t) and not any(p.search(t) for _f, p in _WORDS[:2])
+        return "policy" if policy else "ordinance"
     if (region or "").upper() == "EU":
         form = _celex_form(celex_id)
         if form:
@@ -88,6 +93,10 @@ def legal_form_of(*, region: str | None, state: str | None, title: str | None, c
         # US rows are bills before a state legislature or Congress (OpenStates, LegiScan).
         if openstates_id or legiscan_bill_id:
             return "statute"
+    # A title that ENDS in an instrument word and year names the instrument itself, whatever Act it cites
+    # first: "The Circular Economy (Scotland) Act 2024 (Commencement No. 3) Regulations 2026".
+    if _TRAILING_INSTRUMENT.search(t):
+        return "regulation"
     # Earliest statute/regulation word decides; "policy" only when the title has neither (a "Stewardship
     # Program Regulation" is a regulation). A title in capitals ("DRAFT LAW AMENDING ...") gets a second,
     # case-blind pass when the first finds nothing.

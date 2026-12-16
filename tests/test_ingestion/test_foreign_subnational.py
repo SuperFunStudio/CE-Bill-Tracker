@@ -65,12 +65,6 @@ def test_lexwork_text_walks_the_document_tree():
     assert "§ 20a Sauberkeit" in text and "Mehrweggeschirr ist Pflicht." in text
 
 
-def test_word97_reader_refuses_non_ole_bytes():
-    from app.ingestion.foreign_subnational import _cfb_streams, word97_to_text
-    assert _cfb_streams(b"%PDF-1.7 not a compound file", {"WordDocument"}) == {}
-    assert word97_to_text(b"<html>not a doc</html>") == ""
-
-
 def test_import_order_does_not_matter():
     import importlib
     import subprocess
@@ -80,3 +74,23 @@ def test_import_order_does_not_matter():
                 "from app.ingestion import foreign as F; assert 'AU_SA' in F.FOREIGN_CLIENTS")
         assert subprocess.run([sys.executable, "-c", code]).returncode == 0, first
     assert importlib.import_module("app.ingestion.foreign_subnational").WAVE2_CLIENTS
+
+
+def test_city_seeds_land_on_a_city_or_city_state_node():
+    # A city is a city node, unless ISO 3166-2 lists it as a first-level subdivision (Berlin DE-BE,
+    # Lima PE-LMA, Tokyo JP-13): then it is that state node.
+    from app.geo.jurisdictions import MUNICIPALITIES
+    from app.ingestion.foreign_subnational import (
+        CN_CITIES_SEED, WAVE3_CITY_CLIENTS, ChinaCitiesClient, StateSeedClient)
+    for key, cls in WAVE3_CITY_CLIENTS.items():
+        assert foreign.FOREIGN_CLIENTS[key] is cls
+        if not issubclass(cls, StateSeedClient):
+            continue
+        for seed in cls.seeds:
+            sub = seed["sub"]
+            assert sub in MUNICIPALITIES or sub in SUBNATIONAL, (key, seed["id"])
+            assert tier_of(cls.region, sub) == ("city" if sub in MUNICIPALITIES else "state")
+            assert jurisdiction_code(cls.region, sub) == sub
+            assert seed["url"].startswith(("https://", *HTTP_ONLY_HOSTS)), (key, seed["id"])
+    assert issubclass(ChinaCitiesClient, foreign.ChinaFlkClient)
+    assert all(s["sub"] in SUBNATIONAL for s in CN_CITIES_SEED)

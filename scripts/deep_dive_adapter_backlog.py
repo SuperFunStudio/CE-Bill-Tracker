@@ -179,5 +179,28 @@ for action, title in (("fix", "Fix existing clients"), ("seeds", "Add seeds to e
                 lines.append(f"| {names.get(k, k)} ({k}) | {s} | {', '.join(sorted(dives[k])) or '—'} | {pain[k]} | "
                              f"{po} | {'yes' if fa else '—'} | {ex} |")
     lines.append("")
+# State, province and city rules, from data/deep_dives/rule_jurisdictions.json (scripts/
+# deep_dive_rule_jurisdictions.py). Ranked the same way as countries: rules the dives needed there, and in
+# how many dives; "Node" says whether app/geo/jurisdictions.py can attach a law row to it yet.
+from app.geo.jurisdictions import seed_nodes  # noqa: E402
+
+side = SAVED / "rule_jurisdictions.json"
+if side.exists():
+    codes = {n["code"] for n in seed_nodes()}
+    sub_rules, sub_dives = collections.Counter(), collections.defaultdict(set)
+    for k, code in json.loads(side.read_text(encoding="utf-8")).items():
+        if code and not code.startswith("US"):
+            sub_rules[code] += 1
+            sub_dives[code].add(k.split("|")[0])
+    ranked = sorted(sub_rules, key=lambda c: (-(len(sub_dives[c]) * 2 + sub_rules[c]), c))
+    lines += [f"## State, province and city rules outside the US ({len(ranked)} places)", "",
+              "From each rule's jurisdiction code (`data/deep_dives/rule_jurisdictions.json`). Score = 2 × dives + rules. "
+              "Build order and sources: `docs/SUBNATIONAL_CITY_EXPANSION_PLAN.md`.", "",
+              "| Place | Tier | Score | Dives | Rules | Node in tree |", "|---|---|---|---|---|---|"]
+    for c in ranked:
+        tier = "city" if c.count("-") >= 2 else "state/province"
+        lines.append(f"| {c} | {tier} | {len(sub_dives[c]) * 2 + sub_rules[c]} | {', '.join(sorted(sub_dives[c]))} | "
+                     f"{sub_rules[c]} | {'yes' if c in codes else '—'} |")
+    lines.append("")
 OUT.write_text("\n".join(l.replace("|", "/") if False else l for l in lines) + "\n", encoding="utf-8")
 print(OUT, {a: sum(1 for r in rows if r[0] == a) for a in ("fix", "seeds", "build")})

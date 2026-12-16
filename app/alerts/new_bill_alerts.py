@@ -43,6 +43,8 @@ from app.models import AlertSubscription, Bill
 
 log = structlog.get_logger()
 
+_ENDED_STATUSES = ("vetoed", "failed", "repealed")
+
 
 def _materials_phrase(bill: Bill) -> str:
     cats = bill.material_categories or []
@@ -87,6 +89,9 @@ async def _load_new_bills(db: AsyncSession, today: date, window_days: int) -> li
                 Bill.new_bill_alert_sent.is_(False),
                 Bill.created_at >= since,
                 func.coalesce(Bill.last_action_date, Bill.status_date) >= action_since,
+                # A vetoed/failed/repealed bill isn't "new legislation"; the dispatcher's status-change
+                # email is the place to say it ended.
+                func.coalesce(Bill.status, "introduced").notin_(_ENDED_STATUSES),
             )
             .order_by(Bill.created_at.desc())
         )
@@ -137,13 +142,15 @@ def render_new_bill_alert_subject(content: NewBillAlertContent) -> str:
 def _new_bill_block(b: Bill) -> str:
     url = bill_url(b.id)  # land readers in the app's detail panel, not the external legislature page
     action = b.last_action_date or b.status_date
-    action_str = f" · first action {action.isoformat()}" if action else ""
+    # "New" means new to Atlas, not new in the legislature (a curated insert can be months into its life),
+    # so the date is the latest action and the status line doesn't say "just".
+    action_str = f" · latest action {action.isoformat()}" if action else ""
     return f"""
     <div style="padding:14px 0;border-bottom:1px solid {_RULE};">
       <div style="font:15px {_SERIF};color:{_INK};">
         <a href="{url}" style="color:{_ACCENT};text-decoration:none;font-weight:bold;">
           {b.state} {b.bill_number or 'Bill'}</a>
-        <span style="color:{_MUTED};"> just {_status_label(b.status).lower()}</span>
+        <span style="color:{_MUTED};"> · {_status_label(b.status)}</span>
       </div>
       <div style="font:15px {_SERIF};color:{_INK_SOFT};margin:4px 0 8px;">{(b.title or '')[:160]}</div>
       <div style="font:13px {_SERIF};color:{_MUTED};">

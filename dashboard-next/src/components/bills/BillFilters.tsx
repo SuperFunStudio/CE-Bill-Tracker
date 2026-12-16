@@ -654,7 +654,10 @@ const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 function matchesBillNumber(b: BillSummary, query: string): boolean {
   if (!b.bill_number) return false;
   const q = squash(query);
-  return q.length >= 2 && squash(b.bill_number).includes(q);
+  if (q.length < 2) return false;
+  // "NY A3058C" — how alerts and citations print a bill — must find it too, so also try the number
+  // with its jurisdiction code in front.
+  return squash(b.bill_number).includes(q) || squash(`${b.state ?? ''}${b.bill_number}`).includes(q);
 }
 
 /** Does a bill match the keyword on its literal text (title / summary / bill number)? The facet bridge

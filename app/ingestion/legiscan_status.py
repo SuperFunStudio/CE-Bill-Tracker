@@ -60,7 +60,8 @@ _RANK = {
 }
 FINAL = {"enacted", "signed", "vetoed", "failed"}
 
-_NUM_RE = re.compile(r"^([A-Z]+)(?:(\d{2})-)?0*(\d+)$")
+# Optional trailing letter: NY amendment versions ("A3058C"); LegiScan lists the base number "A03058".
+_NUM_RE = re.compile(r"^([A-Z]+)(?:(\d{2})-)?0*(\d+)[A-Z]?$")
 _WORD_RE = re.compile(r"[a-z]{4,}")
 
 
@@ -233,11 +234,14 @@ def plan_updates(
     return updates, counts
 
 
+# status_date stands in for a missing last_action_date: curated inserts (scripts/apply_deep_dive_fixes.py)
+# carry only status_date, and a NULL here hid NY A3058C from the sync, so its 2026-12-14 veto never
+# landed and a "just passed" alert went out two days later.
 _SELECT_TRACKED = text(
-    "select id, state, bill_number, title, status, last_action_date, legiscan_bill_id "
+    "select id, state, bill_number, title, status, coalesce(last_action_date, status_date), legiscan_bill_id "
     "from bills where region = 'US' and ce_relevant = true and state ~ '^[A-Z]{2}$' "
     "and state <> 'US' and coalesce(status, 'introduced') not in ('enacted','signed','vetoed','failed') "
-    "and last_action_date >= :since"
+    "and coalesce(last_action_date, status_date) >= :since"
 )
 
 

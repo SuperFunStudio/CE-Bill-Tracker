@@ -140,7 +140,9 @@ export default function HomePage() {
     if (!DOORS_LAYOUT || exploreOnly || cameBack || toUpdates || !scopeReady || isEmptyScope(scope)) return;
     const { search, hash } = window.location;
     const p = new URLSearchParams(search);
-    const deep = ['q', 'state', 'region', 'session'].some(k => p.has(k)) || hash === '#atlas';
+    // ?bill= is every email's "See the bill" link (app/alerts/applinks.bill_url): /explore opens its
+    // detail panel. Dropping it to /dashboard/ landed alert readers on a page without the bill.
+    const deep = ['q', 'state', 'region', 'session', 'bill'].some(k => p.has(k)) || hash === '#atlas';
     router.replace(deep ? `/explore/${search}${hash}` : '/dashboard/');
   }, [exploreOnly, cameBack, scopeReady, scope, router]);
 

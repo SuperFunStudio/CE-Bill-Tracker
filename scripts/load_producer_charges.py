@@ -279,6 +279,21 @@ def print_receipt(rows, market, category):
         print(f"  ({rec['superseded_by_tariffs']} law-text lines superseded by tariffs)")
 
 
+async def link_laws(conn, file_rows):
+    """Point curated rows at the law that levies them (curated.LAW_LINKS), by the law's foreign_id."""
+    ids = {fid: bid for fid, bid in await conn.fetch(
+        "select foreign_id, id from bills where foreign_id = any($1::text[])", list(set(curated.LAW_LINKS.values())))}
+    linked, missing = 0, set()
+    for r in file_rows:
+        fid = curated.LAW_LINKS.get((r["jurisdiction"], r["line_type"]))
+        if fid and fid in ids:
+            r["bill_id"] = ids[fid]
+            linked += 1
+        elif fid:
+            missing.add(fid)
+    print(f"law links: {linked} rows linked" + (f"; laws not in this database: {sorted(missing)}" if missing else ""))
+
+
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dsn", default=os.environ.get("DATABASE_URL"))
@@ -301,6 +316,7 @@ async def main():
     try:
         has_table = await conn.fetchval("select to_regclass('public.producer_charge') is not null")
         ext_rows, unclassified, stale = await build_extracted(conn, has_table)
+        await link_laws(conn, file_rows)
         rows = file_rows + ext_rows
         c = Counter((r["origin"], r["line_type"]) for r in rows)
         print(f"rows: {len(rows)}  (file-sourced {len(file_rows)}, extracted {len(ext_rows)}); "

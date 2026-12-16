@@ -1055,3 +1055,12 @@ for _f in sorted((_Path(__file__).parent.parent / "data" / "deep_dives" / "charg
                        status=_c["status"], origin="deep_dive",
                        source_label=(_c.get("source_label") or f"Deep-dive fix batch {_f.stem}")[:200],
                        source_url=_c["source_url"]))
+
+# A city tax's fee rows point at the bylaw that levies it. Keyed by jurisdiction + line type; the value is
+# the law's bills.foreign_id (set by its adapter), resolved to bill_id when the rows are loaded.
+LAW_LINKS = {
+    ("DE-BW-TUEBINGEN", "municipal_tax"): "DE:city:tuebingen-verpackungssteuer",
+    ("DE-BW-KONSTANZ", "municipal_tax"): "DE:city:konstanz-verpackungssteuer",
+    ("DE-BW-FREIBURG", "municipal_tax"): "DE:city:freiburg-verpackungssteuer",
+    ("DE-BB-POTSDAM", "municipal_tax"): "DE:city:potsdam-verpackungssteuer",
+}

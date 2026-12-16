@@ -166,6 +166,11 @@ function billJsonLd(bill: BillDetail) {
   return jsonLd;
 }
 
+const LEGAL_FORM_LABELS: Record<string, string> = {
+  statute: 'Statute', regulation: 'Regulation', ordinance: 'City ordinance', directive: 'EU directive',
+  decision: 'EU decision', court_order: 'Court order',
+};
+
 export default async function BillPage({ params }: { params: { id: string; slug: string } }) {
   const bill = await getBill(Number(params.id));
   if (!bill) notFound();
@@ -264,7 +269,43 @@ export default async function BillPage({ params }: { params: { id: string; slug:
               <dd className="inline text-ink-muted">{bill.eu_procedure}</dd>
             </div>
           )}
+          {bill.legal_form && (
+            <div>
+              <dt className="inline">Form: </dt>
+              <dd className="inline text-ink-muted">
+                {bill.legal_form === 'policy' ? 'Policy, not law' : LEGAL_FORM_LABELS[bill.legal_form] ?? bill.legal_form}
+              </dd>
+            </div>
+          )}
         </dl>
+
+        {/* EU transposition, from EUR-Lex's national implementing measures: which EU act(s) this national
+            law implements, or which member-state laws implement this EU act. */}
+        {(bill.transposes?.length ?? 0) > 0 && (
+          <p className="text-sm text-ink-muted">
+            Implements EU law:{' '}
+            {bill.transposes!.map((t, i) => (
+              <span key={t.bill_id}>{i > 0 && ', '}
+                <a href={billHref({ id: t.bill_id, bill_number: t.bill_number, title: t.title })} className="text-action hover:underline">{t.bill_number ?? t.celex}</a>
+              </span>
+            ))}
+          </p>
+        )}
+        {(bill.transposed_by?.length ?? 0) > 0 && (
+          <details className="text-sm text-ink-muted">
+            <summary className="cursor-pointer">
+              Transposed by {bill.transposed_by!.length} national law{bill.transposed_by!.length === 1 ? '' : 's'} we hold
+            </summary>
+            <ul className="mt-1 space-y-0.5">
+              {bill.transposed_by!.map(t => (
+                <li key={t.bill_id}>
+                  <span className="font-mono text-xs text-ink-subtle">{t.region}</span>{' '}
+                  <a href={billHref({ id: t.bill_id, bill_number: t.bill_number, title: t.title })} className="text-action hover:underline">{t.title ?? t.bill_number}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
 
         {/* Material category pills */}
         {bill.material_categories && bill.material_categories.length > 0 && (

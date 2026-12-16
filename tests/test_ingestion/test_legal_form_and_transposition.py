@@ -1,0 +1,71 @@
+"""legal_form (app/ingestion/legal_form.py) and EU transposition matching (app/ingestion/eu_transposition.py)."""
+import datetime
+
+from app.ingestion import foreign as F
+from app.ingestion.eu_transposition import id_keys, match, number_keys
+from app.ingestion.legal_form import legal_form_of
+
+
+def lf(title, region="XX", state=None, **kw):
+    return legal_form_of(region=region, state=state or region, title=title, **kw)
+
+
+def test_first_document_word_decides():
+    assert lf("Decree 30/2024 MMA: regulation of Law 21.368") == "regulation"
+    assert lf("Law 12.305/2010 — National Solid Waste Policy (PNRS)") == "statute"
+    assert lf("Post-Consumer Residual Stewardship Program Regulation") == "regulation"
+    assert lf("Enforcement Decree of the Act on the Promotion of Recycling") == "regulation"
+
+
+def test_policy_only_without_a_law_word():
+    assert lf("National Waste Management Plan 2021-2027") == "policy"
+    assert lf("Opinions on Further Strengthening the Control of Plastic Pollution") == "policy"
+    assert lf("Measures in order to reduce plastic") is None   # prose "order" doesn't count
+
+
+def test_court_order_is_not_japans_criteria_for_judgment():
+    assert lf("Ministerial Ordinance Establishing Criteria for Judgment by Manufacturers") == "regulation"
+    assert lf("Kerala High Court order on single-use plastics") == "court_order"
+    assert lf("Tamil Nadu G.O.(Ms) No. 84 (upheld by the Supreme Court)") == "regulation"
+
+
+def test_sources_cities_eu_us_and_chinese_titles():
+    assert lf("Ban on plastic microbeads in cosmetics", region="BR", foreign_id="BR:camara:123") == "statute"
+    assert lf("City of Vancouver foam ban", region="CA", state="CA-BC-VANCOUVER") == "ordinance"
+    assert lf("Directive (EU) 2019/904", region="EU", celex_id="32019L0904") == "directive"
+    assert lf("Proposal for a REGULATION on packaging", region="EU", celex_id="52022PC0677") == "regulation"
+    assert lf("AN ACT relating to packaging", region="US", state="CA", openstates_id="ocd-bill/x") == "statute"
+    assert lf("江苏省循环经济促进条例") == "regulation"
+    assert lf("中华人民共和国固体废物污染环境防治法") == "statute"
+    assert lf("DRAFT LAW AMENDING LAW NO VIII-787 ON WASTE MANAGEMENT") == "statute"
+
+
+def test_identifier_keys_per_country():
+    assert ("boe", "2022", "5809") in id_keys("ES", ["BOE-A-2022-5809"])
+    assert ("fr", "2020", "105") in id_keys("FR", ["LOI n° 2020-105 du 10 février 2020"])
+    assert id_keys("IE", ["S.I. No. 326 of 2021"]) == id_keys("IE", ["eli/2021/si/326/made/en"])
+    assert ("sfs", "2023", "132") in id_keys("SE", ["sfs-2023-132"]) and ("sfs", "2023", "132") in id_keys("SE", ["SFS 2023:132"])
+    assert ("du", "2020", "1645") in id_keys("PL", ["DU/2020/1645"])
+    assert ("sb", "2001", "477") in id_keys("CZ", ["CZ:esbirka:2001/477"]) and ("sb", "2001", "477") in id_keys("CZ", ["Zákon č. 477/2001 Sb."])
+    assert ("abbr", "ewkkennzv") in id_keys("DE", ["Single-Use Plastics Marking Ordinance (EWKKennzV)"])
+
+
+def test_number_keys_skip_dates():
+    assert number_keys(["Lov nr. 723 af 01/09/2026"]) == set()
+    assert number_keys(["Real Decreto 293/2018, de 18 de mayo"]) == {("n", "2018", "293")}
+
+
+def test_number_match_needs_close_dates():
+    rows = [{"id": 1, "region": "ES", "title": "Royal Decree 7/2022", "status_date": datetime.date(2022, 1, 10)},
+            {"id": 2, "region": "ES", "title": "Law 7/2022", "status_date": datetime.date(2022, 4, 8)}]
+    nim = {"celex": "32019L0904", "uri": "u", "region": "ES", "title": "Ley 7/2022, de 8 de abril",
+           "date": datetime.date(2022, 4, 9), "local": {"7/2022"}, "ms": set(), "urls": set()}
+    assert [p["bill_id"] for p in match([nim], rows)] == [2]
+
+
+def test_state_seeds_carry_their_code():
+    assert {s["sub"] for s in F.PK_SEED_LAWS} == {"PK-IS", "PK-SD"}
+    assert all(s.get("sub") for s in F.ID_STATE_SEED_LAWS + F.BR_STATE_SEED_LAWS)
+    assert {s["sub"] for s in F.AT_SEED_LAWS if s.get("abfrage")} == {"AT-9", "AT-4"}
+    for key in ("PK", "ID_STATES", "BR_STATES"):
+        assert key in F.FOREIGN_CLIENTS

@@ -23,6 +23,7 @@ from app.database import get_db
 from app.geo.jurisdictions import US_STATES, tier_clause, tier_of
 from app.models import (
     Bill,
+    BillTransposition,
     BillOutcome,
     BillText,
     ComplianceDeadline,
@@ -32,6 +33,7 @@ from app.models import (
 from app.schemas import (
     BillDetail,
     ProposalRef,
+    TranspositionRef,
     BillFullText,
     BillOutcomeSummary,
     BillSearchHit,
@@ -767,6 +769,8 @@ async def get_laws_in_force(
         select(yr, Bill.region, func.count().label("count"))
         .where(Bill.ce_relevant == True)
         .where(Bill.status == "enacted")
+        # An official policy (a plan, a strategy, a notice with no binding text) isn't a law in force.
+        .where(or_(Bill.legal_form.is_(None), Bill.legal_form != "policy"))
         # Every tier counts toward its country by default (decided 2026-12-16): state, province and
         # city law included, US city ordinances too, which this used to leave out. `tier` narrows it.
         .group_by("year", Bill.region)
@@ -881,6 +885,19 @@ async def get_bill(
             )
         ).all()
         d.proposed_as = [ProposalRef(**p._mapping) for p in props]
+        # Member-state laws that transpose this act.
+        d.transposed_by = [TranspositionRef(**r._mapping) for r in (await db.execute(
+            select(Bill.id.label("bill_id"), Bill.region, Bill.bill_number, Bill.title, BillTransposition.celex)
+            .join(BillTransposition, BillTransposition.bill_id == Bill.id)
+            .where(BillTransposition.eu_bill_id == bill_id).order_by(Bill.region, Bill.status_date)
+        )).all()]
+    else:
+        # The EU act(s) this national law transposes.
+        d.transposes = [TranspositionRef(**r._mapping) for r in (await db.execute(
+            select(Bill.id.label("bill_id"), Bill.region, Bill.bill_number, Bill.title, BillTransposition.celex)
+            .join(BillTransposition, BillTransposition.eu_bill_id == Bill.id)
+            .where(BillTransposition.bill_id == bill_id).order_by(BillTransposition.celex)
+        )).all()]
     # compliance_details rides along in full, for everyone. The gate is on BREADTH, not depth: one
     # bill's record is free (it's a reading of statute text we already serve free at /bills/{id}/text
     # and publish as HTML on /bill/{id}/{slug}), while every CROSS-bill view stays paid — the list

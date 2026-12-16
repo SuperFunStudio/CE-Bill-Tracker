@@ -34,6 +34,7 @@ import asyncpg
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from app.geo.jurisdictions import canonical_code, jurisdiction_code  # noqa: E402
+from app.ingestion.legal_form import FORMS as LEGAL_FORMS  # noqa: E402
 FIXES = ROOT / "data" / "deep_dives" / "fixes"
 CHARGES = ROOT / "data" / "deep_dives" / "charges"
 SOURCE_FIXES = ROOT / "data" / "deep_dives" / "source_fixes"
@@ -45,6 +46,7 @@ BASES = {"per_tonne", "per_kg", "per_lb", "per_short_ton", "per_unit", "flat_ann
 STATUSES = {"in_force", "scheduled", "proposed", "expired", "deferred"}
 # ce_relevant: a `fix.scope` item (wraps_dips, 2026-12-15) brings a held-but-out-of-scope law into scope.
 BILL_FIELDS = {"status", "status_date", "effective_date", "title", "state", "instrument_type", "source_url", "bill_number",
+               "legal_form",
                "ce_relevant"}
 CHARGE_FIELDS = {"label", "line_type", "payer", "payee_name", "basis", "amount", "currency", "effective_from", "effective_to",
                  "status", "conditions", "product_scope", "source_label", "source_url", "materials"}
@@ -426,14 +428,17 @@ async def apply(conn, p, batch):
             new_ids[a["_fid"]] = await conn.fetchval(
                 "insert into bills (foreign_id, region, state, jurisdiction_id, bill_number, title, status, status_date, effective_date, "
                 "source_url, instrument_type, instrument_types, material_categories, ce_relevant, confidence_score, needs_review, "
-                "compliance_details) "
+                "compliance_details, legal_form) "
                 # confidence_score 1.0, like the other curated importers: a NULL score queues the row for the
                 # nightly classification cycle, whose US keyword gate dropped 82 of these rows in Dec 2026.
-                "values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,true,1.0,false,$14::jsonb) returning id",
+                # legal_form: "policy" when the dive marks an official notice with no legal text (the item's
+                # "legal_form"); else NULL, and the nightly fill_legal_form reads it from the title.
+                "values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,true,1.0,false,$14::jsonb,$15) returning id",
                 a["_fid"], a["region"], a["state"], jur, a["bill_number"][:50], a["title"], a["status"], d(a.get("status_date")),
                 d(a.get("effective_date")), a["source_url"], a["instrument_type"], json.dumps([a["instrument_type"]]),
                 json.dumps(MATERIALS_BY_DIVE.get(a["dive"], ["plastic_packaging"])),
-                json.dumps({"_corrections": [{"on": str(TODAY), "note": f"added from {a['tag']}: {a.get('note', '')}"[:500]}]}))
+                json.dumps({"_corrections": [{"on": str(TODAY), "note": f"added from {a['tag']}: {a.get('note', '')}"[:500]}]}),
+                a.get("legal_form") if a.get("legal_form") in LEGAL_FORMS else None)
         for u in p["bill_updates"]:
             sets, vals = [], []
             for k, v in u["changes"].items():

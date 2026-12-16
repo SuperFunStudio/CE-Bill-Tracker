@@ -96,6 +96,7 @@ COUNTRIES: dict[str, tuple[str, str, list[str]]] = {
     "MK": ("North Macedonia", "country", ["North Macedonia", "Macedonia", "Macedonian"]),
     "BA": ("Bosnia and Herzegovina", "country", ["Bosnia and Herzegovina", "Bosnia", "Bosnian"]),
     "AL": ("Albania", "country", ["Albania", "Albanian"]),
+    "PK": ("Pakistan", "country", ["Pakistan", "Pakistani"]),
 }
 
 # US sub-jurisdictions. Federal (state == "US") maps to the US country node itself, not a child.
@@ -152,6 +153,8 @@ US_MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
 # their names on the UK node too, so "Scotland" still scopes to UK-wide law as well as Scotland's own.
 # See docs/SUBNATIONAL_CITY_EXPANSION_PLAN.md.
 SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
+    "AT-4": ("Upper Austria", ["Upper Austria", "Oberösterreich"]),
+    "AT-9": ("Vienna", ["Vienna", "Wien"]),
     "AU-ACT": ("Australian Capital Territory", ["Australian Capital Territory"]),
     "AU-NSW": ("New South Wales", ["New South Wales"]),
     "AU-QLD": ("Queensland", ["Queensland"]),
@@ -161,20 +164,26 @@ SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
                                            "Région de Bruxelles-Capitale"]),
     "BE-VLG": ("Flanders", ["Flanders", "Flemish Region", "Vlaanderen", "Vlaams Gewest"]),
     "BE-WAL": ("Wallonia", ["Wallonia", "Walloon Region", "Wallonie", "Région wallonne"]),
+    "BR-RJ": ("Rio de Janeiro (state)", ["Rio de Janeiro state", "State of Rio de Janeiro",
+                                         "Estado do Rio de Janeiro"]),
     "BR-SP": ("São Paulo (state)", ["São Paulo state", "State of São Paulo", "Estado de São Paulo"]),
     "CA-AB": ("Alberta", ["Alberta"]),
     "CA-BC": ("British Columbia", ["British Columbia"]),
     "CA-MB": ("Manitoba", ["Manitoba"]),
     "CA-ON": ("Ontario", ["Ontario"]),
     "CA-QC": ("Quebec", ["Quebec", "Québec"]),
+    "CN-HI": ("Hainan", ["Hainan"]),
     "DE-BB": ("Brandenburg", ["Brandenburg"]),
     "DE-BW": ("Baden-Württemberg", ["Baden-Württemberg", "Baden-Wurttemberg"]),
+    "ID-JK": ("Jakarta", ["Jakarta", "DKI Jakarta"]),
     "IN-MH": ("Maharashtra", ["Maharashtra"]),
     "MX-JAL": ("Jalisco", ["Jalisco"]),
     "MX-NLE": ("Nuevo León", ["Nuevo León", "Nuevo Leon"]),
     "MX-PUE": ("Puebla", ["State of Puebla", "Estado de Puebla"]),
     "MX-YUC": ("Yucatán", ["Yucatán", "Yucatan"]),
     "MX-ZAC": ("Zacatecas", ["State of Zacatecas", "Estado de Zacatecas"]),
+    "PK-IS": ("Islamabad Capital Territory", ["Islamabad", "Islamabad Capital Territory"]),
+    "PK-SD": ("Sindh", ["Sindh"]),
     "UK-ENG": ("England", ["England", "English"]),
     "UK-NIR": ("Northern Ireland", ["Northern Ireland"]),
     "UK-SCT": ("Scotland", ["Scotland", "Scottish"]),

@@ -75,6 +75,9 @@ export interface BillSummary {
   /** "US" (default) or "EU". `state` is the sub-jurisdiction within the region. */
   region: string;
   state: string;
+  /** statute | regulation | ordinance | directive | decision | policy | court_order; null = not assessed.
+   *  "policy" = an official policy (a plan, a strategy, a notice with no legal text), not binding law. */
+  legal_form?: string | null;
   bill_number: string | null;
   title: string | null;
   /** Original-language title for non-English bills (e.g. "Decreto Legislativo 116/2020"), shown beside
@@ -146,6 +149,17 @@ export interface BillDetail extends BillSummary {
   adopted_as_bill_id?: number | null;
   /** On an EU act: the Commission proposal(s) it adopted. */
   proposed_as?: { bill_number: string | null; celex_id: string | null; source_url: string | null; status_date: string | null }[];
+  /** A national law: the EU act(s) it transposes. An EU act: the member-state laws that transpose it. */
+  transposes?: TranspositionRef[];
+  transposed_by?: TranspositionRef[];
+}
+
+export interface TranspositionRef {
+  bill_id: number;
+  region: string;
+  bill_number: string | null;
+  title: string | null;
+  celex: string;
 }
 
 /** One bill's persisted full statute text (GET /bills/{id}/text). `text` is null when we haven't

@@ -38,6 +38,8 @@ from urllib.parse import quote
 import httpx
 import structlog
 
+from app.ingestion.scope_topics import discovery_terms as scope_terms, keep_regex as scope_keep
+
 log = structlog.get_logger()
 
 _BROWSER_HEADERS = {
@@ -368,18 +370,7 @@ JP_PAGE = "https://laws.e-gov.go.jp/law/{law_id}"
 # Discovery keywords over the catalog's LawName — the JP analog of the US epr_keywords / EU EuroVoc
 # pre-filter. Targets the resource-circulation / EPR cluster; broad terms (廃棄物=waste, 資源=resource)
 # are intentionally included and the classifier sorts the noise (water/fishery/space "resources" etc.).
-JP_DISCOVERY_KEYWORDS = [
-    "リサイクル",       # recycling (katakana)
-    "再資源化",         # re-resourcing / recycling
-    "再生利用",         # recycled use
-    "再生資源",         # recycled resources
-    "資源循環",         # resource circulation
-    "再商品化",         # re-commercialization (EPR take-back term)
-    "容器包装",         # containers & packaging
-    "使用済",           # used / end-of-life
-    "資源の有効",       # effective use of resources
-    "循環型社会",       # sound material-cycle society
-]
+JP_DISCOVERY_KEYWORDS = list(scope_terms("JP"))  # generated from app/ingestion/scope_topics.py
 
 # Curated canonical EPR / circular-economy acts — matched by exact LawName against the catalog so we
 # carry an English label (strong classifier + UI signal) and guarantee inclusion regardless of keyword
@@ -672,20 +663,8 @@ FR_SEED_LAWS: list[dict] = [
 # precision high (~15 hits/phrase vs ~450 for any-word); champ TITLE narrows to texts whose TITLE is
 # about the topic (vs full-text mentions). Over-discovers; Haiku judges relevance at the confidence
 # floor (curated-source path). (phrase, typeChamp).
-FR_DISCOVERY_TERMS: list[tuple[str, str]] = [
-    ("économie circulaire", "TITLE"),
-    ("responsabilité élargie", "TITLE"),     # REP filières
-    ("lutte contre le gaspillage", "TITLE"),
-    ("réemploi", "TITLE"),
-    ("recyclage", "TITLE"),
-    ("déchets", "TITLE"),                     # waste (broad; Haiku judges)
-    ("valorisation", "TITLE"),               # recovery
-    ("consigne", "TITLE"),                    # deposit-return
-    ("obsolescence", "TITLE"),
-    ("indice de réparabilité", "ALL"),
-    ("indice de durabilité", "ALL"),
-    ("pièces détachées", "ALL"),             # spare parts / right-to-repair
-]
+FR_ALL_FIELD_TERMS = ['indice de réparabilité', 'indice de durabilité', 'pièces détachées']  # full-text phrases; title terms come from scope_topics
+FR_DISCOVERY_TERMS: list[tuple[str, str]]  = [(t, "TITLE") for t in scope_terms("FR")] + [(t, "ALL") for t in FR_ALL_FIELD_TERMS]
 LF_LODA_FOND = "LODA_DATE"          # Lois/Ordonnances/Décrets/Arrêtés corpus
 LF_SEARCH_NATURES = ["LOI", "DECRET"]   # statute + implementing-decree level (skip the many arrêtés)
 LF_SEARCH_PAGESIZE = 50
@@ -880,22 +859,7 @@ UK_SEED_LAWS: list[dict] = [
 ]
 
 # Title-search phrases (precise, title-scoped) — the UK analog of FR_DISCOVERY_TERMS / EuroVoc.
-UK_DISCOVERY_TERMS = [
-    "producer responsibility",
-    "extended producer responsibility",
-    "circular economy",
-    "waste electrical and electronic",
-    "packaging waste",
-    "packaging and packaging waste",
-    "waste batteries",
-    "batteries and accumulators",
-    "end-of-life vehicles",
-    "single use plastic",
-    "deposit and return scheme",
-    "deposit return scheme",
-    "recycling",
-    "waste and resources",
-]
+UK_DISCOVERY_TERMS = list(scope_terms("UK"))  # generated from app/ingestion/scope_topics.py
 
 _UK_ENTRY_RE = re.compile(r"<entry>(.*?)</entry>", re.S)
 _UK_ID_RE = re.compile(r"<id>https?://www\.legislation\.gov\.uk/id/([a-z]+/\d+/\d+)</id>")
@@ -1222,12 +1186,7 @@ DE_SEED_LAWS: list[dict] = [
 # "elektro" alone is unusable — the federal corpus is full of "elektronische Akte(nführung)"
 # e-government law — so match the full compounds and exclude that cluster + other keyword riders
 # (radioactive-waste "Verpackung", BEV fast-charging "Batterie", tomato-seed "Verpackung").
-DE_DISCOVERY_TERMS = [
-    "verpackung", "elektro- und elektronik", "elektro-altger", "elektroaltger",
-    "batterien und akkumulatoren", "batterien und altbatterien", "kreislaufwirtschaft",
-    "altfahrzeug", "einwegkunststoff", "produktverantwortung", "herstellerverantwortung",
-    "altholz", "bioabf",
-]
+DE_DISCOVERY_TERMS = list(scope_terms("DE"))  # generated from app/ingestion/scope_topics.py
 DE_NAME_EXCLUDE = re.compile(
     r"(elektronische[nr]? Akt|elektromagnet|Elektrizit|Besoldung|radioaktiv|Kernkraft|"
     r"Schnelllad|Saatgut|Tomaten)", re.I
@@ -1344,16 +1303,7 @@ NL_SEED_LAWS: list[dict] = [
 ]
 # Dutch title-search terms (the NL analog of UK_DISCOVERY_TERMS). EPR lives in AMvBs/regelingen under
 # the Wet milieubeheer; these compound terms keep the slice tight (Haiku judges the rest).
-NL_DISCOVERY_TERMS = [
-    "producentenverantwoordelijkheid",          # (extended) producer responsibility
-    "verpakkingen",                             # packaging
-    "elektrische en elektronische apparatuur",  # WEEE
-    "batterijen",                               # batteries
-    "autobanden",                               # tyres
-    "autowrakken",                              # end-of-life vehicles
-    "kunststofproducten voor eenmalig gebruik", # single-use plastics
-    "textiel",                                  # textiles
-]
+NL_DISCOVERY_TERMS = list(scope_terms("NL"))  # generated from app/ingestion/scope_topics.py
 _NL_REC_RE = re.compile(
     r"<dcterms:identifier>(BWBR\d+)</dcterms:identifier>\s*<dcterms:title>(.*?)</dcterms:title>", re.S
 )
@@ -1566,7 +1516,7 @@ SE_SEED_LAWS: list[dict] = [
     {"id": "sfs-2023-133", "en": "Ordinance (2023:133) on producer responsibility for tyres"},
     {"id": "sfs-2023-132", "en": "Ordinance (2023:132) on producer responsibility for cars"},
 ]
-SE_DISCOVERY_TERMS = ["producentansvar"]  # producer responsibility (precise Swedish compound)
+SE_DISCOVERY_TERMS = list(scope_terms("SE"))  # generated from app/ingestion/scope_topics.py  # producer responsibility (precise Swedish compound)
 _SE_TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 
 
@@ -1690,7 +1640,16 @@ class IrelandEisbClient(ForeignSourceClient):
 
 AT_FASSUNG = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={gn}"
 AT_PAGE = AT_FASSUNG  # the GeltendeFassung page is also the human-facing view
+# Landesrecht seeds carry `abfrage` (RIS's per-Land query: LrW = Vienna, LrOO = Upper Austria, ...),
+# their state code `sub`, and a `date`: the earliest Inkrafttretensdatum from the RIS Landesrecht API,
+# the same rule _kons_date applies to Bundesrecht (which its lookup alone covers).
 AT_SEED_LAWS: list[dict] = [
+    {"gn": "20000141", "abfrage": "LrW", "sub": "AT-9", "date": "1994-07-01",  # LGBl. 13/1994
+     "en": "Vienna Waste Management Act (Wiener Abfallwirtschaftsgesetz) — § 10d reusable-only drinks "
+           "and tableware at events (LGBl. 23/2020)"},
+    {"gn": "20000574", "abfrage": "LrOO", "sub": "AT-4", "date": "2009-08-01",  # LGBl. 71/2009
+     "en": "Upper Austria Waste Management Act 2009 (Oö. AWG 2009) — § 4a waste prevention at events, "
+           "reusable drinks containers (LGBl. 86/2021)"},
     {"gn": "20002086", "en": "Waste Management Act 2002 (AWG 2002)"},
     {"gn": "20008902", "en": "Packaging Ordinance 2014 (Verpackungsverordnung 2014)"},
     {"gn": "20004052", "en": "Waste Electrical and Electronic Equipment Ordinance (Elektroaltgeräteverordnung)"},
@@ -1733,8 +1692,11 @@ class AustriaRisClient(ForeignSourceClient):
         return datetime.date(int(ym.group(1)), 1, 1) if ym else None
 
     async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
+        seed = next((s for s in AT_SEED_LAWS if s["gn"] == source_id), {})
+        url = (AT_FASSUNG.replace("Abfrage=Bundesnormen", f"Abfrage={seed['abfrage']}")
+               if seed.get("abfrage") else AT_FASSUNG).format(gn=source_id)
         try:
-            r = await self.http.get(AT_FASSUNG.format(gn=source_id))
+            r = await self.http.get(url)
             r.raise_for_status()
         except httpx.HTTPError as e:
             log.warning("at_fetch_failed", gn=source_id, error=str(e))
@@ -1748,8 +1710,9 @@ class AustriaRisClient(ForeignSourceClient):
         return ForeignLaw(
             source_id=source_id, region=self.region, source=self.source,
             title=english_label or f"RIS Bundesrecht {source_id}",
-            full_text=full_text, source_url=AT_PAGE.format(gn=source_id), english_label=english_label,
-            status_date=await self._kons_date(source_id),
+            full_text=full_text, source_url=url, english_label=english_label,
+            status_date=(_iso_to_date(seed["date"]) if seed.get("date") else await self._kons_date(source_id)),
+            subnational=seed.get("sub"),
         )
 
 
@@ -1851,14 +1814,7 @@ BR_CAMARA_PAGE = "https://www.camara.leg.br/propostas-legislativas/{id}"
 # Portuguese discovery terms over the proposições full-text index. Lead with the high-precision
 # statutory phrases (responsabilidade compartilhada, logística reversa, acordo setorial); the broader
 # ones (economia circular, resíduos sólidos) are intentionally included and the Haiku floor sorts noise.
-BR_CAMARA_TERMS = [
-    "logística reversa",
-    "responsabilidade compartilhada",
-    "acordo setorial",
-    "responsabilidade estendida do produtor",
-    "economia circular",
-    "resíduos sólidos",
-]
+BR_CAMARA_TERMS = list(scope_terms("BR_CAMARA"))  # generated from app/ingestion/scope_topics.py
 BR_CAMARA_PER_TERM = 60   # newest N proposições per term (DESC by id), deduped across terms
 BR_CAMARA_MAX = 200       # overall discovery cap — bounds the Haiku classify spend per run
 # statusProposicao.codSituacao -> canonical bill status (the US vocabulary, app/ingestion/coordinator.py,
@@ -1974,15 +1930,7 @@ BR_SENADO_API = "https://legis.senado.leg.br/dadosabertos"
 BR_SENADO_PAGE = "https://www25.senado.leg.br/web/atividade/materias/-/materia/{codigo}"
 # `termo` matches the process's indexing keywords (indexação), not the full text, so it takes the
 # plain nouns as well as the statutory phrases. Probed 2026-10-30: ~75 kept bills across these terms.
-BR_SENADO_TERMS = [
-    "logística reversa",
-    "responsabilidade compartilhada",
-    "economia circular",
-    "resíduos sólidos",
-    "plástico",
-    "embalagem",
-    "reciclagem",
-]
+BR_SENADO_TERMS = list(scope_terms("BR_SENADO"))  # generated from app/ingestion/scope_topics.py
 # Bill types only: the keyword index also returns requerimentos, amendments and veto messages. PLS is
 # the pre-2019 Senate bill. MPVs are left to the Câmara feed, which carries them too.
 BR_SENADO_SIGLAS = {"PL", "PLP", "PLS", "PEC"}
@@ -2666,15 +2614,7 @@ PL_API = "https://api.sejm.gov.pl/eli/acts"
 PL_PAGE = "https://api.sejm.gov.pl/eli/acts/{id}/text.html"
 PL_MAXREC = 25  # per term
 # Polish title-search terms for the EPR / waste cluster.
-PL_DISCOVERY_TERMS = [
-    "odpadach",                                  # on waste (framework)
-    "gospodarce opakowaniami",                   # packaging management (EPR)
-    "zużytym sprzęcie elektrycznym",             # WEEE
-    "bateriach i akumulatorach",                 # batteries & accumulators
-    "pojazdach wycofanych z eksploatacji",       # end-of-life vehicles
-    "rozszerzonej odpowiedzialności producenta", # extended producer responsibility
-    "marnowaniu żywności",                       # food waste (2019 act; donation duty for large shops)
-]
+PL_DISCOVERY_TERMS = list(scope_terms("PL"))  # generated from app/ingestion/scope_topics.py
 
 
 class PolandEliClient(ForeignSourceClient):
@@ -2753,7 +2693,7 @@ KR_SEARCH = "https://www.law.go.kr/DRF/lawSearch.do"
 KR_SERVICE = "https://www.law.go.kr/DRF/lawService.do"
 KR_PAGE = "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq={mst}"
 KR_MAXREC = 100  # DRF's max page size; one page per term is plenty for title matches
-KR_DISCOVERY_TERMS = ["자원순환", "재활용", "순환경제", "포장재", "자동차의 자원순환", "폐기물"]
+KR_DISCOVERY_TERMS = list(scope_terms("KR"))  # generated from app/ingestion/scope_topics.py
 # Curated anchors: (search query, official title, English label). Matched on the normalized title
 # (spaces and the several middle-dot variants law.go.kr mixes — · ㆍ ・ — removed), so the English
 # label lands on the right MST whatever the source's punctuation.
@@ -3163,11 +3103,12 @@ class KenyaLawClient(IndigoAknClient):
 # fetch() drops any stub/CF page. Only sites verified to serve AKN text (not CF-walled) are registered.
 # --------------------------------------------------------------------------------------------------
 
-AFRICANLII_QUERIES = ("waste management", "environment", "plastic", "pollution", "recycling", "sanitation")
+AFRICANLII_QUERIES = tuple(scope_terms("AFRICANLII"))  # generated from app/ingestion/scope_topics.py
 # Keep the EPR / circular-economy / environmental-framework cluster; drop obvious non-CE search noise.
-_AFRICANLII_KEEP_RE = re.compile(
+_AFRICANLII_KEEP_RE_BASE = re.compile(
     r"\benvironment(al)?\b|\bwaste\b|\bplastic\b|pollution|sanitat|e-?waste|hazardous|recycl|litter|packaging",
     re.I)
+_AFRICANLII_KEEP_RE = re.compile(_AFRICANLII_KEEP_RE_BASE.pattern + "|" + scope_keep("AFRICANLII").pattern, re.I)
 _AFRICANLII_DROP_RE = re.compile(
     r"universit|labour|customs|excise|invest|associat|water supply|printing|\bfund\b|tribunal|minerals"
     r"|education|secondary|nursing|small and medium", re.I)
@@ -3744,6 +3685,9 @@ CN_FLK_PAGE = "https://flk.npc.gov.cn/detail2.html?{bbbs}"  # human SPA deep-lin
 # Curated marquee CE/EPR statutes, keyed by bbbs (verified present 2026-07-03). Guarantees inclusion
 # + carries an English label regardless of search drift; the classifier still assigns instrument/material.
 CN_SEED_LAWS: list[dict] = [
+    # Provincial law, current edition (amended 2026-09-30; first adopted 2019-12-31). `sub` = state code.
+    {"bbbs": "ff8081819ff54a6401a13fd9d1617356", "sub": "CN-HI",
+     "en": "Hainan Special Economic Zone Regulation Prohibiting Single-Use Non-Degradable Plastic Products"},
     {"bbbs": "ff808081729c65d801729d455fad04be",
      "en": "Law of the People's Republic of China on the Prevention and Control of Environmental Pollution by Solid Waste"},
     {"bbbs": "ff8080816f135f46016f1d06082912c2",
@@ -3762,16 +3706,7 @@ CN_SEED_LAWS: list[dict] = [
 
 # Chinese CE/EPR search phrases — the CN analog of the EUR-Lex EuroVoc / FR discovery terms. Precise
 # search (searchType:1) keeps the hit list tight; the Haiku confidence floor judges true relevance.
-CN_DISCOVERY_TERMS = [
-    "循环经济",        # circular economy
-    "生产者责任延伸",   # extended producer responsibility
-    "固体废物",        # solid waste
-    "再生资源",        # recycled/renewable resources
-    "清洁生产",        # cleaner production
-    "包装",           # packaging
-    "电器电子产品",     # electrical & electronic products
-    "塑料污染",        # plastic pollution
-]
+CN_DISCOVERY_TERMS = list(scope_terms("CN"))  # generated from app/ingestion/scope_topics.py
 
 # flk `sxx` status codes (inferred from data): 3=in force, 2=superseded by amendment, 4=adopted
 # not-yet-effective, 1=repealed/expired. Ingest 3 + 4 (current + upcoming); skip 1/2 in discovery.
@@ -3873,6 +3808,7 @@ class ChinaFlkClient(ForeignSourceClient):
             title=title or english_label or source_id, full_text=full_text,
             source_url=CN_FLK_PAGE.format(bbbs=source_id), english_label=english_label, status=status,
             status_date=cn_date(gbrq),  # real 公布日期 (promulgation date) from flk
+            subnational=next((s.get("sub") for s in CN_SEED_LAWS if s["bbbs"] == source_id), None),
         )
 
 
@@ -3888,7 +3824,7 @@ CN_GOV_SEED: list[dict] = [
     {"url": "https://www.gov.cn/zhengce/content/2017-01/03/content_5156043.htm",
      "en": "Extended Producer Responsibility (EPR) Implementation Plan (国办发〔2016〕99号)"},
 ]
-CN_GOV_TERMS = ["生产者责任延伸", "循环经济", "塑料污染治理", "再生资源回收"]
+CN_GOV_TERMS = list(scope_terms("CN_GOV"))  # generated from app/ingestion/scope_topics.py
 _CN_GOV_URL_RE = re.compile(r'"url"\s*:\s*"(https?:[^"]*?gov\.cn/[^"]*?content_\d+\.htm)"')
 _CN_GOV_TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S | re.I)
 # Trim the trailing site chrome that follows the article body on gov.cn content pages.
@@ -3967,10 +3903,11 @@ CA_FED_SEED: list[dict] = [
     {"id": "SOR-2021-25", "en": "Cross-border Movement of Hazardous Waste and Hazardous Recyclable Material Regulations"},
 ]
 # EPR / circular-economy title keywords for scanning the federal catalog (English titles).
-CA_FED_KEYWORDS = re.compile(
+_CA_FED_KEYWORDS_BASE = re.compile(
     r"(recycl|\bwaste\b|plastic|packaging|hazardous|stewardship|environmental protection|"
     r"deposit|single-use|end-of-life|circular economy)", re.I
 )
+CA_FED_KEYWORDS = re.compile(_CA_FED_KEYWORDS_BASE.pattern + "|" + scope_keep("CA").pattern, re.I)
 
 
 class CanadaJusticeClient(ForeignSourceClient):
@@ -4044,12 +3981,13 @@ CA_BC_SEED: list[dict] = [
     {"id": "449_2004", "en": "Recycling Regulation (B.C. Reg. 449/2004)"},
     {"id": "254_2023", "en": "Single-Use and Plastic Waste Prevention Regulation (B.C. Reg. 254/2023)"},
 ]
-CA_BC_TERMS = ["recycling regulation", "extended producer responsibility", "product stewardship"]
+CA_BC_TERMS = list(scope_terms("CA_BC"))  # generated from app/ingestion/scope_topics.py
 _BC_DOC_ID_RE = re.compile(r"<CIVIX_DOCUMENT_ID>([^<]+)</CIVIX_DOCUMENT_ID>")
 _BC_DOC_TITLE_RE = re.compile(r"<CIVIX_DOCUMENT_TITLE>([^<]+)</CIVIX_DOCUMENT_TITLE>")
-_BC_RELEVANT = re.compile(
+_BC_RELEVANT_BASE = re.compile(
     r"(recycl|stewardship|producer responsibilit|deposit|packaging|beverage container|circular)", re.I
 )
+_BC_RELEVANT = re.compile(_BC_RELEVANT_BASE.pattern + "|" + scope_keep("CA_BC").pattern, re.I)
 _BC_TITLE_RE = re.compile(r"<bcl:title\b[^>]*>(.*?)</bcl:title>", re.S | re.I)
 
 
@@ -4352,7 +4290,7 @@ class CanadaAlbertaClient(ForeignSourceClient):
 
 AU_FED_API = "https://api.prod.legislation.gov.au/v1/titles"
 AU_FED_TEXT = "https://www.legislation.gov.au/{id}/latest/text"
-AU_FED_TERMS = ["Recycling and Waste Reduction", "Product Stewardship", "Packaging", "Hazardous Waste"]
+AU_FED_TERMS = list(scope_terms("AU"))  # generated from app/ingestion/scope_topics.py
 # The OData API normally answers in ~2s but has stretches where requests hang past any sane timeout
 # (2026-10-18: all four searches timed out at 45s, then answered in 2s minutes later). Retry with a
 # pause so a slow spell costs a term a minute, not the week.
@@ -4696,6 +4634,11 @@ FAOLEX_PAGE = "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC{id}/"
 # year-only date is derived from the label). Covers the three core producer-responsibility streams
 # (packaging, e-waste, batteries) + the solid-waste framework. Extend by adding a verified row.
 IN_SEED_LAWS: list[dict] = [
+    # State law, from the state pollution control board's English copy (FAOLEX has none).
+    {"id": "mh-plastic-2018", "sub": "IN-MH", "date": "2018-03-23", "material": "plastics",
+     "url": "https://www.mpcb.gov.in/sites/default/files/plastic-waste/rules/plasticwasteenglish119102020.pdf",
+     "en": "Maharashtra Plastic and Thermocol Products (Manufacture, Usage, Sale, Transport, Handling and "
+           "Storage) Notification, 2018, as amended"},
     {"id": "183721", "en": "Plastic Waste Management Rules, 2016",
      "material": "plastics", "date": "2016-03-18"},
     {"id": "227249", "en": "Plastic Waste Management (Amendment) Rules, 2024",
@@ -4853,7 +4796,8 @@ class FaolexSeedClient(ForeignSourceClient):
     Seed-only: the FAOLEX search UI (www.fao.org) is bot-walled, so there's no live discovery.
 
     Subclass sets region, prefix (FAOLEX's 3-letter country code), seeds, and optionally text_filter.
-    Seed rows: {"id", "en", "date"?, "url"?, "page"?} — `url` pulls the PDF from a government/legal
+    Seed rows: {"id", "en", "date"?, "url"?, "page"?, "sub"?} — `sub` is the state/province code of a
+    sub-national law (ISO 3166-2 with our country prefix, "PK-SD"; app/geo/jurisdictions.py); `url` pulls the PDF from a government/legal
     mirror instead of FAOLEX (for texts FAOLEX hasn't catalogued); `page` overrides the human-facing link.
     A `url` seed may instead be an HTML page ("html": True) that embeds the law in site chrome; "start"
     and "end" then name the text markers the law runs between (end exclusive), and a page missing either
@@ -4929,6 +4873,7 @@ class FaolexSeedClient(ForeignSourceClient):
             source_url=source_url,
             english_label=english_label,
             status_date=_iso_to_date(seed.get("date")),  # gazette date (seed), else year via the label
+            subnational=seed.get("sub"),  # a state or provincial law among national seeds ("PK-SD")
         )
 
 
@@ -5233,6 +5178,70 @@ class AlbaniaFaolexClient(FaolexSeedClient):
     seeds = AL_SEED_LAWS
 
 
+# --------------------------------------------------------------------------------------------------
+# State and provincial law for countries whose national clients don't reach it (Wave 1 of
+# docs/SUBNATIONAL_CITY_EXPANSION_PLAN.md). Same FAOLEX seed machinery: a FAOLEX id, or a `url` seed for
+# the issuing government's own copy, each with its state code in `sub`. Every url below returned a text
+# PDF when added (2026-12-16).
+# --------------------------------------------------------------------------------------------------
+
+PK_SEED_LAWS: list[dict] = [
+    {"id": "168042", "sub": "PK-IS", "date": "2013-01-23",
+     "en": "Prohibition of Non-Degradable Plastic Products (Manufacture, Sale and Usage) Regulations, 2013 "
+           "(S.R.O. 51(I)/2013, Islamabad Capital Territory)"},
+    {"id": "sro-935-2023", "sub": "PK-IS", "date": "2023-07-22",
+     "url": "https://environment.gov.pk/SiteImage/Misc/files/Regulations/Single%20use%20Plastics%20Prohibition%202023.pdf",
+     "en": "Single-Use Plastics (Prohibition) Regulations, 2023 (S.R.O. 935(I)/2023, Islamabad Capital Territory)"},
+    {"id": "sindh-plastic-rules-2014", "sub": "PK-SD", "date": "2014-12-16",
+     "url": "https://www.sindhlaws.gov.pk/setup/publications_SindhCode/PUB-15-000259.pdf",
+     "en": "Sindh Prohibition of Non-degradable Plastic Products (Manufacturing, Sale and Usage) Rules, 2014"},
+]
+# TODO(PK): Punjab Single-Use Plastic Products Regulations 2023 (epd.punjab.gov.pk PDF is a scan, no
+# text layer) and the ICT polythene bag regulations 2019 (no official copy found).
+
+
+class PakistanFaolexClient(FaolexSeedClient):
+    """Pakistan: federal (Pak-EPA, Islamabad Capital Territory) and provincial plastics law."""
+
+    region = "PK"
+    prefix = "pak"
+    seeds = PK_SEED_LAWS
+
+
+ID_STATE_SEED_LAWS: list[dict] = [
+    {"id": "pergub-dki-142-2019", "sub": "ID-JK", "date": "2019-12-27",
+     "url": "https://jdih.jakarta.go.id/link/download-fulltext/3851",
+     "en": "Jakarta Governor Regulation 142/2019 on the duty to use environmentally friendly shopping bags "
+           "in shopping centres, supermarkets and traditional markets"},
+]
+# TODO(ID): Bali Governor Regulation 97/2018 (jdih.baliprov.go.id; regency copies unreachable from here).
+
+
+class IndonesiaStatesClient(FaolexSeedClient):
+    """Indonesia: provincial governor regulations (Pergub), from the province's own legal portal (JDIH).
+    Kept apart from IndonesiaBpkClient, which reads national law from BPK."""
+
+    region = "ID"
+    source = "jdih"
+    seeds = ID_STATE_SEED_LAWS
+
+
+BR_STATE_SEED_LAWS: list[dict] = [
+    {"id": "179221", "sub": "BR-RJ", "date": "2009-07-15",
+     "en": "Rio de Janeiro State Law 5.502/2009 on replacing and collecting plastic bags in shops "
+           "(as amended by Law 8.006/2018)"},
+]
+# TODO(BR): Distrito Federal Lei 6.322/2019 as amended by Lei 6.864/2021 (SINJ-DF; no official copy found).
+
+
+class BrazilStatesFaolexClient(FaolexSeedClient):
+    """Brazil: state and Federal District law via FAOLEX (Planalto holds federal law only)."""
+
+    region = "BR"
+    prefix = "bra"
+    seeds = BR_STATE_SEED_LAWS
+
+
 class PhilippinesFaolexClient(FaolexSeedClient):
     """FAOLEX adapter for the Philippines' EPR Act 2022 + Ecological Solid Waste Management Act and IRRs."""
 
@@ -5461,6 +5470,9 @@ ID_SEARCHES: list[str] = [
     "keywords=sampah%20plastik%20produsen",
     "keywords=limbah%20elektronik",
 ]
+# Topics beyond the original set, generated from app/ingestion/scope_topics.py.
+ID_SEARCHES += [f"keywords={quote(t)}" for t in scope_terms("ID")
+                if not any(f"keywords={quote(t)}" in x for x in ID_SEARCHES)]
 ID_SEED_LAWS: list[dict] = [
     {"id": "39067", "en": "Law 18/2008 on Waste Management"},
     {"id": "5295", "en": "Government Regulation No. 81 of 2012 on Management of Household Waste and Household-Like Waste"},
@@ -5910,8 +5922,7 @@ RU_API = "http://ips.pravo.gov.ru/api/ips/legislation"
 # and unlike the pravo.gov.ru viewer it answers from outside Russia.
 RU_PAGE = RU_API + "/document?nd={nd}&target_format=html"
 RU_PAGE_SIZE = 50
-RU_TITLE_QUERIES = ["об отходах производства и потребления", "утилизации отходов от использования товаров",
-                    "экологического сбора", "вторичных ресурсов", "упаковки", "обращения с отходами"]
+RU_TITLE_QUERIES = list(scope_terms("RU"))  # generated from app/ingestion/scope_topics.py
 RU_TEXT_QUERIES = ["расширенная ответственность производителей", "экологический сбор норматив утилизации",
                    "утилизация отходов от использования товаров", "производителями товаров, импортерами товаров",
                    "нормативы утилизации", "вторичные материальные ресурсы"]
@@ -6317,6 +6328,9 @@ FOREIGN_CLIENTS: dict[str, type[ForeignSourceClient]] = {
     "MK": NorthMacedoniaFaolexClient,
     "BA": BosniaFaolexClient,
     "AL": AlbaniaFaolexClient,
+    "PK": PakistanFaolexClient,
+    "ID_STATES": IndonesiaStatesClient,
+    "BR_STATES": BrazilStatesFaolexClient,
     # The nine EU member states added 2026-10-24 (FAOLEX mirror; Belgium by region).
     "RO": RomaniaFaolexClient,
     "PT": PortugalFaolexClient,

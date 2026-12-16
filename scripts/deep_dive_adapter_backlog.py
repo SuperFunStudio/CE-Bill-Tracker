@@ -27,12 +27,14 @@ OUT = ROOT / "docs" / "deep-dive-adapter-backlog.md"
 KNOWN_FAILURES = {
     "AU-ACT": "AustraliaActClient: legislation.act.gov.au answers HTTP 999 to scripts (transit, 2026-12-14); "
               "also lacks a/2021-4 Plastic Reduction Act and its 2023 Circular Economy successor (wraps_dips, 2026-12-15)",
-    "AU-NSW": "AustraliaNswClient has no seed for the POEO (Waste) Regulation 2014 Part 8 (transit, 2026-12-14); "
-              "returned 403 on the Plastic Reduction and Circular Economy Act 2021 (wraps_dips, 2026-12-15)",
+    "AU-NSW": "legislation.nsw.gov.au now answers 403 to every scripted request, curl_cffi included, even for the "
+              "seeded WARR Act 2001 (2026-12-16); needs the browser hand-off for the POEO (Waste) Regulation 2014 "
+              "Part 8 and the PRCE Act 2021",
     "SI": "uradni-list.si client fails on an expired TLS certificate; PISRS not wired (wraps_dips, 2026-12-15)",
     "CL": "Ley 21.368 seeded 2026-12-15, but LeyChile's consolidated text lacks the Ley 21.847 amendment and 21.847's idNorma is unknown (wraps_dips, 2026-12-15)",
     "TH": "FAOLEX has no copy of TIS 2948-2562 or the food-contact PFAS draft; ratchakitcha not wired (wraps_dips, 2026-12-15)",
-    "IN": "FAOLEX lacks the FSSAI PFAS draft and Tamil Nadu G.O. 84 (wraps_dips, 2026-12-15)",
+    "IN": "FAOLEX lacks the FSSAI PFAS draft and Tamil Nadu G.O. 84; tnpcb.gov.in times out from outside India "
+          "(2026-12-16), so G.O. 84 needs the browser hand-off",
     "WS": "FAOLEX id sam84075 is the wrong Samoa law (wraps_dips, 2026-12-15)",
     "CY": "Cyprus FAOLEX client: packaging law 32(I)/2002 (FAOLEX 52418) came back empty; cylaw.org behind Cloudflare (transit, 2026-12-14)",
     "RO": "legislatie.just.ro geo-blocks non-RO IPs; FAOLEX copy predates later amendments (transit, 2026-12-14)",

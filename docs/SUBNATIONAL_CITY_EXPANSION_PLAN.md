@@ -292,6 +292,26 @@ never aliases (`AR-B`, `MY-10` mean nothing to a reader, and short ones collide)
 
 ### Wave 1: sub-national seeds on clients that already exist (hours each)
 
+**Built locally 2026-12-16, awaiting review.** Every seed below was test-fetched through its client and
+lands on its state node:
+- In: Hainan (flk, current edition amended 2026-09-30), Jakarta Pergub 142/2019 (new `ID_STATES`, JDIH),
+  Vienna Wr. AWG and Upper Austria Oö. AWG 2009 (RIS Landesrecht, consolidated), Islamabad 2013 and 2023
+  S.R.O.s and the Sindh 2014 Rules (new `PK` client), Maharashtra 2018 notification (MPCB copy), Rio de
+  Janeiro Lei 5.502/2009 (new `BR_STATES`, FAOLEX). Seeds carry `sub`; `ForeignLaw.subnational` stores it.
+- For the browser hand-off (portals block scripts or give no text): Tamil Nadu G.O. 84 (tnpcb.gov.in
+  times out), Bali Pergub 97/2018 (JDIH Bali), DF Lei 6.322/2019 as amended (no official copy found),
+  Punjab 2023 regulations (scanned PDF, needs OCR), NSW (every request now 403) and ACT (HTTP 999).
+- The Canada seeds (BC Reg 254/2023, MB Reg 195/2008) were already in place.
+- `legal_form` (migration 062) is filled from the title by `app/ingestion/legal_form.py`: the first
+  document word wins. Prod dry run: 2,063 statutes, 848 regulations, 114 decisions, 49 directives, 23
+  ordinances, 9 policies (national plans, strategies, State Council opinions) and 46 unknown among in-scope
+  rows. Policy rows leave "laws in force".
+- Transposition links (`bill_transposition`) from EUR-Lex national implementing measures: prod dry run
+  240 pairs linking 104 in-scope national laws, matched by URL (21), national identifier (162) or number
+  plus closest date (57).
+- Three deep-dive rows duplicate new adapter rows and get folded after the sync: 128202 (Vienna), 128203
+  (Upper Austria), 128223 (Maharashtra).
+
 | Item | Client | Seeds |
 |---|---|---|
 | China | `ChinaFlkClient` | Hainan SEZ single-use plastics regulation (2019-12-31) |

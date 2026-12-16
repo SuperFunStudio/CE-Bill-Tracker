@@ -140,6 +140,10 @@ class Bill(Base):
     # proposal and on the act it became; and, on the proposal, the act's row. A linked proposal is hidden
     # (ce_relevant=false) so the law shows once. See app.ingestion.eurlex.link_eu_proposals.
     eu_procedure: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    # What kind of document this is (migration 062): statute, regulation, ordinance, directive, decision,
+    # policy, court_order; NULL = not assessed. "policy" = an official policy with no binding text, shown
+    # labelled and kept out of "laws in force". Filled by app/ingestion/legal_form.py.
+    legal_form: Mapped[str | None] = mapped_column(String(16), nullable=True)
     adopted_as_bill_id: Mapped[int | None] = mapped_column(
         ForeignKey("bills.id", ondelete="SET NULL"), nullable=True
     )
@@ -1634,3 +1638,20 @@ class EstimateEvent(Base):
     )
     referrer_host: Mapped[str | None] = mapped_column(String(120), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BillTransposition(Base):
+    """A national law that transposes or implements an EU act (migration 062), from EUR-Lex's national
+    implementing measures. bill_id = the national law, eu_bill_id = the EU act."""
+
+    __tablename__ = "bill_transposition"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    bill_id: Mapped[int] = mapped_column(ForeignKey("bills.id", ondelete="CASCADE"), nullable=False)
+    eu_bill_id: Mapped[int] = mapped_column(ForeignKey("bills.id", ondelete="CASCADE"), nullable=False, index=True)
+    celex: Mapped[str] = mapped_column(String(32), nullable=False)
+    nim_uri: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    __table_args__ = (UniqueConstraint("bill_id", "eu_bill_id", name="uq_bill_transposition_pair"),)
+

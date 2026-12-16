@@ -36,6 +36,9 @@ class BillSummary(BaseModel):
     instrument_type: str | None
     # Full instrument set (a law is often several at once); instrument_type is the primary. See migration 034.
     instrument_types: list | None = None
+    # What kind of document: statute, regulation, ordinance, directive, decision, policy, court_order
+    # (migration 062; NULL = not assessed). "policy" rows are official policy, not binding law.
+    legal_form: str | None = None
     urgency: str | None
     ai_summary: str | None
     policy_stance: str | None = None
@@ -65,6 +68,15 @@ class ProposalRef(BaseModel):
     status_date: date | None
 
 
+class TranspositionRef(BaseModel):
+    """One side of a national-law ↔ EU-act transposition link (bill_transposition, migration 062)."""
+    bill_id: int
+    region: str
+    bill_number: str | None
+    title: str | None
+    celex: str
+
+
 class BillDetail(BillSummary):
     description: str | None
     # EU only: the interinstitutional procedure ("2022/0396"); on a proposal, the act it became; on an
@@ -72,6 +84,10 @@ class BillDetail(BillSummary):
     eu_procedure: str | None = None
     adopted_as_bill_id: int | None = None
     proposed_as: list[ProposalRef] = []
+    # A national law: the EU act(s) it transposes or implements. An EU act: the member-state laws that
+    # transpose it. From EUR-Lex's national implementing measures (app/ingestion/eu_transposition.py).
+    transposes: list[TranspositionRef] = []
+    transposed_by: list[TranspositionRef] = []
     # compliance_details (the paid Sonnet extraction) is intentionally absent from BillSummary so the
     # bulk list endpoint can't be harvested for the whole compliance dataset in one call — it lives
     # here, on the per-bill detail, only.

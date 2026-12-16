@@ -104,6 +104,20 @@ EUROVOC_CONCEPTS = [
     "5294",  # metal waste
     "346",   # non-recoverable waste
     "6103",  # hazardous waste
+    # Added 2026-12-16 so the EU slice follows the shared scope topics (app/ingestion/scope_topics.py):
+    # the biological cycle, design and the circular-economy frame, not only waste and packaging. +147
+    # acts measured live. Batteries and end-of-life vehicles have no EuroVoc concept of their own (their
+    # acts carry the waste tags above); "pneumatic tyre" and "textile product" were left out because they
+    # pull hundreds of UNECE type-approval and old textile-quota acts.
+    "c_1138d9d2",  # circular economy
+    "c_2b70515a",  # plastic waste
+    "c_fa0acac6",  # food waste
+    "c_18802d13",  # ecodesign
+    "6408",   # sewage sludge
+    "82377",  # bio-based product
+    "767",    # organic fertiliser
+    "1269",   # used oil
+    "4891",   # biodegradability
 ]
 # Act types we ingest: R=regulation, L=directive, D=decision. Excludes A (international agreements),
 # Y (other), H (recommendations), G — none of which are producer-facing compliance instruments.

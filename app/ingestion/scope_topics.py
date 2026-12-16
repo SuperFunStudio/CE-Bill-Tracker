@@ -340,7 +340,7 @@ DISCOVERY: dict[str, dict[str, list[str] | NA]] = {
         "organics": na("food and organics waste is state law"),
         "construction": na("construction waste is state law"),
         "furniture": na("no federal furniture or mattress law"),
-        "hazardous_products": ["Hazardous Waste", "Oil Stewardship", "Industrial Chemicals"],
+        "hazardous_products": ["Hazardous Waste", "Oil Stewardship"],  # "Industrial Chemicals" pulled 30 chemical-register acts, all out of scope
         "solar_pv": na("solar panel stewardship is not yet legislated federally"),
         "repair_design": na("no federal repair or ecodesign law"),
         "deposit_return": na("container deposit schemes are state law"),

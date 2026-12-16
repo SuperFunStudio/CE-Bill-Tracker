@@ -23,6 +23,19 @@ def test_policy_only_without_a_law_word():
     assert lf("Measures in order to reduce plastic") is None   # prose "order" doesn't count
 
 
+def test_south_australian_environment_protection_policies_are_regulations():
+    assert lf("Environment Protection (Waste to Resources) Policy 2010 (SA)", "AU", "AU-SA") == "regulation"
+    assert lf("Environment Protection (Used Packaging Materials) Policy 2012 (SA)", "AU", "AU-SA") == "regulation"
+    assert lf("National Environment Protection Policy Plan") == "policy"   # no instrument shape
+
+
+def test_swedish_titles_and_hyphenated_plan():
+    assert lf("Plan- och bygglag (2010:900)", "SE") == "statute"
+    assert lf("Plan- och byggförordning (2011:338)", "SE") == "regulation"
+    assert lf("Avfallsförordning (2020:614)", "SE") == "regulation"
+    assert lf("National Waste Plan") == "policy"
+
+
 def test_court_order_is_not_japans_criteria_for_judgment():
     assert lf("Ministerial Ordinance Establishing Criteria for Judgment by Manufacturers") == "regulation"
     assert lf("Kerala High Court order on single-use plastics") == "court_order"

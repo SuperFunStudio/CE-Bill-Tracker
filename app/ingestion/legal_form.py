@@ -34,7 +34,8 @@ _WORDS: list[tuple[str, re.Pattern]] = [
         r"\b(Act|Acts|Law|Laws|Loi|Gesetz\w*|\w+gesetz|Code|Codice|Código|Ley|Lei|Legge|Wet|Lag|Lov|"
         r"zákon\w*|seadus\w*|likums|Ustawa|Decree-Law|Legislative Decree|Bill|Statute|Federal Act|"
         r"Cooperation Agreement|"
-        r"Testo Unico|Leggi)\b")),
+        r"Testo Unico|Leggi)\b"
+        r"|\w+lag(?= \(\d{4}:\d+\))")),  # Swedish SFS titles: "Plan- och bygglag (2010:900)"
     ("regulation", re.compile(
         r"\b(Regulations?|Rules|Ordinance|Ordinances|Verordnung\w*|\w+verordnung|Decree|Décret|Decreto|"
         r"Arrêté|Order|Orders|Besluit|Regeling|Reglamento|Regulamento|Rozporządzenie|Förordning|forskrift|"
@@ -43,9 +44,12 @@ _WORDS: list[tuple[str, re.Pattern]] = [
         r"Circular|Pergub|Governor Regulation|Legal Notice|Gazette Notice|Statutory Instrument|"
         r"GB \d{4,5}|Technical Regulation|Royal Decree|Government Decree|Provisions|"
         r"Procedures and Principles|besluit|NAE-[A-Z]+|NOM-\d+|By-law|Bylaw|O\. Reg|G\.O|Arrete|"
-        r"Measure|Declaration|föreskrift\w*|Kungörelse)\b")),
+        r"Measure|Declaration|föreskrift\w*|Kungörelse|\w*förordning\w*)\b"
+        # South Australia's Environment Protection Policies are binding instruments made under the
+        # Environment Protection Act 1993 (s 28), not policy statements.
+        r"|\bEnvironment Protection \([^)]*\) Policy\b")),
     ("policy", re.compile(
-        r"\b(Plan|Plans|Strategy|Strategie|Stratégie|Estrategia|Roadmap|Programme|Program|Action Plan|"
+        r"\b(Plan(?!-)|Plans|Strategy|Strategie|Stratégie|Estrategia|Roadmap|Programme|Program|Action Plan|"
         r"Guiding Opinions|Opinions|Guidelines|Guidance|White Paper|Framework Programme)\b")),
 ]
 # Chinese titles end in the document word, with no word boundaries: 条例/规定/办法 are regulations, a

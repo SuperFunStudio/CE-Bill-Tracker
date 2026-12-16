@@ -327,15 +327,16 @@ async def attach_unplaced_bills_job() -> None:
     """Attach the day's new rows to the jurisdiction tree (app/geo/jurisdictions.py), and give them a
     legal form (app/ingestion/legal_form.py)."""
     from app.database import AsyncSessionLocal
-    from app.geo.jurisdictions import attach_unplaced_bills
+    from app.geo.jurisdictions import attach_unplaced_bills, ensure_nodes
     from app.ingestion.legal_form import fill_legal_form
 
     try:
         async with AsyncSessionLocal() as db:
+            new_nodes = await ensure_nodes(db)
             attached, missing = await attach_unplaced_bills(db)
             formed, forms = await fill_legal_form(db)
             await db.commit()
-        log.info("jurisdictions_attached", attached=attached, codes_without_node=missing,
+        log.info("jurisdictions_attached", new_nodes=new_nodes, attached=attached, codes_without_node=missing,
                  legal_form_set=formed, legal_forms=forms)
     except Exception as e:  # never block classification on this
         log.error("jurisdictions_attach_failed", error=str(e))

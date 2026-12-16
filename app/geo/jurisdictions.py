@@ -338,6 +338,29 @@ def seed_nodes() -> list[dict]:
     return nodes
 
 
+async def ensure_nodes(db) -> list[str]:
+    """Insert any node in seed_nodes() the jurisdictions table lacks (parents first), so a code added here
+    gets its node on the next nightly run instead of waiting for backfill_jurisdictions.py. Existing
+    nodes are left alone (the backfill script owns names/aliases updates). Returns the codes added."""
+    from sqlalchemy import select
+
+    from app.models import Jurisdiction
+
+    have = dict((await db.execute(select(Jurisdiction.code, Jurisdiction.id))).all())
+    added = []
+    for n in seed_nodes():  # parents come before children
+        if n["code"] in have:
+            continue
+        row = Jurisdiction(code=n["code"], name=n["name"], level=n["level"], path=n["path"],
+                           aliases=sorted({a.lower() for a in n["aliases"]}),
+                           parent_id=have.get(n["parent_code"]) if n["parent_code"] else None)
+        db.add(row)
+        await db.flush()
+        have[n["code"]] = row.id
+        added.append(n["code"])
+    return added
+
+
 async def attach_unplaced_bills(db) -> tuple[int, list[str]]:
     """Set jurisdiction_id on every bill that has none, from its (region, state) code. Ingestion paths
     insert rows without it (OpenStates, city imports, most importers), and until backfill_jurisdictions.py

@@ -357,13 +357,19 @@ Prod steps, each after a yes: (1) deploy; (2) seed the tree (`scripts/backfill_j
 128201 CH-BE-BERN, 128188 MX-CMX; the fix file now carries these codes too); (5) fold 128188 into the
 Mexico City adapter row and 128198 into the Basel-Stadt one (`scripts/fold_duplicate_rows.py`).
 
-For the browser hand-off (no script can fetch an official text): Canton of Bern GGV
-(belex.sites.be.ch refuses connections), State of Mexico Código para la Biodiversidad
-(legislacion.edomex.gob.mx refuses connections; only unofficial copies reachable), Dubai Executive
-Council Resolution 124/2023 (dlp.dubai.gov.ae refuses connections), Chaco Ley 3700 (no official copy
-found; a law-firm PDF only), Hanoi Resolution 22/2025/NQ-HĐND (gazette link dead), consolidated
-Brudalex (ejustice bot wall; FAOLEX holds only the 2016 original, and prod already has both Brussels
-rules under BE-BRU). Not started: Vietnam beyond Hanoi, Korea `target=ordin` (waits on the KR key).
+Finished 2026-12-16 (80f5aa0): the Canton of Bern GGV (from the canton's LexWork host
+be.lexwork.naz.ch, Stand 2023-03-01) and the State of Mexico Código para la Biodiversidad (from the
+Interior Ministry's Orden Jurídico Nacional compilation, a Word 97 file read by `word97_to_text`, last
+reform 2025-10-31) are synced (130423, 130422; 130422 forced in scope with a note, the classifier read
+only the 2006 preamble); 128199 folded into 130423.
+
+Browser hand-off, Waves 1 and 2 together: `tmp/subnational/CHROME_HANDOFF.md`, two batches, ten items
+(Dubai ECR 124/2023, Hanoi 22/2025, Tamil Nadu G.O. 84, Bali Pergub 97/2018, Punjab 2023 scans, Chaco
+Ley 3700, consolidated Brudalex, DF Lei 6.322/6.864, NSW POEO (Waste) Reg + 2026 Act No 52, ACT
+Circular Economy Act and Regulation 2023). Files go to `tmp/subnational/files/`; they become seeds read
+from disk, with the official URL as the source. Blocked on you: Korea `target=ordin` needs a
+law.go.kr OC key (register at open.law.go.kr); Vietnam beyond Hanoi has no fetchable official source
+(vbpl.vn answers 403 to scripts).
 
 Original order:
 

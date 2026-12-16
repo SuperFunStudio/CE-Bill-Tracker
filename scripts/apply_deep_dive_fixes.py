@@ -388,8 +388,11 @@ async def apply(conn, p, batch):
                                       "group by 1 order by count(*) desc limit 1", a["region"], a["state"])
             new_ids[a["_fid"]] = await conn.fetchval(
                 "insert into bills (foreign_id, region, state, jurisdiction_id, bill_number, title, status, status_date, effective_date, "
-                "source_url, instrument_type, instrument_types, material_categories, ce_relevant, needs_review, compliance_details) "
-                "values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,true,false,$14::jsonb) returning id",
+                "source_url, instrument_type, instrument_types, material_categories, ce_relevant, confidence_score, needs_review, "
+                "compliance_details) "
+                # confidence_score 1.0, like the other curated importers: a NULL score queues the row for the
+                # nightly classification cycle, whose US keyword gate dropped 82 of these rows in Dec 2026.
+                "values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,true,1.0,false,$14::jsonb) returning id",
                 a["_fid"], a["region"], a["state"], jur, a["bill_number"][:50], a["title"], a["status"], d(a.get("status_date")),
                 d(a.get("effective_date")), a["source_url"], a["instrument_type"], json.dumps([a["instrument_type"]]),
                 json.dumps(MATERIALS_BY_DIVE.get(a["dive"], ["plastic_packaging"])),

@@ -538,6 +538,11 @@ async def run_classification_cycle() -> None:
 
     NB: this makes LegiScan API calls for federal bills only — it is no longer strictly
     API-free, though it stays free for a batch with no unclassified federal rows.
+
+    Non-US bills skip Stage 1 for the same reason (the keyword set is US state language), as they
+    already do at ingest (foreign.sync_foreign, eurlex). Hand-added deep-dive rows (foreign_id
+    'dd:…', scripts/apply_deep_dive_fixes.py) are never picked up here: they are verified by hand,
+    and in Dec 2026 this cycle's keyword gate set 82 of them out of scope on their titles alone.
     """
     from app.classification.pipeline import ClassificationPipeline
     from app.database import AsyncSessionLocal
@@ -558,6 +563,7 @@ async def run_classification_cycle() -> None:
                     (Bill.confidence_score.is_(None)) |
                     (Bill.confidence_score == -1.0)
                 )
+                .where(Bill.foreign_id.is_(None) | Bill.foreign_id.not_like("dd:%"))
                 .limit(500)
             )
             unclassified = result.scalars().all()
@@ -588,11 +594,15 @@ async def run_classification_cycle() -> None:
 
             # Federal bills need their text fetched and Stage 1 skipped; see the docstring.
             federal = [b for b in unclassified if b.state == FEDERAL_STATE]
-            others = [b for b in unclassified if b.state != FEDERAL_STATE]
+            foreign = [b for b in unclassified if b.state != FEDERAL_STATE and b.region != "US"]
+            others = [b for b in unclassified if b.state != FEDERAL_STATE and b.region == "US"]
             if federal:
                 await _ensure_federal_text(db, federal)
                 await pipeline.run(db, federal, skip_keyword_filter=True,
                                    source="classify_federal")
+            if foreign:
+                await pipeline.run(db, foreign, skip_keyword_filter=True,
+                                   source="classify_foreign")
             if others:
                 await pipeline.run(db, others)
             total_classified += len(unclassified)

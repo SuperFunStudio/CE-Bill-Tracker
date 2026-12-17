@@ -4649,6 +4649,38 @@ class AustraliaWaClient(ForeignSourceClient):
 FAOLEX_DOC = "https://faolex.fao.org/docs/pdf/{prefix}{id}.pdf"
 FAOLEX_PAGE = "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC{id}/"
 
+# Text-layer sanity for FAOLEX PDFs. Some older PDFs extract as glyph ids ("52/10/12/60/...") or as a
+# legacy national font decoded into Latin lookalikes ("TOU nepf Karn8toewc" for Greek). Both pass the
+# length check, so without this they would be classified on garbage (paid, and usually ruled out of
+# scope for the wrong reason). Skip and log them instead.
+_EXPECTED_SCRIPT = {
+    "GR": "greek", "CY": "greek",
+    "BG": "cyrillic", "MK": "cyrillic", "UA": "cyrillic", "RU": "cyrillic", "BY": "cyrillic", "KZ": "cyrillic",
+    "TH": "thai",
+}
+_SCRIPT_RANGES = {"greek": ((0x0370, 0x03FF), (0x1F00, 0x1FFF)), "cyrillic": ((0x0400, 0x052F),),
+                  "thai": ((0x0E00, 0x0E7F),)}
+_EN_STOP = {"the", "of", "and", "to", "in", "shall", "or", "for", "be", "by", "with", "on"}
+
+
+def _garbled_reason(text: str, region: str) -> str | None:
+    """Why an extracted text looks unreadable, or None if it looks like real prose."""
+    sample = text[:60000]
+    if not sample:
+        return None
+    letters = [ch for ch in sample if ch.isalpha()]
+    if len(letters) / len(sample) < 0.4:
+        return "mostly_non_letters"
+    script = _EXPECTED_SCRIPT.get(region)
+    if script:
+        ranges = _SCRIPT_RANGES[script]
+        native = sum(1 for ch in letters if any(lo <= ord(ch) <= hi for lo, hi in ranges))
+        words = re.findall(r"[a-z]+", sample.lower())
+        english = sum(1 for w in words if w in _EN_STOP) / max(1, len(words))
+        if native / len(letters) < 0.2 and english < 0.04:
+            return f"no_{script}_and_not_english"
+    return None
+
 # Marquee EPR / circular-economy rules, pinned by verified FAOLEX LEX-FAOC id (PDF existence + document
 # identity confirmed against faolex.fao.org). `date` = the gazette notification date where known (else a
 # year-only date is derived from the label). Covers the three core producer-responsibility streams
@@ -4834,7 +4866,30 @@ class FaolexSeedClient(ForeignSourceClient):
         return text
 
     async def _get_repairing_chain(self, url: str) -> httpx.Response:
-        """GET, retrying once with an AIA-completed chain if the server omits its intermediate."""
+        """GET, retrying once with an AIA-completed chain if the server omits its intermediate, and
+        backing off on 429/503 (FAOLEX throttling under parallel ingests) instead of dropping the law."""
+        for attempt in range(4):
+            last = attempt == 3
+            try:
+                resp = await self._get_once(url)
+            except (httpx.RemoteProtocolError, httpx.ReadError, httpx.TimeoutException) as e:
+                # FAOLEX also sheds load by dropping the connection without a response.
+                if last:
+                    raise
+                status, wait = type(e).__name__, 5.0 * 2 ** attempt
+            else:
+                if resp.status_code not in (429, 503) or last:
+                    return resp
+                status = resp.status_code
+                try:
+                    wait = min(60.0, float(resp.headers.get("retry-after", "")))
+                except ValueError:
+                    wait = 5.0 * 2 ** attempt
+            log.warning("faolex_throttled", region=self.region, url=url, status=status, wait=wait)
+            await asyncio.sleep(wait)
+        raise RuntimeError("unreachable")
+
+    async def _get_once(self, url: str) -> httpx.Response:
         try:
             return await self.http.get(url)
         except httpx.ConnectError as e:
@@ -4880,6 +4935,11 @@ class FaolexSeedClient(ForeignSourceClient):
         full_text = self.text_filter(raw).replace("\x00", "")
         if len(full_text) < self.min_chars:
             log.warning("faolex_thin_text", region=self.region, id=source_id, chars=len(full_text))
+            return None
+        garbled = _garbled_reason(full_text, self.region)
+        if garbled:
+            log.warning("faolex_garbled_text", region=self.region, id=source_id, reason=garbled,
+                        chars=len(full_text))
             return None
 
         # Prefer the human-facing FAOLEX record page; a mirror-only seed points source_url at its `url`.

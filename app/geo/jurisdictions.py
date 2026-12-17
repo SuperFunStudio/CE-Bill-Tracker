@@ -97,6 +97,7 @@ COUNTRIES: dict[str, tuple[str, str, list[str]]] = {
     "BA": ("Bosnia and Herzegovina", "country", ["Bosnia and Herzegovina", "Bosnia", "Bosnian"]),
     "AL": ("Albania", "country", ["Albania", "Albanian"]),
     "PK": ("Pakistan", "country", ["Pakistan", "Pakistani"]),
+    "ZA": ("South Africa", "country", ["South Africa", "South African"]),
     # No bare "AR" alias: Arkansas. Argentina's rows are region "AR", Arkansas's are region "US".
     "AR": ("Argentina", "country", ["Argentina", "Argentine", "Argentinian", "República Argentina"]),
     "AE": ("United Arab Emirates", "country", ["United Arab Emirates", "UAE", "U.A.E.", "Emirati"]),

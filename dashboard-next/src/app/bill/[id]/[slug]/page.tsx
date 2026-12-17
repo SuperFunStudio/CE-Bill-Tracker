@@ -46,31 +46,28 @@ const getAllBills = cache(async (): Promise<BillSummary[]> => {
 const getBillText = cache(async (id: number): Promise<BillFullText | null> => loadBuildBillText(id));
 
 /**
- * Every compliance pathway, indexed by bill id — fetched ONCE for the whole static build (~1k rows)
- * rather than per page, which would be 2,450 requests. Feeds the page's "What you must do" block.
- * A failure degrades to no step block, never a failed build.
+ * Every compliance pathway, indexed by bill id — fetched ONCE per build worker, not per page. Feeds the
+ * page's "What you must do" block. A failure degrades to no step block, never a failed build.
+ *
+ * A module-level promise, not React cache(): cache() lasts one render, so during static generation it
+ * re-fetched the whole 1.7 MB pathway list for every page — ~2 s x 4,222 pages, which ran the
+ * 2026-12-17 deploy past its 45-minute build timeout.
  */
-const getPathwayIndex = cache(async (): Promise<Map<number, CompliancePathway>> => {
-  try {
-    const rows = await fetchCompliancePathways({ region: 'all' });
-    return new Map(rows.map(p => [p.bill_id, p]));
-  } catch {
-    return new Map();
-  }
-});
+let pathwayIndex: Promise<Map<number, CompliancePathway>> | null = null;
+const getPathwayIndex = (): Promise<Map<number, CompliancePathway>> =>
+  (pathwayIndex ??= fetchCompliancePathways({ region: 'all' })
+    .then(rows => new Map(rows.map(p => [p.bill_id, p] as [number, CompliancePathway])))
+    .catch(() => new Map<number, CompliancePathway>()));
 
 /**
  * Every documented outcome, indexed by bill id — fetched ONCE for the whole static build, like the
  * pathway index above and for the same reason (2,450 per-page requests otherwise). Feeds the
  * "What this law has produced" block. A failure degrades to no impact block, never a failed build.
+ * Module-level for the same reason as the pathway index: React cache() lasts one render.
  */
-const getOutcomeIndex = cache(async (): Promise<Record<string, BillOutcome[]>> => {
-  try {
-    return await fetchBillOutcomeIndex();
-  } catch {
-    return {};
-  }
-});
+let outcomeIndex: Promise<Record<string, BillOutcome[]>> | null = null;
+const getOutcomeIndex = (): Promise<Record<string, BillOutcome[]>> =>
+  (outcomeIndex ??= fetchBillOutcomeIndex().catch(() => ({} as Record<string, BillOutcome[]>)));
 
 export async function generateStaticParams(): Promise<{ id: string; slug: string }[]> {
   const bills = await getAllBills();

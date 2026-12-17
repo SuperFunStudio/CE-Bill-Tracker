@@ -16,6 +16,7 @@ and the full report to tmp/reclassify_bans_<stamp>.md.
 """
 import argparse, asyncio, datetime, json, os, re, sys
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -34,6 +35,12 @@ BAN_TERMS = (
     r"sacs? (en )?plastique|usage unique|einweg|monouso|wegwerp|túi ni[- ]?lông|nhựa sử dụng một lần|"
     r"一次性|塑料袋|レジ袋|ワンウェイ|일회용"
 )
+def _jlist(v):
+    """A jsonb list column, which may come back as text, JSON null or None."""
+    v = json.loads(v) if isinstance(v, str) else v
+    return v if isinstance(v, list) else []
+
+
 LOCK_NOTE = re.compile(r"duplicate of|out of scope so the law counts once|founder|scope ruling", re.I)
 CONCURRENCY = 8
 
@@ -66,25 +73,49 @@ async def main():
         print(f"{len(rows)} ban-type rows; {len(locked)} locked out (duplicates / scope rulings); classifying {len(cands)}")
 
         haiku, kf, sem = HaikuClassifier(), KeywordFilter(), asyncio.Semaphore(CONCURRENCY)
+        # Verdicts are cached, so --apply after a reviewed dry run writes exactly what was reviewed.
+        cache_path = ROOT / "tmp" / "reclassify_bans_cache.json"
+        cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
 
         async def run(r):
-            async with sem:
-                res = await haiku.classify(
-                    state=r["state"] or "", region=r["region"] or "US", bill_number=r["bill_number"] or "",
-                    status=r["status"] or "", title=r["title"] or "", description=r["description"] or "",
-                    text_excerpt=r["text"] or "")
+            hit = cache.get(str(r["id"]))
+            if hit:
+                res = SimpleNamespace(**hit)
+            else:
+                async with sem:
+                    out = await haiku.classify(
+                        state=r["state"] or "", region=r["region"] or "US", bill_number=r["bill_number"] or "",
+                        status=r["status"] or "", title=r["title"] or "", description=r["description"] or "",
+                        text_excerpt=r["text"] or "")
+                if out.reasoning == "parse_error":
+                    res = out
+                else:
+                    cache[str(r["id"])] = {"is_ce_relevant": bool(out.is_ce_relevant), "confidence": out.confidence,
+                                           "instrument_types": out.instrument_types,
+                                           "material_categories": out.material_categories, "reasoning": out.reasoning}
+                    res = SimpleNamespace(**cache[str(r["id"])])
             gate = res.confidence >= 0.4 and (res.is_ce_relevant or any(i in TRACKED_INSTRUMENTS for i in res.instrument_types))
             rescued = not gate and kf.strong_signal(r["title"] or "", r["description"] or "", r["text"] or "")
             return r, res, gate or rescued, rescued
 
         results = await asyncio.gather(*(run(r) for r in cands))
+        cache_path.parent.mkdir(exist_ok=True)
+        cache_path.write_text(json.dumps(cache), encoding="utf-8")
 
-        flips_in, would_drop, retags, same = [], [], [], []
+        flips_in, would_drop, retags, same, held = [], [], [], [], []
         for r, res, in_scope, rescued in results:
-            old_tags = json.loads(r["instrument_types"]) if isinstance(r["instrument_types"], str) else (r["instrument_types"] or [])
+            old_tags = _jlist(r["instrument_types"])
             new_bans = [i for i in res.instrument_types if i in ("product_ban", "disposal_ban") and i not in old_tags]
             if in_scope and not r["ce_relevant"]:
-                flips_in.append((r, res, rescued))
+                # Held for a person, not applied: a flip only the keyword net made (descriptions that
+                # mention single-use plastic in passing: budget trailer bills, study orders), and a flip
+                # whose ban tag rides on a chemical restriction (PFAS food-packaging laws await a scope call).
+                if rescued:
+                    held.append((r, res, "keyword net only"))
+                elif "chemical_restriction" in res.instrument_types:
+                    held.append((r, res, "chemical restriction (PFAS etc.) - scope call pending"))
+                else:
+                    flips_in.append((r, res, rescued))
             elif not in_scope and r["ce_relevant"]:
                 would_drop.append((r, res))
             elif new_bans:
@@ -96,6 +127,7 @@ async def main():
         rep = [f"# Ban reclassification {'APPLY' if a.apply else 'dry run'} {stamp}",
                f"{len(rows)} ban-type rows, {len(locked)} locked, {len(cands)} classified.",
                f"- out -> in: {len(flips_in)}", f"- product/disposal ban tag added (already in scope): {len(retags)}",
+               f"- held for review, not applied: {len(held)}",
                f"- in scope now, new run would drop (REPORT ONLY): {len(would_drop)}", f"- unchanged: {len(same)}", ""]
 
         def line(r, res, extra=""):
@@ -104,6 +136,7 @@ async def main():
         hdr = ["| id | region | state | title | new instruments | conf | note / reasoning |", "|---|---|---|---|---|---|---|"]
         rep += ["## Out of scope -> in scope", *hdr, *[line(r, res, "RESCUE ONLY; " if resc else "") for r, res, resc in flips_in], ""]
         rep += ["## Ban tag added", *hdr, *[line(r, res, f"+{'+'.join(nb)}; ") for r, res, nb in retags], ""]
+        rep += ["## Held for review (not applied)", *hdr, *[line(r, res, f"{why}; ") for r, res, why in held], ""]
         rep += ["## Would drop (not applied)", *hdr, *[line(r, res) for r, res in would_drop], ""]
         out = ROOT / "tmp" / f"reclassify_bans_{stamp}.md"
         out.parent.mkdir(exist_ok=True)
@@ -123,8 +156,8 @@ async def main():
                                       for r, *_ in changes], default=str), encoding="utf-8")
         async with conn.transaction():
             for r, res, flip, resc in changes:
-                old_tags = json.loads(r["instrument_types"]) if isinstance(r["instrument_types"], str) else (r["instrument_types"] or [])
-                old_mats = json.loads(r["material_categories"]) if isinstance(r["material_categories"], str) else (r["material_categories"] or [])
+                old_tags = _jlist(r["instrument_types"])
+                old_mats = _jlist(r["material_categories"])
                 tags = list(dict.fromkeys([*res.instrument_types, *[t for t in old_tags if t != "other"]])) if flip \
                     else list(dict.fromkeys([*old_tags, *[i for i in res.instrument_types if i in ("product_ban", "disposal_ban")]]))
                 tags = [t for t in tags if t != "other"] or ["other"]

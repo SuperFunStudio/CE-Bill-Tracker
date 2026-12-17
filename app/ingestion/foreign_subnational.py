@@ -669,6 +669,20 @@ AU_CITIES_SEED.append(
      "file": "hobart-single-use-plastics-bylaw.txt", "date": "2020-04-08",
      "url": "https://www.hobartcity.com.au/Business/Food-businesses/Single-Use-Plastics-By-Law-Information",
      "en": "Hobart City Council Single-Use Plastics By-law No. 1 of 2020 (in force 1 Jul 2021)"})
+AU_CITIES_SEED.append(
+    {"id": "melbourne-wrrs-2030", "sub": "AU-VIC-MELBOURNE", "kind": "file", "file": "melbourne-wrrs-2030.txt",
+     "url": "https://www.melbourne.vic.gov.au/waste-and-resource-recovery-strategy-2030",
+     "en": "City of Melbourne Waste and Resource Recovery Strategy 2030"})
+BR_CITIES_SEED.append(
+    {"id": "bh-lei-9529-2008", "sub": "BR-MG-BELOHORIZ", "kind": "file", "file": "bh-lei-9529-2008.txt",
+     "date": "2008-02-27",
+     "url": "https://www.cmbh.mg.gov.br/atividade-legislativa/pesquisar-legislacao/lei/9529/2008",
+     "en": "Belo Horizonte Lei 9.529/2008 replacing plastic bags with ecological bags (current text)"})
+ES_CITIES_SEED.append(
+    {"id": "barcelona-pla-residu-zero-2021-2027", "sub": "ES-CT-BARCELONA", "kind": "file",
+     "file": "barcelona-pla-residu-zero-2021-2027.txt",
+     "url": "https://bcnroc.ajuntament.barcelona.cat/items/b1699557-394a-4e2f-86d2-22919ee5660d",
+     "en": "Barcelona Zero Waste Plan 2021-2027 (Pla Residu Zero): executive summary and measures"})
 JP_CITIES_SEED.append(
     {"id": "kamikatsu-zero-waste-fund-jorei", "sub": "JP-36-KAMIKATSU", "kind": "html", "date": "2004-12-24",
      "start": "○上勝町", "end": "条項目次",
@@ -739,6 +753,11 @@ HANDOFF_CITY_SEEDS: dict[str, list[dict]] = {
          "en": "Waste Plan for Stockholm 2025-2030 (Avfallsplan för Stockholm)"},
     ],
     "UK": [
+        {"id": "glasgow-ce-route-map-2025-2030", "sub": "UK-SCT-GLASGOW", "kind": "file",
+         "file": "glasgow-ce-route-map-2025-2030.txt",
+         "url": ("https://www.glasgow.gov.uk/media/19043/Circular-Economy-Route-Map-for-Glasgow-2025-2030-Full-version/"
+                 "pdf/Circular_Economy_Route_Map_for_Glasgow_2025-2030_1s3bkyknqvg3g.pdf"),
+         "en": "Circular Economy Route Map for Glasgow 2025-2030"},
         {"id": "london-plan-2021", "sub": "UK-ENG-LONDON", "kind": "pdf", "date": "2021-03-02",
          "url": "https://www.london.gov.uk/sites/default/files/the_london_plan_2021.pdf",
          "en": "The London Plan 2021 (Policy SI 7: reducing waste and supporting the circular economy)"},
@@ -768,6 +787,14 @@ HANDOFF_CITY_SEEDS: dict[str, list[dict]] = {
         {"id": "utrecht-beleidsnota-circulair-2030", "sub": "NL-UT-UTRECHT", "kind": "pdf", "date": "2024-12-12",
          "url": "https://utrecht.bestuurlijkeinformatie.nl/Document/View/bbccfad4-f9fe-4caf-a7e0-0ce493640287",
          "en": "Utrecht Circular 2030 policy note (Beleidsnota Utrecht Circulair 2030), adopted 12 Dec 2024"},
+        {"id": "amsterdam-circulair-2020-2025", "sub": "NL-NH-AMSTERDAM", "kind": "pdf", "date": "2020-04-08",
+         "url": "https://openresearch.amsterdam/image/2020/4/20/publieksversie_amsterdamcirculair2020_2025_lowres.pdf",
+         "page": "https://openresearch.amsterdam/nl/page/54968/amsterdam-circulair-2020-2025-strategie",
+         "en": "Amsterdam Circular 2020-2025 Strategy (public version)"},
+        {"id": "amsterdam-uitvoeringsagenda-ce-2023-2026", "sub": "NL-NH-AMSTERDAM", "kind": "pdf",
+         "url": "https://openresearch.amsterdam/image/2025/4/28/agenda_circulair_2023_2026.pdf",
+         "page": "https://openresearch.amsterdam/nl/page/122158/uitvoeringsagenda-circulaire-economie-2023-2026",
+         "en": "Amsterdam Circular Economy Implementation Agenda 2023-2026 (Uitvoeringsagenda)"},
     ],
     "PH": [
         {"id": "quezon-sp-2868-2019", "sub": "PH-00-QUEZONCITY", "kind": "file", "file": "quezon-sp-2868-2019.txt",

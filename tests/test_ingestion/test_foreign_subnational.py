@@ -93,7 +93,7 @@ def test_city_seeds_land_on_a_city_or_city_state_node():
             assert jurisdiction_code(cls.region, sub) == sub
             assert seed["url"].startswith(("https://", *HTTP_ONLY_HOSTS)), (key, seed["id"])
     assert issubclass(ChinaCitiesClient, foreign.ChinaFlkClient)
-    assert all(s["sub"] in SUBNATIONAL for s in CN_CITIES_SEED)
+    assert all(s["sub"] in SUBNATIONAL or s["sub"] in MUNICIPALITIES for s in CN_CITIES_SEED)
 
 
 def test_handoff_seeds_land_on_their_node_and_files_exist():

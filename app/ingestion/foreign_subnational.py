@@ -568,6 +568,8 @@ CN_CITIES_SEED: list[dict] = [
      "en": "Shanghai Municipal Household Waste Management Regulations (2019)"},
     {"bbbs": "ff80808177e75f88017857d1e40c7657", "sub": "CN-BJ",
      "en": "Beijing Municipal Household Waste Management Regulations (as amended 2020)"},
+    {"bbbs": "ff80818188321ae10188461ba4112c5f", "sub": "CN-GD-SHENZHEN",
+     "en": "Shenzhen Special Economic Zone Regulations on City Appearance and Environmental Sanitation (2023 revision)"},
 ]
 
 
@@ -654,6 +656,13 @@ CA_CITIES_SEED.extend([
      "url": ("https://ottawa.ca/en/living-ottawa/laws-licences-and-permits/laws/laws-z/"
              "solid-waste-services-law-no-2024-453"),
      "en": "Ottawa Solid Waste Services By-law No. 2024-453 (consolidated)"},
+    {"id": "edmonton-charter-bylaw-20117", "sub": "CA-AB-EDMONTON", "kind": "pdf", "date": "2022-10-04",
+     "url": "https://webdocs.edmonton.ca/bylaws/20117-Singleuse-Item-Reduction-Bylaw-C-20231220.pdf",
+     "en": "Edmonton Charter Bylaw 20117, Single-use Item Reduction Bylaw (consolidated 20 Dec 2023)"},
+    {"id": "tofino-sui-bylaw-1277", "sub": "CA-BC-TOFINO", "kind": "pdf",
+     "url": ("https://tofino.civicweb.net/filepro/document/94683/Single%20Use%20Item%20Regulation%20Bylaw%20No."
+             "%201277%2C%202020%20(Consolidated%20Version).pdf"),
+     "en": "Tofino Single-Use Item Regulation Bylaw No. 1277, 2020 (consolidated; water-bottle ban from 22 Apr 2026)"},
 ])
 AU_CITIES_SEED.append(
     {"id": "hobart-single-use-plastics-bylaw", "sub": "AU-TAS-HOBART", "kind": "file",
@@ -711,6 +720,10 @@ HANDOFF_CITY_SEEDS: dict[str, list[dict]] = {
          "page": ("https://wellington.govt.nz/your-council/plans-policies-and-bylaws/policies/"
                   "waste-management-and-minimisation-plan"),
          "en": "Wellington Region Waste Management and Minimisation Plan 2023-2029"},
+        {"id": "wellington-swmm-bylaw-2020", "sub": "NZ-WGN-WELLINGTN", "kind": "pdf", "date": "2021-01-25",
+         "url": "https://wellington.govt.nz/-/media/your-council/plans-policies-and-bylaws/bylaws/files/solid-waste-bylaw.pdf",
+         "page": "https://wellington.govt.nz/your-council/plans-policies-and-bylaws/bylaws/solid-waste-bylaw-2020",
+         "en": "Wellington City Council Solid Waste Management and Minimisation Bylaw 2020 (in force 25 Jan 2021)"},
     ],
     # Taipei is a special municipality (ISO TW-TPE).
     "TW": [
@@ -729,6 +742,32 @@ HANDOFF_CITY_SEEDS: dict[str, list[dict]] = {
         {"id": "london-plan-2021", "sub": "UK-ENG-LONDON", "kind": "pdf", "date": "2021-03-02",
          "url": "https://www.london.gov.uk/sites/default/files/the_london_plan_2021.pdf",
          "en": "The London Plan 2021 (Policy SI 7: reducing waste and supporting the circular economy)"},
+    ],
+    "ID": [
+        {"id": "surabaya-perwali-16-2022", "sub": "ID-JI-SURABAYA", "kind": "pdf", "date": "2022-03-09",
+         "url": "https://jdih.surabaya.go.id/uploads/peraturan/4103_perwali_16-2022.pdf",
+         "page": "https://jdih.surabaya.go.id/peraturan/4103",
+         "en": "Surabaya Mayor Regulation (Perwali) 16/2022 on reducing plastic bag use"},
+    ],
+    "FI": [
+        {"id": "helsinki-circular-economy-action-plan-2026", "sub": "FI-18-HELSINKI", "kind": "pdf",
+         "url": "https://www.hel.fi/static/helsinki/julkaisut/Actionplan_for_Circular_Economy.pdf",
+         "en": "The City of Helsinki's Action Plan for the Circular Economy (Urban Environment Division 2026:28)"},
+    ],
+    # Vienna is a city-state (ISO AT-9). The full strategy is published by the Magistrat through the city library.
+    "AT": [
+        {"id": "wien-zirkulaeres-wien-2025", "sub": "AT-9", "kind": "pdf", "date": "2025-10-22",
+         "url": "https://digital.wienbibliothek.at/download/pdf/5764126.pdf",
+         "page": "https://www.wien.gv.at/spezial/kreislaufwirtschaft-strategie/",
+         "en": "Circular Vienna strategy (Zirkuläres Wien: Eine runde Sache), adopted by the City Council 22 Oct 2025"},
+    ],
+    "NL": [
+        {"id": "utrecht-visie-circulair-2050", "sub": "NL-UT-UTRECHT", "kind": "pdf", "date": "2024-02-29",
+         "url": "https://utrecht.bestuurlijkeinformatie.nl/Document/View/af032b5f-3447-4032-83ca-ee6988da8111",
+         "en": "Utrecht Circular 2050 vision (Visie Utrecht Circulair 2050), adopted by the council 29 Feb 2024"},
+        {"id": "utrecht-beleidsnota-circulair-2030", "sub": "NL-UT-UTRECHT", "kind": "pdf", "date": "2024-12-12",
+         "url": "https://utrecht.bestuurlijkeinformatie.nl/Document/View/bbccfad4-f9fe-4caf-a7e0-0ce493640287",
+         "en": "Utrecht Circular 2030 policy note (Beleidsnota Utrecht Circulair 2030), adopted 12 Dec 2024"},
     ],
     "PH": [
         {"id": "quezon-sp-2868-2019", "sub": "PH-00-QUEZONCITY", "kind": "file", "file": "quezon-sp-2868-2019.txt",

@@ -234,6 +234,14 @@ SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
     "PK-PB": ("Punjab (Pakistan)", ["Punjab, Pakistan", "Punjab Province (Pakistan)"]),
     "SE-AB": ("Stockholm County", ["Stockholm County", "Stockholms län"]),
     "TW-TPE": ("Taipei", ["Taipei", "Taipei City"]),
+    "AU-VIC": ("Victoria (Australia)", ["Victoria, Australia", "State of Victoria"]),
+    "BR-MG": ("Minas Gerais", ["Minas Gerais"]),
+    "CN-GD": ("Guangdong", ["Guangdong"]),
+    "ES-CT": ("Catalonia", ["Catalonia", "Catalunya", "Cataluña"]),
+    "FI-18": ("Uusimaa", ["Uusimaa", "Nyland"]),
+    "ID-JI": ("East Java", ["East Java", "Jawa Timur"]),
+    "NL-NH": ("North Holland", ["North Holland", "Noord-Holland"]),
+    "NL-UT": ("Utrecht (province)", ["Province of Utrecht", "Provincie Utrecht"]),
 }
 
 # Cities outside the US, keyed "<subdivision code>-<CITY>" (letters only, no separator inside the city
@@ -266,6 +274,18 @@ MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
     "PH-00-QUEZONCITY": ("Quezon City", ["Quezon City"]),
     "SE-AB-STOCKHOLM": ("Stockholm (city)", ["City of Stockholm", "Stockholms stad"]),
     "UK-ENG-LONDON": ("London", ["Greater London", "Greater London Authority", "City of London"]),
+    "AU-VIC-MELBOURNE": ("Melbourne (city)", ["City of Melbourne"]),
+    "BR-MG-BELOHORIZ": ("Belo Horizonte", ["Belo Horizonte"]),
+    "CA-AB-EDMONTON": ("Edmonton", ["Edmonton", "City of Edmonton"]),
+    "CA-BC-TOFINO": ("Tofino", ["Tofino", "District of Tofino"]),
+    "CN-GD-SHENZHEN": ("Shenzhen", ["Shenzhen"]),
+    "ES-CT-BARCELONA": ("Barcelona", ["Barcelona", "Ajuntament de Barcelona"]),
+    "FI-18-HELSINKI": ("Helsinki", ["Helsinki", "City of Helsinki"]),
+    "ID-JI-SURABAYA": ("Surabaya", ["Surabaya", "Kota Surabaya"]),
+    "NL-NH-AMSTERDAM": ("Amsterdam", ["Amsterdam", "Gemeente Amsterdam"]),
+    "NL-UT-UTRECHT": ("Utrecht (city)", ["City of Utrecht", "Gemeente Utrecht"]),
+    "NZ-WGN-WELLINGTN": ("Wellington (city)", ["Wellington City", "Wellington City Council"]),
+    "UK-SCT-GLASGOW": ("Glasgow", ["Glasgow", "Glasgow City Council"]),
 }
 
 # Codes as first written, before the ISO scheme (2026-12-16). Rows and files still carrying one are

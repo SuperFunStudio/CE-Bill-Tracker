@@ -480,3 +480,18 @@ A reader can't tell a Selangor state policy from a statute: both look like a law
 - `deep_dive_adapter_backlog.py` reports this tier from the new `jurisdiction` field.
 - Each wave's prod write gets its own yes, following the usual dry-run-first rule; nothing in this plan
   writes to prod.
+
+## Browser hand-off results (2026-12-16)
+
+Run from Claude Code through Claude in Chrome. Results per item: `tmp/subnational/chrome_results.json`.
+
+- **On prod, bills 131426-131448 (24 rows).** Every row is in scope and has a legal form.
+  - State tier: Hanoi, Bali, the NSW Waste Regulation 2014, Brasília Lei 6.322 and 6.864, Punjab 2023 regulations, Buenos Aires City Ley 1854, Prague x2, Auckland plan and bylaw, Wellington Region plan, Taipei waste-fee ordinance.
+  - City tier: Ghent, Copenhagen, Stockholm, London, Quezon City SP-2868 and SP-2876, Guelph, Ottawa, Hobart, Kamikatsu.
+- **Texts only a browser could get, or official scans,** are stored in `data/subnational/texts/` (seed kind `file`) and cite the official URL. The scans (Punjab, Quezon City) were transcribed with Claude.
+- **Still open:**
+  - NSW Act 2026 No 52: Chrome's multiple-download setting.
+  - About 14 cities to check: Glasgow, Amsterdam, Melbourne, Shenzhen, Surabaya, Tofino, Wellington bylaw, Freetown, Belo Horizonte, Helsinki, Barcelona, Utrecht x2, Vienna; Edmonton's PDF moved.
+- **Verdicts:** Montevideo's plan is a consultation draft. Regina's bylaw is not published online. Montréal's by-laws are only on a third-party site.
+- **Unreachable from this network:** Dubai, Tamil Nadu, Chaco, Zürich, Porto Alegre, Bogotá, ELIS, bruxelles.be, towardszerowaste.gov.sg.
+- **Blocked:** ACT (firewall) and the Belgian gazette (CAPTCHA). Not bypassed.

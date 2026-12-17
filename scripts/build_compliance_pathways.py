@@ -1099,6 +1099,8 @@ def build_pathway_eu(law, entities_by_slug):
 US_INSTRUMENT_FALLBACK = {
     "disposal_ban": ("monitor", "No producer registration. This law bans or restricts certain {mat} or their "
                                 "disposal; check which items it covers, who it binds and from when."),
+    "product_ban": ("monitor", "No producer registration. This law bans or restricts selling or handing out "
+                               "certain {mat}; check which items it covers, who it binds and from when."),
     "labeling": ("monitor", "No producer registration. This law sets labeling or marketing-claim rules for {mat}; "
                             "check your labels and claims against it."),
     "recycled_content": ("monitor", "This law sets recycled-content requirements for {mat}; check the minimums, "

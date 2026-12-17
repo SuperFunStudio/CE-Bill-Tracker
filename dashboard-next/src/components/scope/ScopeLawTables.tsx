@@ -236,6 +236,7 @@ const INSTRUMENT_ASK: Record<string, string> = {
   right_to_repair: 'Make parts, tools and repair information available',
   labeling: 'Mark materials, recyclability or disposal',
   disposal_ban: 'Keep it out of landfill and incineration',
+  product_ban: 'Stop selling or handing out the banned items',
   incentives: 'Grants, tax credits or purchasing preferences',
   organics_diversion: 'Divert organic waste',
   waste_shipment: 'Conditions on shipping waste across borders',

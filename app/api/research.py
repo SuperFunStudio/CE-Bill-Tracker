@@ -413,7 +413,7 @@ _INSTRUMENT_LABELS_DISPLAY = {
     "epr": "EPR", "right_to_repair": "Right to Repair", "deposit_return": "Deposit Return",
     "incentives": "Incentives", "labeling": "Labeling", "recycled_content": "Recycled Content",
     "preemption": "Preemption", "chemical_restriction": "Chemical Restriction",
-    "product_stewardship": "Product Stewardship", "disposal_ban": "Disposal Ban",
+    "product_stewardship": "Product Stewardship", "disposal_ban": "Disposal Ban", "product_ban": "Product Ban",
     "organics_diversion": "Organics Diversion", "other": "Other / Uncategorized",
 }
 

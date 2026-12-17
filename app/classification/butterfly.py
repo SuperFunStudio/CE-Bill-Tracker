@@ -38,6 +38,8 @@ INSTRUMENT_STEPS: dict[str, frozenset[str]] = {
     "content": frozenset({"recycled_content"}),
     "collect": frozenset({"epr", "product_stewardship"}),
     "leak": frozenset({"disposal_ban"}),
+    # A sale / single-use ban decides which products may be put on the market: Product manufacturer.
+    "design": frozenset({"product_ban"}),
     "parts": frozenset({"chemical_restriction"}),
     "service": frozenset({"labeling"}),
     "compost": frozenset({"organics_diversion"}),

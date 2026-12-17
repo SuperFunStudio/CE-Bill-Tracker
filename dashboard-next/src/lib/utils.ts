@@ -233,6 +233,7 @@ const INSTRUMENT_DISPLAY: Record<string, string> = {
   labeling: 'Labeling',
   preemption: 'Preemption',
   disposal_ban: 'Disposal Ban',
+  product_ban: 'Product Ban',
   organics_diversion: 'Organics Diversion',
   waste_shipment: 'Waste Shipment',
   other: 'Other',

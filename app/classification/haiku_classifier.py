@@ -18,7 +18,14 @@ HAIKU_MODEL = "claude-haiku-4-5-20251001"
 # EPR in the strict sense (e.g. CA SB-244 "Right to Repair Act").
 TRACKED_INSTRUMENTS = frozenset({
     "epr", "right_to_repair", "recycled_content", "deposit_return", "waste_shipment",
+    "product_ban", "disposal_ban",
 })
+# Bans count in scope on the tag alone (founder decision 2026-12-16): a ban decides what a producer may
+# sell into a market ("product_ban": single-use items, carry-out bags, foam foodware) or how a material
+# must be managed at end of life ("disposal_ban": landfill / incineration bans). It is circular-economy
+# law whether or not the market also has EPR. Anti-littering rules are NOT product bans (they forbid
+# dropping an item, not selling it) and stay out, as do waste collection, sorting and sanitation rules
+# that place no duty on producers and no end-of-life management requirement.
 # "waste_shipment" — transboundary / cross-border movement, import/export, and interjurisdictional
 # transfer of WASTE, SCRAP, and RECYCLABLE / SECONDARY materials for recovery, recycling, or disposal
 # (Basel/Waigani-style controls, hazardous-waste export-import regimes, e-scrap and scrap-metal trade).
@@ -162,7 +169,15 @@ dedicated decommissioning funds) — but only when a physical product or materia
 Two adjacent subjects are in scope ONLY through their circular-economy tie: material LEAKAGE into or \
 RECOVERY from waterways (microplastics, marine litter, biosolids / water reuse) and BIODIVERSITY as an \
 outcome of material or sourcing choices (deforestation-free sourcing, regenerative / nature-positive \
-outcomes) — never general water-quality or species-conservation law.\
+outcomes) — never general water-quality or species-conservation law. \
+MARKET-ACCESS RESTRICTIONS on products and packaging are in scope even with no producer-responsibility \
+scheme attached: bans, phase-outs or restrictions on making, selling, distributing or handing out \
+single-use items, carry-out / shopping bags, take-out foodware and food-service packaging, foam / \
+polystyrene, straws, cutlery and similar products, and mandatory charges on single-use items meant to cut \
+their use. They decide what a producer may put on the market, which is core circular-economy law. OUT of \
+scope: anti-littering rules (they forbid dropping an item, not selling it), and municipal waste \
+collection, sorting, street-cleaning or sanitation rules — unless they place obligations on producers \
+or govern end-of-life management of a product or material stream.\
 """
 
 USER_TEMPLATE = """\
@@ -181,7 +196,7 @@ Return this exact JSON structure:
   "is_ce_relevant": <true or false>,
   "confidence": <float 0.0-1.0>,
   "material_categories": <list from: ["plastic_packaging","paper_packaging","glass","metals","electronics","batteries","paint","carpet","mattresses","tires","vehicles","construction","furniture","used_oil","pharmaceuticals","solar_panels","textiles","organics","biobased","agriculture","hazardous_materials","water","biodiversity","other"]>,
-  "instrument_types": <list of one or more from: "epr","right_to_repair","recycled_content","deposit_return","incentives","labeling","chemical_restriction","preemption","disposal_ban","organics_diversion","waste_shipment","budget","other"; put the primary/most-central instrument FIRST. A law is often several at once (e.g. an EPR law with recycled-content + labeling mandates)>,
+  "instrument_types": <list of one or more from: "epr","right_to_repair","recycled_content","deposit_return","incentives","labeling","chemical_restriction","preemption","disposal_ban","product_ban","organics_diversion","waste_shipment","budget","other"; put the primary/most-central instrument FIRST. A law is often several at once (e.g. an EPR law with recycled-content + labeling mandates)>,
   "stance": <one of: "advances","weakens","neutral">,
   "urgency": <one of: "high","medium","low">,
   "reasoning": "<1 sentence max>",
@@ -204,7 +219,7 @@ Urgency guide: high = enrolled/passed/enacted or imminent deadline; medium = pas
 Missing text: if no text excerpt (and little/no description) is provided, classify from the TITLE.
 A title that is itself an unambiguous in-scope signal — it names extended producer responsibility or
 "producer responsibility", packaging/plastic reduction, recycled content, right to repair, a deposit
-return / bottle bill, single-use plastic restrictions, organics/compost diversion, upcycling or
+return / bottle bill, single-use plastic or carry-out bag restrictions, organics/compost diversion, upcycling or
 repurposing, by-products or food donation/recovery, or circular economy — is sufficient to set is_ce_relevant=true with confidence >= 0.6. Do NOT set
 is_ce_relevant=false or report low confidence MERELY because the full text is unavailable; only do so
 when the title/description themselves indicate the bill is out of scope.
@@ -248,11 +263,22 @@ circular-economy or biological-cycle outcome (recycling, reuse, repair, composti
 health, bio-based materials, an EPR/stewardship program), include "incentives" in instrument_types
 and set is_ce_relevant=true. A generic appropriation NOT tied to a circular-economy outcome is "budget".
 
+Product ban (market access): a ban, phase-out or restriction on MAKING, SELLING, DISTRIBUTING, IMPORTING
+or HANDING OUT a product or packaging — single-use plastics, carry-out / shopping bags (plastic or paper),
+foam / polystyrene foodware, straws, cutlery, cups and lids, take-out containers, microbeads, single-use
+hotel toiletries — set is_ce_relevant=true and put "product_ban" in instrument_types. Tag the material:
+bags, foodware and take-out packaging are "plastic_packaging" (and "paper_packaging" when paper items are
+covered). A mandatory charge or minimum price on such items (a bag charge) is in scope too: set
+is_ce_relevant=true and add "product_ban" only if the measure also bans or restricts the item. Do NOT use
+"product_ban" for an anti-littering rule (forbidding dropping or abandoning an item — out of scope) or a
+substance restriction in a product (PFAS, BPA → "chemical_restriction").
+
 Disposal ban vs organics diversion (two mechanism instruments, kept distinct):
   - "disposal_ban": the lever is a PROHIBITION on end-of-life disposal — a bill that bans or
     restricts sending specified materials to landfill or incineration to force diversion (e.g. an
     e-waste, battery, yard-waste, food-waste, or C&D landfill ban; "may not be disposed of in a
-    landfill"). The mechanism is the ban itself; tag the material separately.
+    landfill"). The mechanism is the ban itself; tag the material separately. A ban on SELLING or
+    HANDING OUT a product is "product_ban", not "disposal_ban".
   - "organics_diversion": the lever is a POSITIVE mandate to divert organic / food waste from
     disposal — mandatory source-separation or curbside organics collection, a commercial-generator
     organics-recycling requirement, an anaerobic-digestion / composting mandate, or a food-donation /

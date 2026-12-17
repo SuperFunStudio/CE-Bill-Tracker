@@ -61,7 +61,7 @@ export const BUTTERFLY_NODES: NodeSpec[] = [
 
 const BOXES: Array<{ y: number; title: string; step: ButterflyStepId | null; caption: string; icon: string }> = [
   { y: 46, title: 'Parts manufacturer', step: 'parts', caption: ' chemical restrictions', icon: 'factory' },
-  { y: 136, title: 'Product manufacturer', step: 'design', caption: ' design rules · eco-modulated fees', icon: 'package' },
+  { y: 136, title: 'Product manufacturer', step: 'design', caption: ' design rules · eco-modulated fees · product bans', icon: 'package' },
   { y: 226, title: 'Service provider', step: 'service', caption: ' labeling rules', icon: 'store' },
 ];
 

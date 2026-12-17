@@ -43,7 +43,7 @@ import { ChartDataTable } from '@/components/ui/ChartDataTable';
 // Mirror the page's INSTRUMENT_OPTIONS so this section can be sliced independently of the timeline.
 const INSTRUMENT_OPTIONS: Array<{ value: string | undefined; label: string }> = [
   { value: undefined, label: 'All instruments' },
-  ...['epr', 'deposit_return', 'right_to_repair', 'recycled_content', 'incentives', 'labeling', 'preemption', 'disposal_ban', 'organics_diversion', 'waste_shipment', 'other'].map(
+  ...['epr', 'deposit_return', 'right_to_repair', 'recycled_content', 'incentives', 'labeling', 'preemption', 'product_ban', 'disposal_ban', 'organics_diversion', 'waste_shipment', 'other'].map(
     (v) => ({ value: v, label: formatInstrumentType(v) }),
   ),
 ];

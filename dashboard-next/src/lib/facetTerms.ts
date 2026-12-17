@@ -102,7 +102,8 @@ const INSTRUMENT_TERMS: { value: string | string[]; label: string; terms: string
   { value: 'incentives', label: 'Incentives', terms: ['incentive', 'incentives', 'tax credit', 'tax credits', 'grant', 'grants', 'subsidy', 'subsidies', 'rebate', 'rebates', 'funding'] },
   { value: 'labeling', label: 'Labeling', terms: ['label', 'labels', 'labeling', 'labelling'] },
   { value: 'preemption', label: 'Preemption', terms: ['preemption', 'preempt', 'preemptive'] },
-  { value: 'disposal_ban', label: 'Disposal ban', terms: ['ban', 'bans', 'disposal ban', 'landfill ban', 'incineration ban'] },
+  { value: 'product_ban', label: 'Product ban', terms: ['ban', 'bans', 'product ban', 'single-use ban', 'bag ban', 'plastic bag ban', 'foam ban', 'straw ban', 'sale ban'] },
+  { value: 'disposal_ban', label: 'Disposal ban', terms: ['disposal ban', 'landfill ban', 'incineration ban'] },
   { value: 'organics_diversion', label: 'Organics diversion', terms: ['organics diversion', 'food waste diversion', 'diversion'] },
   { value: 'waste_shipment', label: 'Waste shipment', terms: ['waste shipment', 'waste shipments', 'transboundary', 'transfrontier', 'basel', 'waste export', 'waste import', 'waste trade', 'scrap export'] },
 ];

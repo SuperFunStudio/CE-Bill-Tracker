@@ -15,15 +15,15 @@ import asyncio
 import datetime
 import json
 import os
+import sys
 from pathlib import Path
 
 import asyncpg
 
 ROOT = Path(__file__).resolve().parents[1]
 TODAY = datetime.date.today().isoformat()
-REPOINT = [("compliance_deadlines", "bill_id"), ("producer_charge", "bill_id"), ("fee_program", "bill_id"),
-           ("user_watchlist", "bill_id"), ("litigation_cases", "related_law_id"), ("bill_outcome", "bill_id"),
-           ("bill_transposition", "bill_id")]
+sys.path.insert(0, str(ROOT))
+from app.ingestion.fold import REPOINT  # noqa: E402  (shared with sync_foreign's automatic folds)
 
 
 async def resolve(conn, spec):

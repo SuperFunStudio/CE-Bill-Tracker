@@ -86,6 +86,7 @@ function globeIdsForBill(b: BillSummary): string[] {
  *  conditions: not on a #updates link, not on Back/Forward, and a scope that isn't empty. */
 const HOME_FORWARD_PREPAINT = `(function(){try{
 if(location.pathname!=='/'||location.hash==='#updates')return;
+if(/[?&]bill=/.test(location.search)){document.documentElement.setAttribute('data-home-forward','');return;}
 var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
 if(n&&n.type==='back_forward')return;
 var s=JSON.parse(localStorage.getItem('scope:v1')||'null');
@@ -130,8 +131,15 @@ export default function HomePage() {
   // Read after mount (hydration-safe), before the scope is ready, so the forward below never fires first.
   const [toUpdates, setToUpdates] = useState(false);
   useEffect(() => { if (DOORS_LAYOUT && window.location.hash === '#updates') setToUpdates(true); }, []);
+  // A ?bill= link (every alert email's "Read the bill") opens that bill on /explore, scope or not: the
+  // landing has no bill panel, so a reader without saved products was left on the hero (2026-12-17).
+  const [billLink] = useState(() => DOORS_LAYOUT && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('bill'));
   const exploreOnly = DOORS_LAYOUT && !!pathname?.startsWith('/explore');
-  const forwarding = DOORS_LAYOUT && !exploreOnly && !cameBack && !toUpdates && (!scopeReady || !isEmptyScope(scope));
+  useEffect(() => {
+    if (!billLink || exploreOnly) return;
+    router.replace(`/explore/${window.location.search}${window.location.hash}`);
+  }, [billLink, exploreOnly, router]);
+  const forwarding = DOORS_LAYOUT && !exploreOnly && (billLink || (!cameBack && !toUpdates && (!scopeReady || !isEmptyScope(scope))));
   // Staying on the landing (no scope, Back/Forward, #updates): undo the pre-paint hide.
   useEffect(() => {
     if (DOORS_LAYOUT && !exploreOnly && scopeReady && !forwarding) document.documentElement.removeAttribute('data-home-forward');
@@ -536,7 +544,7 @@ export default function HomePage() {
   // crawler or AI tool reading the HTML gets the page (founder, 2026-12-12: it got nav and footer only).
   // A returning reader with saved products is forwarded; HOME_FORWARD_PREPAINT hides the landing for
   // them before it paints, so they don't see it flash on the way to their dashboard.
-  if (forwarding && scopeReady) return <div className="min-h-[60vh]" aria-busy="true" />;
+  if (forwarding && (scopeReady || billLink)) return <div className="min-h-[60vh]" aria-busy="true" />;
 
   // Doors layout: the landing is the hero, three questions, one sample and a short signup (review,
   // 2026-12-09). The laws table, its filters and the five-field form live on /explore and /about.

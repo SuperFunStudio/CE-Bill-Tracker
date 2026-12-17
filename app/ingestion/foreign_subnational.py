@@ -778,7 +778,7 @@ HANDOFF_CITY_SEEDS: dict[str, list[dict]] = {
         {"id": "wien-zirkulaeres-wien-2025", "sub": "AT-9", "kind": "pdf", "date": "2025-10-22",
          "url": "https://digital.wienbibliothek.at/download/pdf/5764126.pdf",
          "page": "https://www.wien.gv.at/spezial/kreislaufwirtschaft-strategie/",
-         "en": "Circular Vienna strategy (Zirkuläres Wien: Eine runde Sache), adopted by the City Council 22 Oct 2025"},
+         "en": "Circular Vienna Strategy (Zirkuläres Wien: Eine runde Sache), adopted by the City Council 22 Oct 2025"},
     ],
     "NL": [
         {"id": "utrecht-visie-circulair-2050", "sub": "NL-UT-UTRECHT", "kind": "pdf", "date": "2024-02-29",

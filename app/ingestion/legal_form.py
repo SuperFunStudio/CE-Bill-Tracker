@@ -41,7 +41,7 @@ _WORDS: list[tuple[str, re.Pattern]] = [
         r"Arrêté|Order|Orders|Besluit|Regeling|Reglamento|Regulamento|Rozporządzenie|Förordning|forskrift|"
         r"Notification|Notice|S\.?R\.?O\.?|G\.S\.R\.|S\.O\.\s*\d|Resolution|Resolución|Measures for|Standards for|"
         r"Enforcement Decree|Enforcement Rule|Executive Order|Ministerial Agreement|Uredba|Instruction|"
-        r"Circular(?=\s+(?:No\b|Nr\b|Letter\b|\(|\d))|Pergub|Governor Regulation|Legal Notice|Gazette Notice|Statutory Instrument|"
+        r"Circular(?=\s+(?:No\b|Nr\b|Letter\b|\(|\d+/))|Pergub|Governor Regulation|Legal Notice|Gazette Notice|Statutory Instrument|"
         r"GB \d{4,5}|Technical Regulation|Royal Decree|Government Decree|Provisions|"
         r"Procedures and Principles|besluit|NAE-[A-Z]+|NOM-\d+|By-law|Bylaw|O\. Reg|G\.O|Arrete|"
         r"Measure|Declaration|föreskrift\w*|Kungörelse|\w*förordning\w*|Ordenanza|Ordonnance|"
@@ -51,7 +51,8 @@ _WORDS: list[tuple[str, re.Pattern]] = [
         r"|\bEnvironment Protection \([^)]*\) Policy\b")),
     ("policy", re.compile(
         r"\b(Plan(?!-)|Plans|Strategy|Strategie|Stratégie|Estrategia|Roadmap|Programme|Program|Action Plan|"
-        r"Guiding Opinions|Opinions|Guidelines|Guidance|White Paper|Framework Programme)\b")),
+        r"Guiding Opinions|Opinions|Guidelines|Guidance|White Paper|Framework Programme|Vision|Visie|Policy Note|"
+        r"Beleidsnota|Implementation Agenda|Uitvoeringsagenda|Route Map)\b")),
 ]
 _TRAILING_INSTRUMENT = re.compile(r"\b(Regulations|Regulation|Order|Rules|Scheme)( \(\w+\))? \d{4}\s*$")
 # Chinese titles end in the document word, with no word boundaries: 条例/规定/办法 are regulations, a

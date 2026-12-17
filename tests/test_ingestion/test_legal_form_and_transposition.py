@@ -104,3 +104,16 @@ def test_state_seeds_carry_their_code():
     assert {s["sub"] for s in F.AT_SEED_LAWS if s.get("abfrage")} == {"AT-9", "AT-4"}
     for key in ("PK", "ID_STATES", "BR_STATES"):
         assert key in F.FOREIGN_CLIENTS
+
+
+def test_city_visions_agendas_and_route_maps_are_policy():
+    from app.ingestion.legal_form import legal_form_of
+    for title in ("Utrecht Circular 2050 vision (Visie Utrecht Circulair 2050)",
+                  "Utrecht Circular 2030 policy note (Beleidsnota Utrecht Circulair 2030)",
+                  "Amsterdam Circular Economy Implementation Agenda 2023-2026 (Uitvoeringsagenda)",
+                  "Circular Economy Route Map for Glasgow 2025-2030"):
+        assert legal_form_of(region="NL", state="NL-UT-UTRECHT", title=title) == "policy", title
+    assert legal_form_of(region="AT", state="AT-9", title="Circular Vienna Strategy (Zirkuläres Wien)") == "policy"
+    assert legal_form_of(region="CA", state="CA-AB-EDMONTON", title="Edmonton Charter Bylaw 20117") == "ordinance"
+    assert legal_form_of(region="AE", state="AE-AZ", title="Abu Dhabi Circular 4/2022 on single-use bags") == "regulation"
+    assert legal_form_of(region="NL", state="NL-NH-AMSTERDAM", title="Amsterdam Circular 2020-2025 Strategy") == "policy"

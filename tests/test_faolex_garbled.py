@@ -30,3 +30,25 @@ def test_thai_with_english_passes():
 def test_latin_country_not_script_checked():
     text = "Il produttore è tenuto a garantire la raccolta e il riciclaggio degli imballaggi. " * 30
     assert _garbled_reason(text, "IT") is None
+
+
+def test_title_dedup_matches_reworded_same_law():
+    from app.ingestion.foreign import _same_law_title, _title_key
+    assert _same_law_title(_title_key("Law on packaging management and packaging waste (North Macedonia)"),
+                           _title_key("Law on packaging and packaging waste management."))
+
+
+def test_title_dedup_keeps_distinct_laws():
+    from app.ingestion.foreign import _same_law_title, _title_key as k
+    assert not _same_law_title(k("Waste Action Plan 2020-2025"), k("Waste Action Plan 2026-2028"))
+    assert not _same_law_title(k("Law on waste management"), k("Law amending the Law on waste management"))
+    assert not _same_law_title(k("Law on batteries"), k("Regulation on batteries"))
+    assert not _same_law_title(k("Solid Waste and Public Cleansing Management Corporation Act, 2007 (Act No. 673)"),
+                               k("Solid Waste and Public Cleansing Management Act 2007 (Act 672)"))
+
+
+def test_classifier_text_mismatch_flag():
+    from app.classification.pipeline import _TEXT_MISMATCH_RE as r
+    assert r.search("the excerpt concerns defense-sector registration fees, not the experimental "
+                    "'Mangiaplastica' program referenced in the title.")
+    assert not r.search("Requires producers to register and report packaging placed on the market.")

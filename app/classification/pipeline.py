@@ -10,6 +10,18 @@ from app.classification.haiku_classifier import TRACKED_INSTRUMENTS, HaikuClassi
 from app.classification.keywords import KeywordFilter
 from app.classification.materials import normalize_materials
 from app.classification.sonnet_extractor import SonnetExtractor
+
+import re
+
+# A classifier summary/reasoning saying the text it read isn't the act in the title, e.g. "the excerpt
+# concerns defense-sector registration fees, not the experimental 'Mangiaplastica' program referenced in
+# the title". Seen on FAOLEX PDFs that hold a whole gazette issue.
+_TEXT_MISMATCH_RE = re.compile(
+    r"(?:excerpt|text|document|content)\b[^.]{0,120}\b(?:not|unrelated|does not|doesn't|instead)\b"
+    r"[^.]{0,120}\b(?:title|titled|referenced|named)\b"
+    r"|\bmismatch|\bdoes not match the title|\bunrelated to the title",
+    re.I,
+)
 from app.config import settings
 from app.ingestion.docket import is_docket_shell
 from app.ingestion.law_dates import ensure_status_date
@@ -194,7 +206,12 @@ class ClassificationPipeline:
                 rescued = True
 
             bill_obj.ce_relevant = haiku_in_scope or rescued
-            bill_obj.needs_review = rescued
+            # Also flag calls that shouldn't go live silently: a summary saying the text isn't the act
+            # named in the title (FAOLEX PDFs that are a whole gazette issue), or an unsure verdict on a
+            # foreign law. US bills are left as before so the review queue doesn't flood.
+            mismatch = bool(_TEXT_MISMATCH_RE.search(f"{hr.summary or ''} {hr.reasoning or ''}"))
+            unsure = hr.confidence < 0.5 and (bill_obj.region or "US") != "US"
+            bill_obj.needs_review = rescued or mismatch or unsure
             bill_obj.material_categories = normalize_materials(hr.material_categories)
             bill_obj.instrument_type = hr.instrument_type
             bill_obj.instrument_types = hr.instrument_types

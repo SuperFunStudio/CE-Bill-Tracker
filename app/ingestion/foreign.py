@@ -6476,6 +6476,29 @@ _LEGACY_PENDING = "active"
 _PENDING_STATUSES = {"introduced", "in_committee"}
 
 
+_TITLE_STOP = {"on", "of", "the", "and", "for", "in", "a", "an", "to", "regarding", "concerning",
+               "relating", "related", "no", "nr", "with", "its", "their", "by"}
+
+
+def _title_key(title: str) -> tuple[frozenset, frozenset]:
+    """(word tokens, number tokens) of a law title for near-duplicate matching. Drops a trailing
+    "(Country)" tag and function words; keeps instrument words (law/regulation/decree) and every number,
+    so a law and its implementing regulation, or two plans for different years, stay distinct."""
+    t = re.sub(r"\s*\([^)\d]*\)\s*\.?\s*$", "", (title or "").lower())  # a "(Country)" tag, never "(Act 672)"
+    toks = re.findall(r"[^\W\d_]+|\d+", t)
+    words = frozenset(w for w in toks if not w.isdigit() and w not in _TITLE_STOP and len(w) > 1)
+    nums = frozenset(w.lstrip("0") or "0" for w in toks if w.isdigit())
+    return words, nums
+
+
+def _same_law_title(a: tuple[frozenset, frozenset], b: tuple[frozenset, frozenset]) -> bool:
+    """Two titles name the same law: identical numbers and >= 85% word overlap (Jaccard)."""
+    (wa, na), (wb, nb) = a, b
+    if na != nb or not wa or not wb:
+        return False
+    return len(wa & wb) / len(wa | wb) >= 0.85
+
+
 async def sync_foreign(
     region: str,
     *,
@@ -6530,6 +6553,27 @@ async def sync_foreign(
                 )
             candidates = [(sid, lbl) for sid, lbl in candidates
                           if client.foreign_id_for(sid) not in existing]
+            # The same law can arrive under a second id (a FAOLEX companion seed for a law the national
+            # adapter, or an earlier FAOLEX record, already holds). Skip a labelled seed whose title
+            # matches a stored same-country title, rather than ingest and classify a duplicate. Only
+            # against stored rows: identical titles inside one FAOLEX list are usually distinct
+            # instruments (Bosnian entity laws, South African commodity levies), so they are all kept.
+            if candidates:
+                async with AsyncSessionLocal() as db:
+                    stored = [
+                        _title_key(t) for t in (
+                            await db.execute(select(Bill.title).where(Bill.region == client.region,
+                                                                      Bill.title.is_not(None)))
+                        ).scalars().all()
+                    ]
+                kept = []
+                for sid, lbl in candidates:
+                    key = _title_key(lbl) if lbl else None
+                    if key and any(_same_law_title(key, k) for k in stored):
+                        log.info("foreign_title_duplicate_skipped", region=region, id=sid, title=lbl[:120])
+                        continue
+                    kept.append((sid, lbl))
+                candidates = kept
         if max_laws is not None:
             candidates = candidates[:max_laws]
         # Bill-tracking sources: re-fetch every in-scope row whose outcome isn't final, whether or not

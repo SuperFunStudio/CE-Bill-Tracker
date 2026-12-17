@@ -6717,9 +6717,17 @@ async def sync_foreign(
                 res = await ClassificationPipeline().run(db, bills, skip_keyword_filter=True)
                 summary["classified"] += res.classified_haiku
         async with AsyncSessionLocal() as db:
-            # Tally on the client's DATA region (client_cls.region), not the registry key — they differ
-            # for code-layer adapters (key "FR_CODE" writes region="FR").
+            # "relevant": in scope among the rows THIS run classified. "relevant_total": every in-scope
+            # row the region now holds (it used to be reported as "relevant", which read as this run's
+            # yield: "35 relevant of 30 fetched"). Tally on the client's DATA region (client_cls.region),
+            # not the registry key — they differ for code-layer adapters (key "FR_CODE" writes "FR").
             summary["relevant"] = (
+                await db.execute(
+                    select(func.count()).select_from(Bill)
+                    .where(Bill.id.in_(to_classify), Bill.ce_relevant.is_(True))
+                )
+            ).scalar_one()
+            summary["relevant_total"] = (
                 await db.execute(
                     select(func.count()).select_from(Bill)
                     .where(Bill.region == client_cls.region, Bill.ce_relevant.is_(True))

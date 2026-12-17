@@ -39,7 +39,8 @@ async def _run(region: str, only_new: bool, classify: bool, max_laws: int | None
     print(
         f"Done. discovered={summary['discovered']} fetched={summary['fetched']} "
         f"skipped={summary['skipped']} ingested={summary['ingested']} "
-        f"classified={summary['classified']} {region}-relevant-total={summary['relevant']}"
+        f"classified={summary['classified']} in-scope={summary['relevant']} "
+        f"{region}-in-scope-total={summary.get('relevant_total')}"
     )
 
 

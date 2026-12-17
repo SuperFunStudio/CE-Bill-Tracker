@@ -31,13 +31,17 @@ KNOWN_FAILURES = {
               "seeded WARR Act 2001 (2026-12-16); needs the browser hand-off for the POEO (Waste) Regulation 2014 "
               "Part 8 and the PRCE Act 2021",
     "SI": "uradni-list.si client fails on an expired TLS certificate; PISRS not wired (wraps_dips, 2026-12-15)",
-    "CL": "Ley 21.368 seeded 2026-12-15, but LeyChile's consolidated text lacks the Ley 21.847 amendment and 21.847's idNorma is unknown (wraps_dips, 2026-12-15)",
+    "CL": "LeyChile answers HTTP 401 intermittently: Ley 21.794 and Ley 21.100 failed again on 2026-12-16 (seeded, "
+          "retried by the monthly refresh). Ley 21.847 is in via idNorma 1229890 (2026-12-16)",
     "TH": "FAOLEX has no copy of TIS 2948-2562 or the food-contact PFAS draft; ratchakitcha not wired (wraps_dips, 2026-12-15)",
     "IN": "FAOLEX lacks the FSSAI PFAS draft and Tamil Nadu G.O. 84; tnpcb.gov.in times out from outside India "
           "(2026-12-16), so G.O. 84 needs the browser hand-off",
-    "WS": "FAOLEX id sam84075 is the wrong Samoa law (wraps_dips, 2026-12-15)",
-    "CY": "Cyprus FAOLEX client: packaging law 32(I)/2002 (FAOLEX 52418) came back empty; cylaw.org behind Cloudflare (transit, 2026-12-14)",
-    "RO": "legislatie.just.ro geo-blocks non-RO IPs; FAOLEX copy predates later amendments (transit, 2026-12-14)",
+    "CY": "Cyprus FAOLEX client: packaging law 32(I)/2002 (FAOLEX 52418) came back empty, and 8 of 11 LEAP-pass "
+          "PDFs are legacy-font Greek the garbled-text guard skips (2026-12-16); cylaw.org behind Cloudflare",
+    "RO": "legislatie.just.ro geo-blocks non-RO IPs; FAOLEX copies predate later amendments (transit, 2026-12-14). "
+          "LEAP pass added 8 FAOLEX laws incl. packaging GD 349 and batteries GD 1057 (2026-12-16)",
+    "ZM": "AfricanLII search is behind a Cloudflare check and Zambia's law pages are blocked (2026-12-16); "
+          "needs a Laws.Africa API token",
     "KR": "KoreaLawGoKrClient runs on the public OC=test id; prod has no OC of its own",
 }
 

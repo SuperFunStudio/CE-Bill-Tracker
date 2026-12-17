@@ -50,8 +50,23 @@ _DATE_ACT = re.compile(
 _ABBR = re.compile(r"(?<![\w-])(?=[A-Za-z-]*[a-z])(?=(?:[a-z-]*[A-Z]){2})[A-Z][A-Za-z-]{1,14}(?:G|V|VO)(?![\w-])")
 
 
+# Gazette numbering: India's "G.S.R. 571(E)" / "S.O. 1234(E)", and "No. 65 of 2018" / "Act No 31 of 2021"
+# (same id as "65/2018").
+_GAZ = re.compile(r"\b(G\.?\s?S\.?\s?R|S\.?\s?O)\.?\s*(\d{1,5})\s*\(E\)", re.I)
+_GO = re.compile(r"\bG\.?\s?O\.?\s*\(\s*(?:Ms|Rt|D|P)\s*\)\.?\s*(?:No\.?)?\s*(\d{1,5})", re.I)  # Indian state orders
+_NO_OF = re.compile(r"\b(?:no\.?|n[ºo°]\.?|number)\s*(\d{1,5})\s+of\s+((?:19|20)\d{2})\b", re.I)
+# A FAOLEX record, however it is written: a PDF URL (".../docs/pdf/zam228997.pdf"), a LEX-FAOC id, or our
+# foreign_id ("ZM:faolex:228997").
+_FAOLEX = re.compile(r"(?:faolex\.fao\.org/docs/pdf/[a-z]{2,4}|LEX-FAOC|:faolex:)(\d{4,7})\b", re.I)
+
+
+def source_identifiers(text: str) -> set[str]:
+    """Record ids from a source URL or foreign_id (FAOLEX for now): a second way to match a cited law."""
+    return {f"FAOLEX:{m.group(1)}" for m in _FAOLEX.finditer(text or "")}
+
+
 def _norm(tok: str) -> str:
-    if tok.startswith("A:") or (tok.startswith("D") and tok.count("-") == 2):  # abbreviation / date id
+    if tok.startswith(("A:", "GSR:", "SO:", "GO:")) or (tok.startswith("D") and tok.count("-") == 2):  # abbreviation / gazette / date id
         return tok
     parts = re.split(r"[./-]", tok.upper())
     return "/".join(p.lstrip("0") or "0" if p.isdigit() else p for p in parts)
@@ -65,6 +80,9 @@ def law_identifiers(text: str) -> list[str]:
     for rx in (_SEP_NUM, _ROMAN_NUM):
         found += [(m.start(), m.group(0)) for m in rx.finditer(text) if not _DATE.match(m.group(0))]
     found += [(m.start(), "A:" + m.group(0).lower()) for m in _ABBR.finditer(text)]
+    found += [(m.start(), ("GSR:" if m.group(1).upper().startswith("G") else "SO:") + m.group(2)) for m in _GAZ.finditer(text)]
+    found += [(m.start(1), f"{m.group(1)}/{m.group(2)}") for m in _NO_OF.finditer(text)]
+    found += [(m.start(), f"GO:{m.group(1)}") for m in _GO.finditer(text)]
     for m in _DATE_ACT.finditer(text):
         month = _MONTH_OF.get(m.group(2).lower())
         if month:

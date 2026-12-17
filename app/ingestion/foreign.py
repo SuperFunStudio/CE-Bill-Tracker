@@ -1470,12 +1470,20 @@ class ChileLeychileClient(ForeignSourceClient):
         return [(s["id"], s["en"]) for s in CL_SEED_LAWS]
 
     async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
-        try:
-            r = await self.http.get(CL_API.format(id=source_id))
-            r.raise_for_status()
-        except httpx.HTTPError as e:
-            log.warning("cl_fetch_failed", id=source_id, error=str(e))
-            return None
+        # LeyChile sheds load with an intermittent 401 (a law that fails one request loads on another, the
+        # same minute; 2026-12-16), so back off and retry instead of dropping the law.
+        for attempt in range(5):
+            try:
+                r = await self.http.get(CL_API.format(id=source_id))
+                if r.status_code in (401, 429, 503) and attempt < 4:
+                    log.warning("cl_throttled", id=source_id, status=r.status_code, attempt=attempt + 1)
+                    await asyncio.sleep(8.0 * (attempt + 1))
+                    continue
+                r.raise_for_status()
+                break
+            except httpx.HTTPError as e:
+                log.warning("cl_fetch_failed", id=source_id, error=str(e))
+                return None
         dm = _CL_DEROGADO_RE.search(r.text)
         if dm and dm.group(1) != "no derogado":  # skip repealed norms
             log.warning("cl_derogado", id=source_id)

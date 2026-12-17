@@ -31,23 +31,20 @@ OUT = ROOT / "docs" / "deep-dive-adapter-backlog.md"
 
 # Clients a pass tried and that failed (keep this current; the reason goes in the table).
 KNOWN_FAILURES = {
-    "AU-ACT": "AustraliaActClient: legislation.act.gov.au answers HTTP 999 to scripts (transit, 2026-12-14); "
-              "also lacks a/2021-4 Plastic Reduction Act and its 2023 Circular Economy successor (wraps_dips, 2026-12-15)",
+    "AU-ACT": "legislation.act.gov.au's firewall blocks scripts (HTTP 999) and, from this network, a real browser too "
+              "(2026-12-16); FAOLEX/LEAP hold no copy of the Circular Economy Act 2023 (A2023-39), its Regulation "
+              "(SL2023-27), the Plastic Reduction Act 2021 or DI2020-256. Needs an Australian network or the PCO",
     "AU-NSW": "legislation.nsw.gov.au now answers 403 to every scripted request, curl_cffi included, even for the "
-              "seeded WARR Act 2001 (2026-12-16); needs the browser hand-off for the POEO (Waste) Regulation 2014 "
-              "Part 8 and the PRCE Act 2021",
-    "SI": "uradni-list.si client fails on an expired TLS certificate; PISRS not wired (wraps_dips, 2026-12-15)",
-    "CL": "LeyChile answers HTTP 401 intermittently: Ley 21.794 and Ley 21.100 failed again on 2026-12-16 (seeded, "
-          "retried by the monthly refresh). Ley 21.847 is in via idNorma 1229890 (2026-12-16)",
-    "TH": "FAOLEX has no copy of TIS 2948-2562 or the food-contact PFAS draft; ratchakitcha not wired (wraps_dips, 2026-12-15)",
-    "IN": "FAOLEX lacks the FSSAI PFAS draft and Tamil Nadu G.O. 84; tnpcb.gov.in times out from outside India "
-          "(2026-12-16), so G.O. 84 needs the browser hand-off",
-    "CY": "Cyprus FAOLEX client: packaging law 32(I)/2002 (FAOLEX 52418) came back empty, and 8 of 11 LEAP-pass "
-          "PDFs are legacy-font Greek the garbled-text guard skips (2026-12-16); cylaw.org behind Cloudflare",
-    "RO": "legislatie.just.ro geo-blocks non-RO IPs; FAOLEX copies predate later amendments (transit, 2026-12-14). "
-          "LEAP pass added 8 FAOLEX laws incl. packaging GD 349 and batteries GD 1057 (2026-12-16)",
-    "ZM": "AfricanLII search is behind a Cloudflare check and Zambia's law pages are blocked (2026-12-16); "
-          "needs a Laws.Africa API token",
+              "seeded WARR Act 2001 (2026-12-16); POEO (Waste) Regulation 2014 is in via the browser hand-off; the "
+              "PRCE Act 2021 and the 2025-26 acts are on the sub-national plan",
+    "SI": "uradni-list.si now fails TLS with a self-signed certificate in its chain (2026-12-16); the cited packaging "
+          "decree (2021) and WEEE regulation (2015) are in via FAOLEX, so only refreshes of that client are lost",
+    "TH": "FAOLEX has no copy of TIS 2948-2562 or the food-contact PFAS draft; ratchakitcha not wired (wraps_dips, 2026-12-15). "
+          "Most other cited items are drafts, cabinet resolutions or DNP park notices",
+    "CY": "cylaw.org's Cloudflare blocks scripts and, from this network, a real browser too (2026-12-16); ΚΔΠ 73/2015 "
+          "(WEEE) is not on FAOLEX/LEAP. 8 of 11 LEAP-pass FAOLEX PDFs are legacy-font Greek the garbled-text guard skips",
+    "RO": "legislatie.just.ro is unreachable from this network, browser included (2026-12-16); OUG 196/2005 "
+          "(Environment Fund) seeded from FAOLEX, OUG 5/2015 (WEEE) is not on FAOLEX/LEAP",
     "KR": "KoreaLawGoKrClient runs on the public OC=test id; prod has no OC of its own",
 }
 
@@ -71,7 +68,7 @@ value = collections.Counter()
 pain = collections.Counter()
 dives = collections.defaultdict(set)
 examples = collections.defaultdict(list)
-cites = collections.defaultdict(set)
+cites = collections.defaultdict(dict)   # jurisdiction -> {citation: cited URL}
 for f in sorted(SAVED.glob("*/research.json")):
     dive = f.parent.name
     for r in json.loads(f.read_text(encoding="utf-8")):
@@ -89,7 +86,7 @@ for f in sorted(SAVED.glob("*/research.json")):
         pain[k] += p
         for ru in r.get("rules") or []:
             if ru.get("source_kind") in ("law", "regulator") and ru.get("citation"):
-                cites[k].add(str(ru.get("citation")).strip())
+                cites[k].setdefault(str(ru.get("citation")).strip(), ru.get("url") or ru.get("source_url") or "")
                 if len(examples[k]) < 3:
                     c = str(ru.get("citation"))[:70]
                     if c not in examples[k]:
@@ -113,7 +110,7 @@ if PROD_DSN:
     import asyncio
     import asyncpg
     from app.ingestion.foreign import _same_law_title, _title_key
-    from app.ingestion.law_ids import own_identifiers, primary_identifier
+    from app.ingestion.law_ids import law_identifiers, own_identifiers, primary_identifier, source_identifiers
 
     async def _load():
         c = await asyncpg.connect(PROD_DSN)
@@ -126,14 +123,19 @@ if PROD_DSN:
     stored = collections.defaultdict(list)   # region -> [(kind, ids, title_key)]
     for r in asyncio.run(_load()):
         kind = "hand-added" if r["foreign_id"].startswith("dd:") else "covered"
-        ids = own_identifiers(r["title"] or "", r["bill_number"], r["foreign_id"].split(":", 2)[-1])
+        ids = (own_identifiers(r["title"] or "", r["bill_number"], r["foreign_id"].split(":", 2)[-1])
+               | source_identifiers(r["foreign_id"]))
         stored[r["region"]].append((kind, ids, _title_key(r["title"] or "")))
 
-    def _cover(k, cite):
+    def _cover(k, cite, url=""):
+        # The citation's own number, else the number in the cited URL's path ("vsebina/2021-01-1053"), plus
+        # any FAOLEX record the URL points at; the title only when there is no number at all.
         pid = primary_identifier(cite)
+        keys = {pid} if pid else set(law_identifiers(url.split("?")[0].rsplit("/", 2)[-2:] and "/".join(url.split("?")[0].rsplit("/", 2)[-2:]))[:1])
+        keys |= source_identifiers(url)
         best = "missing"
         for kind, ids, tkey in stored.get(k.split("-")[0], []):
-            hit = (pid in ids) if pid else _same_law_title(_title_key(cite), tkey)
+            hit = bool(keys & ids) if keys else _same_law_title(_title_key(cite), tkey)
             if hit:
                 if kind == "covered":
                     return "covered"
@@ -149,7 +151,7 @@ if PROD_DSN:
             lk = primary_identifier(c) or c.lower()
             if lk not in seen:
                 seen.add(lk)
-                cov[c] = _cover(k, c)
+                cov[c] = _cover(k, c, cs[c])
         coverage[k] = cov
 
 

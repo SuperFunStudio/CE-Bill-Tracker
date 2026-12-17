@@ -95,6 +95,7 @@ state-bill tracking. Pick the single closest match and AVOID "other" unless noth
     product or packaging (single-use plastics, carry-out bags, foam foodware, straws, microbeads). It
     decides what may be put on the market. Not an anti-littering rule, and not a chemical ban
     ("chemical_restriction").
+    A charge, levy or tax on such items with no ban is a financial lever, not a product_ban.
   - "organics_diversion": a positive mandate to divert organic/food waste from disposal —
     mandatory composting/source-separation, anaerobic digestion, or food-donation requirements.
   - "waste_shipment": the cross-border movement or trade of WASTE, SCRAP, or RECOVERED /

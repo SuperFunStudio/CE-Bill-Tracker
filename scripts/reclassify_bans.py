@@ -23,7 +23,8 @@ sys.path.insert(0, str(ROOT))
 
 import asyncpg  # noqa: E402
 
-from app.classification.haiku_classifier import TRACKED_INSTRUMENTS, HaikuClassifier  # noqa: E402
+from app.classification.haiku_classifier import (  # noqa: E402
+    TRACKED_INSTRUMENTS, HaikuClassifier, drop_ban_tag_for_charge_only)
 from app.classification.keywords import KeywordFilter  # noqa: E402
 from app.classification.materials import normalize_materials  # noqa: E402
 
@@ -80,7 +81,8 @@ async def main():
         async def run(r):
             hit = cache.get(str(r["id"]))
             if hit:
-                res = SimpleNamespace(**hit)
+                res = SimpleNamespace(**{**hit, "instrument_types": drop_ban_tag_for_charge_only(
+                    hit["instrument_types"], r["title"] or "", hit.get("reasoning", ""))})
             else:
                 async with sem:
                     out = await haiku.classify(

@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import dataclass, field
 
 import anthropic
@@ -258,7 +259,8 @@ actual policy lever in instrument_types (an organics diversion / mandatory-compo
 a financial lever → "incentives"; else "other").
 
 Incentives: when the bill's PRIMARY lever is financial — a tax credit / deduction / rebate, an
-appropriation / grant / funding program, or a public procurement / tender — and it funds a
+appropriation / grant / funding program, a public procurement / tender, or a mandatory charge / levy /
+tax on a product meant to discourage its use (a single-use bag or cup charge) — and it serves a
 circular-economy or biological-cycle outcome (recycling, reuse, repair, composting, soil
 health, bio-based materials, an EPR/stewardship program), include "incentives" in instrument_types
 and set is_ce_relevant=true. A generic appropriation NOT tied to a circular-economy outcome is "budget".
@@ -268,8 +270,12 @@ or HANDING OUT a product or packaging — single-use plastics, carry-out / shopp
 foam / polystyrene foodware, straws, cutlery, cups and lids, take-out containers, microbeads, single-use
 hotel toiletries — set is_ce_relevant=true and put "product_ban" in instrument_types. Tag the material:
 bags, foodware and take-out packaging are "plastic_packaging" (and "paper_packaging" when paper items are
-covered). A mandatory charge or minimum price on such items (a bag charge) is in scope too: set
-is_ce_relevant=true and add "product_ban" only if the measure also bans or restricts the item. Do NOT use
+covered). A mandatory CHARGE, levy, tax or minimum price on such items (a single-use bag charge, a cup
+levy) is in scope too, but it is a financial disincentive, not a ban: set is_ce_relevant=true and tag it
+"incentives". A charge does NOT restrict market access — the item can still be sold — so a charge,
+levy or tax ALONE is never "product_ban" (e.g. the UK Single Use Carrier Bags Charge, Ireland's plastic bag
+levy, a municipal packaging tax → ["incentives"] only). Add "product_ban" only when the same measure also
+bans, phases out or restricts the item (e.g. a thin-bag ban plus a charge on thicker bags). Do NOT use
 "product_ban" for an anti-littering rule (forbidding dropping or abandoning an item — out of scope) or a
 substance restriction in a product (PFAS, BPA → "chemical_restriction").
 
@@ -339,6 +345,26 @@ class HaikuResult:
     summary: str = ""
     instrument_types: list[str] = field(default_factory=list)  # full set, primary first
     raw_response: str = ""
+
+
+_CHARGE_WORDS = re.compile(
+    r"\b(charges?|levy|levies|tax(es)?|fees?|pric(e|es|ing)|paid use|surcharge|skatt|abgabe|steuer\w*|"
+    r"redevance|taxa|cobro|cobran[çc]a|tasa|contribui[çc][ãa]o|Ücret)\b", re.I)
+_BAN_WORDS = re.compile(
+    r"\b(bans?|banned|banning|prohibit\w*|prohibition|phase[- ]?outs?|phas(e|es|ing) out|forbid\w*|"
+    r"verbot\w*|interdi\w*|proibi\w*|prohib\w*|禁止)\b", re.I)
+
+
+def drop_ban_tag_for_charge_only(instruments: list[str], *texts: str) -> list[str]:
+    """A charge, levy or tax on a single-use item is a financial disincentive ("incentives"), not a
+    product ban: the item can still be sold. The model tends to add "product_ban" next to "incentives"
+    anyway, so when the title / reasoning describe a charge and name no ban, the ban tag is dropped."""
+    if "product_ban" not in instruments or "incentives" not in instruments:
+        return instruments
+    blob = " ".join(t for t in texts if t)
+    if _CHARGE_WORDS.search(blob) and not _BAN_WORDS.search(blob):
+        return [i for i in instruments if i != "product_ban"]
+    return instruments
 
 
 def _parse_instruments(data: dict) -> list[str]:
@@ -416,7 +442,7 @@ class HaikuClassifier:
         stance = str(data.get("stance", "neutral")).lower()
         if stance not in _VALID_STANCES:
             stance = "neutral"
-        instruments = _parse_instruments(data)
+        instruments = drop_ban_tag_for_charge_only(_parse_instruments(data), title, data.get("reasoning", ""))
         return HaikuResult(
             is_ce_relevant=data.get("is_ce_relevant", False),
             confidence=float(data.get("confidence", 0.0)),

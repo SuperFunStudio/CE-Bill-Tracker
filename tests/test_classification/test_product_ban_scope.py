@@ -27,3 +27,13 @@ def test_rescue_net_catches_bag_and_single_use_titles_in_several_languages():
                   "Interdiction des sacs en plastique à usage unique",
                   "Ordinance banning carry-out bags at retail stores"):
         assert kf.strong_signal(title), title
+
+
+def test_a_charge_alone_is_an_incentive_not_a_ban():
+    from app.classification.haiku_classifier import drop_ban_tag_for_charge_only as f
+    assert f(["incentives", "product_ban"], "Chicago Checkout Bag Tax", "Mandatory charge on checkout bags") == ["incentives"]
+    assert f(["incentives", "product_ban"], "The Single Use Carrier Bags Charge (Wales) Regulations 2010", "") == ["incentives"]
+    # a ban plus a charge keeps both
+    assert f(["product_ban", "incentives"], "Reduction of Checkout Bags", "Bans thin plastic bags and imposes a charge") == ["product_ban", "incentives"]
+    # no incentives tag: untouched
+    assert f(["product_ban"], "Plastic bag fee", "") == ["product_ban"]

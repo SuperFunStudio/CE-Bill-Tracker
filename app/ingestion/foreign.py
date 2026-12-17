@@ -39,6 +39,7 @@ import httpx
 import structlog
 
 from app.ingestion.scope_topics import discovery_terms as scope_terms, keep_regex as scope_keep
+from app.ingestion.law_ids import primary_identifier
 
 log = structlog.get_logger()
 
@@ -6607,7 +6608,18 @@ async def sync_foreign(
         CHECKPOINT = 25
         total = len(candidates)
         jur_ids: dict[str, int | None] = {}  # jurisdiction code -> node id, looked up once per code
+        adopted: set[int] = set()  # deep-dive rows this run took over (keep their verified classification)
         async with AsyncSessionLocal() as db:
+            # Laws a deep dive added by hand ("dd:<REGION>:<law number>") before any adapter carried them,
+            # keyed by law number. An adapter fetching the same law takes that row over (its text and id)
+            # instead of creating a duplicate beside it. Ambiguous numbers (two dd rows) are left alone.
+            dd_rows: dict[str, int | None] = {}
+            for bid, fid in (await db.execute(
+                    select(Bill.id, Bill.foreign_id).where(Bill.region == client.region,
+                                                           Bill.foreign_id.like("dd:%")))).all():
+                pid = primary_identifier(fid.split(":", 2)[-1])
+                if pid:
+                    dd_rows[pid] = None if pid in dd_rows else bid
             for idx, (source_id, english_label) in enumerate(candidates, 1):
                 law = await client.fetch(source_id, english_label)
                 if law is None:
@@ -6625,6 +6637,17 @@ async def sync_foreign(
                 if (bill is not None and state_code == law.region
                         and (bill.state or "").upper().startswith(law.region + "-")):
                     state_code = canonical_code(bill.state)
+                if bill is None and dd_rows:
+                    pid = primary_identifier(law.english_label or law.title or law.bill_number or "")
+                    dd_id = dd_rows.get(pid) if pid else None
+                    if dd_id is not None:
+                        bill = await db.get(Bill, dd_id)
+                        if bill is not None:
+                            log.info("foreign_adopted_deep_dive_row", region=region, bill_id=bill.id,
+                                     old_foreign_id=bill.foreign_id, foreign_id=law.foreign_id)
+                            bill.foreign_id = law.foreign_id
+                            adopted.add(bill.id)
+                            dd_rows.pop(pid, None)
                 is_new = bill is None
                 old_status = None if is_new else bill.status
                 if is_new:
@@ -6645,8 +6668,10 @@ async def sync_foreign(
                 # (scripts/normalize_titles.py) keeps that English title while the source still
                 # returns the same native one; otherwise every refresh reverted it.
                 fetched_title = law.english_label or law.title
-                if not (bill.title_native and bill.title_native == law.title and bill.title
-                        and bill.title != law.title and not law.english_label):
+                if bill.id in adopted and bill.title:
+                    pass  # keep the dive's checked title
+                elif not (bill.title_native and bill.title_native == law.title and bill.title
+                          and bill.title != law.title and not law.english_label):
                     bill.title = fetched_title
                 bill.description = law.summary
                 bill.status = law.status
@@ -6705,6 +6730,9 @@ async def sync_foreign(
     changed_set = set(changed)
     to_classify = changed if changed_only else [
         i for i in ingested if i not in refreshed_ids or i in changed_set]
+    # An adopted deep-dive row keeps the dive's verified classification; it gains the text, not a re-call.
+    to_classify = [i for i in to_classify if i not in adopted]
+    summary["adopted"] = len(adopted)
     summary["to_classify"] = len(to_classify)
     if classify and to_classify:
         chunk = max(1, settings.max_haiku_calls_per_run)

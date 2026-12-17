@@ -108,6 +108,8 @@ class FakeDB:
             await self.flush()
             bid = next(v for k, v in params.items() if k.startswith("bill_id"))
             return _Result([t for t in [FakeDB.texts.get(bid)] if t])
+        if "LIKE" in sql and "dd:%" in params.values():  # deep-dive rows an adapter may adopt: none here
+            return _Result([])
         if "LIKE" in sql:  # the tracks_status refresh query — apply its filters for real
             prefix = next(v for k, v in params.items() if k.startswith("foreign_id")).rstrip("%")
             final = next(v for k, v in params.items() if k.startswith("status"))

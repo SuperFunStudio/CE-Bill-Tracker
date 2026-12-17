@@ -10,8 +10,14 @@ and whether app/ingestion/foreign.py already has a client for it. The action is:
   fix     - a client that a pass reported as failing (KNOWN_FAILURES)
 US states are left out: their laws come in through LegiScan/OpenStates, not foreign.py.
 
-  venv/Scripts/python.exe scripts/deep_dive_adapter_backlog.py
+  venv/Scripts/python.exe scripts/deep_dive_adapter_backlog.py [--prod-dsn DSN]
+
+With --prod-dsn (or PROD_DSN), a coverage check matches every law the dives cited for a jurisdiction
+against production by law number (app/ingestion/law_ids.py), else by title: "covered" means an adapter row
+holds it (refreshed by ingestion); "hand-added" means only a deep-dive row (dd:) does. Scores then count only
+uncovered laws, and a jurisdiction whose cited laws are all covered drops out of "seeds" into its own list.
 """
+import os
 import collections, json, sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -65,6 +71,7 @@ value = collections.Counter()
 pain = collections.Counter()
 dives = collections.defaultdict(set)
 examples = collections.defaultdict(list)
+cites = collections.defaultdict(set)
 for f in sorted(SAVED.glob("*/research.json")):
     dive = f.parent.name
     for r in json.loads(f.read_text(encoding="utf-8")):
@@ -81,10 +88,12 @@ for f in sorted(SAVED.glob("*/research.json")):
         p += 1 if r.get("confidence") == "low" else 0
         pain[k] += p
         for ru in r.get("rules") or []:
-            if ru.get("source_kind") in ("law", "regulator") and ru.get("citation") and len(examples[k]) < 3:
-                c = str(ru.get("citation"))[:70]
-                if c not in examples[k]:
-                    examples[k].append(c)
+            if ru.get("source_kind") in ("law", "regulator") and ru.get("citation"):
+                cites[k].add(str(ru.get("citation")).strip())
+                if len(examples[k]) < 3:
+                    c = str(ru.get("citation"))[:70]
+                    if c not in examples[k]:
+                        examples[k].append(c)
 
 sources = json.loads((SAVED / "sources.json").read_text(encoding="utf-8"))
 
@@ -93,6 +102,62 @@ def portals(k):
     hosts = (sources.get(k) or {}).get("hosts") or {}
     law = [h for h, v in hosts.items() if v.get("kind") == "law" and "faolex" not in h]
     return ", ".join(law[:3]) or "—", any("faolex" in h for h in hosts)
+
+
+# Coverage check against production (optional): which cited laws a stored row already holds.
+PROD_DSN = os.environ.get("PROD_DSN")
+if "--prod-dsn" in sys.argv:
+    PROD_DSN = sys.argv[sys.argv.index("--prod-dsn") + 1]
+coverage: dict[str, dict[str, str]] = {}   # jurisdiction -> {citation: "covered" | "hand-added" | "missing"}
+if PROD_DSN:
+    import asyncio
+    import asyncpg
+    from app.ingestion.foreign import _same_law_title, _title_key
+    from app.ingestion.law_ids import own_identifiers, primary_identifier
+
+    async def _load():
+        c = await asyncpg.connect(PROD_DSN)
+        try:
+            return await c.fetch("select region, state, foreign_id, title, bill_number from bills "
+                                 "where region <> 'US' and foreign_id is not null")
+        finally:
+            await c.close()
+
+    stored = collections.defaultdict(list)   # region -> [(kind, ids, title_key)]
+    for r in asyncio.run(_load()):
+        kind = "hand-added" if r["foreign_id"].startswith("dd:") else "covered"
+        ids = own_identifiers(r["title"] or "", r["bill_number"], r["foreign_id"].split(":", 2)[-1])
+        stored[r["region"]].append((kind, ids, _title_key(r["title"] or "")))
+
+    def _cover(k, cite):
+        pid = primary_identifier(cite)
+        best = "missing"
+        for kind, ids, tkey in stored.get(k.split("-")[0], []):
+            hit = (pid in ids) if pid else _same_law_title(_title_key(cite), tkey)
+            if hit:
+                if kind == "covered":
+                    return "covered"
+                best = "hand-added"
+        return best
+
+    for k, cs in cites.items():
+        if k.startswith("US"):
+            continue
+        # One entry per law: citations of different articles of the same act share its number.
+        seen, cov = set(), {}
+        for c in sorted(cs, key=len):
+            lk = primary_identifier(c) or c.lower()
+            if lk not in seen:
+                seen.add(lk)
+                cov[c] = _cover(k, c)
+        coverage[k] = cov
+
+
+def uncovered_share(k):
+    cov = coverage.get(k)
+    if not cov:
+        return 1.0
+    return sum(1 for v in cov.values() if v != "covered") / len(cov)
 
 
 rows = []
@@ -105,10 +170,12 @@ for k in set(value) | set(pain):
     elif not cl:
         action = "build"
     elif pain[k]:
-        action = "seeds"
+        action = "covered" if coverage.get(k) and uncovered_share(k) == 0 else "seeds"
     else:
         continue          # a client exists and nothing ended unconfirmed
     score = value[k] * 2 + pain[k]
+    if action == "seeds" and coverage.get(k):
+        score = round(score * uncovered_share(k))   # count only laws production doesn't hold yet
     rows.append((action, score, k))
 
 names = {}
@@ -178,6 +245,11 @@ for action, title in (("fix", "Fix existing clients"), ("seeds", "Add seeds to e
         for _, s, k in rs:
             ex = "; ".join(examples[k]) or "—"
             if action == "seeds":
+                cov = coverage.get(k)
+                if cov:
+                    todo = [c[:70] for c, v in cov.items() if v != "covered"]
+                    ex = "; ".join(todo[:4]) + (f"; +{len(todo) - 4} more" if len(todo) > 4 else "")
+                    ex = f"{len(cov) - len(todo)} of {len(cov)} covered. To seed: {ex or '—'}"
                 lines.append(f"| {names.get(k, k)} ({k}) | {s} | {', '.join(sorted(dives[k])) or '—'} | {pain[k]} | "
                              f"{'; '.join(client_for(k))} | {ex} |")
             else:
@@ -185,6 +257,18 @@ for action, title in (("fix", "Fix existing clients"), ("seeds", "Add seeds to e
                 lines.append(f"| {names.get(k, k)} ({k}) | {s} | {', '.join(sorted(dives[k])) or '—'} | {pain[k]} | "
                              f"{po} | {'yes' if fa else '—'} | {ex} |")
     lines.append("")
+covered_rows = sorted((r for r in rows if r[0] == "covered"), key=lambda r: (-r[1], r[2]))
+if coverage:
+    n_all = sum(len(v) for v in coverage.values())
+    n_cov = sum(1 for v in coverage.values() for x in v.values() if x == "covered")
+    n_hand = sum(1 for v in coverage.values() for x in v.values() if x == "hand-added")
+    lines += ["## Coverage check against production", "",
+              f"Of {n_all} distinct laws the dives cited outside the US (grouped by law number), an adapter row holds {n_cov}; {n_hand} more exist only "
+              "as hand-added deep-dive rows (no refresh); the rest are missing. \"Seeds\" scores above count only "
+              "laws an adapter doesn't hold yet.", ""]
+    if covered_rows:
+        lines += [f"Every cited law now held by an adapter row (recheck on the next dive): "
+                  f"{', '.join(f'{names.get(k, k)} ({k})' for _, _, k in covered_rows)}.", ""]
 # State, province and city rules, from data/deep_dives/rule_jurisdictions.json (scripts/
 # deep_dive_rule_jurisdictions.py). Ranked the same way as countries: rules the dives needed there, and in
 # how many dives; "Node" says whether app/geo/jurisdictions.py can attach a law row to it yet.
@@ -209,4 +293,4 @@ if side.exists():
                      f"{sub_rules[c]} | {'yes' if c in codes else '—'} |")
     lines.append("")
 OUT.write_text("\n".join(l.replace("|", "/") if False else l for l in lines) + "\n", encoding="utf-8")
-print(OUT, {a: sum(1 for r in rows if r[0] == a) for a in ("fix", "seeds", "build")})
+print(OUT, {a: sum(1 for r in rows if r[0] == a) for a in ("fix", "seeds", "build", "covered")})

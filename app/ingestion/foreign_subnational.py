@@ -28,6 +28,7 @@ from __future__ import annotations
 import html as _html
 import json
 import re
+from pathlib import Path
 
 import httpx
 import structlog
@@ -45,6 +46,10 @@ from app.ingestion.foreign import (
 )
 
 log = structlog.get_logger()
+
+# Texts that only a browser could fetch (sites that block scripts) or that were transcribed from an
+# official scan: stored as plain text, cited by their official URL. See seed kind "file".
+TEXTS_DIR = Path(__file__).resolve().parents[2] / "data" / "subnational" / "texts"
 
 _GBA_TEXT_LINK = {
     kind: re.compile(rf'href="(/documentos/[^"]+)"[^>]*title="Ver texto {kind}"', re.I)
@@ -115,11 +120,19 @@ class StateSeedClient(FaolexSeedClient):
             return None
         url, kind = seed["url"], seed.get("kind", "pdf")
         title, date = english_label, seed.get("date")
-        resp = await self._get(url, seed.get("encoding"))
-        if resp is None:
-            return None
+        resp = None
+        if kind != "file":
+            resp = await self._get(url, seed.get("encoding"))
+            if resp is None:
+                return None
 
-        if kind == "pdf":
+        if kind == "file":
+            path = TEXTS_DIR / seed["file"]
+            if not path.exists():
+                log.warning("state_file_missing", region=self.region, id=source_id, file=seed["file"])
+                return None
+            raw = path.read_text(encoding="utf-8")
+        elif kind == "pdf":
             raw = self._pdf_or_none(resp, source_id)
         elif kind == "doc":
             raw = word_to_text(resp.content)
@@ -586,5 +599,156 @@ WAVE3_CITY_CLIENTS = {
     "CN_CITIES": ChinaCitiesClient,
 }
 
+# ==================================================================================================
+# Browser hand-off (2026-12-16): texts the deep dives cite that scripts could not reach. Pages found in
+# Claude in Chrome; where a script can fetch the official page it is a normal seed, otherwise the text
+# a browser downloaded (or a transcription of the official scan) is stored under data/subnational/texts
+# and cited by its official URL (kind "file").
+# ==================================================================================================
+
+_SINJ = "https://www.sinj.df.gov.br/sinj/Norma"
+HANDOFF_STATE_SEEDS: dict[str, list[dict]] = {
+    "VN": [
+        {"id": "hanoi-nq-22-2025", "sub": "VN-HN", "kind": "file", "file": "hanoi-nq-22-2025.txt",
+         "date": "2025-07-10",
+         "url": ("https://vbpl.vn/van-ban/chi-tiet/nghi-quyet-so-22-2025-nq-hdnd-quy-dinh-bien-phap-giam-"
+                 "phat-thai-nhua-tren-dia-ban-thanh-pho-ha-noi-thuc-hien-diem-d-khoan-2-dieu-28-luat-thu-do--179923"),
+         "en": "Hanoi People's Council Resolution 22/2025/NQ-HĐND on measures to reduce plastic emissions"},
+    ],
+    "ID": [
+        {"id": "bali-pergub-97-2018", "sub": "ID-BA", "kind": "file", "file": "bali-pergub-97-2018.txt",
+         "url": "https://jdih.baliprov.go.id/dokumen-hukum/10221d1e-ba32-4bc1-8ad9-04a45b2948ee",
+         "en": "Bali Governor Regulation (Pergub) 97/2018 on limiting single-use plastic waste"},
+    ],
+    "AU": [
+        {"id": "nsw-poeo-waste-reg-2014", "sub": "AU-NSW", "kind": "file", "file": "nsw-poeo-waste-reg-2014.txt",
+         "url": "https://legislation.nsw.gov.au/view/html/inforce/current/sl-2014-0666",
+         "en": "Protection of the Environment Operations (Waste) Regulation 2014 (NSW), current version"},
+    ],
+    "BR": [
+        {"id": "df-lei-6322-2019", "sub": "BR-DF", "kind": "html", "date": "2019-07-10",
+         "start": "LEI Nº 6", "end": "Este texto não substitui",
+         "url": f"{_SINJ}/271fddce0c8541afbb212a432b10949b/Lei_6322_10_07_2019.html",
+         "en": "Federal District Lei 6.322/2019 banning plastic bags (compiled text, as amended)"},
+        {"id": "df-lei-6864-2021", "sub": "BR-DF", "kind": "html", "date": "2021-06-21",
+         "start": "LEI Nº 6", "end": "Este texto não substitui",
+         "url": f"{_SINJ}/a4313b0b9d6047c29dcc521ed26e233c/Lei_6864_21_06_2021.html",
+         "en": "Federal District Lei 6.864/2021 amending Lei 6.322/2019 on plastic bags"},
+    ],
+    "PK": [
+        {"id": "punjab-sup-regulations-2023", "sub": "PK-PB", "kind": "file",
+         "file": "punjab-sup-regulations-2023.txt", "date": "2023-06-06",
+         "url": "https://epd.punjab.gov.pk/system/files/Plastic%20Regulations-2023.pdf",
+         "en": "Punjab Environmental Protection (Production and Consumption of Single-Use Plastic Products) "
+               "Regulations 2023 (transcribed from the official gazette scan)"},
+    ],
+}
+
+CA_CITIES_SEED.extend([
+    {"id": "guelph-sui-bylaw-2024-20938", "sub": "CA-ON-GUELPH", "kind": "file",
+     "file": "guelph-sui-bylaw-2024-20938.txt",
+     "url": "https://guelph.ca/wp-content/uploads/SUI_By-law_Number_28202429_-_20938_28office_consolidated29_2025.pdf",
+     "en": "Guelph Single-Use Items By-law (2024)-20938, office consolidation (amended by (2025)-21033)"},
+    {"id": "ottawa-bylaw-2024-453", "sub": "CA-ON-OTTAWA", "kind": "html",
+     "start": "Amendments This is a consolidation", "end": "Contact us Online",
+     "url": ("https://ottawa.ca/en/living-ottawa/laws-licences-and-permits/laws/laws-z/"
+             "solid-waste-services-law-no-2024-453"),
+     "en": "Ottawa Solid Waste Services By-law No. 2024-453 (consolidated)"},
+])
+AU_CITIES_SEED.append(
+    {"id": "hobart-single-use-plastics-bylaw", "sub": "AU-TAS-HOBART", "kind": "file",
+     "file": "hobart-single-use-plastics-bylaw.txt", "date": "2020-04-08",
+     "url": "https://www.hobartcity.com.au/Business/Food-businesses/Single-Use-Plastics-By-Law-Information",
+     "en": "Hobart City Council Single-Use Plastics By-law No. 1 of 2020 (in force 1 Jul 2021)"})
+JP_CITIES_SEED.append(
+    {"id": "kamikatsu-zero-waste-fund-jorei", "sub": "JP-36-KAMIKATSU", "kind": "html", "date": "2004-12-24",
+     "start": "○上勝町", "end": "条項目次",
+     "url": "https://www.kamikatsu.jp/reiki/reiki_honbun/o007RG00000360.html",
+     "en": "Kamikatsu Zero Waste Promotion Fund Ordinance (Ordinance No. 17 of 2004, as amended)"})
+AR_PROVINCES_SEED.append(
+    {"id": "c-ley-1854", "sub": "AR-C", "kind": "html",
+     "start": "sanciona con fuerza de Ley", "end": "Relaciones Tipo de relación",
+     "url": "https://boletinoficial.buenosaires.gob.ar/normativaba/norma/81508",
+     "en": "Buenos Aires City Ley 1.854: integrated urban solid waste management (Basura Cero)"})
+
+HANDOFF_CITY_SEEDS: dict[str, list[dict]] = {
+    "BE": [
+        {"id": "gent-klimaatplan-2020-2025", "sub": "BE-VLG-GENT", "kind": "file",
+         "file": "gent-klimaatplan-2020-2025.txt",
+         "url": "https://stad.gent/sites/default/files/media/documents/Klimaatplan%20Gent%202020-2025.pdf",
+         "en": "Ghent Climate Plan 2020-2025 (circular economy theme)"},
+    ],
+    # Prague is a city-region (ISO CZ-10), so it sits in the state tier like Vienna.
+    "CZ": [
+        {"id": "praha-akcni-plan-2023-2025", "sub": "CZ-10", "kind": "file", "file": "praha-akcni-plan-2023-2025.txt",
+         "url": "https://praha.eu/documents/d/klima/akcni-plan-2023-2025-strategie-cirkularni-praha-2030",
+         "en": "Prague Action Plan 2023-2025 for the Circular Prague 2030 strategy"},
+        {"id": "praha-circular-prague-2030", "sub": "CZ-10", "kind": "file", "file": "praha-circular-prague-2030.txt",
+         "url": "https://praha.eu/documents/d/climate/circular-prague-2030-eng",
+         "en": "Prague Strategy for Transition to a Circular Economy (Circular Prague 2030)"},
+    ],
+    "DK": [
+        {"id": "copenhagen-ressource-affaldsstrategi-2030", "sub": "DK-84-COPENHAGEN", "kind": "pdf",
+         "url": ("https://www.kk.dk/sites/default/files/agenda/00e7589f-bdae-42f3-bc2d-b345b13103e8/"
+                 "ae0f7b23-6ca2-4be3-9f40-1f625db355b3-bilag-2.pdf"),
+         "page": ("https://www.kk.dk/dagsordener-og-referater/Borgerrepr%C3%A6sentationen/"
+                  "m%C3%B8de-07112024/referat/punkt-11"),
+         "en": "Copenhagen Resource and Waste Strategy 2030 (Ressource- og Affaldsstrategi 2030)"},
+    ],
+    # Auckland Council governs the whole Auckland region (ISO NZ-AUK); the Wellington plan is regional.
+    # Auckland's server answers the client's Accept header with 406, so its two texts are stored.
+    "NZ": [
+        {"id": "auckland-wmmp-2018", "sub": "NZ-AUK", "kind": "file", "file": "auckland-wmmp-2018.txt",
+         "url": ("https://www.aucklandcouncil.govt.nz/content/dam/ac/docs/plans-projects-policies-reports-bylaws/"
+                 "misc/auckland-waste-management-minimisation-plan.pdf"),
+         "en": "Auckland Waste Management and Minimisation Plan 2018 (amended 2022)"},
+        {"id": "auckland-wmm-bylaw-2019", "sub": "NZ-AUK", "kind": "file", "file": "auckland-wmm-bylaw-2019.txt",
+         "url": "https://www.aucklandcouncil.govt.nz/content/dam/ac/docs/bylaws/waste-management-minimisation-bylaw-2019.pdf",
+         "en": "Auckland Council Waste Management and Minimisation Bylaw 2019 (as at 18 Dec 2023)"},
+        {"id": "wellington-region-wmmp-2023-2029", "sub": "NZ-WGN", "kind": "pdf",
+         "url": ("https://wellington.govt.nz/-/media/your-council/plans-policies-and-bylaws/plans-and-policies/"
+                 "a-to-z/wastemgmt/files/waste-plan-2023-2029.pdf"),
+         "page": ("https://wellington.govt.nz/your-council/plans-policies-and-bylaws/policies/"
+                  "waste-management-and-minimisation-plan"),
+         "en": "Wellington Region Waste Management and Minimisation Plan 2023-2029"},
+    ],
+    # Taipei is a special municipality (ISO TW-TPE).
+    "TW": [
+        {"id": "taipei-waste-fee-ordinance", "sub": "TW-TPE", "kind": "html", "start": "第 1 條", "end": "本月造訪人次",
+         "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL020222",
+         "en": "Taipei City Self-Governance Ordinance on Collection of General Waste Removal and Treatment Fees "
+               "(pay-per-bag)"},
+    ],
+    "SE": [
+        {"id": "stockholm-avfallsplan-2025-2030", "sub": "SE-AB-STOCKHOLM", "kind": "pdf",
+         "url": "https://www.stockholmvattenochavfall.se/globalassets/pdfer/riktlinjer/avfallsplan.pdf",
+         "page": "https://start.stockholm/om-stockholms-stad/sa-arbetar-staden/avfall-och-atervinning/",
+         "en": "Waste Plan for Stockholm 2025-2030 (Avfallsplan för Stockholm)"},
+    ],
+    "UK": [
+        {"id": "london-plan-2021", "sub": "UK-ENG-LONDON", "kind": "pdf", "date": "2021-03-02",
+         "url": "https://www.london.gov.uk/sites/default/files/the_london_plan_2021.pdf",
+         "en": "The London Plan 2021 (Policy SI 7: reducing waste and supporting the circular economy)"},
+    ],
+    "PH": [
+        {"id": "quezon-sp-2868-2019", "sub": "PH-00-QUEZONCITY", "kind": "file", "file": "quezon-sp-2868-2019.txt",
+         "url": "https://quezoncity.gov.ph/wp-content/uploads/2020/11/SP-2868-S-2019.pdf",
+         "en": "Quezon City Ordinance SP-2868, S-2019: total ban on plastic bag distribution and the Green Fund "
+               "(transcribed from the official scan)"},
+        {"id": "quezon-sp-2876-2019", "sub": "PH-00-QUEZONCITY", "kind": "file", "file": "quezon-sp-2876-2019.txt",
+         "url": "https://quezoncity.gov.ph/wp-content/uploads/2020/11/SP-2876-S-2019.pdf",
+         "en": "Quezon City Ordinance SP-2876, S-2019: no single-use plastics or disposables for dine-in in "
+               "hotels and restaurants (transcribed from the official scan)"},
+    ],
+}
+
+HANDOFF_CLIENTS: dict[str, type[StateSeedClient]] = {}
+for _region, _seeds in HANDOFF_STATE_SEEDS.items():
+    HANDOFF_CLIENTS[f"{_region}_HANDOFF"] = type(f"{_region.title()}HandoffClient", (StateSeedClient,),
+                                                 {"region": _region, "source": "gov", "seeds": _seeds})
+for _region, _seeds in HANDOFF_CITY_SEEDS.items():
+    HANDOFF_CLIENTS[f"{_region}_CITIES"] = _city_client(f"{_region.title()}CitiesClient", _region, _seeds)
+
 FOREIGN_CLIENTS.update(WAVE2_CLIENTS)
+FOREIGN_CLIENTS.update(HANDOFF_CLIENTS)
 FOREIGN_CLIENTS.update(WAVE3_CITY_CLIENTS)

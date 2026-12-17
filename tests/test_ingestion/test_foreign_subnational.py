@@ -94,3 +94,37 @@ def test_city_seeds_land_on_a_city_or_city_state_node():
             assert seed["url"].startswith(("https://", *HTTP_ONLY_HOSTS)), (key, seed["id"])
     assert issubclass(ChinaCitiesClient, foreign.ChinaFlkClient)
     assert all(s["sub"] in SUBNATIONAL for s in CN_CITIES_SEED)
+
+
+def test_handoff_seeds_land_on_their_node_and_files_exist():
+    # Browser hand-off: every seed is registered, sits on a state or city node, and a "file" seed's
+    # stored text is in data/subnational/texts (cited by its official https URL).
+    from app.geo.jurisdictions import MUNICIPALITIES
+    from app.ingestion.foreign_subnational import HANDOFF_CLIENTS, TEXTS_DIR
+    assert HANDOFF_CLIENTS
+    for key, cls in HANDOFF_CLIENTS.items():
+        assert foreign.FOREIGN_CLIENTS[key] is cls
+        for seed in cls.seeds:
+            sub = seed["sub"]
+            assert sub in MUNICIPALITIES or sub in SUBNATIONAL, (key, seed["id"])
+            assert jurisdiction_code(cls.region, sub) == sub
+            assert seed["url"].startswith("https://"), (key, seed["id"])
+            if seed.get("kind") == "file":
+                assert (TEXTS_DIR / seed["file"]).stat().st_size > 1000, seed["file"]
+
+
+@pytest.mark.asyncio
+async def test_file_seed_reads_the_stored_text_without_fetching():
+    from app.ingestion.foreign_subnational import HANDOFF_CLIENTS
+    cls = HANDOFF_CLIENTS["VN_HANDOFF"]
+    async with cls() as client:
+        law = await client.fetch("hanoi-nq-22-2025", "Hanoi resolution")
+    assert law is not None and law.subnational == "VN-HN"
+    assert "22/2025/NQ-HĐND" in law.full_text
+    assert law.source_url.startswith("https://vbpl.vn/")
+
+
+def test_new_states_do_not_capture_other_countries_names():
+    # Pakistan's Punjab must not take India's "Punjab"; Brazil's Federal District not Mexico's old DF.
+    assert "Punjab" not in SUBNATIONAL["PK-PB"][1]
+    assert "Distrito Federal" not in SUBNATIONAL["BR-DF"][1]

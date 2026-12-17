@@ -223,6 +223,17 @@ SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
     "UK-SCT": ("Scotland", ["Scotland", "Scottish"]),
     "UK-WLS": ("Wales", ["Wales", "Welsh"]),
     "VN-HN": ("Hanoi", ["Hanoi", "Hà Nội", "Ha Noi"]),
+    "BR-DF": ("Federal District (Brazil)", ["Federal District of Brazil", "Distrito Federal (Brasil)", "Brasília Federal District"]),
+    "CZ-10": ("Prague", ["Prague", "Praha", "Hlavní město Praha"]),
+    "DK-84": ("Capital Region of Denmark", ["Capital Region of Denmark", "Region Hovedstaden"]),
+    "ID-BA": ("Bali", ["Bali Province", "Provinsi Bali"]),
+    "JP-36": ("Tokushima Prefecture", ["Tokushima Prefecture"]),
+    "NZ-AUK": ("Auckland", ["Auckland", "Auckland Council", "Tāmaki Makaurau"]),
+    "NZ-WGN": ("Wellington Region", ["Wellington Region", "Greater Wellington"]),
+    "PH-00": ("Metro Manila (NCR)", ["Metro Manila", "National Capital Region"]),
+    "PK-PB": ("Punjab (Pakistan)", ["Punjab, Pakistan", "Punjab Province (Pakistan)"]),
+    "SE-AB": ("Stockholm County", ["Stockholm County", "Stockholms län"]),
+    "TW-TPE": ("Taipei", ["Taipei", "Taipei City"]),
 }
 
 # Cities outside the US, keyed "<subdivision code>-<CITY>" (letters only, no separator inside the city
@@ -246,6 +257,15 @@ MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
     "FR-IDF-PARIS": ("Paris", ["Paris", "Ville de Paris"]),
     "JP-26-KYOTO": ("Kyoto (city)", ["Kyoto", "Kyoto City"]),
     "MX-JAL-ZAPOPAN": ("Zapopan", ["Zapopan"]),
+    "AU-TAS-HOBART": ("Hobart", ["Hobart", "City of Hobart"]),
+    "BE-VLG-GENT": ("Ghent", ["Ghent", "Gent", "Stad Gent"]),
+    "CA-ON-GUELPH": ("Guelph", ["Guelph", "City of Guelph"]),
+    "CA-ON-OTTAWA": ("Ottawa", ["City of Ottawa"]),
+    "DK-84-COPENHAGEN": ("Copenhagen", ["Copenhagen", "København", "Københavns Kommune"]),
+    "JP-36-KAMIKATSU": ("Kamikatsu", ["Kamikatsu", "Kamikatsu Town"]),
+    "PH-00-QUEZONCITY": ("Quezon City", ["Quezon City"]),
+    "SE-AB-STOCKHOLM": ("Stockholm (city)", ["City of Stockholm", "Stockholms stad"]),
+    "UK-ENG-LONDON": ("London", ["Greater London", "Greater London Authority", "City of London"]),
 }
 
 # Codes as first written, before the ISO scheme (2026-12-16). Rows and files still carrying one are

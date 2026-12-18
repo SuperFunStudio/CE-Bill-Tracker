@@ -20,6 +20,7 @@ from app.deadline_titles import (
     place_name,
 )
 from app.database import get_db
+from app.utils.source_terms import withheld_by
 from app.geo.jurisdictions import CITY_STATES, US_STATES, canonical_code, tier_clause, tier_of
 from app.models import (
     Bill,
@@ -359,7 +360,9 @@ async def search_bills(
         hit = BillSearchHit.model_validate(row.Bill)
         hit.litigation_case_count = row.case_count
         hit.max_preemption_risk = row.max_risk
-        hit.snippets = [s.strip() for s in (row.headline or "").split(_FRAG_SEP) if s.strip()]
+        # No quoted snippets from publishers whose terms forbid republishing (app/utils/source_terms.py).
+        hit.snippets = ([] if withheld_by(row.Bill.foreign_id, row.Bill.source_url) else
+                        [s.strip() for s in (row.headline or "").split(_FRAG_SEP) if s.strip()])
         hit.text_indexed = True
         hits.append(hit)
     return hits
@@ -952,13 +955,17 @@ async def get_bill_text(bill_id: int, db: AsyncSession = Depends(get_db)):
     ingested this bill's text yet, so the modal falls back to its source link rather than an empty box."""
     row = (
         await db.execute(
-            select(BillText.text, BillText.char_len, BillText.source).where(
-                BillText.bill_id == bill_id
-            )
+            select(BillText.text, BillText.char_len, BillText.source, Bill.foreign_id, Bill.source_url)
+            .join(Bill, Bill.id == BillText.bill_id)
+            .where(BillText.bill_id == bill_id)
         )
     ).first()
     if row is None:
         return BillFullText(bill_id=bill_id)
+    publisher = withheld_by(row.foreign_id, row.source_url)
+    if publisher and row.text:
+        # Kept for our own analysis, not republished: the publisher's terms forbid it (/data-license).
+        return BillFullText(bill_id=bill_id, source=row.source, withheld_by=publisher)
     return BillFullText(bill_id=bill_id, text=row.text, char_len=row.char_len, source=row.source)
 
 

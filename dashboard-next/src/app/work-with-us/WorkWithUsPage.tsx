@@ -137,9 +137,9 @@ export default function WorkWithUsPage() {
       {/* No client work or case studies until the client approves, after the project ends
           (founder, 2026-12-08); a new framing for the kinds of projects comes later. */}
 
-      {/* ── Data licensing — a different buyer (a platform, not a brand), so a quiet strip at the foot ── */}
+      {/* ── Bulk data — a different buyer (a platform, not a brand), so a quiet strip at the foot ── */}
       <section
-        aria-label="Data licensing"
+        aria-label="Bulk data"
         className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="max-w-2xl">
@@ -148,7 +148,7 @@ export default function WorkWithUsPage() {
         </div>
         <button
           onClick={() => open({
-            plan: 'api', label: 'Data licensing', heading: 'License the Atlas corpus',
+            plan: 'api', label: 'Bulk data', heading: 'Bulk access to the Atlas data',
             source: 'pricing_data', engagement: false,
           })}
           className="shrink-0 rounded-lg border border-action bg-action-tint px-5 py-2.5 text-sm font-medium text-action hover:opacity-90 transition-opacity"

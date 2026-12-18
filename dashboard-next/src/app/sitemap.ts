@@ -28,6 +28,7 @@ const STATIC_PATHS = [
   '/label/',
   '/ask/',
   '/terms/',
+  '/data-license/',
   '/privacy/',
 ];
 

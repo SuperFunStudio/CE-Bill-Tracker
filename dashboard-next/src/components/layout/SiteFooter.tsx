@@ -26,6 +26,7 @@ export function SiteFooter() {
           <Link href="/work-with-us" className="transition-colors hover:text-ink">Work with us</Link>
           <Link href="/faq" className="transition-colors hover:text-ink">FAQ</Link>
           <Link href="/methodology" className="transition-colors hover:text-ink">Methodology</Link>
+          <Link href="/data-license" className="transition-colors hover:text-ink">Data license</Link>
           <Link href="/terms" className="transition-colors hover:text-ink">Terms</Link>
           <Link href="/privacy" className="transition-colors hover:text-ink">Privacy</Link>
         </nav>

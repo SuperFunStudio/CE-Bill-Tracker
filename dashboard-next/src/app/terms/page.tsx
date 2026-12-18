@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 // NOTE FOR REVIEW (Kenny): have counsel review before treating this as final, but the entity,
 // governing-law state, and effective year below are confirmed.
 const EFFECTIVE_DATE = '2024';
+// Section 7 now grants CC BY 4.0 on our data layer (founder, 2026-12-18).
+const LAST_UPDATED = 'December 18, 2026';
 const ENTITY = 'SUPERFUN STUDIO LLC ("we," "us," or "the Company")';
 const GOVERNING_STATE = 'New York';
 
@@ -34,7 +36,7 @@ export default function TermsPage() {
         subtitle="The agreement between you and Atlas Circular."
       />
 
-      <p className="text-ink-subtle text-sm">Effective date: {EFFECTIVE_DATE}</p>
+      <p className="text-ink-subtle text-sm">Effective date: {EFFECTIVE_DATE}. Last updated: {LAST_UPDATED}.</p>
 
       <p className="text-ink-muted leading-relaxed">
         These Terms of Service (the &quot;Terms&quot;) govern your access to and use of Atlas
@@ -48,9 +50,10 @@ export default function TermsPage() {
         <p>
           Atlas Circular is an intelligence and research tool that aggregates, classifies, and
           summarizes legislation and regulatory actions related to the circular economy — including
-          Extended Producer Responsibility, right-to-repair, recycled-content, deposit-return,
-          labeling, and federal preemption — across U.S. jurisdictions. We may add, change, or remove
-          features at any time.
+          Extended Producer Responsibility, reuse and single-use rules, right-to-repair,
+          recycled-content, deposit-return and labeling — worldwide, at the international, national,
+          state or provincial, and city level. We may add, change, or remove coverage and features at
+          any time.
         </p>
       </Section>
 
@@ -59,7 +62,8 @@ export default function TermsPage() {
           The Service does not provide legal, regulatory, financial, or professional advice, and no
           attorney-client or advisory relationship is created by your use of it. Content — including
           relevance classifications, deadlines, covered-product determinations, producer
-          obligations, exposure estimates, and design guidance — is generated in part by automated
+          obligations, exposure estimates, design guidance, and English titles and summaries of laws
+          published in other languages — is generated in part by automated
           systems (including large language models) and may be incomplete, out of date, or
           incorrect.
         </p>
@@ -82,8 +86,9 @@ export default function TermsPage() {
       <Section n={4} title="Fees & engagements">
         <p>
           The data on the Service is free to use. Paid engagements, such as a bespoke SKU analysis,
-          are agreed in writing before work begins, and that written
-          agreement governs their scope, fees and payment.
+          are agreed in writing before work begins, and that written agreement governs their scope,
+          fees, payment and deliverables. If it conflicts with these Terms, the written agreement
+          controls.
         </p>
         <p>
           A subscription bought before these terms changed continues under the terms presented at
@@ -96,17 +101,10 @@ export default function TermsPage() {
         <p>You agree not to:</p>
         <ul className="list-disc pl-6 space-y-1">
           <li>
-            scrape, harvest, or bulk-extract data from the Service except through the API in
-            accordance with its documented limits;
+            scrape or bulk-download the Service other than through the API within its documented
+            limits (for the full dataset, ask us; see section 7);
           </li>
-          <li>
-            resell, redistribute, sublicense, or build a competing product from the Service&apos;s
-            data or output without our written permission;
-          </li>
-          <li>
-            circumvent access controls, rate limits, or paywalls, or share credentials beyond the
-            seats covered by your plan;
-          </li>
+          <li>circumvent access controls or rate limits, or share account credentials;</li>
           <li>
             interfere with, overload, or attempt to gain unauthorized access to the Service or its
             infrastructure;
@@ -117,32 +115,44 @@ export default function TermsPage() {
 
       <Section n={6} title="API terms">
         <p>
-          If you access the API, you agree to stay within the rate limits and usage tier associated
-          with your key, to keep your key confidential, and to attribute data sources where required.
+          If you access the API, you agree to stay within its documented rate limits, to keep any
+          token or key we issue you confidential, and to credit data as section 7 requires.
           We may revoke API access for abuse or to protect the Service. API access is provided
           &quot;as is&quot; under the same disclaimers and limitations in these Terms.
         </p>
       </Section>
 
-      <Section n={7} title="Intellectual property & data sources">
+      <Section n={7} title="Data license, intellectual property & sources">
         <p>
-          The Service&apos;s software, design, classifications, syntheses, and compilations are owned
-          by the Company and protected by intellectual-property laws. Subject to these Terms, we grant
-          you a limited, non-exclusive, non-transferable right to use the Service for your internal
-          business or personal purposes.
-        </p>
-        <p>
-          Underlying legislative data is sourced from{' '}
+          The data we add to the law (classifications, structured compliance data, summaries,
+          translated titles and coverage data) is licensed to you under the{' '}
           <a
-            href="https://openstates.org"
+            href="https://creativecommons.org/licenses/by/4.0/"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer license"
             className="text-action hover:underline"
           >
-            Open States
-          </a>{' '}
-          (Plural Policy) and the U.S. Federal Register, and remains subject to their respective terms
-          and licenses. We do not claim ownership of the underlying public legislative records.
+            Creative Commons Attribution 4.0 International license
+          </a>
+          , including for commercial use, provided you credit Atlas Circular as our{' '}
+          <Link href="/data-license" className="text-action hover:underline">
+            data license page
+          </Link>{' '}
+          describes. That license applies however you obtain the data, through the site or the API.
+        </p>
+        <p>
+          The license does not cover the underlying legislative and regulatory records (bill and
+          statute text, official titles, quoted excerpts and source metadata). We do not claim
+          ownership of those records; they remain subject to the terms of the official publishers we
+          draw them from, which are listed on the data license page. Where a publisher&apos;s terms
+          do not allow republishing, we may withhold its text and link to the official source
+          instead. The license also does not cover
+          deliverables from paid engagements, which are governed by the written agreement for that
+          work.
+        </p>
+        <p>
+          The Service&apos;s software, design, and the Atlas Circular name and logo are owned by the
+          Company and are not licensed to you beyond your use of the Service.
         </p>
       </Section>
 
@@ -155,11 +165,24 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={9} title="Privacy">
+      <Section n={9} title="Your content & feedback">
+        <p>
+          Watch lists, alert settings, and the files or details you share with us remain yours. You
+          grant us the right to store and process them to run the Service for you; we do not publish
+          them or add them to the licensed data. If you send us feedback or suggestions, we may use them
+          without obligation to you.
+        </p>
+      </Section>
+
+      <Section n={10} title="Privacy">
         <p>
           We collect and process account and usage information to operate the Service, including email
           for authentication and alerts. We do not sell your personal information. You may unsubscribe
-          from non-essential emails at any time. For questions about data handling,{' '}
+          from non-essential emails at any time. Our{' '}
+          <Link href="/privacy" className="text-action hover:underline">
+            Privacy Policy
+          </Link>{' '}
+          explains what we collect and your choices. For questions about data handling,{' '}
           <a href="mailto:kenny@atlascircular.com" className="text-action hover:underline">
             contact us
           </a>
@@ -167,7 +190,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={10} title="Disclaimer of warranties">
+      <Section n={11} title="Disclaimer of warranties">
         <p className="uppercase text-sm tracking-wide">
           The Service is provided &quot;as is&quot; and &quot;as available,&quot; without warranties
           of any kind, whether express, implied, or statutory, including any implied warranties of
@@ -177,7 +200,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={11} title="Limitation of liability">
+      <Section n={12} title="Limitation of liability">
         <p className="uppercase text-sm tracking-wide">
           To the maximum extent permitted by law, the Company and its contributors will not be liable
           for any indirect, incidental, special, consequential, or punitive damages, or for any loss
@@ -188,7 +211,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={12} title="Indemnification">
+      <Section n={13} title="Indemnification">
         <p>
           You agree to indemnify and hold harmless the Company from any claims, damages, liabilities,
           and expenses (including reasonable legal fees) arising from your use of the Service, your
@@ -196,7 +219,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={13} title="Changes & termination">
+      <Section n={14} title="Changes & termination">
         <p>
           We may modify these Terms from time to time; the updated version takes effect when posted,
           and your continued use constitutes acceptance. We may suspend or terminate the Service or
@@ -205,7 +228,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={14} title="Governing law">
+      <Section n={15} title="Governing law">
         <p>
           These Terms are governed by the laws of the State of {GOVERNING_STATE}, without regard to
           its conflict-of-laws rules. Any dispute will be brought exclusively in the state or federal
@@ -213,7 +236,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section n={15} title="Contact">
+      <Section n={16} title="Contact">
         <p>
           For questions about these Terms,{' '}
           <a href="mailto:kenny@atlascircular.com" className="text-action hover:underline">

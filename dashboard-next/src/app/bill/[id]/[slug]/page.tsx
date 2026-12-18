@@ -385,6 +385,12 @@ export default async function BillPage({ params }: { params: { id: string; slug:
                 Full text as ingested{fullText.source ? ` · via ${fullText.source}` : ''}. Verify against the official source above.
               </p>
             </>
+          ) : fullText?.withheld_by ? (
+            <p className="text-sm text-ink-subtle">
+              {fullText.withheld_by}&apos;s terms don&apos;t allow the text to be republished
+              here.{link ? ' Read it at the official source above.' : ''} Our summary and data for this
+              law are on this page.
+            </p>
           ) : (
             <p className="text-sm text-ink-subtle">
               Full text not yet in Atlas.{link ? ' Read it at the official source above.' : ''}

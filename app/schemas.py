@@ -149,6 +149,9 @@ class BillFullText(BaseModel):
     char_len: int | None = None
     # Which rung of the fetch ladder produced the text (nysenate | legiscan | openstates | source_url).
     source: str | None = None
+    # Set (to the publisher's name) when we hold the text but its publisher's terms don't let us
+    # republish it (app/utils/source_terms.py); `text` is then None and readers go to the source link.
+    withheld_by: str | None = None
 
 
 class StateMapSummary(BaseModel):

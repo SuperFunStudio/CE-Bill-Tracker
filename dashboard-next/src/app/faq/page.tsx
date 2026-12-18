@@ -165,7 +165,7 @@ const GROUPS: Group[] = [
           <>
             {/* The Packaging Studio is archived (no nav entry), so this answer doesn't name it. */}
             All the data on the site is free. Explore and region pages need no account, and a free account
-            adds the deadline calendar, watch lists, alerts, the full Design Guide and Ask the Atlas. Sign
+            adds the deadline calendar, watch lists, alerts and the full Design Guide. Sign
             in with email, Google or Microsoft.
           </>
         ),
@@ -175,8 +175,7 @@ const GROUPS: Group[] = [
         a: (
           <>
             Engagements are scoped to the markets and SKUs involved, with a written scope and fixed fee
-            before any commitment. Data licensing is priced per use. Explore, region pages and email
-            updates are free.{' '}
+            before any commitment. Explore, region pages, email updates and the data itself are free.{' '}
             <Link href="/work-with-us" className="text-action hover:underline">
               Get in touch →
             </Link>
@@ -233,9 +232,9 @@ const GROUPS: Group[] = [
             <Link href="/developers" className="text-action hover:underline">
               developer docs
             </Link>
-            , or ask about data licensing on{' '}
-            <Link href="/work-with-us" className="text-action hover:underline">
-              Work with us
+            . The data is licensed under CC BY 4.0: reuse it, commercially too, with credit. See the{' '}
+            <Link href="/data-license" className="text-action hover:underline">
+              data license
             </Link>
             .
           </>

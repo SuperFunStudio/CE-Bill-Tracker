@@ -169,6 +169,8 @@ export interface BillFullText {
   text: string | null;
   char_len: number | null;
   source: string | null;
+  /** The publisher whose terms forbid republishing this text; `text` is then null. Optional: older baked snapshots lack it. */
+  withheld_by?: string | null;
 }
 
 export interface StateMapSummary {

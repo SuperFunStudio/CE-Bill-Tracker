@@ -103,12 +103,14 @@ export const ENGAGEMENT_MESSAGE_PROMPT =
 /** Data licensing: the one data offer left on the page (a different buyer, a platform rather than a
  *  brand). Self-serve tiers are not advertised; existing subscribers keep their plans. */
 export const DATA_LICENSING = {
-  title: 'Data licensing',
+  // CC BY 4.0 since 2026-12-18 (founder): the data is free to reuse with credit, so this strip offers
+  // bulk delivery, not a license. See /data-license.
+  title: 'Bulk data',
   blurb:
-    'The full Atlas Circular corpus as a structured feed (statutes, statuses, deadlines, fee schedules ' +
-    'and classifications across 200 jurisdictions) for compliance platforms, ESG tools and research ' +
-    'teams that need it inside their own systems.',
-  cta: 'Discuss licensing',
+    'The Atlas data (statuses, deadlines, fee schedules and classifications across 200 jurisdictions) ' +
+    'is free to reuse under CC BY 4.0. If you need all of it inside your own systems, we can deliver ' +
+    'it in bulk.',
+  cta: 'Ask for bulk access',
 };
 
 // "Fair questions": shown on /methodology. Counts are injected from live corpus data so an answer

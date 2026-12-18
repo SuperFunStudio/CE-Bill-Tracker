@@ -92,8 +92,8 @@ export function DoorsHome({ onCheck, onBrowse }: { onCheck: () => void; onBrowse
  * line under the current one shows the clock) and a pause button. The screen stays light in dark mode,
  * as a device would. A slight tilt on wide screens.
  *
- * On a phone (below 640px) the whole page crop was unreadable, so the screen shows the crop's top-left
- * corner enlarged, and the link sits under the tablet instead of floating over the screen.
+ * Phones show the same whole crop as desktop, scaled down (founder, 2026-12-18: the enlarged top-left
+ * corner read as too zoomed in), and the link sits under the tablet instead of floating over the screen.
  */
 function Tablet() {
   const [i, setI] = useState(0);
@@ -155,14 +155,14 @@ function Tablet() {
         className="group block rounded-[24px] [perspective:1800px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action sm:rounded-[28px]"
       >
         <div className="rounded-[24px] bg-[#16181d] p-[8px] shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)] ring-1 ring-black/10 transition-[transform,box-shadow] duration-700 group-hover:shadow-[0_36px_70px_-20px_rgba(15,23,42,0.55)] sm:rounded-[28px] sm:p-[10px] lg:[transform:rotateY(-10deg)_rotateX(3deg)] lg:group-hover:[transform:rotateY(-6deg)_rotateX(2deg)] dark:ring-white/10">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-white sm:aspect-[16/10] sm:rounded-[18px]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-white sm:rounded-[18px]">
             {SCREENS.map((x, k) => (
               <img
                 key={x.id}
                 src={x.img}
                 alt=""
                 loading={k === 0 ? 'eager' : 'lazy'}
-                className={`absolute left-0 top-0 h-auto w-[210%] max-w-none origin-top-left transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none sm:h-full sm:w-full sm:object-cover sm:object-left-top ${
+                className={`absolute inset-0 h-full w-full origin-top-left object-cover object-left-top transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
                   k === i ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
                 }`}
               />

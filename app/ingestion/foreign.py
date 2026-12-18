@@ -4937,7 +4937,10 @@ class FaolexSeedClient(ForeignSourceClient):
         return out
 
     async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
-        seed = next((s for s in self.seeds if s["id"] == source_id), {})
+        # In-code seeds, then the data-file seeds (data/foreign_seeds/<CC>.json or <CC>_FAOLEX.json), so a
+        # data-file seed can also carry "url"/"page"/"date"/"html" for a law FAOLEX hasn't catalogued.
+        seed = next((s for s in self.seeds if s["id"] == source_id), None) or next(
+            (s for key in (self.region, f"{self.region}_FAOLEX") for s in extra_seeds(key) if s["id"] == source_id), {})
         url = seed.get("url") or FAOLEX_DOC.format(prefix=self.prefix, id=source_id)
         try:
             resp = await self._get_repairing_chain(url)
@@ -6502,6 +6505,7 @@ for _cc, _prefix in FAOLEX_COMPANION_PREFIX.items():
 FAOLEX_STANDALONE_PREFIX: dict[str, str] = {
     "MZ": "moz", "GH": "gha", "ME": "mne", "MD": "mol", "ET": "eth", "MA": "mor", "CR": "cos", "NG": "nig",
     "ZW": "zim", "CM": "cmr", "UG": "uga", "DO": "dom", "SN": "sen", "BZ": "BLZ", "FJ": "fij", "MN": "mon",
+    "TN": "tun", "PA": "pan", "DZ": "alg", "SC": "sey", "TZ": "tan", "CI": "ivc", "BB": "bar", "PY": "par",
 }
 
 for _cc, _prefix in FAOLEX_STANDALONE_PREFIX.items():

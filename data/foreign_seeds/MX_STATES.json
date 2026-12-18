@@ -1,0 +1,105 @@
+[
+ {
+  "id": "dgo-lgas",
+  "en": "Durango Ley de Gestión Ambiental Sustentable (Durango): single-use plastics",
+  "sub": "MX-DUR",
+  "kind": "pdf",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20GESTION%20AMBIENTAL.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "jal-nae-010-2019",
+  "en": "Jalisco NAE-SEMADET-010/2019 single-use plastics standard (Jalisco)",
+  "sub": "MX-JAL",
+  "kind": "pdf",
+  "url": "https://transparencia.info.jalisco.gob.mx/sites/default/files/NAE-SEMADET-010-2019.pdf",
+  "date": "2019-10-12",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "mor-lrsec",
+  "en": "Morelos Ley de Residuos Sólidos y de Economía Circular (Morelos)",
+  "sub": "MX-MOR",
+  "kind": "pdf",
+  "url": "https://marcojuridico.morelos.gob.mx/documentos/2759/download",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "oax-lpgirs",
+  "en": "Oaxaca Ley para la Prevención y Gestión Integral de los Residuos Sólidos (Oaxaca)",
+  "sub": "MX-OAX",
+  "kind": "pdf",
+  "url": "https://oaxaca.gob.mx/medioambiente/wp-content/uploads/sites/59/2024/05/LEY-PARA-LA-PREVENCION-Y-GESTION-INTEGRAL-DE-LOS-RESIDUOS-SOLIDOS-REF.-FEB-24.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "pue-lpgirs",
+  "en": "Puebla Ley para la Prevención y Gestión Integral de los Residuos Sólidos Urbanos y de Manejo Especial (Puebla)",
+  "sub": "MX-PUE",
+  "kind": "pdf",
+  "url": "https://ojp.puebla.gob.mx/legislacion-del-estado/item/download/7785_fb41e7c8ace3e63432f86e23572fc2e7",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "tab-lpgir",
+  "en": "Tabasco Ley para la Prevención y Gestión Integral de los Residuos (Tabasco)",
+  "sub": "MX-TAB",
+  "kind": "pdf",
+  "url": "https://congresotabasco.gob.mx/wp-content/uploads/2026/07/Ley-para-la-Prevencion-y-Gestion-Integral-de-los-Residuos-del-Estado-de-Tabasco.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "yuc-lgir",
+  "en": "Yucatán Ley para la Gestión Integral de los Residuos (Yucatán)",
+  "sub": "MX-YUC",
+  "kind": "pdf",
+  "url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/fe08b7baef794de33e9c6d782981d2c9_2022-05-09.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "zac-ley-desechables",
+  "en": "Zacatecas Ley para el Control de la Contaminación Derivada del Uso de Productos Desechables (Zacatecas)",
+  "sub": "MX-ZAC",
+  "kind": "pdf",
+  "url": "https://www.congresozac.gob.mx/coz/images/uploads/20210607135139.pdf",
+  "date": "2021-06-05",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "roo-lpgiecr",
+  "en": "Quintana Roo Ley para la Prevención, Gestión Integral y Economía Circular de los Residuos (Quintana Roo)",
+  "sub": "MX-ROO",
+  "kind": "pdf",
+  "url": "https://documentos.congresoqroo.gob.mx/leyes/L199-XVII-20231222-L1720231222200.pdf",
+  "date": "2019-06-17",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "nle-ley-ambiental",
+  "en": "Nuevo León Ley Ambiental del Estado, art. 168 Bis single-use plastics (Nuevo León)",
+  "sub": "MX-NLE",
+  "kind": "doc",
+  "url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/pdf/LEY%20AMBIENTAL%20DEL%20ESTADO%20DE%20NUEVO%20LEON.doc",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ }
+]

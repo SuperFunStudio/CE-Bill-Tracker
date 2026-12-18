@@ -94,7 +94,14 @@ class StateSeedClient(FaolexSeedClient):
     min_chars = 200
 
     def _seed(self, source_id: str) -> dict:
-        return next((s for s in self.seeds if s["id"] == source_id), {})
+        # In-code seeds, then this client's data-file seeds (data/foreign_seeds/<KEY>.json, KEY being its
+        # registry key, e.g. MX_STATES), which carry the same fields: sub, kind, url, page, date.
+        from app.ingestion.foreign import FOREIGN_CLIENTS, extra_seeds
+        found = next((s for s in self.seeds if s["id"] == source_id), None)
+        if found is None:
+            keys = [k for k, cls in FOREIGN_CLIENTS.items() if cls is type(self)]
+            found = next((s for k in keys for s in extra_seeds(k) if s["id"] == source_id), {})
+        return found
 
     async def _get(self, url: str, encoding: str | None = None) -> httpx.Response | None:
         try:

@@ -3385,12 +3385,27 @@ class EstoniaRiigiClient(ForeignSourceClient):
             return None
         return _iso_to_date(p.get("avaldamiseKuupaev") or p.get("kehtivuseAlgus"))
 
-    async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
+    async def _current_id(self, akt_id: str) -> str:
+        """The id of the version in force today. Every consolidated version has its own akt id, so a seed
+        pins whichever version was current when it was added (749804 is the Waste Act of 2004-05);
+        ?leiaKehtiv=true answers with the in-force version's id. The row keeps the seed id, so a refresh
+        updates its text instead of adding a row per version. Falls back to the seed id."""
         try:
-            r = await self.http.get(f"{EE_BASE}/akt/{source_id}/blob-html")
+            r = await self.http.get(f"{EE_BASE}/akt/{akt_id}", params={"leiaKehtiv": "true"})
+            r.raise_for_status()
+            cur = (r.json() or {}).get("kehtivId")
+        except (httpx.HTTPError, ValueError) as e:
+            log.warning("ee_current_failed", id=akt_id, error=str(e))
+            return akt_id
+        return str(cur) if cur else akt_id
+
+    async def fetch(self, source_id: str, english_label: str = "") -> ForeignLaw | None:
+        akt_id = await self._current_id(source_id)
+        try:
+            r = await self.http.get(f"{EE_BASE}/akt/{akt_id}/blob-html")
             r.raise_for_status()
         except httpx.HTTPError as e:
-            log.warning("ee_fetch_failed", id=source_id, error=str(e))
+            log.warning("ee_fetch_failed", id=akt_id, error=str(e))
             return None
         full_text = _strip_tags(r.text)
         if len(full_text) < 100:
@@ -3399,8 +3414,8 @@ class EstoniaRiigiClient(ForeignSourceClient):
         return ForeignLaw(
             source_id=source_id, region=self.region, source=self.source,
             title=english_label or source_id, full_text=full_text,
-            source_url=EE_PAGE.format(id=source_id), english_label=english_label,
-            status_date=await self._pub_date(source_id),
+            source_url=EE_PAGE.format(id=akt_id), english_label=english_label,
+            status_date=await self._pub_date(akt_id),
         )
 
 
@@ -6475,6 +6490,18 @@ def _faolex_companion(region: str, prefix: str) -> type[FaolexSeedClient]:
 
 for _cc, _prefix in FAOLEX_COMPANION_PREFIX.items():
     FOREIGN_CLIENTS.setdefault(f"{_cc}_FAOLEX", _faolex_companion(_cc, _prefix))
+
+
+# Standalone FAOLEX clients for countries with no adapter of their own (adapter backlog, "FAOLEX seed
+# clients", 2026-12-18). Seeds live in data/foreign_seeds/<CC>.json by FAOLEX record number, each
+# test-fetched through the client before it was written. Value: FAOLEX file prefix.
+FAOLEX_STANDALONE_PREFIX: dict[str, str] = {
+    "MZ": "moz", "GH": "gha", "ME": "mne", "MD": "mol", "ET": "eth", "MA": "mor", "CR": "cos", "NG": "nig",
+}
+
+for _cc, _prefix in FAOLEX_STANDALONE_PREFIX.items():
+    FOREIGN_CLIENTS.setdefault(_cc, type(f"{_cc}FaolexClient", (FaolexSeedClient,), {
+        "region": _cc, "prefix": _prefix, "seeds": [], "__doc__": "FAOLEX seed client (adapter backlog)."}))
 
 
 # Outcomes a tracked bill can't move on from, so the tracks_status refresh stops re-fetching it.

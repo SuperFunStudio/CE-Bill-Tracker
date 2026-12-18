@@ -37,6 +37,9 @@ KNOWN_FAILURES = {
     "AU-NSW": "legislation.nsw.gov.au now answers 403 to every scripted request, curl_cffi included, even for the "
               "seeded WARR Act 2001 (2026-12-16); POEO (Waste) Regulation 2014 is in via the browser hand-off; the "
               "PRCE Act 2021 and the 2025-26 acts are on the sub-national plan",
+    "LT": "e-seimas.lrs.lt answers 403 to every scripted request, browser User-Agent included (2026-12-18), so "
+          "the portal seeds (TAIS.161216 packaging law, TAIS.241701 WEEE order, TAIS.2493 Environmental "
+          "Protection Law) can't load; Law IX-517 is in via LT_FAOLEX (41619)",
     "SI": "uradni-list.si now fails TLS with a self-signed certificate in its chain (2026-12-16); the cited packaging "
           "decree (2021) and WEEE regulation (2015) are in via FAOLEX, so only refreshes of that client are lost",
     "TH": "FAOLEX has no copy of TIS 2948-2562 or the food-contact PFAS draft; ratchakitcha not wired (wraps_dips, 2026-12-15). "

@@ -40,6 +40,38 @@
   "url": "https://www.legislation.qld.gov.au/view/whole/xml/inforce/current/sl-2023-0127"
  },
  {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "bags",
+  "name": "Single-use and Other Plastic Products (Waste Avoidance) Regulations 2021: plastic shopping bags",
+  "citation": "reg 3 (def 'plastic shopping bag') and reg 4(e), ins 27/2024; Act 2020 No 27 s 7",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf"
+ },
+ {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "bags",
+  "name": "SA Regulations: plastic barrier (produce) bags",
+  "citation": "reg 3 def 'plastic barrier bag' (27/2024, 97/2025), reg 4(f)",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf"
+ },
+ {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "bags",
+  "name": "SA compostable bag labelling",
+  "citation": "reg 3 def 'plastic shopping bag' para (f)",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf"
+ },
+ {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "bags",
+  "name": "SA reusable bag fabric standard",
+  "citation": "reg 3 def 'plastic shopping bag' para (e)",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf"
+ },
+ {
   "jurisdiction": "AU-TAS",
   "adapter": "AU_TAS",
   "dive": "bags",
@@ -78,22 +110,6 @@
   "name": "São Paulo city Lei 15.374/2011 and Decreto 55.827/2015",
   "citation": "Lei Municipal 15.374 (2011-05-18); Decreto 55.827 (2015-01-06); Res. SES/AMLURB 55/2015",
   "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-15374-de-18-de-maio-de-2011"
- },
- {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "bags",
-  "name": "Rio de Janeiro state Lei 5.502/2009 as amended by Lei 8.006/2018",
-  "citation": "Lei Estadual 5.502 (2009-07-15), art. 2 and 2-A as amended by Lei 8.006/2018",
-  "url": "https://faolex.fao.org/docs/pdf/bra179221.pdf"
- },
- {
-  "jurisdiction": "BR",
-  "adapter": "BR",
-  "dive": "bags",
-  "name": "Rio de Janeiro state reusable bag standard",
-  "citation": "Lei Estadual 5.502/2009 art. 2 §1 (Lei 8.006/2018)",
-  "url": "https://faolex.fao.org/docs/pdf/bra179221.pdf"
  },
  {
   "jurisdiction": "CA",
@@ -379,14 +395,6 @@
   "jurisdiction": "KE",
   "adapter": "KE",
   "dive": "bags",
-  "name": "Ban on plastic carrier and flat bags (EMCA s.3 and 86)",
-  "citation": "Gazette Notice No. 2356 of 2017 (Kenya Gazette, 14 Mar 2017)",
-  "url": "https://faolex.fao.org/docs/pdf/ken165294.pdf"
- },
- {
-  "jurisdiction": "KE",
-  "adapter": "KE",
-  "dive": "bags",
   "name": "Management and Control of Plastic Packaging Materials Regulations, 2024 (authorisation regime)",
   "citation": "Legal Notice 181 of 2024, regs 2, 6, 7, 24",
   "url": "https://nema.go.ke/wp-content/uploads/2025/02/AIR-QUALITY-AND-PLASTICS-LN-180-181_.pdf"
@@ -640,6 +648,14 @@
   "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0037392/2024-01-01_0/xml/BWBR0037392_2024-01-01_0.xml"
  },
  {
+  "jurisdiction": "NZ",
+  "adapter": "NZ",
+  "dive": "bags",
+  "name": "Waste Minimisation (Plastic Shopping Bags) Regulations 2018",
+  "citation": "SL 2018/270, made under Waste Minimisation Act 2008 s 23",
+  "url": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2018/270/en/latest/"
+ },
+ {
   "jurisdiction": "PE",
   "adapter": "PE",
   "dive": "bags",
@@ -832,6 +848,14 @@
   "url": "https://www.gov.za/sites/default/files/gcis_document/202104/44421gon317.pdf"
  },
  {
+  "jurisdiction": "AE",
+  "adapter": "AE",
+  "dive": "cups",
+  "name": "Dubai Executive Council Resolution 124/2023 regulating single-use products",
+  "citation": "Executive Council Resolution No. (124) of 2023, Art. 5(c)-(d)",
+  "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2023/Executive%20Council%20Resolution%20No.%20%28124%29%20of%202023%20Regulating%20the%20Use%20of%20Single-use%20Products.html"
+ },
+ {
   "jurisdiction": "AT",
   "adapter": "AT",
   "dive": "cups",
@@ -854,6 +878,54 @@
   "name": "Plastic Reduction and Circular Economy Act 2021 (NSW): EPS food service items",
   "citation": "Act No 31 of 2021, Sch 1",
   "url": "https://legislation.nsw.gov.au/view/html/inforce/current/act-2021-031/lh"
+ },
+ {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "cups",
+  "name": "SA ban on EPS cups",
+  "citation": "Single-use and Other Plastic Products (Waste Avoidance) Act 2020 (SA)",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/single-use-and-other-plastic-products-waste-avoidance-act-2020/2022.02.28/2020.27.auth.pdf"
+ },
+ {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "cups",
+  "name": "SA ban on EPS food or beverage containers in pre-packaged products",
+  "citation": "Single-use and Other Plastic Products (Waste Avoidance) Regulations 2021, reg 3 (definition of expanded polystyrene food or beverage container, para (e))",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf"
+ },
+ {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "cups",
+  "name": "SA ban on single-use plastic beverage cups, lids and plugs",
+  "citation": "Single-use and Other Plastic Products (Waste Avoidance) Regulations 2021, reg 3A(g)-(i)",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf"
+ },
+ {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "cups",
+  "name": "Civil liability immunity for filling customers' own containers",
+  "citation": "Civil Liability Act 1936 (SA) s 74B, inserted by Civil Liability (BYO Containers) Amendment Act 2022 (No 6 of 2022)",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/civil-liability-act-1936/current/1936.2267.auth.pdf"
+ },
+ {
+  "jurisdiction": "BA",
+  "adapter": "BA",
+  "dive": "cups",
+  "name": "FBiH Rulebook on packaging - single-use cups are primary packaging",
+  "citation": "Pravilnik o upravljanju ambalazom i ambalaznim otpadom (FBiH), Sluzbene novine FBiH 27/2023, Art. 6(1)(1) and Prilog II",
+  "url": "https://www.ekopak.ba/files/admin/docs/c69fc4f7a3cee8d7be565883ef6f9ca4.pdf"
+ },
+ {
+  "jurisdiction": "BA",
+  "adapter": "BA",
+  "dive": "cups",
+  "name": "FBiH Environmental Fund packaging fee - plastic (plastika)",
+  "citation": "Uredba o kriterijima za obracun i nacin placanja naknada (FBiH), Sluzbene novine FBiH 104/2022, Art. 8-9, Prilog 1 Tabela 1.1",
+  "url": "https://www.ekopak.ba/files/admin/docs/b1f209383c23658ca81c15542ccc41f6.pdf"
  },
  {
   "jurisdiction": "BR",
@@ -1368,12 +1440,12 @@
   "url": "https://lovdata.no/dokument/LTI/forskrift/2026-12-08-2691"
  },
  {
-  "jurisdiction": "PE",
-  "adapter": "PE",
+  "jurisdiction": "NZ",
+  "adapter": "NZ",
   "dive": "cups",
-  "name": "Law 30884 on single-use plastics and disposable containers",
-  "citation": "Ley 30884 (El Peruano 2018-12-19), art. 3.3(b)-(c); Reglamento D.S. 006-2019-MINAM (El Peruano 2019-08-23), Anexo",
-  "url": "https://faolex.fao.org/docs/pdf/per189664.pdf"
+  "name": "NZ plastic phase-out Stage 1: polystyrene takeaway food and beverage packaging",
+  "citation": "Waste Minimisation (Plastic and Related Products) Regulations 2022",
+  "url": "https://www.legislation.govt.nz/regulation/public/2022/0068/latest/whole.html"
  },
  {
   "jurisdiction": "PH",
@@ -1568,6 +1640,22 @@
   "url": "https://www.gov.za/sites/default/files/gcis_document/202611/55679gon8145.pdf"
  },
  {
+  "jurisdiction": "AE",
+  "adapter": "AE",
+  "dive": "electronics",
+  "name": "UAE RoHS (Control of Hazardous Substances in EEE)",
+  "citation": "Cabinet Resolution No. 10 of 2017 (Official Gazette No. 614, 2017-04-27)",
+  "url": "https://uaelegislation.gov.ae/en/legislations/3201"
+ },
+ {
+  "jurisdiction": "AE",
+  "adapter": "AE",
+  "dive": "electronics",
+  "name": "MOCCAE-Tadweer EPR pilot (EEE, batteries, packaging)",
+  "citation": "MoU MOCCAE / Tadweer Group, signed in Dubai, announced 2025-07-03; pilot under the UAE EPR initiative and Cabinet Resolution No. 39 of 2021",
+  "url": "https://www.tadweer.ae/media/moccae-collaborates-with-tadweer-group-to-launch-pilot-project-for-managing-targeted-product-waste"
+ },
+ {
   "jurisdiction": "AU",
   "adapter": "AU",
   "dive": "electronics",
@@ -1576,12 +1664,36 @@
   "url": "https://legislation.gov.au/F2021L00624/asmade/2021-05-25/text/original/epub/OEBPS/document_1/document_1.html"
  },
  {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "electronics",
+  "name": "SA landfill ban on e-waste (Schedule 4 prohibited landfill waste)",
+  "citation": "Environment Protection (Waste to Resources) Policy 2010, cl 12, Sch 4 items 15-22",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-waste-to-resources-policy-2010/current/2010.-.un.pdf"
+ },
+ {
   "jurisdiction": "AU-WA",
   "adapter": "AU_WA",
   "dive": "electronics",
   "name": "WA e-waste to landfill ban",
   "citation": "Waste Avoidance and Resource Recovery (e-waste) Regulations 2024 (SL 2024/70) reg 8, Sch 1",
   "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47040.pdf/$FILE/Waste%20Avoidance%20and%20Resource%20Recovery%20(e-waste)%20Regulations%202024%20-%20%5B00-00-00%5D.pdf"
+ },
+ {
+  "jurisdiction": "CA-NB",
+  "adapter": "CA_NB",
+  "dive": "electronics",
+  "name": "Designated Materials Regulation - electronic products (EPRA New Brunswick)",
+  "citation": "N.B. Reg. 2024-37 under the Clean Environment Act, ss.55-56",
+  "url": "https://laws.gnb.ca/en/document/cr/2024-37"
+ },
+ {
+  "jurisdiction": "CA-SK",
+  "adapter": "CA_SK",
+  "dive": "electronics",
+  "name": "Electronic Equipment Stewardship Program Regulations (2025)",
+  "citation": "RRS c E-10.22 Reg 10, O.C. 386/2025 (filed and in force 2025-09-04), Sask. Gazette Part II 2025-09-12",
+  "url": "https://publications.saskatchewan.ca/api/v1/products/127046/formats/149688/download"
  },
  {
   "jurisdiction": "CL",
@@ -1888,6 +2000,14 @@
   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-339.html"
  },
  {
+  "jurisdiction": "NZ",
+  "adapter": "NZ",
+  "dive": "electronics",
+  "name": "E-products priority product declaration (regulated product stewardship pending)",
+  "citation": "Declaration of Priority Products Notice 2020 (NZ Gazette 2020-go4533, replacing 2020-go3343 and 2020-go3468), Waste Minimisation Act 2008 s 9(1)",
+  "url": "https://gazette.govt.nz/notice/id/2020-go3343"
+ },
+ {
   "jurisdiction": "PH",
   "adapter": "PH",
   "dive": "electronics",
@@ -2086,6 +2206,14 @@
   "name": "Queensland implementation of UPM NEPM",
   "citation": "Waste Reduction and Recycling Regulation 2023 (Qld), Part 13",
   "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-07-01/sl-2023-0127"
+ },
+ {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "transit",
+  "name": "SA implementation of UPM NEPM",
+  "citation": "Environment Protection (Used Packaging Materials) Policy 2012 (SA)",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/pol/environment-protection-used-packaging-materials-policy-2012/current/2012.-.un.pdf"
  },
  {
   "jurisdiction": "BG",
@@ -2320,6 +2448,22 @@
   "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
  },
  {
+  "jurisdiction": "AL",
+  "adapter": "AL",
+  "dive": "wraps_dips",
+  "name": "Draft PPWR-style decision: HoReCa single-use plastic ban from 2030",
+  "citation": "Projektvendim i KM 'Për ambalazhet, mbetjet e ambalazheve, qeset plastike të lehta dhe qeset plastike oxo-degraduese, etiketimin dhe gjurmueshmërinë', Ministria e Mjedisit, RENJK consultation no. 1072 (posted 23.10.2026, closed 20.11.2026), Neni 31(1) + Shtojca V; legal basis Ligji 57/2025 art. 49 and Ligji 74/2025 art. 7(2)",
+  "url": "https://konsultimipublik.gov.al/Konsultime/Detaje/1072"
+ },
+ {
+  "jurisdiction": "AL",
+  "adapter": "AL",
+  "dive": "wraps_dips",
+  "name": "Draft PPWR-style decision: PFAS limits in food-contact packaging",
+  "citation": "Projektvendim 'Për ambalazhet ...', RENJK consultation no. 1072 (23.10.2026-20.11.2026)",
+  "url": "https://konsultimipublik.gov.al/Konsultime/Detaje/1072"
+ },
+ {
   "jurisdiction": "AU-ACT",
   "adapter": "AU_ACT",
   "dive": "wraps_dips",
@@ -2344,12 +2488,28 @@
   "url": "https://legislation.nsw.gov.au/view/html/bill/b5253207-9ae0-45b2-bf63-455c61fc1a4f"
  },
  {
+  "jurisdiction": "AU-SA",
+  "adapter": "AU_SA",
+  "dive": "wraps_dips",
+  "name": "SA prohibition on EPS food or beverage containers",
+  "citation": "Regulations 2021 reg 3A(k); Act s 6(1)(h)",
+  "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/single-use-and-other-plastic-products-waste-avoidance-regulations-2021/current/2021.19.un.rtf"
+ },
+ {
   "jurisdiction": "AU-TAS",
   "adapter": "AU_TAS",
   "dive": "wraps_dips",
   "name": "City of Hobart Single-Use Plastics By-law",
   "citation": "Single-Use Plastics By-law (By-law No. 1 of 2019), City of Hobart, cl. 12",
   "url": "https://www.hobartcity.com.au/files/assets/public/public-health/food/single-use-plastics-by-law.pdf"
+ },
+ {
+  "jurisdiction": "BA",
+  "adapter": "BA",
+  "dive": "wraps_dips",
+  "name": "FBiH packaging fee by material (Environmental Fund) and Ekopak tariff",
+  "citation": "Uredba (SN FBiH 104/2022) Prilog 1; Pravilnik SN FBiH 27/2023",
+  "url": "https://www.ekopak.ba/files/admin/docs/b1f209383c23658ca81c15542ccc41f6.pdf"
  },
  {
   "jurisdiction": "BR",
@@ -2408,6 +2568,14 @@
   "url": "https://web2.gov.mb.ca/laws/regs/current/195-2008.php?lang=en"
  },
  {
+  "jurisdiction": "CA-NB",
+  "adapter": "CA_NB",
+  "dive": "wraps_dips",
+  "name": "Circular Materials New Brunswick fees: packaging and paper",
+  "citation": "Designated Materials Regulation, N.B. Reg. 2024-37, ss. 4, 57, 59 (in force 2024-07-15)",
+  "url": "https://laws.gnb.ca/en/document/cr/2024-37"
+ },
+ {
   "jurisdiction": "CA-ON",
   "adapter": "CA_ON",
   "dive": "wraps_dips",
@@ -2446,6 +2614,14 @@
   "name": "Montréal by-law banning certain single-use items",
   "citation": "Règlement 21-040, arts. 2-5 (adopted 2021-09-27; arts. 3-5 effective 18 months later, about 2023-03-27)",
   "url": "https://guichetguta.ca/wp-content/uploads/2023/03/21-040.pdf"
+ },
+ {
+  "jurisdiction": "CA-SK",
+  "adapter": "CA_SK",
+  "dive": "wraps_dips",
+  "name": "SK Recycles fees: household packaging and paper",
+  "citation": "Household Packaging and Paper Stewardship Program Regulations, 2023 (E-10.22 Reg 9), s. 2 definitions",
+  "url": "https://publications.saskatchewan.ca/api/v1/products/120606/formats/139460/download"
  },
  {
   "jurisdiction": "CH",
@@ -2736,12 +2912,20 @@
   "url": "https://lovdata.no/dokument/LTI/forskrift/2025-11-12-2278"
  },
  {
-  "jurisdiction": "PE",
-  "adapter": "PE",
+  "jurisdiction": "NZ",
+  "adapter": "NZ",
   "dive": "wraps_dips",
-  "name": "Ley 30884: EPS food containers and non-recyclable plastic tableware",
-  "citation": "Ley 30884 (El Peruano 2018-12-19) art. 3.3 (36 months); Reglamento DS 006-2019-MINAM",
-  "url": "https://faolex.fao.org/docs/pdf/per189664.pdf"
+  "name": "NZ plastic phase-out: polystyrene takeaway packaging and PVC trays",
+  "citation": "Waste Minimisation (Plastic and Related Products) Regulations 2022 (SL 2022/69) regs 5(1)(e),(h)",
+  "url": "https://www.legislation.govt.nz/regulation/public/2022/0069/latest/whole.html"
+ },
+ {
+  "jurisdiction": "PK",
+  "adapter": "PK",
+  "dive": "wraps_dips",
+  "name": "Single-Use Plastics (Prohibition) Regulations 2023, ICT",
+  "citation": "Single-use Plastics (Prohibition) Regulations, 2023, S.R.O. 935(I)/2023, Pak-EPA under s.33 Pakistan Environmental Protection Act 1997; Gazette of Pakistan Extra. 22.07.2023; applies to ICT",
+  "url": "https://environment.gov.pk/SiteImage/Misc/files/Regulations/Single%20use%20Plastics%20Prohibition%202023.pdf"
  },
  {
   "jurisdiction": "PL",
@@ -2838,6 +3022,14 @@
   "name": "Packaging recycling responsibility rates",
   "citation": "Decree 110/2026/ND-CP Art. 5 and Appendix I",
   "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/20/469301-1776647243_v1_1776647876_signed.pdf"
+ },
+ {
+  "jurisdiction": "WS",
+  "adapter": "WS",
+  "dive": "wraps_dips",
+  "name": "Styrofoam stage of plastic regulations",
+  "citation": "Waste Management Act 2010; Waste (Plastic Bag) Management Regulation 2018 (as amended to add Styrofoam); MNRE public notices",
+  "url": "https://leap.unep.org/sites/default/files/2024-10/15%20Samoa%20PUBLIC%20NOTICE%20PLASTIC%20PROHIBITION%20%28BAN%29%202019.pdf"
  },
  {
   "jurisdiction": "ZA",

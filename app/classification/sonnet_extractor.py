@@ -40,8 +40,9 @@ REGION_LABELS = {
 
 
 def region_label(region: str | None) -> str:
+    from app.geo.jurisdictions import COUNTRIES  # names newly added countries (no bare "MD" = Maryland)
     code = (region or "US").upper()
-    return REGION_LABELS.get(code, code)
+    return REGION_LABELS.get(code) or (COUNTRIES.get(code) or (code,))[0]
 
 
 # Anchors marking the EPR / circular-economy core of a large omnibus act. select_text_window uses

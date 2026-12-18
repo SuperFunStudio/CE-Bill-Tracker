@@ -137,7 +137,11 @@ REGION_LABELS = {
 
 
 def region_label(region: str | None) -> str:
-    return REGION_LABELS.get((region or "US").upper(), region or "United States")
+    # Fall back to the jurisdiction tree so a newly added country is named, never left as a bare code
+    # ("MD" would read as Maryland).
+    from app.geo.jurisdictions import COUNTRIES
+    code = (region or "US").upper()
+    return REGION_LABELS.get(code) or (COUNTRIES.get(code) or (region or "United States",))[0]
 
 
 SYSTEM_PROMPT_TEMPLATE = """\

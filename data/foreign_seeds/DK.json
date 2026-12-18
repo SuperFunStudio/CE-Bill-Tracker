@@ -19,5 +19,27 @@
   "from": [
    "bags"
   ]
+ },
+ {
+  "id": "lta/2026/852",
+  "en": "EPR for certain single-use plastic products: cleanup fee",
+  "from": [
+   "cups",
+   "wraps_dips"
+  ]
+ },
+ {
+  "id": "lta/2025/942",
+  "en": "Elektronikaffaldsbekendtgørelsen",
+  "from": [
+   "electronics"
+  ]
+ },
+ {
+  "id": "lta/2026/1104",
+  "en": "DK ban on PFAS in food-contact paper and board",
+  "from": [
+   "wraps_dips"
+  ]
  }
 ]

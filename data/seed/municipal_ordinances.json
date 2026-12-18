@@ -1,6 +1,6 @@
 [
   {
-    "key": "portland-or-deconstruction",
+    "key": "portland-or-deconstruction", "text_file": "portland-pcc-17-106.txt",
     "state": "OR", "city": "PORTLAND",
     "title": "Deconstruction of Buildings Law (Portland City Code Ch. 17.106)",
     "bill_number": "PCC 17.106",
@@ -12,7 +12,7 @@
     "summary": "Requires full deconstruction (not mechanical demolition) of houses and duplexes built in 1940 or earlier, or designated historic, when seeking a demolition permit; salvaged materials may be sold, donated, or reused on site. Adopted 2016 with a 1916 cutoff; amended November 2019 to 1940, effective January 20, 2020."
   },
   {
-    "key": "san-antonio-tx-deconstruction",
+    "key": "san-antonio-tx-deconstruction", "text_file": "sanantonio-ord-2022-09-08-0668.txt",
     "state": "TX", "city": "SANANTONIO",
     "title": "San Antonio Deconstruction Ordinance",
     "bill_number": "Deconstruction Ordinance (2022)",
@@ -24,7 +24,7 @@
     "summary": "Requires certain projects seeking a demolition permit to be deconstructed by a certified contractor rather than mechanically demolished, with pre- and post-deconstruction forms filed with the Office of Historic Preservation. Adopted September 8, 2022, effective October 1, 2022, in phases: initially structures built before 1920 and those in historic overlays; later phases extend to residential and accessory structures built in or before 1945 citywide, with older-structure thresholds in protected areas."
   },
   {
-    "key": "palo-alto-ca-deconstruction",
+    "key": "palo-alto-ca-deconstruction", "text_file": "paloalto-pamc-5-24.txt",
     "state": "CA", "city": "PALOALTO",
     "title": "Deconstruction & Construction Materials Management Ordinance (PAMC 5.24)",
     "bill_number": "PAMC 5.24",
@@ -49,7 +49,7 @@
     "summary": "All full structure removals and major remodels (Level 4 alterations), residential and commercial and regardless of building age, must file a sustainable deconstruction plan: at least 75% of the project's materials by weight reused, donated, or recycled, with a minimum of three structural material types diverted from landfill. Applies via the city's 2020 Energy Conservation Code and Ordinance 8366."
   },
   {
-    "key": "pittsburgh-pa-deconstruction-eo",
+    "key": "pittsburgh-pa-deconstruction-eo", "legal_form": "decision", "text_file": "pittsburgh-deconstruction-eo-2021.txt",
     "state": "PA", "city": "PITTSBURGH",
     "title": "Executive Order: Building Deconstruction Policy",
     "bill_number": "Executive Order (2021-04-20)",
@@ -74,7 +74,7 @@
     "summary": "Prohibits mixing construction and demolition debris with municipal solid waste and requires it to go to registered transporters and registered processing facilities for recovery, tied to building permits (Building Code 1302B for loads of one cubic yard or more). Jointly enforced by Building Inspection, Public Health, and the Environment Department. Updated by Ordinance 144-21, effective January 1, 2022, with new recovery requirements for transporters, facilities, and projects."
   },
   {
-    "key": "seattle-wa-cd-salvage-disposal-bans",
+    "key": "seattle-wa-cd-salvage-disposal-bans", "text_file": "seattle-smc-subtitle-iii-solid-waste.txt",
     "state": "WA", "city": "SEATTLE",
     "title": "Construction & Demolition Disposal Bans and Salvage Assessment (SMC 21.36.089)",
     "bill_number": "SMC 21.36.089",
@@ -112,7 +112,7 @@
     "summary": "General contractors on building permits over 5,000 sq ft of new, added, or remodeled floor area, and on commercial and multifamily demolitions of any size (from October 1, 2019), must divert at least 50% of project debris from landfill or dispose of less than 2.5 lb per sq ft, documented in a recycling report. Waivers require evidence of good-faith effort."
   },
   {
-    "key": "chicago-il-cd-recycling",
+    "key": "chicago-il-cd-recycling", "text_file": "chicago-mcc-11-4-art-xiv-cd.txt",
     "state": "IL", "city": "CHICAGO",
     "title": "Construction or Demolition Site Waste Recycling (MCC 11-4-1905)",
     "bill_number": "MCC 11-4-1905",
@@ -125,7 +125,7 @@
     "summary": "Requires contractors on permitted construction and demolition (wrecking) projects to recycle or reuse a share of site debris: 25% for projects permitted from March 1, 2006, rising to 50% from January 1, 2007, reported on a C&D Debris Recycling Compliance Form. Debris contaminated with lead, asbestos, or other hazardous materials is excluded."
   },
   {
-    "key": "berkeley-ca-single-use-foodware",
+    "key": "berkeley-ca-single-use-foodware", "text_file": "berkeley-bmc-11-64.txt",
     "state": "CA", "city": "BERKELEY",
     "title": "Single Use Foodware and Litter Reduction Ordinance (BMC Ch. 11.64)",
     "bill_number": "Ord. 7,639-N.S.",
@@ -186,7 +186,7 @@
     "summary": "Banned expanded polystyrene food service ware from January 1, 2009, and required food service businesses to switch to compostable or recyclable single-use ware and packaging by July 1, 2010. Seattle Public Utilities issues temporary exceptions by Director's Rule SW-500."
   },
   {
-    "key": "chicago-il-checkout-bag-tax",
+    "key": "chicago-il-checkout-bag-tax", "text_file": "chicago-mcc-3-50-bag-tax.txt",
     "state": "IL", "city": "CHICAGO",
     "title": "Chicago Checkout Bag Tax (MCC Ch. 3-50)",
     "bill_number": "MCC 3-50",

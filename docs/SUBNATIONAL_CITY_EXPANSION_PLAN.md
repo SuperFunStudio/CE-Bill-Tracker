@@ -538,8 +538,16 @@ candidates; 25 official documents were ingested on prod.
   `city-rebalance-2026-12-18`):** legal forms set; Cape Town and eThekwini by-laws brought into scope for their
   end-of-life duties on builders; Vienna's repair voucher set to `expired` (programme paused, budget
   exhausted) and kept as a trialed programme; Montevideo's draft plan kept as `introduced` and out of scope.
-- **Still open:** Mexico City Circular Economy Law (connection error), Vancouver Green Demolition By-law
-  (403), Shenzhen and Xi'an zero-waste plans (expired certificate, timeout), and the 15 baseline rows with no
-  text: next Chrome batch. Seoul's ordinance text needs the law.go.kr key.
+- **Chrome batch (same day):** texts attached to 8 US rows that had none (Portland, San Antonio, Palo Alto,
+  Pittsburgh EO, Seattle C&D, Chicago C&D and bag tax, Berkeley) with
+  `import_municipal_ordinances.py --keys ... --text-only`; Vancouver Green Demolition By-law 11023 added
+  (bill 131988). Code hosts (American Legal, Municode, municipal.codes) refuse scripts; the page text was saved
+  from the browser as a .txt download. Trick for a redirecting host: open any page on the file's own host
+  (e.g. its robots.txt) and fetch the PDF same-origin from there.
+- **Still open:** Mexico City Circular Economy Law (site down from this network, in Chrome too), Xi'an plan
+  (unreachable), Shenzhen plan (expired TLS certificate; not bypassed), Boulder Ordinance 8366 (a 17.9 MB scan
+  with no text layer for the deconstruction sections; needs OCR or the codified B.R.C. section), and the
+  outer-loop rows still without text (Denver x2, Philadelphia, Los Angeles, Brussels, Vancouver foam
+  (repealed)), deliberately left. Seoul's ordinance text needs the law.go.kr key.
 - **Scope guidance (founder):** recycling and waste-management rules are in scope but weighted low; source
   inner-loop instruments first. Programmes that ended stay in with their status.

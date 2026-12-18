@@ -26,6 +26,7 @@ Safety properties (same contract as import_federal_enablers.py)
 - "legal_form" sets bills.legal_form (default "ordinance"; strategies and plans are "policy").
 - "state_level": true puts the row on the state node itself (Washington, DC is a city and a state).
 - --keys limits a run to the named entries, so a new batch never rewrites rows already on prod.
+- --text-only (with --keys) attaches the stored text to rows already on prod and changes nothing else.
 
 Run:
     python scripts/import_municipal_ordinances.py --check-urls        # DRY RUN + URL check
@@ -87,7 +88,8 @@ def _sub(o: dict) -> str:
     return o["state"] if o.get("state_level") else f"{o['state']}-{o['city']}"
 
 
-async def main(commit: bool, check_urls: bool, dsn: str | None, keys: set[str] | None = None) -> None:
+async def main(commit: bool, check_urls: bool, dsn: str | None, keys: set[str] | None = None,
+               text_only: bool = False) -> None:
     ords = json.loads(SEED.read_text(encoding="utf-8"))
     if keys:
         missing = keys - {o["key"] for o in ords}
@@ -155,7 +157,12 @@ async def main(commit: bool, check_urls: bool, dsn: str | None, keys: set[str] |
             )
             existing = (await db.execute(
                 select(Bill).where(Bill.openstates_id == values["openstates_id"]))).scalar_one_or_none()
-            if existing is None:
+            if text_only:
+                if existing is None or not o.get("text_file"):
+                    report.append(f"  SKIP (text-only: {'no row' if existing is None else 'no text_file'})  {o['key']}")
+                    continue
+                tag = "TEXT"
+            elif existing is None:
                 existing = Bill(**values)
                 db.add(existing)
                 inserted += 1
@@ -204,6 +211,10 @@ if __name__ == "__main__":
     ap.add_argument("--check-urls", action="store_true", help="HTTP-validate source_url; skip dead ones.")
     ap.add_argument("--dsn", default=None, help="Postgres DSN; defaults to app settings (local).")
     ap.add_argument("--keys", default=None, help="Comma-separated seed keys to import (default: all).")
+    ap.add_argument("--text-only", action="store_true",
+                    help="With --keys: attach stored text to existing rows; leave every other field alone.")
     a = ap.parse_args()
+    if a.text_only and not a.keys:
+        raise SystemExit("--text-only needs --keys")
     asyncio.run(main(commit=a.commit, check_urls=a.check_urls, dsn=a.dsn,
-                     keys=set(a.keys.split(",")) if a.keys else None))
+                     keys=set(a.keys.split(",")) if a.keys else None, text_only=a.text_only))

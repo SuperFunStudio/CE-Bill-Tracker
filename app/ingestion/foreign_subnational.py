@@ -860,6 +860,11 @@ REBALANCE_SEEDS: dict[str, list[dict]] = {
          "file": "victoria-bc-bylaw-22-062.txt", "date": "2022-06-23",
          "url": "https://www.victoria.ca/media/4141",
          "en": "Victoria (BC) Demolition Waste and Deconstruction Bylaw No. 22-062"},
+        # bylaws.vancouver.ca answers scripts with 403; the consolidated PDF was saved through Chrome.
+        {"id": "vancouver-green-demolition-bylaw-11023", "sub": "CA-BC-VANCOUVER", "kind": "file",
+         "file": "vancouver-green-demolition-bylaw-11023.txt", "date": "2014-07-22",
+         "url": "https://bylaws.vancouver.ca/11023c.pdf",
+         "en": "Vancouver Green Demolition By-law No. 11023 (consolidated)"},
     ],
     "AU": [
         {"id": "sydney-circular-materials-strategy-2026-2035", "sub": "AU-NSW-SYDNEY", "kind": "file",

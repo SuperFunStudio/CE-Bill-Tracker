@@ -20,8 +20,12 @@ Safety properties (same contract as import_federal_enablers.py)
 --------------------------------------------------------------
 - Idempotent: stable synthetic openstates_id "muni:<hash(key)>" -> re-runs UPDATE in place.
 - Gated: DRY RUN by default. --check-urls validates every source_url over HTTP first.
-- No full text: city sources are code pages / program guidance, so rows cite via ai_summary (like
-  text-free foreign rows); the weekly link-health job re-verifies source_url.
+- Full text optional: most city sources are code pages / program guidance, so rows cite via ai_summary
+  (like text-free foreign rows). An entry with "text_file" (a file in data/subnational/texts) also gets a
+  bill_texts row; the weekly link-health job re-verifies source_url either way.
+- "legal_form" sets bills.legal_form (default "ordinance"; strategies and plans are "policy").
+- "state_level": true puts the row on the state node itself (Washington, DC is a city and a state).
+- --keys limits a run to the named entries, so a new batch never rewrites rows already on prod.
 
 Run:
     python scripts/import_municipal_ordinances.py --check-urls        # DRY RUN + URL check
@@ -34,6 +38,7 @@ import asyncio
 import hashlib
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -45,9 +50,10 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine  # no
 from scripts.add_bill_from_legiscan import _normalize_dsn  # noqa: E402
 from scripts.import_federal_enablers import _parse_date  # noqa: E402
 from app.geo.jurisdictions import US_MUNICIPALITIES, jurisdiction_code  # noqa: E402
-from app.models import Bill, Jurisdiction  # noqa: E402
+from app.models import Bill, BillText, Jurisdiction  # noqa: E402
 
 SEED = Path(__file__).parent.parent / "data" / "seed" / "municipal_ordinances.json"
+TEXTS = Path(__file__).parent.parent / "data" / "subnational" / "texts"
 _LIVE_BUT_BLOCKED = {401, 403, 405, 406, 429}  # gatekept, not dead
 
 
@@ -77,10 +83,23 @@ def _url_ok(status: int | str) -> bool:
     return isinstance(status, int) and (status < 400 or status in _LIVE_BUT_BLOCKED or status >= 500)
 
 
-async def main(commit: bool, check_urls: bool, dsn: str | None) -> None:
+def _sub(o: dict) -> str:
+    return o["state"] if o.get("state_level") else f"{o['state']}-{o['city']}"
+
+
+async def main(commit: bool, check_urls: bool, dsn: str | None, keys: set[str] | None = None) -> None:
     ords = json.loads(SEED.read_text(encoding="utf-8"))
+    if keys:
+        missing = keys - {o["key"] for o in ords}
+        if missing:
+            raise SystemExit(f"unknown keys: {sorted(missing)}")
+        ords = [o for o in ords if o["key"] in keys]
     for o in ords:
-        sub = f"{o['state']}-{o['city']}"
+        sub = _sub(o)
+        if o.get("text_file") and not (TEXTS / o["text_file"]).exists():
+            raise SystemExit(f"{o['key']}: text file {o['text_file']} not in {TEXTS}")
+        if o.get("state_level"):
+            continue
         if sub not in US_MUNICIPALITIES:
             raise SystemExit(f"{o['key']}: {sub} is not in US_MUNICIPALITIES (app/geo/jurisdictions.py)")
         if len(sub) > 16:
@@ -99,12 +118,12 @@ async def main(commit: bool, check_urls: bool, dsn: str | None) -> None:
     report: list[str] = []
     async with Session() as db:
         nodes = {j.code: j.id for j in (await db.execute(
-            select(Jurisdiction).where(Jurisdiction.level == "municipality"))).scalars()}
+            select(Jurisdiction).where(Jurisdiction.level.in_(("municipality", "state"))))).scalars()}
         for o in ords:
             if o["key"] in dead:
                 report.append(f"  SKIP (dead url {statuses[o['key']]})  {o['key']}")
                 continue
-            state = f"{o['state']}-{o['city']}"
+            state = _sub(o)
             jcode = jurisdiction_code("US", state)
             if jcode not in nodes:
                 raise SystemExit(f"jurisdiction node {jcode} missing — run scripts/backfill_jurisdictions.py first")
@@ -132,11 +151,13 @@ async def main(commit: bool, check_urls: bool, dsn: str | None) -> None:
                 stance_source="heuristic",
                 urgency="low",
                 ai_summary=o.get("summary"),
+                legal_form=o.get("legal_form", "ordinance"),
             )
             existing = (await db.execute(
                 select(Bill).where(Bill.openstates_id == values["openstates_id"]))).scalar_one_or_none()
             if existing is None:
-                db.add(Bill(**values))
+                existing = Bill(**values)
+                db.add(existing)
                 inserted += 1
                 tag = "INSERT"
             else:
@@ -144,6 +165,16 @@ async def main(commit: bool, check_urls: bool, dsn: str | None) -> None:
                     setattr(existing, k, v)
                 updated += 1
                 tag = "UPDATE"
+            if o.get("text_file"):
+                await db.flush()
+                text = (TEXTS / o["text_file"]).read_text(encoding="utf-8").replace("\x00", "").strip()
+                bt = await db.get(BillText, existing.id)
+                if bt is None:
+                    bt = BillText(bill_id=existing.id)
+                    db.add(bt)
+                bt.text, bt.char_len, bt.source = text, len(text), "source_url"
+                bt.fetched_at = datetime.now(timezone.utc)
+                tag += "+text"
             url_note = f"  url={statuses[o['key']]}" if statuses else ""
             report.append(f"  {tag}  {state:16} {instrs[0]:14} {o['title'][:60]}{url_note}")
 
@@ -172,5 +203,7 @@ if __name__ == "__main__":
     ap.add_argument("--commit", action="store_true", help="Write rows (default dry run).")
     ap.add_argument("--check-urls", action="store_true", help="HTTP-validate source_url; skip dead ones.")
     ap.add_argument("--dsn", default=None, help="Postgres DSN; defaults to app settings (local).")
+    ap.add_argument("--keys", default=None, help="Comma-separated seed keys to import (default: all).")
     a = ap.parse_args()
-    asyncio.run(main(commit=a.commit, check_urls=a.check_urls, dsn=a.dsn))
+    asyncio.run(main(commit=a.commit, check_urls=a.check_urls, dsn=a.dsn,
+                     keys=set(a.keys.split(",")) if a.keys else None))

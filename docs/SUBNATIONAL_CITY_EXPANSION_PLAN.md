@@ -514,8 +514,32 @@ Run from Claude Code through Claude in Chrome. Results per item: `tmp/subnationa
   - State tier: Hanoi, Bali, the NSW Waste Regulation 2014, Brasília Lei 6.322 and 6.864, Punjab 2023 regulations, Buenos Aires City Ley 1854, Prague x2, Auckland plan and bylaw, Wellington Region plan, Taipei waste-fee ordinance.
   - City tier: Ghent, Copenhagen, Stockholm, London, Quezon City SP-2868 and SP-2876, Guelph, Ottawa, Hobart, Kamikatsu.
 - **Texts only a browser could get, or official scans,** are stored in `data/subnational/texts/` (seed kind `file`) and cite the official URL. The scans (Punjab, Quezon City) were transcribed with Claude.
-- **Second city pass, on prod, bills 131484-131503 (15 rows).** Covers the 14 cities left to check (Glasgow, Amsterdam, Melbourne, Shenzhen, Surabaya, Tofino, Wellington bylaw, Belo Horizonte, Helsinki, Barcelona, Utrecht x2, Vienna) and Edmonton. All in scope; Edmonton, Belo Horizonte and Shenzhen were forced in (backup `tmp/handoff2_fix_backup_20261216_190522.json`). Freetown has no official text online.
+- **Second city pass, on prod, bills 131484-131503 (15 rows).** Covers the 14 cities left to check (Glasgow, Amsterdam, Melbourne, Shenzhen, Surabaya, Tofino, Wellington bylaw, Belo Horizonte, Helsinki, Barcelona, Utrecht x2, Vienna) and Edmonton. Edmonton and Belo Horizonte were forced in (backup `tmp/handoff2_fix_backup_20261216_190522.json`). Shenzhen (131499) is city-appearance and sanitation law and stays out of scope (confirmed 2026-12-18). Freetown has no official text online.
 - **Still open:** see "Still open" above.
 - **Verdicts:** Montevideo's plan is a consultation draft. Regina's bylaw is not published online. Montréal's by-laws are only on a third-party site.
 - **Unreachable from this network:** Dubai, Tamil Nadu, Chaco, Zürich, Porto Alegre, Bogotá, ELIS, bruxelles.be, towardszerowaste.gov.sg.
 - **Blocked:** ACT (firewall) and the Belgian gazette (CAPTCHA). Not bypassed.
+
+## City rebalancing round (2026-12-18)
+
+A comparison of the city layer (Claude Doc "City circular-economy rules compared") showed it lopsided: Europe
+had the strategies, US and Canadian cities only ordinances, and Africa and the Middle East nothing. Four
+regional sourcing agents and two inner-loop agents (research in `tmp/city_dive/sourcing/`) found 64 + 22
+candidates; 25 official documents were ingested on prod.
+
+- **Non-US:** `REBALANCE_SEEDS` in `app/ingestion/foreign_subnational.py` (clients `<REGION>_REBALANCE`, all
+  kind `file`), plus `CN_ZEROWASTE` for China's two national zero-waste city plans.
+- **US:** 8 entries in `data/seed/municipal_ordinances.json`, loaded with
+  `import_municipal_ordinances.py --keys ...`, which now stores full text (`text_file`), sets `legal_form` and
+  can place a row on a state node (`state_level`, for Washington, DC).
+- **New nodes:** 7 US cities, KR-11 Seoul, CO-DC Bogotá, UY-MO Montevideo, ZA-WC, ZA-KZN, DE-NI and six non-US
+  cities.
+- **Post-ingest (backup `tmp/city_rebalance_fix_backup_20261218_110054.json`, audit run
+  `city-rebalance-2026-12-18`):** legal forms set; Cape Town and eThekwini by-laws brought into scope for their
+  end-of-life duties on builders; Vienna's repair voucher set to `expired` (programme paused, budget
+  exhausted) and kept as a trialed programme; Montevideo's draft plan kept as `introduced` and out of scope.
+- **Still open:** Mexico City Circular Economy Law (connection error), Vancouver Green Demolition By-law
+  (403), Shenzhen and Xi'an zero-waste plans (expired certificate, timeout), and the 15 baseline rows with no
+  text: next Chrome batch. Seoul's ordinance text needs the law.go.kr key.
+- **Scope guidance (founder):** recycling and waste-management rules are in scope but weighted low; source
+  inner-loop instruments first. Programmes that ended stay in with their status.

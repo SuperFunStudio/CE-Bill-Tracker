@@ -12,10 +12,10 @@
  */
 import { jurisdictionCell } from '@/lib/jurisdictions';
 
-/** law = enacted and in force; proposed = still moving; closed = failed, vetoed or repealed. */
+/** law = enacted and in force; proposed = still moving; closed = failed, vetoed, repealed or ended (expired programmes). */
 export type BillStage = 'law' | 'proposed' | 'closed';
 
-const CLOSED = new Set(['failed', 'vetoed', 'tabled', 'repealed', 'dead', 'withdrawn']);
+const CLOSED = new Set(['failed', 'vetoed', 'tabled', 'repealed', 'dead', 'withdrawn', 'expired']);
 
 export function billStage(status: string | null | undefined): BillStage {
   const s = (status ?? '').toLowerCase();

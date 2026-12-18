@@ -236,5 +236,158 @@
     "material_categories": ["plastic_packaging", "paper_packaging"],
     "source_url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Climate-Action-Sustainability-and-Resiliency/Cutting-Denvers-Carbon-Pollution/Zero-Waste/Disposable-Bag-Fee",
     "summary": "Retailers must charge $0.10 per disposable bag (plastic, paper, or compostable) at checkout; the store keeps $0.04 and the city $0.06. Passed December 2019; start delayed by the pandemic to July 1, 2021."
+  },
+  {
+    "key": "baltimore-md-foam-ban",
+    "state": "MD",
+    "city": "BALTIMORE",
+    "title": "Polystyrene foam food service ware ban (Baltimore City Code, Health § 6-508; Ordinance 18-125)",
+    "bill_number": "Health § 6-508",
+    "kind": "ordinance",
+    "legal_form": "ordinance",
+    "enacted_date": "2018-04-19",
+    "effective_date": "2019-10-19",
+    "instrument_types": [
+      "disposal_ban"
+    ],
+    "material_categories": [
+      "plastic_packaging"
+    ],
+    "source_url": "https://codes.baltimorecity.gov/us/md/cities/baltimore/code/health/6-508",
+    "text_file": "baltimore-6-508-foam.txt",
+    "summary": "Bans Baltimore food service facilities from using polystyrene foam disposable food service ware, with exemptions for pre-sealed products and raw meat or fish packaging. In force October 19, 2019."
+  },
+  {
+    "key": "honolulu-hi-ord-19-30",
+    "state": "HI",
+    "city": "HONOLULU",
+    "title": "Ordinance 19-30 (Bill 40): disposable food ware and plastic service ware",
+    "bill_number": "Ord. 19-30",
+    "kind": "ordinance",
+    "legal_form": "ordinance",
+    "enacted_date": "2019-12-15",
+    "effective_date": "2021-01-01",
+    "instrument_types": [
+      "disposal_ban"
+    ],
+    "material_categories": [
+      "plastic_packaging"
+    ],
+    "source_url": "https://www.honolulu.gov/env/ref/ordinance-19-30-bill-40/",
+    "text_file": "honolulu-ord-19-30.txt",
+    "summary": "Bans polystyrene foam food ware and disposable plastic service ware and food ware from Honolulu food vendors, phased in from January 2021 (service ware) and January 2022 (plastic food ware)."
+  },
+  {
+    "key": "cleveland-oh-circular-cleveland",
+    "state": "OH",
+    "city": "CLEVELAND",
+    "title": "Circular Cleveland: a roadmap towards an inclusive, circular city",
+    "kind": "strategy",
+    "legal_form": "policy",
+    "instrument_types": [
+      "other"
+    ],
+    "material_categories": [
+      "construction",
+      "organics"
+    ],
+    "source_url": "https://clevelandohio.gov/sites/clevelandohio/files/sustainability/Circular%20Cleveland_Report_Roadmap_v09.pdf",
+    "text_file": "cleveland-circular-cleveland.txt",
+    "summary": "City-published circular economy roadmap for Cleveland covering manufacturing, the built environment, food and materials, produced by the City with Cleveland Neighborhood Progress and community ambassadors. Hosted on the city's site; no council adoption record found."
+  },
+  {
+    "key": "phoenix-az-zero-waste-plan",
+    "state": "AZ",
+    "city": "PHOENIX",
+    "title": "Phoenix Zero Waste and Circular Economy plan (Reimagine Phoenix)",
+    "kind": "strategy",
+    "legal_form": "policy",
+    "instrument_types": [
+      "other"
+    ],
+    "material_categories": [],
+    "source_url": "https://www.phoenix.gov/administration/departments/publicworks/about-us/zero-waste-plan.html",
+    "text_file": "phoenix-zero-waste-plan.txt",
+    "summary": "Phoenix's zero-waste and circular economy plan: 50% diversion by 2030 and zero waste by 2050, aligned with the Climate Action Plan. Builds on Reimagine Phoenix (2013) and the council-approved Resource Innovation Campus (2015)."
+  },
+  {
+    "key": "minneapolis-mn-zero-waste-plan-2017",
+    "state": "MN",
+    "city": "MINNEAPOLIS",
+    "title": "Minneapolis Zero Waste Plan (2017)",
+    "kind": "strategy",
+    "legal_form": "policy",
+    "enacted_date": "2017-12",
+    "instrument_types": [
+      "other"
+    ],
+    "material_categories": [
+      "organics"
+    ],
+    "source_url": "https://www.minneapolismn.gov/media/-www-content-assets/documents/Zero-Waste-Plan_November-2017---clean---no-hyperlinks.pdf",
+    "text_file": "minneapolis-zero-waste-plan-2017.txt",
+    "summary": "Council-adopted zero-waste roadmap for Minneapolis: 50% diversion by 2020 and 80% by 2030 across all sectors, with staff updates to the council every three years."
+  },
+  {
+    "key": "dc-zero-waste-omnibus-2020",
+    "state": "DC",
+    "state_level": true,
+    "title": "Zero Waste Omnibus Amendment Act of 2020 (D.C. Law 23-211)",
+    "bill_number": "D.C. Law 23-211",
+    "kind": "statute",
+    "legal_form": "statute",
+    "enacted_date": "2020-12-22",
+    "effective_date": "2021-03-16",
+    "instrument_types": [
+      "organics_diversion",
+      "epr"
+    ],
+    "material_categories": [
+      "organics"
+    ],
+    "source_url": "https://code.dccouncil.gov/us/dc/council/laws/23-211",
+    "text_file": "dc-law-23-211-zero-waste-omnibus.txt",
+    "summary": "Washington, DC: requires commercial food-waste separation and edible-food donation, adds battery producer responsibility and restricts accessory disposable food ware. In force March 16, 2021; some sections apply only once funded."
+  },
+  {
+    "key": "milwaukee-wi-deconstruction",
+    "state": "WI",
+    "city": "MILWAUKEE",
+    "title": "Deconstruction ordinance (Common Council File 170188)",
+    "bill_number": "CCFN 170188",
+    "kind": "ordinance",
+    "legal_form": "ordinance",
+    "enacted_date": "2017-11-07",
+    "effective_date": "2018-01-01",
+    "instrument_types": [
+      "other"
+    ],
+    "material_categories": [
+      "construction"
+    ],
+    "source_url": "https://city.milwaukee.gov/ImageLibrary/Groups/dnsAuthors/Decon/DeconOrdinance170188.pdf",
+    "text_file": "milwaukee-deconstruction-170188.txt",
+    "summary": "Requires deconstruction rather than demolition of pre-1930 and historic residential structures, with 85% landfill diversion by weight. In force January 1, 2018, but enforcement for 1-4 unit homes has been stayed repeatedly (latest stay to March 1, 2026)."
+  },
+  {
+    "key": "albany-ca-reusable-foodware-2024",
+    "state": "CA",
+    "city": "ALBANY",
+    "title": "Ordinance 2024-05: sustainable foodware and reusable dine-in foodware",
+    "bill_number": "Ord. 2024-05",
+    "kind": "ordinance",
+    "legal_form": "ordinance",
+    "enacted_date": "2024-09-16",
+    "effective_date": "2025-10-16",
+    "instrument_types": [
+      "other"
+    ],
+    "material_categories": [
+      "paper_packaging",
+      "plastic_packaging"
+    ],
+    "source_url": "https://ecode360.com/45448307",
+    "text_file": "albany-ca-ord-2024-05.txt",
+    "summary": "Albany, California: requires reusable foodware and condiment dispensers for dine-in, compliant disposable takeout ware, and a $0.25 charge per disposable cup. Enforcement from October 16, 2025."
   }
 ]

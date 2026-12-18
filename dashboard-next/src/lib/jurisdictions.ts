@@ -53,7 +53,10 @@ export const US_CITY_NAMES: Record<string, string> = {
   'CA-PALOALTO': 'Palo Alto', 'CA-SF': 'San Francisco', 'CA-BERKELEY': 'Berkeley', 'CA-LA': 'Los Angeles',
   'CO-BOULDER': 'Boulder', 'CO-DENVER': 'Denver', 'PA-PITTSBURGH': 'Pittsburgh',
   'PA-PHILADELPHIA': 'Philadelphia', 'WA-SEATTLE': 'Seattle', 'IL-CHICAGO': 'Chicago',
-  'NY-NYC': 'New York City', 'MA-BOSTON': 'Boston',
+  'NY-NYC': 'New York City', 'MA-BOSTON': 'Boston', 'NM-SANTAFE': 'Santa Fe',
+  'MD-BALTIMORE': 'Baltimore', 'HI-HONOLULU': 'Honolulu', 'OH-CLEVELAND': 'Cleveland',
+  'AZ-PHOENIX': 'Phoenix', 'MN-MINNEAPOLIS': 'Minneapolis', 'WI-MILWAUKEE': 'Milwaukee',
+  'CA-ALBANY': 'Albany',
 };
 
 /** True when a US bill's `state` is a city code under `stateAbbr` (e.g. "OR-PORTLAND" under "OR"). */

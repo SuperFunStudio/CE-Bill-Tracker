@@ -814,7 +814,119 @@ HANDOFF_CITY_SEEDS: dict[str, list[dict]] = {
     ],
 }
 
+# ==================================================================================================
+# City rebalancing (2026-12-18): city strategies and inner-loop rules (reuse, repair, deconstruction)
+# from regions the city comparison under-covered. Texts were fetched from the official pages and stored
+# (kind "file"); see tmp/city_dive/sourcing for the research. Registered as "<REGION>_REBALANCE".
+# ==================================================================================================
+
+REBALANCE_SEEDS: dict[str, list[dict]] = {
+    "AT": [
+        # The city page (17 Jul 2026): "Der aktuelle Fördertopf des Wiener Reparaturbons ist ausgeschöpft."
+        # Kept as a trialed programme; the row is set to status 'expired' after ingest.
+        {"id": "wien-reparaturbon", "sub": "AT-9", "kind": "file", "file": "wien-reparaturbon-2026.txt",
+         "url": "https://www.wien.gv.at/umwelt/reparaturbon-start-2026",
+         "en": "Vienna repair voucher (Wiener Reparaturbon): 50% of repair costs up to EUR 100"},
+    ],
+    "DE": [
+        {"id": "berlin-reparaturbonus", "sub": "DE-BE", "kind": "file", "file": "berlin-reparaturbonus-2024.txt",
+         "date": "2024-09-13",
+         "url": "https://www.berlin.de/sen/uvk/presse/pressemitteilungen/2024/pressemitteilung.1483940.php",
+         "en": "Berlin ReparaturBONUS: up to EUR 200 per household electrical appliance repair"},
+        {"id": "osnabrueck-verpackungssteuer", "sub": "DE-NI-OSNABRUECK", "kind": "file",
+         "file": "osnabrueck-verpackungssteuersatzung-2026.txt", "date": "2026-06-30",
+         "url": "https://nachhaltig.osnabrueck.de/de/fragen-antworten/verpackungssteuer/",
+         "en": "Osnabrück packaging tax bylaw (Verpackungssteuersatzung), in force 1 Nov 2027"},
+        {"id": "stuttgart-kreislaufwirtschaftsstrategie", "sub": "DE-BW-STUTTGART", "kind": "file",
+         "file": "stuttgart-kreislaufwirtschaftsstrategie-2025.txt", "date": "2025-07-16",
+         "url": ("https://www.stuttgart.de/en/pressemitteilungen/2025/juli/startschuss-fuer-kreislaufwirtschaftsstrategie"
+                 "-der-stadt-stuttgart-enormes-potenzial-fuer-wirtschaft-und-klimaschutz"),
+         "en": "Stuttgart circular economy strategy (Kreislaufwirtschaftsstrategie), 25 measures"},
+    ],
+    "NL": [
+        {"id": "nieuwegein-circulaire-stad-2025-2028", "sub": "NL-UT-NIEUWEGEIN", "kind": "file",
+         "file": "nieuwegein-circulaire-stad-2025-2028.txt", "date": "2025-04-15",
+         "url": "https://lokaleregelgeving.overheid.nl/CVDR738415/1",
+         "en": "Nieuwegein environmental programme Circular City 2025-2028 (Omgevingsprogramma Circulaire Stad)"},
+    ],
+    "CA": [
+        {"id": "toronto-circular-road-map-2026-2035", "sub": "CA-ON-TORONTO", "kind": "file",
+         "file": "toronto-circular-road-map-2026-2035.txt", "date": "2025-11-13",
+         "url": "https://www.toronto.ca/legdocs/mmis/2025/ie/bgrd/backgroundfile-259458.pdf",
+         "page": ("https://www.toronto.ca/services-payments/recycling-organics-garbage/waste-management/"
+                  "working-toward-a-circular-economy/strategy-for-a-circular-toronto/"),
+         "en": "Circular Toronto: Circular Economy Road Map 2026-2035"},
+        {"id": "victoria-bylaw-22-062", "sub": "CA-BC-VICTORIA", "kind": "file",
+         "file": "victoria-bc-bylaw-22-062.txt", "date": "2022-06-23",
+         "url": "https://www.victoria.ca/media/4141",
+         "en": "Victoria (BC) Demolition Waste and Deconstruction Bylaw No. 22-062"},
+    ],
+    "AU": [
+        {"id": "sydney-circular-materials-strategy-2026-2035", "sub": "AU-NSW-SYDNEY", "kind": "file",
+         "file": "sydney-circular-materials-strategy-2026-2035.txt",
+         "url": ("https://meetings.cityofsydney.nsw.gov.au/documents/s103069/Attachment%20A%20-%20Waste%20Reduction"
+                 "%20and%20Circular%20Materials%20Strategy%202026-2035.pdf"),
+         "page": "https://www.cityofsydney.nsw.gov.au/strategies-action-plans/waste-reduction-circular-materials-strategy",
+         "en": "City of Sydney Waste Reduction and Circular Materials Strategy 2026-2035"},
+    ],
+    "AR": [
+        {"id": "veinticinco-de-mayo-ord-3552-2024", "sub": "AR-B-25DEMAYO", "kind": "file",
+         "file": "veinticinco-de-mayo-ord-3552-2024.txt", "date": "2024-05-13",
+         "url": "https://sibom.slyt.gba.gob.ar/bulletins/10751/contents/2062659",
+         "en": "Veinticinco de Mayo (Buenos Aires) Ordinance 3552/2024: reusable or returnable cups at events and venues"},
+    ],
+    "CO": [
+        {"id": "bogota-acuerdo-808-2021", "sub": "CO-DC", "kind": "file", "file": "bogota-acuerdo-808-2021.txt",
+         "date": "2021-02-26", "url": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=107948",
+         "en": "Bogotá Acuerdo 808 of 2021: progressive ban on single-use plastics in district entities"},
+    ],
+    "UY": [
+        # A consultation draft (Nov 2025); set to status 'introduced' after ingest.
+        {"id": "montevideo-plan-limpieza-residuos-2026-2027", "sub": "UY-MO", "kind": "file",
+         "file": "montevideo-plan-limpieza-residuos-2026-2027.txt",
+         "url": "https://montevideo.gub.uy/sites/default/files/2025-11/PDLGRM_Versi%C3%B3nFinal.pdf",
+         "en": "Montevideo Departmental Cleaning and Waste Management Plan 2026-2027 (consultation draft)"},
+    ],
+    "ZA": [
+        {"id": "cape-town-iwm-bylaw-2009", "sub": "ZA-WC-CAPETOWN", "kind": "file", "file": "cape-town-iwm-bylaw-2009.txt",
+         "date": "2009-03-30",
+         "url": ("https://openbylaws.org.za/akn/za-cpt/act/by-law/2009/integrated-waste-management/eng@2016-06-30"),
+         "en": "City of Cape Town Integrated Waste Management By-law, 2009 (as amended 2016)"},
+        {"id": "ethekwini-waste-removal-bylaw-2016", "sub": "ZA-KZN-ETHEKWINI", "kind": "file",
+         "file": "ethekwini-waste-removal-bylaw-2016.txt", "date": "2016-08-25",
+         "url": "https://openbylaws.org.za/akn/za-eth/act/by-law/2016/waste-removal",
+         "en": "eThekwini Municipality Waste Removal By-law, 2016"},
+    ],
+    "KR": [
+        # The ordinance text is on law.go.kr (needs the OC key); this is the city's own notice of the 2024 amendment.
+        {"id": "seoul-disposables-at-events-2024", "sub": "KR-11", "kind": "file",
+         "file": "seoul-disposables-at-events-2024.txt", "date": "2024-03-15",
+         "url": "https://news.seoul.go.kr/env/archives/558230",
+         "en": "Seoul Waste Management Ordinance amendment (2024): disposables banned at city events of 1,000+ people"},
+    ],
+    "CN": [
+        {"id": "shanghai-zero-waste-city-plan-2023", "sub": "CN-SH", "kind": "file",
+         "file": "shanghai-zero-waste-city-plan-2023.txt", "date": "2023-02-02",
+         "url": "https://www.shanghai.gov.cn/202305bgtwj/20230321/64c132b9cf27401e94c417c195d000da.html",
+         "en": "Shanghai Zero-Waste City Construction Work Plan (HFBF [2023] No. 2)"},
+    ],
+}
+
+# China's national zero-waste city framework: the documents every city plan above implements. National
+# law, so its own client (CN_ZEROWASTE) rather than a hand-off client, which must sit on a state or city.
+CN_ZERO_WASTE_NATIONAL_SEEDS: list[dict] = [
+        {"id": "cn-zero-waste-city-pilot-plan-2018", "kind": "file", "file": "cn-zero-waste-city-pilot-plan-2018.txt",
+         "date": "2018-12-29", "url": "https://www.gov.cn/gongbao/content/2019/content_5363069.htm",
+         "en": "State Council General Office: Work Plan for Zero-Waste City Pilot Construction (GBF [2018] No. 128)"},
+        {"id": "cn-zero-waste-city-14fyp-plan-2021", "kind": "file", "file": "cn-zero-waste-city-14fyp-plan-2021.txt",
+         "date": "2021-12-10", "url": "https://www.eco.gov.cn/news_info/51481.html",
+         "en": "14th Five-Year Plan Zero-Waste City Construction Work Plan (MEE and 17 departments, 2021)"},
+]
+
 HANDOFF_CLIENTS: dict[str, type[StateSeedClient]] = {}
+for _region, _seeds in REBALANCE_SEEDS.items():
+    HANDOFF_CLIENTS[f"{_region}_REBALANCE"] = type(f"{_region.title()}RebalanceClient", (StateSeedClient,),
+                                                   {"region": _region, "source": "gov", "seeds": _seeds})
 for _region, _seeds in HANDOFF_STATE_SEEDS.items():
     HANDOFF_CLIENTS[f"{_region}_HANDOFF"] = type(f"{_region.title()}HandoffClient", (StateSeedClient,),
                                                  {"region": _region, "source": "gov", "seeds": _seeds})
@@ -824,3 +936,5 @@ for _region, _seeds in HANDOFF_CITY_SEEDS.items():
 FOREIGN_CLIENTS.update(WAVE2_CLIENTS)
 FOREIGN_CLIENTS.update(HANDOFF_CLIENTS)
 FOREIGN_CLIENTS.update(WAVE3_CITY_CLIENTS)
+FOREIGN_CLIENTS["CN_ZEROWASTE"] = type("ChinaZeroWasteClient", (StateSeedClient,),
+                                       {"region": "CN", "source": "gov", "seeds": CN_ZERO_WASTE_NATIONAL_SEEDS})

@@ -150,6 +150,15 @@ US_MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
     "MA-BOSTON": ("Boston", ["Boston"]),
     # Not "Santa Fe" alone: Argentina's Santa Fe province is on the sub-national roadmap.
     "NM-SANTAFE": ("Santa Fe", ["Santa Fe, New Mexico", "Santa Fe NM", "City of Santa Fe"]),
+    # City rebalancing (2026-12-18): strategies and inner-loop rules. "Baltimore" alone would also
+    # name Baltimore County; "Albany" alone is New York's capital.
+    "MD-BALTIMORE": ("Baltimore", ["Baltimore City", "City of Baltimore"]),
+    "HI-HONOLULU": ("Honolulu", ["Honolulu", "City and County of Honolulu"]),
+    "OH-CLEVELAND": ("Cleveland", ["Cleveland, Ohio", "City of Cleveland"]),
+    "AZ-PHOENIX": ("Phoenix", ["Phoenix, Arizona", "City of Phoenix"]),
+    "MN-MINNEAPOLIS": ("Minneapolis", ["Minneapolis"]),
+    "WI-MILWAUKEE": ("Milwaukee", ["Milwaukee"]),
+    "CA-ALBANY": ("Albany (CA)", ["Albany, California"]),
 }
 
 
@@ -250,6 +259,14 @@ SUBNATIONAL: dict[str, tuple[str, list[str]]] = {
     "ID-JI": ("East Java", ["East Java", "Jawa Timur"]),
     "NL-NH": ("North Holland", ["North Holland", "Noord-Holland"]),
     "NL-UT": ("Utrecht (province)", ["Province of Utrecht", "Provincie Utrecht"]),
+    # City rebalancing (2026-12-18). Seoul (KR-11), Bogotá (CO-DC) and Montevideo (UY-MO) are cities
+    # that ISO lists as first-level subdivisions, so they take the state code.
+    "KR-11": ("Seoul", ["Seoul", "Seoul Metropolitan Government"]),
+    "CO-DC": ("Bogotá", ["Bogotá", "Bogota", "Bogotá D.C."]),
+    "UY-MO": ("Montevideo", ["Montevideo", "Intendencia de Montevideo"]),
+    "ZA-WC": ("Western Cape", ["Western Cape"]),
+    "ZA-KZN": ("KwaZulu-Natal", ["KwaZulu-Natal"]),
+    "DE-NI": ("Lower Saxony", ["Lower Saxony", "Niedersachsen"]),
 }
 
 # Cities outside the US, keyed "<subdivision code>-<CITY>" (letters only, no separator inside the city
@@ -294,6 +311,14 @@ MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
     "NL-UT-UTRECHT": ("Utrecht (city)", ["City of Utrecht", "Gemeente Utrecht"]),
     "NZ-WGN-WELLINGTN": ("Wellington (city)", ["Wellington City", "Wellington City Council"]),
     "UK-SCT-GLASGOW": ("Glasgow", ["Glasgow", "Glasgow City Council"]),
+    # City rebalancing (2026-12-18). Veinticinco de Mayo keeps its numeral: spelled out it would not
+    # fit the 16-character state column.
+    "ZA-WC-CAPETOWN": ("Cape Town", ["Cape Town", "City of Cape Town"]),
+    "ZA-KZN-ETHEKWINI": ("eThekwini (Durban)", ["eThekwini", "Durban"]),
+    "DE-NI-OSNABRUECK": ("Osnabrück", ["Osnabrück", "Osnabrueck"]),
+    "DE-BW-STUTTGART": ("Stuttgart", ["Stuttgart"]),
+    "NL-UT-NIEUWEGEIN": ("Nieuwegein", ["Nieuwegein", "Gemeente Nieuwegein"]),
+    "AR-B-25DEMAYO": ("Veinticinco de Mayo", ["Veinticinco de Mayo", "25 de Mayo, Buenos Aires"]),
 }
 
 # Codes as first written, before the ISO scheme (2026-12-16). Rows and files still carrying one are

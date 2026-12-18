@@ -24,10 +24,10 @@ import { formatCount } from '@/lib/format';
 
 type Status = 'all' | 'enacted' | 'pending' | 'ended';
 const ENACTED = new Set(['enacted', 'active']);
-const ENDED = new Set(['failed', 'vetoed', 'repealed']);
+const ENDED = new Set(['failed', 'vetoed', 'repealed', 'expired']);
 export const sgroup = (b: BillSummary): Exclude<Status, 'all'> =>
   ENACTED.has(b.status ?? '') ? 'enacted' : ENDED.has(b.status ?? '') ? 'ended' : 'pending';
-const STATUS_LABEL: Record<Status, string> = { all: 'All', enacted: 'In force', pending: 'Pending', ended: 'Failed or repealed' };
+const STATUS_LABEL: Record<Status, string> = { all: 'All', enacted: 'In force', pending: 'Pending', ended: 'Failed, repealed or ended' };
 const ORDER = { enacted: 0, pending: 1, ended: 2 } as const;
 
 const FAMILIES: Array<[string, string, string[]]> = [

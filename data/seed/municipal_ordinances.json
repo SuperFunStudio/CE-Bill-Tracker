@@ -162,12 +162,12 @@
     "summary": "Bans the sale or offer of single-use expanded polystyrene foam food service items (cups, plates, trays, clamshells) and loose-fill packing peanuts, triggered by the Sanitation Commissioner's finding that EPS cannot be recycled in an environmentally effective, economically feasible way. Delayed by litigation; the ban took effect January 1, 2019."
   },
   {
-    "key": "los-angeles-ca-foodware-accessories",
+    "key": "los-angeles-ca-foodware-accessories", "text_file": "la-ord-187030-foodware-accessories.txt",
     "state": "CA", "city": "LA",
     "title": "Disposable Foodware Accessories Upon Request Ordinance",
     "bill_number": "Ord. 187030",
     "kind": "ordinance",
-    "enacted_date": "2021",
+    "enacted_date": "2021", "effective_date": "2021-06-14",
     "instrument_types": ["other"],
     "material_categories": ["plastic_packaging", "paper_packaging"],
     "source_url": "https://sanitation.lacity.gov/programs/disposable-foodware-accessories-request",
@@ -389,5 +389,47 @@
     "source_url": "https://ecode360.com/45448307",
     "text_file": "albany-ca-ord-2024-05.txt",
     "summary": "Albany, California: requires reusable foodware and condiment dispensers for dine-in, compliant disposable takeout ware, and a $0.25 charge per disposable cup. Enforcement from October 16, 2025."
+  },
+  {
+    "key": "los-angeles-ca-zero-waste-city-facilities",
+    "state": "CA",
+    "city": "LA",
+    "title": "Zero Waste City Facilities and Events on City Property (LAAC Art. 27, Ordinance 187718)",
+    "bill_number": "Ord. 187718",
+    "kind": "ordinance",
+    "legal_form": "ordinance",
+    "enacted_date": "2022-12-06",
+    "effective_date": "2023-01-23",
+    "instrument_types": [
+      "other"
+    ],
+    "material_categories": [
+      "plastic_packaging",
+      "paper_packaging"
+    ],
+    "source_url": "https://cityclerk.lacity.org/onlinedocs/2021/21-0064_ord_187718_1-23-23.pdf",
+    "text_file": "la-ord-187718-zero-waste-city-facilities.txt",
+    "summary": "Los Angeles: zero-waste rules for city facilities and for events, lessees and permittees on city property, including reusable alternatives to single-use foodware and a ban on expanded polystyrene foodware. Applies to city contracts entered on or after January 1, 2023."
+  },
+  {
+    "key": "los-angeles-ca-reusable-foodware-2026",
+    "state": "CA",
+    "city": "LA",
+    "title": "Reusable foodware for dine-in and recyclable or compostable take-out foodware (Council File 21-0064, ordinance requested Dec 2026)",
+    "bill_number": "CF 21-0064 (2026)",
+    "kind": "decision",
+    "legal_form": "decision",
+    "status": "introduced",
+    "enacted_date": "2026-12-11",
+    "instrument_types": [
+      "other"
+    ],
+    "material_categories": [
+      "plastic_packaging",
+      "paper_packaging"
+    ],
+    "source_url": "https://lms.lacity.gov/files/21-0064",
+    "text_file": "la-cf-21-0064-reusable-foodware-2026.txt",
+    "summary": "Pending. On December 11, 2026 the Los Angeles City Council voted 13-0 to ask the City Attorney to draft an ordinance requiring reusable foodware for on-site consumption and recyclable or compostable take-out foodware at food or beverage facilities, venues and events, on the framework of LA Sanitation's November 9, 2026 report. That report proposes compliance 12 months after adoption for full-service restaurants and bars, 24 months for all other facilities, and July 1, 2028 for official LA28 Olympic and Paralympic Games operations; fines of $250, $500 and $1,000; microgrants of $750 to $1,000 per business; and proof of dishwashing capacity at business registration."
   }
 ]

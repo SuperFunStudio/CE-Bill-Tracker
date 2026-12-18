@@ -283,7 +283,11 @@ class ForeignLaw:
 
     @property
     def bill_number(self) -> str:
-        return self.source_id
+        # bills.bill_number is VARCHAR(50); a URL-shaped id (a CN_GOV seed on ndrc.gov.cn) is longer, so
+        # fall back to its last path segment. The full id stays in foreign_id (VARCHAR(120)).
+        if len(self.source_id) <= 50:
+            return self.source_id
+        return self.source_id.rstrip("/").rsplit("/", 1)[-1][:50]
 
     @property
     def summary(self) -> str:

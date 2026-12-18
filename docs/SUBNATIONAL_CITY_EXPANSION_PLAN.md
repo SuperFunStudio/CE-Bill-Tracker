@@ -1,7 +1,7 @@
 # State, province and city law outside the US: plan
 
-Status (2026-12-16): approved. Waves 0 and 1 are deployed and their prod steps applied. Wave 2's prod
-steps are applied (data only, run from a workstation); its code (40e8168, ee57eed) rides the next deploy.
+Status (2026-12-18): Waves 0-3 and both browser hand-off passes are on prod; all code deployed
+2026-12-17. What's left is under "Still open".
 Extends `docs/FEDERATED_EXPANSION_PLAN.md` (AU/CA/CN sources) and the US city layer
 (`data/seed/municipal_ordinances.json`, `scripts/import_municipal_ordinances.py`).
 
@@ -469,10 +469,35 @@ A reader can't tell a Selangor state policy from a statute: both look like a law
 - `legal_form` approved, with official-notice policies as labeled rows outside "laws in force".
 - Order: Wave 0, then Wave 1.
 
-## Still open
+## Still open (2026-12-18)
 
-- The prod restore (83 rows back in scope, 23 scored) and the deploy of the classifier fix each need
-  their own yes.
+Waves 0-3, both browser hand-off passes and the classifier fix are on prod; the code was deployed
+2026-12-17. The prod restore was applied (backup `tmp/restore_deep_dive_rows_backup_20261215_234241.json`).
+
+**Can move without a decision**
+- Nothing. (NSW Act 2026 No 52 is on prod as bill 131954, 2026-12-18: text of the bill as passed by both
+  Houses, seed `nsw-act-2026-052` in `AU_HANDOFF`, legal_form statute. Its status_date is a 2026-01-01
+  placeholder until the assent date is published.)
+
+Closed 2026-12-18: Surabaya has no amendment to Perwali 16/2022 (JDIH lists it in force). Perwali
+63/2026 amends the city's 2025-2029 department strategic plans and is unrelated; the 2026 waste
+items (Perwali 45/2026 sanctions procedure, Perda 1/2026 environment plan) are waste operations, out of scope.
+
+**Needs the founder**
+- Korea: law.go.kr OC key (register at open.law.go.kr), for national law and local ordinances.
+- AU-VIC and CA-NS: licence-blocked, need legal review.
+- Law-to-law link table (transposes / implements / enabled_by / preempts): proposed, not decided.
+- Rules with no published text (Malaysian states, Lagos, Geneva and Bern decisions, Abu Dhabi): stay on
+  the dive pages unless an official notice turns up or you decide otherwise.
+- Seeding the 2-3 biggest cities per state: deferred.
+
+**Unreachable from this network** (retry from another network): Dubai, Tamil Nadu, Chaco, Zürich,
+Porto Alegre, Bogotá, ELIS (KR), bruxelles.be, towardszerowaste.gov.sg.
+
+**Blocked, not to be bypassed:** ACT (firewall), the Belgian gazette (CAPTCHA).
+
+**No official source:** Freetown (no text online), Regina (bylaw not published), Montréal (third-party
+site only), Montevideo (consultation draft only).
 
 ## Done when
 
@@ -489,9 +514,8 @@ Run from Claude Code through Claude in Chrome. Results per item: `tmp/subnationa
   - State tier: Hanoi, Bali, the NSW Waste Regulation 2014, Brasília Lei 6.322 and 6.864, Punjab 2023 regulations, Buenos Aires City Ley 1854, Prague x2, Auckland plan and bylaw, Wellington Region plan, Taipei waste-fee ordinance.
   - City tier: Ghent, Copenhagen, Stockholm, London, Quezon City SP-2868 and SP-2876, Guelph, Ottawa, Hobart, Kamikatsu.
 - **Texts only a browser could get, or official scans,** are stored in `data/subnational/texts/` (seed kind `file`) and cite the official URL. The scans (Punjab, Quezon City) were transcribed with Claude.
-- **Still open:**
-  - NSW Act 2026 No 52: Chrome's multiple-download setting.
-  - About 14 cities to check: Glasgow, Amsterdam, Melbourne, Shenzhen, Surabaya, Tofino, Wellington bylaw, Freetown, Belo Horizonte, Helsinki, Barcelona, Utrecht x2, Vienna; Edmonton's PDF moved.
+- **Second city pass, on prod, bills 131484-131503 (15 rows).** Covers the 14 cities left to check (Glasgow, Amsterdam, Melbourne, Shenzhen, Surabaya, Tofino, Wellington bylaw, Belo Horizonte, Helsinki, Barcelona, Utrecht x2, Vienna) and Edmonton. All in scope; Edmonton, Belo Horizonte and Shenzhen were forced in (backup `tmp/handoff2_fix_backup_20261216_190522.json`). Freetown has no official text online.
+- **Still open:** see "Still open" above.
 - **Verdicts:** Montevideo's plan is a consultation draft. Regina's bylaw is not published online. Montréal's by-laws are only on a third-party site.
 - **Unreachable from this network:** Dubai, Tamil Nadu, Chaco, Zürich, Porto Alegre, Bogotá, ELIS, bruxelles.be, towardszerowaste.gov.sg.
 - **Blocked:** ACT (firewall) and the Belgian gazette (CAPTCHA). Not bypassed.

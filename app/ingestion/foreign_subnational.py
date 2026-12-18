@@ -626,6 +626,12 @@ HANDOFF_STATE_SEEDS: dict[str, list[dict]] = {
         {"id": "nsw-poeo-waste-reg-2014", "sub": "AU-NSW", "kind": "file", "file": "nsw-poeo-waste-reg-2014.txt",
          "url": "https://legislation.nsw.gov.au/view/html/inforce/current/sl-2014-0666",
          "en": "Protection of the Environment Operations (Waste) Regulation 2014 (NSW), current version"},
+        # Act 2026 No 52. The as-made Act page is not published yet; the text is the bill as passed by
+        # both Houses, from the same site.
+        {"id": "nsw-act-2026-052", "sub": "AU-NSW", "kind": "file", "file": "nsw-act-2026-052.txt",
+         "url": "https://legislation.nsw.gov.au/view/pdf/bill/91d0fc68-8bc0-4833-8d33-9f1feaf98aa2",
+         "en": ("Environmental Legislation Amendment (Plastic Reduction and Container Recycling) Act 2026 "
+                "No 52 (NSW)")},
     ],
     "BR": [
         {"id": "df-lei-6322-2019", "sub": "BR-DF", "kind": "html", "date": "2019-07-10",

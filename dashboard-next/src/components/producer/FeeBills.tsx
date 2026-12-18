@@ -8,19 +8,23 @@
 // what Atlas's law records show instead, never just "not researched". Every line shows where its figure
 // came from: a rate read from law text is labelled as such and never presented as a verified tariff.
 //
-// With units and an item weight, each bill also shows a rough year of fees, and the bills add up to a
-// total per currency (no FX). Typical weights are a starting point; a SKU analysis uses the client's specs.
+// The reader lists what they sell or ship (useFeeProducts: saved to their account, or this device), with
+// yearly units and weights. Each bill prices every product in its category, and the bills add up to a
+// total per currency (no FX), shown first, by market and by product (FeeProducts). Typical weights are a
+// starting point; a SKU analysis uses the client's specs.
 import { useEffect, useState } from 'react';
 import { SubscribeForm } from '@/components/about/SubscribeForm';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import type { Scope } from '@/lib/scope';
 import {
-  CATEGORY_LABEL, CATEGORY_MATERIALS, ESTIMATE_ITEMS, billCategories, billPairs, compactOrder, estimateBill, fetchChargeCoverage, fetchProgramMarkets, fetchReceipt,
+  CATEGORY_LABEL, CATEGORY_MATERIALS, ESTIMATE_ITEMS, billCategories, billPairs, compactOrder, estimateBasket, fetchChargeCoverage, fetchProgramMarkets, fetchReceipt,
   isEuMember,
   formatCharge, formatRange, payerRoles, sourceTag,
-  type BillEstimate, type ChargeLine, type EstimateItem, type FeeProgram, type Receipt, type ReceiptSection,
+  type BillEstimate, type ChargeLine, type FeeProgram, type Receipt, type ReceiptSection,
 } from '@/lib/producerCharges';
 import { marketLabel } from './useProducerResult';
+import { FeeTotal, ProductList, addMoney, addTo, type Money } from './FeeProducts';
+import { productLine, useFeeProducts } from './useFeeProducts';
 
 const SECTION_TITLE: Record<ReceiptSection, string> = {
   costs: 'What you pay',
@@ -37,18 +41,19 @@ const SUMMARY_NOUN: Partial<Record<ReceiptSection, [string, string]>> = {
   paid_by_others: ['charge paid by another business in the chain', 'charges paid by another business in the chain'],
 };
 const COMPACT_LINES = 4;
+/** Most bills fetched at once (each is one cached receipt query). */
+const MAX_BILLS = 32;
 const US_STATES_SHOWN = 8;
 const EU_MEMBERS_SHOWN = 8;
-
-interface EstimateInput { itemId: string; units: string; grams: string }
 
 /** The bills for a scope: the (market, category) pairs it names, plus, when it sells across the US
  *  without naming states, the states with a program on record. Shared by FeeBills and WhatsComing, which
  *  read the same cached receipts. */
-export function useFeeBills(scope: Scope, enabled = true) {
+export function useFeeBills(scope: Scope, enabled = true, extraCategories: string[] = []) {
   const payers = payerRoles(scope.role, scope.franchised);
-  const named = billPairs(scope);
-  const categories = billCategories(scope);
+  const categories = [...new Set([...billCategories(scope), ...extraCategories])];
+  // Named markets × categories: one bill each, so every category has room for every named market.
+  const named = billPairs(scope, 8 * categories.length, categories);
   const usWithoutStates = scope.regions.includes('US') && scope.states.length === 0;
   const usLists = useQueries({
     queries: (usWithoutStates ? categories : []).map(c => ({
@@ -77,7 +82,9 @@ export function useFeeBills(scope: Scope, enabled = true) {
     : [];
   const euPairs = euLists.flatMap(({ c, markets }) => markets.slice(0, EU_MEMBERS_SHOWN).map(m => ({ market: m, category: c })));
   const euCounts = euLists.map(({ c, markets }) => ({ c, n: markets.length, loading: coverage.isLoading }));
-  const pairs = [...named, ...usPairs, ...euPairs].slice(0, 24);
+  const all = [...named, ...usPairs, ...euPairs];
+  const pairs = all.slice(0, MAX_BILLS);
+  const leftOut = all.slice(MAX_BILLS);
   const results = useQueries({
     queries: pairs.map(p => ({
       queryKey: ['receipt', p.market, p.category, payers?.join(',') ?? ''],
@@ -86,7 +93,7 @@ export function useFeeBills(scope: Scope, enabled = true) {
       staleTime: 30 * 60 * 1000, // loaded from research and tariffs; changes on a reload, not per visit
     })),
   });
-  return { pairs, results, categories, usWithoutStates, usCounts, euWithoutMembers, euCounts };
+  return { pairs, leftOut, results, categories, usWithoutStates, usCounts, euWithoutMembers, euCounts };
 }
 
 export function FeeBills({ scope, compact = false, collapsible = false, enabled = true, title, onResult }: {
@@ -103,35 +110,40 @@ export function FeeBills({ scope, compact = false, collapsible = false, enabled 
   onResult?: (shown: boolean) => void;
 }) {
   const showPending = !compact || scope.horizon === 'strategy';
-  const { pairs, results, categories, usWithoutStates, usCounts, euWithoutMembers, euCounts } = useFeeBills(scope, enabled);
+  const fp = useFeeProducts();
+  const productCats = [...new Set(fp.products.map(p => p.category))];
+  const { pairs, leftOut, results, categories, usWithoutStates, usCounts, euWithoutMembers, euCounts } = useFeeBills(scope, enabled, productCats);
   const finding = (usWithoutStates && usCounts.some(u => u.loading)) || (euWithoutMembers && euCounts.some(u => u.loading));
   useEffect(() => {
     if (!finding) onResult?.(pairs.length > 0);
   }, [finding, pairs.length, onResult]);
 
-  // The estimate inputs, one item per category that has typical items.
-  const estCats = categories.filter(c => ESTIMATE_ITEMS[c]);
-  const [inputs, setInputs] = useState<Record<string, EstimateInput>>({});
-  const input = (c: string): EstimateInput => inputs[c] ?? { itemId: ESTIMATE_ITEMS[c][0].id, units: '', grams: '' };
-  const itemOf = (c: string): EstimateItem | null => {
-    const items = ESTIMATE_ITEMS[c];
-    return items ? items.find(i => i.id === input(c).itemId) ?? items[0] : null;
-  };
+  // Each bill prices every saved product in its category; flat fees count once per bill.
+  const lines = fp.products.map(productLine);
+  const estimating = lines.some(l => l && l.units > 0);
+  const estimatingIn = new Set(fp.products.filter((p, j) => (lines[j]?.units ?? 0) > 0).map(p => p.category));
+  const byProduct = new Map<string, Money[]>();
+  const flatPart: Money[] = [];
+  const byMarket = new Map<string, Money[]>();
   const estimates: (BillEstimate | null)[] = pairs.map((p, i) => {
     const r = results[i]?.data;
-    const it = itemOf(p.category);
-    if (!r || !it) return null;
-    const units = Number(input(p.category).units.replace(/,/g, ''));
-    const g = input(p.category).grams === '' ? it.grams : Number(input(p.category).grams);
-    return estimateBill(r, it, units, g);
+    if (!r) return null;
+    const idx = fp.products.map((x, j) => (x.category === p.category && lines[j] ? j : -1)).filter(j => j >= 0);
+    if (!idx.length) return null;
+    const { total, lines: shares } = estimateBasket(r, idx.map(j => lines[j]!));
+    if (!total) return null;
+    let low = 0, high = 0;
+    shares.forEach((sh, k) => {
+      if (!sh) return;
+      addMoney(byProduct, fp.products[idx[k]].id, sh);
+      low += sh.low; high += sh.high;
+    });
+    if (total.high - high >= 0.5) addTo(flatPart, { low: total.low - low, high: total.high - high, currency: total.currency });
+    addMoney(byMarket, p.market, total);
+    return total;
   });
-  const totals = new Map<string, { low: number; high: number; currency: string }>();
-  for (const e of estimates) {
-    if (!e) continue;
-    const t = totals.get(e.currency) ?? { low: 0, high: 0, currency: e.currency };
-    t.low += e.low; t.high += e.high;
-    totals.set(e.currency, t);
-  }
+  const totals: Money[] = [];
+  for (const e of estimates) if (e) addTo(totals, e);
 
   if (pairs.length === 0) {
     if (onResult) return finding ? <div className="h-16 animate-pulse rounded-lg bg-surface" /> : null;
@@ -145,64 +157,17 @@ export function FeeBills({ scope, compact = false, collapsible = false, enabled 
   return (
     <div className="space-y-3">
       {title}
-      {estCats.length > 0 && (
-        <div className="rounded-lg border border-rule bg-surface p-3 sm:p-4 space-y-2">
-          <p className="text-sm text-ink">Estimate a year of fees</p>
-          {estCats.map(c => {
-            const it = itemOf(c)!;
-            const v = input(c);
-            const set = (patch: Partial<EstimateInput>) => setInputs(prev => ({ ...prev, [c]: { ...v, ...patch } }));
-            return (
-              <div key={c} className="grid grid-cols-1 sm:grid-cols-[1fr_7rem_6rem] gap-2 items-end">
-                <label className="text-xs text-ink-subtle">
-                  {estCats.length > 1 ? `${CATEGORY_LABEL[c]}: item` : 'Item'}
-                  <select
-                    value={v.itemId}
-                    onChange={e => set({ itemId: e.target.value, grams: '' })}
-                    className="mt-0.5 block w-full rounded-md border border-rule bg-raised px-2 py-1.5 text-sm text-ink"
-                  >
-                    {ESTIMATE_ITEMS[c].map(i => <option key={i.id} value={i.id}>{i.label}</option>)}
-                  </select>
-                </label>
-                <label className="text-xs text-ink-subtle">
-                  Units a year
-                  <input
-                    inputMode="numeric"
-                    value={v.units}
-                    onChange={e => set({ units: e.target.value.replace(/[^\d,]/g, '') })}
-                    placeholder="e.g. 1,000,000"
-                    className="mt-0.5 block w-full rounded-md border border-rule bg-raised px-2 py-1.5 text-sm text-ink tabular-nums"
-                  />
-                </label>
-                <label className="text-xs text-ink-subtle">
-                  Grams each
-                  <input
-                    inputMode="decimal"
-                    value={v.grams}
-                    onChange={e => set({ grams: e.target.value.replace(/[^\d.]/g, '') })}
-                    placeholder={`${it.grams} typical`}
-                    className="mt-0.5 block w-full rounded-md border border-rule bg-raised px-2 py-1.5 text-sm text-ink tabular-nums"
-                  />
-                </label>
-              </div>
-            );
-          })}
-          {totals.size > 0 ? (
-            <p className="text-sm text-ink">
-              Rough total: <span className="font-mono tabular-nums">{[...totals.values()].map(formatRange).join(' + ')}</span> a year
-              <span className="block text-xs text-ink-subtle mt-0.5">
-                From published tariffs and schedules, at {estCats.length > 1 ? 'these items’' : 'this item’s'} weight. Fees in
-                force today only; rates read from law text and fees you collect from customers aren&apos;t included. A SKU
-                analysis does this for every SKU, from your actual specs and volumes.
-              </span>
-            </p>
-          ) : (
-            <p className="text-xs text-ink-subtle">
-              Enter how many you sell a year. Weights default to a typical item; use your own for a closer figure.
-            </p>
-          )}
-        </div>
-      )}
+      <FeeTotal
+        totals={totals}
+        byMarket={byMarket}
+        byProduct={byProduct}
+        flatPart={flatPart}
+        products={fp.products}
+        estimating={estimating}
+        compact={compact}
+        leftOut={[...new Set(leftOut.map(p => marketLabel(p.market)))]}
+      />
+      <ProductList fp={fp} scopeCategories={categories} compact={compact} />
 
       {pairs.map((p, i) => {
         const q = results[i];
@@ -219,7 +184,7 @@ export function FeeBills({ scope, compact = false, collapsible = false, enabled 
             showPending={showPending}
             estimate={estimates[i]}
             collapsible={collapsible && pairs.length > 1}
-            estimating={totals.size > 0}
+            estimating={estimatingIn.has(p.category)}
           />
         );
       })}
@@ -378,7 +343,7 @@ function NoRateYet({ market, category, label, item }: { market: string; category
   return (
     <div className="mt-1">
       <p className="text-sm text-ink-muted">
-        {item ? 'No rate for this item yet.' : 'No published rate yet.'} We regularly check for pending updates.{' '}
+        {item ? 'No rate for these products yet.' : 'No published rate yet.'} We regularly check for pending updates.{' '}
         <button type="button" onClick={() => setOpen(o => !o)} className="text-action hover:underline">
           {open ? 'Hide' : `Get alerts on ${label.replace(' · ', ' ').toLowerCase().replace(/^\w/, c => c.toUpperCase())}`}
         </button>

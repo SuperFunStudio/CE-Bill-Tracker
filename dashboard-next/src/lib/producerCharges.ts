@@ -179,8 +179,7 @@ export function billCategories(scope: Scope): string[] {
   return cats.length ? cats : ['packaging'];
 }
 
-export function billPairs(scope: Scope, max = 8): { market: string; category: string }[] {
-  const categories = billCategories(scope);
+export function billPairs(scope: Scope, max = 8, categories = billCategories(scope)): { market: string; category: string }[] {
   const markets = [
     ...scope.states.map(s => `US-${s}`),
     ...scope.regions.filter(r => r !== 'US' && r !== 'EU'),
@@ -280,8 +279,24 @@ export const ESTIMATE_ITEMS: Record<string, EstimateItem[]> = {
     { id: 'can', label: 'Aluminum can', grams: 13, material: 'aluminium', item: 'sup_bev_container' },
     { id: 'carton', label: 'Beverage carton, 1 liter', grams: 28, material: 'carton' },
     { id: 'glass_jar', label: 'Glass jar', grams: 200, material: 'glass' },
-    { id: 'film', label: 'Plastic bag or film wrap', grams: 5, material: 'flexible_plastic' },
+    { id: 'film', label: 'Plastic film wrap or mailer', grams: 5, material: 'flexible_plastic' },
+    { id: 'plastic_bag', label: 'Plastic carrier bag', grams: 8, material: 'flexible_plastic', item: 'sup_bag' },
+    { id: 'paper_bag', label: 'Paper carrier bag', grams: 50, material: 'paper_board', item: 'sup_bag' },
+    { id: 'cutlery', label: 'Plastic cutlery set', grams: 10, material: 'rigid_ps', item: 'sup_cutlery' },
     { id: 'box', label: 'Corrugated shipping box', grams: 300, material: 'paper_board' },
+    // Anything else: priced by weight and material alone, the way most packaging EPR fees work.
+    { id: 'mat_paper_board', label: 'Other: paper or cardboard', grams: 50, material: 'paper_board' },
+    { id: 'mat_rigid_pet', label: 'Other: PET plastic', grams: 30, material: 'rigid_pet' },
+    { id: 'mat_rigid_pe_pp', label: 'Other: HDPE or PP plastic', grams: 30, material: 'rigid_pe_pp' },
+    { id: 'mat_rigid_ps', label: 'Other: polystyrene', grams: 10, material: 'rigid_ps' },
+    { id: 'mat_rigid_other_plastic', label: 'Other: other rigid plastic', grams: 30, material: 'rigid_other_plastic' },
+    { id: 'mat_flexible_plastic', label: 'Other: flexible plastic', grams: 10, material: 'flexible_plastic' },
+    { id: 'mat_glass', label: 'Other: glass', grams: 200, material: 'glass' },
+    { id: 'mat_aluminium', label: 'Other: aluminum', grams: 15, material: 'aluminium' },
+    { id: 'mat_steel', label: 'Other: steel', grams: 50, material: 'steel' },
+    { id: 'mat_wood', label: 'Other: wood', grams: 200, material: 'wood' },
+    { id: 'mat_compostable', label: 'Other: compostable', grams: 20, material: 'compostable' },
+    { id: 'mat_composite', label: 'Other: mixed-material composite', grams: 30, material: 'composite' },
   ],
   textiles: [
     { id: 'tshirt', label: 'T-shirt', grams: 200, material: 'textile_kg', item: 'textile_tshirt' },
@@ -323,25 +338,68 @@ export interface BillEstimate {
  *  a range. Only tariffs and coded schedules count; rates read from law text aren't used. Null when no
  *  rate applies. */
 export function estimateBill(receipt: Receipt, it: EstimateItem, units: number, grams: number): BillEstimate | null {
-  if (!(units > 0) || !(grams >= 0)) return null;
-  const kg = (grams / 1000) * units;
-  const groups = new Map<string, { exact: number[]; fallback: number[] }>();
+  return estimateBasket(receipt, [{ item: it, units, grams }]).total;
+}
+
+/** One line of a basket: an item, how many a year and what each weighs. */
+export interface BasketLine { item: EstimateItem; units: number; grams: number }
+
+/** A line's share of a basket estimate: only its own per-kg and per-item fees. */
+export interface LineEstimate { low: number; high: number; currency: string; approximate: boolean }
+
+/** A year of fees for several items in one market. Each line's per-kg and per-item fees add up; the
+ *  program's flat annual fees and minimum fee are counted once for the whole basket, not once per item.
+ *  `lines[i]` is line i's own share (null when no rate applies to it); `total` adds the flat fees and
+ *  the minimum on top, so the shares plus the flat part sum to the total. */
+export function estimateBasket(receipt: Receipt, basket: BasketLine[]): { total: BillEstimate | null; lines: (LineEstimate | null)[] } {
   let currency = '';
   let floor = 0;
   let flat = 0;
-  let used = 0;
+  let flatUsed = 0;
   const cities = new Set<string>();
   for (const l of receipt.sections.costs) {
     if (l.origin === 'law_extraction' || l.amount == null) continue;
-    // A city's tax applies only to sales in that city: can't be spread over national volume.
     if (l.where) { cities.add(l.where); continue; }
-    if (l.basis === 'flat_annual') {
-      if (/minimum/i.test(l.label)) floor = Math.max(floor, l.amount);
-      else flat += l.amount;
-      currency ||= l.currency ?? '';
-      used++;
-      continue;
-    }
+    if (l.basis !== 'flat_annual') continue;
+    if (/minimum/i.test(l.label)) floor = Math.max(floor, l.amount);
+    else flat += l.amount;
+    currency ||= l.currency ?? '';
+    flatUsed++;
+  }
+  const active = basket.filter(b => b.units > 0 && b.grams >= 0);
+  const lines = basket.map(b => (b.units > 0 && b.grams >= 0 ? variableFees(receipt, b.item, b.units, b.grams) : null));
+  if (!active.length) return { total: null, lines: lines.map(() => null) };
+  let low = 0, high = 0, used = flatUsed, approximate = false, any = false;
+  for (const v of lines) {
+    if (!v) continue;
+    any = true;
+    currency ||= v.currency;
+    low += v.low; high += v.high; used += v.used;
+    approximate ||= v.approximate;
+  }
+  // A minimum fee alone says nothing about these items: no estimate rather than a misleading floor.
+  if (!any && !flat) return { total: null, lines: lines.map(() => null) };
+  low += flat; high += flat;
+  return {
+    total: {
+      low: Math.max(low, floor), high: Math.max(high, floor), currency, used, approximate,
+      cities: [...cities], flatOnly: !any,
+    },
+    lines: lines.map(v => (v ? { low: v.low, high: v.high, currency: v.currency || currency, approximate: v.approximate } : null)),
+  };
+}
+
+/** One item's per-kg and per-item fees in one market (no flat fees, no minimum). */
+function variableFees(receipt: Receipt, it: EstimateItem, units: number, grams: number):
+  { low: number; high: number; currency: string; used: number; approximate: boolean } | null {
+  const kg = (grams / 1000) * units;
+  const groups = new Map<string, { exact: number[]; fallback: number[] }>();
+  let currency = '';
+  let used = 0;
+  for (const l of receipt.sections.costs) {
+    if (l.origin === 'law_extraction' || l.amount == null) continue;
+    // A city's tax applies only to sales in that city: can't be spread over national volume.
+    if (l.where || l.basis === 'flat_annual') continue;
     const c = l.fee_class;
     if (!c) continue;
     let value: number | null = null;
@@ -370,19 +428,15 @@ export function estimateBill(receipt: Receipt, it: EstimateItem, units: number, 
     groups.set(key, g);
     used++;
   }
-  // A minimum fee alone says nothing about this item: no estimate rather than a misleading floor.
-  if (!groups.size && !flat) return null;
-  let low = flat, high = flat, approximate = false;
+  if (!groups.size) return null;
+  let low = 0, high = 0, approximate = false;
   for (const g of groups.values()) {
     const vals = g.exact.length ? g.exact : g.fallback;
     if (!g.exact.length) approximate = true;
     low += Math.min(...vals);
     high += Math.max(...vals);
   }
-  return {
-    low: Math.max(low, floor), high: Math.max(high, floor), currency, used, approximate,
-    cities: [...cities], flatOnly: groups.size === 0,
-  };
+  return { low, high, currency, used, approximate };
 }
 
 /** "€1,240" or "€1,240–€1,610", whole currency units. */

@@ -5,6 +5,19 @@ from datetime import date, datetime
 from pydantic import BaseModel, field_validator
 
 
+class JurisdictionNode(BaseModel):
+    """One node of the jurisdiction tree (GET /jurisdictions). `code` is what /bills takes in state=
+    and under=; `tier` is the /bills tier the node's own law falls in; `city_state` marks cities ISO
+    codes as a state or country (counted as cities with /bills?tier=city&city_states=true)."""
+    code: str
+    name: str
+    level: str
+    tier: str | None = None
+    parent_code: str | None = None
+    bill_count: int = 0
+    city_state: bool = False
+
+
 class BillSummary(BaseModel):
     id: int
     # "US" (default) or "EU". The `state` field below is the sub-jurisdiction within the region

@@ -386,6 +386,15 @@ def tier_of(region: str | None, state: str | None) -> str:
     return "national" if depth == 0 else "state" if depth == 1 else "city"
 
 
+# Cities that ISO 3166 codes as a state or a country, so their law sits in the "state" (or "national")
+# tier by code shape. The `city_states` API flag adds them to tier=city; /jurisdictions marks them.
+# Every code here must be a node in seed_nodes() (a test checks it).
+CITY_STATES: frozenset[str] = frozenset({
+    "US-DC", "SG", "AT-9", "DE-BE", "CZ-10", "AR-C", "CN-BJ", "CN-SH", "CO-DC", "ID-JK", "JP-13",
+    "KR-11", "NO-03", "NZ-AUK", "PE-LMA", "SI-061", "TW-TPE", "VN-HN", "UY-MO", "MX-CMX",
+})
+
+
 def tier_of_level(level: str) -> str | None:
     return _LEVEL_TIER.get(level)
 

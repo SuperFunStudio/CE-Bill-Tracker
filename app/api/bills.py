@@ -20,13 +20,14 @@ from app.deadline_titles import (
     place_name,
 )
 from app.database import get_db
-from app.geo.jurisdictions import US_STATES, tier_clause, tier_of
+from app.geo.jurisdictions import CITY_STATES, US_STATES, canonical_code, tier_clause, tier_of
 from app.models import (
     Bill,
     BillTransposition,
     BillOutcome,
     BillText,
     ComplianceDeadline,
+    Jurisdiction,
     LitigationCase,
     LitigationEvent,
 )
@@ -120,6 +121,16 @@ async def list_bills(
     # Jurisdiction tier: all (default) | bloc | national | state | city. Same meaning in every region;
     # see app/geo/jurisdictions.py tier_of / tier_clause.
     tier: str = Query(default="all", pattern="^(all|bloc|national|state|city)$"),
+    # With tier=city, also count cities that ISO codes as a state or country (Vienna AT-9, Berlin DE-BE,
+    # Seoul KR-11, Washington US-DC, Singapore SG ...). See CITY_STATES in app/geo/jurisdictions.py.
+    city_states: bool = False,
+    # A jurisdiction code from GET /jurisdictions; returns its law AND everything beneath it
+    # ("DE" = German national, state and city law; "US-CA" = California and its cities). Implies every
+    # region, so ?under=DE works without regions=all.
+    under: str | None = None,
+    # CSV of legal forms: statute, regulation, ordinance, decision, directive, policy (policy = city and
+    # national strategies and plans, which are not binding).
+    legal_form: str | None = None,
     material_category: str | None = None,
     ce_relevant: bool | None = None,
     min_confidence: float = 0.0,
@@ -192,9 +203,16 @@ async def list_bills(
         if codes:
             q = q.where(Bill.region.in_(codes))
     elif region is None:
-        q = q.where(Bill.region == "US")
+        if not under:
+            q = q.where(Bill.region == "US")
     elif region.lower() != "all":
         q = q.where(Bill.region == region.upper())
+    if under:
+        q = q.where(Bill.jurisdiction_id.in_(_subtree_ids(under)))
+    if legal_form:
+        forms = [f.strip().lower() for f in legal_form.split(",") if f.strip()]
+        if forms:
+            q = q.where(Bill.legal_form.in_(forms))
     if state:
         q = q.where(Bill.state == state.upper())
         # A bare state code means the US state ("AL" = Alabama, "CA" = California) unless the request is
@@ -207,7 +225,7 @@ async def list_bills(
             single = region.upper() if region and region.lower() != "all" else "US"
         if state.upper() in US_STATES and single != state.upper():
             q = q.where(Bill.region == "US")
-    q = _with_tier(q, tier)
+    q = _with_tier(q, tier, city_states=city_states)
     if status:
         q = q.where(Bill.status == status)
     if ce_relevant is not None:
@@ -445,10 +463,28 @@ def _parse_regions(regions: str | None) -> list[str] | None:
     return codes
 
 
-def _with_tier(q, tier: str | None):
-    """Narrow a bills query to one jurisdiction tier; "all" (or None) leaves it alone."""
+def _with_tier(q, tier: str | None, city_states: bool = False):
+    """Narrow a bills query to one jurisdiction tier; "all" (or None) leaves it alone. With
+    city_states, tier=city also takes the cities ISO codes as states or countries (CITY_STATES)."""
     clause = tier_clause(tier or "all", Bill.region, Bill.state)
-    return q if clause is None else q.where(clause)
+    if clause is None:
+        return q
+    if city_states and tier == "city":
+        cs = select(Jurisdiction.id).where(Jurisdiction.code.in_(sorted(CITY_STATES)))
+        clause = or_(clause, Bill.jurisdiction_id.in_(cs))
+    return q.where(clause)
+
+
+def _subtree_ids(code: str):
+    """Subquery of jurisdiction ids at `code` and below it in the tree (path prefix match)."""
+    node_path = (
+        select(Jurisdiction.path)
+        .where(Jurisdiction.code == (canonical_code(code.strip().upper()) or code.strip().upper()))
+        .scalar_subquery()
+    )
+    return select(Jurisdiction.id).where(
+        or_(Jurisdiction.path == node_path, Jurisdiction.path.like(func.concat(node_path, ".%")))
+    )
 
 
 @router.get("/timeline", response_model=list[BillTimelinePoint])

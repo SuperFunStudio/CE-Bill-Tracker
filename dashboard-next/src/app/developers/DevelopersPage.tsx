@@ -33,7 +33,8 @@ const GROUPS: { title: string; blurb: string; endpoints: Endpoint[] }[] = [
     title: 'Bills',
     blurb: 'The core dataset — circular-economy bills across all 50 US states, the EU, and 35+ national jurisdictions, kept current with extracted compliance detail. compliance_details is served in full on the per-bill record, free and unauthenticated; the bulk list omits it.',
     endpoints: [
-      { method: 'GET', path: '/bills', desc: 'List / filter bills. Params: ce_relevant, state, region, regions (CSV), status, instrument_type, material_category, policy_stance, urgency, limit, offset.' },
+      { method: 'GET', path: '/bills', desc: 'List / filter bills. Params: ce_relevant, state, region, regions (CSV), tier (bloc | national | state | city), city_states, under, legal_form (CSV), status, instrument_type, material_category, policy_stance, urgency, effective_from, effective_to, limit, offset. under=<code> returns a jurisdiction and everything beneath it (under=DE is German national, state and city law); city_states=true adds cities coded as states or countries (Vienna, Berlin, Seoul, Washington DC) to tier=city; legal_form=policy returns strategies and plans.' },
+      { method: 'GET', path: '/jurisdictions', desc: 'The jurisdiction tree: code, name, level, tier, parent_code, bill_count and city_state for every country, state and city. Params: q (name, code or alias, e.g. q=wien), under, level, has_bills, city_states. Use the codes in /bills state= and under=.' },
       { method: 'GET', path: '/bills/{id}', desc: 'One bill in full, including the extracted compliance_details (the 8 dimension envelopes).' },
       { method: 'GET', path: '/bills/search?q=', desc: 'Full-text search over persisted bill text; returns highlighted snippets.' },
       { method: 'GET', path: '/bills/outcomes', desc: 'Documented real-world outcomes attributable to enacted laws (each source-cited).' },
@@ -183,6 +184,14 @@ export default function DevelopersPage() {
           One bill in full — Oregon’s Recycling Modernization Act, with its extracted compliance detail:
         </p>
         <CodeBlock>{`curl "${API_BASE}/bills/${EXAMPLE_BILL_ID}"`}</CodeBlock>
+        <p className="text-ink-muted text-sm">
+          City law and strategies, worldwide. Find a code with <code className="text-ink-muted">/jurisdictions</code>,
+          then ask for everything under it:
+        </p>
+        <CodeBlock>{`curl "${API_BASE}/jurisdictions?q=vienna"
+curl "${API_BASE}/bills?regions=all&tier=city&city_states=true&ce_relevant=true"
+curl "${API_BASE}/bills?under=US-CA&tier=city&ce_relevant=true"
+curl "${API_BASE}/bills?regions=all&tier=city&city_states=true&legal_form=policy"`}</CodeBlock>
         <p className="text-ink-muted text-sm leading-relaxed rounded-lg border border-rule bg-surface p-3">
           <strong className="text-ink">Note:</strong> list results omit{' '}
           <code className="text-ink-muted">compliance_details</code> by design — the extraction is

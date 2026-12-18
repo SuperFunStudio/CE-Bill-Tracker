@@ -118,27 +118,66 @@ if PROD_DSN:
     async def _load():
         c = await asyncpg.connect(PROD_DSN)
         try:
-            return await c.fetch("select region, state, foreign_id, title, bill_number from bills "
+            return await c.fetch("select region, state, foreign_id, title, title_native, bill_number from bills "
                                  "where region <> 'US' and foreign_id is not null")
         finally:
             await c.close()
 
-    stored = collections.defaultdict(list)   # region -> [(kind, ids, title_key)]
+    import re
+    import unicodedata
+
+    def _norm(t):
+        t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+        return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+    # Where a citation's article reference starts: "arts. 2-3", "s.15", "§ 5 lg 2", "Art. 26 Bis", "r 3B(1)",
+    # "Annex 1", "Part 3", "Ch 3". Without the cut, primary_identifier reads "arts. 2-3" as law number 2/3.
+    _ARTICLE = re.compile(r"(?:,|\s)\s*(?:arts?\b\.?|articles?\b|art[ií]culos?\b|§|ss?\.\s*\d|secs?\b\.?|sections?\b|"
+                          r"lg\b|paras?\b\.?|regs?\b\.?\s*\d|r\s+\d|items?\b|annex\b|anexo\b|part\s+[\dIVX]|ch\.?\s*\d|"
+                          r"chapter\b|cl\.|nums?\.|fr\.|čl\.|pants\b)", re.I)
+
+    def _parts(cite):
+        """Each law a citation names ("A s.19; B" -> A, B), cut before its article reference."""
+        out = []
+        for seg in re.split(r";|\bwith\b|\bas amended by\b|\(as amended", cite):
+            m = _ARTICLE.search(seg)
+            seg = (seg[:m.start()] if m else seg).strip(" ,.()")
+            if seg:
+                out.append(seg)
+        return out or [cite]
+
+    stored = collections.defaultdict(list)   # region -> [(kind, ids, title_key, normalised title, source id)]
     for r in asyncio.run(_load()):
         kind = "hand-added" if r["foreign_id"].startswith("dd:") else "covered"
-        ids = (own_identifiers(r["title"] or "", r["bill_number"], r["foreign_id"].split(":", 2)[-1])
+        sid = r["foreign_id"].split(":", 2)[-1]
+        ids = (own_identifiers(r["title"] or "", r["bill_number"], sid)
                | source_identifiers(r["foreign_id"]))
-        stored[r["region"]].append((kind, ids, _title_key(r["title"] or "")))
+        stored[r["region"]].append((kind, ids, _title_key(r["title"] or ""), _norm(f'{r["title"] or ""} | {r["title_native"] or ""}'), sid.lower()))
 
     def _cover(k, cite, url=""):
-        # The citation's own number, else the number in the cited URL's path ("vsebina/2021-01-1053"), plus
-        # any FAOLEX record the URL points at; the title only when there is no number at all.
-        pid = primary_identifier(cite)
-        keys = {pid} if pid else set(law_identifiers(url.split("?")[0].rsplit("/", 2)[-2:] and "/".join(url.split("?")[0].rsplit("/", 2)[-2:]))[:1])
-        keys |= source_identifiers(url)
+        # Per law the citation names: its own number, else the number in the cited URL's path
+        # ("vsebina/2021-01-1053"), plus any FAOLEX record the URL points at; a stored row's own id written
+        # into the citation or URL (BWBR0034782, lta/2026/852); else its name, when a stored title contains
+        # it ("Pakendiseadus" in "Packaging Act (Pakendiseadus)") or the titles match.
+        hay = (cite + " " + url).lower()
+        url_keys = source_identifiers(url)
+        if not any(primary_identifier(p) for p in _parts(cite)):
+            tail = "/".join(url.split("?")[0].rsplit("/", 2)[-2:])
+            url_keys |= set(law_identifiers(tail)[:1])
         best = "missing"
-        for kind, ids, tkey in stored.get(k.split("-")[0], []):
-            hit = bool(keys & ids) if keys else _same_law_title(_title_key(cite), tkey)
+        for kind, ids, tkey, ntitle, sid in stored.get(k.split("-")[0], []):
+            hit = bool(url_keys & ids) or (len(sid) >= 6 and sid in hay)
+            for part in _parts(cite):
+                if hit:
+                    break
+                pid = primary_identifier(part)
+                if pid:
+                    hit = pid in ids
+                    continue
+                # Drop "(PakS)"-style abbreviations and a cut-off "(RT I 2004, 9, 52" so the bare name is matched.
+                name = _norm(re.sub(r"\([^)]*\)?", " ", part))
+                hit = ((len(name) >= 10 and f" {name} " in f" {ntitle} ")
+                       or _same_law_title(_title_key(part), tkey))
             if hit:
                 if kind == "covered":
                     return "covered"
@@ -151,7 +190,7 @@ if PROD_DSN:
         # One entry per law: citations of different articles of the same act share its number.
         seen, cov = set(), {}
         for c in sorted(cs, key=len):
-            lk = primary_identifier(c) or c.lower()
+            lk = primary_identifier(_parts(c)[0]) or c.lower()
             if lk not in seen:
                 seen.add(lk)
                 cov[c] = _cover(k, c, cs[c])

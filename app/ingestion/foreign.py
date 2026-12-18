@@ -6501,6 +6501,7 @@ for _cc, _prefix in FAOLEX_COMPANION_PREFIX.items():
 # test-fetched through the client before it was written. Value: FAOLEX file prefix.
 FAOLEX_STANDALONE_PREFIX: dict[str, str] = {
     "MZ": "moz", "GH": "gha", "ME": "mne", "MD": "mol", "ET": "eth", "MA": "mor", "CR": "cos", "NG": "nig",
+    "ZW": "zim", "CM": "cmr", "UG": "uga", "DO": "dom", "SN": "sen", "BZ": "BLZ", "FJ": "fij", "MN": "mon",
 }
 
 for _cc, _prefix in FAOLEX_STANDALONE_PREFIX.items():

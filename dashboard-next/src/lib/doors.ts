@@ -125,7 +125,7 @@ export function readsScope(pathname: string | null | undefined): boolean {
 
 /** Pages outside the three doors: admin-only in the doors layout (code kept, so they can come back).
  *  Bill pages, jurisdiction profiles, account, legal and the engagement pages stay public. */
-export const ARCHIVED_PREFIXES = ['/ask', '/studio', '/evaluate', '/label', '/company', '/circular-economy', '/beta', '/developers'];
+export const ARCHIVED_PREFIXES = ['/ask', '/studio', '/evaluate', '/label', '/company', '/beta', '/developers'];
 
 export function isArchivedPath(pathname: string | null | undefined): boolean {
   if (!DOORS_LAYOUT || !pathname) return false;

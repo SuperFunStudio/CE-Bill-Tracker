@@ -2237,7 +2237,7 @@ UY_SEED_LAWS: list[dict] = [
     {"path": "decretos/260-2007",
      "en": "Decree 260/007 regulating Law 17.849 on packaging recycling"},
     {"path": "leyes/19829-2019",
-     "en": "Law 19.829 (2019) — Integrated Solid Waste Management Law"},
+     "en": "Law 19.829 on Integrated Waste Management"},
     {"path": "leyes/17283-2000",
      "en": "Law 17.283 (2000) — General Environmental Protection Law"},
 ]
@@ -4200,7 +4200,7 @@ class CanadaOntarioClient(ForeignSourceClient):
 CA_MB_BASE = "https://web2.gov.mb.ca/laws"
 CA_MB_SEED: list[dict] = [
     {"id": "statutes/ccsm/w040", "en": "The Waste Reduction and Prevention Act (WRAP), C.C.S.M. c. W40 (Manitoba)"},
-    {"id": "regs/current/195-2008", "en": "Packaging and Printed Paper Stewardship Regulation 195/2008 (Manitoba)"},
+    {"id": "regs/current/195-2008", "en": "Packaging and Printed Paper Stewardship Regulation, M.R. 195/2008"},
 ]
 
 
@@ -4246,7 +4246,7 @@ class CanadaManitobaClient(ForeignSourceClient):
 CA_QC_BASE = "https://www.legisquebec.gouv.qc.ca/en/document"
 CA_QC_SEED: list[dict] = [
     {"id": "cs/Q-2", "en": "Environment Quality Act (Québec)"},
-    {"id": "cr/Q-2, r. 40.1", "en": "Regulation respecting the recovery and reclamation of products by enterprises (Québec REP)"},
+    {"id": "cr/Q-2, r. 40.1", "en": "Regulation respecting the recovery and reclamation of products by enterprises"},
     {"id": "cr/Q-2, r. 46.01", "en": "Regulation respecting a system of selective collection of certain "
                                      "residual materials (Québec packaging EPR, modernized curbside system)"},
 ]
@@ -4291,8 +4291,8 @@ class CanadaQuebecClient(ForeignSourceClient):
 
 CA_AB_BASE = "https://kings-printer.alberta.ca/documents"
 CA_AB_SEED: list[dict] = [
-    {"id": "Regs/2022_194", "en": "Extended Producer Responsibility Regulation, AR 194/2022 (Alberta)"},
-    {"id": "Regs/2004_093", "en": "Designated Material Recycling and Management Regulation, AR 93/2004 (Alberta)"},
+    {"id": "Regs/2022_194", "en": "Extended Producer Responsibility Regulation, AR 194/2022"},
+    {"id": "Regs/2004_093", "en": "Designated Material Recycling and Management Regulation, AR 93/2004"},
     {"id": "Acts/E12", "en": "Environmental Protection and Enhancement Act (Alberta)"},
 ]
 
@@ -5230,8 +5230,8 @@ NZ_SEED_LAWS: list[dict] = [
 ]
 
 WS_SEED_LAWS: list[dict] = [
-    {"id": "110362", "en": "Waste Management Act 2010 (Samoa)"},
-    {"id": "84075", "en": "Plastic Bag Prohibition on Importation Regulations 2006 (Samoa)"},
+    {"id": "110362", "en": "Waste Management Act 2010"},
+    {"id": "84075", "en": "Plastic Bag Prohibition on Importation Regulations 2006"},
 ]
 
 MK_SEED_LAWS: list[dict] = [
@@ -5239,14 +5239,14 @@ MK_SEED_LAWS: list[dict] = [
 ]
 
 BA_SEED_LAWS: list[dict] = [
-    {"id": "204263", "en": "Regulation on the management of packaging and packaging waste (Bosnia and Herzegovina)"},
+    {"id": "204263", "en": "Regulation on the management of packaging and packaging waste"},
     {"id": "204264", "en": "Regulation amending and supplementing the Regulation on the management of packaging and packaging waste"},
     {"id": "204265", "en": "Regulation amending and supplementing the Regulation on the management of packaging and packaging waste (second amendment)"},
-    {"id": "222475", "en": "Waste management strategy for the period 2017-2026 (Bosnia and Herzegovina)"},
+    {"id": "222475", "en": "Waste management strategy for the period 2017-2026"},
 ]
 
 AL_SEED_LAWS: list[dict] = [
-    {"id": "204067", "en": "National Integrated Waste Management Plan 2020-2035 (Albania)"},
+    {"id": "204067", "en": "National Integrated Waste Management Plan 2020-2035"},
 ]
 
 
@@ -5304,7 +5304,7 @@ PK_SEED_LAWS: list[dict] = [
            "(S.R.O. 51(I)/2013, Islamabad Capital Territory)"},
     {"id": "sro-935-2023", "sub": "PK-IS", "date": "2023-07-22",
      "url": "https://environment.gov.pk/SiteImage/Misc/files/Regulations/Single%20use%20Plastics%20Prohibition%202023.pdf",
-     "en": "Single-Use Plastics (Prohibition) Regulations, 2023 (S.R.O. 935(I)/2023, Islamabad Capital Territory)"},
+     "en": "Single-Use Plastics (Prohibition) Regulations, 2023"},
     {"id": "sindh-plastic-rules-2014", "sub": "PK-SD", "date": "2014-12-16",
      "url": "https://www.sindhlaws.gov.pk/setup/publications_SindhCode/PUB-15-000259.pdf",
      "en": "Sindh Prohibition of Non-degradable Plastic Products (Manufacturing, Sale and Usage) Rules, 2014"},
@@ -5469,12 +5469,12 @@ BE_VLG_SEED_LAWS: list[dict] = [
      "en": "Flemish Materials Decree of 23 December 2011 on the sustainable management of material cycles and waste"},
     {"id": "136959", "date": "2012-02-17",
      "en": "Order of the Flemish Government establishing the Flemish regulation on the sustainable management of material cycles and waste (VLAREMA)"},
-    {"id": "212625", "en": "Action plan on circular food loss and residual biomass flows 2021-2025 (Flanders)"},
+    {"id": "212625", "en": "Action plan on circular food loss and residual biomass flows 2021-2025"},
 ]
 BE_WAL_SEED_LAWS: list[dict] = [
     {"id": "222442", "date": "2023-03-09",
      "en": "Walloon Decree on waste, the circularity of materials and public cleanliness (2023)"},
-    {"id": "211181", "en": "Circular Wallonia — strategy for deploying the circular economy (2021)"},
+    {"id": "211181", "en": "Circular Wallonia — strategy for deploying the circular economy"},
 ]
 
 
@@ -6303,7 +6303,7 @@ RS_SEED_LAWS: list[dict] = [
      "en": "Law on Packaging and Packaging Waste (Official Gazette 36/2009, as amended) — producer and "
            "importer take-back targets, packaging-waste operators"},
     {"slug": "zakon_o_upravljanju_otpadom",
-     "en": "Law on Waste Management (Official Gazette 109/2025) — framework waste law, special waste streams"},
+     "en": "Law on Waste Management (Official Gazette 109/2025)"},
     {"slug": "zakon-o-naknadama-za-koriscenje-javnih-dobara",
      "en": "Law on Fees for the Use of Public Goods — environmental fees on products that become special "
            "waste and on packaging"},

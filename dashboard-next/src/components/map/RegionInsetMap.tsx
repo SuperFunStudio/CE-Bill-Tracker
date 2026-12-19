@@ -56,7 +56,14 @@ const CODE_TO_ISO: Record<string, string> = {
   CH: '756', NO: '578', CL: '152', BR: '076', KR: '410', TW: '158', RU: '643', CA: '124', AU: '036', MX: '484',
   CN: '156', IN: '356', TR: '792',
   CO: '170', PE: '604', UY: '858', EC: '218', MY: '458', ID: '360', PH: '608', VN: '704', TH: '764',
-  KE: '404', RW: '646', ZM: '894', MW: '454', SL: '694',
+  KE: '404', RW: '646', ZM: '894', MW: '454', SL: '694', ZA: '710',
+  AR: '032', BO: '068', PY: '600', CR: '188', PA: '591', DO: '214', JM: '388', BB: '052', BS: '044', BZ: '084',
+  UA: '804', BY: '112', MD: '498', RS: '688', BA: '070', ME: '499', MK: '807', AL: '008', IS: '352',
+  IL: '376', JO: '400', SA: '682', AE: '784', QA: '634', BH: '048',
+  KZ: '398', MN: '496', PK: '586', BD: '050', LK: '144', KH: '116',
+  SG: '702', NZ: '554', FJ: '242', WS: '882', VU: '548',
+  MA: '504', DZ: '012', TN: '788', NG: '566', GH: '288', SN: '686', CI: '384', CM: '120', ET: '231',
+  UG: '800', TZ: '834', MZ: '508', ZW: '716', SC: '690',
 };
 
 // Reverse lookup for click-to-drill: a clicked country's geo.id → its dropdown region code.

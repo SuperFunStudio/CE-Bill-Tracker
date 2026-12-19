@@ -205,7 +205,9 @@ Return this exact JSON structure:
   "stance": <one of: "advances","weakens","neutral">,
   "urgency": <one of: "high","medium","low">,
   "reasoning": "<1 sentence max>",
-  "summary": "<what the measure requires, and of whom; follow the Summary rules below>"
+  "summary": "<what the measure requires, and of whom; follow the Summary rules below>",
+  "title_language": "<ISO 639-1 code of the language the Title is written in, e.g. \\"en\\", \\"ru\\", \\"pl\\">",
+  "english_title": "<if the Title is NOT in English: a faithful English translation of the official title, keeping official numbering and dates, no commentary; if the Title is already in English: \\"\\">"
 }}
 
 Summary rules (the reader-facing summary; Status above tells you whether the measure is law yet):
@@ -330,6 +332,22 @@ species conservation.
 """
 
 
+SUMMARIZE_TEMPLATE = """\
+Write the reader-facing summary of this {region} legislative or regulatory measure from its text. \
+Respond with ONLY valid JSON — no prose, no markdown: {{"summary": "<the summary>"}}
+
+Jurisdiction: {state}
+Bill: {bill_number}
+Status: {status}
+Title: {title}
+Text excerpt:
+{text_excerpt}
+
+Summary rules (Status above tells you whether the measure is law yet):
+{summary_rules}
+"""
+
+
 _VALID_STANCES = frozenset({"advances", "weakens", "neutral"})
 
 
@@ -349,6 +367,11 @@ class HaikuResult:
     summary: str = ""
     instrument_types: list[str] = field(default_factory=list)  # full set, primary first
     raw_response: str = ""
+    # English rendering of a non-English title, and the title's language (ISO 639-1). The pipeline
+    # stores the original in bills.title_native and shows this one (apply_english_title in
+    # title_style.py). Empty when the title is already English or the model omitted it.
+    english_title: str = ""
+    title_language: str = ""
 
 
 _CHARGE_WORDS = re.compile(
@@ -417,7 +440,7 @@ class HaikuClassifier:
         )
         resp = await self._client.messages.create(
             model=HAIKU_MODEL,
-            max_tokens=400,
+            max_tokens=500,  # +100 for english_title
             temperature=0,
             system=SYSTEM_PROMPT_TEMPLATE.format(region=label),
             messages=[{"role": "user", "content": prompt}],
@@ -459,7 +482,46 @@ class HaikuClassifier:
             summary=finalize_summary(data.get("summary"), has_full_text=bool((text_excerpt or "").strip())),
             stance=stance,
             raw_response=raw,
+            english_title=str(data.get("english_title") or "").strip(),
+            title_language=str(data.get("title_language") or "").strip().lower(),
         )
+
+    @retry_with_backoff(max_attempts=3, base_delay=1.0)
+    async def summarize(
+        self,
+        state: str,
+        bill_number: str,
+        title: str,
+        text_excerpt: str,
+        region: str = "US",
+        status: str = "",
+    ) -> str:
+        """Reader-facing summary only, written from the bill text. For a bill whose summary was written
+        before its text arrived (it ends with MISSING_TEXT_NOTE): relevance and tags are left as they
+        are, only the summary is rewritten. Returns "" when the model gives nothing usable."""
+        prompt = SUMMARIZE_TEMPLATE.format(
+            region=region_label(region),
+            state=state,
+            bill_number=bill_number or "Unknown",
+            status=status or "unknown",
+            summary_rules=SUMMARY_RULES,
+            title=title or "",
+            text_excerpt=(text_excerpt or "")[:4000],
+        )
+        resp = await self._client.messages.create(
+            model=HAIKU_MODEL,
+            max_tokens=200,
+            temperature=0,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        raw = resp.content[0].text.strip()
+        match = re.search(r"\{.*\}", raw, re.DOTALL)
+        try:
+            data = json.loads(match.group() if match else raw)
+        except json.JSONDecodeError:
+            log.warning("haiku_summarize_parse_failed", raw=raw[:200])
+            return ""
+        return finalize_summary(data.get("summary"), has_full_text=bool((text_excerpt or "").strip()))
 
     async def classify_batch(
         self,

@@ -27,6 +27,18 @@ export const FOREIGN_COUNTRY_NAMES: Record<string, string> = {
   RW: 'Rwanda', ZM: 'Zambia', MW: 'Malawi', SL: 'Sierra Leone',
   CO: 'Colombia', PE: 'Peru', UY: 'Uruguay', EC: 'Ecuador', MY: 'Malaysia', ID: 'Indonesia',
   PH: 'Philippines', VN: 'Vietnam', TH: 'Thailand',
+  // Adapter-backlog rounds (Nov–Dec 2026). Several collide with US state codes (MN Mongolia/Minnesota,
+  // IL Israel/Illinois, MA, PA, MD, ME, AL); the row's region keeps them apart, never the bare code.
+  AR: 'Argentina', BO: 'Bolivia', PY: 'Paraguay', CR: 'Costa Rica', PA: 'Panama', DO: 'Dominican Republic',
+  JM: 'Jamaica', BB: 'Barbados', BS: 'Bahamas', BZ: 'Belize',
+  UA: 'Ukraine', BY: 'Belarus', MD: 'Moldova', RS: 'Serbia', BA: 'Bosnia and Herzegovina',
+  ME: 'Montenegro', MK: 'North Macedonia', AL: 'Albania', IS: 'Iceland',
+  IL: 'Israel', JO: 'Jordan', SA: 'Saudi Arabia', AE: 'United Arab Emirates', QA: 'Qatar', BH: 'Bahrain',
+  KZ: 'Kazakhstan', MN: 'Mongolia', PK: 'Pakistan', BD: 'Bangladesh', LK: 'Sri Lanka', KH: 'Cambodia',
+  SG: 'Singapore', NZ: 'New Zealand', FJ: 'Fiji', WS: 'Samoa', VU: 'Vanuatu',
+  MA: 'Morocco', DZ: 'Algeria', TN: 'Tunisia', NG: 'Nigeria', GH: 'Ghana', SN: 'Senegal',
+  CI: "Côte d'Ivoire", CM: 'Cameroon', ET: 'Ethiopia', UG: 'Uganda', TZ: 'Tanzania', MZ: 'Mozambique',
+  ZW: 'Zimbabwe', SC: 'Seychelles',
 };
 
 /** Valid jurisdiction codes → names for a region, including its whole-region sentinel. */

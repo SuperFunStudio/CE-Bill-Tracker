@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.classification.haiku_classifier import TRACKED_INSTRUMENTS, HaikuClassifier
 from app.classification.keywords import KeywordFilter
 from app.classification.materials import normalize_materials
+from app.classification.title_style import apply_english_title
 from app.classification.sonnet_extractor import SonnetExtractor
 
 import re
@@ -222,6 +223,9 @@ class ClassificationPipeline:
             # than fall back to `reasoning`, which is classifier commentary (and "parse_error" on a
             # failed parse), not reader copy.
             bill_obj.ai_summary = hr.summary or bill_obj.ai_summary
+            # A non-English title (a law found by keyword search, with no curated English label)
+            # becomes English here; the original moves to title_native. See title_style.py.
+            apply_english_title(bill_obj, hr.english_title, hr.title_language)
             bill_obj.policy_stance = hr.stance
             bill_obj.stance_source = "ai"
 

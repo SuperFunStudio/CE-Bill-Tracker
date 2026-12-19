@@ -1757,6 +1757,7 @@ async def run_bill_text_refresh_cycle() -> None:
 
     if not rows:
         log.info("bill_text_refresh_skipped", reason="nothing stale")
+        await _refresh_stale_summaries()
         return
 
     log.info("bill_text_refresh_start", candidates=len(rows))
@@ -1834,6 +1835,23 @@ async def run_bill_text_refresh_cycle() -> None:
     log.info("bill_text_refresh_complete", wrote=wrote, no_text=no_text,
              openstates_calls=os_client.api_calls, openstates_throttled=os_client.throttled,
              **by_source)
+    await _refresh_stale_summaries()
+
+
+async def _refresh_stale_summaries() -> None:
+    """After text lands, rewrite summaries that still say Atlas has no text (title_style.py). Text
+    arrives from this job, the foreign sync and backfill scripts alike; the sweep reads the DB, so it
+    catches every path. Bounded per run; best-effort, never fails the text refresh."""
+    if not settings.enable_llm_classification:
+        return
+    from app.classification.title_style import refresh_stale_summaries
+    from app.database import AsyncSessionLocal
+
+    try:
+        async with AsyncSessionLocal() as db:
+            await refresh_stale_summaries(db, limit=settings.stale_summary_refresh_batch_size)
+    except Exception as e:  # noqa: BLE001
+        log.error("stale_summary_refresh_error", error=repr(e)[:300])
 
 
 async def run_eurlex_cycle() -> None:

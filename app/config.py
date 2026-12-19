@@ -433,6 +433,9 @@ class Settings(BaseSettings):
     # quota at once. Dormant by default; the one-time corpus load is scripts/backfill_bill_text.py.
     enable_bill_text_refresh: bool = False
     bill_text_refresh_batch_size: int = 200
+    # After each text refresh, summaries still carrying the "no full text yet" note are rewritten from
+    # the text that has since arrived (app/classification/title_style.py). One Haiku call per row.
+    stale_summary_refresh_batch_size: int = 50
     # By default the refresh cycle only fetches text for ce_relevant bills (what search / Sonnet /
     # the classifier actually use). Set true to sweep ALL bills with a fetchable source, including
     # currently out-of-scope ones — so reclassification can re-judge borderline drops on real text

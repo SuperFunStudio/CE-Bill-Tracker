@@ -264,6 +264,43 @@ class CanadaNewBrunswickClient(StateSeedClient):
 
 
 # --------------------------------------------------------------------------------------------------
+# Provinces and territories with no portal adapter of their own (Nova Scotia, Prince Edward Island,
+# Newfoundland and Labrador, Northwest Territories; Yukon to come): one seed client, each seed carrying its
+# `sub`. Official consolidations where the province publishes one; the NWT regulation comes from FAOLEX.
+# Yukon's Designated Materials Regulation (O.I.C. 2003/184) is not seeded: laws.yukon.ca answers 403
+# to scripts and FAOLEX's copy (yu134406) extracts as font-garbled text.
+# NL's Queen's Printer pages are windows-1252 with no charset header.
+# --------------------------------------------------------------------------------------------------
+
+CA_PROVINCES_SEED: list[dict] = [
+    {"id": "sns-2019-c25", "sub": "CA-NS", "kind": "pdf",
+     "url": "https://nslegislature.ca/sites/default/files/legc/statutes/plastic%20bags%20reduction.pdf",
+     "en": "Plastic Bags Reduction Act, S.N.S. 2019, c. 25 (Nova Scotia)"},
+    {"id": "ns-oic-2023-209", "sub": "CA-NS", "kind": "html",
+     "start": "These regulations may be cited", "end": "Legislative History",
+     "url": "https://novascotia.ca/just/regulations/regs/envpppextproducer.htm",
+     "en": "Extended Producer Responsibility for Packaging, Paper Products and Packaging-Like Products "
+           "Regulations, O.I.C. 2023-209 (Nova Scotia)"},
+    {"id": "rspei-c-p-9.2", "sub": "CA-PE", "kind": "pdf",
+     "url": "https://www.princeedwardisland.ca/sites/default/files/legislation/p-09-2-plastic_bag_reduction_act.pdf",
+     "en": "Plastic Bag Reduction Act, R.S.P.E.I. 1988, c. P-9.2 (Prince Edward Island)"},
+    {"id": "nlr-1-20", "sub": "CA-NL", "kind": "html", "encoding": "windows-1252", "date": "2020-01-16",
+     "start": "NEWFOUNDLAND AND LABRADOR REGULATION 1/20",
+     "url": "https://www.assembly.nl.ca/Legislation/sr/regulations/rc200001.htm",
+     "en": "Plastic Retail Bag Regulations, NLR 1/20 (Newfoundland and Labrador)"},
+    {"id": "nwt-r-071-2015", "sub": "CA-NT", "kind": "pdf",
+     "url": "https://faolex.fao.org/docs/pdf/nwt154481.pdf",
+     "en": "Electronics Recycling Regulations, R-071-2015 (Northwest Territories)"},
+]
+
+
+class CanadaProvincesClient(StateSeedClient):
+    region = "CA"
+    source = "province"
+    seeds = CA_PROVINCES_SEED
+
+
+# --------------------------------------------------------------------------------------------------
 # Mexican states. Each state publishes on its own site: the Mexico City consolidation comes from PAOT
 # (the city's environmental attorney office), Colima's decree from its Congress, Chiapas's from the
 # state environment secretariat (the Periódico Oficial issue that carries Decreto 204 and 205).
@@ -390,6 +427,7 @@ WAVE2_CLIENTS = {
     "AU_SA": AustraliaSaClient,
     "CA_SK": CanadaSaskatchewanClient,
     "CA_NB": CanadaNewBrunswickClient,
+    "CA_PROVINCES": CanadaProvincesClient,
     "MX_STATES": MexicoStatesClient,
     "AR_PROVINCES": ArgentinaProvincesClient,
     "CH_CANTONS": SwissCantonsClient,

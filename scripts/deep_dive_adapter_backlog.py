@@ -141,6 +141,11 @@ if PROD_DSN:
         out = []
         for seg in re.split(r";|\bwith\b|\bas amended by\b|\(as amended", cite):
             m = _ARTICLE.search(seg)
+            # "B.C. Reg. 254/2023", "RLRQ c Q-2, r 46.01": a "Reg."/"r" that carries the law's own number
+            # isn't an article reference, so look past it unless cutting there still leaves a number.
+            while (m and re.match(r"[,\s]*(?:regs?\b|r\s)", m.group(0), re.I)
+                   and not primary_identifier(seg[:m.start()]) and primary_identifier(seg)):
+                m = _ARTICLE.search(seg, m.end())
             seg = (seg[:m.start()] if m else seg).strip(" ,.()")
             if seg:
                 out.append(seg)

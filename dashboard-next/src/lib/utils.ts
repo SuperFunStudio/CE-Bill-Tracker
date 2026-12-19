@@ -289,10 +289,25 @@ export function legiscanUrl(state?: string | null, billNumber?: string | null): 
   return `https://legiscan.com/${state.toUpperCase()}/bill/${num}`;
 }
 
+/**
+ * LegiScan only covers US states and Congress. Several of our country codes are also US state codes
+ * (CA Canada/California, PA Panama/Pennsylvania, IN India/Indiana, DE Germany/Delaware, CO Colombia/
+ * Colorado), and US city rows use "CO-DENVER"-style codes, so the backup is offered only for a US-region
+ * bill whose state is a plain two-letter code.
+ */
+function legiscanCovers(region: string | null | undefined, state: string): boolean {
+  return region === 'US' && /^[A-Z]{2}$/.test(state);
+}
+
+/** The Internet Archive's newest saved copy of a page (it redirects to the latest snapshot). */
+export function waybackUrl(url: string): string {
+  return `https://web.archive.org/web/${url}`;
+}
+
 export interface SourceLink {
   href: string;
   label: string;
-  /** true when href is a fallback (resolved redirect or LegiScan), not the original source_url. */
+  /** true when href is a fallback (resolved redirect, LegiScan or archive copy), not the original source_url. */
   isFallback: boolean;
   /** Short user-facing note explaining the fallback, or null when the original link is used as-is. */
   note: string | null;
@@ -303,19 +318,22 @@ export interface SourceLink {
  * (source_url_status, set by scripts/audit_bill_source_links.py) so a click never lands on a
  * dead/moved page when we already know better:
  *   - redirected -> link to the resolved URL (the page moved)
- *   - dead       -> link to a LegiScan backup (or keep the original with a warning if none exists)
- *   - alive / blocked / unchecked (null) -> the original source_url as-is. "blocked" means we
- *     couldn't verify (a WAF/timeout), NOT that it's broken — we never downgrade an unproven link.
+ *   - dead       -> LegiScan for US state/federal bills; the Internet Archive copy everywhere else
+ *   - alive / blocked / suspect / unchecked (null) -> the original source_url as-is. "blocked" means
+ *     we couldn't verify (a WAF/timeout) and "suspect" means it failed once but isn't confirmed
+ *     (app/links/health.py confirmed_status); we never downgrade an unproven link.
  * Returns null only when there's no usable link at all.
  */
 export function resolveSourceLink(bill: {
   source_url: string | null;
   source_url_status?: string | null;
   source_url_final?: string | null;
+  region?: string | null;
   state: string;
   bill_number: string | null;
 }): SourceLink | null {
-  const { source_url, source_url_status, source_url_final, state, bill_number } = bill;
+  const { source_url, source_url_status, source_url_final, region, state, bill_number } = bill;
+  const usBill = legiscanCovers(region, state);
 
   if (source_url_status === 'redirected' && source_url_final) {
     return { href: source_url_final, label: 'Official source ↗', isFallback: true,
@@ -323,14 +341,14 @@ export function resolveSourceLink(bill: {
   }
 
   if (source_url_status === 'dead') {
-    const ls = legiscanUrl(state, bill_number);
+    const ls = usBill ? legiscanUrl(state, bill_number) : null;
     if (ls) {
       return { href: ls, label: 'View on LegiScan ↗', isFallback: true,
                note: 'Official source unavailable; showing the bill on LegiScan.' };
     }
     if (source_url) {
-      return { href: source_url, label: 'Official source ↗', isFallback: false,
-               note: 'This source link may be unavailable.' };
+      return { href: waybackUrl(source_url), label: 'Archived source ↗', isFallback: true,
+               note: 'The official page is unavailable; this is the Internet Archive copy.' };
     }
     return null;
   }
@@ -340,7 +358,7 @@ export function resolveSourceLink(bill: {
   }
 
   // No source_url at all — offer LegiScan if we can build one.
-  const ls = legiscanUrl(state, bill_number);
+  const ls = usBill ? legiscanUrl(state, bill_number) : null;
   return ls ? { href: ls, label: 'View on LegiScan ↗', isFallback: true, note: null } : null;
 }
 

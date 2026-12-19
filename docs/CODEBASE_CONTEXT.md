@@ -760,7 +760,7 @@ Defined in `app/scheduler/jobs.py` (APScheduler, started by the API process). So
 | trial_reminders | cron | hour=13, minute=30 | `run_trial_reminder_cycle` |
 | watchlist_onboarding | interval | minutes=20 | `run_watchlist_onboarding_cycle` |
 | watchlist_recap | interval | minutes=20 | `run_watchlist_recap_cycle` |
-| source_link_audit | cron | day_of_week='sat', hour=5, minute=0 | `run_source_link_audit_cycle` |
+| source_link_audit | cron | hour=4, minute=0 (nightly) | `run_source_link_audit_cycle` |
 | bill_text_refresh | cron | hour=6, minute=30 | `run_bill_text_refresh_cycle` |
 | eurlex_refresh | cron | day_of_week='tue', hour=5, minute=30 | `run_eurlex_cycle` |
 
@@ -887,7 +887,10 @@ Next.js App Router in `dashboard-next/src/app`, built as a **static export** and
 | `enable_auth_emails` | `bool` | `True` |
 | `enable_watchlist_recap` | `bool` | `False` |
 | `enable_link_audit` | `bool` | `False` |
-| `link_audit_batch_size` | `int` | `400` |
+| `link_audit_batch_size` | `int` | `1000` |
+| `link_audit_host_delay_s` | `float` | `1.0` |
+| `link_archive_batch_size` | `int` | `150` |
+| `link_archive_delay_s` | `float` | `10.0` |
 | `enable_bill_text_refresh` | `bool` | `False` |
 | `bill_text_refresh_batch_size` | `int` | `200` |
 | `bill_text_refresh_all_bills` | `bool` | `False` |

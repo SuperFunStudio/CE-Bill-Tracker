@@ -67,11 +67,17 @@ class Bill(Base):
     last_action_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     # Health of source_url, set by scripts/audit_bill_source_links.py (see app/links/health.py).
-    # status: alive | redirected | dead | blocked; NULL = never checked (treat link as fine).
+    # status: alive | redirected | dead | suspect | blocked; NULL = never checked (treat link as fine).
+    # suspect = failed once, not yet confirmed dead (two-strike rule, health.confirmed_status).
     # final: resolved URL when redirected, so the UI can link to where the page actually moved.
     source_url_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
     source_url_final: Mapped[str | None] = mapped_column(Text, nullable=True)
     source_url_checked_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    # When the Internet Archive was confirmed to hold a copy of source_url (migration 063); set by
+    # the nightly link audit via app/links/archive.py. NULL = not archived yet.
+    source_url_archived_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
 

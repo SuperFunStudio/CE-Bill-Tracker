@@ -169,9 +169,6 @@ def setup_scheduler() -> AsyncIOScheduler:
             replace_existing=True,
         )
 
-    # Source-link health audit — weekly Saturday 5am UTC (a quiet slot). Re-checks the most-stale
-    # batch of bill "View Source" links so the UI's fallback (redirect fix / LegiScan backup) stays
-    # current. Dormant unless enabled; preview via scripts/audit_bill_source_links.py --dry-run.
     # Fee research reminder — Mondays 13:00 UTC, to the admins: program statuses to re-check before
     # their deadlines, and open research items. Dormant unless enabled.
     if settings.enable_fee_recheck_reminders:
@@ -201,12 +198,14 @@ def setup_scheduler() -> AsyncIOScheduler:
             replace_existing=True,
         )
 
+    # Source-link health audit — nightly 4am UTC (a quiet slot). Re-checks a bounded batch of bill
+    # "View Source" links so the UI's fallback (resolved redirect / backup link) stays current.
+    # Dormant unless enabled; preview via scripts/audit_bill_source_links.py --dry-run.
     if settings.enable_link_audit:
         scheduler.add_job(
             run_source_link_audit_cycle,
             "cron",
-            day_of_week="sat",
-            hour=5,
+            hour=4,
             minute=0,
             id="source_link_audit",
             replace_existing=True,
@@ -1581,37 +1580,52 @@ async def reconcile_bill_matches() -> None:
 
 
 async def run_source_link_audit_cycle() -> None:
-    """Weekly: re-check the most-stale batch of bill "View Source" links and persist each verdict.
+    """Nightly: re-check a batch of bill "View Source" links and persist each verdict.
 
     Pings each distinct bills.source_url with the shared link-health classifier (app/links/health.py)
     and writes source_url_status / source_url_final / source_url_checked_at back onto every bill on
     that URL. The frontend (resolveSourceLink) then degrades gracefully: redirected -> the resolved
-    URL, dead -> a LegiScan backup. "blocked" (WAF/timeout) is treated as could-not-verify, NOT
-    broken, so a flaky government site never downgrades a good link.
+    URL, dead -> a backup link. "blocked" (WAF/timeout) is treated as could-not-verify, NOT broken,
+    so a flaky government site never downgrades a good link.
 
-    Bounded to settings.link_audit_batch_size distinct URLs per run, oldest-checked first, so the
-    whole table is swept over several weeks rather than hammered in one pass.
+    Two-strike rule (confirmed_status): a first dead result is stored as "suspect" and the link
+    stays as-is; suspects are re-checked first on the next night, and a second failure stores
+    "dead". A single bad night can't send readers to a fallback.
+
+    Batch order: suspects (checked 12h+ ago, so the second strike is a different night), then
+    never-checked URLs (shown laws first), then shown laws not checked for a week, then the stalest
+    of the rest. Bounded to settings.link_audit_batch_size distinct URLs per run. Sites are checked
+    in parallel, but each site gets one request at a time, link_audit_host_delay_s apart.
     """
     import asyncio
+    from collections import defaultdict
     from datetime import datetime, timezone
+    from urllib.parse import urlsplit
 
     import httpx
     from sqlalchemy import text
 
     from app.database import AsyncSessionLocal
-    from app.links.health import classify_async, normalize
+    from app.links.health import classify_async, confirmed_status, normalize
 
     if not settings.enable_link_audit:
         log.info("source_link_audit_skipped", reason="enable_link_audit=false")
         return
 
     batch = settings.link_audit_batch_size
-    # Pick the most-stale distinct URLs (never-checked first), then gather the bills on each.
     async with AsyncSessionLocal() as db:
         url_rows = (await db.execute(text(
             "select source_url from bills "
             "where source_url is not null and source_url <> '' "
-            "group by source_url order by min(source_url_checked_at) asc nulls first "
+            "group by source_url "
+            "order by case "
+            "  when bool_or(source_url_status = 'suspect') "
+            "       and max(source_url_checked_at) < now() - interval '12 hours' then 0 "
+            "  when min(source_url_checked_at) is null and bool_or(ce_relevant) then 1 "
+            "  when min(source_url_checked_at) is null then 2 "
+            "  when bool_or(ce_relevant) and min(source_url_checked_at) < now() - interval '7 days' then 3 "
+            "  else 4 end, "
+            "min(source_url_checked_at) asc nulls first "
             "limit :batch"
         ), {"batch": batch})).all()
         urls = [r[0] for r in url_rows]
@@ -1619,43 +1633,83 @@ async def run_source_link_audit_cycle() -> None:
             log.info("source_link_audit_skipped", reason="no source links")
             return
         bill_rows = (await db.execute(text(
-            "select id, source_url from bills where source_url = any(:urls)"
+            "select id, source_url, source_url_status from bills where source_url = any(:urls)"
         ), {"urls": urls})).all()
 
     bills_by_url: dict[str, list[int]] = {}
-    for bid, url in bill_rows:
+    prev_by_url: dict[str, set] = {}
+    for bid, url, prev in bill_rows:
         bills_by_url.setdefault(url, []).append(bid)
+        prev_by_url.setdefault(url, set()).add(prev)
 
-    log.info("source_link_audit_start", urls=len(urls), bills=len(bill_rows))
+    by_host: dict[str, list[str]] = defaultdict(list)
+    for u in urls:
+        try:
+            host = urlsplit(u).hostname or u
+        except ValueError:
+            host = u
+        by_host[host].append(u)
 
-    # Distinct state hosts, so modest concurrency is polite; the semaphore just caps the burst.
-    sem = asyncio.Semaphore(10)
-    verdicts: dict[str, tuple[str, str | None]] = {}  # url -> (status, final_or_none)
+    log.info("source_link_audit_start", urls=len(urls), bills=len(bill_rows), hosts=len(by_host))
 
-    async with httpx.AsyncClient() as client:
-        async def check(u: str) -> None:
-            async with sem:
-                res = await classify_async(u, client)
-            final = res.final_url if (
-                res.bucket == "redirected" and res.final_url
-                and normalize(res.final_url) != normalize(u)
-            ) else None
-            verdicts[u] = (res.bucket, final)
-
-        await asyncio.gather(*(check(u) for u in urls))
-
+    sem = asyncio.Semaphore(10)  # sites checked at once
+    delay = settings.link_audit_host_delay_s
     counts: dict[str, int] = {}
     now = datetime.now(timezone.utc)
-    async with AsyncSessionLocal() as db:
-        for url, (status, final) in verdicts.items():
-            counts[status] = counts.get(status, 0) + 1
-            await db.execute(text(
-                "update bills set source_url_status = :status, source_url_final = :final, "
-                "source_url_checked_at = :ts where id = any(:ids)"
-            ), {"status": status, "final": final, "ts": now, "ids": bills_by_url[url]})
-        await db.commit()
+
+    async def persist(verdicts: dict[str, tuple[str, str | None]]) -> None:
+        async with AsyncSessionLocal() as db:
+            for url, (status, final) in verdicts.items():
+                await db.execute(text(
+                    "update bills set source_url_status = :status, source_url_final = :final, "
+                    "source_url_checked_at = :ts where id = any(:ids)"
+                ), {"status": status, "final": final, "ts": now, "ids": bills_by_url[url]})
+            await db.commit()
+
+    async with httpx.AsyncClient() as client:
+        async def run_host(host_urls: list[str]) -> None:
+            async with sem:
+                verdicts: dict[str, tuple[str, str | None]] = {}
+                for k, u in enumerate(host_urls):
+                    if k:
+                        await asyncio.sleep(delay)
+                    res = await classify_async(u, client)
+                    final = res.final_url if (
+                        res.bucket == "redirected" and res.final_url
+                        and normalize(res.final_url) != normalize(u)
+                    ) else None
+                    status = confirmed_status(res.bucket, prev_by_url.get(u, set()))
+                    verdicts[u] = (status, final)
+                    counts[status] = counts.get(status, 0) + 1
+                    if len(verdicts) >= 25:  # write as we go, so a killed run keeps its work
+                        await persist(verdicts)
+                        verdicts = {}
+                if verdicts:
+                    await persist(verdicts)
+
+        results = await asyncio.gather(*(run_host(v) for v in by_host.values()), return_exceptions=True)
+    errors = [r for r in results if isinstance(r, Exception)]
+    if errors:
+        log.error("source_link_audit_host_errors", n=len(errors), first=repr(errors[0])[:300])
 
     log.info("source_link_audit_complete", urls=len(urls), bills=len(bill_rows), **counts)
+
+    # Then keep an Internet Archive copy of working links (shown laws first). Runs after the check so
+    # it archives what was just confirmed alive; bounded and paced, see app/links/archive.py.
+    if settings.link_archive_batch_size > 0:
+        from app.links.archive import archive_batch
+
+        try:
+            archived = await archive_batch(
+                AsyncSessionLocal,
+                limit=settings.link_archive_batch_size,
+                delay_s=settings.link_archive_delay_s,
+                access_key=settings.wayback_access_key,
+                secret_key=settings.wayback_secret_key,
+            )
+            log.info("source_link_archive_complete", **archived)
+        except Exception as e:  # archiving is best-effort; never fail the audit over it
+            log.error("source_link_archive_failed", error=repr(e)[:300])
 
 
 async def run_bill_text_refresh_cycle() -> None:

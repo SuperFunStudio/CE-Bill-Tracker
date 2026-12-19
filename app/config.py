@@ -400,12 +400,23 @@ class Settings(BaseSettings):
 
     # Source-link health audit — pings each bill's "View Source" URL and records the verdict
     # (source_url_status/_final/_checked_at) so the UI can fall back to a working link instead of
-    # dropping the user on a connection error. When on, run_source_link_audit_cycle re-checks the
-    # most-stale batch weekly. Bounded per run (link_audit_batch_size) so flipping it on can't fan
-    # out across the whole table at once. Dormant by default; preview via
+    # dropping the user on a connection error. When on, run_source_link_audit_cycle runs nightly and
+    # re-checks link_audit_batch_size distinct URLs: suspects first, then never-checked (shown laws
+    # first), then shown laws older than a week, then the stalest of the rest. At 1,000 a night the
+    # shown laws are re-checked within days and the whole table about monthly. Each site gets one
+    # request at a time (link_audit_host_delay_s apart). Dormant by default; preview via
     # scripts/audit_bill_source_links.py --dry-run before enabling.
     enable_link_audit: bool = False
-    link_audit_batch_size: int = 400
+    link_audit_batch_size: int = 1000
+    link_audit_host_delay_s: float = 1.0
+    # After the check, the same nightly run saves Internet Archive copies of working source links
+    # (app/links/archive.py), shown laws first, so a vanished government page stays checkable.
+    # Save Page Now without an account is slow and rate-limited, hence the small, paced batch.
+    # Optional archive.org S3-style keys raise the limit (set as secrets, never in code).
+    link_archive_batch_size: int = 150
+    link_archive_delay_s: float = 10.0
+    wayback_access_key: str | None = None
+    wayback_secret_key: str | None = None
 
     # Weekly fee-research reminder to admin_emails (app/alerts/fee_recheck.py): fee_program statuses due
     # for a re-check (deadline passed or near, or past their window) and open research items. Dormant

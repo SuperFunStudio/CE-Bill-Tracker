@@ -50,6 +50,21 @@ CHALLENGE_MARKERS = (
 # Buckets, ordered most-actionable first (used by report sorting and the migration's allowed values).
 BUCKETS = ("dead", "redirected", "blocked", "alive")
 
+# Stored-only status: the link failed as "dead" once but that isn't confirmed yet. One failed ping is
+# too weak to send a reader to a fallback: a re-check found 4 of 4 sampled "dead" laws alive
+# (2026-12-18). The UI treats "suspect" like an unchecked link (original link, no fallback), and the
+# nightly audit re-checks suspects first, so a second failure on a later run confirms "dead".
+SUSPECT = "suspect"
+
+
+def confirmed_status(bucket: str, previous: set[str | None]) -> str:
+    """Two-strike rule for persisting a verdict. `previous` is the stored status of the bills on
+    this URL. A dead result only becomes 'dead' if the URL was already dead or suspect; a first
+    failure is stored as 'suspect'. Every other bucket is stored as-is."""
+    if bucket != "dead":
+        return bucket
+    return "dead" if previous & {"dead", SUSPECT} else SUSPECT
+
 
 class LinkResult(NamedTuple):
     bucket: str

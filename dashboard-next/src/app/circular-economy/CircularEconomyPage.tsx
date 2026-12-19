@@ -14,6 +14,7 @@ import {
 } from '@/components/insights/ButterflyDiagram';
 import { ButterflyExplorer, sgroup, tallyButterfly } from '@/components/insights/ButterflyExplorer';
 import { CompareTable } from '@/components/insights/InsightsButterfly';
+import { BillTable } from '@/components/bills/BillTable';
 import { RegionFilter, REGION_CODES, regionLabel } from '@/components/insights/RegionFilter';
 import { buildShareLink, captureShareLanding, trackShare } from '@/lib/ceShare';
 import { renderShareCard } from '@/lib/svgImage';
@@ -101,6 +102,9 @@ export default function CircularEconomyPage() {
   const [initialStep, setInitialStep] = useState<StepId | null>(null);
   // Bumped by Reset: remounts the explorer, which drops its zoom, in-stage status and search.
   const [explorerKey, setExplorerKey] = useState(0);
+  // Compare: the stage row opened in the table (or clicked on either diagram); narrows the law list.
+  const [cmpStep, setCmpStep] = useState<string | null>(null);
+  const [cmpPageSize, setCmpPageSize] = useState(10);
   const [urlReady, setUrlReady] = useState(false);
   const [copied, setCopied] = useState(false);
   const [busyImage, setBusyImage] = useState(false);
@@ -190,6 +194,13 @@ export default function CircularEconomyPage() {
   const bBills = useMemo(() => (scoped ?? []).filter(x => x.region === b), [scoped, b]);
 
   const counts = useMemo(() => (scoped ? tallyButterfly(scoped) : null), [scoped]);
+  // Compare's law list: both regions, newest first, narrowed to the open stage.
+  const cmpBills = useMemo(
+    () => [...aBills, ...bBills]
+      .filter(x => !cmpStep || (x.butterfly_steps ?? []).includes(cmpStep))
+      .sort((p, q) => (q.last_action_date ?? q.status_date ?? '').localeCompare(p.last_action_date ?? p.status_date ?? '')),
+    [aBills, bBills, cmpStep],
+  );
   const aCounts = useMemo(() => (scoped ? tallyButterfly(aBills) : null), [scoped, aBills]);
   const bCounts = useMemo(() => (scoped ? tallyButterfly(bBills) : null), [scoped, bBills]);
 
@@ -249,7 +260,7 @@ export default function CircularEconomyPage() {
   };
   const reset = () => {
     setMode('one'); setRegions([]); setA(DEFAULT_A); setB(DEFAULT_B); setMaterial(null); setStatus('enacted'); setTier('all');
-    setStep(null); setInitialStep(null); setExplorerKey(k => k + 1);
+    setStep(null); setInitialStep(null); setExplorerKey(k => k + 1); setCmpStep(null);
     track('ce_map_reset', { filters: changed, had_step: !!step });
   };
   const onStepChange = (id: StepId | null) => {
@@ -397,6 +408,7 @@ export default function CircularEconomyPage() {
             unit={noun}
             initialStep={initialStep}
             onStepChange={onStepChange}
+            listAtRest
           />
         </div>
       ) : (
@@ -411,7 +423,8 @@ export default function CircularEconomyPage() {
                   </span>
                 </div>
                 <div ref={ref}>
-                  <ButterflyDiagram counts={c} compact unit={noun} highlight={highlight} ariaLabel={`Coverage fingerprint for ${regionLabel(code)}`} />
+                  <ButterflyDiagram counts={c} compact unit={noun} highlight={highlight} ariaLabel={`Coverage fingerprint for ${regionLabel(code)}`}
+                    onStepClick={id => setCmpStep(s => (s === id ? null : id))} />
                 </div>
               </div>
             ))}
@@ -419,7 +432,24 @@ export default function CircularEconomyPage() {
           {highlight.size > 0 && (
             <p className="text-xs text-ink-subtle">Dashed rings mark the categories only one of the two covers.</p>
           )}
-          <CompareTable aName={regionLabel(a)} bName={regionLabel(b)} a={aCounts} b={bCounts} />
+          <CompareTable aName={regionLabel(a)} bName={regionLabel(b)} a={aCounts} b={bCounts}
+            aBills={aBills} bBills={bBills} openStep={cmpStep} onOpenStep={setCmpStep} />
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 className="font-serif text-lg text-ink">
+                {regionLabel(a)} and {regionLabel(b)}{cmpStep ? ` · ${stepName(cmpStep)}` : ''}
+                <span className="ml-2 font-sans text-sm text-ink-subtle">{formatCount(cmpBills.length)} {noun}</span>
+              </h3>
+              {cmpStep && (
+                <button type="button" onClick={() => setCmpStep(null)} className="text-xs text-action hover:underline">Show every stage</button>
+              )}
+            </div>
+            {cmpBills.length ? (
+              <BillTable bills={cmpBills} autoPageSize={cmpPageSize} pageSizeOptions={[5, 10, 25, 50, 100]} onPageSizeChange={setCmpPageSize} />
+            ) : (
+              <p className="rounded-lg border border-rule px-3 py-4 text-center text-sm text-ink-subtle">No {noun} here for either region.</p>
+            )}
+          </div>
         </div>
       )}
 

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { BillSummary, ButterflyCounts } from '@/lib/types';
 import { BillModal } from '@/components/ui/BillModal';
+import { BillTable } from '@/components/bills/BillTable';
 import { regionLabel } from './RegionFilter';
 import {
   BOX_STEPS, BUTTERFLY_NODES, ButterflyDiagram, ButterflyUnplaced, UNPLACED_LABELS,
@@ -60,6 +61,8 @@ const UNPLACED_TEST: Record<ButterflyUnplacedId, (b: BillSummary) => boolean> = 
   no_step: b => !(b.butterfly_steps ?? []).length,
 };
 const isUnplaced = (id: string): id is ButterflyUnplacedId => id in UNPLACED_TEST;
+/** Rows per page offered under the law list (the Explore table's sizes). */
+const PAGE_SIZES = [5, 10, 25, 50, 100];
 
 /** The diagram's counts for a bill list, tallied client-side. Exported so every surface that draws the
  *  butterfly from the snapshot counts the same way (the /circular-economy page among them). */
@@ -131,6 +134,7 @@ export function ButterflyExplorer({
   unit = 'laws and bills',
   initialStep = null,
   onStepChange,
+  listAtRest = false,
 }: {
   /** The in-scope bills to draw (already region-filtered by the caller). null while loading. */
   bills: BillSummary[] | null;
@@ -145,6 +149,9 @@ export function ButterflyExplorer({
   initialStep?: ButterflyStepId | ButterflyUnplacedId | null;
   /** Told whenever the open step changes (null = zoomed all the way out), so a caller can keep it in the URL. */
   onStepChange?: (id: ButterflyStepId | ButterflyUnplacedId | null) => void;
+  /** List every in-scope law under the diagram before any stage is open; opening a stage, then a
+   *  place, narrows the same list. Off: the list appears only once a stage is open. */
+  listAtRest?: boolean;
 }) {
   const [step, setStepState] = useState<ButterflyStepId | ButterflyUnplacedId | null>(initialStep);
   const setStep = (id: ButterflyStepId | ButterflyUnplacedId | null) => { setStepState(id); onStepChange?.(id); };
@@ -153,7 +160,7 @@ export function ButterflyExplorer({
   const [jur, setJur] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('all');
   const [q, setQ] = useState('');
-  const [shown, setShown] = useState(30);
+  const [pageSize, setPageSize] = useState(10);
   const [open, setOpen] = useState<BillSummary | null>(null);
   const [origin, setOrigin] = useState('50% 30%');
   const stageRef = useRef<HTMLDivElement>(null);
@@ -173,8 +180,8 @@ export function ButterflyExplorer({
   const counts: ButterflyCounts | null = useMemo(() => (bills ? tallyButterfly(scoped) : null), [bills, scoped]);
 
   const stepBills = useMemo(
-    () => (!step ? [] : isUnplaced(step) ? scoped.filter(UNPLACED_TEST[step]) : scoped.filter(b => b.butterfly_steps?.includes(step))),
-    [scoped, step],
+    () => (!step ? (listAtRest ? scoped : []) : isUnplaced(step) ? scoped.filter(UNPLACED_TEST[step]) : scoped.filter(b => b.butterfly_steps?.includes(step))),
+    [scoped, step, listAtRest],
   );
   const l1 = groupByCountry
     ? { key: (b: BillSummary) => b.region, label: (k: string) => regionLabel(k) }
@@ -212,7 +219,7 @@ export function ButterflyExplorer({
     } else setOrigin('50% 30%');
   };
   const openStep = (id: ButterflyStepId | ButterflyUnplacedId, el: Element) => {
-    zoomFrom(el); setStep(id); setFam(null); setJur(null); setShown(30);
+    zoomFrom(el); setStep(id); setFam(null); setJur(null);
     track('butterfly_step_open', { step: id });
   };
   const back = () => { setOrigin('50% 50%'); if (jur) setJur(null); else if (fam) setFam(null); else setStep(null); };
@@ -239,11 +246,13 @@ export function ButterflyExplorer({
             </span>
           ))}
         </nav>
-        {level > 0 && (
+        {(level > 0 || listAtRest) && (
           <>
-            <button type="button" onClick={back} className="ml-auto rounded-md border border-rule px-3 py-1 text-xs text-ink-muted hover:text-ink">
-              Zoom out
-            </button>
+            {level > 0 && (
+              <button type="button" onClick={back} className="ml-auto rounded-md border border-rule px-3 py-1 text-xs text-ink-muted hover:text-ink">
+                Zoom out
+              </button>
+            )}
             <div className="flex w-full flex-wrap items-center gap-2">
               <div role="group" aria-label="Status" className="inline-flex overflow-hidden rounded-md border border-rule text-xs">
                 {(['all', 'enacted', 'pending', 'ended'] as Status[]).filter(s => baseStatus === 'all' || s === 'all' || s === baseStatus).map((s, i) => (
@@ -253,7 +262,7 @@ export function ButterflyExplorer({
                   </button>
                 ))}
               </div>
-              <input type="search" value={q} onChange={e => { setQ(e.target.value); setShown(30); }} placeholder="Search these bills"
+              <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search these bills"
                 aria-label="Search the bills in view"
                 className="h-7 w-full max-w-[16rem] rounded-md border border-rule bg-raised px-2 text-xs text-ink" />
             </div>
@@ -294,7 +303,6 @@ export function ButterflyExplorer({
                   const drill = () => {
                     if (level === 1) { setOrigin(`${(g.cx / stage.w) * 100}% ${(g.cy / stage.h) * 100}%`); setFam(g.key); setJur(null); }
                     else setJur(jur === g.key ? null : g.key);
-                    setShown(30);
                   };
                   return (
                     <g key={g.key} style={{ opacity: dim ? 0.28 : 1, transition: 'opacity .2s' }}>
@@ -351,35 +359,23 @@ export function ButterflyExplorer({
 
       {level === 0 && <ButterflyUnplaced counts={counts} onOpen={openStep} />}
 
-      {level > 0 && (
+      {(level > 0 || listAtRest) && (
         <div className="space-y-2">
-          <div className="flex items-center gap-4 text-xs text-ink-subtle">
-            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill={catColor} /></svg>In force</span>
-            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4.2" fill="none" stroke={catColor} strokeWidth="1.6" /></svg>Pending</span>
-            <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--atlas-status-failed)" fillOpacity={0.4} /></svg>Failed or repealed</span>
-          </div>
+          {level > 0 && (
+            <div className="flex items-center gap-4 text-xs text-ink-subtle">
+              <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill={catColor} /></svg>In force</span>
+              <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4.2" fill="none" stroke={catColor} strokeWidth="1.6" /></svg>Pending</span>
+              <span className="flex items-center gap-1.5"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--atlas-status-failed)" fillOpacity={0.4} /></svg>Failed or repealed</span>
+            </div>
+          )}
           <h3 className="font-serif text-lg text-ink">
-            {[stepName, fam && l1.label(fam), jur && jurName(jur)].filter(Boolean).join(' · ')}
+            {[step ? stepName : `All ${unit}`, fam && l1.label(fam), jur && jurName(jur)].filter(Boolean).join(' · ')}
             <span className="ml-2 font-sans text-sm text-ink-subtle">{formatCount(listed.length)} of {formatCount(focus.length)}</span>
           </h3>
-          <ul className="divide-y divide-rule rounded-lg border border-rule">
-            {listed.slice(0, shown).map(b => (
-              <li key={b.id}>
-                <button type="button" onClick={() => setOpen(b)} className="flex w-full items-start gap-3 px-3 py-2 text-left hover:bg-surface">
-                  <span className="w-28 shrink-0 font-mono text-xs text-ink-subtle">{b.region === 'US' ? `US · ${b.state}` : regionLabel(b.region)}</span>
-                  <span className="min-w-0 flex-1 text-sm text-ink">
-                    {b.title}
-                    <span className="block font-mono text-xs text-ink-subtle">{b.bill_number} · {STATUS_LABEL[sgroup(b)]}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-            {!listed.length && <li className="px-3 py-4 text-center text-sm text-ink-subtle">No bills match. Clear the search or select another status.</li>}
-          </ul>
-          {listed.length > shown && (
-            <button type="button" onClick={() => setShown(s => s + 30)} className="mx-auto block rounded-md border border-rule px-4 py-1.5 text-sm text-ink-muted hover:text-ink">
-              Show {Math.min(30, listed.length - shown)} more of {formatCount(listed.length - shown)}
-            </button>
+          {listed.length ? (
+            <BillTable bills={listed} autoPageSize={pageSize} pageSizeOptions={PAGE_SIZES} onPageSizeChange={setPageSize} />
+          ) : (
+            <p className="rounded-lg border border-rule px-3 py-4 text-center text-sm text-ink-subtle">No bills match. Clear the search or select another status.</p>
           )}
         </div>
       )}

@@ -3,13 +3,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { fetchButterfly } from '@/lib/api';
 import { useBills } from '@/hooks/useBills';
-import type { ButterflyCounts, ButterflyStatus } from '@/lib/types';
+import type { BillSummary, ButterflyCounts, ButterflyStatus } from '@/lib/types';
 import { RegionFilter, REGION_CODES, regionLabel } from './RegionFilter';
 import { BOX_STEPS, BUTTERFLY_NODES, ButterflyDiagram } from './ButterflyDiagram';
 import { ButterflyExplorer } from './ButterflyExplorer';
 import { CountrySummary } from './CountrySummary';
 import { track } from '@/lib/analytics';
 import { formatCount } from '@/lib/format';
+import { formatInstrumentType } from '@/lib/utils';
 
 /**
  * Insights "Butterfly" tab: where a jurisdiction's law sits on the circular-economy butterfly.
@@ -155,12 +156,45 @@ export function InsightsButterfly() {
   );
 }
 
-/** Step-by-step counts for the two jurisdictions, with the one-sided gaps called out. */
-export function CompareTable({ aName, bName, a, b }: { aName: string; bName: string; a: ButterflyCounts | null; b: ButterflyCounts | null }) {
+/** A stage's laws by instrument (what kind of law they are), most common first. A law with several
+ *  instruments counts under each, like a law on several stages. */
+function instrumentMix(bills: BillSummary[]): Array<[string, number]> {
+  const n: Record<string, number> = {};
+  for (const b of bills) {
+    const its = b.instrument_types?.length ? b.instrument_types : b.instrument_type ? [b.instrument_type] : ['other'];
+    for (const t of new Set(its)) n[t] = (n[t] ?? 0) + 1;
+  }
+  return Object.entries(n).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+}
+
+function MixList({ bills }: { bills: BillSummary[] }) {
+  if (!bills.length) return <p className="text-xs text-ink-subtle">None found.</p>;
+  return (
+    <ul className="space-y-0.5 text-xs">
+      {instrumentMix(bills).map(([t, n]) => (
+        <li key={t} className="flex justify-between gap-3">
+          <span className="text-ink-muted">{formatInstrumentType(t)}</span>
+          <span className="font-mono text-ink">{formatCount(n)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Step-by-step counts for the two jurisdictions, with the one-sided gaps called out.
+ *  Given each side's bills, a row opens to show what kinds of law sit behind its two counts, and tells
+ *  the caller which stage is open (so a law list below can narrow to it). */
+export function CompareTable({ aName, bName, a, b, aBills, bBills, openStep, onOpenStep }: {
+  aName: string; bName: string; a: ButterflyCounts | null; b: ButterflyCounts | null;
+  aBills?: BillSummary[]; bBills?: BillSummary[];
+  openStep?: string | null; onOpenStep?: (id: string | null) => void;
+}) {
   if (!a || !b) return null;
   const rows: Array<[string, string]> = [...STEP_ROWS.map(n => [n.id, n.name] as [string, string]), ...BOX_ROWS];
   const onlyA = rows.filter(([id]) => (a.steps[id] ?? 0) > 0 && !(b.steps[id] ?? 0)).map(([, n]) => n);
   const onlyB = rows.filter(([id]) => (b.steps[id] ?? 0) > 0 && !(a.steps[id] ?? 0)).map(([, n]) => n);
+  const expandable = !!(aBills && bBills && onOpenStep);
+  const onStep = (xs: BillSummary[], id: string) => xs.filter(x => x.butterfly_steps?.includes(id));
   return (
     <div className="space-y-3">
       {(onlyA.length > 0 || onlyB.length > 0) && (
@@ -182,13 +216,38 @@ export function CompareTable({ aName, bName, a, b }: { aName: string; bName: str
             {rows.map(([id, name]) => {
               const x = a.steps[id] ?? 0, y = b.steps[id] ?? 0;
               const gap = (x === 0) !== (y === 0);
-              return (
-                <tr key={id} className={`border-b border-rule last:border-0 ${gap ? 'bg-surface' : ''}`}>
-                  <td className="px-3 py-1.5 text-ink-muted">{name}</td>
+              const canOpen = expandable && (x > 0 || y > 0);
+              const isOpen = canOpen && openStep === id;
+              const toggle = () => onOpenStep?.(isOpen ? null : id);
+              return [
+                <tr key={id} className={`border-b border-rule last:border-0 ${gap ? 'bg-surface' : ''} ${canOpen ? 'cursor-pointer hover:bg-surface' : ''}`}
+                  onClick={canOpen ? toggle : undefined}>
+                  <td className="px-3 py-1.5 text-ink-muted">
+                    {canOpen ? (
+                      <button type="button" aria-expanded={isOpen} onClick={e => { e.stopPropagation(); toggle(); }}
+                        className="flex items-center gap-1.5 text-left hover:text-ink">
+                        <span aria-hidden className={`inline-block w-3 text-ink-subtle transition-transform ${isOpen ? 'rotate-90' : ''}`}>›</span>
+                        {name}
+                      </button>
+                    ) : (
+                      <span className={expandable ? 'pl-[1.125rem]' : ''}>{name}</span>
+                    )}
+                  </td>
                   <td className={`px-3 py-1.5 text-right font-mono ${x ? 'text-ink' : 'text-ink-subtle'}`}>{x ? formatCount(x) : '—'}</td>
                   <td className={`px-3 py-1.5 text-right font-mono ${y ? 'text-ink' : 'text-ink-subtle'}`}>{y ? formatCount(y) : '—'}</td>
-                </tr>
-              );
+                </tr>,
+                isOpen && aBills && bBills && (
+                  <tr key={`${id}-mix`} className="border-b border-rule bg-surface">
+                    <td colSpan={3} className="px-3 py-3">
+                      <p className="mb-2 text-xs text-ink-subtle">What kind of law sits here. A law with several instruments counts under each. Its laws are listed below.</p>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div><p className="mb-1 text-xs font-medium text-ink">{aName}</p><MixList bills={onStep(aBills, id)} /></div>
+                        <div><p className="mb-1 text-xs font-medium text-ink">{bName}</p><MixList bills={onStep(bBills, id)} /></div>
+                      </div>
+                    </td>
+                  </tr>
+                ),
+              ];
             })}
           </tbody>
         </table>

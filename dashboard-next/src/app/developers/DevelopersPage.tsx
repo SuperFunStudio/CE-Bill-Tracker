@@ -9,7 +9,7 @@ import { track } from '@/lib/analytics';
 import { formatCount } from '@/lib/format';
 
 // Developer docs — the public API surface, drafted for the "Developers — build on the data" buyer.
-// Read endpoints are open + rate-limited today (no key); write/LLM endpoints (evaluate, ask) are Pro.
+// Read endpoints are open + rate-limited today (no key); the LLM endpoint (evaluate) needs a free account; Ask the Atlas (/research/ask) is archived and undocumented.
 // Higher volume and bulk/webhook access are lead-captured via the request modal. Reuse is CC BY 4.0 (/data-license).
 
 // Same env var the rest of the app reads, so the pending api.atlascircular.com cutover is one
@@ -72,9 +72,8 @@ const GROUPS: { title: string; blurb: string; endpoints: Endpoint[] }[] = [
   },
   {
     title: 'Analysis (AI)',
-    blurb: 'Structured judgment over the corpus. These accept a request body and need a free account (Bearer token).',
+    blurb: 'Structured judgment over the corpus. This accepts a request body and needs a free account (Bearer token).',
     endpoints: [
-      { method: 'POST', path: '/research/ask', desc: 'Ask a natural-language question over the corpus; returns a cited answer + optional SQL-backed chart.', auth: 'pro' },
       { method: 'POST', path: '/evaluate/bill', desc: 'Score a draft or enacted bill against the regime baseline for its material — where it is strong, where it is thin.', auth: 'pro' },
     ],
   },
@@ -205,7 +204,7 @@ curl "${API_BASE}/bills?regions=all&tier=city&city_states=true&legal_form=policy
       <Section title="Authentication & limits">
         <ul className="space-y-2 text-ink-muted text-sm leading-relaxed list-disc pl-5">
           <li><strong className="text-ink">Read endpoints</strong> need no auth — they are rate-limited per IP. Fine for prototyping, dashboards, and research.</li>
-          <li><strong className="text-ink">Analysis endpoints</strong> (<code className="text-ink-muted">POST /evaluate/bill</code>, <code className="text-ink-muted">POST /research/ask</code>) run large-model inference and need a free account. Pass a Bearer token: <code className="text-ink-muted">Authorization: Bearer &lt;token&gt;</code>.</li>
+          <li><strong className="text-ink">Analysis endpoint</strong> (<code className="text-ink-muted">POST /evaluate/bill</code>) runs large-model inference and needs a free account. Pass a Bearer token: <code className="text-ink-muted">Authorization: Bearer &lt;token&gt;</code>.</li>
           <li><strong className="text-ink">Production use</strong> — higher rate limits, a stable SLA, and bulk/webhook delivery come with an API plan. Usage-based pricing.</li>
           <li><strong className="text-ink">License</strong> — our classifications and extracted data are <Link href="/data-license" className="text-action hover:underline">CC BY 4.0</Link>. Credit &ldquo;Source: Atlas Circular (atlascircular.com), CC BY 4.0&rdquo;. Quoted source text stays under its publisher&apos;s terms.</li>
         </ul>

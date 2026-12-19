@@ -1,7 +1,9 @@
-"""bills.source_url_archived_at: when an Internet Archive copy of the source page was confirmed.
+"""bills.source_url_archive_url/_archived_at: a pinned Internet Archive copy of the source page.
 
-  source_url_archived_at  set once the Wayback Machine holds a snapshot of source_url (either one
-                          it already had, or one we asked it to save). NULL = not yet archived.
+  source_url_archive_url  the Wayback address of one specific good capture (web/<timestamp>/<url>).
+                          Pinned because web/<url> opens the newest capture, which for a page that
+                          has since died is a capture of its error page. NULL = none pinned yet.
+  source_url_archived_at  when the job last pinned (or looked for) a copy. NULL = never.
 
 The nightly link audit (app/scheduler/jobs.py run_source_link_audit_cycle) fills it for working
 links, shown laws first, so a law whose government page later disappears still has a dated copy
@@ -33,6 +35,7 @@ def upgrade() -> None:
           AND xact_start < now() - interval '5 seconds'
         """
     )
+    op.add_column("bills", sa.Column("source_url_archive_url", sa.Text(), nullable=True))
     op.add_column(
         "bills",
         sa.Column("source_url_archived_at", sa.DateTime(timezone=True), nullable=True),
@@ -41,3 +44,4 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     op.drop_column("bills", "source_url_archived_at")
+    op.drop_column("bills", "source_url_archive_url")

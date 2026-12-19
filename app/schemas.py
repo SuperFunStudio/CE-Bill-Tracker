@@ -63,6 +63,8 @@ class BillSummary(BaseModel):
     # NULL = unchecked (treat as fine); final is the resolved URL when redirected.
     source_url_status: str | None = None
     source_url_final: str | None = None
+    # Pinned Internet Archive copy (app/links/archive.py), the fallback when the official page is dead.
+    source_url_archive_url: str | None = None
     litigation_case_count: int = 0
     max_preemption_risk: int | None = None
     # Butterfly-diagram steps this bill sits at (app/classification/butterfly.py), e.g. ["collect",

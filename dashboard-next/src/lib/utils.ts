@@ -299,9 +299,13 @@ function legiscanCovers(region: string | null | undefined, state: string): boole
   return region === 'US' && /^[A-Z]{2}$/.test(state);
 }
 
-/** The Internet Archive's newest saved copy of a page (it redirects to the latest snapshot). */
-export function waybackUrl(url: string): string {
-  return `https://web.archive.org/web/${url}`;
+/**
+ * The Internet Archive's list of every saved copy of a page. Used only when no copy is pinned yet:
+ * web.archive.org/web/<url> would open the NEWEST capture, which for a dead page is often a capture
+ * of its error page, so the visitor picks a date instead.
+ */
+export function waybackCapturesUrl(url: string): string {
+  return `https://web.archive.org/web/*/${url}`;
 }
 
 export interface SourceLink {
@@ -318,7 +322,9 @@ export interface SourceLink {
  * (source_url_status, set by scripts/audit_bill_source_links.py) so a click never lands on a
  * dead/moved page when we already know better:
  *   - redirected -> link to the resolved URL (the page moved)
- *   - dead       -> LegiScan for US state/federal bills; the Internet Archive copy everywhere else
+ *   - dead       -> the pinned Internet Archive copy of the official page (source_url_archive_url,
+ *                   one known-good capture) when we have one; else LegiScan for US state/federal
+ *                   bills; else the archive's list of captures
  *   - alive / blocked / suspect / unchecked (null) -> the original source_url as-is. "blocked" means
  *     we couldn't verify (a WAF/timeout) and "suspect" means it failed once but isn't confirmed
  *     (app/links/health.py confirmed_status); we never downgrade an unproven link.
@@ -328,11 +334,13 @@ export function resolveSourceLink(bill: {
   source_url: string | null;
   source_url_status?: string | null;
   source_url_final?: string | null;
+  source_url_archive_url?: string | null;
   region?: string | null;
   state: string;
   bill_number: string | null;
 }): SourceLink | null {
-  const { source_url, source_url_status, source_url_final, region, state, bill_number } = bill;
+  const { source_url, source_url_status, source_url_final, source_url_archive_url,
+          region, state, bill_number } = bill;
   const usBill = legiscanCovers(region, state);
 
   if (source_url_status === 'redirected' && source_url_final) {
@@ -341,14 +349,19 @@ export function resolveSourceLink(bill: {
   }
 
   if (source_url_status === 'dead') {
+    // The official page as it was, archived, beats a third-party summary: it's still the primary source.
+    if (source_url_archive_url) {
+      return { href: source_url_archive_url, label: 'Archived official source ↗', isFallback: true,
+               note: 'The official page is no longer online; this is the Internet Archive copy.' };
+    }
     const ls = usBill ? legiscanUrl(state, bill_number) : null;
     if (ls) {
       return { href: ls, label: 'View on LegiScan ↗', isFallback: true,
                note: 'Official source unavailable; showing the bill on LegiScan.' };
     }
     if (source_url) {
-      return { href: waybackUrl(source_url), label: 'Archived source ↗', isFallback: true,
-               note: 'The official page is unavailable; this is the Internet Archive copy.' };
+      return { href: waybackCapturesUrl(source_url), label: 'Archived copies ↗', isFallback: true,
+               note: 'The official page is no longer online; pick a saved copy from the Internet Archive.' };
     }
     return null;
   }

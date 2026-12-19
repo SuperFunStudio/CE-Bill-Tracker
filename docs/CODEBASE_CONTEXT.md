@@ -921,6 +921,7 @@ Next.js App Router in `dashboard-next/src/app`, built as a **static export** and
 - `add_missing_bills.py` — Batch-add the in-scope bills found by find_missing_bills.py (the keyword-filter gaps).
 - `apply_known_status_overrides.py` — Authoritative status overrides for enacted laws that automated sources can't match.
 - `audit_bill_source_links.py` — Audit every bill's "View Source" link (bills.source_url) and persist the verdict.
+- `fix_moved_legislature_links.py` — One-off rewrite of source links on retired legislature hosts (WA apps.leg.wa.gov, OR olis.leg.state.or.us) to their new addresses, verified before writing.
 - `audit_compliance_links.py` — Audit every "how to comply" link for rot, rebrands, and dead ends.
 - `backfill_adjacency.py` — Backfill the `bills.adjacency` scope-provenance tag — transboundary pass.
 - `backfill_bill_text.py` — Backfill persisted full bill text into bill_texts — Layer B Step 3 of the full-text search plan.

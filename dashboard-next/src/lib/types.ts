@@ -117,6 +117,8 @@ export interface BillSummary {
   source_url_status?: string | null;
   /** Resolved URL when source_url_status is "redirected" — where the page actually moved. */
   source_url_final?: string | null;
+  /** Pinned Internet Archive copy of the source page (one known-good capture); the dead-link fallback. */
+  source_url_archive_url?: string | null;
   litigation_case_count: number;
   max_preemption_risk: number | null;
   /** Butterfly-diagram steps this bill sits at (e.g. ["collect", "recycle"]); see ButterflyDiagram. */

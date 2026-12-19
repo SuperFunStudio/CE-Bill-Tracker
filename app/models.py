@@ -75,8 +75,10 @@ class Bill(Base):
     source_url_checked_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
-    # When the Internet Archive was confirmed to hold a copy of source_url (migration 063); set by
-    # the nightly link audit via app/links/archive.py. NULL = not archived yet.
+    # A pinned Internet Archive copy of source_url (web/<timestamp>/<url>, one known-good capture)
+    # and when the job last pinned or looked for one (migration 063). Set nightly by
+    # app/links/archive.py; the UI links to it when the official page is dead.
+    source_url_archive_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     source_url_archived_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )

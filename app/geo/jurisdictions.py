@@ -124,6 +124,14 @@ COUNTRIES: dict[str, tuple[str, str, list[str]]] = {
     "PY": ("Paraguay", "country", ["Paraguay", "Paraguayan"]),
     # Israel's rows are region "IL"; Illinois's are region "US".
     "IL": ("Israel", "country", ["Israel", "Israeli"]),
+    "BD": ("Bangladesh", "country", ["Bangladesh", "Bangladeshi"]),
+    "JO": ("Jordan", "country", ["Jordan", "Jordanian", "Hashemite Kingdom of Jordan"]),
+    "BO": ("Bolivia", "country", ["Bolivia", "Bolivian", "Estado Plurinacional de Bolivia"]),
+    "IS": ("Iceland", "country", ["Iceland", "Icelandic", "Ísland"]),
+    "KZ": ("Kazakhstan", "country", ["Kazakhstan", "Kazakh", "Kazakhstani"]),
+    "BH": ("Bahrain", "country", ["Bahrain", "Bahraini"]),
+    "SA": ("Saudi Arabia", "country", ["Saudi Arabia", "Saudi", "KSA"]),
+    "LK": ("Sri Lanka", "country", ["Sri Lanka", "Sri Lankan"]),
     # No bare "AR" alias: Arkansas. Argentina's rows are region "AR", Arkansas's are region "US".
     "AR": ("Argentina", "country", ["Argentina", "Argentine", "Argentinian", "República Argentina"]),
     "AE": ("United Arab Emirates", "country", ["United Arab Emirates", "UAE", "U.A.E.", "Emirati"]),

@@ -6508,6 +6508,8 @@ FAOLEX_STANDALONE_PREFIX: dict[str, str] = {
     "TN": "tun", "PA": "pan", "DZ": "alg", "SC": "sey", "TZ": "tan", "CI": "ivc", "BB": "bar", "PY": "par",
     # Israel: none of its cited laws is on FAOLEX; every seed carries a gov.il or Knesset PDF url.
     "IL": "isr",
+    # Backlog "build new clients" countries: FAOLEX where it holds the law, else url seeds.
+    "BD": "bgd", "JO": "jor", "BO": "bol", "IS": "ice", "KZ": "kaz", "BH": "bah", "SA": "sau", "LK": "srl",
 }
 
 for _cc, _prefix in FAOLEX_STANDALONE_PREFIX.items():

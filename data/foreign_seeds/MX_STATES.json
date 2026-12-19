@@ -101,5 +101,35 @@
   "from": [
    "seeds-round-2026-12-18"
   ]
+ },
+ {
+  "id": "cmx-lrscdmx",
+  "en": "Ley de Residuos Sólidos de la Ciudad de México (Mexico City)",
+  "sub": "MX-CMX",
+  "kind": "pdf",
+  "url": "https://paot.org.mx/centro/leyes/df/pdf/2026/LEY%20DE%20RESIDUOS%20SOLIDOS%20DE%20LA%20CIUDAD%20DE%20MEXICO%2024_12_2025.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "chp-ley-ambiental",
+  "en": "Ley Ambiental para el Estado de Chiapas (Chiapas)",
+  "sub": "MX-CHP",
+  "kind": "pdf",
+  "url": "https://www.semahn.chiapas.gob.mx/portal/descargas/residuos_solidos/reformaleyambientaldecreto204.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "mex-codigo-biodiversidad",
+  "en": "Código para la Biodiversidad del Estado de México (State of Mexico)",
+  "sub": "MX-MEX",
+  "kind": "pdf",
+  "url": "https://sanjosedelrincon.gob.mx/transparencia/hipervinculos/informacion/Ejercicio2025/Ecologia%20y%20MA/1erTrimestre/C%c3%93DIGO%20PARA%20LA%20BIODIVERSIDAD%20DEL%20ESTADO%20DE%20M%c3%89XICO.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
  }
 ]

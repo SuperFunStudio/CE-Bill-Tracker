@@ -60,9 +60,10 @@ for key, cls in F.FOREIGN_CLIENTS.items():
 def client_for(k):
     if k in registry:
         return registry[k]
-    if "-" in k:   # AU-NSW -> AU_NSW style keys, then the parent country
+    if "-" in k:   # AU-NSW -> AU_NSW style keys, else a seed client whose seeds carry this place (CA_PROVINCES)
         sub = [v for kk, cls in F.FOREIGN_CLIENTS.items() for v in [f"{kk} ({cls.__name__})"]
-               if kk.replace("_", "-") == k]
+               if kk.replace("_", "-") == k
+               or any(s.get("sub") == k for s in [*(getattr(cls, "seeds", None) or []), *F.extra_seeds(kk)])]
         return sub or None
     return None
 
@@ -118,7 +119,7 @@ if PROD_DSN:
     async def _load():
         c = await asyncpg.connect(PROD_DSN)
         try:
-            return await c.fetch("select region, state, foreign_id, title, title_native, bill_number from bills "
+            return await c.fetch("select region, state, foreign_id, title, title_native, bill_number, source_url from bills "
                                  "where region <> 'US' and foreign_id is not null")
         finally:
             await c.close()
@@ -151,13 +152,20 @@ if PROD_DSN:
                 out.append(seg)
         return out or [cite]
 
+    def _url_key(u):
+        """A URL compared loosely: no scheme, www, query or trailing slash; percent-escapes decoded."""
+        from urllib.parse import unquote
+        u = unquote((u or "").strip().lower()).split("?")[0].split("#")[0].rstrip("/")
+        return re.sub(r"^https?://(www\.)?", "", u)
+
     stored = collections.defaultdict(list)   # region -> [(kind, ids, title_key, normalised title, source id)]
     for r in asyncio.run(_load()):
         kind = "hand-added" if r["foreign_id"].startswith("dd:") else "covered"
         sid = r["foreign_id"].split(":", 2)[-1]
         ids = (own_identifiers(r["title"] or "", r["bill_number"], sid)
                | source_identifiers(r["foreign_id"]))
-        stored[r["region"]].append((kind, ids, _title_key(r["title"] or ""), _norm(f'{r["title"] or ""} | {r["title_native"] or ""}'), sid.lower()))
+        stored[r["region"]].append((kind, ids, _title_key(r["title"] or ""), _norm(f'{r["title"] or ""} | {r["title_native"] or ""}'), sid.lower(),
+                                    _url_key(r["source_url"])))
 
     def _cover(k, cite, url=""):
         # Per law the citation names: its own number, else the number in the cited URL's path
@@ -170,8 +178,9 @@ if PROD_DSN:
             tail = "/".join(url.split("?")[0].rsplit("/", 2)[-2:])
             url_keys |= set(law_identifiers(tail)[:1])
         best = "missing"
-        for kind, ids, tkey, ntitle, sid in stored.get(k.split("-")[0], []):
-            hit = bool(url_keys & ids) or (len(sid) >= 6 and sid in hay)
+        ukey = _url_key(url)
+        for kind, ids, tkey, ntitle, sid, src in stored.get(k.split("-")[0], []):
+            hit = bool(url_keys & ids) or (len(sid) >= 6 and sid in hay) or bool(ukey and len(ukey) > 20 and ukey == src)
             for part in _parts(cite):
                 if hit:
                     break

@@ -1,0 +1,24 @@
+[
+ {
+  "id": "montreal-reglement-21-040",
+  "en": "Montréal Règlement 21-040, interdiction de distribution de certains articles à usage unique",
+  "sub": "CA-QC-MONTREAL",
+  "kind": "pdf",
+  "url": "https://guichetguta.ca/wp-content/uploads/2023/03/21-040.pdf",
+  "date": "2021-09-27",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "regina-bylaw-2020-49",
+  "en": "Regina Plastic Checkout Bag Ban Bylaw, Bylaw No. 2020-49",
+  "sub": "CA-SK-REGINA",
+  "kind": "pdf",
+  "url": "https://openregina.ca/dataset/7804c92d-8b66-44bb-9285-3e4e48d12c1d/resource/9bb25c6d-8366-4629-873c-c3774e840c5e/download/2020-49.pdf",
+  "date": "2020-07-29",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ }
+]

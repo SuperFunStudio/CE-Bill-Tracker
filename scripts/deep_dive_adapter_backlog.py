@@ -57,9 +57,16 @@ for key, cls in F.FOREIGN_CLIENTS.items():
     registry.setdefault(region, []).append(f"{key} ({cls.__name__})")
 
 
+# A sub-national place whose law sits on its country's national portal: legislation.gov.uk carries
+# England, Scotland, Wales and Northern Ireland legislation, so the UK client is theirs too.
+NATIONAL_PORTAL_COVERS = {"UK"}
+
+
 def client_for(k):
     if k in registry:
         return registry[k]
+    if "-" in k and k.split("-")[0] in NATIONAL_PORTAL_COVERS and k.split("-")[0] in registry:
+        return registry[k.split("-")[0]]
     if "-" in k:   # AU-NSW -> AU_NSW style keys, else a seed client whose seeds carry this place (CA_PROVINCES)
         sub = [v for kk, cls in F.FOREIGN_CLIENTS.items() for v in [f"{kk} ({cls.__name__})"]
                if kk.replace("_", "-") == k
@@ -137,10 +144,26 @@ if PROD_DSN:
                           r"lg\b|paras?\b\.?|regs?\b\.?\s*\d|r\s+\d|items?\b|annex\b|anexo\b|part\s+[\dIVX]|ch\.?\s*\d|"
                           r"chapter\b|cl\.|nums?\.|fr\.|čl\.|pants\b)", re.I)
 
+    def _canon(t):
+        """'Legal Notice No. 176 of 2024' -> 'Legal Notice 176/2024', the form law_ids reads."""
+        return re.sub(r"\b(?:nos?\.?\s*)?(\d{1,5})\s+of\s+((?:19|20)\d{2})\b", r"\1/\2", t or "", flags=re.I)
+
+    # Seeds may say which national number or URL the dives cite them under ("aka"): a FAOLEX row is
+    # stored under its FAOLEX record number and an English title, the citation under "NN 84/21".
+    aka = collections.defaultdict(list)   # seed id -> [identifier or URL]; FAOLEX numbers and ELIs are unique
+    from app.ingestion import foreign_subnational as _FS
+    _lists = [v for m in (F, _FS) for v in vars(m).values()
+              if isinstance(v, list) and v and isinstance(v[0], dict)]
+    _lists += [F.extra_seeds(_key) for _key in F.FOREIGN_CLIENTS]
+    for _lst in _lists:
+        for _s in _lst:
+            if isinstance(_s, dict) and _s.get("aka"):
+                aka[str(_s.get("id") or _s.get("cc")).lower()] += [a for a in _s["aka"] if a not in aka[str(_s.get("id") or _s.get("cc")).lower()]]
+
     def _parts(cite):
         """Each law a citation names ("A s.19; B" -> A, B), cut before its article reference."""
         out = []
-        for seg in re.split(r";|\bwith\b|\bas amended by\b|\(as amended", cite):
+        for seg in re.split(r";|\bwith\b|\bas amended by\b|\(as amended", _canon(cite)):
             m = _ARTICLE.search(seg)
             # "B.C. Reg. 254/2023", "RLRQ c Q-2, r 46.01": a "Reg."/"r" that carries the law's own number
             # isn't an article reference, so look past it unless cutting there still leaves a number.
@@ -162,10 +185,17 @@ if PROD_DSN:
     for r in asyncio.run(_load()):
         kind = "hand-added" if r["foreign_id"].startswith("dd:") else "covered"
         sid = r["foreign_id"].split(":", 2)[-1]
-        ids = (own_identifiers(r["title"] or "", r["bill_number"], sid)
+        ids = (own_identifiers(_canon(r["title"]), r["bill_number"], sid)
                | source_identifiers(r["foreign_id"]))
-        stored[r["region"]].append((kind, ids, _title_key(r["title"] or ""), _norm(f'{r["title"] or ""} | {r["title_native"] or ""}'), sid.lower(),
-                                    _url_key(r["source_url"])))
+        names, urls = [], {_url_key(r["source_url"])}
+        for a in aka.get(sid.lower(), []):
+            if a.startswith("http"):
+                urls.add(_url_key(a))
+            else:
+                ids |= set(law_identifiers(_canon(a)))
+                names.append(a)
+        stored[r["region"]].append((kind, ids, _title_key(r["title"] or ""),
+                                    _norm(" | ".join([r["title"] or "", r["title_native"] or "", *names])), sid.lower(), urls))
 
     def _cover(k, cite, url=""):
         # Per law the citation names: its own number, else the number in the cited URL's path
@@ -180,7 +210,7 @@ if PROD_DSN:
         best = "missing"
         ukey = _url_key(url)
         for kind, ids, tkey, ntitle, sid, src in stored.get(k.split("-")[0], []):
-            hit = bool(url_keys & ids) or (len(sid) >= 6 and sid in hay) or bool(ukey and len(ukey) > 20 and ukey == src)
+            hit = bool(url_keys & ids) or (len(sid) >= 6 and sid in hay) or bool(ukey and len(ukey) > 20 and ukey in src)
             for part in _parts(cite):
                 if hit:
                     break

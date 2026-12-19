@@ -300,6 +300,15 @@ class CanadaProvincesClient(StateSeedClient):
     seeds = CA_PROVINCES_SEED
 
 
+# Victoria (Australia) - legislation.vic.gov.au authorised-version PDFs, seeded from the data file
+# data/foreign_seeds/AU_VIC.json (each seed: id, en, sub "AU-VIC", kind, url).
+class AustraliaVicClient(StateSeedClient):
+    region = "AU"
+    source = "vic"
+    subnational = "AU-VIC"
+    seeds: list[dict] = []
+
+
 # --------------------------------------------------------------------------------------------------
 # Mexican states. Each state publishes on its own site: the Mexico City consolidation comes from PAOT
 # (the city's environmental attorney office), Colima's decree from its Congress, Chiapas's from the
@@ -367,7 +376,7 @@ class ArgentinaProvincesClient(StateSeedClient):
 # --------------------------------------------------------------------------------------------------
 
 CH_CANTONS_SEED: list[dict] = [
-    {"id": "bs-780.100", "sub": "CH-BS", "kind": "lexwork",
+    {"id": "bs-780.100", "sub": "CH-BS", "kind": "lexwork", "aka": ["Umweltschutzgesetz Basel-Stadt"],
      "url": "https://www.gesetzessammlung.bs.ch/api/de/texts_of_law/780.100/show_as_json",
      "page": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/780.100",
      "en": "Basel-Stadt Environmental Protection Act (USG BS, SG 780.100), incl. § 20a reusable tableware"},
@@ -428,6 +437,7 @@ WAVE2_CLIENTS = {
     "CA_SK": CanadaSaskatchewanClient,
     "CA_NB": CanadaNewBrunswickClient,
     "CA_PROVINCES": CanadaProvincesClient,
+    "AU_VIC": AustraliaVicClient,
     "MX_STATES": MexicoStatesClient,
     "AR_PROVINCES": ArgentinaProvincesClient,
     "CH_CANTONS": SwissCantonsClient,

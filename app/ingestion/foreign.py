@@ -2553,7 +2553,8 @@ class PeruGobPeClient(ForeignSourceClient):
 CH_SPARQL = "https://fedlex.data.admin.ch/sparqlendpoint"
 CH_PAGE = "https://www.fedlex.admin.ch/eli/{cc}/de"
 CH_SEED_LAWS: list[dict] = [
-    {"cc": "cc/2021/633", "en": "Ordinance on the Return, Take-Back and Disposal of Electrical and Electronic Equipment (VREG)"},
+    {"cc": "cc/2021/633", "en": "Ordinance on the Return, Take-Back and Disposal of Electrical and Electronic Equipment (VREG)",
+     "aka": ["SR 814.620"]},
     {"cc": "cc/2005/551", "en": "Ordinance on Movements of Waste (VeVA)"},
     {"cc": "cc/2015/891", "en": "Ordinance on the Avoidance and Disposal of Waste (VVEA)"},
     {"cc": "cc/2000/299", "en": "Ordinance on Beverage Containers (VGV)"},
@@ -5418,7 +5419,7 @@ GR_SEED_LAWS: list[dict] = [
      "en": "Joint Ministerial Decision No. 145116/2011 — measures, conditions and procedure for wastewater reuse"},
 ]
 HR_SEED_LAWS: list[dict] = [
-    {"id": "210888", "date": "2021-07-15", "en": "Waste Management Act"},
+    {"id": "210888", "date": "2021-07-15", "en": "Waste Management Act", "aka": ["NN 84/2021"]},
     {"id": "219530", "date": "2023-05-10", "en": "Regulation on the cancellation of waste status"},
     {"id": "219548", "date": "2023-06-28", "en": "Waste Management Plan of the Republic of Croatia 2023-2028"},
     # Not seeded: the 2021-2030 programme for circular management of space and buildings (FAOLEX 213055)
@@ -6510,6 +6511,7 @@ FAOLEX_STANDALONE_PREFIX: dict[str, str] = {
     "IL": "isr",
     # Backlog "build new clients" countries: FAOLEX where it holds the law, else url seeds.
     "BD": "bgd", "JO": "jor", "BO": "bol", "IS": "ice", "KZ": "kaz", "BH": "bah", "SA": "sau", "LK": "srl",
+    "BS": "bha", "VU": "van", "JM": "jam",
 }
 
 for _cc, _prefix in FAOLEX_STANDALONE_PREFIX.items():

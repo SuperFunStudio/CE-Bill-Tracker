@@ -132,6 +132,9 @@ COUNTRIES: dict[str, tuple[str, str, list[str]]] = {
     "BH": ("Bahrain", "country", ["Bahrain", "Bahraini"]),
     "SA": ("Saudi Arabia", "country", ["Saudi Arabia", "Saudi", "KSA"]),
     "LK": ("Sri Lanka", "country", ["Sri Lanka", "Sri Lankan"]),
+    "BS": ("Bahamas", "country", ["Bahamas", "The Bahamas", "Bahamian"]),
+    "VU": ("Vanuatu", "country", ["Vanuatu", "Vanuatuan"]),
+    "JM": ("Jamaica", "country", ["Jamaica", "Jamaican"]),
     # No bare "AR" alias: Arkansas. Argentina's rows are region "AR", Arkansas's are region "US".
     "AR": ("Argentina", "country", ["Argentina", "Argentine", "Argentinian", "República Argentina"]),
     "AE": ("United Arab Emirates", "country", ["United Arab Emirates", "UAE", "U.A.E.", "Emirati"]),
@@ -331,6 +334,8 @@ MUNICIPALITIES: dict[str, tuple[str, list[str]]] = {
     "BE-VLG-GENT": ("Ghent", ["Ghent", "Gent", "Stad Gent"]),
     "CA-ON-GUELPH": ("Guelph", ["Guelph", "City of Guelph"]),
     "CA-ON-OTTAWA": ("Ottawa", ["City of Ottawa"]),
+    "CA-QC-MONTREAL": ("Montréal", ["Montréal", "Montreal", "Ville de Montréal"]),
+    "CA-SK-REGINA": ("Regina", ["City of Regina"]),
     "DK-84-COPENHAGEN": ("Copenhagen", ["Copenhagen", "København", "Københavns Kommune"]),
     "JP-36-KAMIKATSU": ("Kamikatsu", ["Kamikatsu", "Kamikatsu Town"]),
     "PH-00-QUEZONCITY": ("Quezon City", ["Quezon City"]),

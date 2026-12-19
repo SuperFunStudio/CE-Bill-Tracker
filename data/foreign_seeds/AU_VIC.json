@@ -1,0 +1,43 @@
+[
+ {
+  "id": "vic-epr-2021",
+  "en": "Environment Protection Regulations 2021 (Vic)",
+  "sub": "AU-VIC",
+  "kind": "pdf",
+  "url": "https://content.legislation.vic.gov.au/sites/default/files/2026-10/21-47sra011-authorised.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "vic-epr-bsup-2022",
+  "en": "Environment Protection Amendment (Banning Single-Use Plastic Items) Regulations 2022 (Vic)",
+  "sub": "AU-VIC",
+  "kind": "pdf",
+  "url": "https://content.legislation.vic.gov.au/sites/default/files/2022-09/22-085sra%20authorised.pdf",
+  "date": "2022-09-20",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "vic-epa-2017",
+  "en": "Environment Protection Act 2017 (Vic)",
+  "sub": "AU-VIC",
+  "kind": "pdf",
+  "url": "https://content.legislation.vic.gov.au/sites/default/files/2026-06/17-51aa023-authorised.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ },
+ {
+  "id": "vic-circular-economy-act-2021",
+  "en": "Circular Economy (Waste Reduction and Recycling) Act 2021 (Vic)",
+  "sub": "AU-VIC",
+  "kind": "pdf",
+  "url": "https://content.legislation.vic.gov.au/sites/default/files/2026-07/21-55aa015-authorised.pdf",
+  "from": [
+   "seeds-round-2026-12-18"
+  ]
+ }
+]

@@ -157,10 +157,13 @@ _INSTRUMENT_ALIASES: dict[str, list[str]] = {
                     "foam ban", "polystyrene ban", "straw ban", "sale ban", "single-use plastics ban"],
     "organics_diversion": ["organics diversion", "organic waste diversion", "food waste diversion",
                            "organics recycling", "mandatory composting", "organic waste ban"],
+    "sharing": ["car sharing", "car-sharing", "carsharing", "bike sharing", "bike-sharing", "bike share",
+                "scooter sharing", "sharing economy", "product-as-a-service", "product as a service"],
 }
 _INSTRUMENT_LABELS: dict[str, str] = {
     "epr": "EPR", "right_to_repair": "right to repair", "deposit_return": "deposit return",
     "disposal_ban": "disposal ban", "product_ban": "product ban", "organics_diversion": "organics diversion",
+    "sharing": "sharing",
 }
 
 # Natural-language → bill_product_coverage.product_slug (see app/synthesis/product_taxonomy.py). The

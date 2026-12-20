@@ -235,6 +235,7 @@ const INSTRUMENT_DISPLAY: Record<string, string> = {
   disposal_ban: 'Disposal Ban',
   product_ban: 'Product Ban',
   organics_diversion: 'Organics Diversion',
+  sharing: 'Sharing',
   waste_shipment: 'Waste Shipment',
   other: 'Other',
 };

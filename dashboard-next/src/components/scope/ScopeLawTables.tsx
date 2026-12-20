@@ -239,6 +239,7 @@ const INSTRUMENT_ASK: Record<string, string> = {
   product_ban: 'Stop selling or handing out the banned items',
   incentives: 'Grants, tax credits or purchasing preferences',
   organics_diversion: 'Divert organic waste',
+  sharing: 'Allow, license or fund shared cars, bikes and other products',
   waste_shipment: 'Conditions on shipping waste across borders',
   preemption: 'Limits on what local rules can require',
   chemical_restriction: 'Keep restricted substances out of the product',

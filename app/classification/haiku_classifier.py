@@ -19,8 +19,14 @@ HAIKU_MODEL = "claude-haiku-4-5-20251001"
 # EPR in the strict sense (e.g. CA SB-244 "Right to Repair Act").
 TRACKED_INSTRUMENTS = frozenset({
     "epr", "right_to_repair", "recycled_content", "deposit_return", "waste_shipment",
-    "product_ban", "disposal_ban",
+    "product_ban", "disposal_ban", "sharing",
 })
+# "sharing" (founder decision 2026-12-20) — laws that enable, regulate, fund or require the SHARED USE of
+# products instead of individual ownership: car-sharing (station-based, free-floating, peer-to-peer),
+# bike / e-scooter sharing schemes, tool and product lending libraries, product-as-a-service / leasing
+# models promoted for circular aims, sharing-economy promotion ordinances. It is the "Share" step of the
+# butterfly diagram, which had no source before this tag. Ride-hailing / taxi apps (TNCs) and short-term
+# home rentals stay OUT: they share a ride or a home, not a product whose production sharing avoids.
 # Bans count in scope on the tag alone (founder decision 2026-12-16): a ban decides what a producer may
 # sell into a market ("product_ban": single-use items, carry-out bags, foam foodware) or how a material
 # must be managed at end of life ("disposal_ban": landfill / incineration bans). It is circular-economy
@@ -160,7 +166,8 @@ Circular economy scope includes both the technical cycle (the above) and the bio
 bio-based / biomanufactured materials (biopolymers, bioplastics, compostable materials), regenerative \
 agriculture & soil health (healthy soils, cover crops, carbon farming, biochar), and organics recycling / \
 composting infrastructure (source-separated organics, anaerobic digestion, compost market development). \
-The inner loops between use and recycling are in scope in both cycles: REUSE, UPCYCLING and REPURPOSING of \
+The inner loops between use and recycling are in scope in both cycles: SHARING (shared use of products \
+instead of individual ownership), REUSE, UPCYCLING and REPURPOSING of \
 products and materials (including duties on retailers or institutions to repurpose packaging, and funding \
 for upcycling programs), and BY-PRODUCTS and CASCADING use — by-product status under waste law, animal \
 by-products and derived products not intended for human consumption, surplus-food donation and edible-food \
@@ -201,7 +208,7 @@ Return this exact JSON structure:
   "is_ce_relevant": <true or false>,
   "confidence": <float 0.0-1.0>,
   "material_categories": <list from: ["plastic_packaging","paper_packaging","glass","metals","electronics","batteries","paint","carpet","mattresses","tires","vehicles","construction","furniture","used_oil","pharmaceuticals","solar_panels","textiles","organics","biobased","agriculture","hazardous_materials","water","biodiversity","other"]>,
-  "instrument_types": <list of one or more from: "epr","right_to_repair","recycled_content","deposit_return","incentives","labeling","chemical_restriction","preemption","disposal_ban","product_ban","organics_diversion","waste_shipment","budget","other"; put the primary/most-central instrument FIRST. A law is often several at once (e.g. an EPR law with recycled-content + labeling mandates)>,
+  "instrument_types": <list of one or more from: "epr","right_to_repair","recycled_content","deposit_return","incentives","labeling","chemical_restriction","preemption","disposal_ban","product_ban","organics_diversion","waste_shipment","sharing","budget","other"; put the primary/most-central instrument FIRST. A law is often several at once (e.g. an EPR law with recycled-content + labeling mandates)>,
   "stance": <one of: "advances","weakens","neutral">,
   "urgency": <one of: "high","medium","low">,
   "reasoning": "<1 sentence max>",
@@ -310,6 +317,17 @@ import/export of new consumer goods, food / beverages, fuel, alcohol, animal fee
 commodities, which are out of scope regardless of any "import"/"export" wording. Nuclear / radioactive
 waste and medical-waste shipment stay OUT (their own segments) unless the measure also carries a
 circular mechanism (recycling / recovery / reuse / EPR).
+
+Sharing: a measure that enables, regulates, funds or requires the SHARED USE of products instead of
+individual ownership — car-sharing (station-based, free-floating or peer-to-peer car-sharing programs),
+bike, e-bike or e-scooter sharing schemes, tool / product lending libraries, product-as-a-service or
+leasing models promoted for circular aims, and ordinances or strategies promoting the sharing economy of
+goods. It includes parking, licensing, insurance, tax and procurement rules written specifically for
+these schemes. Set is_ce_relevant=true and put "sharing" in instrument_types (FIRST when sharing is the
+measure's subject; a funding lever also gets "incentives"); tag the material ("vehicles" for car-sharing,
+"other" for bikes / scooters / tools). OUT of scope: ride-hailing / taxi-app (transportation network
+company) regulation, short-term home or room rentals, general public-transport law, and traffic rules
+that only mention shared vehicles in passing.
 
 Water & biodiversity: two cross-cutting subjects, in scope ONLY through their circular-economy tie —
 NOT as general environmental law. Tag "water" for material LEAKAGE into or RECOVERY from waterways —

@@ -501,6 +501,11 @@ BR_CITIES_SEED: list[dict] = [
      "start": "Dispõe sobre", "end": "Este texto não substitui o original",
      "url": "https://legislacao.prefeitura.sp.gov.br/leis/lei-17261-de-13-de-janeiro-de-2020",
      "en": "São Paulo (city) Lei 17.261/2020: single-use plastic cups, plates and cutlery ban"},
+    # Sharing (in scope 2026-12-20). The city portal page (comp/?pId=19086) renders by script; CET-SP
+    # hosts the printed text.
+    {"id": "sp-decreto-57889-2017", "sub": "BR-SP-SAOPAULO", "kind": "pdf", "date": "2017-09-21",
+     "url": "https://www.cetsp.com.br/media/760981/decreto-n-57-889-de-21-de-setembro-de-2017.pdf",
+     "en": "São Paulo (city) Decreto 57.889/2017: shared bicycles on public roads (credentialed operators)"},
 ]
 
 

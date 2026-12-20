@@ -104,6 +104,7 @@ const INSTRUMENT_TERMS: { value: string | string[]; label: string; terms: string
   { value: 'preemption', label: 'Preemption', terms: ['preemption', 'preempt', 'preemptive'] },
   { value: 'product_ban', label: 'Product ban', terms: ['ban', 'bans', 'product ban', 'single-use ban', 'bag ban', 'plastic bag ban', 'foam ban', 'straw ban', 'sale ban'] },
   { value: 'disposal_ban', label: 'Disposal ban', terms: ['disposal ban', 'landfill ban', 'incineration ban'] },
+  { value: 'sharing', label: 'Sharing', terms: ['sharing', 'car sharing', 'car-sharing', 'carsharing', 'bike sharing', 'bike-sharing', 'bike share', 'scooter sharing', 'sharing economy', 'product as a service', 'product-as-a-service', 'tool library'] },
   { value: 'organics_diversion', label: 'Organics diversion', terms: ['organics diversion', 'food waste diversion', 'diversion'] },
   { value: 'waste_shipment', label: 'Waste shipment', terms: ['waste shipment', 'waste shipments', 'transboundary', 'transfrontier', 'basel', 'waste export', 'waste import', 'waste trade', 'scrap export'] },
 ];

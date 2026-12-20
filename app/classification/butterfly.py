@@ -20,7 +20,9 @@ Decisions baked in (Kenny, 2026-10-23; see docs/METHODOLOGY_CE_DIAGRAM_PLAN.md):
   * Farm-equipment right to repair is repair law (Maintain), not Farming; solar/wind "farms" are
     decommissioning law.
   * Waste-to-energy is the out-of-scope energy_recovery bucket, never a step.
-  * Share has no source: no sharing / product-as-a-service law was found in or out of scope.
+  * Share (2026-12-20): the `sharing` instrument (car / bike / scooter sharing, product libraries,
+    product-as-a-service) plus a keyword net. Before the tag existed the step read 0 — a pipeline gap,
+    since discovery never searched sharing terms and the scope prompt never named sharing.
   * Product manufacturer (`design`, added 2026-12-15): rules on how a product is designed. Placed by an
     eco-modulated fee or a digital product passport in the extraction, or by an ecodesign /
     repairability-index / recyclability-standard keyword. Before this the box was drawn with no count.
@@ -43,6 +45,7 @@ INSTRUMENT_STEPS: dict[str, frozenset[str]] = {
     "parts": frozenset({"chemical_restriction"}),
     "service": frozenset({"labeling"}),
     "compost": frozenset({"organics_diversion"}),
+    "share": frozenset({"sharing"}),
 }
 
 MATERIAL_STEPS: dict[str, frozenset[str]] = {
@@ -58,7 +61,10 @@ KEYWORD_STEPS: dict[str, re.Pattern] = {k: re.compile(v, re.I) for k, v in {
     "extract": r"bio-?based|biorefin|bioplastic|biopolymer|biochemical|biomanufactur|bio-?feedstock",
     "cascade": r"by-?products?\b|food (donation|rescue|recovery)|donated food|edible food|surplus food|animal feed|cascad",
     "refurb": r"refurbish|remanufactur|recondition|repurpos|upcycl|second[- ]life",
-    "share": r"shar(e|ing) (economy|platform|scheme)|product[- ]as[- ]a[- ]service|lending librar|tool librar",
+    # Not bare "sharing platform": Chinese EPR plans name the national credit-information sharing platform.
+    "share": r"\b(car|bike|bicycle|e-?bike|scooter|vehicle)[- ]?shar(e|ing)\b(?! of\b)|sharing economy|share economy|car club"
+             r"|product[- ]as[- ]a[- ]service|servit[iy][sz]ation|lending librar|tool librar|librar(y|ies) of things"
+             r"|autopartage|carsharing",
     "compost": r"compost|anaerobic digest|biomethane|food scraps?|organic waste",
     "design": r"eco-?design|écoconception|eco-?modulat|design for (recycl|repair|disassembl|reuse)"
               r"|recyclab(le|ility) (design|criteria|requirement|standard)|digital product passport"

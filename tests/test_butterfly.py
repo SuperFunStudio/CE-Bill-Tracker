@@ -68,3 +68,22 @@ def test_product_design_lands_on_manufacturer():
 def test_by_products_land_on_cascades():
     assert butterfly_steps(_bill(adjacency="by_products"))["cascade"] == "by_products"
     assert butterfly_steps(_bill(title="Tax credit for food donation"))["cascade"] == "keyword"
+
+
+def test_sharing_instrument_lands_on_share():
+    assert butterfly_steps(_bill(instrument_types=["sharing"])) == {"share": "instrument"}
+
+
+def test_share_keyword_names_the_scheme_not_any_sharing_platform():
+    car = _bill(title="Peer-to-Peer Car Sharing Program Act")
+    paas = _bill(ai_summary="Encourages product-as-a-service models and tool libraries.")
+    assert butterfly_steps(car).get("share") == "keyword"
+    assert butterfly_steps(paas).get("share") == "keyword"
+    # Chinese EPR plans name the national credit-information sharing platform; that is not sharing law.
+    credit = _bill(ai_summary="Violators are listed on the national credit information sharing platform.")
+    data = _bill(title="An Act concerning revenue sharing and data sharing agreements")
+    assert "share" not in butterfly_steps(credit)
+    assert "share" not in butterfly_steps(data)
+    # A modal-share target ("bicycle share of trips") is not bike-sharing.
+    modal = _bill(ai_summary="Sets a national target of a 9% bicycle share of trips by 2024.")
+    assert "share" not in butterfly_steps(modal)

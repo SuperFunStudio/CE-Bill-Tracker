@@ -6233,6 +6233,8 @@ SG_SEED_LAWS: list[dict] = [
     {"path": "SL/RSA2019-RG5", "en": "Resource Sustainability (In-store Collection of E-waste) Regulations 2021"},
     {"path": "SL/RSA2019-RG6", "en": "Resource Sustainability (E-waste Recyclers) Regulations 2021"},
     {"path": "SL/RSA2019-S291-2023", "en": "Resource Sustainability (Disposable Carrier Bag Charge) Regulations 2023"},
+    # Sharing (in scope 2026-12-20): licensing of shared bicycles, PMDs and other shared mobility devices.
+    {"path": "Act/SMECLA2020", "en": "Shared Mobility Enterprises (Control and Licensing) Act 2020"},
     {"path": "SL/RSA2019-S194-2024",
      "en": "Resource Sustainability (Food Waste Segregation, Treatment and Reporting) Regulations 2024"},
     {"path": "SL/RSA2019-S123-2026",

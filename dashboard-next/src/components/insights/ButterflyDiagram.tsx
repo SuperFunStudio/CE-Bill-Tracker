@@ -48,7 +48,7 @@ export const BUTTERFLY_NODES: NodeSpec[] = [
   { id: 'refurb', name: 'Refurbish / remanufacture', wing: 'tech', x: 1047.4, y: 314.7, r: 36, label: 'Refurbish /\nremanufacture', side: 'right', sub: 'repurpose · upcycle', icon: 'hammer' },
   { id: 'reuse', name: 'Reuse / redistribute', wing: 'tech', x: 971.9, y: 410.2, r: 38, label: 'Reuse /\nredistribute', side: 'right', sub: 'deposit-return', icon: 'repeat' },
   { id: 'maintain', name: 'Maintain / prolong', wing: 'tech', x: 817.7, y: 511.0, r: 40, label: 'Maintain /\nprolong', side: 'right', sub: 'right to repair', icon: 'wrench' },
-  { id: 'share', name: 'Share', wing: 'tech', x: 860, y: 352, r: 26, label: 'Share', side: 'above', icon: 'share-2', noSource: true },
+  { id: 'share', name: 'Share', wing: 'tech', x: 860, y: 352, r: 26, label: 'Share', side: 'above', icon: 'share-2' },
   { id: 'collect', name: 'Collection · EPR take-back', wing: 'tech', x: 714, y: 630, r: 44, label: 'Collection', side: 'right', sub: 'EPR take-back', icon: 'truck' },
   { id: 'leak', name: 'Minimize leakage', wing: 'tech', x: 650, y: 712, r: 30, label: 'Minimize leakage', side: 'right', sub: 'disposal bans', icon: 'trash-2' },
   { id: 'farm', name: 'Farming / collection', wing: 'bio', x: 343.5, y: 103.1, r: 36, label: 'Farming /\ncollection', side: 'above', icon: 'wheat' },

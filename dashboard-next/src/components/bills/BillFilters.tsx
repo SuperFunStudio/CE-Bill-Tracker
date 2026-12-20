@@ -87,7 +87,7 @@ const STATUSES = [
 // (see TRACKED_INSTRUMENTS) surfaced for the e-scrap recovery customer; its rows also carry
 // adjacency='transboundary' for provenance.
 const INSTRUMENT_TYPES = ['epr', 'deposit_return', 'right_to_repair', 'recycled_content',
-  'incentives', 'labeling', 'preemption', 'product_ban', 'disposal_ban', 'organics_diversion', 'waste_shipment', 'other'];
+  'incentives', 'labeling', 'preemption', 'product_ban', 'disposal_ban', 'organics_diversion', 'waste_shipment', 'sharing', 'other'];
 // Values must match the material categories in data/seed/epr_keywords.json.
 // biobased / agriculture are the biological cycle of the circular economy (bio-based materials,
 // regenerative ag & soil health); composting/organics-recycling bills tag "organics". These live

@@ -5,5 +5,21 @@
   "from": [
    "bags"
   ]
+ },
+ {
+  "id": "BOE-A-2025-24545",
+  "en": "Ley 9/2025 de Movilidad Sostenible (shared mobility: carsharing, motosharing, shared bikes)",
+  "date": "2025-12-03",
+  "from": [
+   "sharing-scope-2026-12-20"
+  ]
+ },
+ {
+  "id": "BOE-A-2021-8447",
+  "en": "Ley 7/2021 de cambio climático y transición energética (art. 14.3.f shared electric mobility)",
+  "date": "2021-05-20",
+  "from": [
+   "sharing-scope-2026-12-20"
+  ]
  }
 ]

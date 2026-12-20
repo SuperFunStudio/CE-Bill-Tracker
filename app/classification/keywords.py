@@ -114,6 +114,10 @@ class KeywordFilter:
             # which carry "import"/"export" but no waste context — do NOT match. See the classifier's
             # "Waste shipment / transboundary movement" boundary. Requested by the e-scrap customer.
             "transboundary_and_waste_shipment_keywords",
+            # Sharing (founder decision 2026-12-20): car / bike / scooter sharing, peer-to-peer
+            # car-sharing programs, product libraries, product-as-a-service. Multi-word phrases only;
+            # bare "sharing" would pass data-sharing and revenue-sharing bills.
+            "sharing_keywords",
         ]
         self._tier2 = self._compile([term for k in tier2_keys for term in kw[k]])
 

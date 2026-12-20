@@ -110,7 +110,10 @@ gcloud logging metrics create sec_auth_failures --project=ce-bill-tracker --desc
 gcloud logging metrics create sec_webhook_forgery --project=ce-bill-tracker --description="Bad webhook signatures" --log-filter="resource.type=\"cloud_run_revision\" resource.labels.service_name=\"signalscout-api\" (jsonPayload.message=\"stripe_webhook_bad_signature\" OR jsonPayload.message=\"cl_webhook_invalid_signature\")"
 ```
 ```
-gcloud logging metrics create sec_sensitive_probe --project=ce-bill-tracker --description="Anon hits on /pipeline or /admin" --log-filter="resource.type=\"cloud_run_revision\" resource.labels.service_name=\"signalscout-api\" jsonPayload.message=\"http_request\" jsonPayload.path=~\"^/(pipeline|admin)\" (jsonPayload.status=401 OR jsonPayload.status=403)"
+gcloud logging metrics create sec_sensitive_probe --project=ce-bill-tracker --description="Anon hits on /pipeline or /admin" --log-filter="resource.type=\"cloud_run_revision\" resource.labels.service_name=\"signalscout-api\" jsonPayload.message=\"http_request\" jsonPayload.path=~\"^/(pipeline|admin|research/admin)\" (jsonPayload.status=401 OR jsonPayload.status=403)"
+```
+```
+gcloud logging metrics create sec_sensitive_5xx --project=ce-bill-tracker --description="5xx on /pipeline, /admin or /research/admin" --log-filter="resource.type=\"cloud_run_revision\" resource.labels.service_name=\"signalscout-api\" jsonPayload.message=\"http_request\" jsonPayload.path=~\"^/(pipeline|admin|research/admin)\" jsonPayload.status>=500"
 ```
 
 ### 3c. Alert policies
@@ -122,7 +125,8 @@ starting thresholds (tune after a week of baseline):
 | metric | condition | rationale |
 |--------|-----------|-----------|
 | `sec_webhook_forgery` | **any** > 0 in 5 min | should never be non-zero; forged webhooks = attack |
-| `sec_sensitive_probe` | > 0 in 5 min | nobody should hit /pipeline or /admin unauth'd |
+| `sec_sensitive_probe` | > 100 in 1 hour | blocked hits are routine: scanners walk every route. Alert only on sustained volume (was > 0 in 5 min until 2026-12-20; it paged on every scan) |
+| `sec_sensitive_5xx` | **any** > 0 in 5 min | an error inside an auth-gated handler can mean the auth layer or an admin job broke |
 | `sec_ratelimit_429` | > 50 in 5 min | someone is hammering past the limiter |
 | `sec_auth_failures` | > 30 in 5 min | credential spraying |
 | `sec_client_errors` | > 200 in 5 min | broad enumeration/scanning |

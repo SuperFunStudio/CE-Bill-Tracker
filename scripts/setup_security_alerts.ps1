@@ -60,19 +60,20 @@ Set-Metric "sec_server_errors"   "5xx server errors"                      "$base
 Set-Metric "sec_client_errors"   "4xx client errors (enumeration signal)" "$base jsonPayload.message=""http_request"" jsonPayload.status>=400 jsonPayload.status<500"
 Set-Metric "sec_auth_failures"   "Invalid Firebase tokens"                "$base jsonPayload.message=""firebase_token_invalid"""
 Set-Metric "sec_webhook_forgery" "Bad webhook signatures"                 "$base (jsonPayload.message=""stripe_webhook_bad_signature"" OR jsonPayload.message=""cl_webhook_invalid_signature"")"
-Set-Metric "sec_sensitive_probe" "Anon hits on /pipeline or /admin"       "$base jsonPayload.message=""http_request"" jsonPayload.path=~""^/(pipeline|admin)"" (jsonPayload.status=401 OR jsonPayload.status=403)"
+Set-Metric "sec_sensitive_probe" "Anon hits on /pipeline or /admin"       "$base jsonPayload.message=""http_request"" jsonPayload.path=~""^/(pipeline|admin|research/admin)"" (jsonPayload.status=401 OR jsonPayload.status=403)"
+Set-Metric "sec_sensitive_5xx"   "5xx on /pipeline, /admin or /research/admin" "$base jsonPayload.message=""http_request"" jsonPayload.path=~""^/(pipeline|admin|research/admin)"" jsonPayload.status>=500"
 
 # --- alert policies (JSON written to file, applied with --policy-from-file) ---
 # NOTE: monitoring *policies* live only under the `alpha` track (unlike `channels`, which is in `beta`).
 $existingPolicies = gcloud alpha monitoring policies list --project=$Project --format='value(displayName)' 2>$null
 
 function Set-Policy {
-  param([string]$Metric, [string]$Display, [int]$Threshold)
+  param([string]$Metric, [string]$Display, [int]$Threshold, [string]$Window = "300s")
   if ($existingPolicies -contains $Display) {
     Write-Host "policy '$Display' exists - skipping"
     return
   }
-  Write-Host "creating policy '$Display' (threshold $Threshold / 5min)"
+  Write-Host "creating policy '$Display' (threshold $Threshold / $Window)"
   $file = Join-Path $tmp ($Metric + "_policy.json")
   $policy = @{
     displayName = $Display
@@ -85,7 +86,7 @@ function Set-Policy {
         thresholdValue = $Threshold
         duration       = "0s"
         trigger        = @{ count = 1 }
-        aggregations   = @(@{ alignmentPeriod = "300s"; perSeriesAligner = "ALIGN_SUM" })
+        aggregations   = @(@{ alignmentPeriod = $Window; perSeriesAligner = "ALIGN_SUM" })
       }
     })
     alertStrategy        = @{ autoClose = "3600s" }
@@ -98,7 +99,9 @@ function Set-Policy {
 }
 
 Set-Policy "sec_webhook_forgery" "SEC: webhook forgery attempt"        0
-Set-Policy "sec_sensitive_probe" "SEC: anon probe on /pipeline|/admin" 0
+# Blocked (401/403) hits on protected routes are routine scanner noise; alert only on sustained volume.
+Set-Policy "sec_sensitive_probe" "SEC: sustained probing on /pipeline|/admin (>100/hr)" 100 "3600s"
+Set-Policy "sec_sensitive_5xx"   "SEC: server error on /pipeline|/admin" 0
 Set-Policy "sec_ratelimit_429"   "SEC: rate-limit flood"               50
 Set-Policy "sec_auth_failures"   "SEC: credential spraying"            30
 Set-Policy "sec_client_errors"   "SEC: enumeration / scanning"         200

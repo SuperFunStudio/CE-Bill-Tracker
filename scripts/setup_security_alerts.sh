@@ -42,16 +42,17 @@ metric sec_server_errors   "5xx server errors"                      "$BASE jsonP
 metric sec_client_errors   "4xx client errors (enumeration signal)" "$BASE jsonPayload.message=\"http_request\" jsonPayload.status>=400 jsonPayload.status<500"
 metric sec_auth_failures   "Invalid Firebase tokens"                "$BASE jsonPayload.message=\"firebase_token_invalid\""
 metric sec_webhook_forgery "Bad webhook signatures"                 "$BASE (jsonPayload.message=\"stripe_webhook_bad_signature\" OR jsonPayload.message=\"cl_webhook_invalid_signature\")"
-metric sec_sensitive_probe "Anon hits on /pipeline or /admin"       "$BASE jsonPayload.message=\"http_request\" jsonPayload.path=~\"^/(pipeline|admin)\" (jsonPayload.status=401 OR jsonPayload.status=403)"
+metric sec_sensitive_probe "Anon hits on /pipeline or /admin"       "$BASE jsonPayload.message=\"http_request\" jsonPayload.path=~\"^/(pipeline|admin|research/admin)\" (jsonPayload.status=401 OR jsonPayload.status=403)"
+metric sec_sensitive_5xx   "5xx on /pipeline, /admin or /research/admin" "$BASE jsonPayload.message=\"http_request\" jsonPayload.path=~\"^/(pipeline|admin|research/admin)\" jsonPayload.status>=500"
 
-# policy  metric-name  display  threshold-per-5min
+# policy  metric-name  display  threshold  [window, default 300s]
 policy() {
-  local mname="$1" display="$2" threshold="$3"
+  local mname="$1" display="$2" threshold="$3" window="${4:-300s}"
   if gcloud alpha monitoring policies list --project="$PROJECT" --filter="displayName=\"$display\"" --format="value(name)" 2>/dev/null | grep -q .; then
     echo "policy '$display' exists — skipping"
     return
   fi
-  echo "creating policy '$display' (threshold $threshold / 5min)"
+  echo "creating policy '$display' (threshold $threshold / $window)"
   local tmp; tmp="$(mktemp)"
   cat > "$tmp" <<JSON
 {
@@ -65,7 +66,7 @@ policy() {
       "thresholdValue": $threshold,
       "duration": "0s",
       "trigger": {"count": 1},
-      "aggregations": [{"alignmentPeriod": "300s", "perSeriesAligner": "ALIGN_SUM"}]
+      "aggregations": [{"alignmentPeriod": "$window", "perSeriesAligner": "ALIGN_SUM"}]
     }
   }],
   "alertStrategy": {"autoClose": "3600s"},
@@ -77,7 +78,9 @@ JSON
 }
 
 policy sec_webhook_forgery "SEC: webhook forgery attempt"       0
-policy sec_sensitive_probe "SEC: anon probe on /pipeline|/admin" 0
+# Blocked (401/403) hits on protected routes are routine scanner noise; alert only on sustained volume.
+policy sec_sensitive_probe "SEC: sustained probing on /pipeline|/admin (>100/hr)" 100 3600s
+policy sec_sensitive_5xx   "SEC: server error on /pipeline|/admin" 0
 policy sec_ratelimit_429   "SEC: rate-limit flood"              50
 policy sec_auth_failures   "SEC: credential spraying"           30
 policy sec_client_errors   "SEC: enumeration / scanning"       200

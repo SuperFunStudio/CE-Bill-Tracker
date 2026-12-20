@@ -104,7 +104,7 @@ export function DeadlineModal({
     >
       <div className="absolute inset-0 bg-black/60" />
       <div
-        className="relative z-10 w-full md:w-[480px] md:max-w-[40vw] max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-lg md:mt-16"
+        className="relative z-10 w-full md:w-[560px] md:max-w-[85vw] lg:w-[50vw] lg:max-w-none max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-lg md:mt-16"
         onClick={e => e.stopPropagation()}
       >
         {bill ? (

@@ -6,7 +6,7 @@ import { billStage, cleanValue, deadlineTypeLabel, pairText } from '@/lib/billCo
 
 /**
  * The extracted compliance content for a bill, as one key-value list (Applies to · Products ·
- * Obligations · Exemptions · Deadlines · Fees · Enforcement · Preemption), then the structured
+ * Obligations · Exemptions · Deadlines · Reporting · Fees · Enforcement · Preemption), then the structured
  * compliance dimensions. Pure/props-only and hook-free, so it renders identically in the client-side
  * BillDetailPanel and in the statically-exported /bill/[id]/[slug] page.
  *
@@ -33,6 +33,7 @@ export function BillComplianceLayers({
   const fees = cd.fees ? pairText(cd.fees.structure?.replace(/_/g, ' '), cd.fees.details) : null;
   const enforcement = cd.enforcement ? pairText(cd.enforcement.agency, cd.enforcement.penalties) : null;
   const preemption = cleanValue(cd.preemption_notes);
+  const reporting = reportingText(cd);
   const dimensions = presentDimensions(cd);
 
   const rows: { label: string; body: ReactNode }[] = [];
@@ -61,6 +62,7 @@ export function BillComplianceLayers({
       ),
     });
   }
+  if (reporting) rows.push({ label: proposed ? 'Proposed reporting' : 'Reporting', body: reporting });
   if (fees) rows.push({ label: 'Fees', body: <Pair p={fees} capitalize /> });
   if (enforcement) rows.push({ label: 'Enforcement', body: <Pair p={enforcement} /> });
   if (preemption) rows.push({ label: 'Preemption', body: preemption });
@@ -101,6 +103,18 @@ export function BillComplianceLayers({
       )}
     </>
   );
+}
+
+/**
+ * The reporting duty, or null when the measure sets none. The extractor writes absence as a sentence
+ * ("Not specified in this measure.", "No periodic reporting obligations specified"), which the generic
+ * cleanValue doesn't catch, and the backfill's reporting.what tag says so outright.
+ */
+const NO_REPORTING = /^\s*(not (specified|stated|explicitly|addressed|detailed)|none specified|no (periodic |specific |explicit )?reporting)/i;
+function reportingText(cd: ComplianceDetails): string | null {
+  if (cd.reporting?.what === 'none') return null;
+  const t = cleanValue(cd.reporting_requirements);
+  return t && !NO_REPORTING.test(t) ? t : null;
 }
 
 function Bullets({ items }: { items: string[] }) {

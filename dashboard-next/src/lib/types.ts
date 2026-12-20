@@ -58,6 +58,8 @@ export interface ComplianceDetails {
   effective_date?: string;
   compliance_date?: string;
   reporting_requirements?: string;
+  /** What the measure makes anyone report, and who (scripts/backfill_reporting_requirements.py). */
+  reporting?: { what?: 'results' | 'inputs' | 'admin' | 'none'; reporter?: string };
   extraction_version?: number;
   // v2+ structured dimensions (see scripts/extract_dimensions.py / sonnet_extractor.py).
   eco_modulation?: EcoModulation;

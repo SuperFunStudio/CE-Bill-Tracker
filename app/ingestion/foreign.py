@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import asyncio
 import datetime
+import functools
 import html
 import io
 import json
@@ -4681,6 +4682,47 @@ class AustraliaWaClient(ForeignSourceClient):
 FAOLEX_DOC = "https://faolex.fao.org/docs/pdf/{prefix}{id}.pdf"
 FAOLEX_PAGE = "https://www.fao.org/faolex/results/details/en/c/LEX-FAOC{id}/"
 
+
+def faolex_record_id(source_id: str) -> str:
+    """FAOLEX's own record number, zero-padded to six digits as its site expects: LEX-FAOC73966 is
+    "Document not found", LEX-FAOC073966 resolves. Non-numeric ids pass through unchanged."""
+    return source_id.zfill(6) if source_id.isdigit() else source_id
+
+
+def faolex_page(source_id: str) -> str:
+    """The human-facing FAOLEX record page for a seed id."""
+    return FAOLEX_PAGE.format(id=faolex_record_id(source_id))
+
+
+@functools.lru_cache(maxsize=1)
+def _faolex_dates() -> dict[str, dict]:
+    path = EXTRA_SEEDS_DIR / "faolex_dates.json"
+    if not path.exists():
+        return {}
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        log.warning("faolex_dates_unreadable", error=str(e))
+        return {}
+    return {str(k).lstrip("0"): v for k, v in rows.items() if isinstance(v, dict)}
+
+
+def faolex_record_date(source_id: str) -> "datetime.date | None":
+    """The "Date of text" FAOLEX shows on the law's record page, from data/foreign_seeds/faolex_dates.json.
+
+    FAOLEX's record page is client-rendered behind a bot check and its data API needs a key, so these
+    dates are read in a browser at seeding time and stored here (scripts/faolex_seed_dates.py lists the
+    seeds still missing one and merges a browser pass in). A date FAOLEX marks "estimated" comes back as
+    Jan 1 of its year, the year-only convention Bill.date_precision reads.
+    """
+    rec = _faolex_dates().get(source_id.lstrip("0")) if source_id.isdigit() else None
+    if not rec:
+        return None
+    d = _iso_to_date(rec.get("date"))
+    if d and rec.get("estimated"):
+        return datetime.date(d.year, 1, 1)
+    return d
+
 # Text-layer sanity for FAOLEX PDFs. Some older PDFs extract as glyph ids ("52/10/12/60/...") or as a
 # legacy national font decoded into Latin lookalikes ("TOU nepf Karn8toewc" for Greek). Both pass the
 # length check, so without this they would be classified on garbage (paid, and usually ruled out of
@@ -4978,7 +5020,17 @@ class FaolexSeedClient(ForeignSourceClient):
             return None
 
         # Prefer the human-facing FAOLEX record page; a mirror-only seed points source_url at its `url`.
-        source_url = seed.get("page") or (url if seed.get("url") else FAOLEX_PAGE.format(id=source_id))
+        source_url = seed.get("page") or (url if seed.get("url") else faolex_page(source_id))
+        # The seed's own date (a gazette date, set by hand) wins; else the record's "Date of text" from
+        # faolex_dates.json; else ForeignLaw derives a year from the label. Say so when none of the three
+        # has one, so an undated law shows up at ingest instead of months later on a year chart.
+        status_date = _iso_to_date(seed.get("date")) or faolex_record_date(source_id)
+        if status_date is None:
+            from app.ingestion.law_dates import derive_status_date
+            if derive_status_date(source_id, english_label) is None:
+                log.warning("faolex_undated", region=self.region, id=source_id, page=faolex_page(source_id),
+                            hint="add its Date of text to data/foreign_seeds/faolex_dates.json "
+                                 "(scripts/faolex_seed_dates.py)")
         return ForeignLaw(
             source_id=source_id,
             region=self.region,
@@ -4987,7 +5039,7 @@ class FaolexSeedClient(ForeignSourceClient):
             full_text=full_text,
             source_url=source_url,
             english_label=english_label,
-            status_date=_iso_to_date(seed.get("date")),  # gazette date (seed), else year via the label
+            status_date=status_date,
             subnational=seed.get("sub"),  # a state or provincial law among national seeds ("PK-SD")
         )
 
@@ -6521,6 +6573,31 @@ FAOLEX_STANDALONE_PREFIX: dict[str, str] = {
 for _cc, _prefix in FAOLEX_STANDALONE_PREFIX.items():
     FOREIGN_CLIENTS.setdefault(_cc, type(f"{_cc}FaolexClient", (FaolexSeedClient,), {
         "region": _cc, "prefix": _prefix, "seeds": [], "__doc__": "FAOLEX seed client (adapter backlog)."}))
+
+
+def faolex_seeds() -> list[tuple[str, dict]]:
+    """(registry key, seed) for every seed a FAOLEX record client ingests: its in-code seeds plus
+    data/foreign_seeds/<key>.json, the two lists sync_foreign merges. Portal, city and state clients that
+    subclass FaolexSeedClient only for its fetch helpers (source != "faolex") are left out."""
+    out = []
+    for key, cls in FOREIGN_CLIENTS.items():
+        if not (isinstance(cls, type) and issubclass(cls, FaolexSeedClient)) or cls.source != "faolex" \
+                or cls.fetch is not FaolexSeedClient.fetch:
+            continue
+        seen: set[str] = set()
+        for seed in [*cls.seeds, *extra_seeds(key)]:
+            if seed["id"] not in seen:
+                seen.add(seed["id"])
+                out.append((key, seed))
+    return out
+
+
+def faolex_seed_date(seed: dict) -> "datetime.date | None":
+    """The date a FAOLEX seed would land with: its own date, the record's Date of text, or a year
+    derived from the id/label. None means the law would be stored undated."""
+    from app.ingestion.law_dates import derive_status_date
+    return (_iso_to_date(seed.get("date")) or faolex_record_date(seed["id"])
+            or derive_status_date(seed["id"], seed.get("en")))
 
 
 # Outcomes a tracked bill can't move on from, so the tracks_status refresh stops re-fetching it.

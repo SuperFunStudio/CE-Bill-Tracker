@@ -247,6 +247,16 @@ async def main():
     if args.write:
         print(f"\nSaved {saved} seeds to {F.EXTRA_SEEDS_DIR.relative_to(ROOT)}/. Ingest with "
               f"scripts/ingest_foreign.py --region <KEY> --only-new.")
+        # A FAOLEX seed with no date of its own, no record date and no year in its label lands undated.
+        baseline_file = F.EXTRA_SEEDS_DIR / "faolex_undated_baseline.json"
+        baseline = set(json.loads(baseline_file.read_text(encoding="utf-8"))) if baseline_file.exists() else set()
+        F._faolex_dates.cache_clear()
+        undated = sorted({s["id"] for _, s in F.faolex_seeds()
+                          if F.faolex_seed_date(s) is None and s["id"] not in baseline})
+        if undated:
+            print(f"\n{len(undated)} FAOLEX seeds have no date yet and would land undated: {undated[:10]}"
+                  f"{' ...' if len(undated) > 10 else ''}\nRead their Date of text before ingesting: "
+                  f"scripts/faolex_seed_dates.py todo --new-only (tests fail until they're dated).")
 
 
 if __name__ == "__main__":

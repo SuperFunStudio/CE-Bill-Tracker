@@ -55,6 +55,8 @@ MATERIALS_BY_DIVE = {"cups": ["plastic_packaging", "paper_packaging"],
                      "bags": ["plastic_packaging", "paper_packaging"],
                      "transit": ["plastic_packaging", "paper_packaging", "metals"],
                      "electronics": ["electronics"],
+                     "batteries": ["batteries"],
+                     "mattresses": ["mattresses"],
                      "wraps_dips": ["plastic_packaging", "paper_packaging", "metals"]}
 TODAY = datetime.date.today()
 

@@ -59,6 +59,9 @@ KNOWN: dict[tuple[str, str], str] = {
     # LOM 2019-1428: created Code des transports L1231-17 (permits for free-floating shared bikes,
     # scooters and cars) and the "usage partagé de véhicules" section L1231-14 to L1231-18.
     ("FR", "JORFTEXT000039666574"): "Loi d'orientation des mobilités: free-floating sharing permits",
+    # Judged out as transport / licensing law at ingest on 2026-12-20, before the prompt said otherwise.
+    ("SG", "Act/SMECLA2020"): "Shared Mobility Enterprises (Control and Licensing) Act 2020",
+    ("UK", "uksi/2020/663"): "Electric Scooter Trials regulations: rental e-scooter schemes",
 }
 
 SQL_TERMS = ("(car|bike|bicycle|scooter|vehicle)[- ]?shar|sharing economy|share economy|car club"

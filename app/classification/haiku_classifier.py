@@ -323,7 +323,9 @@ individual ownership — car-sharing (station-based, free-floating or peer-to-pe
 bike, e-bike or e-scooter sharing schemes, tool / product lending libraries, product-as-a-service or
 leasing models promoted for circular aims, and ordinances or strategies promoting the sharing economy of
 goods. It includes parking, licensing, insurance, tax and procurement rules written specifically for
-these schemes. Set is_ce_relevant=true and put "sharing" in instrument_types (FIRST when sharing is the
+these schemes, and it holds even when the measure reads as transport, traffic or licensing law: a
+car-sharing act, a shared-bicycle or shared-mobility licensing act, or a rental e-scooter trial order is
+in scope, because sharing a vehicle replaces vehicles that would otherwise be made and owned. Set is_ce_relevant=true and put "sharing" in instrument_types (FIRST when sharing is the
 measure's subject; a funding lever also gets "incentives"); tag the material ("vehicles" for car-sharing,
 "other" for bikes / scooters / tools). OUT of scope: ride-hailing / taxi-app (transportation network
 company) regulation, short-term home or room rentals, general public-transport law, and traffic rules

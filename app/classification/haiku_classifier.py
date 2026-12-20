@@ -331,6 +331,19 @@ measure's subject; a funding lever also gets "incentives"); tag the material ("v
 company) regulation, short-term home or room rentals, general public-transport law, and traffic rules
 that only mention shared vehicles in passing.
 
+Ecodesign implementing measures (founder decision 2026-12-20): an ecodesign / energy-related-products
+regulation for a product group is in scope when it sets RESOURCE-EFFICIENCY requirements — spare-part
+availability, repair and maintenance information for repairers, removability or replaceability of parts
+or batteries, dismantling for recycling, recyclability or recycled-content information. Put
+"right_to_repair" in instrument_types when it sets spare-part or repair duties. A regulation that sets
+ONLY energy-efficiency, standby or emission limits is out of scope (is_ce_relevant=false).
+
+Landfill and disposal taxes (founder decision 2026-12-20): a tax or levy charged per tonne of waste sent
+to landfill or disposal (landfill tax, landfill levy, waste disposal levy, landfill disposals tax) is a
+financial disincentive in scope: set is_ce_relevant=true and put "incentives" in instrument_types. This
+covers the principal act or regulations and the orders that set the rates; commencement orders,
+administration, records and collection-procedure regulations stay out.
+
 Water & biodiversity: two cross-cutting subjects, in scope ONLY through their circular-economy tie —
 NOT as general environmental law. Tag "water" for material LEAKAGE into or RECOVERY from waterways —
 microplastics / microfibers, marine litter & plastic pollution in waterways, biosolids / sewage-sludge

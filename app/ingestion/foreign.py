@@ -4246,6 +4246,8 @@ class CanadaManitobaClient(ForeignSourceClient):
 CA_QC_BASE = "https://www.legisquebec.gouv.qc.ca/en/document"
 CA_QC_SEED: list[dict] = [
     {"id": "cs/Q-2", "en": "Environment Quality Act (Québec)"},
+    # s. 227.0.4 bans trading in goods with planned obsolescence; Bill 29 (2023) also added repair duties.
+    {"id": "cs/P-40.1", "en": "Consumer Protection Act (Québec)"},
     {"id": "cr/Q-2, r. 40.1", "en": "Regulation respecting the recovery and reclamation of products by enterprises"},
     {"id": "cr/Q-2, r. 46.01", "en": "Regulation respecting a system of selective collection of certain "
                                      "residual materials (Québec packaging EPR, modernized curbside system)"},

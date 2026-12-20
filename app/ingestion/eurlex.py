@@ -78,6 +78,15 @@ SEED_ACTS: list[dict] = [
     {"celex": "32000L0053", "name": "End-of-Life Vehicles Directive (ELV)", "material": "vehicles"},
     {"celex": "32008L0098", "name": "Waste Framework Directive", "material": "waste"},
     {"celex": "32024R1781", "name": "Ecodesign for Sustainable Products Regulation (ESPR)", "material": "multi"},
+    # The 2019 ecodesign package: the first EU repair / spare-part / dismantling duties (in scope 2026-12-20).
+    {"celex": "32019R2019", "name": "Ecodesign requirements for refrigerating appliances", "material": "electronics"},
+    {"celex": "32019R2020", "name": "Ecodesign requirements for light sources and separate control gears", "material": "electronics"},
+    {"celex": "32019R2021", "name": "Ecodesign requirements for electronic displays", "material": "electronics"},
+    {"celex": "32019R2022", "name": "Ecodesign requirements for household dishwashers", "material": "electronics"},
+    {"celex": "32019R2023", "name": "Ecodesign requirements for household washing machines and washer-dryers", "material": "electronics"},
+    {"celex": "32019R2024", "name": "Ecodesign requirements for refrigerating appliances with a direct sales function", "material": "electronics"},
+    {"celex": "32019R0424", "name": "Ecodesign requirements for servers and data storage products", "material": "electronics"},
+    {"celex": "32019R1784", "name": "Ecodesign requirements for welding equipment", "material": "electronics"},
     {"celex": "32024R3110", "name": "Construction Products Regulation (CPR)", "material": "construction"},
 ]
 

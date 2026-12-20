@@ -128,3 +128,26 @@ app.include_router(evaluate.router)
 app.include_router(scope.router)
 app.include_router(jurisdictions.router)
 app.include_router(estimates.router)
+
+
+# Keep operator-only routes out of the public OpenAPI schema (/openapi.json, /docs). Scanners read the
+# schema and then try every route it lists, which fired the sec_sensitive_probe alert for nothing.
+# The routes still work and are still auth-gated; they are just no longer advertised.
+_HIDDEN_ROUTE_PREFIXES = ("/admin", "/pipeline", "/research/admin")
+
+
+def _public_openapi():
+    if app.openapi_schema:
+        return app.openapi_schema
+    from fastapi.openapi.utils import get_openapi
+
+    schema = get_openapi(title=app.title, version=app.version, description=app.description, routes=app.routes)
+    schema["paths"] = {
+        path: ops for path, ops in schema.get("paths", {}).items()
+        if not path.startswith(_HIDDEN_ROUTE_PREFIXES)
+    }
+    app.openapi_schema = schema
+    return schema
+
+
+app.openapi = _public_openapi

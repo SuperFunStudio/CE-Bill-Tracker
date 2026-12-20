@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import HomePage from '../page';
+import HomePage from '../HomePage';
 
 // /explore — the bill explorer on its own (doors layout). Once a reader has a scope, "/" forwards to
 // their dashboard, so Explore needs an address of its own. Same component as the home page, which

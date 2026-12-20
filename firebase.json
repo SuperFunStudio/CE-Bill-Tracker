@@ -20,6 +20,12 @@
           "type": 301
         }
       ],
+      "rewrites": [
+        {
+          "source": "/bill/**",
+          "destination": "/bill/index.html"
+        }
+      ],
       "headers": [
         {
           "source": "**",
@@ -102,6 +108,12 @@
           "source": "/pricing/",
           "destination": "/work-with-us/",
           "type": 301
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "/bill/**",
+          "destination": "/bill/index.html"
         }
       ],
       "headers": [

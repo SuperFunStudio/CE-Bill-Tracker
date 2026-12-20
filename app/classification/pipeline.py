@@ -25,6 +25,7 @@ _TEXT_MISMATCH_RE = re.compile(
 )
 from app.config import settings
 from app.ingestion.docket import is_docket_shell
+from app.ingestion.fold import is_folded
 from app.ingestion.law_dates import ensure_status_date
 from app.models import (
     Bill,
@@ -108,9 +109,11 @@ class ClassificationPipeline:
         # `candidates` rather than demoted after classification, so it never costs a Haiku call and
         # the loop below marks it not-relevant through the ordinary non-candidate path. Ingest already
         # refuses to store new ones; this is what keeps a reclassify from re-promoting those on disk.
+        # Same for a row folded into another as its duplicate (app/ingestion/fold.py): the keeper holds the law.
         candidates = [
             b for b in candidates
             if not is_docket_shell(b.state, b.bill_number, b.last_action_date)
+            and not is_folded(b.compliance_details)
         ]
         result.passed_keyword = len(candidates)
         log.info(

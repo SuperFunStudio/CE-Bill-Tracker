@@ -49,6 +49,29 @@ def test_remanufacturing_needs_a_quote_that_names_it():
     assert remanufacturing_evidence(targets_only) is None
 
 
+def test_plain_reuse_wording_is_not_refurbishing():
+    # Waste-hierarchy definitions in ELV / WEEE law say "re-use" or "preparing for re-use" in every language.
+    for quote in ("'re-use' means any operation by which components are used again",
+                  "preparing for re-use of waste electrical equipment",
+                  "Vorbereitung zur Wiederverwendung", "reutilización de envases", "再使用"):
+        assert remanufacturing_evidence({"remanufacturing": {"status": "present", "source_excerpt": quote}}) is None
+    for quote in ("remanufactured parts", "produits reconditionnés", "再製造部品"):
+        assert remanufacturing_evidence({"remanufacturing": {"status": "present", "source_excerpt": quote}})
+
+
+def test_passport_counts_only_when_required():
+    required = {"digital_product_passport": {"status": "present", "dpp_required": True}}
+    manifest = {"digital_product_passport": {"status": "present", "dpp_required": False,
+                                             "source_excerpt": "electronic waste transfer note"}}
+    assert butterfly_steps(_bill(compliance_details=required))["design"] == "extraction"
+    assert "design" not in butterfly_steps(_bill(compliance_details=manifest))
+
+
+def test_compostable_items_are_not_composting_law():
+    assert "compost" not in butterfly_steps(_bill(title="Checkout bag ban; compostable bags allowed"))
+    assert butterfly_steps(_bill(title="Mandatory commercial composting"))["compost"] == "keyword"
+
+
 def test_farm_equipment_repair_is_not_farming():
     steps = butterfly_steps(_bill(title="Right to Repair Farm Equipment", instrument_types=["right_to_repair"]))
     assert "farm" not in steps and steps["maintain"] == "instrument"
@@ -59,7 +82,7 @@ def test_farm_equipment_repair_is_not_farming():
 def test_product_design_lands_on_manufacturer():
     eco = {"eco_modulation": {"status": "present", "criteria": ["recyclability"]}}
     assert butterfly_steps(_bill(compliance_details=eco))["design"] == "extraction"
-    dpp = {"digital_product_passport": {"status": "present"}}
+    dpp = {"digital_product_passport": {"status": "present", "dpp_required": True}}
     assert butterfly_steps(_bill(compliance_details=dpp))["design"] == "extraction"
     assert butterfly_steps(_bill(title="Décret 2020-1757 — indice de réparabilité"))["design"] == "keyword"
     assert "design" not in butterfly_steps(_bill(compliance_details={"eco_modulation": {"status": "absent"}}))

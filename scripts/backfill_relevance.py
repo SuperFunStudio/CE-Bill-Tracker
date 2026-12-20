@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from app.classification.haiku_classifier import TRACKED_INSTRUMENTS  # noqa: E402
 from app.ingestion.docket import DOCKET_PREFIXES  # noqa: E402
+from app.ingestion.fold import NOT_FOLDED_SQL  # noqa: E402
 from app.ingestion.law_dates import derive_status_date  # noqa: E402
 
 MIN_CONFIDENCE = 0.4
@@ -57,7 +58,8 @@ async def main() -> None:
             "ce_relevant = false "
             "AND confidence_score >= $1 "
             "AND instrument_type = ANY($2::text[]) "
-            f"AND {_NOT_DOCKET_SHELL}"
+            f"AND {_NOT_DOCKET_SHELL} "
+            f"AND {NOT_FOLDED_SQL}"
         )
         to_flip = await conn.fetch(
             f"SELECT state, instrument_type, count(*) AS n FROM bills WHERE {where} "

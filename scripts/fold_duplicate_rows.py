@@ -23,7 +23,7 @@ import asyncpg
 ROOT = Path(__file__).resolve().parents[1]
 TODAY = datetime.date.today().isoformat()
 sys.path.insert(0, str(ROOT))
-from app.ingestion.fold import REPOINT  # noqa: E402  (shared with sync_foreign's automatic folds)
+from app.ingestion.fold import FOLDED_NOTE, REPOINT, repoint_where  # noqa: E402  (shared with sync_foreign's automatic folds)
 
 
 async def resolve(conn, spec):
@@ -56,7 +56,12 @@ async def main():
             if dup["id"] == keep["id"]:
                 print(f"  ! {spec}: same row; skipped")
                 continue
-            refs = {t: await conn.fetchval(f"select count(*) from {t} where {c}=$1", dup["id"]) for t, c in REPOINT}
+            refs = {t: await conn.fetchval(f"select count(*) from {t} where {repoint_where(t, c, '$1')}", dup["id"])
+                    for t, c in REPOINT}
+            stay = await conn.fetchval("select count(*) from producer_charge where bill_id=$1 and origin='law_extraction' "
+                                       "and reviewed", dup["id"])
+            if stay:
+                print(f"  ! {dup['id']}: {stay} hand-reviewed law_extraction charge(s) stay on the duplicate (still served)")
             print(f"  fold {dup['id']} ({dup['foreign_id']}, {dup['state']}) into {keep['id']} ({keep['foreign_id']}, "
                   f"{keep['state']}); moves {', '.join(f'{n} {t}' for t, n in refs.items() if n) or 'nothing'}")
             print(f"       {(dup['title'] or '')[:80]}\n    -> {(keep['title'] or '')[:80]}")
@@ -75,12 +80,13 @@ async def main():
                 kcd = json.loads(await conn.fetchval("select coalesce(compliance_details,'{}'::jsonb)::text from bills where id=$1", keep["id"]))
                 dcd = json.loads(await conn.fetchval("select coalesce(compliance_details,'{}'::jsonb)::text from bills where id=$1", dup["id"]))
                 for k, v in dcd.items():
-                    if k != "_corrections" and k not in kcd:
+                    if k not in ("_corrections", "_duplicate_of") and k not in kcd:
                         kcd[k] = v
                 kcd.setdefault("_corrections", []).extend(dcd.get("_corrections") or [])
                 kcd["_corrections"].append({"on": TODAY, "note": f"merged duplicate row {dup['id']} ({dup['foreign_id']}) into this one"})
                 dcd.setdefault("_corrections", []).append(
-                    {"on": TODAY, "note": f"duplicate of {keep['id']} ({keep['foreign_id']}); out of scope so the law counts once"})
+                    {"on": TODAY, "note": f"{FOLDED_NOTE}{keep['id']} ({keep['foreign_id']}); out of scope so the law counts once"})
+                dcd["_duplicate_of"] = keep["id"]
                 await conn.execute("update bills set compliance_details=$1::jsonb, updated_at=now() where id=$2", json.dumps(kcd), keep["id"])
                 await conn.execute("update bills set ce_relevant=false, confidence_score=1.0, compliance_details=$1::jsonb, "
                                    "updated_at=now() where id=$2", json.dumps(dcd), dup["id"])
@@ -88,7 +94,7 @@ async def main():
                     if t == "bill_transposition":  # the pair may already exist on the keeper
                         await conn.execute(f"delete from {t} where {c}=$1 and eu_bill_id in "
                                            f"(select eu_bill_id from {t} where {c}=$2)", dup["id"], keep["id"])
-                    await conn.execute(f"update {t} set {c}=$1 where {c}=$2", keep["id"], dup["id"])
+                    await conn.execute(f"update {t} set {c}=$1 where {repoint_where(t, c, '$2')}", keep["id"], dup["id"])
         print(f"APPLIED: {len(folds)} folded. Before-state: {backup}")
     finally:
         await conn.close()

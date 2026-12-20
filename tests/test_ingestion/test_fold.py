@@ -49,6 +49,9 @@ def test_fold_moves_references_and_takes_duplicate_out_of_scope():
     assert "ce_relevant=false" in dup_sql and "duplicate of 2" in json.loads(dup_p["cd"])["_corrections"][-1]["note"]
     assert {t for t, _ in REPOINT} <= {s.split()[1] for s, _ in db.sql if s.startswith("update ") and "set bill_id" in s
                                        or "set related_law_id" in s}
+    # Charges extracted from the duplicate's own text stay with it (the charge loader drops them).
+    charge_sql, = [s for s, _ in db.sql if s.startswith("update producer_charge")]
+    assert "origin <> 'law_extraction'" in charge_sql
 
 
 def test_in_scope_duplicate_carries_scope_to_keeper():
@@ -57,3 +60,16 @@ def test_in_scope_duplicate_carries_scope_to_keeper():
     assert res["scope_carried"] is True
     (keep_sql, keep_p), = _updates(db, 2)
     assert "ce_relevant=true" in keep_sql and "carried from duplicate row 1" in keep_p["cd"]
+
+
+def test_folded_row_is_marked_and_recognised():
+    from app.ingestion.fold import is_folded
+    db = FakeSession([_row(1, "CA:bclaws:18_2002_pit", True, {"_duplicate_of": 9}), _row(2, "CA:bclaws:18_2002", True, {})])
+    asyncio.run(fold_into(db, 1, 2))
+    (_, dup_p), = _updates(db, 1)
+    (_, keep_p), = _updates(db, 2)
+    assert json.loads(dup_p["cd"])["_duplicate_of"] == 2
+    assert "_duplicate_of" not in json.loads(keep_p["cd"])  # the marker never travels to the keeper
+    assert is_folded(json.loads(dup_p["cd"]))
+    assert is_folded({"_corrections": [{"note": "duplicate of 5 (x); out of scope so the law counts once"}]})  # pre-marker folds
+    assert not is_folded(json.loads(keep_p["cd"])) and not is_folded(None)

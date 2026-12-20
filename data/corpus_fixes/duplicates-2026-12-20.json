@@ -1,0 +1,378 @@
+[
+ {
+  "kind": "two_sources",
+  "keep": 81511,
+  "hide": [
+   104244
+  ],
+  "note": "CO HB25-1330: historical import duplicates the OpenStates row; OpenStates refreshes"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 81480,
+  "hide": [
+   104243
+  ],
+  "note": "CO HB24-1121 digital electronics right to repair"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 79666,
+  "hide": [
+   104242
+  ],
+  "note": "CO HB23-1011 agricultural equipment right to repair"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 82272,
+  "hide": [
+   104245
+  ],
+  "note": "CO SB25-163 battery stewardship"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 115850,
+  "hide": [
+   130297
+  ],
+  "note": "RU Government Resolution 651 of 30.05.2026, identical text under two ips ids"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 133706,
+  "hide": [
+   131385
+  ],
+  "note": "SG food-waste regulations S 194/2024: SSO row kept over FAOLEX"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 111441,
+  "hide": [
+   130893
+  ],
+  "note": "TR 2015 Waste Management Regulation: mevzuat row kept over FAOLEX"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 118187,
+  "hide": [
+   129563
+  ],
+  "note": "IN Plastic Waste Management (Amendment) Rules 2021, identical text"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 129489,
+  "hide": [
+   130847
+  ],
+  "note": "RS Law on Packaging and Packaging Waste: Latin-script native row kept over Cyrillic FAOLEX"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 130805,
+  "hide": [
+   130818
+  ],
+  "note": "RS packaging-waste storage-space rulebook, identical text under two FAOLEX ids"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 130498,
+  "hide": [
+   130500
+  ],
+  "note": "MK waste-equipment treatment rulebook, identical text under two FAOLEX ids"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 130210,
+  "hide": [
+   117409
+  ],
+  "note": "PL fee regulation Dz.U. 2023 poz. 2686: TRIS draft notification folded into the adopted act"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 132031,
+  "hide": [
+   128174
+  ],
+  "note": "FI decree 513/2026: deep-dive row stored the Finlex page chrome; Finlex row kept"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 132036,
+  "hide": [
+   128180
+  ],
+  "note": "UK-ENG SI 2023/982: deep-dive row has no text; legislation.gov.uk row kept"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 130375,
+  "hide": [
+   129314
+  ],
+  "note": "EU 2023/1670 smartphones: deep-dive row stored EUR-Lex page chrome; CELEX row kept"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 128218,
+  "hide": [
+   128189
+  ],
+  "note": "Zacatecas disposables law filed under MX and MX-ZAC; the state-coded row kept"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 130412,
+  "hide": [
+   133349
+  ],
+  "note": "Mexico City Solid Waste Law, identical text under two estatal ids; dated row kept"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 130602,
+  "hide": [
+   130619
+  ],
+  "note": "PT food-waste strategy: Resolution 46/2018 kept, the strategy document folded in"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 108496,
+  "hide": [
+   108497
+  ],
+  "note": "CN EPR Implementation Plan (Guobanfa 2016 No. 99), same page under two gov.cn paths"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 108443,
+  "hide": [
+   132054
+  ],
+  "note": "CN WEEE regulation (State Council Order 551): NPC database row (2019 revision) kept"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 129603,
+  "hide": [
+   132055
+  ],
+  "note": "CN End-of-Life Motor Vehicle measures (Order 715): NPC database row kept"
+ },
+ {
+  "kind": "two_sources",
+  "keep": 80490,
+  "hide": [
+   79777
+  ],
+  "note": "OK HB-1597 stored twice under two OpenStates ids"
+ },
+ {
+  "kind": "revised_version",
+  "keep": 113307,
+  "hide": [
+   108467
+  ],
+  "note": "CN Jiangsu solid-waste regulations: the revision was stored as a new row; the current version kept"
+ },
+ {
+  "kind": "revised_version",
+  "keep": 118178,
+  "hide": [
+   108461
+  ],
+  "note": "CN Hebei solid-waste regulations: the revision was stored as a new row; the current version kept"
+ },
+ {
+  "kind": "revised_version",
+  "keep": 129549,
+  "hide": [
+   108464
+  ],
+  "note": "CN Liaoning solid-waste regulations: the revision was stored as a new row; the current version kept"
+ },
+ {
+  "kind": "revised_version",
+  "keep": 125380,
+  "hide": [
+   108481
+  ],
+  "note": "CN Bengbu pesticide-packaging regulations: the revision was stored as a new row; the current version kept"
+ },
+ {
+  "kind": "revised_version",
+  "keep": 116120,
+  "hide": [
+   108474
+  ],
+  "note": "CN Kunming renewable-resource regulations: the revision was stored as a new row; the current version kept"
+ },
+ {
+  "kind": "point_in_time",
+  "keep": 130335,
+  "hide": [
+   130336,
+   130337,
+   130338
+  ],
+  "note": "BC Organic Matter Recycling Regulation 18/2002 stored four times"
+ },
+ {
+  "kind": "point_in_time",
+  "keep": 129525,
+  "hide": [
+   130334
+  ],
+  "note": "BC Single-Use and Plastic Waste Prevention Regulation 254/2023"
+ },
+ {
+  "kind": "point_in_time",
+  "keep": 108591,
+  "hide": [
+   108587
+  ],
+  "note": "BC Beverage Container Stewardship Program Regulation 406/97"
+ },
+ {
+  "kind": "point_in_time",
+  "keep": 108590,
+  "hide": [
+   108589
+  ],
+  "note": "BC Post-Consumer Residual Stewardship Program Regulation 111/97"
+ },
+ {
+  "kind": "consolidated_text",
+  "keep": 108344,
+  "hide": [
+   108349,
+   108353,
+   108354,
+   108357,
+   108361,
+   108362
+  ],
+  "note": "PL Waste Act 2012: parent act not held, the latest consolidated text (2023) stands for it"
+ },
+ {
+  "kind": "consolidated_text",
+  "keep": 108375,
+  "hide": [
+   108366,
+   108368,
+   108369,
+   108370,
+   108371,
+   108372,
+   108374,
+   128225
+  ],
+  "note": "PL Packaging Act 2013"
+ },
+ {
+  "kind": "consolidated_text",
+  "keep": 108398,
+  "hide": [
+   108387,
+   108388,
+   108389,
+   108392,
+   108393,
+   108396
+  ],
+  "note": "PL Batteries Act 2009"
+ },
+ {
+  "kind": "consolidated_text",
+  "keep": 117599,
+  "hide": [
+   117598
+  ],
+  "note": "PL Food Waste Act 2019"
+ },
+ {
+  "kind": "consolidated_text",
+  "keep": 130196,
+  "hide": [
+   130188,
+   130190,
+   130191,
+   130192,
+   130193,
+   130194
+  ],
+  "note": "PL Act on entrepreneurs' obligations 2001 (product fee)"
+ },
+ {
+  "kind": "companion_bill",
+  "keep": 80511,
+  "hide": [
+   83178
+  ],
+  "note": "MD paint stewardship 2024 (HB-1 / SB-325)"
+ },
+ {
+  "kind": "companion_bill",
+  "keep": 79977,
+  "hide": [
+   80064
+  ],
+  "note": "MD food-donation credit 2021 (SB-539 / HB-752)"
+ },
+ {
+  "kind": "companion_bill",
+  "keep": 79860,
+  "hide": [
+   81878
+  ],
+  "note": "VA food-donation credit 2023 (SB-1525 / HB-2445)"
+ },
+ {
+  "kind": "companion_bill",
+  "keep": 102744,
+  "hide": [
+   102812
+  ],
+  "note": "VA compost infrastructure 2026 (SB-226 / HB-1011)"
+ },
+ {
+  "kind": "companion_bill",
+  "keep": 79855,
+  "hide": [
+   82989
+  ],
+  "note": "RI toxic packaging 2024 (SB-2850 / HB-7619)"
+ },
+ {
+  "kind": "companion_bill",
+  "keep": 82176,
+  "hide": [
+   82590
+  ],
+  "note": "RI straws 2021 (SB-155 / HB-5131)"
+ },
+ {
+  "kind": "companion_bill",
+  "keep": 79521,
+  "hide": [
+   82640
+  ],
+  "note": "RI beverage-container study 2025 (SB-996 / HB-6207)"
+ },
+ {
+  "kind": "companion_bill",
+  "keep": 80226,
+  "hide": [
+   80689
+  ],
+  "note": "RI powered-wheelchair repair 2025 (SB-884 / HB-5017)"
+ }
+]

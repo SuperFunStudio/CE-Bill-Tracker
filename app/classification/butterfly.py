@@ -65,7 +65,8 @@ KEYWORD_STEPS: dict[str, re.Pattern] = {k: re.compile(v, re.I) for k, v in {
     "share": r"\b(car|bike|bicycle|e-?bike|scooter|vehicle)[- ]?shar(e|ing)\b(?! of\b)|sharing economy|share economy|car club"
              r"|product[- ]as[- ]a[- ]service|servit[iy][sz]ation|lending librar|tool librar|librar(y|ies) of things"
              r"|autopartage|carsharing",
-    "compost": r"compost|anaerobic digest|biomethane|food scraps?|organic waste",
+    # Not "compostable": bag and foodware bans that permit compostable items are not organics law.
+    "compost": r"compost(?!abl)|anaerobic digest|biomethane|food scraps?|organic waste",
     "design": r"eco-?design|écoconception|eco-?modulat|design for (recycl|repair|disassembl|reuse)"
               r"|recyclab(le|ility) (design|criteria|requirement|standard)|digital product passport"
               r"|repairability index|indice de réparabilité|durability index|indice de durabilité",
@@ -74,10 +75,13 @@ _NOT_FARM = re.compile(r"(wind|solar|energy|server) farm", re.I)
 _REPAIR = re.compile(r"repair", re.I)
 
 # The remanufacturing quote must name the practice (multilingual: the extraction quotes the original text).
+# Plain "re-use" and its translations (réutilisation, Wiederverwendung, reutilización, 再使用 ...) and "preparing
+# for re-use" are NOT enough: they are waste-hierarchy definitions in ELV, WEEE, oil and C&D law, and placed 93 of
+# 207 measures on this step that do not govern refurbishing (2026-12-19 refurbish review; 2026-12-20 audit).
 REMAN_QUOTE = re.compile(
-    r"remanufactur|refurbish|recondition|repurpos|upcycl|second[- ]life|prepar\w* for re-?use|re-?us(e|ed|ing)\b"
-    r"|réemploi|réutilis|reconditionn|issues? de l.économie circulaire|wiederverwend|instandsetz|aufbereit"
-    r"|再製造|再制造|再生部品|リユース|再使用|återanvänd|uudelleenkäyt|atkārtot|yeniden kullan|reutiliz|riutilizz|hergebruik",
+    r"remanufactur|refurbish|recondition|repurpos|upcycl|second[- ]life"
+    r"|réemploi|reconditionn|issues? de l.économie circulaire|instandsetz|aufbereit"
+    r"|再製造|再制造|再生部品",
     re.I)
 # A collection target is a RECYCLING target only when its quote names recycling or recovery.
 RECYCLING_QUOTE = re.compile(
@@ -110,8 +114,11 @@ def remanufacturing_evidence(details: Mapping | None) -> str | None:
 
 def _extraction_steps(details: Mapping | None) -> dict[str, str]:
     out: dict[str, str] = {}
-    # Product design: fees that vary with design, or a passport the manufacturer must issue.
-    if _present(_env(details, "eco_modulation")) or _present(_env(details, "digital_product_passport")):
+    # Product design: fees that vary with design, or a passport the manufacturer must issue. The passport envelope
+    # is "present" for waste e-manifests and hazardous-waste QR codes too (only 22 of 75 were product passports,
+    # 2026-12-19), so it counts only when the extraction says a passport is required.
+    dpp = _env(details, "digital_product_passport")
+    if _present(_env(details, "eco_modulation")) or (_present(dpp) and dpp.get("dpp_required") is True):
         out["design"] = "extraction"
     if remanufacturing_evidence(details):
         out["refurb"] = "extraction"

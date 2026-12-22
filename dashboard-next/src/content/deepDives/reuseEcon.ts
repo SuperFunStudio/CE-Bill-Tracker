@@ -77,11 +77,11 @@ export const REUSE_ECON: DeepDive = {
     [
      [
       {
-       "t": "France makes packaging producers pay.",
+       "t": "France makes packaging producers pay, but they underspend.",
        "b": 1
       },
       {
-       "t": " Its household-packaging scheme must spend at least 5% of producer contributions on reuse. Citeo pays 5.3 euro cents for each reusable takeaway container collected. In 2026 it backed 181 reuse projects with more than €35 million, 2% of them in restaurants."
+       "t": " Its household-packaging scheme must spend at least 5% of producer contributions on reuse. In 2025 Citeo committed 4.6%, and 2.9% once cancelled commitments are taken out. Reused packaging was 1.59% of household packaging in 2024, against a legal target of 10% by 2027. Citeo pays 5.3 euro cents for each reusable takeaway container collected. In 2026 it backed 181 reuse projects with more than €35 million, 2% of them in restaurants."
       }
      ]
     ],
@@ -92,7 +92,7 @@ export const REUSE_ECON: DeepDive = {
        "b": 1
       },
       {
-       "t": " Aarhus gave its TOMRA pilot €500,000 and one full-time post for 2024 to 2027. 91% of cups came back in the first two years."
+       "t": " Aarhus gave its TOMRA pilot €500,000 and one full-time post for 2024 to 2027. 91% of cups came back in the first two years. Returns are its strength; getting cafés to offer the cup is the weak point, and most still default to single-use."
       }
      ]
     ],
@@ -117,7 +117,7 @@ export const REUSE_ECON: DeepDive = {
      "href": "/downloads/reusable-cup-economics.csv"
     },
     {
-     "t": ". Each table below lists only figures confirmed in a primary source: the operator's own site, a city or government document, the legal text, or the original study."
+     "t": ". Each table below lists only figures confirmed in a primary source: the operator's own site, a city or government document, the legal text, or the original study. The Aarhus section also reports press accounts and the operator's own claims, and says so where it does."
     }
    ]
   },
@@ -2942,6 +2942,150 @@ export const REUSE_ECON: DeepDive = {
       [
        [
         {
+         "t": "Reuse spending, 2025: committed / after cancelled commitments"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€63.5 million (4.6% of contributions) / €40.6 million (2.9%)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Producers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2025"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Citeo annual report 2025, p. 66",
+         "href": "https://www.citeo.com/wp-content/uploads/2026/06/Rapport-dactivite-2025_Citeo.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "France (Citeo)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Reuse spending, 2023–2025: committed / after cancelled commitments"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€169.2 million (5.1%) / €136.7 million (4.1%); Citeo says the gap to 5% will be committed later"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Producers"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2023–2025"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Citeo annual report 2025, p. 66",
+         "href": "https://www.citeo.com/wp-content/uploads/2026/06/Rapport-dactivite-2025_Citeo.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "France"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Share of household packaging reused"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "1.59% (2.17 billion units)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "n/a"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "2024"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "ADEME",
+         "href": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9282-emballages-menagers-et-papiers-graphiques-donnees-2024.html"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "France (Citeo)"
+        }
+       ]
+      ],
+      [
+       [
+        {
          "t": "2026 reuse call for projects"
         }
        ]
@@ -3270,7 +3414,7 @@ export const REUSE_ECON: DeepDive = {
   {
    "k": "h",
    "level": 2,
-   "text": "Cost evidence: the Eunomia model"
+   "text": "Cost evidence"
   },
   {
    "k": "p",
@@ -3283,7 +3427,7 @@ export const REUSE_ECON: DeepDive = {
   {
    "k": "h",
    "level": 3,
-   "text": "What the model is"
+   "text": "The Eunomia model"
   },
   {
    "k": "list",
@@ -4266,7 +4410,242 @@ export const REUSE_ECON: DeepDive = {
   {
    "k": "h",
    "level": 3,
-   "text": "Inconsistencies in the report"
+   "text": "A second estimate: BCG on cafés that wash their own"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Boston Consulting Group modeled the system most German cafés actually use, where the café washes containers itself and pays the operator a monthly fee (Jan 2025). It does not say who funded the work. It finds the result turns on how many reusable containers a café hands out each day."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Figure"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Value"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Assumed single-use container price"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€0.13"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BCG, Figure 3",
+         "href": "https://media-publications.bcg.com/BCG-Mehrweg-in-der-Gastronomie-Artikel.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Assumed washing cost / shipping cost per container"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€0.06 / €0.006"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BCG, Figure 3",
+         "href": "https://media-publications.bcg.com/BCG-Mehrweg-in-der-Gastronomie-Artikel.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Assumed operator fee, small / medium / large venue"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "€30 / €50 / €70 a month"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BCG, Figure 3",
+         "href": "https://media-publications.bcg.com/BCG-Mehrweg-in-der-Gastronomie-Artikel.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Break-even for a small café"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "About 16 reusable containers a day, roughly two takeaway coffees an hour"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BCG, Figure 3",
+         "href": "https://media-publications.bcg.com/BCG-Mehrweg-in-der-Gastronomie-Artikel.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Break-even with a €0.50 tax on single-use, as in Tübingen"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "From the second container a day"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BCG, Figure 3",
+         "href": "https://media-publications.bcg.com/BCG-Mehrweg-in-der-Gastronomie-Artikel.pdf"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Share of German venues for which reuse already pays"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "About one third"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "BCG",
+         "href": "https://media-publications.bcg.com/BCG-Mehrweg-in-der-Gastronomie-Artikel.pdf"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Other cost studies point both ways, and their results line up with who commissioned them. A 2022 study by Kearney, commissioned by McDonald's, found reuse would raise the packaging cost of a takeaway meal from €0.15 to €0.89, assuming 70% of containers come back ("
+    },
+    {
+     "t": "Kearney",
+     "href": "https://www.actu-environnement.com/media/pdf/news-42832-No-silver-bullet-report.pdf"
+    },
+    {
+     "t": "). A 2023 study for Zero Waste Europe put a reusable takeaway container in Spain at €0.17–0.18 per use against €0.20 for single-use, assuming 98% come back ("
+    },
+    {
+     "t": "Zero Waste Europe and Searious Business",
+     "href": "https://zerowasteeurope.eu/wp-content/uploads/2023/06/2023-SB-ZWE-The-economics-of-reuse-systems.pdf"
+    },
+    {
+     "t": "). A cup pilot in Petaluma, California got 51% of cups back and called reuse \"considerably more expensive\" than single-use, without a figure ("
+    },
+    {
+     "t": "Closed Loop Partners",
+     "href": "https://closedlooppartners.com/wp-content/uploads/2025/02/Petaluma-Reusable-Cup-Project-Results-Report.pdf"
+    },
+    {
+     "t": "). The assumed return rate and whether single-use carries a tax or fee explain most of the spread."
+    }
+   ]
+  },
+  {
+   "k": "h",
+   "level": 3,
+   "text": "Inconsistencies in the Eunomia report"
   },
   {
    "k": "list",
@@ -4300,6 +4679,406 @@ export const REUSE_ECON: DeepDive = {
       }
      ]
     ]
+   ]
+  },
+  {
+   "k": "h",
+   "level": 2,
+   "text": "The Aarhus pilot: what explains the results"
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "Aarhus is the case most often cited for city-wide reuse. It reports high returns, but no independent evaluation has been published. The figures come from the city, TOMRA and a European Commission page built on their reporting."
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "What is measured.",
+     "b": 1
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Figure"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Value"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Source"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Return rate"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "91%, Jan 2024 – Dec 2025"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "European Commission",
+         "href": "https://environment.ec.europa.eu/topics/urban-environment/green-city-accord/green-city-accord-good-practices/aarhus-reuseable_en"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Cups returned in the first 5 months"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "About 300,000"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Aarhus Municipality, Jun 2024",
+         "href": "https://aarhus.dk/nyt/teknik-og-miljoe/2024/juni-2024/aarhusianerne-har-pantet-300000-genbrugskopper"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Places offering the cup"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "53"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Aarhus Municipality, Jun 2024",
+         "href": "https://aarhus.dk/nyt/teknik-og-miljoe/2024/juni-2024/aarhusianerne-har-pantet-300000-genbrugskopper"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Reusable cups found in 2 tonnes of city-center bin waste, May 18–20, 2024"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "4, while 1,275 came back to the machines over the same days"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Aarhus Municipality, Jun 2024",
+         "href": "https://aarhus.dk/nyt/teknik-og-miljoe/2024/juni-2024/aarhusianerne-har-pantet-300000-genbrugskopper"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "What is reported but not independently checked.",
+     "b": 1
+    },
+    {
+     "t": " Press reports of a city-commissioned survey of 1,039 residents (late 2024) give 88% who knew the system, 39% who had used it and 84% satisfied ("
+    },
+    {
+     "t": "Reasons to be Cheerful",
+     "href": "https://reasonstobecheerful.world/can-this-city-banish-single-use-coffee-cups/"
+    },
+    {
+     "t": "). The city's project lead told the press returns were about 25% in the first weeks and rose to 73–88% around the city festival, where every vendor served in reusable cups ("
+    },
+    {
+     "t": "Euronews",
+     "href": "https://www.euronews.com/2025/01/11/people-are-paid-to-return-coffee-cups-in-this-danish-city-does-it-work"
+    },
+    {
+     "t": "). TOMRA reports 150,000 cups at the 2025 festival with 95% returned ("
+    },
+    {
+     "t": "TOMRA",
+     "href": "https://www.tomra.com/news-and-media/feature-articles/why-europes-reuse-leaders-are-flocking-to-aarhus"
+    },
+    {
+     "t": ")."
+    }
+   ]
+  },
+  {
+   "k": "table",
+   "rows": [
+    {
+     "header": true,
+     "cells": [
+      [
+       [
+        {
+         "t": "Explanation offered"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Evidence"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Strength"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Reuse-only events and reusable-only cafeterias (Aarhus University, the Royal Danish Library)"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Returns rose from about 25% to 73–88% around the reuse-only city festival; a before-and-after account, not a controlled test"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Moderate"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Return machines near cafés, open 24 hours"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "TOMRA calls convenience the main driver, and survey users ask for more machines; no one has tested machine density against return rate"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Weak"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Refund straight to a bank card, no app"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Asserted by TOMRA"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Weak"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Denmark's habit of returning deposit bottles"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Asserted by interviewees"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Weak"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "Baristas offering the reusable cup"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Credited by the European Commission page and Copenhagen's city page"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Weak"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "header": false,
+     "cells": [
+      [
+       [
+        {
+         "t": "A tax or ban on single-use cups"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Aarhus has neither"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Not a factor"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "p",
+   "runs": [
+    {
+     "t": "What is not working or not known.",
+     "b": 1
+    },
+    {
+     "t": " Cafés that offer both cups mostly default to single-use, which is cheaper and faster ("
+    },
+    {
+     "t": "City of Copenhagen",
+     "href": "https://circular.kk.dk/news/loop-2025-reuse-return-systems-for-packaging-in-public-spaces"
+    },
+    {
+     "t": "). The system is not financially self-supporting. What cafés pay per cup, how many have left, and what happens after the pilot ends in 2026–27 are not published. Copenhagen chose a different route: a private operator with return machines and city grants to each business that joins."
+    }
    ]
   },
   {
@@ -4799,7 +5578,7 @@ export const REUSE_ECON: DeepDive = {
        "b": 1
       },
       {
-       "t": " Whether the amending order of Dec 2, 2025 changed the 5% reuse share, and how Citeo Pro, the scheme for restaurant packaging, supports reusable takeaway containers."
+       "t": " Whether the government will act on Citeo's underspending, for which no formal notice or sanction has been found; whether the amending order of Dec 2, 2025 changed the 5% reuse share; and how Citeo Pro, the scheme for restaurant packaging, supports reusable takeaway containers."
       }
      ]
     ],

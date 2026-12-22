@@ -65,8 +65,17 @@ export const PRODUCER_RULES_ES_META: DeepDiveMeta = {
  "alternate": { "slug": "strong-producer-rules", "label": "English version" }
 };
 
+export const REUSE_ECON_META: DeepDiveMeta = {
+ "slug": "reusable-cup-economics",
+ "title": "Reusable takeaway cups in Europe: who pays for the system",
+ "short": "Reusable cup systems: who pays",
+ "description": "How Europe's reusable takeaway cup systems are paid for: what operators charge restaurants, what customers pay in deposits and late fees, which cities pay restaurants' fees or tax disposables, how French producers fund reuse through EPR, and what a reusable serving costs against single-use. Every figure from a primary source.",
+ "published": "2026-12-21",
+ "kind": "briefing"
+};
+
 /** Every published product deep dive, newest first. */
-export const DEEP_DIVES: DeepDiveMeta[] = [PRODUCER_RULES_META, WRAPS_META, ELECTRONICS_META, CUPS_META, TRANSIT_META, BAGS_META];
+export const DEEP_DIVES: DeepDiveMeta[] = [REUSE_ECON_META, PRODUCER_RULES_META, WRAPS_META, ELECTRONICS_META, CUPS_META, TRANSIT_META, BAGS_META];
 
 export const deepDiveHref = (d: Pick<DeepDiveMeta, 'slug'>) => `/deep-dives/${d.slug}/`;
 

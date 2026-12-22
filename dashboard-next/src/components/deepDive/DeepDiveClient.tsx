@@ -16,6 +16,8 @@ import { track } from '@/lib/analytics';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import { CheckIcon } from '@/components/ui/icons';
 import { workbook, type Sheet } from '@/lib/xlsx';
+import { deepDiveUi } from '@/content/deepDives/i18n';
+import type { DeepDiveLang } from '@/content/deepDives/types';
 
 const SITE_URL = 'https://www.atlascircular.com';
 
@@ -70,7 +72,8 @@ export function DeepDiveTracker({ slug }: { slug: string }) {
   return null;
 }
 
-export function ShareDeepDive({ slug, title }: { slug: string; title: string }) {
+export function ShareDeepDive({ slug, title, lang }: { slug: string; title: string; lang?: DeepDiveLang }) {
+  const ui = deepDiveUi(lang);
   const [copied, setCopied] = useState(false);
   const url = `${SITE_URL}/deep-dives/${slug}/`;
   async function onShare() {
@@ -88,7 +91,7 @@ export function ShareDeepDive({ slug, title }: { slug: string; title: string }) 
       track('deep_dive_share', { slug, method: 'copy' });
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.prompt('Copy this link:', url);
+      window.prompt(ui.copyPrompt, url);
     }
   }
   return (
@@ -98,7 +101,7 @@ export function ShareDeepDive({ slug, title }: { slug: string; title: string }) 
       className={`inline-flex items-center gap-1.5 rounded-md border border-rule bg-raised px-3 py-1.5 text-sm transition-colors ${copied ? 'text-action' : 'text-ink-muted hover:text-ink'}`}
     >
       {copied ? <CheckIcon /> : null}
-      {copied ? 'Link copied' : 'Share'}
+      {copied ? ui.linkCopied : ui.share}
     </button>
   );
 }
@@ -137,7 +140,7 @@ export function RequestDeepDive({ slug, where, className, label = 'Request a dee
 }
 
 /** A table or chart's data as a CSV file. The CSV is built on the server; this only saves it. */
-export function DownloadCsv({ slug, name, csv }: { slug: string; name: string; csv: string }) {
+export function DownloadCsv({ slug, name, csv, lang }: { slug: string; name: string; csv: string; lang?: DeepDiveLang }) {
   function onClick() {
     // BOM so Excel reads the file as UTF-8 (€, µm, accents).
     const url = URL.createObjectURL(new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8' }));
@@ -150,7 +153,7 @@ export function DownloadCsv({ slug, name, csv }: { slug: string; name: string; c
   }
   return (
     <button type="button" onClick={onClick} className="text-xs text-action hover:underline">
-      Download CSV
+      {deepDiveUi(lang).downloadCsv}
     </button>
   );
 }
@@ -158,15 +161,15 @@ export function DownloadCsv({ slug, name, csv }: { slug: string; name: string; c
 /** "Download all data": every table on the page plus the charts' data, one sheet each, in one .xlsx.
  *  Tables are read from the rendered page at click time (each carries data-sheet), so the page ships no
  *  second copy of its data; chart data comes in as props because charts are drawn, not tabled. */
-export function DownloadAllData({ slug, title, url, date, charts }: {
-  slug: string; title: string; url: string; date: string; charts: Sheet[];
+export function DownloadAllData({ slug, title, url, date, charts, lang }: {
+  slug: string; title: string; url: string; date: string; charts: Sheet[]; lang?: DeepDiveLang;
 }) {
+  const ui = deepDiveUi(lang);
   function onClick() {
     const sheets: Sheet[] = [{
-      name: 'About',
-      header: ['Field', 'Value'],
-      rows: [['Deep dive', title], ['Page', url], ['Published', date],
-             ['Note', 'Each sheet is one table or chart from the page. "Source links" lists the links in that row. Check current rates with the organization or authority before you budget.']],
+      name: ui.about.sheet,
+      header: [ui.about.field, ui.about.value],
+      rows: [[ui.about.title, title], [ui.about.page, url], [ui.about.published, date], [ui.about.noteLabel, ui.about.note]],
     }];
     document.querySelectorAll<HTMLElement>('#deep-dive-body [data-sheet]').forEach(box => {
       const table = box.querySelector('table');
@@ -178,7 +181,7 @@ export function DownloadAllData({ slug, title, url, date, charts }: {
       const withLinks = links.some(Boolean);
       sheets.push({
         name: box.dataset.sheet ?? 'Table',
-        header: [...header, ...(withLinks ? ['Source links'] : [])],
+        header: [...header, ...(withLinks ? [ui.sourceLinks] : [])],
         rows: body.map((tr, i) => [...[...tr.querySelectorAll('td')].map(text), ...(withLinks ? [links[i]] : [])]),
       });
     });
@@ -195,13 +198,14 @@ export function DownloadAllData({ slug, title, url, date, charts }: {
   return (
     <button type="button" onClick={onClick}
       className="inline-flex min-h-[36px] items-center rounded-full border border-rule px-3 text-sm text-ink-muted hover:bg-surface hover:text-ink">
-      Download all data (Excel)
+      {ui.downloadAll}
     </button>
   );
 }
 
 /** The soft follow-up at the end of a deep dive: a question about this one, not a sales request. */
-export function AskAboutDeepDive({ slug, where, label = 'Get in touch' }: { slug: string; where: 'top' | 'bottom'; label?: string }) {
+export function AskAboutDeepDive({ slug, where, label, lang }: { slug: string; where: 'top' | 'bottom'; label?: string; lang?: DeepDiveLang }) {
+  const ui = deepDiveUi(lang);
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -210,17 +214,18 @@ export function AskAboutDeepDive({ slug, where, label = 'Get in touch' }: { slug
         onClick={() => { track('cta_click', { entry_source: `deep_dive_question_${where}`, slug }); setOpen(true); }}
         className="rounded-md border border-rule bg-raised px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
       >
-        {label}
+        {label ?? ui.askButton}
       </button>
       {open && (
         <RequestAccessModal
           plan="design"
           planLabel="a deep dive question"
-          heading="Questions on this deep dive?"
+          heading={ui.askModal.heading}
           source={`deep_dive_question_${slug}`}
-          intro="Ask about a rule, a rate, a market or how something here applies to you. We reply personally."
-          messagePlaceholder="Your question, and the markets or materials it's about"
-          submitLabel="Send question"
+          intro={ui.askModal.intro}
+          messagePlaceholder={ui.askModal.placeholder}
+          submitLabel={ui.askModal.submit}
+          ui={ui.form}
           onClose={() => setOpen(false)}
         />
       )}

@@ -42,8 +42,31 @@ export const WRAPS_META: DeepDiveMeta = {
  "published": "2026-12-15"
 };
 
+export const PRODUCER_RULES_META: DeepDiveMeta = {
+ "slug": "strong-producer-rules",
+ "title": "What makes a producer rule strong: a policy briefing on 1,816 enacted laws",
+ "short": "What makes a producer rule strong",
+ "description": "Which circular-economy laws bind producers with clear duties, numbers, dates, money, proof and penalties, and which leave room to wait or ignore. Scored across 234 jurisdictions, by instrument, region and material, with lessons for drafting new law.",
+ "published": "2026-12-21",
+ "kind": "briefing",
+ "alternate": { "slug": "reglas-fuertes-productores", "label": "Versión en español" }
+};
+
+/** The Spanish edition of the briefing, written for officials in Mexico. Linked from the English page, not
+ *  listed on the (English) index. */
+export const PRODUCER_RULES_ES_META: DeepDiveMeta = {
+ "slug": "reglas-fuertes-productores",
+ "title": "Qué hace fuerte a una obligación para productores: nota de política pública sobre 1,816 leyes vigentes",
+ "short": "Qué hace fuerte a una obligación para productores",
+ "description": "Qué leyes de economía circular obligan a los productores con obligaciones claras, cifras, plazos, dinero, evidencia y sanciones, y cuáles dejan margen para esperar o ignorar. Calificadas en 234 jurisdicciones, por instrumento, región y material, con lecciones para redactar nuevas leyes.",
+ "published": "2026-12-21",
+ "lang": "es",
+ "kind": "briefing",
+ "alternate": { "slug": "strong-producer-rules", "label": "English version" }
+};
+
 /** Every published product deep dive, newest first. */
-export const DEEP_DIVES: DeepDiveMeta[] = [WRAPS_META, ELECTRONICS_META, CUPS_META, TRANSIT_META, BAGS_META];
+export const DEEP_DIVES: DeepDiveMeta[] = [PRODUCER_RULES_META, WRAPS_META, ELECTRONICS_META, CUPS_META, TRANSIT_META, BAGS_META];
 
 export const deepDiveHref = (d: Pick<DeepDiveMeta, 'slug'>) => `/deep-dives/${d.slug}/`;
 

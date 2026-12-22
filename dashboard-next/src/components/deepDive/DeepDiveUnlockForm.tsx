@@ -4,6 +4,8 @@
 // this form for the dive. No reload: the dive is already in the page, only hidden.
 
 import { useEffect, useRef, useState } from 'react';
+import { deepDiveUi } from '@/content/deepDives/i18n';
+import type { DeepDiveLang } from '@/content/deepDives/types';
 import { track } from '@/lib/analytics';
 import { RequestAccessModal } from '@/components/access/RequestAccessModal';
 import {
@@ -14,7 +16,8 @@ function unlock() {
   document.documentElement.setAttribute(DEEP_DIVE_UNLOCKED_ATTR, '');
 }
 
-export function DeepDiveUnlockForm({ slug }: { slug: string }) {
+export function DeepDiveUnlockForm({ slug, lang }: { slug: string; lang?: DeepDiveLang }) {
+  const ui = deepDiveUi(lang).gate;
   const [password, setPassword] = useState('');
   const [wrong, setWrong] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -53,10 +56,10 @@ export function DeepDiveUnlockForm({ slug }: { slug: string }) {
   return (
     <div ref={root} className="max-w-[34rem] space-y-4 rounded-lg border border-rule bg-raised p-5">
       <p className="text-base leading-relaxed text-ink">
-        Deep dive access is restricted. Enter a password to continue.
+        {ui.restricted}
       </p>
       <form onSubmit={submit} className="space-y-3">
-        <label htmlFor="deep-dive-password" className="field-label block">Password</label>
+        <label htmlFor="deep-dive-password" className="field-label block">{ui.password}</label>
         <div className="flex flex-wrap gap-2">
           <input
             id="deep-dive-password"
@@ -73,34 +76,35 @@ export function DeepDiveUnlockForm({ slug }: { slug: string }) {
             disabled={busy}
             className="rounded-md bg-action px-4 py-2 text-sm font-medium text-on-action transition-colors hover:bg-action-hover disabled:opacity-60"
           >
-            Open the deep dive
+            {ui.open}
           </button>
         </div>
         {wrong && (
           <p id="deep-dive-password-error" role="alert" className="text-sm text-[var(--atlas-status-deadline)]">
-            That password isn&apos;t right. Check it and try again.
+            {ui.wrong}
           </p>
         )}
       </form>
       <p className="text-sm text-ink-muted">
-        Need the password?{' '}
+        {ui.need}{' '}
         <button
           type="button"
           onClick={() => { track('cta_click', { entry_source: 'deep_dive_password_request', slug }); setAsking(true); }}
           className="text-action underline underline-offset-2 hover:text-action-hover"
         >
-          Get in touch
+          {ui.getInTouch}
         </button>
       </p>
       {asking && (
         <RequestAccessModal
           plan="design"
           planLabel="a deep dive"
-          heading="Request access to this deep dive"
+          heading={ui.modal.heading}
           source={`deep_dive_password_${slug}`}
-          intro="Tell us who you are and what you're working on, and we'll send you the password."
-          messagePlaceholder="Your company, and the products or markets you're looking at"
-          submitLabel="Request access"
+          intro={ui.modal.intro}
+          messagePlaceholder={ui.modal.placeholder}
+          submitLabel={ui.modal.submit}
+          ui={deepDiveUi(lang).form}
           onClose={() => setAsking(false)}
         />
       )}

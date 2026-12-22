@@ -2,7 +2,8 @@
 // sharing, CSV downloads and the follow-up form (DeepDiveClient). Every table and chart offers its data
 // as CSV; the file is built here, on the server, from the same blocks the page renders.
 import Link from 'next/link';
-import type { Block, DeepDive, Para } from '@/content/deepDives/types';
+import type { Block, DeepDive, DeepDiveLang, Para } from '@/content/deepDives/types';
+import { deepDiveUi } from '@/content/deepDives/i18n';
 import { DEEP_DIVE_KEY, DEEP_DIVE_OPEN_ATTR, DEEP_DIVE_STORAGE, DEEP_DIVE_UNLOCKED_ATTR } from '@/lib/deepDiveLock';
 import { SAMPLE_DEEP_DIVE } from '@/content/deepDives/meta';
 import { DeepDiveUnlockForm } from './DeepDiveUnlockForm';
@@ -13,6 +14,9 @@ const FIGURES = { timeline: CupTimeline, fees: CupFeesChart, 'bag-timeline': Bag
 import { AskAboutDeepDive, DeepDiveTracker, DownloadAllData, DownloadCsv, ShareDeepDive } from './DeepDiveClient';
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Non-English headings fold accents first ("Método" -> "metodo", not "m-todo"). English keeps the old rule so
+// existing anchors ("uk-t-rkiye-...") don't move.
+const slugFor = (lang?: DeepDiveLang) => (s: string) => lang && lang !== 'en' ? slugify(s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) : slugify(s);
 
 function Inline({ runs }: { runs: Para }) {
   return (
@@ -39,13 +43,13 @@ function toCsv({ header, rows }: CsvTable) {
 }
 
 /** A table block as CSV: cell text, plus a last column with the row's source links, if any. */
-function tableCsv(block: Extract<Block, { k: 'table' }>): string {
+function tableCsv(block: Extract<Block, { k: 'table' }>, sourceLinks = 'Source links'): string {
   const head = block.rows.find(r => r.header);
   const body = block.rows.filter(r => !r.header);
   const links = body.map(r => [...new Set(r.cells.flat(2).filter(run => run.href).map(run => run.href as string))].join(' '));
   const withLinks = links.some(Boolean);
   return toCsv({
-    header: [...(head ? head.cells.map(plain) : []), ...(withLinks ? ['Source links'] : [])],
+    header: [...(head ? head.cells.map(plain) : []), ...(withLinks ? [sourceLinks] : [])],
     rows: body.map((r, i) => [...r.cells.map(plain), ...(withLinks ? [links[i]] : [])]),
   });
 }
@@ -54,7 +58,7 @@ function Cell({ paras }: { paras: Para[] }) {
   return <>{paras.map((p, i) => <p key={i}><Inline runs={p} /></p>)}</>;
 }
 
-function BlockView({ block, slug, csvName, sheet, id, tall }: { block: Block; slug: string; csvName?: string; sheet?: string; id?: string; tall?: boolean }) {
+function BlockView({ block, slug, csvName, sheet, id, tall, lang }: { block: Block; slug: string; csvName?: string; sheet?: string; id?: string; tall?: boolean; lang?: DeepDiveLang }) {
   switch (block.k) {
     case 'h':
       return block.level === 2 ? (
@@ -107,7 +111,7 @@ function BlockView({ block, slug, csvName, sheet, id, tall }: { block: Block; sl
             </tbody>
           </table>
         </div>
-        {csvName && <p className="text-right"><DownloadCsv slug={slug} name={csvName} csv={tableCsv(block)} /></p>}
+        {csvName && <p className="text-right"><DownloadCsv slug={slug} name={csvName} csv={tableCsv(block, deepDiveUi(lang).sourceLinks)} lang={lang} /></p>}
         </div>
       );
     }
@@ -119,7 +123,7 @@ function BlockView({ block, slug, csvName, sheet, id, tall }: { block: Block; sl
           </div>
           <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-ink-subtle">
             <span>{block.caption}</span>
-            {csvName && <DownloadCsv slug={slug} name={csvName} csv={toCsv(figureCsv(block.figure))} />}
+            {csvName && <DownloadCsv slug={slug} name={csvName} csv={toCsv(figureCsv(block.figure))} lang={lang} />}
           </figcaption>
         </figure>
       );
@@ -138,6 +142,8 @@ function unlockPrepaint(slug: string): string {
 }
 
 export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
+  const ui = deepDiveUi(dive.lang);
+  const slugify = slugFor(dive.lang);
   // Without a key (local `next dev` with no DEEP_DIVE_PASSWORD) there is no gate.
   const gated = Boolean(DEEP_DIVE_KEY);
   const lockedClass = gated ? 'dd-gate-content' : '';
@@ -188,42 +194,48 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
   const srcAt = dive.blocks.findIndex(b => b.k === 'h' && b.level === 2 && b.text === 'Sources');
   const srcLinks = srcAt < 0 ? 0 : dive.blocks.slice(srcAt + 1).reduce((n, b) =>
     n + (b.k === 'p' ? b.runs : b.k === 'list' ? b.items.flat(2) : []).filter(r => r.href).length, 0);
-  const view = (b: Block, i: number) => <BlockView key={i} block={b} slug={dive.slug} csvName={csvNames[i]} sheet={sheetNames[i]} id={headingIds[i]} tall={b.k === 'h' && b.level === 2 && Boolean(sections.find(x => x.id === headingIds[i])?.subs.length)} />;
-  const date = new Date(`${dive.published}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const view = (b: Block, i: number) => <BlockView key={i} block={b} slug={dive.slug} csvName={csvNames[i]} sheet={sheetNames[i]} id={headingIds[i]} tall={b.k === 'h' && b.level === 2 && Boolean(sections.find(x => x.id === headingIds[i])?.subs.length)} lang={dive.lang} />;
+  const date = new Date(`${dive.published}T12:00:00Z`).toLocaleDateString(ui.locale, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return (
     // suppressHydrationWarning: the pre-paint script may add data-dd-open before React hydrates.
-    <article className="page measure space-y-8 py-10" suppressHydrationWarning>
+    <article lang={dive.lang} className="page measure space-y-8 py-10" suppressHydrationWarning>
       {/* Password screen (lib/deepDiveLock.ts). Runs before anything paints, so a returning visitor who
           has unlocked never sees the form flash. */}
       {gated && <script dangerouslySetInnerHTML={{ __html: unlockPrepaint(dive.slug) }} />}
       <DeepDiveTracker slug={dive.slug} />
       <header className="space-y-3">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
-          <Link href="/deep-dives/" className="hover:text-ink">Product deep dive</Link> · {date}
+          <Link href="/deep-dives/" className="hover:text-ink">{dive.kind === 'briefing' ? ui.kicker.briefing : ui.kicker.dive}</Link> · {date}
         </p>
         <h1 className="atlas-title text-[1.875rem] leading-[1.15] text-ink sm:text-[2.25rem]">{dive.title}</h1>
         <p className="max-w-[72ch] text-base leading-relaxed text-ink-muted">{dive.description}</p>
+        {dive.alternate && (
+          <p className="text-sm">
+            <Link href={`/deep-dives/${dive.alternate.slug}/`} className="text-action underline underline-offset-2">{dive.alternate.label}</Link>
+          </p>
+        )}
         <div className={`flex flex-wrap items-center gap-2 pt-1 ${lockedClass}`}>
-          <ShareDeepDive slug={dive.slug} title={dive.title} />
-          <DownloadAllData slug={dive.slug} title={dive.title} url={`https://www.atlascircular.com/deep-dives/${dive.slug}/`} date={date} charts={charts} />
-          <AskAboutDeepDive slug={dive.slug} where="top" label="Questions? Get in touch" />
+          <ShareDeepDive slug={dive.slug} title={dive.title} lang={dive.lang} />
+          <DownloadAllData slug={dive.slug} title={dive.title} url={`https://www.atlascircular.com/deep-dives/${dive.slug}/`} date={date} charts={charts} lang={dive.lang} />
+          <AskAboutDeepDive slug={dive.slug} where="top" label={ui.askTop} lang={dive.lang} />
         </div>
       </header>
 
       {gated && (
         <section aria-label="Password" className="dd-gate-form">
-          <DeepDiveUnlockForm slug={dive.slug} />
+          <DeepDiveUnlockForm slug={dive.slug} lang={dive.lang} />
         </section>
       )}
 
       <div className={`space-y-8 ${lockedClass}`}>
-      <DeepDiveSectionNav sections={sections} slug={dive.slug} />
+      <DeepDiveSectionNav sections={sections} slug={dive.slug} label={ui.sectionsLabel} />
 
-      <aside role="note" className="rounded-lg border border-rule bg-surface px-4 py-3 text-sm leading-relaxed text-ink-muted">
-        <strong className="font-semibold text-ink">Check current rates before you budget.</strong> Fees and taxes
-        here are as published on {date}. Producer responsibility organizations change their rates every year and
-        sometimes mid-year, so confirm the figure with the organization or authority linked beside it.
-      </aside>
+      {/* A briefing quotes few rates, so the budgeting notice is left off it. */}
+      {dive.kind !== 'briefing' && (
+        <aside role="note" className="rounded-lg border border-rule bg-surface px-4 py-3 text-sm leading-relaxed text-ink-muted">
+          <strong className="font-semibold text-ink">{ui.ratesNote.lead}</strong>{ui.ratesNote.body(date)}
+        </aside>
+      )}
 
       {/* break-words: a long unbroken string (a URL, a slash-joined list) wraps instead of widening the page. */}
       <div id="deep-dive-body" className="min-w-0 space-y-5 break-words">
@@ -231,8 +243,8 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
         {srcAt >= 0 && (
           <details data-opens-with={headingIds[srcAt]} className="group space-y-5">
             <summary className="cursor-pointer list-none text-sm text-action hover:underline">
-              <span className="group-open:hidden">Show all sources ({srcLinks} links)</span>
-              <span className="hidden group-open:inline">Hide sources</span>
+              <span className="group-open:hidden">{ui.showSources(srcLinks)}</span>
+              <span className="hidden group-open:inline">{ui.hideSources}</span>
             </summary>
             <div className="space-y-5 pt-4">{dive.blocks.slice(srcAt + 1).map((b, j) => view(b, srcAt + 1 + j))}</div>
           </details>
@@ -240,8 +252,8 @@ export function DeepDiveArticle({ dive }: { dive: DeepDive }) {
       </div>
 
       <section className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6">
-        <p className="text-base text-ink">Questions on this deep dive?</p>
-        <AskAboutDeepDive slug={dive.slug} where="bottom" />
+        <p className="text-base text-ink">{ui.askBottomLine}</p>
+        <AskAboutDeepDive slug={dive.slug} where="bottom" lang={dive.lang} />
       </section>
       </div>
     </article>

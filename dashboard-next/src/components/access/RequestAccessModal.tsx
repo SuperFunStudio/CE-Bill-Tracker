@@ -4,6 +4,7 @@ import { requestAccess, type PlanInterest } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { getAttribution, attributionParams } from '@/lib/attribution';
 import { CheckIcon } from '@/components/ui/icons';
+import { DEEP_DIVE_UI, type FormUi } from '@/content/deepDives/i18n';
 
 /**
  * The willingness-to-pay capture. Every paid-tier CTA and the Company Impact gate opens this; the
@@ -18,6 +19,7 @@ export function RequestAccessModal({
   messagePlaceholder,
   submitLabel,
   defaultMessage,
+  ui = DEEP_DIVE_UI.en.form,
   onClose,
 }: {
   plan: PlanInterest;
@@ -33,6 +35,8 @@ export function RequestAccessModal({
   submitLabel?: string;
   /** Prefill the message, e.g. the Producer Check answers, so the reader needn't retype them. */
   defaultMessage?: string;
+  /** The form's own labels, for a page in another language (a Spanish deep dive). English by default. */
+  ui?: FormUi;
   onClose: () => void;
 }) {
   const [name, setName] = useState('');
@@ -94,13 +98,13 @@ export function RequestAccessModal({
         {status === 'done' ? (
           <div className="text-center space-y-3 py-2">
             <CheckIcon className="text-3xl mx-auto text-ink-muted" />
-            <div className="text-ink font-semibold">Request received</div>
+            <div className="text-ink font-semibold">{ui.received}</div>
             <p className="text-ink-subtle text-sm">
-              We&apos;ll reply to{' '}
+              {ui.reply}{' '}
               <span className="text-ink-muted">{email}</span> shortly.
             </p>
             <button onClick={onClose} className="text-ink-subtle text-xs underline hover:text-ink-muted">
-              Close
+              {ui.close}
             </button>
           </div>
         ) : (
@@ -112,41 +116,41 @@ export function RequestAccessModal({
               </p>
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-ink-subtle text-xs uppercase">Work email</label>
+              <label className="text-ink-subtle text-xs uppercase">{ui.email}</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="you@company.com"
+                placeholder={ui.emailPlaceholder}
                 className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <label className="text-ink-subtle text-xs uppercase">Name</label>
+                <label className="text-ink-subtle text-xs uppercase">{ui.name}</label>
                 <input
                   type="text"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={ui.namePlaceholder}
                   className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-ink-subtle text-xs uppercase">Organization</label>
+                <label className="text-ink-subtle text-xs uppercase">{ui.organization}</label>
                 <input
                   type="text"
                   value={organization}
                   onChange={e => setOrganization(e.target.value)}
-                  placeholder="Company / firm"
+                  placeholder={ui.organizationPlaceholder}
                   className="bg-bg border border-rule rounded px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-action"
                 />
               </div>
             </div>
             <div className="flex flex-col gap-1">
               <label className="text-ink-subtle text-xs uppercase">
-                Anything we should know? <span className="normal-case">(optional)</span>
+                {ui.anything} <span className="normal-case">{ui.optional}</span>
               </label>
               <textarea
                 value={message}
@@ -159,14 +163,14 @@ export function RequestAccessModal({
             {status === 'error' && <p className="text-urgency-high text-sm">{error}</p>}
             <div className="flex items-center justify-between gap-3">
               <button type="button" onClick={onClose} className="text-ink-subtle text-sm hover:text-ink-muted">
-                Cancel
+                {ui.cancel}
               </button>
               <button
                 type="submit"
                 disabled={status === 'submitting'}
                 className="bg-action text-bg font-semibold px-5 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
               >
-                {status === 'submitting' ? 'Sending…' : submitLabel ?? 'Request access'}
+                {status === 'submitting' ? ui.sending : submitLabel ?? 'Request access'}
               </button>
             </div>
           </form>

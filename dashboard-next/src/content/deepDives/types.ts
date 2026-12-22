@@ -26,7 +26,15 @@ export interface DeepDiveMeta {
   description: string;
   /** YYYY-MM-DD. */
   published: string;
+  /** Page language; omitted = English. Drives the frame's words (content/deepDives/i18n.ts). */
+  lang?: DeepDiveLang;
+  /** A cross-cutting policy briefing rather than a single-product dive: different kicker, no fee-rates notice. */
+  kind?: 'briefing';
+  /** The same document in another language, linked under the title. */
+  alternate?: { slug: string; label: string };
 }
+
+export type DeepDiveLang = 'en' | 'es';
 
 export interface DeepDive extends DeepDiveMeta {
   blocks: Block[];

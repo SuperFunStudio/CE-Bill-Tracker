@@ -22,7 +22,7 @@ function useKeepInView(list: React.RefObject<HTMLDivElement | null>, id: string 
   }, [list, id]);
 }
 
-export function DeepDiveSectionNav({ sections, slug }: { sections: NavSection[]; slug: string }) {
+export function DeepDiveSectionNav({ sections, slug, label = 'Sections of this deep dive' }: { sections: NavSection[]; slug: string; label?: string }) {
   const bar = useRef<HTMLElement>(null);
   const top = useRef<HTMLDivElement>(null);
   const sub = useRef<HTMLDivElement>(null);
@@ -96,7 +96,7 @@ export function DeepDiveSectionNav({ sections, slug }: { sections: NavSection[];
   return (
     <nav
       ref={bar}
-      aria-label="Sections of this deep dive"
+      aria-label={label}
       className="sticky top-0 z-30 -mx-[var(--page-gutter)] border-b border-rule bg-bg px-[var(--page-gutter)]"
     >
       <div ref={top} className="flex gap-1.5 overflow-x-auto py-2 [scrollbar-width:none]">

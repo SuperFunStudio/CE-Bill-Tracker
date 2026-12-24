@@ -82,6 +82,9 @@ export interface BillSummary {
   legal_form?: string | null;
   bill_number: string | null;
   title: string | null;
+  /** The name people use for the law ("Circular Economy Act", "PPWR"), shown above the official
+   *  `title` and matched by search. Null = show the official title alone. See migration 064. */
+  short_title?: string | null;
   /** Original-language title for non-English bills (e.g. "Decreto Legislativo 116/2020"), shown beside
    *  the English `title` with a `lang`/`dir` attribute. Null until the native-title backfill runs — the
    *  UI simply omits it when absent. See app/models.Bill.title_native. */

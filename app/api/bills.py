@@ -288,7 +288,12 @@ async def list_bills(
                     and_(is_year_only, status_year <= activity_to.year),
                 )
             )
-    q = q.order_by(Bill.last_action_date.desc().nullslast()).limit(limit).offset(offset)
+    # Newest activity first: coalesce(last_action_date, status_date), the same date the activity filter
+    # uses. last_action_date alone sank every row without one (most EU and foreign law, ~half the
+    # corpus) below every dated US bill, so the EU Circular Economy Act proposal sat at row ~3,900.
+    q = q.order_by(
+        func.coalesce(Bill.last_action_date, Bill.status_date).desc().nullslast(), Bill.id.desc()
+    ).limit(limit).offset(offset)
     rows = (await db.execute(q)).all()
     # Butterfly steps come from the same cached placement as /bills/butterfly (rebuilt every 10 min),
     # so this is a dict lookup per row, not a recomputation.

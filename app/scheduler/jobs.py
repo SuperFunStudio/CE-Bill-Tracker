@@ -1836,6 +1836,19 @@ async def run_bill_text_refresh_cycle() -> None:
              openstates_calls=os_client.api_calls, openstates_throttled=os_client.throttled,
              **by_source)
     await _refresh_stale_summaries()
+    await _fill_short_titles()
+
+
+async def _fill_short_titles() -> None:
+    """After text lands, name the bills it names ("may be cited as the X Act"; see
+    app/ingestion/short_titles.py). Only text fetched in the last two days, so unnamed rows aren't
+    re-read daily. Best-effort, never fails the text refresh."""
+    from app.ingestion.short_titles import fill_short_titles
+
+    try:
+        await fill_short_titles(text_since_hours=48)
+    except Exception as e:  # noqa: BLE001
+        log.warning("short_titles_fill_failed", error=str(e))
 
 
 async def _refresh_stale_summaries() -> None:

@@ -12,6 +12,7 @@ interface ShareBill {
   id: number;
   bill_number?: string | null;
   title?: string | null;
+  short_title?: string | null;
 }
 
 /**
@@ -28,7 +29,7 @@ export function ShareBillButton({ bill, className = '' }: { bill: ShareBill; cla
       typeof navigator !== 'undefined' && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
     if (isMobile && typeof navigator !== 'undefined' && navigator.share) {
       try {
-        await navigator.share({ title: bill.title ?? 'Bill', url });
+        await navigator.share({ title: bill.short_title || bill.title || 'Bill', url });
         track('bill_share', { bill_id: bill.id, method: 'native' });
         return;
       } catch {

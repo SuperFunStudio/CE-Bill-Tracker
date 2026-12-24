@@ -54,6 +54,10 @@ class Bill(Base):
     jurisdiction_id: Mapped[int | None] = mapped_column(ForeignKey("jurisdictions.id"), nullable=True)
     bill_number: Mapped[str | None] = mapped_column(String(50), nullable=True)
     title: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # The name people use for the law ("Circular Economy Act", "PPWR"), shown above the official title
+    # and matched by search. The official EU title rarely carries it. NULL = official title alone.
+    # Filled by app.ingestion.eurlex.eu_short_title; see migration 064.
+    short_title: Mapped[str | None] = mapped_column(Text, nullable=True)
     # Original-language title for non-English bills (the ingested `title` is stored English). Surfaced
     # beside the English title on the public bill page with a `lang` attribute so screen readers and
     # search engines treat it as the native title it is. NULL until the native-title backfill runs (a

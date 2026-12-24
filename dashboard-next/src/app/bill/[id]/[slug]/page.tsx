@@ -102,7 +102,9 @@ export async function generateMetadata({
   const jur = jurisdictionLabel(bill);
   const num = bill.bill_number ? `${bill.bill_number} · ` : '';
   const cleanTitle = fixEncoding(bill.title) || 'Untitled bill';
-  const title = `${num}${cleanTitle} — ${jur} | Atlas Circular`;
+  // Lead with the common name when there is one: it's what people search for.
+  const shown = bill.short_title ? fixEncoding(bill.short_title) : cleanTitle;
+  const title = `${num}${shown} — ${jur} | Atlas Circular`;
   const summary =
     clip(bill.ai_summary || bill.description) ||
     `${cleanTitle} — circular-economy legislation tracked in ${jur} on Atlas Circular.`;
@@ -146,6 +148,7 @@ function billJsonLd(bill: BillDetail) {
     '@context': 'https://schema.org',
     '@type': 'Legislation',
     name: fixEncoding(bill.title) || 'Untitled bill',
+    alternateName: bill.short_title ? fixEncoding(bill.short_title) : undefined,
     url: canonical,
     inLanguage: 'en',
     legislationJurisdiction: jurisdictionLabel(bill),
@@ -223,8 +226,12 @@ export default async function BillPage({ params }: { params: { id: string; slug:
             </div>
           </div>
           <h1 lang="en" className="font-serif text-ink text-xl sm:text-2xl font-medium leading-snug">
-            {cleanTitle}
+            {bill.short_title ? fixEncoding(bill.short_title) : cleanTitle}
           </h1>
+          {/* The common name heads the page; the official title follows it. */}
+          {bill.short_title && (
+            <p lang="en" className="mt-1 text-ink-muted text-base leading-snug">{cleanTitle}</p>
+          )}
           {/* Original-language title alongside the English one, with the correct lang/dir so screen
               readers and search engines treat it as the native title it is. Hidden until populated. */}
           {nativeTitle && (

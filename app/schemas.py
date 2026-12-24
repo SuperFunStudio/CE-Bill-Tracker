@@ -26,6 +26,8 @@ class BillSummary(BaseModel):
     state: str
     bill_number: str | None
     title: str | None
+    # The common name ("Circular Economy Act"), shown above the official title. See migration 064.
+    short_title: str | None = None
     # Original-language title for non-English bills (the stored `title` is English), shown beside the
     # English title with a lang attribute on the public bill page. Null until backfilled — see
     # app/models.Bill.title_native and migration 044. title_native_lang is a BCP-47 tag.

@@ -10,6 +10,7 @@ import { track } from '@/lib/analytics';
 import { useSelectedBill } from '@/hooks/useSelectedBill';
 import { useBill } from '@/hooks/useBills';
 import { jurisdictionCell, profileHrefForBill } from '@/lib/jurisdictions';
+import { billDatePrecision } from './BillFilters';
 
 interface BillTableProps {
   bills: BillSummary[];
@@ -35,6 +36,31 @@ interface BillTableProps {
 /** "California · US" — the jurisdiction's full name with its parent tag for sub-national units. The
  *  name links to that jurisdiction's profile (the way down the rabbit hole from any row);
  *  stopPropagation keeps the row's own open-the-bill handler from firing too. */
+/** The row's activity date, the one the list sorts by: last action, else the status date. Most EU and
+ *  foreign law has no last action, so showing last_action_date alone left those rows undated. */
+function activityDate(bill: BillSummary): string | null {
+  return bill.last_action_date ?? bill.status_date ?? null;
+}
+
+/** Activity date for display. A year-only date (foreign Jan-1 placeholder) shows as the year. */
+function formatActivity(bill: BillSummary): string {
+  const d = activityDate(bill);
+  if (!d) return '';
+  return billDatePrecision(bill) === 'year' ? d.slice(0, 4) : formatDate(d);
+}
+
+/** Row title: the common name first ("Circular Economy Act"), then the official title, muted. */
+function RowTitle({ bill }: { bill: BillSummary }) {
+  const official = displayTitle(bill.title) || 'Untitled';
+  if (!bill.short_title) return <>{official}</>;
+  return (
+    <>
+      <span className="font-medium">{fixEncoding(bill.short_title)}</span>
+      <span className="text-ink-muted"> · {official}</span>
+    </>
+  );
+}
+
 function JurisdictionLabel({ bill, className = '' }: { bill: BillSummary; className?: string }) {
   const { name, parent } = jurisdictionCell(bill.region, bill.state);
   const href = profileHrefForBill(bill.region, bill.state);
@@ -195,11 +221,12 @@ export function BillTable({
                     }}
                     className="line-clamp-2 leading-snug text-ink hover:underline"
                     title={[
+                      bill.short_title ? fixEncoding(bill.short_title) : '',
                       fixEncoding(bill.title),
                       bill.material_categories?.length ? bill.material_categories.map(c => c.replace(/_/g, ' ')).join(', ') : '',
                     ].filter(Boolean).join(' — ')}
                   >
-                    {displayTitle(bill.title) || 'Untitled'}
+                    <RowTitle bill={bill} />
                   </a>
                 </td>
                 <td className="px-3 py-2">
@@ -207,9 +234,9 @@ export function BillTable({
                     <StatusBadge status={bill.status} weakening={isWeakening(bill)} />
                     <LitigationBadge bill={bill} />
                   </span>
-                  {bill.last_action_date && (
-                    <span className="mt-0.5 block text-xs text-ink-subtle whitespace-nowrap" title={`${formatInstrumentType(bill.instrument_type)} · last action`}>
-                      {formatDate(bill.last_action_date)}
+                  {activityDate(bill) && (
+                    <span className="mt-0.5 block text-xs text-ink-subtle whitespace-nowrap" title={`${formatInstrumentType(bill.instrument_type)} · ${bill.last_action_date ? 'last action' : 'status date'}`}>
+                      {formatActivity(bill)}
                     </span>
                   )}
                 </td>
@@ -267,7 +294,7 @@ export function BillTable({
               }}
               className="text-ink text-sm line-clamp-2 hover:underline"
             >
-              {displayTitle(bill.title) || 'Untitled'}
+              <RowTitle bill={bill} />
             </a>
             {/* Row 3: materials */}
             {bill.material_categories && bill.material_categories.length > 0 && (
@@ -279,7 +306,7 @@ export function BillTable({
             <div className="flex items-center justify-between text-xs">
               <StatusBadge status={bill.status} weakening={isWeakening(bill)} />
               <div className="flex items-center gap-3 text-ink-subtle">
-                <span>{formatDate(bill.last_action_date)}</span>
+                <span>{formatActivity(bill)}</span>
                 <span>›</span>
               </div>
             </div>

@@ -56,7 +56,7 @@ async def _run(bulk: bool, in_force_only: bool, only_new: bool, classify: bool, 
     # Seed-only mode = no SPARQL discovery (just the curated list). Bulk mode discovers the full slice.
     if not bulk:
         # Seed only: discovery off. include_seed=True with discovery skipped -> just SEED_ACTS.
-        from app.ingestion.eurlex import SEED_ACTS, EurLexClient
+        from app.ingestion.eurlex import SEED_ACTS, EurLexClient, eu_short_title
         from app.classification.pipeline import ClassificationPipeline
         from app.database import AsyncSessionLocal
         from app.models import Bill, BillText
@@ -76,6 +76,7 @@ async def _run(bulk: bool, in_force_only: bool, only_new: bool, classify: bool, 
                     db.add(bill)
                 bill.region, bill.state = "EU", "EU"
                 bill.bill_number, bill.title, bill.description = act.bill_number, act.title, act.summary
+                bill.short_title = bill.short_title or eu_short_title(act.celex, act.title)
                 bill.status, bill.source_url = act.status, act.source_url
                 await db.flush()
                 bt = (await db.execute(select(BillText).where(BillText.bill_id == bill.id))).scalar_one_or_none()

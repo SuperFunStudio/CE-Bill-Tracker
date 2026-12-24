@@ -667,6 +667,7 @@ export function matchesKeywordText(b: BillSummary, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;
   return fixEncoding(b.title).toLowerCase().includes(q)
+    || fixEncoding(b.short_title).toLowerCase().includes(q)
     || fixEncoding(b.ai_summary).toLowerCase().includes(q)
     || matchesBillNumber(b, q)
     || matchesJurisdictionName(b, q);

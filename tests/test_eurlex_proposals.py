@@ -68,3 +68,85 @@ def test_procedure_number_and_adopted_celex():
     assert _ADOPTED_CELEX_RE.fullmatch("32023R1542")
     assert not _ADOPTED_CELEX_RE.fullmatch("32025R0040R(01)")  # corrigendum
     assert not _ADOPTED_CELEX_RE.fullmatch("52022PC0677")      # the proposal itself
+
+
+def test_cover_procedure_reads_the_cover_only():
+    from app.ingestion.eurlex import _cover_procedure
+
+    cover = "EUROPEAN COMMISSION Strasbourg, 15.12.2026 COM(2026) 1164 final/2 2026/0104(COD) Circular Economy Act"
+    assert _cover_procedure(cover) == "2026/0104"
+    assert _cover_procedure("no procedure here") is None
+    assert _cover_procedure(None) is None
+    assert _cover_procedure("x" * 2000 + " 2022/0104(COD)") is None  # later pages cite other files
+
+
+def test_choose_link_refuses_cellar_misfiling():
+    from app.ingestion.eurlex import _choose_link
+
+    # COM(2026) 1164: CELLAR files it under 2022/0104 (industrial emissions), whose act is 2024/1785.
+    assert _choose_link("52026PC1164", "2022/0104", "2026/0104", "32024L1785", None) == ("2026/0104", None)
+
+
+def test_choose_link_refuses_act_older_than_proposal():
+    from app.ingestion.eurlex import _choose_link
+
+    assert _choose_link("52026PC1164", "2022/0104", None, "32024L1785", None) == ("2022/0104", None)
+    assert _choose_link("52026PC1164", None, None, None, "32024L1785") == (None, None)
+
+
+def test_choose_link_keeps_real_adoptions():
+    from app.ingestion.eurlex import _choose_link
+
+    assert _choose_link("52022PC0677", "2022/0396", "2022/0396", "32025R0040", None) == ("2022/0396", "32025R0040")
+    # Batteries: not in the dossier, found through the act that adopts the proposal.
+    assert _choose_link("52020PC0798", "2020/0353", None, None, "32023R1542") == ("2020/0353", "32023R1542")
+    # Same-year adoption is fine (COM(2026) 183 -> Regulation 2026/1703).
+    assert _choose_link("52026PC0183", "2026/0099", "2026/0099", "32026R1703", None) == ("2026/0099", "32026R1703")
+    # Cover fills a missing CELLAR procedure.
+    assert _choose_link("52026PC1162", None, "2026/0399", None, None) == ("2026/0399", None)
+
+
+CEA_COVER = ("EUROPEAN COMMISSION\nStrasbourg, 15.12.2026\nCOM(2026) {n} final\n{proc}(COD)\n\n"
+             "Circular Economy Act\nProposal for a\n{kind} OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL\n{subj}\n")
+
+
+def _cea(n, proc, kind, subj):
+    title = f"Proposal for a {kind} OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL {subj}"
+    return title, CEA_COVER.format(n=n, proc=proc, kind=kind, subj=subj)
+
+
+def test_short_title_core_proposal_gets_the_cover_label():
+    from app.ingestion.eurlex import eu_short_title
+
+    title, text = _cea(1162, "2026/0399", "REGULATION", "on the circular economy")
+    assert eu_short_title("52026PC1162", title, text) == "Circular Economy Act"
+
+
+def test_short_title_package_siblings_are_told_apart():
+    from app.ingestion.eurlex import eu_short_title
+
+    t, x = _cea(1163, "2026/0398", "REGULATION",
+                "on waste electrical and electronic equipment and repealing Directive 2012/19/EU")
+    assert eu_short_title("52026PC1163", t, x) == "Circular Economy Act: Regulation on waste electrical and electronic equipment"
+    t, x = _cea(1165, "2026/0397", "DIRECTIVE",
+                "amending Directive 2006/21/EC of the European Parliament and of the Council on the management "
+                "of waste from extractive industries and Directive 2008/98/EC")
+    assert eu_short_title("52026PC1165", t, x) == (
+        "Circular Economy Act: Directive amending the rules on the management of waste from extractive industries")
+
+
+def test_short_title_curated_and_self_named_acts():
+    from app.ingestion.eurlex import eu_short_title
+
+    assert eu_short_title("32025R0040", "Regulation (EU) 2025/40 … on packaging and packaging waste") == (
+        "Packaging and Packaging Waste Regulation (PPWR)")
+    assert eu_short_title("32024R1735", "Regulation (EU) 2024/1735 … (Net-Zero Industry Act)") == "Net-Zero Industry Act"
+
+
+def test_short_title_none_without_a_name():
+    from app.ingestion.eurlex import eu_short_title
+
+    cover = "EUROPEAN COMMISSION\nBrussels, 10.12.2025\nCOM(2025) 981 final\n2025/0397(COD)\nProposal for a\nREGULATION …"
+    assert eu_short_title("52025PC0981", "Proposal for a REGULATION … amending Regulation (EU) 2023/1542", cover) is None
+    assert eu_short_title("32019R2021", "Commission Regulation (EU) 2019/2021 laying down ecodesign requirements") is None
+    assert eu_short_title(None, None) is None

@@ -50,8 +50,12 @@ export function BillDetailPanel({ bill, onClose, deadline }: BillDetailPanelProp
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           <h3 className="text-ink text-lg font-bold leading-snug">
-            {fixEncoding(bill.title) || 'Untitled'}
+            {fixEncoding(bill.short_title || bill.title) || 'Untitled'}
           </h3>
+          {/* With a common name as the heading, the official title follows it. */}
+          {bill.short_title && bill.title && (
+            <p className="mt-0.5 text-ink-muted text-sm leading-snug">{fixEncoding(bill.title)}</p>
+          )}
           <div className="mt-1.5 flex items-center gap-x-2 gap-y-1 flex-wrap text-xs text-ink-subtle">
             <span className="text-ink font-semibold">{placeName(bill.region, bill.state)}</span>
             {bill.bill_number && <><span aria-hidden>·</span><span className="font-mono">{bill.bill_number}</span></>}

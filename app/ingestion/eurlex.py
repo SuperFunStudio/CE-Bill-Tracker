@@ -69,6 +69,29 @@ _ACT_STOP_RE = re.compile(
 # Core EU circular-economy instruments. CELEX = sector(3) + year + type letter + number.
 # These are adopted EU law, so status maps to "enacted" in our vocabulary. The classifier sets
 # instrument_type / material_categories itself; the material hint here is just documentation.
+# Names people use for well-known EU acts, by CELEX. The official titles never carry them ("Regulation
+# (EU) 2025/40 … on packaging and packaging waste" is "PPWR" to everyone who searches for it).
+EU_SHORT_TITLES: dict[str, str] = {
+    "32025R0040": "Packaging and Packaging Waste Regulation (PPWR)",
+    "31994L0062": "Packaging and Packaging Waste Directive (PPWD)",
+    "32012L0019": "WEEE Directive",
+    "32023R1542": "Batteries Regulation",
+    "32019L0904": "Single-Use Plastics Directive (SUPD)",
+    "32000L0053": "End-of-Life Vehicles Directive (ELV)",
+    "32008L0098": "Waste Framework Directive (WFD)",
+    "32024R1781": "Ecodesign for Sustainable Products Regulation (ESPR)",
+    "32024R3110": "Construction Products Regulation (CPR)",
+    "32024R1157": "Waste Shipments Regulation",
+    "32024R1252": "Critical Raw Materials Act (CRMA)",
+    "32024L1799": "Right to Repair Directive",
+    "31999L0031": "Landfill Directive",
+    "32011L0065": "RoHS Directive",
+    "32006R1907": "REACH Regulation",
+    "32024L1785": "Industrial Emissions Directive (IED 2.0)",
+    "32010L0075": "Industrial Emissions Directive (IED)",
+    "32024L0825": "Empowering Consumers for the Green Transition Directive",
+}
+
 SEED_ACTS: list[dict] = [
     {"celex": "32025R0040", "name": "Packaging & Packaging Waste Regulation (PPWR)", "material": "packaging"},
     {"celex": "32012L0019", "name": "WEEE Directive (e-waste)", "material": "electronics"},
@@ -498,6 +521,7 @@ async def sync_eurlex(
                 bill.state = "EU"
                 bill.bill_number = act.bill_number
                 bill.title = act.title
+                bill.short_title = bill.short_title or eu_short_title(act.celex, act.title)
                 bill.description = act.summary
                 bill.status = act.status
                 bill.source_url = act.source_url
@@ -618,6 +642,7 @@ async def sync_eurlex_proposals(
                 bill.region, bill.state = "EU", "EU"
                 bill.bill_number = com_number(act.celex)
                 bill.title = title
+                bill.short_title = bill.short_title or eu_short_title(act.celex, title, act.full_text)
                 bill.description = (title + "\n\n" + act.full_text[:1200]).strip()
                 bill.status = "introduced"
                 bill.source_url = act.source_url
@@ -664,6 +689,105 @@ def _procedure_number(uri: str) -> str | None:
     return f"{m.group(1)}/{int(m.group(2)):04d}" if m else None
 
 
+# Procedure reference printed on a proposal's cover page, e.g. "COM(2026) 1164 final/2 2026/0104(COD)".
+_COVER_PROC_RE = re.compile(r"\b((?:19|20)\d{2})/(\d{4})\s*\((?:COD|NLE|CNS|APP|SPE|BUD|DEC|INI|INL)\)")
+
+
+def _cover_procedure(text: str | None) -> str | None:
+    """The procedure number on the proposal's own cover page ("2026/0104"), or None. Only the opening of
+    the text is searched: later pages cite other procedures."""
+    m = _COVER_PROC_RE.search(text[:1500]) if text else None
+    return f"{m.group(1)}/{m.group(2)}" if m else None
+
+
+def _choose_link(
+    pcelex: str,
+    cellar_proc: str | None,
+    cover_proc: str | None,
+    dossier_act: str | None,
+    adopts_act: str | None,
+) -> tuple[str | None, str | None]:
+    """Decide a proposal's procedure and the adopted act it became, guarding against CELLAR misfilings.
+
+    - The proposal's cover page outranks CELLAR's dossier. CELLAR filed the 2026 landfill recast
+      (COM(2026) 1164, cover "2026/0104(COD)") under procedure 2022/0104, the industrial-emissions file,
+      which made it look adopted as Directive 2024/1785. When they disagree, the dossier's act is dropped.
+    - An act can't predate its proposal: an adopted CELEX whose year is before the proposal's is refused.
+    """
+    proc = cellar_proc
+    if cover_proc and cellar_proc and cover_proc != cellar_proc:
+        log.warning("eurlex_link_procedure_mismatch", proposal=pcelex, cellar=cellar_proc, cover=cover_proc)
+        proc, dossier_act = cover_proc, None
+    elif cover_proc and not cellar_proc:
+        proc = cover_proc
+    act = next((a for a in (dossier_act, adopts_act) if a and _ADOPTED_CELEX_RE.fullmatch(a)), None)
+    if act and int(act[1:5]) < int(pcelex[1:5]):
+        log.warning("eurlex_link_act_predates_proposal", proposal=pcelex, act=act)
+        act = None
+    return proc, act
+
+
+# A proposal's cover page: "COM(2026) 1162 final 2026/0399(COD) Circular Economy Act Proposal for a …".
+# The label sits between the procedure reference and "Proposal for".
+_COVER_LABEL_RE = re.compile(
+    r"\((?:COD|NLE|CNS|APP|SPE|BUD|DEC)\)\s+(?P<label>[A-Z][^{}()]{2,90}?)\s+Proposal for an? ",
+)
+# A short name the act gives itself in parentheses: "… (Critical Raw Materials Act)".
+_SELF_NAME_RE = re.compile(r"\((?P<name>[A-Z][A-Za-z0-9' -]{2,70}?\b(?:Act|Regulation|Directive|Package))\)")
+_KIND_SUBJECT_RE = re.compile(
+    r"^Proposal for an? (?:COUNCIL )?(?P<kind>REGULATION|DIRECTIVE|DECISION)\b"
+    r"(?: OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL)?\s*(?P<subject>.*)$",
+    re.I | re.S,
+)
+_LABEL_STOP = {"act", "the", "of", "and", "for", "eu", "european", "regulation", "directive", "package", "a"}
+
+
+def _subject_phrase(title: str) -> str | None:
+    """"Proposal for a REGULATION … on waste electrical and electronic equipment and repealing …" ->
+    "Regulation on waste electrical and electronic equipment". Amendments keep what they amend:
+    "Directive amending Directive 2006/21/EC … on the management of waste from extractive industries" ->
+    "Directive amending the rules on the management of waste from extractive industries"."""
+    m = _KIND_SUBJECT_RE.match(re.sub(r"\s+", " ", title or "").strip())
+    if not m:
+        return None
+    kind, subject = m.group("kind").capitalize(), m.group("subject")
+    subject = re.split(r"\s*\(Text with EEA relevance\)|\s+and repealing\b|,\s", subject)[0].strip()
+    if subject.lower().startswith("amending"):
+        subject = re.sub(r"\s+of the European Parliament and of the Council", "", subject)
+        subject = re.split(r"\s+and (?:Directive|Regulation|Decision)\b", subject)[0]
+        on = re.search(r"\bon (.+)$", subject)
+        subject = f"amending the rules on {on.group(1)}" if on else subject
+    return f"{kind} {subject}"[:140].strip() if subject else None
+
+
+def eu_short_title(celex: str | None, title: str | None, text: str | None = None) -> str | None:
+    """The name people use for an EU act or proposal, or None to show the official title alone.
+
+    1. A curated name for a well-known act (EU_SHORT_TITLES).
+    2. A short name the act gives itself in its title: "… (Net-Zero Industry Act)".
+    3. For a proposal, the label on its cover page. A label can name a whole package: all four
+       15 Dec 2026 proposals carry "Circular Economy Act". The proposal whose subject is the label
+       ("… on the circular economy") gets the label alone; its siblings get "label: Regulation on …"
+       so four rows don't share one name.
+    """
+    if celex and celex in EU_SHORT_TITLES:
+        return EU_SHORT_TITLES[celex]
+    m = _SELF_NAME_RE.search(title or "")
+    if m:
+        return m.group("name")
+    if not (celex and "PC" in celex and text):
+        return None
+    m = _COVER_LABEL_RE.search(re.sub(r"\s+", " ", text[:2000]))  # covers break lines
+    if not m:
+        return None
+    label = m.group("label").strip()
+    subject = _subject_phrase(title or "")
+    words = [w for w in re.findall(r"[a-z]+", label.lower()) if w not in _LABEL_STOP]
+    if not subject or (words and all(w in subject.lower() for w in words)):
+        return label
+    return f"{label}: {subject}"
+
+
 async def link_eu_proposals(*, classify: bool = True, batch: int = 40) -> dict:
     """Connect stored Commission proposals to the acts they became.
 
@@ -691,7 +815,8 @@ async def link_eu_proposals(*, classify: bool = True, batch: int = 40) -> dict:
     if not props:
         return summary
 
-    found: dict[str, tuple[str | None, str | None]] = {}  # proposal celex -> (procedure, adopted celex)
+    # proposal celex -> (CELLAR procedure, act in the same dossier, act that names the proposal it adopts)
+    found: dict[str, tuple[str | None, str | None, str | None]] = {}
     async with EurLexClient() as client:
         for i in range(0, len(props), batch):
             values = " ".join(
@@ -727,16 +852,22 @@ SELECT ?pcelex ?proc ?acelex ?acelex2 WHERE {{
             for b in rows:
                 pc = b["pcelex"]["value"]
                 proc = _procedure_number(b.get("proc", {}).get("value", ""))
-                ac = next((v for v in (b.get("acelex", {}).get("value"), b.get("acelex2", {}).get("value"))
-                           if v and _ADOPTED_CELEX_RE.fullmatch(v)), None)
-                prev = found.get(pc, (None, None))
-                found[pc] = (proc or prev[0], ac or prev[1])
+                ok = lambda v: v if v and _ADOPTED_CELEX_RE.fullmatch(v) else None  # noqa: E731
+                dossier_act = ok(b.get("acelex", {}).get("value"))
+                adopts_act = ok(b.get("acelex2", {}).get("value"))
+                prev = found.get(pc, (None, None, None))
+                found[pc] = (proc or prev[0], dossier_act or prev[1], adopts_act or prev[2])
 
         to_classify: list[int] = []
         async with AsyncSessionLocal() as db:
             for p in props:
                 p = await db.get(Bill, p.id)
-                proc, ac = found.get(p.celex_id, (None, None))
+                cellar_proc, dossier_act, adopts_act = found.get(p.celex_id, (None, None, None))
+                cover = (await db.execute(
+                    select(BillText.text).where(BillText.bill_id == p.id).limit(1)
+                )).scalar_one_or_none()
+                proc, ac = _choose_link(p.celex_id, cellar_proc, _cover_procedure(cover),
+                                        dossier_act, adopts_act)
                 if proc and p.eu_procedure != proc:
                     p.eu_procedure = proc
                     summary["procedures"] += 1
@@ -750,6 +881,7 @@ SELECT ?pcelex ?proc ?acelex ?acelex2 WHERE {{
                         continue
                     act = Bill(celex_id=ac, region="EU", state="EU", bill_number=fetched.bill_number,
                                title=fetched.title, description=fetched.summary, status="enacted",
+                               short_title=eu_short_title(ac, fetched.title),
                                source_url=fetched.source_url,
                                status_date=derive_status_date(ac, fetched.title))
                     db.add(act)

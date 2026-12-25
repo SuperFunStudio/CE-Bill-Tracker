@@ -22,8 +22,10 @@ from app.deadline_titles import (
 from app.database import get_db
 from app.utils.source_terms import withheld_by
 from app.geo.jurisdictions import CITY_STATES, US_STATES, canonical_code, tier_clause, tier_of
+from app.facts.store import public_facts
 from app.models import (
     Bill,
+    BillFacts,
     BillTransposition,
     BillOutcome,
     BillText,
@@ -942,6 +944,9 @@ async def get_bill(
             .join(BillTransposition, BillTransposition.eu_bill_id == Bill.id)
             .where(BillTransposition.bill_id == bill_id).order_by(BillTransposition.celex)
         )).all()]
+    # The facts block, public on every law (spec section 9): validated facts and reviewer overrides only,
+    # never the rejected items.
+    d.facts = public_facts(await db.get(BillFacts, bill_id))
     # compliance_details rides along in full, for everyone. The gate is on BREADTH, not depth: one
     # bill's record is free (it's a reading of statute text we already serve free at /bills/{id}/text
     # and publish as HTML on /bill/{id}/{slug}), while every CROSS-bill view stays paid — the list

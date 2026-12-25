@@ -159,6 +159,54 @@ export interface BillDetail extends BillSummary {
   /** A national law: the EU act(s) it transposes. An EU act: the member-state laws that transpose it. */
   transposes?: TranspositionRef[];
   transposed_by?: TranspositionRef[];
+  /** The law-page facts block (bill_facts via app/facts/store.public_facts). Absent until extracted. */
+  facts?: LawFacts | null;
+}
+
+/** Where a fact came from: an excerpt of the source in its original language, and its article number. */
+export interface FactEvidence { excerpt: string; section: string | null }
+
+export type FactDateType =
+  | 'published' | 'adopted' | 'takes_effect' | 'registration_due' | 'report_due' | 'fee_due'
+  | 'requirement_starts' | 'evaluation';
+
+export interface LawFacts {
+  official_number: string | null;
+  common_names: string[];
+  plain_title: string | null;
+  what_it_does: string | null;
+  affected: { text: string; evidence: FactEvidence } | null;
+  /** context: a narrower purpose the product is in scope for ("public procurement only"); null for the main products. */
+  products: { name: string; context?: string | null; categories?: string[]; evidence: FactEvidence }[];
+  changes: { text: string; evidence: FactEvidence }[];
+  dates: {
+    type: FactDateType;
+    date: string | null;
+    relative_rule: string | null;
+    scope: 'whole_law' | 'some_provisions';
+    description: string;
+    evidence: FactEvidence;
+  }[];
+  fees: { item: string; amount: number; currency: string; unit: string; evidence: FactEvidence }[];
+  /** Penalties for breaking the law, kept apart from producer fees. Older facts rows have none. */
+  fines?: { item: string; amount: number; currency: string; unit: string; evidence: FactEvidence }[];
+  /** Money the law pays to someone: grants, incentives, reimbursements, damages. */
+  payments?: { item: string; amount: number; currency: string; unit: string; evidence: FactEvidence }[];
+  relations: {
+    type: 'repeals' | 'amends' | 'replaces' | 'implements' | 'made_under';
+    target_citation: string;
+    target_law_id: number | null;
+    target_number?: string | null;
+    target_title?: string | null;
+    note: string | null;
+    evidence: FactEvidence;
+  }[];
+  obligations: { text: string; evidence: FactEvidence }[];
+  exemptions: { text: string; evidence: FactEvidence }[];
+  reporting: { text: string; evidence: FactEvidence }[];
+  enforcement: { text: string; evidence: FactEvidence }[];
+  review: { state: 'automated' | 'reviewed'; reviewer: string | null; reviewed_at: string | null };
+  generated_at: string | null;
 }
 
 export interface TranspositionRef {

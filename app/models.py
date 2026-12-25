@@ -1667,3 +1667,36 @@ class BillTransposition(Base):
 
     __table_args__ = (UniqueConstraint("bill_id", "eu_bill_id", name="uq_bill_transposition_pair"),)
 
+
+
+class BillFacts(Base):
+    """One law's facts block (migration 065): the structured reading the law page and the Explore preview
+    show above the full text. Written by app/facts (Sonnet over the stored source text, then checked
+    against that text); see app/facts/store.py for how the three layers combine.
+
+    - facts: the validated output. Every extracted item carries evidence {excerpt, section}.
+    - rejected: items that failed validation, with reasons. Hidden; this is the review list.
+    - overrides: a reviewer's fixes by field, applied on top of facts and never overwritten by a rerun.
+    - review_state: 'automated' until a named person reviews it, then 'reviewed'. A change to the source
+      text or status after review sets it back to 'automated'.
+    """
+
+    __tablename__ = "bill_facts"
+
+    bill_id: Mapped[int] = mapped_column(ForeignKey("bills.id", ondelete="CASCADE"), primary_key=True)
+    facts: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    rejected: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    overrides: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    source_text_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    status_at_extraction: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    facts_version: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1")
+    model: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    input_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    output_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    generated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    review_state: Mapped[str] = mapped_column(String(16), nullable=False, server_default="automated")
+    reviewer: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )

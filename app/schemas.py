@@ -109,6 +109,9 @@ class BillDetail(BillSummary):
     # bulk list endpoint can't be harvested for the whole compliance dataset in one call — it lives
     # here, on the per-bill detail, only.
     compliance_details: dict | None
+    # The law-page facts block (bill_facts, app/facts/store.public_facts): validated facts with reviewer
+    # overrides applied, plus the review line. None until the law has been through the facts extraction.
+    facts: dict | None = None
     created_at: datetime
     updated_at: datetime
 
